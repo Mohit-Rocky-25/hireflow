@@ -554,4 +554,17 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     weight: 4,
     version: '1.0.0',
   },
+  {
+    id: 'browser_e2e_testing',
+    canonical: 'Browser & E2E Test Automation',
+    definition: 'Automated end-to-end browser testing frameworks for validating web application flows and UI regressions.',
+    domain: 'qa_testing',
+    category: 'testing_qa',
+    aliases: ['E2E Testing', 'Browser Automation', 'Browser E2E Testing', 'Web UI Automation'],
+    relationships: [
+      { type: 'SUPPORTS', targetId: 'unit_testing', explanation: 'Browser E2E automation supports automated testing and QA workflows' },
+    ],
+    weight: 4,
+    version: '1.0.0',
+  },
 ];

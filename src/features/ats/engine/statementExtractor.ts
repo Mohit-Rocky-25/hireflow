@@ -99,7 +99,7 @@ const TEAM_OBSERVER_REGEX =
 
 // Negation & special sentiments
 const NEGATED_USAGE_REGEX =
-  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|no\s+production\s+use\s+of|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:use|implement|deploy|adopt)|not\s+(?:used|implemented|deployed|adopted)|decided\s+against|avoided\s+using)\b/i;
+  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|no\s+production\s+use\s+of|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:use|implement|deploy|adopt|achieve)|not\s+(?:used|implemented|deployed|adopted|achieved)|decided\s+against|avoided\s+using)\b/i;
 
 const MIGRATED_AWAY_REGEX =
   /\b(?:(?:migrated|moved|transitioned|re-?architected|switched)\s+away\s+from|phased\s+out|removed|deprecated|sunset|decommissioned|retired)\b/i;
@@ -112,14 +112,17 @@ const EVALUATION_EXPLICIT_REGEX =
 const EVALUATION_VERB_REGEX =
   /\b(?:evaluated|assessed|investigated|trialed|piloted|considered)\b/i;
 
+const OPERATIONAL_INVESTIGATION_REGEX =
+  /\b(?:investigated)\b[^.?!;]{0,60}\b(?:issues?|incidents?|outages?|failures?|errors?|bugs?|crashes?|panics?|bottlenecks?|latenc(?:y|ies)|anomal(?:y|ies)|vulnerabilit(?:y|ies)|tickets?|alerts?|escalations?|root\s+causes?|defects?|problems?)\b/i;
+
 const POSITIVE_ADOPTION_REGEX =
-  /\b(?:selected|chose|adopted|deployed|implemented|built|engineered|architected|integrated|migrated\s+to|used\s+in\s+production)\b/i;
+  /\b(?:selected|chose|adopted|deployed|implemented|built|engineered|architected|integrated|migrated\s+to|used\s+in\s+production|troubleshot|resolved|diagnosed|debugged|mitigated|tuned|configured|administered|remediated|patched|fixed)\b/i;
 
 const LEARNING_REGEX =
   /\b(?:(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)|(?:^|[.;]\s*)(?:learning|studying)\s+(?!models|algorithms|systems|curves)|self[- ]studying|interested\s+in\s+learning)\b/i;
 
 const ASPIRATIONAL_INTENT_REGEX =
-  /\b(?:planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)|plan\s+to\s+(?:introduce|adopt|use|learn|migrate)|aiming\s+to\s+(?:adopt|introduce|use|learn)|looking\s+to\s+(?:learn|adopt|introduce)|exploring\s+(?:the\s+use\s+of|adopting|introducing))\b/i;
+  /\b(?:(?:planning|planned|plan)\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore|migrate|reduce|improve|optimize|cut|achieve|deliver|scale)|aiming\s+to\s+(?:adopt|introduce|use|learn|reduce|improve|achieve)|looking\s+to\s+(?:learn|adopt|introduce)|exploring\s+(?:the\s+use\s+of|adopting|introducing))\b/i;
 
 const PAST_USAGE_REGEX = /\b(?:previously\s+used|past\s+experience\s+with)\b/i;
 
@@ -215,7 +218,9 @@ function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' |
   }
   if (
     EVALUATION_EXPLICIT_REGEX.test(lower) ||
-    (EVALUATION_VERB_REGEX.test(lower) && !POSITIVE_ADOPTION_REGEX.test(lower))
+    (EVALUATION_VERB_REGEX.test(lower) &&
+      !POSITIVE_ADOPTION_REGEX.test(lower) &&
+      !OPERATIONAL_INVESTIGATION_REGEX.test(lower))
   ) {
     return { negationSentiment: 'EVALUATION_ONLY', isNegated: true, candidateContribution: 'FAMILIARITY_ONLY' };
   }
@@ -227,7 +232,7 @@ function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' |
 }
 
 const CLAUSE_SPLIT_REGEX =
-  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
+  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
 
 const MIGRATION_TARGET_SPLIT_REGEX =
   /^(.*?\b(?:migrated|moved|transitioned|re-?architected|switched)\s+away\s+from\s+.+?)\s+((?<!\b(?:due|prior|up|according|related)\s)\b(?:to|into|in\s+favor\s+of)\b\s+(?!(?:improve|reduce|avoid|prevent|ensure|achieve|support|handle|scale|maintain|enable)\b).+)$/i;

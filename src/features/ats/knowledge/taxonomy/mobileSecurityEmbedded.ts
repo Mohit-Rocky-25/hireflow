@@ -60,7 +60,14 @@ export const MOBILE_SECURITY_EMBEDDED: TaxonomySkill[] = [
     id: 'penetration_testing',
     canonical: 'Penetration Testing',
     category: 'security',
-    aliases: ['Penetration Testing', 'Pen Testing', 'Ethical Hacking', 'Vulnerability Assessment', 'Bug Bounty'],
+    aliases: ['Penetration Testing', 'Pen Testing', 'Ethical Hacking', 'Bug Bounty'],
+    weight: 4,
+  },
+  {
+    id: 'vulnerability_management',
+    canonical: 'Vulnerability Assessment & Management',
+    category: 'security',
+    aliases: ['Vulnerability Assessment', 'Vulnerability Management', 'Vulnerability Scanning', 'CVE Triage', 'Qualys'],
     weight: 4,
   },
   {

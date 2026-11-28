@@ -21,8 +21,9 @@ const EDUCATION_REQ_REGEX = /\b(?:bachelor'?s?|master'?s?|phd|doctorate|b\.?s\.?
 const CERTS_REGEX = /\b(aws certified|cka|ckad|cissp|ceh|comptia|pmp|itil|azure certified|gcp professional)\b/gi;
 
 const BOILERPLATE_REGEX = /\b(?:equal opportunity|affirmative action|benefits|perks|compensation|diversity|inclusive workplace|about us|who we are|health insurance|401k)\b/i;
-const NICE_HEADER_REGEX = /\b(?:nice[\s-]*to[\s-]*have|preferred|bonus|plus|good[\s-]*to[\s-]*have|optional|desired)\b/i;
-const MUST_HEADER_REGEX = /\b(?:must[\s-]*have|required|qualifications|requirements|minimum|core|essential)\b/i;
+const NICE_HEADER_REGEX = /\b(?:nice[\s-]*to[\s-]*have|preferred|bonus|plus|good[\s-]*to[\s-]*have|optional|desired|desirable)\b/i;
+const MUST_HEADER_REGEX = /\b(?:must[\s-]*have|required|mandatory|minimum|core|essential)\b/i;
+const STANDALONE_REQUIREMENTS_HEADER_REGEX = /^(?:requirements?|qualifications?)\s*:?\s*$/i;
 
 function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -233,12 +234,15 @@ export function analyzeJobDescription(
 
     const segments = splitInlineImportanceClauses(line, currentImportance);
 
-    // Update section-level importance if line is a section header or starts with one
+    // Update section-level importance if line is a section header or starts with one.
+    // Specific preferred/nice-to-have signals take precedence over generic qualification terms.
     if (segments.length === 1) {
-      if (NICE_HEADER_REGEX.test(lowerLine) && !MUST_HEADER_REGEX.test(lowerLine)) {
+      const hasNiceSignal = NICE_HEADER_REGEX.test(lowerLine);
+      const hasMustSignal = MUST_HEADER_REGEX.test(lowerLine) || STANDALONE_REQUIREMENTS_HEADER_REGEX.test(lowerLine);
+      if (hasNiceSignal && !hasMustSignal) {
         currentImportance = 'nice';
         segments[0].importance = 'nice';
-      } else if (MUST_HEADER_REGEX.test(lowerLine) && !NICE_HEADER_REGEX.test(lowerLine)) {
+      } else if (hasMustSignal && !hasNiceSignal) {
         currentImportance = 'must';
         segments[0].importance = 'must';
       }

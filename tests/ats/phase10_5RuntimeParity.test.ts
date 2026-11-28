@@ -239,7 +239,7 @@ Python, PostgreSQL
     expect(auditInput.breakdown.find((b) => b.key === 'projectsAndOss')?.weight).toBe(0.15);
     const mustRawScore = Math.round(result.trace!.pillars.find((p) => p.id === 'mustHaveCoverage')!.rawScore);
     expect(auditInput.breakdown.find((b) => b.key === 'mustHaveCoverage')?.score).toBe(mustRawScore);
-    expect(mustRawScore).toBe(50);
+    expect(mustRawScore).toBe(100);
   });
 
   it('seniority weight redistribution follows activeWeights policy cleanly', () => {

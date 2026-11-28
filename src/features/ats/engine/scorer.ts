@@ -236,10 +236,46 @@ export function computeAtsScore(input: ScorerInput) {
   const impactMetrics = impactEval.impactMetricsScore;
 
   // 4. Projects and OSS (Weight 10 or 15 for fresher)
+  // Score unique projects by substance (bullet depth, quantified impact, JD relevance)
+  // rather than raw project count, preventing 2 trivial/duplicate projects from outscoring 1 substantial project.
+  const seenProjectKeys = new Set<string>();
+  const uniqueProjectQualities: number[] = [];
+  for (const p of projects) {
+    const pName = ((p as any).name || (p as any).title || '').toLowerCase().trim();
+    const firstBullet = (p.bullets[0]?.rawText || '').slice(0, 60).toLowerCase().trim();
+    const dedupKey = `${pName}|${firstBullet}`;
+    if (seenProjectKeys.has(dedupKey)) continue;
+    seenProjectKeys.add(dedupKey);
+
+    const bulletCount = p.bullets.length;
+    const hasMetrics = p.bullets.some((b) => (b.metricEvidences?.length || 0) > 0);
+    const projText = [
+      pName,
+      ...((p as any).technologies || []),
+      ...p.bullets.map((b) => b.rawText),
+    ]
+      .join(' ')
+      .toLowerCase();
+    const jdTermsLower = skillResults.flatMap((s) => [
+      s.canonical.toLowerCase(),
+      s.skillId.replace(/_/g, ' ').toLowerCase(),
+    ]);
+    const hasSubstantialBullet = p.bullets.some((b) => b.hasStrongVerb && b.rawText.trim().length >= 50);
+    const hasJdRelevance = jdTermsLower.some((t) => t.length >= 2 && projText.includes(t));
+    const isSubstantialOrRelevant = hasJdRelevance || hasMetrics || bulletCount >= 2 || hasSubstantialBullet;
+    const quality = isSubstantialOrRelevant
+      ? Math.min(1.0, 0.7 + (bulletCount >= 3 ? 0.15 : 0) + (hasMetrics ? 0.15 : 0))
+      : 0.35;
+    uniqueProjectQualities.push(quality);
+  }
+  uniqueProjectQualities.sort((a, b) => b - a);
+
   let projectScoreFactor = 0;
-  if (projects.length >= 2) projectScoreFactor = 1.0;
-  else if (projects.length === 1) projectScoreFactor = 0.7;
-  else if (experience.length >= 2) projectScoreFactor = 0.9;
+  if (uniqueProjectQualities.length >= 1) {
+    const top1 = uniqueProjectQualities[0];
+    const top2 = uniqueProjectQualities[1] || 0;
+    projectScoreFactor = Math.min(1.0, top1 + top2 * 0.35);
+  } else if (experience.length >= 2) projectScoreFactor = 0.9;
   else if (experience.length === 1) projectScoreFactor = 0.5;
   const projectsAndOss = Math.round(projectScoreFactor * activeWeights.projectsAndOss * 10) / 10;
 

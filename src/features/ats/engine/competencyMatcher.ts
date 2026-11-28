@@ -542,8 +542,17 @@ export function evaluateSingleCompetency(
   const internRecords = directRecords.filter(
     e => e.sourceType === 'INTERNSHIP'
   );
+  const PROJECT_SOURCE_TYPES = new Set<string>([
+    'PERSONAL_PROJECT',
+    'ACADEMIC_PROJECT',
+    'HACKATHON',
+    'OPEN_SOURCE',
+    'CLIENT_PROJECT',
+    'FREELANCE_PROJECT',
+    'RESEARCH_PROJECT',
+  ]);
   const projectRecords = directRecords.filter(
-    e => e.sourceType === 'PERSONAL_PROJECT'
+    e => PROJECT_SOURCE_TYPES.has(e.sourceType)
   );
   const courseworkRecords = positiveEvRecords.filter(
     e => e.sourceType === 'COURSEWORK'
@@ -561,9 +570,13 @@ export function evaluateSingleCompetency(
       e.sourceType !== 'CERTIFICATION'
   );
 
-  // Check if requirement explicitly requires production enterprise experience
-  const requiresProduction = req.required === 'must';
-  const isSeniorRequirement = options?.requiredYears && options.requiredYears >= 3;
+  // Separate priority (must/nice) from explicit production/seniority context requirements
+  const reqContextText = `${req.canonical || ''} ${req.sourceSentence || ''} ${(req as { sourceQuote?: string }).sourceQuote || ''}`;
+  const explicitlyRequiresProduction = /\b(?:production|prod\b|enterprise|live\s+traffic|high[- ]scale\s+production|operating\s+production)\b/i.test(
+    reqContextText
+  );
+  const isSeniorRequirement = Boolean(options?.requiredYears && options.requiredYears >= 3);
+  const requiresProduction = explicitlyRequiresProduction || isSeniorRequirement;
 
   if (prodRecords.length > 0) {
     status = 'SATISFIED';
@@ -587,16 +600,22 @@ export function evaluateSingleCompetency(
     }
   } else if (projectRecords.length > 0) {
     matchedEvidence.push(...projectRecords);
-    // Personal project prototype
-    if (requiresProduction) {
+    const hasProductionProject = projectRecords.some(p => p.environmentMaturity === 'PRODUCTION');
+    const originLabel =
+      projectRecords[0].sourceType === 'PERSONAL_PROJECT' && projectRecords[0].environmentMaturity === 'PROTOTYPE'
+        ? 'personal prototype'
+        : projectRecords[0].sourceType.replace(/_/g, ' ').toLowerCase();
+    if (requiresProduction && !hasProductionProject) {
       status = 'PARTIALLY_SATISFIED';
       confidence = 0.75;
-      limitations.push('Demonstrated in personal prototype; does not establish verified production enterprise operations.');
-      explanation = `Demonstrated in personal project prototype (${projectRecords.map(p => p.originalText.slice(0, 40)).join('; ')}...). Does not establish enterprise production operations.`;
+      limitations.push(
+        `Demonstrated in ${originLabel}; requirement explicitly expects production/senior experience.`
+      );
+      explanation = `Demonstrated in ${originLabel} (${projectRecords.map(p => p.originalText.slice(0, 40)).join('; ')}...). Does not establish enterprise production operations.`;
     } else {
       status = 'SATISFIED';
       confidence = 0.85;
-      explanation = `Demonstrated through independent project implementation.`;
+      explanation = `Demonstrated through ${originLabel} implementation.`;
     }
   } else if (assistedRecords.length > 0) {
     matchedEvidence.push(...assistedRecords);

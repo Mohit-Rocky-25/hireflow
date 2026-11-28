@@ -84,14 +84,21 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'owasp_appsec',
     canonical: 'Application Security (OWASP)',
     category: 'security',
-    aliases: ['OWASP', 'OWASP Top 10', 'AppSec', 'Application Security', 'Penetration Testing', 'SAST', 'DAST'],
+    aliases: ['OWASP', 'OWASP Top 10', 'AppSec', 'Application Security', 'SAST', 'DAST'],
     weight: 5,
   },
   {
     id: 'seo_growth',
     canonical: 'SEO & Lifecycle Marketing',
     category: 'business_ops',
-    aliases: ['SEO', 'Search Engine Optimization', 'Lifecycle Email', 'HubSpot', 'CRM', 'Growth Marketing'],
+    aliases: ['SEO', 'Search Engine Optimization', 'Lifecycle Email', 'HubSpot', 'Growth Marketing'],
+    weight: 4,
+  },
+  {
+    id: 'crm_platforms',
+    canonical: 'CRM Platforms',
+    category: 'business_ops',
+    aliases: ['CRM', 'Customer Relationship Management', 'CRM Systems', 'CRM Software'],
     weight: 4,
   },
   {

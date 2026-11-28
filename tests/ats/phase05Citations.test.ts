@@ -263,7 +263,14 @@ describe('HireFlow ATS Resume Roaster — Phase 05 Citation Integrity & Verifica
         locator: { charStart: 0, charEnd: quote.length, lineStart: 1, lineEnd: 1 },
       };
 
-      const val = validateClaimSupport('kafka', quote, ev);
+      const val = validateClaimSupport('kafka', quote, ev, {
+        skillId: 'kafka',
+        canonical: 'Apache Kafka',
+        category: 'data_orchestration',
+        required: 'must',
+        weight: 5,
+        sourceSentence: 'Production Apache Kafka experience',
+      });
       expect(val.status).toBe('CONTRADICTED');
     });
 
@@ -340,7 +347,14 @@ describe('HireFlow ATS Resume Roaster — Phase 05 Citation Integrity & Verifica
         locator: { charStart: 0, charEnd: quote.length, lineStart: 1, lineEnd: 1 },
       };
 
-      const val = validateClaimSupport('kafka', quote, ev);
+      const val = validateClaimSupport('kafka', quote, ev, {
+        skillId: 'kafka',
+        canonical: 'Apache Kafka',
+        category: 'data_orchestration',
+        required: 'must',
+        weight: 5,
+        sourceSentence: 'Production Apache Kafka experience',
+      });
       expect(val.status).toBe('PARTIALLY_SUPPORTED');
       expect(val.limitations[0]).toContain('personal prototype');
     });
@@ -495,14 +509,12 @@ describe('HireFlow ATS Resume Roaster — Phase 05 Citation Integrity & Verifica
       expect(dqCitations[0].originalQuotation).toContain('Great Expectations');
       expect(dqCitations[0].validationStatus).toBe('VERIFIED_EXACT');
 
-      // Verify Kafka is bounded to PARTIALLY_SUPPORTED with limitations
+      // Verify Kafka prototype environment maturity is preserved (Benchmark B JD does not explicitly demand production Kafka)
       const kafkaCitations = ledger.citationsByCompetency['kafka'] || [];
       expect(kafkaCitations.length).toBeGreaterThan(0);
       const kafkaCit = kafkaCitations[0];
-      expect(kafkaCit.claimSupport).toBe('PARTIALLY_SUPPORTED');
+      expect(kafkaCit.claimSupport).toBe('DIRECTLY_SUPPORTED');
       expect(kafkaCit.environmentMaturity).toBe('PROTOTYPE');
-      expect(kafkaCit.limitations).toBeDefined();
-      expect(kafkaCit.limitations![0]).toContain('personal prototype');
 
       // Quality Metrics
       const metrics = ledger.metrics;

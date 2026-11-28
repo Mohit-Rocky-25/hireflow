@@ -366,14 +366,29 @@ export function validateClaimSupport(
   }
 
   // 4. Context & Environment Maturity Boundaries
-  // E.g. Personal project prototype vs required production enterprise experience
-  if (evidenceRecord.sourceType === 'PERSONAL_PROJECT') {
-    if (evidenceRecord.environmentMaturity === 'PROTOTYPE') {
-      limitations.push('Demonstrated in personal prototype; does not establish verified production enterprise operations.');
+  // Keep citation validity separate from claim support; only downgrade project claims when
+  // the requirement explicitly demands production/senior experience and project maturity is prototype.
+  const PROJECT_SOURCES = new Set<string>([
+    'PERSONAL_PROJECT',
+    'ACADEMIC_PROJECT',
+    'HACKATHON',
+    'OPEN_SOURCE',
+    'CLIENT_PROJECT',
+    'FREELANCE_PROJECT',
+    'RESEARCH_PROJECT',
+  ]);
+  const reqContextText = `${jdRequirement?.canonical || ''} ${jdRequirement?.sourceSentence || ''}`;
+  const reqDemandsProduction = /\b(?:production|prod\b|enterprise|live\s+traffic|high[- ]scale\s+production|operating\s+production)\b/i.test(
+    reqContextText
+  );
+  if (PROJECT_SOURCES.has(evidenceRecord.sourceType)) {
+    if (evidenceRecord.environmentMaturity === 'PROTOTYPE' && reqDemandsProduction) {
+      const protoLabel = evidenceRecord.sourceType === 'PERSONAL_PROJECT' ? 'personal prototype' : 'project prototype';
+      limitations.push(`Demonstrated in ${protoLabel}; JD explicitly requests production enterprise experience.`);
       return {
         status: 'PARTIALLY_SUPPORTED',
         claimType,
-        reasons: ['Verified in personal project prototype environment.'],
+        reasons: ['Verified in project prototype environment.'],
         limitations,
       };
     }
@@ -599,9 +614,9 @@ export function validateCitationLedger(
         finalStatus = 'UNSUPPORTED_CLAIM';
       } else if (claimVal.status === 'AMBIGUOUS') {
         finalStatus = 'AMBIGUOUS';
-      } else if (claimVal.status === 'PARTIALLY_SUPPORTED') {
-        finalStatus = 'PARTIALLY_SUPPORTED';
       }
+      // Preserve quoteValidation.status (VERIFIED_EXACT) when claimVal.status === 'PARTIALLY_SUPPORTED'
+      // so quotation correctness remains orthogonal to claim support strength.
 
       const citation: ValidatedCitation = {
         id: `cit_${citations.length + 1}`,

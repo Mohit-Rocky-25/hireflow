@@ -356,6 +356,7 @@ describe('HireFlow ATS Resume Roaster — Phase 06 Competency Matching & Semanti
         category: 'data_orchestration',
         required: 'must',
         weight: 5,
+        sourceQuote: 'Production Apache Kafka experience',
       };
 
       const res = evaluateSingleCompetency(reqProdKafka, profile);
@@ -548,6 +549,7 @@ describe('HireFlow ATS Resume Roaster — Phase 06 Competency Matching & Semanti
         category: 'data_orchestration',
         required: 'must',
         weight: 5,
+        sourceQuote: 'Enterprise production Apache Kafka experience',
       };
       const resProd = evaluateSingleCompetency(reqProd, profile);
       expect(resProd.status).toBe('PARTIALLY_SATISFIED');
@@ -788,6 +790,7 @@ describe('HireFlow ATS Resume Roaster — Phase 06 Competency Matching & Semanti
         category: 'data_orchestration',
         required: 'must',
         weight: 5,
+        sourceQuote: 'Production Apache Kafka streaming experience',
       };
       const kafkaMatch = evaluateSingleCompetency(prodKafkaReq, profile);
       expect(kafkaMatch.status).toBe('PARTIALLY_SATISFIED');

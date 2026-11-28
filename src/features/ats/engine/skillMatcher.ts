@@ -646,7 +646,11 @@ function deriveProvenanceAndAttribution(
   const bestRecord =
     matched.find(e => e.sourceType === 'PROFESSIONAL_EXPERIENCE') ||
     matched.find(e => e.sourceType === 'INTERNSHIP') ||
+    matched.find(e => e.sourceType === 'CLIENT_PROJECT') ||
+    matched.find(e => e.sourceType === 'OPEN_SOURCE') ||
     matched.find(e => e.sourceType === 'PERSONAL_PROJECT') ||
+    matched.find(e => e.sourceType === 'HACKATHON') ||
+    matched.find(e => e.sourceType === 'ACADEMIC_PROJECT') ||
     matched[0];
 
   if (bestRecord) {

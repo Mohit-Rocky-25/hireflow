@@ -262,7 +262,7 @@ const COST_NEGATIVE_WHEN_UP_UNITS = new Set([
 ]);
 
 const COST_NOUN_REGEX =
-  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crashes?|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?))\b/i;
+  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crashes?|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
 
 const GAIN_NOUN_REGEX =
   /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau)\b/i;
@@ -1099,6 +1099,107 @@ export function extractMetricsFromText(
       uncertaintyNotes: isUpperBoundedOnly
         ? ['Upper-bounded expression ("up to") without stated average or baseline.']
         : ['Baseline value omitted; relative % vs absolute delta taken verbatim from source.'],
+      claimSupport: context?.isNegated ? 'NEGATED' : polarity === 'AMBIGUOUS' ? 'PARTIAL' : 'SUPPORTED',
+    };
+    record.deduplicationKey = buildDeduplicationKey(record);
+    results.push(record);
+  }
+
+  // ------------------------------------------------------------------
+  // PATTERN 2B: Noun-Phrase Percentage Delta ("30% reduction in reporting preparation time",
+  // "25% reduction in turnaround time", "15% increase in error rate")
+  // ------------------------------------------------------------------
+  const NOUN_DELTA_REGEX = new RegExp(
+    `\\b(${NUMBER_PATTERN})\\s*(%|percent)\\s+(reduction|decrease|drop|cut|savings?|improvement|gain|increase|rise|growth|spike|jump)\\s+(?:in|of)\\s+([a-zA-Z0-9_-]+(?:\\s+[a-zA-Z0-9_-]+){0,4})`,
+    'gi'
+  );
+  let ndm: RegExpExecArray | null;
+  while ((ndm = NOUN_DELTA_REGEX.exec(text)) !== null) {
+    const matchStart = ndm.index;
+    const matchEnd = matchStart + ndm[0].length;
+    if (overlapsRange(matchStart, matchEnd, excludedSpans) || overlapsRange(matchStart, matchEnd, occupiedSpans)) {
+      continue;
+    }
+
+    const numVal = parseNumericToken(ndm[1]);
+    if (numVal === undefined) continue;
+
+    const changeNoun = ndm[3].toLowerCase();
+    const isNounDecrease = /^(?:reduction|decrease|drop|cut)$/.test(changeNoun);
+    const isNounPositive = /^(?:savings?|improvement|gain)$/.test(changeNoun);
+    const isNounWorsen = /^(?:spike)$/.test(changeNoun);
+    const isNounIncrease = /^(?:increase|rise|growth|jump)$/.test(changeNoun);
+
+    const windowText = text.slice(Math.max(0, matchStart - 25), Math.min(text.length, matchEnd + 25));
+    const { isCost, isGain } = classifyDomainDirection(ndm[0], windowText, '%');
+
+    let polarity: MetricPolarity = 'AMBIGUOUS';
+    if (isNounWorsen) {
+      polarity = 'NEGATIVE';
+    } else if (isNounPositive) {
+      polarity = 'POSITIVE';
+    } else if (isNounDecrease) {
+      if (isGain) {
+        polarity = 'NEGATIVE';
+      } else if (isCost) {
+        polarity = 'POSITIVE';
+      } else {
+        polarity = 'AMBIGUOUS';
+      }
+    } else if (isNounIncrease) {
+      if (isCost) {
+        polarity = 'NEGATIVE';
+      } else if (isGain) {
+        polarity = 'POSITIVE';
+      } else {
+        polarity = 'AMBIGUOUS';
+      }
+    }
+
+    const claimed = claimSpan(matchStart, matchEnd);
+    if (!claimed) continue;
+    const [cStart, cEnd] = claimed;
+
+    const exactQuote = text.slice(cStart, cEnd);
+    const tfInfo = detectTimeframe(exactQuote).timeframe !== 'unspecified' ? detectTimeframe(exactQuote) : detectTimeframe(windowText);
+    const percentile = detectPercentile(windowText);
+    const { primary, all } = classifyCategories(windowText, '%', true, percentile);
+    const { docStart, docEnd } = localizeOffsetInResume(exactQuote, text, context?.resumeText, context?.searchHintStart);
+
+    const record: MetricEvidence = {
+      id: makeId(),
+      sourceQuote: exactQuote,
+      sourceStart: cStart,
+      sourceEnd: cEnd,
+      documentStart: docStart,
+      documentEnd: docEnd,
+      bulletQuote: text,
+      entryId: context?.entryId,
+      sectionType: context?.sectionType,
+      metricCategory: primary,
+      metricCategories: all,
+      value: numVal,
+      unit: '%',
+      rawUnit: ndm[2],
+      timeframe: tfInfo.timeframe,
+      rawTimeframe: tfInfo.rawTimeframe,
+      changeType: 'PERCENTAGE_CHANGE',
+      isDeltaOnly: true,
+      isDerivedMathValid: false,
+      percentile,
+      polarity,
+      attribution,
+      attributionEvidence,
+      context: {
+        achievement: exactQuote,
+        responsibility: text,
+        roleOrProject: context?.roleOrProject,
+        matchedSkills: context?.matchedSkills,
+      },
+      sourceType,
+      environmentMaturity,
+      extractionConfidence: polarity === 'AMBIGUOUS' ? 0.65 : 0.9,
+      uncertaintyNotes: ['Baseline value omitted; relative % delta taken verbatim from source.'],
       claimSupport: context?.isNegated ? 'NEGATED' : polarity === 'AMBIGUOUS' ? 'PARTIAL' : 'SUPPORTED',
     };
     record.deduplicationKey = buildDeduplicationKey(record);

@@ -2,10 +2,10 @@
   "ats_single_backend": {
     "success": true,
     "result": {
-      "score": 60,
+      "score": 63,
       "band": "Needs work",
       "confidence": "High",
-      "headline": "High Risk ATS Profile (1/10 must-haves met) · Missing core job requirements",
+      "headline": "High Risk ATS Profile (2/10 must-haves met) · Missing core job requirements",
       "candidateName": "ADITYA SHARMA",
       "employerName": "the Role",
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -2907,16 +2907,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -2935,16 +2932,14 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions.",
+              "Includes verifiable quantitative impact metrics."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -2963,16 +2958,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -2991,16 +2983,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -3019,16 +3008,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -3755,16 +3741,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -3785,16 +3768,14 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions.",
+                "Includes verifiable quantitative impact metrics."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -3815,16 +3796,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -3872,16 +3850,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -3902,16 +3877,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -4394,9 +4366,9 @@
         ],
         "metrics": {
           "totalCandidates": 28,
-          "exactValidCount": 23,
+          "exactValidCount": 28,
           "contextualValidCount": 0,
-          "partiallySupportedCount": 5,
+          "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
           "wrongSourceCount": 0,
           "wrongSectionCount": 0,
@@ -4553,7 +4525,7 @@
         {
           "requirementId": "docker",
           "canonical": "Docker",
-          "status": "PARTIALLY_SATISFIED",
+          "status": "SATISFIED",
           "matchMethod": "EXACT",
           "evidenceIds": [
             "ev_6"
@@ -4567,11 +4539,9 @@
           "evidenceContexts": [
             "PERSONAL_PROJECT::PROTOTYPE"
           ],
-          "limitations": [
-            "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-          ],
-          "explanation": "Demonstrated in personal project prototype (Containerized deployment using Docker an...). Does not establish enterprise production operations.",
-          "confidence": 0.75
+          "limitations": [],
+          "explanation": "Demonstrated through personal prototype implementation.",
+          "confidence": 0.85
         },
         {
           "requirementId": "git",
@@ -4664,10 +4634,10 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band with 1/10 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band with 2/10 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 13.5,
-        "evidenceDepth": 8.8,
+        "mustHaveCoverage": 15,
+        "evidenceDepth": 10.9,
         "impactMetrics": 9.7,
         "projectsAndOss": 15,
         "seniorityFit": 0,
@@ -5141,16 +5111,16 @@
               "candidateContribution": "FAMILIARITY_ONLY"
             }
           ],
-          "proficiency": 2,
-          "status": "weak",
-          "evidenceScore": 0.65,
+          "proficiency": 3,
+          "status": "verified",
+          "evidenceScore": 0.85,
           "satisfiedBySkillId": "docker",
           "satisfiedByCanonical": "Docker",
           "bm25Score": 0.38,
           "matchResult": {
             "requirementId": "docker",
             "canonical": "Docker",
-            "status": "PARTIALLY_SATISFIED",
+            "status": "SATISFIED",
             "matchMethod": "EXACT",
             "evidenceIds": [
               "ev_6"
@@ -5164,11 +5134,9 @@
             "evidenceContexts": [
               "PERSONAL_PROJECT::PROTOTYPE"
             ],
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
-            "explanation": "Demonstrated in personal project prototype (Containerized deployment using Docker an...). Does not establish enterprise production operations.",
-            "confidence": 0.75
+            "limitations": [],
+            "explanation": "Demonstrated through personal prototype implementation.",
+            "confidence": 0.85
           },
           "isSubstituteMatch": false,
           "validatedCitations": [
@@ -5188,21 +5156,18 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
-          "claimSupport": "PARTIALLY_SUPPORTED",
-          "citationValidity": "PARTIALLY_SUPPORTED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
           "provenance": "PERSONAL_PROJECT",
           "attribution": "DIRECT_IMPLEMENTATION"
         },
@@ -5480,8 +5445,8 @@
           "attribution": "FAMILIARITY_ONLY"
         }
       ],
-      "mustHavesMet": "1/10",
-      "mustHavesMetRatio": 0.1,
+      "mustHavesMet": "2/10",
+      "mustHavesMetRatio": 0.2,
       "missingKeywordsCount": 2,
       "bestFitTier": "Top Product",
       "seniorityFit": {
@@ -5752,19 +5717,6 @@
             "linkedLedgerFactor": "mustHaveCoverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "dsa"
-          },
-          {
-            "id": "fnd_e4cfaeac381d",
-            "type": "skill_gap",
-            "confidence": "verified",
-            "title": "Claimed Without Evidence: Docker",
-            "explanation": "Skill \"Docker\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
-            "linkedEvidenceIds": [
-              "Containerized deploy",
-              "Databases & Tools: P"
-            ],
-            "ruleOrSkillId": "docker"
           },
           {
             "id": "fnd_f261deff08ef",
@@ -6506,9 +6458,9 @@
             "category": "cloud_devops",
             "importance": "must",
             "groupId": null,
-            "status": "claimed",
-            "proficiency": 2,
-            "label": "Claimed Only (List)",
+            "status": "verified",
+            "proficiency": 3,
+            "label": "Verified in Experience",
             "evidence": [
               {
                 "skillId": "docker",
@@ -6623,21 +6575,21 @@
             {
               "factor": "mustHaveCoverage",
               "factorLabel": "Core Competency Coverage",
-              "earned": 13.5,
+              "earned": 15,
               "max": 30,
               "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
               "inputs": {
-                "count": 13.5
+                "count": 15
               }
             },
             {
               "factor": "evidenceDepth",
               "factorLabel": "Depth of Evidence",
-              "earned": 8.8,
+              "earned": 10.9,
               "max": 25,
               "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 25",
               "inputs": {
-                "count": 8.8
+                "count": 10.9
               }
             },
             {
@@ -6691,12 +6643,12 @@
               }
             }
           ],
-          "totalEarned": 59.5,
+          "totalEarned": 63.1,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 59.5,
+          "preClampScore": 63.1,
           "wasClamped": false,
-          "roundedScore": 60
+          "roundedScore": 63
         },
         "penalties": [],
         "fixes": [
@@ -6874,54 +6826,11 @@
         ],
         "learningPath": [
           {
-            "skillId": "docker",
-            "canonicalName": "Docker",
-            "category": "cloud_devops",
-            "stage": "foundation",
-            "priority": 1,
-            "whyItMatters": "Container isolation guarantees reproducible development and reliable production deployments.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Understand container lifecycle, multi-stage Dockerfiles, image layer caching, and bridge networking."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Containerize a multi-tier web service using Docker Compose with isolated backend and database networks."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds."
-              }
-            ],
-            "miniProject": {
-              "title": "Docker Verification Project",
-              "acceptanceCriteria": [
-                "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
-                "Public container image published on Docker Hub or GitHub Packages.",
-                "Documented local orchestration instructions in project README."
-              ]
-            },
-            "exampleBullet": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds. [e.g. for project \"Distributed KV Store\": Integrated Docker to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
-              "Public container image published on Docker Hub or GitHub Packages.",
-              "Documented local orchestration instructions in project README."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Docker"
-            ]
-          },
-          {
             "skillId": "dsa",
             "canonicalName": "DSA",
             "category": "backend",
             "stage": "foundation",
-            "priority": 2,
+            "priority": 1,
             "whyItMatters": "Proficiency in DSA validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -6964,7 +6873,7 @@
             "canonicalName": "Linux",
             "category": "cloud_devops",
             "stage": "foundation",
-            "priority": 3,
+            "priority": 2,
             "whyItMatters": "Proficiency in Linux validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -7007,7 +6916,7 @@
             "canonicalName": "Java",
             "category": "languages",
             "stage": "foundation",
-            "priority": 4,
+            "priority": 3,
             "whyItMatters": "Proficiency in Java validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -7050,7 +6959,7 @@
             "canonicalName": "C++",
             "category": "languages",
             "stage": "foundation",
-            "priority": 5,
+            "priority": 4,
             "whyItMatters": "Proficiency in C++ validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -7093,7 +7002,7 @@
             "canonicalName": "Git",
             "category": "core_engineering",
             "stage": "foundation",
-            "priority": 6,
+            "priority": 5,
             "whyItMatters": "Proficiency in Git validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -7136,7 +7045,7 @@
             "canonicalName": "Microservices Architecture",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 7,
+            "priority": 6,
             "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
             "steps": [
               {
@@ -7179,7 +7088,7 @@
             "canonicalName": "Linux Administration",
             "category": "cloud_devops",
             "stage": "core role skills",
-            "priority": 8,
+            "priority": 7,
             "whyItMatters": "Proficiency in Linux Administration validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -7222,7 +7131,7 @@
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 9,
+            "priority": 8,
             "whyItMatters": "Distributed in-memory caching protects relational databases from high-throughput read spikes.",
             "steps": [
               {
@@ -7263,8 +7172,8 @@
         ],
         "verdict": {
           "band": "Needs work",
-          "headline": "High Risk ATS Profile (1/10 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band."
+          "headline": "High Risk ATS Profile (2/10 must-haves met) · Missing core job requirements",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -7331,20 +7240,20 @@
         }
       },
       "quickRoast": {
-        "finalScore": 60,
-        "oneLineVerdict": "Needs work (60%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/10 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 63,
+        "oneLineVerdict": "Needs work (63%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/10 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated PostgreSQL",
             "evidenceQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring."
           },
           {
-            "title": "Quantified scale impact (15,000 requests/minute)",
-            "evidenceQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka."
+            "title": "Demonstrated Docker",
+            "evidenceQuote": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions."
           },
           {
-            "title": "Quantified latency impact (sub-15ms latency)",
-            "evidenceQuote": "Benchmarked cluster throughput reaching 42,000 write ops/sec across 5 distributed node replicas with sub-15ms latency."
+            "title": "Quantified scale impact (15,000 requests/minute)",
+            "evidenceQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka."
           }
         ],
         "gaps": [
@@ -7383,17 +7292,18 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 60
+            "score": 63
           }
         ],
         "strongestEvidence": [
-          "PostgreSQL"
+          "PostgreSQL",
+          "Docker"
         ],
         "partialCompetencies": [
           "Redis",
           "C++",
           "Java",
-          "Docker"
+          "Git"
         ],
         "missingCompetencies": [
           "Microservices Architecture",
@@ -7438,7 +7348,6 @@
           "Redis",
           "C++",
           "Java",
-          "Docker",
           "Git",
           "Linux",
           "Linux Administration"
@@ -7447,50 +7356,11 @@
       "learningPath": {
         "items": [
           {
-            "skillId": "docker",
-            "canonical": "Docker",
-            "category": "cloud_devops",
-            "stage": "Foundation",
-            "stageOrder": 1,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "Container isolation guarantees reproducible development and reliable production deployments.",
-            "orderRationale": "Foundational competency unlocking subsequent skills (microservices).",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [
-              "microservices"
-            ],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Understand container lifecycle, multi-stage Dockerfiles, image layer caching, and bridge networking."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Containerize a multi-tier web service using Docker Compose with isolated backend and database networks."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds."
-              }
-            ],
-            "exampleBullet": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds. [e.g. for project \"Distributed KV Store\": Integrated Docker to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
-              "Public container image published on Docker Hub or GitHub Packages.",
-              "Documented local orchestration instructions in project README."
-            ]
-          },
-          {
             "skillId": "dsa",
             "canonical": "DSA",
             "category": "backend",
             "stage": "Foundation",
-            "stageOrder": 2,
+            "stageOrder": 1,
             "required": "must",
             "status": "missing",
             "weight": 5,
@@ -7527,7 +7397,7 @@
             "canonical": "Linux",
             "category": "cloud_devops",
             "stage": "Foundation",
-            "stageOrder": 3,
+            "stageOrder": 2,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -7564,7 +7434,7 @@
             "canonical": "Java",
             "category": "languages",
             "stage": "Foundation",
-            "stageOrder": 4,
+            "stageOrder": 3,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -7601,7 +7471,7 @@
             "canonical": "C++",
             "category": "languages",
             "stage": "Foundation",
-            "stageOrder": 5,
+            "stageOrder": 4,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -7638,7 +7508,7 @@
             "canonical": "Git",
             "category": "core_engineering",
             "stage": "Foundation",
-            "stageOrder": 6,
+            "stageOrder": 5,
             "required": "must",
             "status": "weak",
             "weight": 3,
@@ -7675,7 +7545,7 @@
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 6,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -7715,7 +7585,7 @@
             "canonical": "Linux Administration",
             "category": "cloud_devops",
             "stage": "Core Role Skills",
-            "stageOrder": 8,
+            "stageOrder": 7,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -7752,7 +7622,7 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 8,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -7788,50 +7658,11 @@
         "byStage": {
           "foundation": [
             {
-              "skillId": "docker",
-              "canonical": "Docker",
-              "category": "cloud_devops",
-              "stage": "Foundation",
-              "stageOrder": 1,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "Container isolation guarantees reproducible development and reliable production deployments.",
-              "orderRationale": "Foundational competency unlocking subsequent skills (microservices).",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [
-                "microservices"
-              ],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Master Architectural Concepts",
-                  "action": "Understand container lifecycle, multi-stage Dockerfiles, image layer caching, and bridge networking."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Construct Verifiable Proof Project",
-                  "action": "Containerize a multi-tier web service using Docker Compose with isolated backend and database networks."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Document Measurable Resume Bullet",
-                  "action": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds."
-                }
-              ],
-              "exampleBullet": "Quantify containerized services orchestrated and image size reduction achieved through multi-stage builds. [e.g. for project \"Distributed KV Store\": Integrated Docker to process [N] requests with [X%] latency reduction].",
-              "evidenceOfDone": [
-                "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
-                "Public container image published on Docker Hub or GitHub Packages.",
-                "Documented local orchestration instructions in project README."
-              ]
-            },
-            {
               "skillId": "dsa",
               "canonical": "DSA",
               "category": "backend",
               "stage": "Foundation",
-              "stageOrder": 2,
+              "stageOrder": 1,
               "required": "must",
               "status": "missing",
               "weight": 5,
@@ -7868,7 +7699,7 @@
               "canonical": "Linux",
               "category": "cloud_devops",
               "stage": "Foundation",
-              "stageOrder": 3,
+              "stageOrder": 2,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -7905,7 +7736,7 @@
               "canonical": "Java",
               "category": "languages",
               "stage": "Foundation",
-              "stageOrder": 4,
+              "stageOrder": 3,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -7942,7 +7773,7 @@
               "canonical": "C++",
               "category": "languages",
               "stage": "Foundation",
-              "stageOrder": 5,
+              "stageOrder": 4,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -7979,7 +7810,7 @@
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 6,
+              "stageOrder": 5,
               "required": "must",
               "status": "weak",
               "weight": 3,
@@ -8018,7 +7849,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -8058,7 +7889,7 @@
               "canonical": "Linux Administration",
               "category": "cloud_devops",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 7,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -8095,7 +7926,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -8130,8 +7961,8 @@
           ],
           "differentiators": []
         },
-        "totalSkillsToAcquire": 9,
-        "mustHaveCount": 9,
+        "totalSkillsToAcquire": 8,
+        "mustHaveCount": 8,
         "niceToHaveCount": 0,
         "rewrites": [
           {
@@ -8302,14 +8133,14 @@
             "applicable": true,
             "rawInputs": {
               "mustTotalCount": 10,
-              "mustMetCount": 1,
-              "mustPartialCount": 7,
-              "earnedCreditSum": 4.5
+              "mustMetCount": 2,
+              "mustPartialCount": 6,
+              "earnedCreditSum": 5
             },
-            "rawScore": 45,
+            "rawScore": 50,
             "nominalWeight": 30,
             "effectiveWeight": 0.3,
-            "contribution": 13.5,
+            "contribution": 15,
             "subScores": [],
             "flags": []
           },
@@ -8318,13 +8149,13 @@
             "label": "Evidence & Implementation Depth",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 1,
-              "weakCount": 7
+              "verifiedCount": 2,
+              "weakCount": 6
             },
-            "rawScore": 35.1,
+            "rawScore": 43.6,
             "nominalWeight": 20,
             "effectiveWeight": 0.25,
-            "contribution": 8.8,
+            "contribution": 10.9,
             "subScores": [],
             "flags": []
           },
@@ -8404,7 +8235,7 @@
             "applicable": true,
             "rawInputs": {
               "tier": "top_product",
-              "mustMetRatio": 0.1
+              "mustMetRatio": 0.2
             },
             "rawScore": 50,
             "nominalWeight": 5,
@@ -8415,16 +8246,16 @@
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 59.5,
+        "rawSubtotal": 63.1,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 59.5,
+        "preClampScore": 63.1,
         "wasClamped": false,
-        "composite": 60,
-        "compositeDisplay": 60,
+        "composite": 63,
+        "compositeDisplay": 63,
         "band": {
-          "low": 58,
-          "high": 62,
+          "low": 61,
+          "high": 65,
           "width": 4,
           "label": "Stable"
         },
@@ -8433,8 +8264,8 @@
         "advisories": []
       },
       "bandDetails": {
-        "low": 58,
-        "high": 62,
+        "low": 61,
+        "high": 65,
         "width": 4,
         "label": "Stable"
       },
@@ -8751,10 +8582,10 @@
   "ats_single_frontend": {
     "success": true,
     "result": {
-      "score": 45,
+      "score": 50,
       "band": "Needs work",
       "confidence": "High",
-      "headline": "High Risk ATS Profile (0/14 must-haves met) · Missing core job requirements",
+      "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
       "candidateName": "ADITYA SHARMA",
       "employerName": "the Role",
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -11750,16 +11581,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -11778,16 +11606,14 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions.",
+              "Includes verifiable quantitative impact metrics."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -11806,16 +11632,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -11834,16 +11657,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -11862,16 +11682,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -12598,16 +12415,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -12628,16 +12442,14 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions.",
+                "Includes verifiable quantitative impact metrics."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -12658,16 +12470,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -12715,16 +12524,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -12745,16 +12551,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -13243,14 +13046,6 @@
             "reason": "Required skill \"Zustand\" has no validated supporting citations in the source document."
           },
           {
-            "competencyId": "web_performance",
-            "reason": "Required skill \"Web Performance Optimization\" has no validated supporting citations in the source document."
-          },
-          {
-            "competencyId": "web_vitals",
-            "reason": "Required skill \"Web Vitals\" has no validated supporting citations in the source document."
-          },
-          {
             "competencyId": "javascript",
             "reason": "Required skill \"JavaScript\" has no validated supporting citations in the source document."
           },
@@ -13269,9 +13064,9 @@
         ],
         "metrics": {
           "totalCandidates": 28,
-          "exactValidCount": 23,
+          "exactValidCount": 28,
           "contextualValidCount": 0,
-          "partiallySupportedCount": 5,
+          "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
           "wrongSourceCount": 0,
           "wrongSectionCount": 0,
@@ -13282,7 +13077,7 @@
           "ambiguousCount": 0,
           "unresolvedCount": 0,
           "duplicateCount": 0,
-          "claimsWithoutCitationCount": 10,
+          "claimsWithoutCitationCount": 8,
           "citationAccuracyPct": 100,
           "claimSupportAccuracyPct": 28.6
         }
@@ -13479,7 +13274,7 @@
         {
           "requirementId": "web_performance",
           "canonical": "Web Performance Optimization",
-          "status": "PARTIALLY_SATISFIED",
+          "status": "SATISFIED",
           "matchMethod": "SEMANTIC",
           "evidenceIds": [
             "ev_9"
@@ -13494,16 +13289,14 @@
           "evidenceContexts": [
             "PERSONAL_PROJECT::PROTOTYPE"
           ],
-          "limitations": [
-            "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-          ],
-          "explanation": "Demonstrated in personal project prototype (Automated client-side performance audits...). Does not establish enterprise production operations.",
-          "confidence": 0.75
+          "limitations": [],
+          "explanation": "Demonstrated through personal prototype implementation.",
+          "confidence": 0.85
         },
         {
           "requirementId": "web_vitals",
           "canonical": "Web Vitals",
-          "status": "PARTIALLY_SATISFIED",
+          "status": "SATISFIED",
           "matchMethod": "SEMANTIC",
           "evidenceIds": [
             "ev_9"
@@ -13518,11 +13311,9 @@
           "evidenceContexts": [
             "PERSONAL_PROJECT::PROTOTYPE"
           ],
-          "limitations": [
-            "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-          ],
-          "explanation": "Demonstrated in personal project prototype (Automated client-side performance audits...). Does not establish enterprise production operations.",
-          "confidence": 0.75
+          "limitations": [],
+          "explanation": "Demonstrated through personal prototype implementation.",
+          "confidence": 0.85
         },
         {
           "requirementId": "javascript",
@@ -13650,10 +13441,10 @@
           ]
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band with 0/14 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 50% fit score in the Needs work band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 7.5,
-        "evidenceDepth": 3,
+        "mustHaveCoverage": 9.6,
+        "evidenceDepth": 5.5,
         "impactMetrics": 9.6,
         "projectsAndOss": 10,
         "seniorityFit": 2.5,
@@ -14253,16 +14044,16 @@
               "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ],
-          "proficiency": 2,
-          "status": "weak",
-          "evidenceScore": 0.65,
+          "proficiency": 3,
+          "status": "verified",
+          "evidenceScore": 0.85,
           "satisfiedBySkillId": "web_performance",
           "satisfiedByCanonical": "Web Performance Optimization",
           "bm25Score": 0.11,
           "matchResult": {
             "requirementId": "web_performance",
             "canonical": "Web Performance Optimization",
-            "status": "PARTIALLY_SATISFIED",
+            "status": "SATISFIED",
             "matchMethod": "SEMANTIC",
             "evidenceIds": [
               "ev_9"
@@ -14277,11 +14068,9 @@
             "evidenceContexts": [
               "PERSONAL_PROJECT::PROTOTYPE"
             ],
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
-            "explanation": "Demonstrated in personal project prototype (Automated client-side performance audits...). Does not establish enterprise production operations.",
-            "confidence": 0.75
+            "limitations": [],
+            "explanation": "Demonstrated through personal prototype implementation.",
+            "confidence": 0.85
           },
           "isSubstituteMatch": false,
           "validatedCitations": [
@@ -14301,21 +14090,18 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
-          "claimSupport": "PARTIALLY_SUPPORTED",
-          "citationValidity": "PARTIALLY_SUPPORTED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
           "provenance": "PERSONAL_PROJECT",
           "attribution": "DIRECT_IMPLEMENTATION"
         },
@@ -14339,16 +14125,16 @@
               "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ],
-          "proficiency": 2,
-          "status": "weak",
-          "evidenceScore": 0.65,
+          "proficiency": 3,
+          "status": "verified",
+          "evidenceScore": 0.85,
           "satisfiedBySkillId": "web_vitals",
           "satisfiedByCanonical": "Web Vitals",
           "bm25Score": 0,
           "matchResult": {
             "requirementId": "web_vitals",
             "canonical": "Web Vitals",
-            "status": "PARTIALLY_SATISFIED",
+            "status": "SATISFIED",
             "matchMethod": "SEMANTIC",
             "evidenceIds": [
               "ev_9"
@@ -14363,11 +14149,9 @@
             "evidenceContexts": [
               "PERSONAL_PROJECT::PROTOTYPE"
             ],
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
-            "explanation": "Demonstrated in personal project prototype (Automated client-side performance audits...). Does not establish enterprise production operations.",
-            "confidence": 0.75
+            "limitations": [],
+            "explanation": "Demonstrated through personal prototype implementation.",
+            "confidence": 0.85
           },
           "isSubstituteMatch": false,
           "validatedCitations": [
@@ -14387,21 +14171,18 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
-          "claimSupport": "PARTIALLY_SUPPORTED",
-          "citationValidity": "PARTIALLY_SUPPORTED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
           "provenance": "PERSONAL_PROJECT",
           "attribution": "DIRECT_IMPLEMENTATION"
         },
@@ -14704,8 +14485,8 @@
           "validatedCitations": []
         }
       ],
-      "mustHavesMet": "0/14",
-      "mustHavesMetRatio": 0,
+      "mustHavesMet": "2/14",
+      "mustHavesMetRatio": 0.14285714285714285,
       "missingKeywordsCount": 7,
       "bestFitTier": "Top Product",
       "seniorityFit": {
@@ -15012,30 +14793,6 @@
             "linkedLedgerFactor": "mustHaveCoverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "zustand"
-          },
-          {
-            "id": "fnd_2e91cdd2a8a1",
-            "type": "skill_gap",
-            "confidence": "verified",
-            "title": "Claimed Without Evidence: Web Performance Optimization",
-            "explanation": "Skill \"Web Performance Optimization\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
-            "linkedEvidenceIds": [
-              "Automated client-sid"
-            ],
-            "ruleOrSkillId": "web_performance"
-          },
-          {
-            "id": "fnd_ca317742be9f",
-            "type": "skill_gap",
-            "confidence": "verified",
-            "title": "Claimed Without Evidence: Web Vitals",
-            "explanation": "Skill \"Web Vitals\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
-            "linkedEvidenceIds": [
-              "Automated client-sid"
-            ],
-            "ruleOrSkillId": "web_vitals"
           },
           {
             "id": "fnd_a54e5ce6bcd4",
@@ -15895,9 +15652,9 @@
             "category": "frontend",
             "importance": "must",
             "groupId": null,
-            "status": "claimed",
-            "proficiency": 2,
-            "label": "Claimed Only (List)",
+            "status": "verified",
+            "proficiency": 3,
+            "label": "Verified in Experience",
             "evidence": [
               {
                 "skillId": "web_performance",
@@ -15921,9 +15678,9 @@
             "category": "frontend",
             "importance": "must",
             "groupId": null,
-            "status": "claimed",
-            "proficiency": 2,
-            "label": "Claimed Only (List)",
+            "status": "verified",
+            "proficiency": 3,
+            "label": "Verified in Experience",
             "evidence": [
               {
                 "skillId": "web_vitals",
@@ -16009,21 +15766,21 @@
             {
               "factor": "mustHaveCoverage",
               "factorLabel": "Core Competency Coverage",
-              "earned": 7.5,
+              "earned": 9.6,
               "max": 30,
               "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
               "inputs": {
-                "count": 7.5
+                "count": 9.6
               }
             },
             {
               "factor": "evidenceDepth",
               "factorLabel": "Depth of Evidence",
-              "earned": 3,
+              "earned": 5.5,
               "max": 20,
               "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 20",
               "inputs": {
-                "count": 3
+                "count": 5.5
               }
             },
             {
@@ -16077,12 +15834,12 @@
               }
             }
           ],
-          "totalEarned": 45.1,
+          "totalEarned": 49.7,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 45.1,
+          "preClampScore": 49.7,
           "wasClamped": false,
-          "roundedScore": 45
+          "roundedScore": 50
         },
         "penalties": [],
         "fixes": [
@@ -16733,97 +16490,11 @@
             ]
           },
           {
-            "skillId": "web_performance",
-            "canonicalName": "Web Performance Optimization",
-            "category": "frontend",
-            "stage": "core role skills",
-            "priority": 12,
-            "whyItMatters": "Proficiency in Web Performance Optimization validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Study core Web Performance Optimization architectural patterns, official API documentation, and industry best practices."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Build a functional proof module integrating Web Performance Optimization into a clean, testable application workflow."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements."
-              }
-            ],
-            "miniProject": {
-              "title": "Web Performance Optimization Verification Project",
-              "acceptanceCriteria": [
-                "Version-controlled repository demonstrating idiomatic Web Performance Optimization implementation.",
-                "Documented architecture design and setup instructions in the project repository.",
-                "Automated validation suite verifying correct runtime execution."
-              ]
-            },
-            "exampleBullet": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Performance Optimization to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "Version-controlled repository demonstrating idiomatic Web Performance Optimization implementation.",
-              "Documented architecture design and setup instructions in the project repository.",
-              "Automated validation suite verifying correct runtime execution."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Web Performance Optimization"
-            ]
-          },
-          {
-            "skillId": "web_vitals",
-            "canonicalName": "Web Vitals",
-            "category": "frontend",
-            "stage": "core role skills",
-            "priority": 13,
-            "whyItMatters": "Proficiency in Web Vitals validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Study core Web Vitals architectural patterns, official API documentation, and industry best practices."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Build a functional proof module integrating Web Vitals into a clean, testable application workflow."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Add an impact bullet highlighting Web Vitals implementation and system improvements."
-              }
-            ],
-            "miniProject": {
-              "title": "Web Vitals Verification Project",
-              "acceptanceCriteria": [
-                "Version-controlled repository demonstrating idiomatic Web Vitals implementation.",
-                "Documented architecture design and setup instructions in the project repository.",
-                "Automated validation suite verifying correct runtime execution."
-              ]
-            },
-            "exampleBullet": "Add an impact bullet highlighting Web Vitals implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Vitals to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "Version-controlled repository demonstrating idiomatic Web Vitals implementation.",
-              "Documented architecture design and setup instructions in the project repository.",
-              "Automated validation suite verifying correct runtime execution."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Web Vitals"
-            ]
-          },
-          {
             "skillId": "zustand",
             "canonicalName": "Zustand",
             "category": "frontend",
             "stage": "core role skills",
-            "priority": 14,
+            "priority": 12,
             "whyItMatters": "Proficiency in Zustand validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
             "steps": [
               {
@@ -16864,8 +16535,8 @@
         ],
         "verdict": {
           "band": "Needs work",
-          "headline": "High Risk ATS Profile (0/14 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band."
+          "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 50% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -16932,20 +16603,20 @@
         }
       },
       "quickRoast": {
-        "finalScore": 45,
-        "oneLineVerdict": "Needs work match (45%, 0/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (9m shortfall).",
+        "finalScore": 50,
+        "oneLineVerdict": "Needs work match (50%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (9m shortfall).",
         "strengths": [
+          {
+            "title": "Demonstrated Web Performance Optimization",
+            "evidenceQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry."
+          },
+          {
+            "title": "Demonstrated Web Vitals",
+            "evidenceQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry."
+          },
           {
             "title": "Quantified scale impact (15,000 requests/minute)",
             "evidenceQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka."
-          },
-          {
-            "title": "Quantified outcome impact (Reduced PostgreSQL query latency by 38%)",
-            "evidenceQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring."
-          },
-          {
-            "title": "Quantified latency impact (sub-15ms latency)",
-            "evidenceQuote": "Benchmarked cluster throughput reaching 42,000 write ops/sec across 5 distributed node replicas with sub-15ms latency."
           }
         ],
         "gaps": [
@@ -16984,10 +16655,13 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 45
+            "score": 50
           }
         ],
-        "strongestEvidence": [],
+        "strongestEvidence": [
+          "Web Performance Optimization",
+          "Web Vitals"
+        ],
         "partialCompetencies": [
           "React",
           "TypeScript",
@@ -17039,8 +16713,6 @@
           "TypeScript",
           "CSS3",
           "Tailwind CSS",
-          "Web Performance Optimization",
-          "Web Vitals",
           "JavaScript"
         ]
       },
@@ -17465,85 +17137,11 @@
             ]
           },
           {
-            "skillId": "web_performance",
-            "canonical": "Web Performance Optimization",
-            "category": "frontend",
-            "stage": "Core Role Skills",
-            "stageOrder": 12,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "Proficiency in Web Performance Optimization validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-            "orderRationale": "Core requirement carrying 4/5 priority for target roles.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Study core Web Performance Optimization architectural patterns, official API documentation, and industry best practices."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Build a functional proof module integrating Web Performance Optimization into a clean, testable application workflow."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements."
-              }
-            ],
-            "exampleBullet": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Performance Optimization to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "Version-controlled repository demonstrating idiomatic Web Performance Optimization implementation.",
-              "Documented architecture design and setup instructions in the project repository.",
-              "Automated validation suite verifying correct runtime execution."
-            ]
-          },
-          {
-            "skillId": "web_vitals",
-            "canonical": "Web Vitals",
-            "category": "frontend",
-            "stage": "Core Role Skills",
-            "stageOrder": 13,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "Proficiency in Web Vitals validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-            "orderRationale": "Core requirement carrying 4/5 priority for target roles.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Master Architectural Concepts",
-                "action": "Study core Web Vitals architectural patterns, official API documentation, and industry best practices."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Construct Verifiable Proof Project",
-                "action": "Build a functional proof module integrating Web Vitals into a clean, testable application workflow."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Document Measurable Resume Bullet",
-                "action": "Add an impact bullet highlighting Web Vitals implementation and system improvements."
-              }
-            ],
-            "exampleBullet": "Add an impact bullet highlighting Web Vitals implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Vitals to process [N] requests with [X%] latency reduction].",
-            "evidenceOfDone": [
-              "Version-controlled repository demonstrating idiomatic Web Vitals implementation.",
-              "Documented architecture design and setup instructions in the project repository.",
-              "Automated validation suite verifying correct runtime execution."
-            ]
-          },
-          {
             "skillId": "zustand",
             "canonical": "Zustand",
             "category": "frontend",
             "stage": "Core Role Skills",
-            "stageOrder": 14,
+            "stageOrder": 12,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -17999,85 +17597,11 @@
               ]
             },
             {
-              "skillId": "web_performance",
-              "canonical": "Web Performance Optimization",
-              "category": "frontend",
-              "stage": "Core Role Skills",
-              "stageOrder": 12,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "Proficiency in Web Performance Optimization validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-              "orderRationale": "Core requirement carrying 4/5 priority for target roles.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Master Architectural Concepts",
-                  "action": "Study core Web Performance Optimization architectural patterns, official API documentation, and industry best practices."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Construct Verifiable Proof Project",
-                  "action": "Build a functional proof module integrating Web Performance Optimization into a clean, testable application workflow."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Document Measurable Resume Bullet",
-                  "action": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements."
-                }
-              ],
-              "exampleBullet": "Add an impact bullet highlighting Web Performance Optimization implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Performance Optimization to process [N] requests with [X%] latency reduction].",
-              "evidenceOfDone": [
-                "Version-controlled repository demonstrating idiomatic Web Performance Optimization implementation.",
-                "Documented architecture design and setup instructions in the project repository.",
-                "Automated validation suite verifying correct runtime execution."
-              ]
-            },
-            {
-              "skillId": "web_vitals",
-              "canonical": "Web Vitals",
-              "category": "frontend",
-              "stage": "Core Role Skills",
-              "stageOrder": 13,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "Proficiency in Web Vitals validates your technical depth for modern REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) engineering standards.",
-              "orderRationale": "Core requirement carrying 4/5 priority for target roles.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Master Architectural Concepts",
-                  "action": "Study core Web Vitals architectural patterns, official API documentation, and industry best practices."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Construct Verifiable Proof Project",
-                  "action": "Build a functional proof module integrating Web Vitals into a clean, testable application workflow."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Document Measurable Resume Bullet",
-                  "action": "Add an impact bullet highlighting Web Vitals implementation and system improvements."
-                }
-              ],
-              "exampleBullet": "Add an impact bullet highlighting Web Vitals implementation and system improvements. [e.g. for project \"Distributed KV Store\": Integrated Web Vitals to process [N] requests with [X%] latency reduction].",
-              "evidenceOfDone": [
-                "Version-controlled repository demonstrating idiomatic Web Vitals implementation.",
-                "Documented architecture design and setup instructions in the project repository.",
-                "Automated validation suite verifying correct runtime execution."
-              ]
-            },
-            {
               "skillId": "zustand",
               "canonical": "Zustand",
               "category": "frontend",
               "stage": "Core Role Skills",
-              "stageOrder": 14,
+              "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -18112,8 +17636,8 @@
           ],
           "differentiators": []
         },
-        "totalSkillsToAcquire": 14,
-        "mustHaveCount": 14,
+        "totalSkillsToAcquire": 12,
+        "mustHaveCount": 12,
         "niceToHaveCount": 0,
         "rewrites": [
           {
@@ -18312,14 +17836,14 @@
             "applicable": true,
             "rawInputs": {
               "mustTotalCount": 14,
-              "mustMetCount": 0,
-              "mustPartialCount": 7,
-              "earnedCreditSum": 3.5
+              "mustMetCount": 2,
+              "mustPartialCount": 5,
+              "earnedCreditSum": 4.5
             },
-            "rawScore": 25,
+            "rawScore": 32.1,
             "nominalWeight": 30,
             "effectiveWeight": 0.3,
-            "contribution": 7.5,
+            "contribution": 9.6,
             "subScores": [],
             "flags": []
           },
@@ -18328,13 +17852,13 @@
             "label": "Evidence & Implementation Depth",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 0,
-              "weakCount": 6
+              "verifiedCount": 2,
+              "weakCount": 4
             },
-            "rawScore": 15.2,
+            "rawScore": 27.7,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 3,
+            "contribution": 5.5,
             "subScores": [],
             "flags": []
           },
@@ -18415,7 +17939,7 @@
             "applicable": true,
             "rawInputs": {
               "tier": "top_product",
-              "mustMetRatio": 0
+              "mustMetRatio": 0.14
             },
             "rawScore": 50,
             "nominalWeight": 5,
@@ -18426,16 +17950,16 @@
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 45.1,
+        "rawSubtotal": 49.7,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 45.1,
+        "preClampScore": 49.7,
         "wasClamped": false,
-        "composite": 45,
-        "compositeDisplay": 45,
+        "composite": 50,
+        "compositeDisplay": 50,
         "band": {
-          "low": 43,
-          "high": 47,
+          "low": 48,
+          "high": 52,
           "width": 4,
           "label": "Stable"
         },
@@ -18444,8 +17968,8 @@
         "advisories": []
       },
       "bandDetails": {
-        "low": 43,
-        "high": 47,
+        "low": 48,
+        "high": 52,
         "width": 4,
         "label": "Stable"
       },
@@ -18762,7 +18286,7 @@
   "ats_stuffed_backend": {
     "success": true,
     "result": {
-      "score": 32,
+      "score": 34,
       "band": "Weak match",
       "confidence": "Medium",
       "confidenceReason": "Resume text is unusually brief (136 words). A full technical resume typically requires 300–800 words for comprehensive evaluation.",
@@ -19995,16 +19519,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -20023,16 +19544,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -20051,16 +19569,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -21864,16 +21379,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -21921,16 +21433,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -21978,16 +21487,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -23880,9 +23386,9 @@
         "unsupportedClaims": [],
         "metrics": {
           "totalCandidates": 69,
-          "exactValidCount": 66,
+          "exactValidCount": 69,
           "contextualValidCount": 0,
-          "partiallySupportedCount": 3,
+          "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
           "wrongSourceCount": 0,
           "wrongSectionCount": 0,
@@ -24780,12 +24286,12 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band with 0/10 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 34% fit score in the Weak match band with 0/10 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
         "mustHaveCoverage": 15,
         "evidenceDepth": 8.1,
         "impactMetrics": 0,
-        "projectsAndOss": 10.5,
+        "projectsAndOss": 12.8,
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 2.5,
@@ -27433,11 +26939,11 @@
             {
               "factor": "projectsAndArtifacts",
               "factorLabel": "Projects & Engineering Artifacts",
-              "earned": 10.5,
+              "earned": 12.8,
               "max": 15,
               "formula": "gradedProjectDepth(projects.length) * 15",
               "inputs": {
-                "count": 10.5
+                "count": 12.8
               }
             },
             {
@@ -27471,12 +26977,12 @@
               }
             }
           ],
-          "totalEarned": 46.1,
+          "totalEarned": 48.4,
           "totalBonuses": 0,
           "totalDeductions": 14,
-          "preClampScore": 32.1,
+          "preClampScore": 34.4,
           "wasClamped": false,
-          "roundedScore": 32
+          "roundedScore": 34
         },
         "penalties": [
           {
@@ -28024,7 +27530,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "High Risk ATS Profile (0/10 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 34% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -28105,8 +27611,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 32,
-        "oneLineVerdict": "Weak match (32%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/10 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 34,
+        "oneLineVerdict": "Weak match (34%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/10 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -28144,7 +27650,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 32
+            "score": 34
           }
         ],
         "strongestEvidence": [],
@@ -29161,10 +28667,10 @@
               "projectsCount": 1,
               "experienceCount": 0
             },
-            "rawScore": 70,
+            "rawScore": 85,
             "nominalWeight": 10,
             "effectiveWeight": 0.15,
-            "contribution": 10.5,
+            "contribution": 12.8,
             "subScores": [],
             "flags": []
           },
@@ -29239,16 +28745,16 @@
             "cause": "word_count_outlier"
           }
         ],
-        "rawSubtotal": 46.1,
+        "rawSubtotal": 48.4,
         "totalBonuses": 0,
         "totalDeductions": 14,
-        "preClampScore": 32.1,
+        "preClampScore": 34.4,
         "wasClamped": false,
-        "composite": 32,
-        "compositeDisplay": 32,
+        "composite": 34,
+        "compositeDisplay": 34,
         "band": {
-          "low": 28,
-          "high": 36,
+          "low": 30,
+          "high": 38,
           "width": 8,
           "label": "Moderate"
         },
@@ -29259,8 +28765,8 @@
         ]
       },
       "bandDetails": {
-        "low": 28,
-        "high": 36,
+        "low": 30,
+        "high": 38,
         "width": 8,
         "label": "Moderate"
       },
@@ -30443,16 +29949,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -30471,16 +29974,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -30499,16 +29999,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -30692,16 +30189,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -30749,16 +30243,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -30806,16 +30297,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             },
             {
@@ -30972,9 +30460,9 @@
         ],
         "metrics": {
           "totalCandidates": 9,
-          "exactValidCount": 6,
+          "exactValidCount": 9,
           "contextualValidCount": 0,
-          "partiallySupportedCount": 3,
+          "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
           "wrongSourceCount": 0,
           "wrongSectionCount": 0,
@@ -37299,16 +36787,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -37327,16 +36812,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -37355,16 +36837,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -37383,16 +36862,13 @@
             "environmentMaturity": "PROTOTYPE",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "PROJECT_FAMILIARITY",
-            "validationStatus": "PARTIALLY_SUPPORTED",
-            "claimSupport": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
-              "Verified in personal project prototype environment."
+              "Quotation directly validates implementation with engineering actions."
             ],
             "validationConfidence": 1,
-            "limitations": [
-              "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-            ],
             "version": "5.0.0"
           },
           {
@@ -37869,7 +37345,7 @@
             "environmentMaturity": "COURSEWORK_ENVIRONMENT",
             "candidateContribution": "FAMILIARITY_ONLY",
             "claimType": "ACADEMIC_KNOWLEDGE",
-            "validationStatus": "PARTIALLY_SUPPORTED",
+            "validationStatus": "VERIFIED_EXACT",
             "claimSupport": "PARTIALLY_SUPPORTED",
             "validationReasons": [
               "Quotation matches verbatim at exact character offsets.",
@@ -38066,16 +37542,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -38096,16 +37569,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -38126,16 +37596,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -38156,16 +37623,13 @@
               "environmentMaturity": "PROTOTYPE",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "PROJECT_FAMILIARITY",
-              "validationStatus": "PARTIALLY_SUPPORTED",
-              "claimSupport": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
-                "Verified in personal project prototype environment."
+                "Quotation directly validates implementation with engineering actions."
               ],
               "validationConfidence": 1,
-              "limitations": [
-                "Demonstrated in personal prototype; does not establish verified production enterprise operations."
-              ],
               "version": "5.0.0"
             }
           ],
@@ -38589,7 +38053,7 @@
               "environmentMaturity": "COURSEWORK_ENVIRONMENT",
               "candidateContribution": "FAMILIARITY_ONLY",
               "claimType": "ACADEMIC_KNOWLEDGE",
-              "validationStatus": "PARTIALLY_SUPPORTED",
+              "validationStatus": "VERIFIED_EXACT",
               "claimSupport": "PARTIALLY_SUPPORTED",
               "validationReasons": [
                 "Quotation matches verbatim at exact character offsets.",
@@ -38642,9 +38106,9 @@
         ],
         "metrics": {
           "totalCandidates": 26,
-          "exactValidCount": 21,
+          "exactValidCount": 26,
           "contextualValidCount": 0,
-          "partiallySupportedCount": 5,
+          "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
           "wrongSourceCount": 0,
           "wrongSectionCount": 0,
