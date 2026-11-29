@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js (LTS)
         uses: actions/setup-node@v4
@@ -39,6 +41,31 @@ jobs:
 
       - name: Vitest Suite
         run: npx vitest run
+
+      - name: Verify Historical Git References
+        run: |
+          set -euo pipefail
+          for sha in \
+            0e923b8082d7f4ebaddfdfcfb18a178d615c0fbc \
+            3f418cc68652f773bb706f222fa3e96aecfaeb4d \
+            31b4daa \
+            8ae1e18 \
+            0ac8792 \
+            dd6369b3; do
+            if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              echo "::error::Missing required historical commit object: ${sha}"
+              exit 1
+            fi
+          done
+          for ancestor in \
+            0e923b8082d7f4ebaddfdfcfb18a178d615c0fbc \
+            3f418cc68652f773bb706f222fa3e96aecfaeb4d; do
+            if ! git merge-base --is-ancestor "${ancestor}" HEAD; then
+              echo "::error::Historical commit ${ancestor} is not an ancestor of HEAD"
+              exit 1
+            fi
+          done
+          echo "All required TalentLens historical git references verified."
 
       - name: TalentLens Verification Suite
         run: npm run verify:talentlens
