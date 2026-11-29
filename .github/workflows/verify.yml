@@ -34,6 +34,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Production Bundle Build
+        run: npm run build
+
       - name: Vitest Suite
         run: npx vitest run
 

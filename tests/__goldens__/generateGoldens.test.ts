@@ -9,11 +9,22 @@ import { SkillEvidence } from '../../src/engine/matching/types';
 import { ResumeFactLedger } from '../../src/engine/ledger/types';
 
 const FIXTURES = path.resolve(process.cwd(), 'tests/fixtures/golden');
+export function normalizeGoldenNewlines(text: string): string {
+  return text.replace(/\r\n?/g, '\n');
+}
 function readFixture(name: string): string {
-  return fs.readFileSync(path.join(FIXTURES, name), 'utf-8');
+  return normalizeGoldenNewlines(fs.readFileSync(path.join(FIXTURES, name), 'utf-8'));
 }
 
 describe('Capture and verify engine goldens', () => {
+  it('normalizes CRLF, CR, and LF fixture newlines identically without altering other whitespace', () => {
+    const lf = readFixture('golden_jd_01_backend_sde.txt');
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const cr = lf.replace(/\n/g, '\r');
+    expect(lf).not.toContain('\r');
+    expect(normalizeGoldenNewlines(crlf)).toBe(lf);
+    expect(normalizeGoldenNewlines(cr)).toBe(lf);
+  });
   it('captures 10 golden fixtures across 4 engines', async () => {
     const jdBackend = readFixture('golden_jd_01_backend_sde.txt');
     const jdFrontend = readFixture('golden_jd_02_frontend_react.txt');

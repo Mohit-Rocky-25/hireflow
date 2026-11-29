@@ -40,8 +40,8 @@ jobs:
       - name: Career Ladder & Opportunity Dataset Validation
         run: npm run validate:data
 
-      - name: Vitest Suite (Unit, Invariants, Privacy & Regression)
-        run: npm run test
-
       - name: Production Bundle Build
         run: npm run build
+
+      - name: Vitest Suite (Unit, Invariants, Privacy & Regression)
+        run: npm run test
