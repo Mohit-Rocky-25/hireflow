@@ -134,7 +134,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     id: 'statistical_analysis',
     canonical: 'Statistical Analysis & A/B Testing',
     category: 'data_ml',
-    aliases: ['Statistics', 'A/B Testing', 'Hypothesis Testing', 'Experimentation', 'Statistical Inference'],
+    aliases: ['Statistics', 'A/B Testing', 'Hypothesis Testing', 'Statistical Experimentation', 'Statistical Inference'],
     weight: 4,
   },
   {

@@ -261,9 +261,12 @@ export function extractStructuredCandidateProfile(
   // 1. Process Structured Employment Roles
   for (const role of roles) {
     const isInternship = role.employmentType === 'INTERNSHIP';
+    const isTrainee = /\b(?:trainee|apprentice)\b/i.test(`${role.title || ''} ${role.employerName || ''}`);
     const defaultSourceType: EvidenceSource = isInternship
       ? 'INTERNSHIP'
-      : 'PROFESSIONAL_EXPERIENCE';
+      : isTrainee
+        ? 'UNKNOWN'
+        : 'PROFESSIONAL_EXPERIENCE';
     const roleSectionId = resolveSectionIdForSpan(
       role.charStart,
       role.charEnd,
@@ -300,7 +303,10 @@ export function extractStructuredCandidateProfile(
 
       let maturity: EnvironmentMaturity = analyzed.environmentMaturity;
       if (isInternship) {
-        maturity = analyzed.hasMetric ? 'PRODUCTION' : 'DEVELOPMENT';
+        // Never upgrade internship maturity to PRODUCTION solely because a metric is present.
+        maturity = analyzed.environmentMaturity !== 'UNKNOWN' && analyzed.environmentMaturity !== 'PRODUCTION'
+          ? analyzed.environmentMaturity
+          : 'DEVELOPMENT';
       }
 
       let strength: 'strong' | 'moderate' | 'weak' = 'weak';
@@ -354,11 +360,13 @@ export function extractStructuredCandidateProfile(
 
   // 2. Process Structured Projects
   for (const proj of projects) {
-    let projSourceType: EvidenceSource = 'PERSONAL_PROJECT';
-    if (proj.projectOrigin === 'ACADEMIC_PROJECT') projSourceType = 'ACADEMIC_PROJECT';
+    let projSourceType: EvidenceSource = 'UNKNOWN';
+    if (proj.projectOrigin === 'PERSONAL_PROJECT') projSourceType = 'PERSONAL_PROJECT';
+    else if (proj.projectOrigin === 'ACADEMIC_PROJECT') projSourceType = 'ACADEMIC_PROJECT';
     else if (proj.projectOrigin === 'HACKATHON_PROJECT') projSourceType = 'HACKATHON';
     else if (proj.projectOrigin === 'OPEN_SOURCE_PROJECT') projSourceType = 'OPEN_SOURCE';
     else if (proj.projectOrigin === 'CLIENT_PROJECT') projSourceType = 'CLIENT_PROJECT';
+    else if (proj.projectOrigin === 'RESEARCH_PROJECT') projSourceType = 'RESEARCH';
 
     const projSectionId = resolveSectionIdForSpan(
       proj.charStart,
@@ -421,7 +429,13 @@ export function extractStructuredCandidateProfile(
         matchedTerminology: matchedTerms,
         actionPerformed: analyzed.actionVerb,
         candidateContribution: analyzed.candidateContribution,
-        environmentMaturity: proj.environmentMaturity,
+        environmentMaturity:
+          proj.environmentMaturity === 'COURSEWORK_ENVIRONMENT' ||
+          proj.environmentMaturity === 'RESEARCH_ENVIRONMENT'
+            ? proj.environmentMaturity
+            : analyzed.environmentMaturity !== 'UNKNOWN'
+              ? analyzed.environmentMaturity
+              : proj.environmentMaturity,
         verificationStatus: analyzed.verificationStatus,
         negationSentiment: analyzed.negationSentiment,
         isNegated: analyzed.isNegated,

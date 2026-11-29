@@ -102,9 +102,19 @@
   {
     "id": "spring-boot",
     "canonicalName": "Spring Boot",
-    "aliases": ["Spring Boot", "SpringBoot", "Spring Framework", "Spring MVC"],
+    "aliases": ["Spring Boot", "SpringBoot"],
     "category": "Backend Frameworks",
     "related": ["Java", "Hibernate", "Microservices", "Maven"],
+    "prerequisites": ["Java"],
+    "ambiguousWith": [],
+    "matchMode": "phrase"
+  },
+  {
+    "id": "spring-framework",
+    "canonicalName": "Spring Framework",
+    "aliases": ["Spring Framework", "Spring MVC", "Spring Web"],
+    "category": "Backend Frameworks",
+    "related": ["Java", "Spring Boot", "Hibernate"],
     "prerequisites": ["Java"],
     "ambiguousWith": [],
     "matchMode": "phrase"

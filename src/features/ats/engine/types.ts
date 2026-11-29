@@ -283,6 +283,7 @@ export interface AtsEngineResult {
   band: 'Strong' | 'Competitive' | 'Needs work' | 'Weak match';
   confidence: 'High' | 'Medium' | 'Low';
   confidenceReason?: string;
+  confidenceFactors?: string[];
   headline: string;
   oneParagraphSummary: string;
   subscores: Subscores;

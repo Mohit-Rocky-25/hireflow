@@ -73,7 +73,6 @@ function isNegativePolarity(pol: { isNegated: boolean; negationSentiment: Negati
   return (
     pol.isNegated ||
     pol.negationSentiment === 'MIGRATED_AWAY' ||
-    pol.negationSentiment === 'EVALUATION_ONLY' ||
     pol.negationSentiment === 'NEGATED_USAGE'
   );
 }
@@ -225,7 +224,7 @@ export function evaluateSingleCompetency(
       const pol = getEffectivePolarity(e, targetIds);
       return (
         !isNegativePolarity(pol) &&
-        pol.negationSentiment === 'POSITIVE_USAGE' &&
+        (pol.negationSentiment === 'POSITIVE_USAGE' || pol.negationSentiment === 'EVALUATION_ONLY') &&
         isSubstantivePositiveSource(e, pol.candidateContribution)
       );
     });
@@ -406,7 +405,10 @@ export function evaluateSingleCompetency(
   // Filter down to positive usage records (respecting per-competency polarity)
   const positiveEvRecords = candidateEvRecords.filter(e => {
     const pol = getEffectivePolarity(e, targetIds);
-    return !isNegativePolarity(pol) && pol.negationSentiment === 'POSITIVE_USAGE';
+    return (
+      !isNegativePolarity(pol) &&
+      (pol.negationSentiment === 'POSITIVE_USAGE' || pol.negationSentiment === 'EVALUATION_ONLY')
+    );
   });
 
   const hasSubstantivePositiveInCandidates = positiveEvRecords.some(e =>
@@ -524,6 +526,13 @@ export function evaluateSingleCompetency(
   const familiarityRecords = positiveEvRecords.filter(
     e => getEffectivePolarity(e, targetIds).candidateContribution === 'FAMILIARITY_ONLY'
   );
+  const genericAssertionRecords = positiveEvRecords.filter(
+    e =>
+      e.sourceType !== 'SKILLS_SECTION' &&
+      e.sourceType !== 'COURSEWORK' &&
+      e.sourceType !== 'CERTIFICATION' &&
+      getEffectivePolarity(e, targetIds).candidateContribution === 'GENERIC_ASSERTION'
+  );
   const assistedRecords = positiveEvRecords.filter(
     e =>
       e.sourceType !== 'INTERNSHIP' &&
@@ -531,7 +540,7 @@ export function evaluateSingleCompetency(
   );
   const directRecords = positiveEvRecords.filter(e => {
     const contrib = getEffectivePolarity(e, targetIds).candidateContribution;
-    if (contrib === 'FAMILIARITY_ONLY') return false;
+    if (contrib === 'FAMILIARITY_ONLY' || contrib === 'GENERIC_ASSERTION') return false;
     if (contrib === 'ASSISTED_ACTIVITY' && e.sourceType !== 'INTERNSHIP') return false;
     return true;
   });
@@ -553,6 +562,15 @@ export function evaluateSingleCompetency(
   ]);
   const projectRecords = directRecords.filter(
     e => PROJECT_SOURCE_TYPES.has(e.sourceType)
+  );
+  const directOtherRecords = directRecords.filter(
+    e =>
+      e.sourceType !== 'PROFESSIONAL_EXPERIENCE' &&
+      e.sourceType !== 'INTERNSHIP' &&
+      !PROJECT_SOURCE_TYPES.has(e.sourceType) &&
+      e.sourceType !== 'COURSEWORK' &&
+      e.sourceType !== 'CERTIFICATION' &&
+      e.sourceType !== 'SKILLS_SECTION'
   );
   const courseworkRecords = positiveEvRecords.filter(
     e => e.sourceType === 'COURSEWORK'
@@ -617,12 +635,30 @@ export function evaluateSingleCompetency(
       confidence = 0.85;
       explanation = `Demonstrated through ${originLabel} implementation.`;
     }
+  } else if (directOtherRecords.length > 0) {
+    matchedEvidence.push(...directOtherRecords);
+    if (requiresProduction) {
+      status = 'PARTIALLY_SATISFIED';
+      confidence = 0.75;
+      limitations.push('Demonstrated in project/unspecified context; requirement explicitly expects production experience.');
+      explanation = `Demonstrated through direct implementation; does not establish enterprise production operations.`;
+    } else {
+      status = 'SATISFIED';
+      confidence = 0.82;
+      explanation = `Demonstrated through direct technical implementation.`;
+    }
   } else if (assistedRecords.length > 0) {
     matchedEvidence.push(...assistedRecords);
     status = 'PARTIALLY_SATISFIED';
     confidence = 0.7;
     limitations.push('Demonstrated in an assisted or supporting capacity rather than independent direct ownership.');
     explanation = `Demonstrated in an assisted or supporting capacity rather than independent direct ownership.`;
+  } else if (genericAssertionRecords.length > 0) {
+    matchedEvidence.push(...genericAssertionRecords);
+    status = 'PARTIALLY_SATISFIED';
+    confidence = 0.58;
+    limitations.push('Generic usage assertion ("used"/"worked with") without specific implementation activity or measured outcome.');
+    explanation = `Candidate asserts generic usage of "${canonical}" without detailing specific implementation activity.`;
   } else if (expFamiliarityRecords.length > 0) {
     matchedEvidence.push(...expFamiliarityRecords);
     status = 'PARTIALLY_SATISFIED';

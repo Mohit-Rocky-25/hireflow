@@ -7,6 +7,7 @@
 // ============================================================
 
 import type { EnvironmentMaturity, EvidenceSource } from './evidenceModel';
+import { parseNumericExpression, WRITTEN_CARDINAL_PATTERN } from './numberParser';
 import type {
   ImpactEvaluationResult,
   ImpactEvidenceTraceItem,
@@ -321,18 +322,7 @@ function detectCurrencyUnit(rawToken?: string): string | undefined {
 }
 
 function parseNumericToken(rawNum: string, rawMultiplier?: string): number | undefined {
-  const cleaned = rawNum
-    .replace(/,/g, '')
-    .replace(/[+₹$€£]/g, '')
-    .replace(/\b(?:inr|usd|eur|gbp|rs\b\.?)\b\.?/gi, '')
-    .trim();
-  const base = Number(cleaned);
-  if (!Number.isFinite(base)) return undefined;
-  if (rawMultiplier) {
-    const mult = KNOWN_MULTIPLIERS[rawMultiplier.trim().toLowerCase()];
-    if (mult) return base * mult;
-  }
-  return base;
+  return parseNumericExpression(rawNum, rawMultiplier);
 }
 
 function classifyDomainDirection(
@@ -762,10 +752,10 @@ export function extractMetricsFromText(
   let rm: RegExpExecArray | null;
   while ((rm = RANGE_REGEX.exec(text)) !== null) {
     const matchStart = rm.index;
-    const matchEnd = matchStart + rm[0].length;
+    let matchEnd = matchStart + rm[0].length;
     const prefixStart = Math.max(0, matchStart - 60);
     const prefixText = text.slice(prefixStart, matchStart);
-    const suffixText = text.slice(matchEnd, Math.min(text.length, matchEnd + 35));
+    let suffixText = text.slice(matchEnd, Math.min(text.length, matchEnd + 35));
     const windowText = `${prefixText} ${rm[0]} ${suffixText}`;
 
     // Must NOT overlap dates or excluded ranges
@@ -774,10 +764,31 @@ export function extractMetricsFromText(
     // Extract units from before & after arrow/to (including prefix currencies like ₹, INR, Rs., $, USD)
     const currUnit1 = detectCurrencyUnit(rm[1]);
     const currUnit2 = detectCurrencyUnit(rm[4]);
-    const unit1 = normalizeUnit(rm[3]) || currUnit1;
-    const unit2 = normalizeUnit(rm[6]) || currUnit2;
+    let unit1 = normalizeUnit(rm[3]) || currUnit1;
+    let unit2 = normalizeUnit(rm[6]) || currUnit2;
     const rawUnit1 = rm[3] || currUnit1;
-    const rawUnit2 = rm[6] || currUnit2;
+    let rawUnit2 = rm[6] || currUnit2;
+
+    // Support compound durations on result side (e.g., "from 3 hours to 2 hours 15 minutes")
+    let trailingDurationExtra = 0;
+    let trailingDurationSubUnit: 'minutes' | 'seconds' | undefined;
+    if (unit2 === 'hours' || unit2 === 'minutes') {
+      const trailingMatch = text
+        .slice(matchEnd)
+        .match(/^\s+(?:and\s+)?(\d+(?:\.\d+)?)\s*(minutes?|mins?|min|seconds?|secs?|sec)\b/i);
+      if (trailingMatch) {
+        const subUnitNorm = normalizeUnit(trailingMatch[2]);
+        if (
+          (unit2 === 'hours' && subUnitNorm === 'minutes') ||
+          (unit2 === 'minutes' && subUnitNorm === 'seconds')
+        ) {
+          trailingDurationExtra = Number(trailingMatch[1]);
+          trailingDurationSubUnit = subUnitNorm;
+          matchEnd += trailingMatch[0].length;
+          suffixText = text.slice(matchEnd, Math.min(text.length, matchEnd + 35));
+        }
+      }
+    }
 
     // If neither side inside match captured unit, inspect immediate prefix noun (e.g. "decreasing data incidents from 14 to 5 per month")
     let sharedSubjectUnit: string | undefined;
@@ -798,7 +809,7 @@ export function extractMetricsFromText(
       }
     }
 
-    const effectiveUnit = unit2 || unit1 || sharedSubjectUnit;
+    let effectiveUnit = unit2 || unit1 || sharedSubjectUnit;
 
     if (!effectiveUnit) {
       continue; // Unitless transitions ("from 10 -> 20", "achieved 45 to 100") are rejected
@@ -810,9 +821,38 @@ export function extractMetricsFromText(
       continue;
     }
 
-    const baseVal = parseNumericToken(rm[1], rm[2]);
-    const resVal = parseNumericToken(rm[4], rm[5]);
+    let baseVal = parseNumericToken(rm[1], rm[2]);
+    let resVal = parseNumericToken(rm[4], rm[5]);
     if (baseVal === undefined || resVal === undefined) continue;
+
+    // Normalize compound/mixed duration pairs (hours + minutes -> minutes; minutes + seconds -> seconds)
+    if (trailingDurationSubUnit === 'minutes' && unit2 === 'hours') {
+      resVal = resVal * 60 + trailingDurationExtra;
+      if (unit1 === 'hours' || !unit1) {
+        baseVal = baseVal * 60;
+        unit1 = 'minutes';
+      }
+      unit2 = 'minutes';
+      effectiveUnit = 'minutes';
+      rawUnit2 = 'minutes';
+    } else if (trailingDurationSubUnit === 'seconds' && unit2 === 'minutes') {
+      resVal = resVal * 60 + trailingDurationExtra;
+      if (unit1 === 'minutes' || !unit1) {
+        baseVal = baseVal * 60;
+        unit1 = 'seconds';
+      }
+      unit2 = 'seconds';
+      effectiveUnit = 'seconds';
+      rawUnit2 = 'seconds';
+    } else if (unit1 === 'hours' && unit2 === 'minutes') {
+      baseVal = baseVal * 60;
+      unit1 = 'minutes';
+      effectiveUnit = 'minutes';
+    } else if (unit1 === 'minutes' && unit2 === 'seconds') {
+      baseVal = baseVal * 60;
+      unit1 = 'seconds';
+      effectiveUnit = 'seconds';
+    }
 
     const claimed = claimSpan(matchStart, matchEnd);
     if (!claimed) continue;
@@ -1347,9 +1387,12 @@ export function extractMetricsFromText(
   //   - "$500K ARR", "₹50L cost savings"
   // Bounded words between number and unit prevent catastrophic backtracking.
   // ------------------------------------------------------------------
+  const WRITTEN_UNIT_NUM_PATTERN =
+    `(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\\s]+(?:one|two|three|four|five|six|seven|eight|nine))?|(?:one|two|three|four|five|six|seven|eight|nine)\\s+hundred(?:\\s+(?:and\\s+)?(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\\s]+(?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|one|two|three|four|five|six|seven|eight|nine))?)`;
+
   const SCALE_REGEX = new RegExp(
     `(?<![A-Za-z0-9_])(?:(up\\s+to|over|more\\s+than)\\s+)?` +
-      `((?:${CURRENCY_PREFIX_PATTERN})?${NUMBER_PATTERN})(\\+)?` +
+      `((?:${CURRENCY_PREFIX_PATTERN})?${NUMBER_PATTERN}|\\b${WRITTEN_CARDINAL_PATTERN}(?=\\s+(?:million|billion|thousand|lakhs?|crores?)\\b)|\\b${WRITTEN_UNIT_NUM_PATTERN}(?=\\s+(?:${KNOWN_UNIT_ALTERNATION})))(\\+)?` +
       `(?:\\s*(${MULTIPLIER_WORD_ALT})(?![a-zA-Z])(\\+)?)?` +
       `(?:(?:\\s+(?!per\\b|each\\b|to\\b)[a-zA-Z0-9_&-]{2,20}){0,4}?\\s+(${KNOWN_UNIT_ALTERNATION}))?` +
       `(?:\\s*(?:per\\s+(?:second|sec|minute|min|hour|day|week|month|year)|\\/(?:second|sec|s|minute|min|hour|hr|h|day|d|month|mo|year|yr)\\b|daily|monthly|weekly|annually|yearly))?`,
@@ -1455,6 +1498,44 @@ export function extractMetricsFromText(
     };
     record.deduplicationKey = buildDeduplicationKey(record);
     results.push(record);
+  }
+
+  for (const m of results) {
+    if (m.claimSupport === 'NEGATED') {
+      m.credibilityStatus = 'UNVERIFIED';
+      continue;
+    }
+    if (m.baselineValue !== undefined && m.resultValue !== undefined && !m.isDerivedMathValid) {
+      m.credibilityStatus = 'INVALID_MATHEMATICAL_INTERPRETATION';
+      continue;
+    }
+    const isExtremePercentImprovement =
+      m.unit === '%' &&
+      m.baselineValue === undefined &&
+      m.value !== undefined &&
+      m.value >= 99 &&
+      /\b(?:improv|reduc|faster|speedup|boost|gain|performance|latency|throughput)\b/i.test(text);
+    const isImplausibleThroughput =
+      (m.unit === 'rps' ||
+        m.unit === 'qps' ||
+        m.unit === 'tps' ||
+        ((m.unit === 'requests' || m.unit === 'queries' || m.unit === 'transactions') &&
+          m.timeframe === 'per_second')) &&
+      m.value !== undefined &&
+      m.value >= 1e9;
+    if (isExtremePercentImprovement || isImplausibleThroughput) {
+      m.credibilityStatus = 'OUTLIER_REQUIRES_REVIEW';
+      m.uncertaintyNotes = [
+        ...(m.uncertaintyNotes || []),
+        'Outlier metric magnitude without supporting baseline or verification; excluded from positive impact credit.',
+      ];
+    } else if (m.baselineValue !== undefined && m.resultValue !== undefined && m.isDerivedMathValid) {
+      m.credibilityStatus = 'SUPPORTED';
+    } else if (m.isDeltaOnly || (m.metricCategories.includes('SCALE') && m.value !== undefined)) {
+      m.credibilityStatus = 'PARTIALLY_SUPPORTED';
+    } else {
+      m.credibilityStatus = 'UNVERIFIED';
+    }
   }
 
   return results;
@@ -1614,9 +1695,14 @@ export function evaluateResumeImpact(params: {
     let credited = false;
     let reason = '';
 
-    // Gate 1: Reject negative outcomes, negated claims, ambiguous transitions, or unitless numbers
+    // Gate 1: Reject negative outcomes, negated claims, ambiguous transitions, unitless numbers, or unverified outliers
     if (m.claimSupport === 'NEGATED' || m.claimSupport === 'UNSUPPORTED') {
       reason = 'EXCLUDED: Claim is negated or unsupported by source text.';
+    } else if (
+      m.credibilityStatus === 'OUTLIER_REQUIRES_REVIEW' ||
+      m.credibilityStatus === 'INVALID_MATHEMATICAL_INTERPRETATION'
+    ) {
+      reason = 'EXCLUDED: Metric flagged as unverified outlier or invalid mathematical interpretation.';
     } else if (m.polarity === 'NEGATIVE') {
       reason = 'EXCLUDED: Negative or worsening metric outcome cannot earn positive impact credit.';
     } else if (!m.unit || m.changeType === 'UNKNOWN') {
@@ -1688,6 +1774,7 @@ export function evaluateResumeImpact(params: {
       documentStart: m.documentStart,
       documentEnd: m.documentEnd,
       claimSupport: m.claimSupport,
+      credibilityStatus: m.credibilityStatus,
     });
   }
 

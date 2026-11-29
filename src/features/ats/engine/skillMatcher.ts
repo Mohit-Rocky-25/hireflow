@@ -207,6 +207,17 @@ function matchSingleSkillInSections(
       const hasMetric = lineMetrics.some(m => m.polarity !== 'NEGATIVE' && Boolean(m.unit));
       const hasWeakPhrase = WEAK_PHRASE_REGEX.test(trimmedLine);
       const hasAssistedPhrase = !hasWeakPhrase && ASSISTED_PHRASE_REGEX.test(trimmedLine);
+      const hasSpecificEngineeringVerb =
+        /\b(?:built|implemented|designed|developed|architected|engineered|created|migrated|optimized|configured|deployed|wrote|tested|automated|refactored|integrated|containerized|instrumented)\b|\b(?:used|utilized|utilised|leveraged|applied)\b[^.!?;]{1,45}\bto\s+(?:build|write|create|run|deploy|configure|test|validate|automate|implement|design|optimize|orchestrate|containerize|provision|monitor|debug)\b/i.test(
+          trimmedLine
+        );
+      const hasGenericAssertion =
+        !hasWeakPhrase &&
+        !hasAssistedPhrase &&
+        !hasSpecificEngineeringVerb &&
+        /\b(?:worked\s+(?:on|with)|used|utilized|utilised|leveraged|applied|handled)\b/i.test(
+          trimmedLine
+        );
       const isOlder = OLD_DATE_REGEX.test(trimmedLine);
 
       let tier = 0.4;
@@ -215,15 +226,15 @@ function matchSingleSkillInSections(
       let candidateContribution = 'DIRECT_IMPLEMENTATION';
 
       if (isExperience) {
-        const isInternship = /\b(?:intern|internship|co-op|coop|trainee)\b/i.test(
+        const isInternship = /\b(?:intern|internship|co-op|coop)\b/i.test(
           (section.rawTitle || '') + ' ' + trimmedLine
         );
         if (isInternship) {
           sourceType = 'INTERNSHIP';
-          environmentMaturity = hasMetric ? 'PRODUCTION' : 'DEVELOPMENT';
-          if (hasWeakPhrase) {
+          environmentMaturity = 'DEVELOPMENT';
+          if (hasWeakPhrase || hasGenericAssertion) {
             foundInWeakOrAssistedExperience = true;
-            tier = 0.5;
+            tier = hasGenericAssertion ? 0.52 : 0.5;
           } else {
             foundInDirectInternship = true;
             tier = hasAssistedPhrase ? 0.7 : (hasMetric ? 0.85 : 0.75);
@@ -232,10 +243,10 @@ function matchSingleSkillInSections(
         } else {
           sourceType = 'PROFESSIONAL_EXPERIENCE';
           environmentMaturity = 'PRODUCTION';
-          if (hasWeakPhrase || hasAssistedPhrase) {
+          if (hasWeakPhrase || hasAssistedPhrase || hasGenericAssertion) {
             foundInWeakOrAssistedExperience = true;
             if (hasAssistedPhrase) foundInAssistedOnly = true;
-            tier = hasAssistedPhrase ? 0.65 : 0.5;
+            tier = hasAssistedPhrase ? 0.65 : hasGenericAssertion ? 0.52 : 0.5;
           } else {
             foundInDirectExperience = true;
             tier = hasMetric ? 1.0 : 0.85;
@@ -244,11 +255,11 @@ function matchSingleSkillInSections(
         }
       } else if (isProject) {
         sourceType = 'PERSONAL_PROJECT';
-        environmentMaturity = hasMetric ? 'PRODUCTION' : 'PROTOTYPE';
-        if (hasWeakPhrase || hasAssistedPhrase) {
+        environmentMaturity = 'PROTOTYPE';
+        if (hasWeakPhrase || hasAssistedPhrase || hasGenericAssertion) {
           foundInWeakOrAssistedExperience = true;
           if (hasAssistedPhrase) foundInAssistedOnly = true;
-          tier = hasAssistedPhrase ? 0.6 : 0.45;
+          tier = hasAssistedPhrase ? 0.6 : hasGenericAssertion ? 0.5 : 0.45;
         } else {
           foundInDirectProject = true;
           tier = hasMetric ? 0.80 : 0.65;
@@ -264,6 +275,10 @@ function matchSingleSkillInSections(
         sourceType = 'SKILLS_SECTION';
         candidateContribution = 'FAMILIARITY_ONLY';
         tier = 0.4;
+      } else {
+        sourceType = section.type === 'summary' ? 'SUMMARY' : 'OTHER';
+        candidateContribution = 'FAMILIARITY_ONLY';
+        tier = 0.45;
       }
 
       if (hasWeakPhrase) {
@@ -272,6 +287,9 @@ function matchSingleSkillInSections(
       } else if (hasAssistedPhrase) {
         tier = Math.min(tier, 0.65);
         candidateContribution = 'ASSISTED_ACTIVITY';
+      } else if (hasGenericAssertion) {
+        tier = Math.min(tier, 0.55);
+        candidateContribution = 'GENERIC_ASSERTION';
       }
       if (isOlder) {
         tier = Math.round(tier * 0.85 * 100) / 100;
@@ -1049,12 +1067,12 @@ export function matchRequiredSkills(
           result.substituteSkillName = undefined;
         }
 
-        // Hydrate exact evidence quotes from matched evidence records when Pass 1 missed
-        // (e.g. secondary OR-alternative or ontology/semantic match like EXPLAIN ANALYZE)
+        // Hydrate exact evidence quotes from structuredProfile matched evidence records
+        // so that role/project provenance, environment maturity, and contribution are authoritative.
         const matchedRecords = profile.allEvidenceRecords.filter(e =>
           match.evidenceIds.includes(e.id)
         );
-        if (matchedRecords.length > 0 && (result.evidence.length === 0 || isAlt)) {
+        if (matchedRecords.length > 0) {
           result.evidence = dedupeEvidenceQuotes(
             matchedRecords.map(ev =>
               evidenceRecordToQuote(

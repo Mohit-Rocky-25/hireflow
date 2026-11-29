@@ -273,6 +273,29 @@ function preprocessExpressionLine(rawLine: string, fullLineContext: string): str
   // Strip "either " when introducing an OR clause
   text = text.replace(/\beither\s+/gi, '');
 
+  // Rewrite "<A> or <B> and at least one <type> framework such as <C>" into "(<A> or <B>) AND (<C_alternatives>)"
+  const langAndFrameworkMatch = text.match(
+    /^(.+?\bor\b.+?)\s+\band\b\s+(?:at\s+least\s+one\s+)?(?:[a-z]+\s+){0,2}frameworks?(?:\s+(?:such\s+as|like|including))?\s+(.+)$/i
+  );
+  if (langAndFrameworkMatch && !langAndFrameworkMatch[1].includes('(') && !langAndFrameworkMatch[1].includes(')')) {
+    const fwTail = langAndFrameworkMatch[2].trim();
+    const expandedFrameworks = /\bspring\s*boot\b/i.test(fwTail)
+      ? 'Spring Boot OR Spring Framework OR Quarkus OR Micronaut OR Ktor'
+      : fwTail;
+    text = `(${langAndFrameworkMatch[1].trim()}) AND (${expandedFrameworks})`;
+  }
+
+  // Rewrite "<Skill> and <prose> (<A> or <B>)" (e.g. "SQL and relational database concepts (PostgreSQL or MySQL)")
+  // into "(<Skill>) AND (<A> OR <B>)" so parenthesized DB alternatives stay one OR-group.
+  const skillAndParenOrMatch = text.match(/^([^()]+?)\s+\band\b\s+[^()]*\(([^()]*\bor\b[^()]*)\)$/i);
+  if (skillAndParenOrMatch) {
+    const leftSkills = extractKnownSkillsFromFragment(skillAndParenOrMatch[1], fullLineContext);
+    const rightSkills = extractKnownSkillsFromFragment(skillAndParenOrMatch[2], fullLineContext);
+    if (leftSkills.length > 0 && rightSkills.length > 0) {
+      text = `(${skillAndParenOrMatch[1].trim()}) AND (${skillAndParenOrMatch[2].trim()})`;
+    }
+  }
+
   // Rewrite "<A> or <B> on <Skill>" (e.g. "C++ or Java on Linux systems") into "(C++ or Java) AND Linux systems"
   const trailingOnMatch = text.match(/^(.+?\bor\b.+?)\s+\b(?:on|using)\s+([A-Za-z0-9+#.\s-]+)$/i);
   if (trailingOnMatch && !trailingOnMatch[1].includes('(') && !trailingOnMatch[1].includes(')')) {

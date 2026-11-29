@@ -195,13 +195,17 @@ export function analyzeJobDescription(
     importance: 'must' | 'nice',
     sourceLine: string
   ) => {
+    const normalizedSkill: ResolvedLeafSkill =
+      skill.id === 'caching'
+        ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
+        : skill;
     const roleWeight =
       importance === 'must'
-        ? roleMustWeights.get(skill.id) || 4
-        : roleNiceWeights.get(skill.id) || 3;
+        ? roleMustWeights.get(normalizedSkill.id) || 4
+        : roleNiceWeights.get(normalizedSkill.id) || 3;
 
-    coveredSkillIds.add(skill.id);
-    const existing = requirementsMap.get(skill.id);
+    coveredSkillIds.add(normalizedSkill.id);
+    const existing = requirementsMap.get(normalizedSkill.id);
 
     if (existing) {
       if (importance === 'must' && existing.required === 'nice') {
@@ -211,10 +215,10 @@ export function analyzeJobDescription(
         existing.sourceSentence = sourceLine;
       }
     } else {
-      requirementsMap.set(skill.id, {
-        skillId: skill.id,
-        canonical: skill.canonical,
-        category: skill.category,
+      requirementsMap.set(normalizedSkill.id, {
+        skillId: normalizedSkill.id,
+        canonical: normalizedSkill.canonical,
+        category: normalizedSkill.category,
         required: importance,
         weight: roleWeight,
         sourceType: 'explicit',
@@ -224,8 +228,24 @@ export function analyzeJobDescription(
     }
   };
 
-  for (const line of lines) {
+  for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+    const line = lines[lineIdx];
     const lowerLine = line.toLowerCase();
+
+    // Skip JD header title / metadata lines so title qualifiers like "(Java)" don't inject duplicate standalone MUSTs
+    if (/^(?:company|location)\s*:/i.test(line)) {
+      continue;
+    }
+    if (
+      lineIdx === 0 &&
+      !/^[-*•▪●]/.test(line) &&
+      !MUST_HEADER_REGEX.test(lowerLine) &&
+      !NICE_HEADER_REGEX.test(lowerLine) &&
+      line.length <= 120 &&
+      !line.endsWith('.')
+    ) {
+      continue;
+    }
 
     // Check for boilerplate sections to ignore
     if (BOILERPLATE_REGEX.test(lowerLine) && !MUST_HEADER_REGEX.test(lowerLine)) {
@@ -279,7 +299,19 @@ export function analyzeJobDescription(
           }
 
           if (conjunct.operator === 'OR') {
-            const leafSkills = collectLeafSkills(conjunct);
+            const rawLeafSkills = collectLeafSkills(conjunct);
+            const seenLeafIds = new Set<string>();
+            const leafSkills = rawLeafSkills
+              .map((s) =>
+                s.id === 'caching'
+                  ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
+                  : s
+              )
+              .filter((s) => {
+                if (seenLeafIds.has(s.id)) return false;
+                seenLeafIds.add(s.id);
+                return true;
+              });
             if (leafSkills.length === 0) continue;
 
             if (leafSkills.length === 1) {
@@ -428,10 +460,16 @@ export function analyzeJobDescription(
     }
   }
 
-  // Extract explicit employer title from first non-empty line of JD
+  // Extract explicit employer title from first non-empty line of JD (strip Markdown formatting)
   const firstNonEmptyLine = jdText
     .split(/\r?\n/)
-    .map((l) => l.trim())
+    .map((l) =>
+      l
+        .trim()
+        .replace(/^#{1,6}\s+/, '')
+        .replace(/^[*_]{1,2}|[*_]{1,2}$/g, '')
+        .trim()
+    )
     .find((l) => l.length > 0 && !/^(company|location|about|overview|requirements|responsibilities)\b/i.test(l));
 
   const employerProvidedTitle =

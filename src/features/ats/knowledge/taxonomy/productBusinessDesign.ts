@@ -18,7 +18,7 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'a_b_testing',
     canonical: 'A/B Testing',
     category: 'product_analytics',
-    aliases: ['A/B Testing', 'AB Testing', 'Experimentation', 'Split Testing', 'Multivariate Testing'],
+    aliases: ['A/B Testing', 'AB Testing', 'Experimentation Platform', 'Product Experimentation', 'Split Testing', 'Multivariate Testing'],
     weight: 4,
   },
   {
@@ -91,7 +91,7 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'seo_growth',
     canonical: 'SEO & Lifecycle Marketing',
     category: 'business_ops',
-    aliases: ['SEO', 'Search Engine Optimization', 'Lifecycle Email', 'HubSpot', 'Growth Marketing'],
+    aliases: ['SEO', 'Search Engine Optimization', 'Lifecycle Email', 'HubSpot Marketing', 'Growth Marketing'],
     weight: 4,
   },
   {

@@ -38,8 +38,11 @@ interface IndexedLine {
 export function detectEmploymentType(title: string, contextLine: string = ''): EmploymentType {
   const combined = `${title} ${contextLine}`.toLowerCase();
 
-  if (/\b(?:intern|internship|co-op|coop|trainee|summer associate)\b/.test(combined)) {
+  if (/\b(?:intern|internship|co-op|coop|summer associate)\b/.test(combined)) {
     return 'INTERNSHIP';
+  }
+  if (/\b(?:trainee|apprentice)\b/.test(combined)) {
+    return 'UNKNOWN';
   }
   if (/\b(?:contract|contractor|consultant)\b/.test(combined)) {
     return 'CONTRACT';
@@ -186,10 +189,11 @@ export function parseExperienceSection(
         const dateDetails = parseDateDetails(currentDateRange);
         const employmentType = detectEmploymentType(currentTitle, `${currentCompany} ${currentDateRange}`);
         const isInternship = employmentType === 'INTERNSHIP';
+        const isTrainee = /\b(?:trainee|apprentice)\b/i.test(`${currentTitle} ${currentCompany}`);
         const analyzedBullets = currentBullets.map((b) =>
           analyzeBullet(b, {
-            sourceType: isInternship ? 'INTERNSHIP' : 'PROFESSIONAL_EXPERIENCE',
-            environmentMaturity: isInternship ? 'DEVELOPMENT' : 'PRODUCTION',
+            sourceType: isInternship ? 'INTERNSHIP' : isTrainee ? 'UNKNOWN' : 'PROFESSIONAL_EXPERIENCE',
+            environmentMaturity: isInternship ? 'DEVELOPMENT' : isTrainee ? 'UNKNOWN' : 'PRODUCTION',
             roleOrProject: currentCompany || currentTitle || 'Professional Role',
             entryId,
             sectionType: 'experience',

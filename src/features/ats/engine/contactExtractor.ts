@@ -37,7 +37,11 @@ export function extractContactInfo(resumeText: string): ContactInfo {
   let candidateName: string | null = null;
   const invalidNameTokens = /\b(?:resume|curriculum|vitae|phone|email|profile|github|linkedin|portfolio|summary|experience|education|skills|projects|objective|contact|page)\b/i;
   for (let i = 0; i < Math.min(lines.length, 6); i++) {
-    const line = lines[i].trim();
+    const line = lines[i]
+      .trim()
+      .replace(/^#{1,6}\s+/, '')
+      .replace(/^[*_]{1,2}|[*_]{1,2}$/g, '')
+      .trim();
     if (
       line.length >= 2 &&
       line.length < 50 &&

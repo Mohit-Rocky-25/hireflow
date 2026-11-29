@@ -1,0 +1,613 @@
+{
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "jdSha256": "62ed8717a220ca737ad1ae0c8baf0e7e9ff9a846457ce1c589c611687b0a3d63",
+  "requiredSkills": [
+    {
+      "skillId": "java",
+      "canonical": "Java",
+      "required": "must",
+      "orAlternatives": [
+        "kotlin"
+      ],
+      "logicalExpression": {
+        "operator": "OR",
+        "operands": [
+          {
+            "operator": "LEAF",
+            "skillId": "java",
+            "canonical": "Java",
+            "rawText": "Java"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "kotlin",
+            "canonical": "Kotlin",
+            "rawText": "Kotlin"
+          }
+        ]
+      }
+    },
+    {
+      "skillId": "spring_boot",
+      "canonical": "Spring Boot",
+      "required": "must",
+      "orAlternatives": [
+        "spring_framework",
+        "quarkus",
+        "micronaut",
+        "ktor"
+      ],
+      "logicalExpression": {
+        "operator": "OR",
+        "operands": [
+          {
+            "operator": "LEAF",
+            "skillId": "spring_boot",
+            "canonical": "Spring Boot",
+            "rawText": "Spring Boot"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "spring_framework",
+            "canonical": "Spring Framework",
+            "rawText": "Spring Framework"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "quarkus",
+            "canonical": "Quarkus",
+            "rawText": "Quarkus"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "micronaut",
+            "canonical": "Micronaut",
+            "rawText": "Micronaut"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "ktor",
+            "canonical": "Ktor",
+            "rawText": "Ktor"
+          }
+        ]
+      }
+    },
+    {
+      "skillId": "rest_apis",
+      "canonical": "RESTful APIs",
+      "required": "must"
+    },
+    {
+      "skillId": "sql",
+      "canonical": "SQL",
+      "required": "must"
+    },
+    {
+      "skillId": "postgresql",
+      "canonical": "PostgreSQL",
+      "required": "must",
+      "orAlternatives": [
+        "mysql"
+      ],
+      "logicalExpression": {
+        "operator": "OR",
+        "operands": [
+          {
+            "operator": "LEAF",
+            "skillId": "postgresql",
+            "canonical": "PostgreSQL",
+            "rawText": "PostgreSQL"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "mysql",
+            "canonical": "MySQL",
+            "rawText": "MySQL"
+          }
+        ]
+      }
+    },
+    {
+      "skillId": "dns",
+      "canonical": "DNS",
+      "required": "must"
+    },
+    {
+      "skillId": "linux",
+      "canonical": "Linux",
+      "required": "must"
+    },
+    {
+      "skillId": "tcp_ip",
+      "canonical": "TCP/IP & Networking Fundamentals",
+      "required": "must"
+    },
+    {
+      "skillId": "git",
+      "canonical": "Git",
+      "required": "must"
+    },
+    {
+      "skillId": "unit_testing",
+      "canonical": "Automated Testing & QA",
+      "required": "must"
+    },
+    {
+      "skillId": "docker",
+      "canonical": "Docker",
+      "required": "nice"
+    },
+    {
+      "skillId": "docker_compose",
+      "canonical": "Docker Compose",
+      "required": "nice"
+    },
+    {
+      "skillId": "redis",
+      "canonical": "Redis",
+      "required": "nice",
+      "orAlternatives": [
+        "caching_strategies",
+        "performance_testing"
+      ],
+      "logicalExpression": {
+        "operator": "OR",
+        "operands": [
+          {
+            "operator": "LEAF",
+            "skillId": "redis",
+            "canonical": "Redis",
+            "rawText": "Redis"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "caching_strategies",
+            "canonical": "Caching Strategies",
+            "rawText": "caching"
+          },
+          {
+            "operator": "LEAF",
+            "skillId": "performance_testing",
+            "canonical": "Performance Testing",
+            "rawText": "performance testing"
+          }
+        ],
+        "rawText": "Redis, caching or performance testing."
+      }
+    },
+    {
+      "skillId": "ci_cd",
+      "canonical": "CI/CD Pipelines",
+      "required": "nice"
+    },
+    {
+      "skillId": "crm_platforms",
+      "canonical": "CRM Platforms",
+      "required": "nice"
+    },
+    {
+      "skillId": "vulnerability_management",
+      "canonical": "Vulnerability Assessment & Management",
+      "required": "nice"
+    }
+  ],
+  "candidates": {
+    "A": {
+      "name": "AARAV MEHTA",
+      "score": 93,
+      "mustHavesMet": "9/10",
+      "subscores": {
+        "mustHaveCoverage": 28.5,
+        "evidenceDepth": 25,
+        "impactMetrics": 11.6,
+        "projectsAndOss": 12.8,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 1 experience entry(ies) and 1 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (169 words < 200-word reliability threshold)"
+      ],
+      "penalties": [],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "java",
+          "provenance": "SKILLS_SECTION"
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "sql",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "linux",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "git",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "missing"
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "crm_platforms",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing"
+        }
+      ]
+    },
+    "B": {
+      "name": "RIYA SHARMA",
+      "score": 87,
+      "mustHavesMet": "8/10",
+      "subscores": {
+        "mustHaveCoverage": 27,
+        "evidenceDepth": 25,
+        "impactMetrics": 6.5,
+        "projectsAndOss": 15,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 3.5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 0 experience entry(ies) and 2 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (176 words < 200-word reliability threshold)"
+      ],
+      "penalties": [],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "java",
+          "provenance": "SKILLS_SECTION"
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "sql",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "linux",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "SKILLS_SECTION"
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "git",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "ci_cd",
+          "provenance": "ACADEMIC_PROJECT"
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "missing"
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing"
+        }
+      ]
+    },
+    "C": {
+      "name": "KARAN VERMA",
+      "score": 39,
+      "mustHavesMet": "0/10",
+      "subscores": {
+        "mustHaveCoverage": 15,
+        "evidenceDepth": 9,
+        "impactMetrics": 0,
+        "projectsAndOss": 6.8,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 2.5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 1 experience entry(ies) and 1 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (111 words < 200-word reliability threshold)",
+        "- 2 outlier/invalid metric claim(s) excluded from impact credit",
+        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+      ],
+      "penalties": [
+        {
+          "id": "word_count_outlier",
+          "label": "Resume Abnormally Brief",
+          "points": -4,
+          "reason": "Resume has 111 words (ideal technical resumes range between 140 and 1,200 words).",
+          "owner": "penalties",
+          "cause": "word_count_outlier"
+        }
+      ],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "java",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "SKILLS_SECTION"
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "sql",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "dns",
+          "provenance": "UNKNOWN"
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "linux",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "UNKNOWN"
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "git",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "docker",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT"
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "ci_cd",
+          "provenance": "UNKNOWN"
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "missing"
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing"
+        }
+      ]
+    }
+  }
+}

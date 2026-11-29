@@ -30,7 +30,7 @@ export const SOFTWARE_LANGUAGES: TaxonomySkill[] = [
     id: 'java',
     canonical: 'Java',
     category: 'languages',
-    aliases: ['Java', 'Java 8', 'Java 11', 'Java 17', 'Java 21', 'Core Java', 'J2EE'],
+    aliases: ['Java', 'Java 8', 'Java8', 'Java 11', 'Java11', 'Java 17', 'Java17', 'Java 21', 'Java21', 'Core Java', 'J2EE'],
     substitutes: [{ id: 'kotlin', similarity: 0.75 }, { id: 'csharp', similarity: 0.7 }],
     weight: 5,
   },

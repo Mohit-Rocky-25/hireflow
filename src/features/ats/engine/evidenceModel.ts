@@ -52,6 +52,7 @@ export type EnvironmentMaturity =
   | 'PRODUCTION'
   | 'STAGING'
   | 'DEVELOPMENT'
+  | 'LOCAL'
   | 'PROTOTYPE'
   | 'COURSEWORK_ENVIRONMENT'
   | 'RESEARCH_ENVIRONMENT'
@@ -59,6 +60,7 @@ export type EnvironmentMaturity =
 
 export type CandidateContribution =
   | 'DIRECT_IMPLEMENTATION'
+  | 'GENERIC_ASSERTION'
   | 'SUPPORTING_CONTRIBUTION'
   | 'ASSISTED_ACTIVITY'
   | 'OWNERSHIP'

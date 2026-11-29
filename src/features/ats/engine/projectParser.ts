@@ -24,40 +24,48 @@ interface IndexedLine {
   docEnd: number;
 }
 
-/**
- * Classifies project origin from title, description, and surrounding context.
- */
-export function classifyProjectOrigin(title: string, context: string = ''): ProjectOrigin {
-  const combined = `${title} ${context}`.toLowerCase();
-
-  if (/\b(?:hackathon|hack[a-z0-9_-]*|prize winner|devpost)\b/i.test(combined)) {
+function matchOriginText(text: string): ProjectOrigin | null {
+  if (/(?!\bhack(?:er|ed|ing)\b)\bhack[a-z0-9_-]*\b|\b(?:devpost|prize\s+winner)\b/i.test(text)) {
     return 'HACKATHON_PROJECT';
   }
-  if (/\b(?:academic|thesis|capstone|coursework|university|final year)\b/.test(combined)) {
+  if (/\b(?:academic|thesis|capstone|coursework|university|final year)\b/i.test(text)) {
     return 'ACADEMIC_PROJECT';
   }
-  if (/\b(?:open source|oss|contributor|pull request|github open source)\b/.test(combined)) {
+  if (/\b(?:open source|oss|contributor|pull request|github open source)\b/i.test(text)) {
     return 'OPEN_SOURCE_PROJECT';
   }
-  if (/\b(?:client project|consulting project|freelance)\b/.test(combined)) {
+  if (/\b(?:client project|consulting project|freelance)\b/i.test(text)) {
     return 'CLIENT_PROJECT';
   }
-  if (/\b(?:internal tool|enterprise system|company tool)\b/.test(combined)) {
+  if (/\b(?:internal tool|enterprise system|company tool)\b/i.test(text)) {
     return 'EMPLOYER_INTERNAL_PROJECT';
   }
-  if (/\b(?:research project|lab project|paper)\b/.test(combined)) {
+  if (/\b(?:research project|lab project)\b/i.test(text)) {
     return 'RESEARCH_PROJECT';
   }
-  if (/\b(?:personal|side project|hobby|prototype|self-built)\b/.test(combined)) {
+  if (/\b(?:personal|side project|hobby|prototype|self-built)\b/i.test(text)) {
     return 'PERSONAL_PROJECT';
   }
+  return null;
+}
+
+/**
+ * Classifies project origin from title first, then surrounding context.
+ * Prevents a generic word in a bullet from overriding an explicit project title.
+ */
+export function classifyProjectOrigin(title: string, context: string = ''): ProjectOrigin {
+  const fromTitle = matchOriginText(title || '');
+  if (fromTitle) return fromTitle;
+
+  const fromContext = matchOriginText(context || '');
+  if (fromContext) return fromContext;
 
   return 'PERSONAL_PROJECT';
 }
 
 /**
- * Detects whether the project achieved demonstrable production scale
- * or remains a prototype/development build.
+ * Detects project environment maturity without upgrading prototypes or local
+ * setups to PRODUCTION solely because a metric is present.
  */
 export function detectProjectMaturity(bullets: string[], origin: ProjectOrigin): EnvironmentMaturity {
   const combined = bullets.join(' ').toLowerCase();
@@ -68,9 +76,15 @@ export function detectProjectMaturity(bullets: string[], origin: ProjectOrigin):
   if (origin === 'RESEARCH_PROJECT') {
     return 'RESEARCH_ENVIRONMENT';
   }
+  if (/\b(?:prototype|poc|proof of concept)\b/i.test(combined)) {
+    return 'PROTOTYPE';
+  }
+  if (/\b(?:locally|local\s+dev|local\s+environment|localhost|docker\s+compose)\b/i.test(combined)) {
+    return 'LOCAL';
+  }
 
   const hasLiveProductionScale =
-    /\b(?:\d+k\+? active users|\d+k\+? requests|live in production|deployed to production|paying customers|sla\b)\b/i.test(
+    /\b(?:live in production|deployed to production|paying customers)\b/i.test(
       combined
     );
 
@@ -145,6 +159,7 @@ export function parseProjectSection(
     const sectionId = (section as { sectionId?: string }).sectionId || 'projects';
 
     let currentTitle = '';
+    let currentHeaderRaw = '';
     let currentUrl: string | undefined = undefined;
     let currentDates: string | undefined = undefined;
     let currentTechStack: string[] = [];
@@ -156,7 +171,7 @@ export function parseProjectSection(
       if (currentTitle || currentBullets.length > 0) {
         projectCount++;
         const entryId = `proj_entry_${projectCount}`;
-        const origin = classifyProjectOrigin(currentTitle, currentBullets.join(' '));
+        const origin = classifyProjectOrigin(currentHeaderRaw || currentTitle, currentBullets.join(' '));
         const maturity = detectProjectMaturity(currentBullets, origin);
         const projectSourceType: import('./evidenceModel').EvidenceSource =
           origin === 'ACADEMIC_PROJECT'
@@ -222,6 +237,7 @@ export function parseProjectSection(
       }
 
       currentTitle = '';
+      currentHeaderRaw = '';
       currentUrl = undefined;
       currentDates = undefined;
       currentTechStack = [];
@@ -253,6 +269,7 @@ export function parseProjectSection(
         if (dateMatch) currentDates = dateMatch[0];
 
         const parts = line.split(/[|•–—]\s+/).map(p => p.trim());
+        currentHeaderRaw = line;
         currentTitle = parts[0].replace(URL_REGEX, '').replace(DATE_REGEX, '').replace(/[|\-–—\s]+$/, '').trim();
 
         if (parts.length > 1) {

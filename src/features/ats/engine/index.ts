@@ -682,6 +682,7 @@ export function runAtsEngine(
     band: scoring.band,
     confidence: scoring.confidence,
     confidenceReason: scoring.confidenceReason,
+    confidenceFactors: scoring.confidenceFactors,
     headline: scoring.headline,
     candidateName: scanIdentity.candidateName,
     employerName: scanIdentity.employerName,

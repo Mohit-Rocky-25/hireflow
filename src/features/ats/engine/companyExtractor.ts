@@ -90,8 +90,11 @@ export function extractEmployerFromJd(jdText: string): CompanyExtractionResult {
 function cleanCompanyName(raw: string): string {
   return raw
     .trim()
+    .replace(/^#{1,6}\s+/, '')
+    .replace(/[*_`]+/g, '')
     .replace(/[.,:;!?]+$/, '')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function isValidCompanyName(name: string): boolean {

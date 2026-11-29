@@ -56,6 +56,13 @@ export type MetricClaimSupport =
   | 'UNSUPPORTED'
   | 'NEGATED';
 
+export type MetricCredibilityStatus =
+  | 'SUPPORTED'
+  | 'PARTIALLY_SUPPORTED'
+  | 'UNVERIFIED'
+  | 'OUTLIER_REQUIRES_REVIEW'
+  | 'INVALID_MATHEMATICAL_INTERPRETATION';
+
 export interface MetricContextInfo {
   responsibility?: string;
   achievement?: string;
@@ -123,6 +130,7 @@ export interface MetricEvidence {
   uncertaintyNotes?: string[];
 
   claimSupport?: MetricClaimSupport;
+  credibilityStatus?: MetricCredibilityStatus;
   deduplicationKey?: string;
   isDuplicate?: boolean;
   jdRelevanceScore?: number;
@@ -150,6 +158,7 @@ export interface ImpactEvidenceTraceItem {
   documentStart?: number;
   documentEnd?: number;
   claimSupport?: MetricClaimSupport;
+  credibilityStatus?: MetricCredibilityStatus;
 }
 
 export interface ImpactEvaluationResult {

@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "status": "PHASE_16_2_ARCHITECTURAL_BENCHMARK_FIXTURES",
+    "original_phase16_1_raw_sources": "UNAVAILABLE_ON_DISK",
+    "original_pdf_sha256_prefixes": {
+      "candidateA": "7059a16abb89cf0d",
+      "candidateB": "914b6a6f8d5b2838",
+      "candidateC": "5f733ca920100be6",
+      "jd": "6e9177d9e808b0e2"
+    },
+    "note": "Original raw .txt inputs for the 2026-11-29 PDFs were not present on disk. These fixtures test the exact architectural invariants and failure modes observed in Phase 16.1 without fabricating or claiming original hash identity."
+  },
+  "jd": {
+    "markdownHeaderJd": "# **Associate Backend Engineer (Java)**\nCompany: **Example Technology Labs**\nLocation: Bengaluru\n\nRequired Qualifications:\n- Java and Spring Boot\n- PostgreSQL / SQL\n- Docker\n- Automated Testing (Unit Testing)\n- REST APIs\n- Redis Caching\n\nPreferred Qualifications:\n- Kafka\n- Linux\n- CI/CD"
+  },
+  "resumes": {
+    "candidateA_specificInternAndProjects": "# Priya Nair\npriya.nair@example.com | +91 9876543211 | github.com/priya-nair\n\nSummary\nBackend engineering graduate with hands-on Java, Spring Boot, PostgreSQL, Docker, and JUnit experience.\n\nExperience\nSoftware Engineering Intern, FinCore Systems (Jan 2025 - Jun 2025)\n- Built and maintained Spring Boot REST API endpoints in a staging environment with mentor-reviewed PRs.\n- Reduced batch reconciliation job runtime from 3 hours to 2 hours 15 minutes by indexing PostgreSQL queries and batching writes.\n- Integrated HubSpot CRM webhook ingestion for internal lead-sync testing.\n\nProjects\nOrderFlow — Distributed Order Service (Personal Project)\n- Engineered Java 17 + Spring Boot REST APIs backed by PostgreSQL and Redis caching, containerized with Docker Compose locally.\n- Wrote 45+ JUnit 5 and Mockito unit and integration tests achieving 84% branch coverage.\n- Reduced p95 checkout query latency from 420 ms to 145 ms using composite database indexes.\n\nEducation\nB.Tech Computer Science, IIIT, 2025\n\nSkills\nJava, Spring Boot, PostgreSQL, SQL, Docker, JUnit, Redis, REST APIs, Git",
+    "candidateB_honestResearchAndDisclaimers": "Arjun Mehta\narjun.mehta@example.com | +91 9876543212 | github.com/arjun-mehta\n\nSummary\nEntry-level backend developer building foundational engineering skills in a learning and experimentation environment.\n\nExperience\nBackend Trainee Intern, DevStart Labs (May 2024 - Aug 2024)\n- Assisted senior engineers with Java REST API bug fixes in a sandbox environment; did not independently own production deployments.\n- Investigated Linux kernel and network configuration documentation to understand container troubleshooting.\n- Note: this was a mentor-reviewed internship, not a production incident-response environment.\n\nProjects\nTaskTracker (Academic Coursework Project)\n- Built a basic Spring Boot and PostgreSQL CRUD service for coursework.\n\nEducation\nB.E. Information Technology, 2024\n\nSkills\nJava, Spring Boot, PostgreSQL, Linux, Docker",
+    "candidateC_genericKeywordStuffed": "Karan Verma\nkaran.verma@example.com | +91 9876543213 | github.com/karan-verma\n\nSummary\nBackend Engineer skilled in Java, Spring Boot, PostgreSQL, Docker, Kafka, Redis, REST APIs, Unit Testing, CI/CD, Linux.\n\nExperience\nSoftware Engineer, CloudMock Solutions (Jul 2024 - Present)\n- Used Java, Spring Boot, PostgreSQL, Docker, Kafka, Redis, REST APIs, and CI/CD across backend services.\n- Worked with HubSpot CRM integrations and microservices.\n\nProjects\nMegaScale Platform\n- Used Java, Spring Boot, PostgreSQL, Redis, Kafka, Docker, Linux, and Unit Testing.\n- Improved system performance by 99.999% and handled 1000000000 RPS.\n\nEducation\nB.Tech Computer Science, 2024\n\nSkills\nJava, Spring Boot, PostgreSQL, Docker, Kafka, Redis, REST APIs, Unit Testing, CI/CD, Linux"
+  }
+}

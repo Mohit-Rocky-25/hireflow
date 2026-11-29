@@ -1,0 +1,842 @@
+{
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "jdSha256": "62ed8717a220ca737ad1ae0c8baf0e7e9ff9a846457ce1c589c611687b0a3d63",
+  "candidates": {
+    "A": {
+      "name": "AARAV MEHTA",
+      "score": 94,
+      "mustHavesMet": "10/10",
+      "subscores": {
+        "mustHaveCoverage": 30,
+        "evidenceDepth": 25,
+        "impactMetrics": 11.6,
+        "projectsAndOss": 12.8,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 1 experience entry(ies) and 1 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (172 words < 200-word reliability threshold)"
+      ],
+      "penalties": [],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "java",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "sql",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Reduced preparation time from approximately 3 hours to 2 hours 15 minutes across four reporting cycles by indexing SQL queries.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
+              "candidateContribution": "UNCLEAR_CONTRIBUTION"
+            }
+          ]
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "linux",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "git",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, with Git feature-branch workflows.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "LOCAL",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, with Git feature-branch workflows.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "LOCAL",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, with Git feature-branch workflows.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "LOCAL",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented Redis caching and reduced checkout p95 latency from 420 ms to 145 ms.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "crm_platforms",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Integrated HubSpot CRM webhook ingestion for internal lead-sync testing.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        }
+      ]
+    },
+    "B": {
+      "name": "RIYA SHARMA",
+      "score": 89,
+      "mustHavesMet": "9/10",
+      "subscores": {
+        "mustHaveCoverage": 28.5,
+        "evidenceDepth": 25,
+        "impactMetrics": 6.5,
+        "projectsAndOss": 15,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 3.5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 0 experience entry(ies) and 2 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (181 words < 200-word reliability threshold)"
+      ],
+      "penalties": [],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "java",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented a Java 17 and Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented a Java 17 and Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented a Java 17 and Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "sql",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented a Java 17 and Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented a Java 17 and Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "linux",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "SKILLS_SECTION",
+          "evidence": [
+            {
+              "quote": "Java 17, Spring Boot, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, JUnit, Docker, Docker Compose, Redis, REST APIs, CI/CD",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY"
+            }
+          ]
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "git",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used JUnit to write 25 tests for service logic, invalid requests and booking conflicts, achieving 86% branch coverage.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "verified",
+          "satisfiedBySkillId": "ci_cd",
+          "provenance": "ACADEMIC_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker Compose to run the API and PostgreSQL locally, managed via Git feature branches and GitHub Actions CI/CD.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "OPERATIONAL_RESPONSIBILITY"
+            }
+          ]
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        }
+      ]
+    },
+    "C": {
+      "name": "KARAN VERMA",
+      "score": 39,
+      "mustHavesMet": "0/10",
+      "subscores": {
+        "mustHaveCoverage": 15,
+        "evidenceDepth": 9,
+        "impactMetrics": 0,
+        "projectsAndOss": 6.8,
+        "seniorityFit": 0,
+        "formatAndParse": 10,
+        "tierFit": 2.5,
+        "niceToHaveCoverage": 6.7,
+        "titleAlignment": 10,
+        "educationAndCerts": 4,
+        "parseHealth": 5
+      },
+      "confidence": "Medium",
+      "confidenceFactors": [
+        "+ Parsed 1 experience entry(ies) and 1 project(s)",
+        "+ All expected standard resume sections detected",
+        "- Brief resume length (111 words < 200-word reliability threshold)",
+        "- 2 outlier/invalid metric claim(s) excluded from impact credit",
+        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+      ],
+      "penalties": [
+        {
+          "id": "word_count_outlier",
+          "label": "Resume Abnormally Brief",
+          "points": -4,
+          "reason": "Resume has 111 words (ideal technical resumes range between 140 and 1,200 words).",
+          "owner": "penalties",
+          "cause": "word_count_outlier"
+        }
+      ],
+      "skillResults": [
+        {
+          "skillId": "java",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "java",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Worked on Java and Spring Boot services.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "spring_boot",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "spring_boot",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Worked on Java and Spring Boot services.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "rest_apis",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "rest_apis",
+          "provenance": "SKILLS_SECTION",
+          "evidence": [
+            {
+              "quote": "Java, Spring Boot, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Unit Testing, Docker, Redis, CI/CD, REST APIs",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY"
+            }
+          ]
+        },
+        {
+          "skillId": "sql",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "sql",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "postgresql",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "postgresql",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "dns",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "linux",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "linux",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "tcp_ip",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "tcp_ip",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "git",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "git",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "unit_testing",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "unit_testing",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "docker",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "docker",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "docker_compose",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "docker_compose",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "redis",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "redis",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "ci_cd",
+          "required": "nice",
+          "status": "weak",
+          "satisfiedBySkillId": "ci_cd",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "PRODUCTION",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "crm_platforms",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "skillId": "vulnerability_management",
+          "required": "nice",
+          "status": "missing",
+          "evidence": []
+        }
+      ]
+    }
+  }
+}

@@ -181,9 +181,10 @@ export function computeAtsScore(input: ScorerInput) {
  
   // Strictly monotonic: adding any demonstrated skill or weak skill adds positive contribution, never reduces
   const baseTarget = Math.max(1, mustTotalCount * 0.85); // spec-exempt: legacy scorer awaiting Stage 3
+  const cappedWeakContribution = Math.min(baseTarget * 0.35, weakFoundSkills.length * 0.18);
   const evidenceDepthFactor = Math.min(
     1.0,
-    (verifiedFoundSkills.length * 1.0 + weakFoundSkills.length * 0.25 + totalEvidenceTierSum * 0.1) / (baseTarget + 0.5) // spec-exempt: legacy scorer awaiting Stage 3
+    (verifiedFoundSkills.length * 1.0 + cappedWeakContribution + totalEvidenceTierSum * 0.1) / (baseTarget + 0.5) // spec-exempt: legacy scorer awaiting Stage 3
   );
   const evidenceDepth = Math.round(evidenceDepthFactor * activeWeights.evidenceDepth * 10) / 10;
 
@@ -248,7 +249,14 @@ export function computeAtsScore(input: ScorerInput) {
     seenProjectKeys.add(dedupKey);
 
     const bulletCount = p.bullets.length;
-    const hasMetrics = p.bullets.some((b) => (b.metricEvidences?.length || 0) > 0);
+    const hasCredibleMetric = p.bullets.some((b) =>
+      (b.metricEvidences || []).some(
+        (m) =>
+          m.credibilityStatus !== 'OUTLIER_REQUIRES_REVIEW' &&
+          m.credibilityStatus !== 'INVALID_MATHEMATICAL_INTERPRETATION' &&
+          m.claimSupport !== 'NEGATED'
+      )
+    );
     const projText = [
       pName,
       ...((p as any).technologies || []),
@@ -260,12 +268,43 @@ export function computeAtsScore(input: ScorerInput) {
       s.canonical.toLowerCase(),
       s.skillId.replace(/_/g, ' ').toLowerCase(),
     ]);
-    const hasSubstantialBullet = p.bullets.some((b) => b.hasStrongVerb && b.rawText.trim().length >= 50);
+    const hasSpecificAction = p.bullets.some(
+      (b) =>
+        b.hasStrongVerb ||
+        /\b(?:built|implemented|designed|developed|architected|engineered|created|migrated|optimized|configured|deployed|wrote|tested|automated|refactored|integrated|benchmarked|reduced|improved)\b/i.test(
+          b.rawText
+        )
+    );
+    const hasOutlierMetric = p.bullets.some((b) =>
+      (b.metricEvidences || []).some(
+        (m) =>
+          m.credibilityStatus === 'OUTLIER_REQUIRES_REVIEW' ||
+          m.credibilityStatus === 'INVALID_MATHEMATICAL_INTERPRETATION'
+      )
+    );
+    const hasGenericOrUnverifiedBulletsOnly =
+      p.bullets.length > 0 &&
+      p.bullets.every(
+        (b) =>
+          /^(?:[-•*]\s*)?(?:worked\s+(?:on|with)|used|utilized|utilised|leveraged|applied|handled)\b/i.test(
+            b.rawText.trim()
+          ) ||
+          (b.metricEvidences || []).some(
+            (m) =>
+              m.credibilityStatus === 'OUTLIER_REQUIRES_REVIEW' ||
+              m.credibilityStatus === 'INVALID_MATHEMATICAL_INTERPRETATION'
+          )
+      );
     const hasJdRelevance = jdTermsLower.some((t) => t.length >= 2 && projText.includes(t));
-    const isSubstantialOrRelevant = hasJdRelevance || hasMetrics || bulletCount >= 2 || hasSubstantialBullet;
+    const isSubstantialOrRelevant =
+      (!hasGenericOrUnverifiedBulletsOnly &&
+        (hasJdRelevance || hasCredibleMetric || bulletCount >= 2 || hasSpecificAction)) ||
+      (hasCredibleMetric && hasSpecificAction && !hasOutlierMetric);
     const quality = isSubstantialOrRelevant
-      ? Math.min(1.0, 0.7 + (bulletCount >= 3 ? 0.15 : 0) + (hasMetrics ? 0.15 : 0))
-      : 0.35;
+      ? Math.min(1.0, 0.7 + (bulletCount >= 3 ? 0.15 : 0) + (hasCredibleMetric ? 0.15 : 0))
+      : hasGenericOrUnverifiedBulletsOnly
+        ? 0.45
+        : 0.35;
     uniqueProjectQualities.push(quality);
   }
   uniqueProjectQualities.sort((a, b) => b - a);
@@ -494,10 +533,46 @@ export function computeAtsScore(input: ScorerInput) {
   // Determine Band
   const band = getVerdictBand(finalScore);
 
-  // Parse Quality & Confidence
+  // Parse Quality & Confidence (Assessment Reliability — independent of candidate employability)
   let parseQuality: 'High' | 'Medium' | 'Poor' = 'High';
   let confidence: 'High' | 'Medium' | 'Low' = 'High';
   let confidenceReason: string | undefined = undefined;
+  const confidenceFactors: string[] = [];
+
+  if (experience.length > 0 || projects.length > 0) {
+    confidenceFactors.push(`+ Parsed ${experience.length} experience entry(ies) and ${projects.length} project(s)`);
+  }
+  if (missingStandardSections.length === 0) {
+    confidenceFactors.push('+ All expected standard resume sections detected');
+  }
+
+  const outlierMetricCount = impactEval.evaluatedMetrics.filter(
+    (m) =>
+      m.credibilityStatus === 'OUTLIER_REQUIRES_REVIEW' ||
+      m.credibilityStatus === 'INVALID_MATHEMATICAL_INTERPRETATION'
+  ).length;
+  const genericOrWeakDominated =
+    weakFoundSkills.length > verifiedFoundSkills.length && verifiedFoundSkills.length <= 2;
+  const unresolvedReqCount =
+    (input as { jdAnalysis?: { unresolvedRequirements?: unknown[] } }).jdAnalysis?.unresolvedRequirements?.length || 0;
+
+  if (wordCount < 200) {
+    confidenceFactors.push(`- Brief resume length (${wordCount} words < 200-word reliability threshold)`);
+  } else {
+    confidenceFactors.push(`+ Sufficient resume length (${wordCount} words)`);
+  }
+  if (missingStandardSections.length >= 2) {
+    confidenceFactors.push(`- Missing standard sections: ${missingStandardSections.join(', ')}`);
+  }
+  if (outlierMetricCount > 0) {
+    confidenceFactors.push(`- ${outlierMetricCount} outlier/invalid metric claim(s) excluded from impact credit`);
+  }
+  if (genericOrWeakDominated) {
+    confidenceFactors.push('- Matched skills rely primarily on generic assertions or skills-list mentions');
+  }
+  if (unresolvedReqCount > 0) {
+    confidenceFactors.push(`- ${unresolvedReqCount} unresolved/ambiguous JD requirement expression(s)`);
+  }
 
   if (experience.length === 0 && projects.length === 0) {
     parseQuality = 'Poor';
@@ -513,6 +588,18 @@ export function computeAtsScore(input: ScorerInput) {
     parseQuality = 'Medium';
     confidence = 'Medium';
     confidenceReason = `Missing standard sections (${missingStandardSections.join(', ')}) may reduce ATS parsing reliability.`;
+  } else if (outlierMetricCount > 0 && genericOrWeakDominated) {
+    confidence = 'Low';
+    confidenceReason = `${outlierMetricCount} unverified/outlier metric claim(s) and predominantly generic skill assertions limit scoring confidence.`;
+  } else if (outlierMetricCount > 0) {
+    confidence = 'Medium';
+    confidenceReason = `${outlierMetricCount} metric claim(s) were flagged as outliers requiring verification and excluded from positive impact credit.`;
+  } else if (genericOrWeakDominated) {
+    confidence = 'Medium';
+    confidenceReason = 'Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.';
+  } else if (unresolvedReqCount > 0) {
+    confidence = 'Medium';
+    confidenceReason = `${unresolvedReqCount} JD requirement expression(s) could not be cleanly parsed into deterministic logic.`;
   }
 
   // Fix First items (qualitative priority when not backed by simulateFix delta)
@@ -760,6 +847,7 @@ export function computeAtsScore(input: ScorerInput) {
     band,
     confidence,
     confidenceReason,
+    confidenceFactors,
     headline,
     subscores,
     activeWeights,

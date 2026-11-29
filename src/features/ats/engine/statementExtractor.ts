@@ -47,6 +47,16 @@ const DIRECT_IMPLEMENTATION_VERBS = [
   'coded',
   'created',
   'authored',
+  'wrote',
+  'fixed',
+  'patched',
+  'tested',
+  'verified',
+  'validated',
+  'containerized',
+  'instrumented',
+  'indexed',
+  'batched',
   'optimized',
   'refactored',
   'integrated',
@@ -68,6 +78,13 @@ const OPERATIONAL_VERBS = [
   'operated',
   'administered',
   'triaged',
+  'troubleshot',
+  'resolved',
+  'diagnosed',
+  'debugged',
+  'mitigated',
+  'analyzed',
+  'analysed',
   'scaled',
   'upgraded',
 ];
@@ -99,7 +116,10 @@ const TEAM_OBSERVER_REGEX =
 
 // Negation & special sentiments
 const NEGATED_USAGE_REGEX =
-  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|no\s+production\s+use\s+of|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:use|implement|deploy|adopt|achieve)|not\s+(?:used|implemented|deployed|adopted|achieved)|decided\s+against|avoided\s+using)\b/i;
+  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|no\s+production\s+use\s+of|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:independently\s+)?(?:use|implement|deploy|adopt|achieve|own|manage|lead|operate|handle)|not\s+(?:a\s+)?production\s+(?:incident[- ]?response|system|deployment|operations?)|not\s+(?:used|implemented|deployed|adopted|achieved)|decided\s+against|avoided\s+using)\b/i;
+
+const RESEARCH_DOCUMENTATION_REGEX =
+  /\b(?:investigated|studied|read|reviewed|examined)\b[^.?!;]{0,70}\b(?:documentation|docs|manual|man\s+pages|specification|rfc|architecture\s+guide|reference)\b/i;
 
 const MIGRATED_AWAY_REGEX =
   /\b(?:(?:migrated|moved|transitioned|re-?architected|switched)\s+away\s+from|phased\s+out|removed|deprecated|sunset|decommissioned|retired)\b/i;
@@ -194,7 +214,19 @@ function detectVerbContribution(lowerClause: string): {
     }
   }
 
-  return { actionVerb: undefined, candidateContribution: 'DIRECT_IMPLEMENTATION' };
+  const specificInfinitiveMatch = lowerClause.match(
+    /\b(?:used|utilized|utilised|leveraged|applied)\b[^.!?;]{1,45}\bto\s+(build|write|create|run|deploy|configure|test|validate|automate|implement|design|optimize|orchestrate|containerize|provision|monitor|debug)\b/i
+  );
+  if (specificInfinitiveMatch) {
+    return { actionVerb: specificInfinitiveMatch[1].toLowerCase(), candidateContribution: 'DIRECT_IMPLEMENTATION' };
+  }
+
+  const genericMatch = lowerClause.match(/\b(worked\s+on|worked\s+with|used|utilized|utilised|leveraged|applied|handled)\b/i);
+  if (genericMatch) {
+    return { actionVerb: genericMatch[1].toLowerCase(), candidateContribution: 'GENERIC_ASSERTION' };
+  }
+
+  return { actionVerb: undefined, candidateContribution: 'UNCLEAR_CONTRIBUTION' };
 }
 
 function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' | 'start' | 'end'> {
@@ -215,6 +247,9 @@ function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' |
   }
   if (ASPIRATIONAL_INTENT_REGEX.test(lower)) {
     return { negationSentiment: 'ASPIRATIONAL', isNegated: false, candidateContribution: 'EVALUATION_ONLY' };
+  }
+  if (RESEARCH_DOCUMENTATION_REGEX.test(lower)) {
+    return { negationSentiment: 'EVALUATION_ONLY', isNegated: false, candidateContribution: 'FAMILIARITY_ONLY' };
   }
   if (
     EVALUATION_EXPLICIT_REGEX.test(lower) ||
@@ -481,14 +516,14 @@ export function analyzeStatement(
     positiveClauses.length > 0 ? positiveClauses.map(c => c.text).join(' ').toLowerCase() : lower;
 
   const positiveVerbInfo = detectVerbContribution(verbSearchText);
-  if (positiveClauses.length > 0 && positiveVerbInfo.candidateContribution !== 'FAMILIARITY_ONLY') {
-    actionVerb = positiveVerbInfo.actionVerb;
-    candidateContribution = positiveVerbInfo.candidateContribution;
-  } else if (
+  if (
     clausePolarities.length > 0 &&
     clausePolarities.every(c => c.candidateContribution === 'FAMILIARITY_ONLY')
   ) {
     candidateContribution = 'FAMILIARITY_ONLY';
+  } else if (positiveClauses.length > 0 && positiveVerbInfo.candidateContribution !== 'FAMILIARITY_ONLY') {
+    actionVerb = positiveVerbInfo.actionVerb;
+    candidateContribution = positiveVerbInfo.candidateContribution;
   } else {
     const fullVerbInfo = detectVerbContribution(lower);
     actionVerb = fullVerbInfo.actionVerb;
@@ -498,8 +533,19 @@ export function analyzeStatement(
   // 3. Detect Environment Maturity
   let environmentMaturity: EnvironmentMaturity = 'UNKNOWN';
 
-  const isExplicitProduction =
-    /\b(?:production|prod|live users|high availability|ha|99\.\d+%|sla|rps|qps|daily transactions|real-time payment|scale)\b/i.test(
+  const isExplicitNonProductionDisclaimer =
+    /\b(?:not\s+(?:a\s+)?production|non-?production|no\s+production)\b/i.test(lower);
+
+  const isExplicitLocal =
+    /\b(?:locally|local\s+dev(?:elopment)?|local\s+environment|localhost|docker[\s-]+compose)\b/i.test(
+      lower
+    );
+
+  const isExplicitStaging =
+    /\b(?:staging|pre-?prod|qa\s+environment|test\s+environment)\b/i.test(lower);
+
+  const isExplicitDevelopment =
+    /\b(?:sandbox|dev\s+environment|development\s+environment|mentor-?reviewed)\b/i.test(
       lower
     );
 
@@ -513,12 +559,30 @@ export function analyzeStatement(
       lower
     );
 
+  const isExplicitProduction =
+    !isExplicitNonProductionDisclaimer &&
+    (context?.isProject
+      ? /\b(?:production\s+(?:deployment|system|service|cluster|traffic|environment)|deployed\s+to\s+production|live\s+in\s+production|live\s+users|paying\s+customers)\b/i.test(
+          lower
+        )
+      : /\b(?:production|prod|live\s+users|high\s+availability|ha|99\.\d+%|sla|rps|qps|daily\s+transactions|real-time\s+payment|scale)\b/i.test(
+          lower
+        ));
+
   if (isExplicitPrototype) {
     environmentMaturity = 'PROTOTYPE';
   } else if (isCoursework || context?.sectionType === 'education') {
     environmentMaturity = 'COURSEWORK_ENVIRONMENT';
+  } else if (isExplicitLocal) {
+    environmentMaturity = 'LOCAL';
+  } else if (isExplicitStaging) {
+    environmentMaturity = 'STAGING';
+  } else if (isExplicitDevelopment || isExplicitNonProductionDisclaimer) {
+    environmentMaturity = 'DEVELOPMENT';
   } else if (isExplicitProduction) {
     environmentMaturity = 'PRODUCTION';
+  } else if (context?.employmentType === 'INTERNSHIP') {
+    environmentMaturity = 'DEVELOPMENT';
   } else if (context?.employmentType === 'FULL_TIME' || context?.sectionType === 'experience') {
     // Standard professional employment context
     environmentMaturity = 'PRODUCTION';

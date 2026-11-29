@@ -38,7 +38,7 @@
     {"id": "material_ui", "canonical": "Material UI", "category": "frontend", "aliases": ["Material UI", "MUI", "Material-UI"], "related": ["react", "css"]},
     {"id": "node_js", "canonical": "Node.js", "category": "backend", "aliases": ["Node.js", "NodeJS", "Node"], "related": ["javascript", "express", "backend"]},
     {"id": "express", "canonical": "Express", "category": "backend", "aliases": ["Express", "Express.js", "ExpressJS"], "related": ["node_js", "rest_apis"]},
-    {"id": "spring_boot", "canonical": "Spring Boot", "category": "backend", "aliases": ["Spring Boot", "Spring Framework", "Spring"], "related": ["java", "microservices"]},
+    {"id": "spring_boot", "canonical": "Spring Boot", "category": "backend", "aliases": ["Spring Boot", "SpringBoot"], "related": ["java", "microservices"]},
     {"id": "django", "canonical": "Django", "category": "backend", "aliases": ["Django", "Django REST Framework", "DRF"], "related": ["python", "backend"]},
     {"id": "flask", "canonical": "Flask", "category": "backend", "aliases": ["Flask"], "related": ["python", "rest_apis"]},
     {"id": "fastapi", "canonical": "FastAPI", "category": "backend", "aliases": ["FastAPI"], "related": ["python", "rest_apis", "asyncio"]},
