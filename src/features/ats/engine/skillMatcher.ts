@@ -1093,6 +1093,11 @@ export function matchRequiredSkills(
 
         // Hydrate exact evidence quotes from structuredProfile matched evidence records
         // so that role/project provenance, environment maturity, and contribution are authoritative.
+        const mentionToken = chosenCanonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const idToken = chosenCompId.replace(/_/g, '[\\s_-]?').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const explicitMentionRegex = new RegExp(`(?:^|[^a-z0-9])${mentionToken}(?:$|[^a-z0-9])|(?:^|[^a-z0-9])${idToken}(?:$|[^a-z0-9])`, 'i');
+        const hasExplicitMention = (text: string) => explicitMentionRegex.test(text);
+
         const matchedRecords = profile.allEvidenceRecords
           .filter(e => match.evidenceIds.includes(e.id))
           .sort((a, b) => {
@@ -1100,6 +1105,10 @@ export function matchRequiredSkills(
               s === 'PROFESSIONAL_EXPERIENCE' ? 5 : s === 'INTERNSHIP' ? 4 : s === 'CLIENT_PROJECT' || s === 'OPEN_SOURCE' ? 3 : s === 'PERSONAL_PROJECT' ? 2 : s === 'ACADEMIC_PROJECT' ? 1 : 0;
             const rankContrib = (c: string) =>
               c === 'ARCHITECTED_SYSTEM' || c === 'DIRECT_IMPLEMENTATION' || c === 'OPERATIONAL_OWNERSHIP' ? 3 : c === 'ASSISTED_ACTIVITY' ? 2 : 1;
+            const explicitDiff =
+              (hasExplicitMention(b.originalText) ? 1 : 0) -
+              (hasExplicitMention(a.originalText) ? 1 : 0);
+            if (explicitDiff !== 0) return explicitDiff;
             const directDiff =
               (b.competencyIds.includes(chosenCompId) ? 1 : 0) -
               (a.competencyIds.includes(chosenCompId) ? 1 : 0);

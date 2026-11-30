@@ -331,6 +331,31 @@ export function validateClaimSupport(
   }
 
   // 2d. Check Ambiguous / Unresolved Phrasing
+  // Training, guided exercise, or sandbox learning statements are valid source quotations whose
+  // claim strength is PARTIALLY_SUPPORTED (exposure/training), NOT AMBIGUOUS.
+  const isTrainingOrGuidedLearning =
+    /\b(?:trained|training|learned|practiced|studied|completed|guided|supervised|sandbox|coursework|bootcamp|workshop|exercises?)\b/i.test(
+      quotation
+    );
+
+  if (
+    isTrainingOrGuidedLearning &&
+    (effectiveSentiment === 'UNCLEAR_CONTEXT' ||
+      effectiveContribution === 'UNCLEAR_CONTRIBUTION' ||
+      evidenceRecord.verificationStatus === 'CONTEXT_UNRESOLVED')
+  ) {
+    return {
+      status: 'PARTIALLY_SUPPORTED',
+      claimType: 'ACADEMIC_KNOWLEDGE',
+      reasons: [
+        `Source quotation verifies training/guided exposure to "${competencyId}", but does not establish independent production implementation.`,
+      ],
+      limitations: [
+        `Training or sandbox exercise evidence supports familiarity with "${competencyId}" without independent production deployment.`,
+      ],
+    };
+  }
+
   if (
     effectiveSentiment === 'UNCLEAR_CONTEXT' ||
     effectiveContribution === 'UNCLEAR_CONTRIBUTION' ||

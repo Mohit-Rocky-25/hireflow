@@ -555,15 +555,33 @@ function classifyCategories(
   contextText: string,
   unit: string | undefined,
   isMeasuredChange: boolean,
-  percentile?: string
+  percentile?: string,
+  exactQuote?: string
 ): { primary: MetricCategory; all: MetricCategory[] } {
   const lower = contextText.toLowerCase();
+  const quoteLower = (exactQuote ?? contextText).toLowerCase();
   const cats: MetricCategory[] = [];
+  const isWorkloadCountUnit =
+    unit === 'requests' ||
+    unit === 'users' ||
+    unit === 'transactions' ||
+    unit === 'records' ||
+    unit === 'messages' ||
+    unit === 'events' ||
+    unit === 'queries' ||
+    unit === 'sessions';
+  const quoteHasLatencySignal =
+    /\b(?:latenc(?:y|ies)|response\s+times?|p99|p95|p90|p50)\b/i.test(quoteLower) || unit === 'ms';
 
   if (isMeasuredChange) {
     cats.push('OUTCOME');
   }
-  if (percentile || unit === 'ms' || /\b(?:latenc(?:y|ies)|response\s+times?|p99|p95|p90|p50)\b/i.test(lower)) {
+  if (
+    percentile ||
+    unit === 'ms' ||
+    ((!isWorkloadCountUnit || isMeasuredChange || quoteHasLatencySignal) &&
+      /\b(?:latenc(?:y|ies)|response\s+times?|p99|p95|p90|p50)\b/i.test(lower))
+  ) {
     cats.push('LATENCY');
   }
   if (
@@ -1438,12 +1456,15 @@ export function extractMetricsFromText(
 
     const exactQuote = text.slice(cStart, cEnd);
     const tfInfo = detectTimeframe(exactQuote).timeframe !== 'unspecified' ? detectTimeframe(exactQuote) : detectTimeframe(windowText);
-    const percentile = detectPercentile(windowText);
+    const isTimeUnit = unit === 'ms' || unit === 'seconds' || unit === 'minutes';
+    const percentile = isTimeUnit
+      ? detectPercentile(windowText)
+      : detectPercentile(exactQuote);
 
     const isRate = tfInfo.timeframe !== 'unspecified' || unit === 'rps' || unit === 'qps' || unit === 'tps';
     const changeType: MetricChangeType = isRate ? 'RATE' : 'ABSOLUTE_VALUE';
 
-    const { primary, all } = classifyCategories(windowText, unit, false, percentile);
+    const { primary, all } = classifyCategories(windowText, unit, false, percentile, exactQuote);
     const { docStart, docEnd } = localizeOffsetInResume(exactQuote, text, context?.resumeText, context?.searchHintStart);
 
     const isUpperBoundedOnly = qualifier === 'up to';
@@ -1709,6 +1730,17 @@ export function evaluateResumeImpact(params: {
       reason = 'EXCLUDED: Metric lacks a valid unit or coherent transition direction.';
     } else if (m.polarity === 'AMBIGUOUS' && !m.isDerivedMathValid && m.metricCategories.includes('OUTCOME')) {
       reason = 'EXCLUDED: Ambiguous numeric transition without clear outcome context.';
+    } else if (
+      m.metricCategory === 'SCALE' &&
+      m.changeType === 'ABSOLUTE_VALUE' &&
+      !m.isDerivedMathValid &&
+      m.unit === 'requests' &&
+      /\b(?:tested\s+(?:with|under)|under\s+load|load[- ]test(?:ing|ed)?|concurrent\s+requests?)\b/i.test(
+        m.bulletQuote || m.sourceQuote
+      )
+    ) {
+      reason =
+        'EXCLUDED: Load-test concurrency/workload condition; serves as test context rather than standalone latency or production scale impact.';
     } else if (seenDedupKeys.has(dedupKey)) {
       m.isDuplicate = true;
       reason = 'EXCLUDED: Duplicate or paraphrased metric already credited.';

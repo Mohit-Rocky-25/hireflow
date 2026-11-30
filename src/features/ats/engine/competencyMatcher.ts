@@ -777,6 +777,13 @@ export function matchRequirementsWithContext(
           matchedTechnology: singleRes.competencyIds[0] || singleRes.canonical,
           evidenceQuotes: profile.allEvidenceRecords
             .filter(e => singleRes.evidenceIds.includes(e.id))
+            .sort((a, b) => {
+              const tok = resolvedCanonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const rx = new RegExp(`(?:^|[^a-z0-9])${tok}(?:$|[^a-z0-9])`, 'i');
+              const expDiff = (rx.test(b.originalText) ? 1 : 0) - (rx.test(a.originalText) ? 1 : 0);
+              if (expDiff !== 0) return expDiff;
+              return a.competencyIds.length - b.competencyIds.length;
+            })
             .map(e => e.originalText),
         };
       });

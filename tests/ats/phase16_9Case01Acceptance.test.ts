@@ -8,6 +8,7 @@ import {
 import { atsToAuditInput } from '../../src/features/ats/journalAdapter';
 import { planAuditRecord } from '../../src/features/journal/auditRecorder';
 import { buildDossierModel } from '../../src/features/dossier/dossierModel';
+import { generateMarkdownDossier } from '../../src/features/dossier/exportDossier';
 import { generateDocxDossier } from '../../src/features/dossier/exportDocx';
 import { generatePdfDossier } from '../../src/features/dossier/exportPdf';
 import { extractEmployerFromJd } from '../../src/features/ats/engine/companyExtractor';
@@ -231,10 +232,95 @@ describe('Case 01 Acceptance Remediation & End-to-End Verification', () => {
     expect(model.summary[0]).toContain("AARAV MEHTA's resume");
     expect(model.summary[0]).not.toContain('The resume "Scanned Resume"');
 
+    const md = generateMarkdownDossier(model);
+    expect(md).toContain('- **Candidate**: AARAV MEHTA');
+    expect(md).not.toContain('- **Candidate**: AARAV MEHTA (Scanned Resume)');
+    expect(md).toContain('- **Source File**: Scanned Resume');
+
     const docx = await generateDocxDossier(model);
     const pdf = await generatePdfDossier(model);
     expect(docx.size).toBeGreaterThan(0);
     expect(pdf.byteLength).toBeGreaterThan(0);
+  });
+
+  it('verifies metric semantics, direct SQL/PostgreSQL selection, quote/claim separation, and markdown employer cleanup', () => {
+    const resumeWithExplicitSql = CASE01_RESUME.replace(
+      '- Practiced SQL and relational database exercises in a sandbox training environment.',
+      '- Designed basic relational database tables and performed CRUD operations using SQL.'
+    ).replace(
+      '- Reduced p95 API response time from 420 ms to 280 ms in controlled testing.\n- Tested with 100 concurrent requests.',
+      '- Reduced p95 API response time from 420 ms to 280 ms in controlled testing under 100 concurrent requests.'
+    );
+    const jdWithMarkdownCompany = CASE01_JD.replace(
+      'Vertex Digital Systems',
+      '**Vertex Digital Systems**'
+    );
+
+    const { result } = runAtsEngine(resumeWithExplicitSql, jdWithMarkdownCompany, 'auto');
+
+    // 1. Metric semantics: 100 concurrent requests is SCALE (never LATENCY) with 0 standalone credit
+    const trace = result.impactTrace || [];
+    const concurrencyMetric = trace.find((t) => t.sourceQuote.includes('100 concurrent requests'));
+    expect(concurrencyMetric).toBeDefined();
+    expect(concurrencyMetric?.metricCategory).toBe('SCALE');
+    expect(concurrencyMetric?.metricCategories).not.toContain('LATENCY');
+    expect(concurrencyMetric?.credited).toBe(false);
+    expect(concurrencyMetric?.creditWeight).toBe(0);
+
+    const latencyMetric = trace.find((t) => t.sourceQuote.includes('420 ms') && t.sourceQuote.includes('280 ms'));
+    expect(latencyMetric?.metricCategory).toBe('OUTCOME');
+    expect(latencyMetric?.metricCategories).toContain('LATENCY');
+    expect(latencyMetric?.credited).toBe(true);
+
+    const usersMetric = trace.find((t) => t.sourceQuote.includes('35 volunteer student users'));
+    expect(usersMetric?.metricCategory).toBe('SCALE');
+
+    // 2. Direct SQL and PostgreSQL evidence selection (not database indexing)
+    const snap = createAuthoritativeReportSnapshot(result, resumeWithExplicitSql, jdWithMarkdownCompany, {
+      resumeFileName: 'Scanned Resume',
+      targetCompany: result.employerName || undefined,
+      candidateName: result.candidateName || undefined,
+    });
+    const pgInv = snap.competencies.find((s) => /postgresql/i.test(s.canonical));
+    expect(pgInv).toBeDefined();
+    expect(pgInv?.evidenceQuotes?.[0]).toContain('PostgreSQL');
+    expect(pgInv?.evidenceQuotes?.[0]).not.toContain('database indexing');
+    const sqlInv = snap.competencies.find((s) => /\bsql\b/i.test(s.canonical) && !/postgresql|sqlite/i.test(s.canonical));
+    if (sqlInv) {
+      expect(sqlInv.evidenceQuotes?.[0]).toContain('CRUD operations using SQL');
+      expect(sqlInv.evidenceQuotes?.[0]).not.toContain('database indexing');
+    }
+
+    // 3. Quote validity independent of claim strength for training sentences
+    const trainingCitations = (result.citationLedger?.citations || []).filter((c) =>
+      /Learned Java|guided ticket-management|supervised debugging/i.test(c.originalQuotation)
+    );
+    expect(trainingCitations.length).toBeGreaterThan(0);
+    for (const cit of trainingCitations) {
+      expect(cit.validationStatus).toBe('VERIFIED_EXACT');
+      if (/Learned Java|supervised debugging/i.test(cit.originalQuotation)) {
+        expect(cit.claimSupport).toBe('PARTIALLY_SUPPORTED');
+      }
+    }
+
+    // 4. Employer markdown cleanup
+    expect(result.employerName).toBe('Vertex Digital Systems');
+    expect(result.employerName).not.toContain('**');
+
+    // 5. Complete JD requirement classification and logical groups in authoritative snapshot
+    const allReqs = snap.competencies;
+    expect(allReqs.some((r) => /\bjava\b/i.test(r.canonical) && r.required === 'must')).toBe(true);
+    expect(allReqs.some((r) => /spring/i.test(r.canonical) && r.required === 'must')).toBe(true);
+    expect(allReqs.some((r) => /postgres/i.test(r.canonical) && r.required === 'must' && r.found)).toBe(true);
+    expect(allReqs.some((r) => /\bmysql\b/i.test(r.canonical) && !r.found)).toBe(false);
+    expect(allReqs.some((r) => /docker/i.test(r.canonical) && r.required === 'nice')).toBe(true);
+    expect(allReqs.some((r) => /aws/i.test(r.canonical) && r.required === 'nice')).toBe(true);
+    expect(allReqs.some((r) => /git/i.test(r.canonical))).toBe(true);
+    expect(allReqs.some((r) => /test|debug/i.test(r.canonical))).toBe(true);
+    expect(allReqs.some((r) => /ci\/cd/i.test(r.canonical))).toBe(true);
+    expect(allReqs.some((r) => /oop/i.test(r.canonical) || /data structures/i.test(r.canonical))).toBe(true);
+    expect(allReqs.some((r) => /http|rest/i.test(r.canonical))).toBe(true);
+    expect(allReqs.some((r) => /deploy|monitor/i.test(r.canonical))).toBe(true);
   });
 
   it('generalizes 2-line project headers and company extraction without Aarav/Vertex hardcoding', () => {

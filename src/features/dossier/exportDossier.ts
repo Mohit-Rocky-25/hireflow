@@ -45,7 +45,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(``);
     lines.push(`- **Target Role**: ${targetRole}${roleLevel} at ${targetCompany}${targetTier}`);
     lines.push(`- **Industry & Domain**: ${model.target?.industry || 'Technology & Software'}`);
-    lines.push(`- **Candidate**: ${candidateName} (${resumeLabel})`);
+    lines.push(`- **Candidate**: ${candidateName}`);
+    lines.push(`- **Source File**: ${resumeLabel}`);
     lines.push(`- **Date**: ${genDate}`);
     lines.push(`- **Engine Version**: TalentLens Market Intelligence Engine v${engineVer}`);
     lines.push(`- **Placement Readiness**: ${readiness}`);
@@ -203,7 +204,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`# HireFlow Candidate Audit Report — ATS Resume Roaster™ 4-Layer Diagnostic Audit`);
     lines.push(``);
     lines.push(`- **Target Role**: ${targetRole} at ${targetCompany}`);
-    lines.push(`- **Candidate**: ${candidateName} (${resumeLabel})`);
+    lines.push(`- **Candidate**: ${candidateName}`);
+    lines.push(`- **Source File**: ${resumeLabel}`);
     lines.push(`- **Date**: ${genDate}`);
     lines.push(`- **Engine Version**: ATS Resume Roaster Engine v${engineVer}`);
     lines.push(`- **Screening Readiness**: ${readiness}`);
@@ -377,7 +379,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
   lines.push(`# HireFlow Candidate Audit Report — Technical Career Dossier`);
   lines.push(``);
   lines.push(`- **Target Role**: ${targetRole} at ${targetCompany}`);
-  lines.push(`- **Candidate**: ${candidateName} (${resumeLabel})`);
+  lines.push(`- **Candidate**: ${candidateName}`);
+  lines.push(`- **Source File**: ${resumeLabel}`);
   lines.push(`- **Engine Version**: v${engineVer}`);
   lines.push(``);
   lines.push(`## Overall Benchmark Score: ${model.headline?.score ?? 0} / 100`);

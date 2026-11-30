@@ -294,7 +294,10 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     }
   );
 
-  page.drawText(`Candidate: ${model.candidate.name} (${model.candidate.resumeLabel})`, {
+  const candidateDisplay = model.candidate.name && model.candidate.name !== 'Unresolved Candidate'
+    ? `Candidate: ${model.candidate.name} | Source: ${model.candidate.resumeLabel}`
+    : `Candidate: ${model.candidate.name} (${model.candidate.resumeLabel})`;
+  page.drawText(candidateDisplay, {
     x: margin + 12,
     y: y - 42,
     size: 8,

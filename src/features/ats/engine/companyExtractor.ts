@@ -28,7 +28,7 @@ export function extractEmployerFromJd(jdText: string): CompanyExtractionResult {
     return { companyName: null, confidence: 'low', source: 'unresolved' };
   }
 
-  const cleanText = jdText.trim();
+  const cleanText = jdText.trim().replace(/[*_`]+/g, '');
   const lines = cleanText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
   // 1. Explicit metadata / header lines

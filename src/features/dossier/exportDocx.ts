@@ -40,7 +40,8 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
     new Paragraph({
       children: [
         new TextRun({ text: 'Candidate: ', bold: true }),
-        new TextRun(`${candidateName} (${resumeLabel})`),
+        new TextRun(candidateName),
+        new TextRun({ text: ` | Source File: ${resumeLabel}` }),
         new TextRun({ text: ` | Generated: ${generatedDate}` }),
         new TextRun({ text: ` | Engine: ${isTalentLens ? 'TalentLens Market Engine' : isAtsRoast ? 'ATS Roaster' : 'HireFlow'} v${engineVersion}` }),
       ],
