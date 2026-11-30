@@ -374,7 +374,18 @@ export function executiveSummary(
 ): string[] {
   const where = [m.target.roleTitle, m.target.company].filter(Boolean).join(' at ') || 'the selected role';
   const out: string[] = [];
-  out.push(`The resume "${m.candidate.resumeLabel}" scored ${m.headline.score} out of 100 for ${where} and ${BAND_TEXT[scoreBand(m.headline.score)]}.`);
+  const hasNamedCandidate =
+    Boolean(m.candidate.name) &&
+    m.candidate.name !== 'Unresolved Candidate' &&
+    m.candidate.name !== 'Candidate';
+  const isGenericLabel = /^(?:Scanned Resume|Pasted Resume|Custom Resume|Current Resume)$/i.test(
+    m.candidate.resumeLabel || ''
+  );
+  const subjectLabel =
+    hasNamedCandidate && isGenericLabel
+      ? `${m.candidate.name}'s resume`
+      : `The resume "${m.candidate.resumeLabel}"`;
+  out.push(`${subjectLabel} scored ${m.headline.score} out of 100 for ${where} and ${BAND_TEXT[scoreBand(m.headline.score)]}.`);
   if (kind === 'talentlens') {
     out.push(`TalentLens Benchmark: Evaluated against ${m.target.company || 'target company'}'s bar (${m.target.tier || 'Enterprise'} tier) with multi-layer competency and market currency calibration.`);
   } else if (kind === 'ats_roast') {

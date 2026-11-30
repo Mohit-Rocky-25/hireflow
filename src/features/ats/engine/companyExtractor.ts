@@ -48,10 +48,11 @@ export function extractEmployerFromJd(jdText: string): CompanyExtractionResult {
   const introBlock = lines.slice(0, 10).join(' ');
 
   const introPatterns = [
-    /\b(?:At|About)\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3}),?\s+(?:we\s+are|we're|is\s+a|is\s+looking|is\s+seeking|is\s+hiring|we\s+build|our\s+mission)\b/i,
-    /\b(?:Join|Welcome\s+to)\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})(?:[!.,]|\s+as\b)/i,
-    /\bAbout\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3}):/i,
-    /\b([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})\s+is\s+(?:a\s+leading|a\s+fast-growing|a\s+pioneering|building|looking\s+for|seeking)\b/i,
+    /\b(?:At|About)\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3}),?\s+(?:we\s+are|we're|is\s+a|is\s+looking|is\s+seeking|is\s+hiring|we\s+build|our\s+mission)\b/,
+    /\b(?:Join|Welcome\s+to)\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})(?:[!.,]|\s+as\b)/,
+    /\bteam\s+at\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})(?:[!.,]|\s|$)/i,
+    /\bAbout\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3}):/,
+    /\b([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})\s+is\s+(?:a\s+leading|a\s+fast-growing|a\s+pioneering|building|looking\s+for|seeking)\b/,
   ];
 
   for (const pattern of introPatterns) {
@@ -65,9 +66,9 @@ export function extractEmployerFromJd(jdText: string): CompanyExtractionResult {
   }
 
   // 3. Title line context
-  // e.g. "Backend Engineer at PayGrid Systems", "PayGrid Systems - Senior Python Developer"
+  // e.g. "Backend Engineer at PayGrid Systems", "PayGrid Systems - Senior Python Developer", "Graduate Backend Software Engineer — Vertex Digital Systems"
   for (const line of lines.slice(0, 5)) {
-    const atMatch = line.match(/(?:Software|Backend|Frontend|Full[\s-]?Stack|Data|ML|DevOps|System)?\s*(?:Engineer|Developer|Architect|Lead)\s+(?:at|@)\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})/i);
+    const atMatch = line.match(/(?:Software|Backend|Frontend|Full[\s-]?Stack|Data|ML|DevOps|System)?\s*(?:Engineer|Developer|Architect|Lead)\s+(?:at|@|[-–—|])\s+([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,3})/i);
     if (atMatch && atMatch[1]) {
       const candidate = cleanCompanyName(atMatch[1]);
       if (isValidCompanyName(candidate)) {
@@ -99,7 +100,8 @@ function cleanCompanyName(raw: string): string {
 
 function isValidCompanyName(name: string): boolean {
   if (!name || name.length < 2 || name.length > 60) return false;
-  if (/^(?:the|an?)\s+team$/i.test(name)) return false;
+  if (/^(?:the|an?|its|our|your|this|that)\s+/i.test(name)) return false;
+  if (/\b(?:engineering|product|application|platform)\s+team$/i.test(name)) return false;
   const lower = name.toLowerCase();
   if (FORBIDDEN_COMPANY_TOKENS.has(lower)) return false;
   return true;

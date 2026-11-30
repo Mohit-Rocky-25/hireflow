@@ -515,7 +515,7 @@ export function inferStatementEnvironmentMaturity(
   const lower = statement.replace(/^[*\-•▪●\d.]+\s+/, '').trim().toLowerCase();
 
   const isExplicitNonProductionDisclaimer =
-    /\b(?:not\s+(?:a\s+)?production|non-?production|no\s+production)\b/i.test(lower);
+    /\b(?:not\s+(?:a\s+)?production|non-?production|no\s+(?:[a-z]+\s+){0,2}production)\b/i.test(lower);
 
   const isExplicitLocal =
     /\b(?:locally|local\s+dev(?:elopment)?|local\s+environment|localhost|docker[\s-]+compose)\b/i.test(

@@ -1093,9 +1093,24 @@ export function matchRequiredSkills(
 
         // Hydrate exact evidence quotes from structuredProfile matched evidence records
         // so that role/project provenance, environment maturity, and contribution are authoritative.
-        const matchedRecords = profile.allEvidenceRecords.filter(e =>
-          match.evidenceIds.includes(e.id)
-        );
+        const matchedRecords = profile.allEvidenceRecords
+          .filter(e => match.evidenceIds.includes(e.id))
+          .sort((a, b) => {
+            const rankSource = (s: string) =>
+              s === 'PROFESSIONAL_EXPERIENCE' ? 5 : s === 'INTERNSHIP' ? 4 : s === 'CLIENT_PROJECT' || s === 'OPEN_SOURCE' ? 3 : s === 'PERSONAL_PROJECT' ? 2 : s === 'ACADEMIC_PROJECT' ? 1 : 0;
+            const rankContrib = (c: string) =>
+              c === 'ARCHITECTED_SYSTEM' || c === 'DIRECT_IMPLEMENTATION' || c === 'OPERATIONAL_OWNERSHIP' ? 3 : c === 'ASSISTED_ACTIVITY' ? 2 : 1;
+            const directDiff =
+              (b.competencyIds.includes(chosenCompId) ? 1 : 0) -
+              (a.competencyIds.includes(chosenCompId) ? 1 : 0);
+            if (directDiff !== 0) return directDiff;
+            const sDiff = rankSource(b.sourceType) - rankSource(a.sourceType);
+            if (sDiff !== 0) return sDiff;
+            // Defect E: Prefer focused, direct technology-usage statements over broad multi-skill lists
+            const focusDiff = a.competencyIds.length - b.competencyIds.length;
+            if (focusDiff !== 0) return focusDiff;
+            return rankContrib(b.candidateContribution) - rankContrib(a.candidateContribution);
+          });
         if (matchedRecords.length > 0) {
           result.evidence = dedupeEvidenceQuotes(
             matchedRecords.map(ev =>

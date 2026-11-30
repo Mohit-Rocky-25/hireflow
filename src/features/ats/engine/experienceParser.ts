@@ -281,7 +281,9 @@ export function parseExperienceSection(
       if (dateMatch && !isBullet) {
         const prevCompany = currentCompany;
         const hadPendingCompany = pendingCompanyLineStart !== null;
-        commitEntry();
+        if (!hadPendingCompany) {
+          commitEntry();
+        }
 
         currentDateRange = dateMatch[0];
         const withoutDate = stripDateFromLine(line, dateMatch[0]);

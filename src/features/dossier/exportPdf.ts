@@ -1293,11 +1293,13 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       const isApplicable = dim.applicable !== false && maxPts > 0;
       const ratio = isApplicable ? (dim.contribution ?? 0) / maxPts : 0;
       const [okLabel, warnLabel] = DIMENSION_HEALTH_LABELS[dim.id] || ['Optimal', 'Needs Attention'];
+      const effectiveWarnLabel =
+        dim.id === 'impactMetrics' && (dim.contribution ?? 0) > 0 ? 'Partial Impact' : warnLabel;
       return {
         label: dim.label,
         score: isApplicable ? `${dim.contribution ?? 0} / ${maxPts} pts` : 'N/A (Redistributed)',
         weight: `${maxPts}%`,
-        status: !isApplicable ? 'Redistributed' : ratio >= 0.7 ? okLabel : warnLabel,
+        status: !isApplicable ? 'Redistributed' : ratio >= 0.7 ? okLabel : effectiveWarnLabel,
       };
     });
 

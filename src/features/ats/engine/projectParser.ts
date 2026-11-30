@@ -249,13 +249,29 @@ export function parseProjectSection(
       const isBullet = /^[*\-•▪●]+\s+/.test(line) || /^\d+[.)]\s+/.test(line);
       const isTechStackLine = /^(?:tech\s*stack|technologies)\s*:/i.test(line);
       const nextLine = indexedLines[i + 1]?.text || '';
+      const lineAfterNext = indexedLines[i + 2]?.text || '';
       const nextIsSubLine =
         /^[*\-•▪●]+\s+/.test(nextLine) ||
-        /^(?:tech\s*stack|technologies)\s*:/i.test(nextLine);
+        /^(?:tech\s*stack|technologies)\s*:/i.test(nextLine) ||
+        (DATE_REGEX.test(nextLine) &&
+          !/^[*\-•▪●]+\s+/.test(nextLine) &&
+          (/^[*\-•▪●]+\s+/.test(lineAfterNext) || /^(?:tech\s*stack|technologies)\s*:/i.test(lineAfterNext)));
 
       if (isTechStackLine) {
         const stackStr = line.split(':').slice(1).join(':') || '';
         currentTechStack = stackStr.split(',').map(s => s.trim()).filter(Boolean);
+        entryEnd = docEnd;
+      } else if (
+        !isBullet &&
+        currentTitle &&
+        currentBullets.length === 0 &&
+        !currentDates &&
+        DATE_REGEX.test(line) &&
+        line.length < 60
+      ) {
+        // 2-line project header: date line immediately following project title
+        const dateMatch = line.match(DATE_REGEX);
+        currentDates = dateMatch ? dateMatch[0] : line;
         entryEnd = docEnd;
       } else if (!isBullet && line.length < 95 && nextIsSubLine) {
         commitProject();

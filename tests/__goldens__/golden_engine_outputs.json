@@ -2,19 +2,19 @@
   "ats_single_backend": {
     "success": true,
     "result": {
-      "score": 62,
+      "score": 60,
       "band": "Needs work",
       "confidence": "Medium",
       "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
       "confidenceFactors": [
-        "+ Parsed 2 experience entry(ies) and 2 project(s)",
+        "+ Parsed 1 experience entry(ies) and 2 project(s)",
         "+ All expected standard resume sections detected",
         "+ Sufficient resume length (222 words)",
         "- Matched skills rely primarily on generic assertions or skills-list mentions"
       ],
       "headline": "High Risk ATS Profile (2/9 must-haves met) · Missing core job requirements",
       "candidateName": "ADITYA SHARMA",
-      "employerName": "the Role",
+      "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
@@ -179,9 +179,9 @@
         "candidateName": "ADITYA SHARMA",
         "candidateDisplayName": "ADITYA SHARMA",
         "isCandidateIdentified": true,
-        "employerName": "the Role",
-        "employerDisplayName": "the Role",
-        "isEmployerIdentified": true,
+        "employerName": null,
+        "employerDisplayName": "Employer not detected",
+        "isEmployerIdentified": false,
         "jobTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "resumeContentHash": "92918ca1",
         "jdContentHash": "e2f88830",
@@ -193,9 +193,9 @@
           "id": "ev_1",
           "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_1",
           "locator": {
             "charStart": 364,
@@ -203,7 +203,7 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1"
           },
           "competencyIds": [
@@ -216,7 +216,7 @@
           ],
           "actionPerformed": "engineered",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "SOURCE_VALIDATED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -237,14 +237,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "15,000 requests/minute",
               "sourceStart": 63,
               "sourceEnd": 85,
               "documentStart": 427,
               "documentEnd": 449,
               "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "SCALE",
               "metricCategories": [
@@ -265,11 +265,11 @@
                 "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                 "roleOrProject": "Groww India"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.9,
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
               "credibilityStatus": "PARTIALLY_SUPPORTED"
             }
           ],
@@ -281,9 +281,9 @@
           "id": "ev_2",
           "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_2",
           "locator": {
             "charStart": 479,
@@ -291,7 +291,7 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2"
           },
           "competencyIds": [
@@ -301,7 +301,7 @@
             "PostgreSQL"
           ],
           "candidateContribution": "UNCLEAR_CONTRIBUTION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "RESUME_SUPPORTED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -317,14 +317,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "Reduced PostgreSQL query latency by 38%",
               "sourceStart": 0,
               "sourceEnd": 39,
               "documentStart": 479,
               "documentEnd": 518,
               "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "OUTCOME",
               "metricCategories": [
@@ -346,14 +346,14 @@
                 "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                 "roleOrProject": "Groww India"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.9,
               "uncertaintyNotes": [
                 "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
               ],
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
               "credibilityStatus": "PARTIALLY_SUPPORTED"
             }
           ],
@@ -365,9 +365,9 @@
           "id": "ev_3",
           "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_3",
           "locator": {
             "charStart": 578,
@@ -375,14 +375,14 @@
             "lineStart": 13,
             "lineEnd": 13,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3"
           },
           "competencyIds": [],
           "matchedTerminology": [],
           "actionPerformed": "built",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "RESUME_SUPPORTED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -878,8 +878,8 @@
         },
         "sections": [
           {
-            "sectionId": "sec_summary_header",
-            "type": "summary",
+            "sectionId": "sec_contact_header",
+            "type": "header",
             "rawTitle": "Contact & Header",
             "content": "ADITYA SHARMA\nBengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
             "charStart": 0,
@@ -890,7 +890,7 @@
               "charEnd": 134,
               "lineStart": 1,
               "lineEnd": 3,
-              "sectionId": "sec_summary_header"
+              "sectionId": "sec_contact_header"
             }
           },
           {
@@ -966,34 +966,6 @@
           {
             "company": "Groww India",
             "title": "Software Engineering Intern",
-            "dateRangeStr": "Date Range Not Specified",
-            "isCurrent": false,
-            "bullets": [],
-            "charStart": 287,
-            "charEnd": 340,
-            "id": "exp_entry_1",
-            "employerName": "Groww India",
-            "jobTitle": "Software Engineering Intern",
-            "employmentType": "INTERNSHIP",
-            "originalDateText": "Unspecified",
-            "responsibilities": [],
-            "achievements": [],
-            "technologies": [],
-            "competencies": [],
-            "evidenceRecords": [],
-            "parsingConfidence": 0.75,
-            "locator": {
-              "charStart": 287,
-              "charEnd": 340,
-              "lineStart": 9,
-              "lineEnd": 9,
-              "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_1"
-            }
-          },
-          {
-            "company": "Groww India",
-            "title": "Software Engineer",
             "dateRangeStr": "May 2025 - July 2025",
             "startYear": 2025,
             "endYear": 2025,
@@ -1010,14 +982,14 @@
                 "metricMatched": "15,000 requests/minute",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "15,000 requests/minute",
                     "sourceStart": 63,
                     "sourceEnd": 85,
                     "documentStart": 427,
                     "documentEnd": 449,
                     "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "SCALE",
                     "metricCategories": [
@@ -1038,11 +1010,11 @@
                       "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -1074,14 +1046,14 @@
                 "metricMatched": "Reduced PostgreSQL query latency by 38%",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                     "sourceStart": 0,
                     "sourceEnd": 39,
                     "documentStart": 479,
                     "documentEnd": 518,
                     "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -1103,14 +1075,14 @@
                       "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -1159,14 +1131,14 @@
                 }
               }
             ],
-            "charStart": 362,
+            "charStart": 287,
             "charEnd": 680,
-            "id": "exp_entry_2",
+            "id": "exp_entry_1",
             "employerName": "Groww India",
-            "jobTitle": "Software Engineer",
+            "jobTitle": "Software Engineering Intern",
             "startMonth": "May",
             "endMonth": "July",
-            "employmentType": "UNKNOWN",
+            "employmentType": "INTERNSHIP",
             "originalDateText": "May 2025 - July 2025",
             "responsibilities": [
               "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks."
@@ -1190,9 +1162,9 @@
                 "id": "ev_1",
                 "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_1",
                 "locator": {
                   "charStart": 364,
@@ -1200,7 +1172,7 @@
                   "lineStart": 11,
                   "lineEnd": 11,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_1"
                 },
                 "competencyIds": [
@@ -1213,7 +1185,7 @@
                 ],
                 "actionPerformed": "engineered",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "SOURCE_VALIDATED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -1234,14 +1206,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "15,000 requests/minute",
                     "sourceStart": 63,
                     "sourceEnd": 85,
                     "documentStart": 427,
                     "documentEnd": 449,
                     "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "SCALE",
                     "metricCategories": [
@@ -1262,11 +1234,11 @@
                       "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -1278,9 +1250,9 @@
                 "id": "ev_2",
                 "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_2",
                 "locator": {
                   "charStart": 479,
@@ -1288,7 +1260,7 @@
                   "lineStart": 12,
                   "lineEnd": 12,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_2"
                 },
                 "competencyIds": [
@@ -1298,7 +1270,7 @@
                   "PostgreSQL"
                 ],
                 "candidateContribution": "UNCLEAR_CONTRIBUTION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "RESUME_SUPPORTED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -1314,14 +1286,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                     "sourceStart": 0,
                     "sourceEnd": 39,
                     "documentStart": 479,
                     "documentEnd": 518,
                     "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -1343,14 +1315,14 @@
                       "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -1362,9 +1334,9 @@
                 "id": "ev_3",
                 "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_3",
                 "locator": {
                   "charStart": 578,
@@ -1372,14 +1344,14 @@
                   "lineStart": 13,
                   "lineEnd": 13,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_3"
                 },
                 "competencyIds": [],
                 "matchedTerminology": [],
                 "actionPerformed": "built",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "RESUME_SUPPORTED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -1390,14 +1362,14 @@
                 "extractionConfidence": 0.95
               }
             ],
-            "parsingConfidence": 0.75,
+            "parsingConfidence": 0.95,
             "locator": {
-              "charStart": 362,
+              "charStart": 287,
               "charEnd": 680,
-              "lineStart": 11,
+              "lineStart": 9,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2"
+              "entryId": "exp_entry_1"
             }
           }
         ],
@@ -2109,9 +2081,9 @@
             "id": "ev_1",
             "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
             "locator": {
               "charStart": 364,
@@ -2119,7 +2091,7 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1"
             },
             "competencyIds": [
@@ -2132,7 +2104,7 @@
             ],
             "actionPerformed": "engineered",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "SOURCE_VALIDATED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -2153,14 +2125,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "15,000 requests/minute",
                 "sourceStart": 63,
                 "sourceEnd": 85,
                 "documentStart": 427,
                 "documentEnd": 449,
                 "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "SCALE",
                 "metricCategories": [
@@ -2181,11 +2153,11 @@
                   "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                   "roleOrProject": "Groww India"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.9,
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                 "credibilityStatus": "PARTIALLY_SUPPORTED"
               }
             ],
@@ -2197,9 +2169,9 @@
             "id": "ev_2",
             "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
             "locator": {
               "charStart": 479,
@@ -2207,7 +2179,7 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2"
             },
             "competencyIds": [
@@ -2217,7 +2189,7 @@
               "PostgreSQL"
             ],
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "RESUME_SUPPORTED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -2233,14 +2205,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                 "sourceStart": 0,
                 "sourceEnd": 39,
                 "documentStart": 479,
                 "documentEnd": 518,
                 "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "OUTCOME",
                 "metricCategories": [
@@ -2262,14 +2234,14 @@
                   "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                   "roleOrProject": "Groww India"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.9,
                 "uncertaintyNotes": [
                   "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                 ],
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                 "credibilityStatus": "PARTIALLY_SUPPORTED"
               }
             ],
@@ -2281,9 +2253,9 @@
             "id": "ev_3",
             "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3",
             "locator": {
               "charStart": 578,
@@ -2291,14 +2263,14 @@
               "lineStart": 13,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_3"
             },
             "competencyIds": [],
             "matchedTerminology": [],
             "actionPerformed": "built",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "RESUME_SUPPORTED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -2843,10 +2815,10 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -2869,10 +2841,10 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -2895,10 +2867,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
             "claimType": "DIRECT_TECHNOLOGY_USAGE",
             "validationStatus": "AMBIGUOUS",
@@ -3594,10 +3566,10 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -3649,10 +3621,10 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -3704,10 +3676,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION",
               "claimType": "DIRECT_TECHNOLOGY_USAGE",
               "validationStatus": "AMBIGUOUS",
@@ -4392,10 +4364,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
             "claimType": "DIRECT_TECHNOLOGY_USAGE",
             "validationStatus": "AMBIGUOUS",
@@ -4500,11 +4472,11 @@
             "postgresql"
           ],
           "evidenceContexts": [
-            "PROFESSIONAL_EXPERIENCE::PRODUCTION"
+            "INTERNSHIP::DEVELOPMENT"
           ],
           "limitations": [],
-          "explanation": "Demonstrated through verified production experience at experience with quantified engineering impact.",
-          "confidence": 0.95
+          "explanation": "Demonstrated in professional internship environment.",
+          "confidence": 0.85
         },
         {
           "requirementId": "redis",
@@ -4689,11 +4661,11 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 62% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "mustHaveCoverage": 15,
         "evidenceDepth": 10.1,
-        "impactMetrics": 9.7,
+        "impactMetrics": 7.4,
         "projectsAndOss": 15,
         "seniorityFit": 0,
         "formatAndParse": 10,
@@ -4758,10 +4730,10 @@
               "charStart": 479,
               "charEnd": 575,
               "hasMetric": true,
-              "evidenceTier": 1,
+              "evidenceTier": 0.85,
               "isSubstitute": false,
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION"
             }
           ],
@@ -4786,11 +4758,11 @@
               "postgresql"
             ],
             "evidenceContexts": [
-              "PROFESSIONAL_EXPERIENCE::PRODUCTION"
+              "INTERNSHIP::DEVELOPMENT"
             ],
             "limitations": [],
-            "explanation": "Demonstrated through verified production experience at experience with quantified engineering impact.",
-            "confidence": 0.95
+            "explanation": "Demonstrated in professional internship environment.",
+            "confidence": 0.85
           },
           "isSubstituteMatch": false,
           "validatedCitations": [
@@ -4804,10 +4776,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION",
               "claimType": "DIRECT_TECHNOLOGY_USAGE",
               "validationStatus": "AMBIGUOUS",
@@ -4825,7 +4797,7 @@
           ],
           "claimSupport": "AMBIGUOUS",
           "citationValidity": "AMBIGUOUS",
-          "provenance": "PROFESSIONAL_EXPERIENCE",
+          "provenance": "INTERNSHIP",
           "attribution": "UNCLEAR_CONTRIBUTION"
         },
         {
@@ -5401,12 +5373,12 @@
       "missingKeywordsCount": 2,
       "bestFitTier": "Top Product",
       "seniorityFit": {
-        "candidateYears": 0.3,
+        "candidateYears": 0,
         "requiredYears": 0,
         "level": "entry",
-        "fitExplanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 3 months qualifying tenure against 0 years required.",
+        "fitExplanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 0 months qualifying tenure against 0 years required. (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "shortfallMonths": 0,
-        "surplusMonths": 3,
+        "surplusMonths": 0,
         "status": "MEETS_REQUIREMENT"
       },
       "seniorityMatchResult": {
@@ -5416,41 +5388,41 @@
         "isMandatoryGateActive": true,
         "requiredYears": 0,
         "requiredMonths": 0,
-        "demonstratedYears": 0.3,
-        "demonstratedMonths": 3,
-        "touchedMonths": 3,
-        "completedYears": 0.3,
-        "completedMonths": 3,
-        "minPossibleQualifyingMonths": 3,
-        "maxPossibleQualifyingMonths": 3,
-        "minPossibleCompletedQualifyingMonths": 3,
-        "maxPossibleCompletedQualifyingMonths": 3,
+        "demonstratedYears": 0,
+        "demonstratedMonths": 0,
+        "touchedMonths": 0,
+        "completedYears": 0,
+        "completedMonths": 0,
+        "minPossibleQualifyingMonths": 0,
+        "maxPossibleQualifyingMonths": 0,
+        "minPossibleCompletedQualifyingMonths": 0,
+        "maxPossibleCompletedQualifyingMonths": 0,
         "reachesRequirementOnlyViaActiveMonth": false,
         "shortfallMonths": 0,
         "touchedShortfallMonths": 0,
         "completedShortfallMonths": 0,
         "minCompletedShortfallMonths": 0,
         "maxCompletedShortfallMonths": 0,
-        "expectedCompletedMonths": 3,
+        "expectedCompletedMonths": 0,
         "expectedCompletedShortfallMonths": 0,
-        "surplusMonths": 3,
+        "surplusMonths": 0,
         "isEligible": true,
         "formattedShortfall": "None",
-        "formattedSurplus": "3 months",
-        "formattedDemonstrated": "3 months",
+        "formattedSurplus": "None",
+        "formattedDemonstrated": "0 months",
         "formattedRequired": "0 years",
         "tenureBreakdown": {
-          "totalProfessionalMonths": 3,
-          "totalProfessionalYears": 0.3,
-          "totalCompletedProfessionalMonths": 3,
-          "totalCompletedProfessionalYears": 0.3,
-          "minPossibleProfessionalMonths": 3,
-          "maxPossibleProfessionalMonths": 3,
-          "minPossibleCompletedProfessionalMonths": 3,
-          "maxPossibleCompletedProfessionalMonths": 3,
+          "totalProfessionalMonths": 0,
+          "totalProfessionalYears": 0,
+          "totalCompletedProfessionalMonths": 0,
+          "totalCompletedProfessionalYears": 0,
+          "minPossibleProfessionalMonths": 0,
+          "maxPossibleProfessionalMonths": 0,
+          "minPossibleCompletedProfessionalMonths": 0,
+          "maxPossibleCompletedProfessionalMonths": 0,
           "hasProfessionalYearOnlyIntervals": false,
-          "internshipMonths": 0,
-          "internshipYears": 0,
+          "internshipMonths": 3,
+          "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
           "contractMonths": 0,
@@ -5473,10 +5445,10 @@
           "intervals": [
             {
               "employer": "Groww India",
-              "title": "Software Engineer",
-              "type": "FULL_TIME",
-              "arrangement": "FULL_TIME",
-              "professionalClassification": "PROFESSIONAL",
+              "title": "Software Engineering Intern",
+              "type": "INTERNSHIP",
+              "arrangement": "INTERNSHIP",
+              "professionalClassification": "NON_PROFESSIONAL",
               "start": "2025-05",
               "end": "2025-07",
               "months": 3,
@@ -5494,7 +5466,7 @@
         "scoreFactor": 1,
         "penaltyDeduction": 0,
         "shouldRedistributeWeight": true,
-        "explanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 3 months qualifying tenure against 0 years required.",
+        "explanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 0 months qualifying tenure against 0 years required. (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "parsedRequirements": [
           {
             "rawText": "Level: SDE-1 (0-2 years experience)",
@@ -5557,7 +5529,7 @@
         "signalsMaxScore": 100,
         "signalsRatio": 1,
         "activeAdviceCards": [],
-        "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+        "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
       },
       "parseQuality": "High",
       "fixFirst": [
@@ -5592,7 +5564,7 @@
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
-          "reason": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "reason": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "typicalBarText": "Early-career intake bar focuses on core CS fundamentals, data structures & algorithms problem-solving track record, competitive coding profiles (LeetCode/Codeforces), academic consistency (CGPA), and demonstrable projects or internship exposure. Non-CS candidates are expected to bridge core operating systems and networks coursework."
         },
         "appliedRolePack": {
@@ -5764,28 +5736,28 @@
               "text": "ADITYA SHARMA",
               "charStart": 0,
               "charEnd": 13,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 2,
               "text": "Bengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
               "charStart": 14,
               "charEnd": 132,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 3,
               "text": "",
               "charStart": 133,
               "charEnd": 133,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 4,
               "text": "EDUCATION",
               "charStart": 134,
               "charEnd": 143,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 5,
@@ -5972,7 +5944,7 @@
           ],
           "sections": [
             {
-              "type": "summary",
+              "type": "header",
               "rawTitle": "Contact & Header",
               "content": "ADITYA SHARMA\nBengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
               "charStart": 0,
@@ -6121,7 +6093,7 @@
             "snippet": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "matchedAlias": "PostgreSQL",
             "kind": "bullet",
-            "confidence": 0.2,
+            "confidence": 0.16999999999999998,
             "hasMetric": true
           },
           {
@@ -6236,7 +6208,7 @@
                 "snippet": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                 "matchedAlias": "PostgreSQL",
                 "kind": "bullet",
-                "confidence": 0.2,
+                "confidence": 0.16999999999999998,
                 "hasMetric": true
               }
             ],
@@ -6436,11 +6408,11 @@
             {
               "factor": "impactMetrics",
               "factorLabel": "Quantified Impact Metrics",
-              "earned": 9.7,
+              "earned": 7.4,
               "max": 15,
               "formula": "min(1.0, metricsRatio / targetRatio) * 15",
               "inputs": {
-                "count": 9.7
+                "count": 7.4
               }
             },
             {
@@ -6484,12 +6456,12 @@
               }
             }
           ],
-          "totalEarned": 62.3,
+          "totalEarned": 60,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 62.3,
+          "preClampScore": 60,
           "wasClamped": false,
-          "roundedScore": 62
+          "roundedScore": 60
         },
         "penalties": [],
         "fixes": [
@@ -6971,12 +6943,12 @@
         "verdict": {
           "band": "Needs work",
           "headline": "High Risk ATS Profile (2/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 62% fit score in the Needs work band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
           "detectedCandidateLevel": "entry",
-          "levelSourceQuote": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "levelSourceQuote": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "tier": "top_product",
           "domain": "Software Engineering",
           "parseQuality": "High",
@@ -7034,12 +7006,12 @@
           "signalsMaxScore": 100,
           "signalsRatio": 1,
           "activeAdviceCards": [],
-          "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+          "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
         }
       },
       "quickRoast": {
-        "finalScore": 62,
-        "oneLineVerdict": "Needs work (62%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 60,
+        "oneLineVerdict": "Needs work (60%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated PostgreSQL",
@@ -7090,7 +7062,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 62
+            "score": 60
           }
         ],
         "strongestEvidence": [
@@ -7120,7 +7092,7 @@
       },
       "audit": {
         "wordCount": 222,
-        "experienceEntriesCount": 2,
+        "experienceEntriesCount": 1,
         "projectsCount": 2,
         "bulletsCount": 9,
         "skillsParsedCount": 7,
@@ -7133,7 +7105,7 @@
           "portfolio": null
         },
         "sectionsFound": [
-          "summary",
+          "header",
           "education",
           "experience",
           "projects",
@@ -7832,13 +7804,13 @@
           ],
           "jdLevel": "unknown",
           "resumeSectionsFound": [
-            "summary",
+            "header",
             "education",
             "experience",
             "projects",
             "skills"
           ],
-          "candidateYearsExperience": 0.3,
+          "candidateYearsExperience": 0,
           "requiredYearsExperience": 0
         },
         "profileId": "fresher",
@@ -7886,10 +7858,10 @@
               "totalBullets": 9,
               "metricsRatio": 0.33
             },
-            "rawScore": 64.4,
+            "rawScore": 49.2,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 9.7,
+            "contribution": 7.4,
             "subScores": [],
             "flags": []
           },
@@ -7899,7 +7871,7 @@
             "applicable": true,
             "rawInputs": {
               "projectsCount": 2,
-              "experienceCount": 2
+              "experienceCount": 1
             },
             "rawScore": 100,
             "nominalWeight": 10,
@@ -7914,12 +7886,12 @@
             "applicable": false,
             "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
             "rawInputs": {
-              "candidateYears": 0.3,
-              "demonstratedYears": 0.3,
+              "candidateYears": 0,
+              "demonstratedYears": 0,
               "requiredYears": 0,
               "requiredMonths": 0,
-              "demonstratedMonths": 3,
-              "completedMonths": 3,
+              "demonstratedMonths": 0,
+              "completedMonths": 0,
               "seniorityScoreFactor": 1
             },
             "rawScore": 100,
@@ -7962,16 +7934,16 @@
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 62.3,
+        "rawSubtotal": 60,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 62.3,
+        "preClampScore": 60,
         "wasClamped": false,
-        "composite": 62,
-        "compositeDisplay": 62,
+        "composite": 60,
+        "compositeDisplay": 60,
         "band": {
-          "low": 60,
-          "high": 64,
+          "low": 58,
+          "high": 62,
           "width": 4,
           "label": "Moderate"
         },
@@ -7982,8 +7954,8 @@
         ]
       },
       "bandDetails": {
-        "low": 60,
-        "high": 64,
+        "low": 58,
+        "high": 62,
         "width": 4,
         "label": "Moderate"
       },
@@ -7992,14 +7964,14 @@
       "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
       "metricEvidences": [
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "15,000 requests/minute",
           "sourceStart": 63,
           "sourceEnd": 85,
           "documentStart": 427,
           "documentEnd": 449,
           "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "SCALE",
           "metricCategories": [
@@ -8020,26 +7992,26 @@
             "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
             "roleOrProject": "Groww India"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.9,
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
           "credibilityStatus": "PARTIALLY_SUPPORTED",
           "jdRelevanceScore": 1,
-          "impactCredit": 0.55,
+          "impactCredit": 0.41,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "Reduced PostgreSQL query latency by 38%",
           "sourceStart": 0,
           "sourceEnd": 39,
           "documentStart": 479,
           "documentEnd": 518,
           "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "OUTCOME",
           "metricCategories": [
@@ -8061,19 +8033,19 @@
             "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "roleOrProject": "Groww India"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.9,
           "uncertaintyNotes": [
             "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
           ],
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
           "credibilityStatus": "PARTIALLY_SUPPORTED",
           "jdRelevanceScore": 1,
-          "impactCredit": 0.8,
+          "impactCredit": 0.6,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
           "id": "proj_entry_1_metric_1",
@@ -8194,21 +8166,21 @@
       ],
       "impactTrace": [
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "15,000 requests/minute",
           "metricCategory": "SCALE",
           "metricCategories": [
             "SCALE"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "NEUTRAL",
           "credited": true,
-          "creditWeight": 0.55,
+          "creditWeight": 0.41,
           "jdRelevanceScore": 1,
-          "reason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
-          "entryId": "exp_entry_2",
+          "reason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 427,
           "documentEnd": 449,
@@ -8216,22 +8188,22 @@
           "credibilityStatus": "PARTIALLY_SUPPORTED"
         },
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "Reduced PostgreSQL query latency by 38%",
           "metricCategory": "OUTCOME",
           "metricCategories": [
             "OUTCOME",
             "LATENCY"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "POSITIVE",
           "credited": true,
-          "creditWeight": 0.8,
+          "creditWeight": 0.6,
           "jdRelevanceScore": 1,
-          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
-          "entryId": "exp_entry_2",
+          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 479,
           "documentEnd": 518,
@@ -8310,19 +8282,19 @@
   "ats_single_frontend": {
     "success": true,
     "result": {
-      "score": 51,
+      "score": 47,
       "band": "Needs work",
       "confidence": "Medium",
       "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
       "confidenceFactors": [
-        "+ Parsed 2 experience entry(ies) and 2 project(s)",
+        "+ Parsed 1 experience entry(ies) and 2 project(s)",
         "+ All expected standard resume sections detected",
         "+ Sufficient resume length (222 words)",
         "- Matched skills rely primarily on generic assertions or skills-list mentions"
       ],
       "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
       "candidateName": "ADITYA SHARMA",
-      "employerName": "the Role",
+      "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "frontend_engineer",
@@ -8591,9 +8563,9 @@
         "candidateName": "ADITYA SHARMA",
         "candidateDisplayName": "ADITYA SHARMA",
         "isCandidateIdentified": true,
-        "employerName": "the Role",
-        "employerDisplayName": "the Role",
-        "isEmployerIdentified": true,
+        "employerName": null,
+        "employerDisplayName": "Employer not detected",
+        "isEmployerIdentified": false,
         "jobTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "resumeContentHash": "92918ca1",
         "jdContentHash": "56da46a1",
@@ -8605,9 +8577,9 @@
           "id": "ev_1",
           "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_1",
           "locator": {
             "charStart": 364,
@@ -8615,7 +8587,7 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1"
           },
           "competencyIds": [
@@ -8628,7 +8600,7 @@
           ],
           "actionPerformed": "engineered",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "SOURCE_VALIDATED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -8649,14 +8621,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "15,000 requests/minute",
               "sourceStart": 63,
               "sourceEnd": 85,
               "documentStart": 427,
               "documentEnd": 449,
               "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "SCALE",
               "metricCategories": [
@@ -8677,11 +8649,11 @@
                 "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                 "roleOrProject": "Groww India"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.9,
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
               "credibilityStatus": "PARTIALLY_SUPPORTED"
             }
           ],
@@ -8693,9 +8665,9 @@
           "id": "ev_2",
           "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_2",
           "locator": {
             "charStart": 479,
@@ -8703,7 +8675,7 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2"
           },
           "competencyIds": [
@@ -8713,7 +8685,7 @@
             "PostgreSQL"
           ],
           "candidateContribution": "UNCLEAR_CONTRIBUTION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "RESUME_SUPPORTED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -8729,14 +8701,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "Reduced PostgreSQL query latency by 38%",
               "sourceStart": 0,
               "sourceEnd": 39,
               "documentStart": 479,
               "documentEnd": 518,
               "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "OUTCOME",
               "metricCategories": [
@@ -8758,14 +8730,14 @@
                 "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                 "roleOrProject": "Groww India"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.9,
               "uncertaintyNotes": [
                 "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
               ],
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
               "credibilityStatus": "PARTIALLY_SUPPORTED"
             }
           ],
@@ -8777,9 +8749,9 @@
           "id": "ev_3",
           "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_3",
           "locator": {
             "charStart": 578,
@@ -8787,14 +8759,14 @@
             "lineStart": 13,
             "lineEnd": 13,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3"
           },
           "competencyIds": [],
           "matchedTerminology": [],
           "actionPerformed": "built",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "RESUME_SUPPORTED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -9290,8 +9262,8 @@
         },
         "sections": [
           {
-            "sectionId": "sec_summary_header",
-            "type": "summary",
+            "sectionId": "sec_contact_header",
+            "type": "header",
             "rawTitle": "Contact & Header",
             "content": "ADITYA SHARMA\nBengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
             "charStart": 0,
@@ -9302,7 +9274,7 @@
               "charEnd": 134,
               "lineStart": 1,
               "lineEnd": 3,
-              "sectionId": "sec_summary_header"
+              "sectionId": "sec_contact_header"
             }
           },
           {
@@ -9378,34 +9350,6 @@
           {
             "company": "Groww India",
             "title": "Software Engineering Intern",
-            "dateRangeStr": "Date Range Not Specified",
-            "isCurrent": false,
-            "bullets": [],
-            "charStart": 287,
-            "charEnd": 340,
-            "id": "exp_entry_1",
-            "employerName": "Groww India",
-            "jobTitle": "Software Engineering Intern",
-            "employmentType": "INTERNSHIP",
-            "originalDateText": "Unspecified",
-            "responsibilities": [],
-            "achievements": [],
-            "technologies": [],
-            "competencies": [],
-            "evidenceRecords": [],
-            "parsingConfidence": 0.75,
-            "locator": {
-              "charStart": 287,
-              "charEnd": 340,
-              "lineStart": 9,
-              "lineEnd": 9,
-              "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_1"
-            }
-          },
-          {
-            "company": "Groww India",
-            "title": "Software Engineer",
             "dateRangeStr": "May 2025 - July 2025",
             "startYear": 2025,
             "endYear": 2025,
@@ -9422,14 +9366,14 @@
                 "metricMatched": "15,000 requests/minute",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "15,000 requests/minute",
                     "sourceStart": 63,
                     "sourceEnd": 85,
                     "documentStart": 427,
                     "documentEnd": 449,
                     "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "SCALE",
                     "metricCategories": [
@@ -9450,11 +9394,11 @@
                       "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -9486,14 +9430,14 @@
                 "metricMatched": "Reduced PostgreSQL query latency by 38%",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                     "sourceStart": 0,
                     "sourceEnd": 39,
                     "documentStart": 479,
                     "documentEnd": 518,
                     "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -9515,14 +9459,14 @@
                       "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -9571,14 +9515,14 @@
                 }
               }
             ],
-            "charStart": 362,
+            "charStart": 287,
             "charEnd": 680,
-            "id": "exp_entry_2",
+            "id": "exp_entry_1",
             "employerName": "Groww India",
-            "jobTitle": "Software Engineer",
+            "jobTitle": "Software Engineering Intern",
             "startMonth": "May",
             "endMonth": "July",
-            "employmentType": "UNKNOWN",
+            "employmentType": "INTERNSHIP",
             "originalDateText": "May 2025 - July 2025",
             "responsibilities": [
               "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks."
@@ -9602,9 +9546,9 @@
                 "id": "ev_1",
                 "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_1",
                 "locator": {
                   "charStart": 364,
@@ -9612,7 +9556,7 @@
                   "lineStart": 11,
                   "lineEnd": 11,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_1"
                 },
                 "competencyIds": [
@@ -9625,7 +9569,7 @@
                 ],
                 "actionPerformed": "engineered",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "SOURCE_VALIDATED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -9646,14 +9590,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "15,000 requests/minute",
                     "sourceStart": 63,
                     "sourceEnd": 85,
                     "documentStart": 427,
                     "documentEnd": 449,
                     "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "SCALE",
                     "metricCategories": [
@@ -9674,11 +9618,11 @@
                       "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -9690,9 +9634,9 @@
                 "id": "ev_2",
                 "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_2",
                 "locator": {
                   "charStart": 479,
@@ -9700,7 +9644,7 @@
                   "lineStart": 12,
                   "lineEnd": 12,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_2"
                 },
                 "competencyIds": [
@@ -9710,7 +9654,7 @@
                   "PostgreSQL"
                 ],
                 "candidateContribution": "UNCLEAR_CONTRIBUTION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "RESUME_SUPPORTED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -9726,14 +9670,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                     "sourceStart": 0,
                     "sourceEnd": 39,
                     "documentStart": 479,
                     "documentEnd": 518,
                     "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -9755,14 +9699,14 @@
                       "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                       "roleOrProject": "Groww India"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -9774,9 +9718,9 @@
                 "id": "ev_3",
                 "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_3",
                 "locator": {
                   "charStart": 578,
@@ -9784,14 +9728,14 @@
                   "lineStart": 13,
                   "lineEnd": 13,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_3"
                 },
                 "competencyIds": [],
                 "matchedTerminology": [],
                 "actionPerformed": "built",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "RESUME_SUPPORTED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -9802,14 +9746,14 @@
                 "extractionConfidence": 0.95
               }
             ],
-            "parsingConfidence": 0.75,
+            "parsingConfidence": 0.95,
             "locator": {
-              "charStart": 362,
+              "charStart": 287,
               "charEnd": 680,
-              "lineStart": 11,
+              "lineStart": 9,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2"
+              "entryId": "exp_entry_1"
             }
           }
         ],
@@ -10521,9 +10465,9 @@
             "id": "ev_1",
             "originalText": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
             "locator": {
               "charStart": 364,
@@ -10531,7 +10475,7 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1"
             },
             "competencyIds": [
@@ -10544,7 +10488,7 @@
             ],
             "actionPerformed": "engineered",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "SOURCE_VALIDATED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -10565,14 +10509,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "15,000 requests/minute",
                 "sourceStart": 63,
                 "sourceEnd": 85,
                 "documentStart": 427,
                 "documentEnd": 449,
                 "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "SCALE",
                 "metricCategories": [
@@ -10593,11 +10537,11 @@
                   "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
                   "roleOrProject": "Groww India"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.9,
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
                 "credibilityStatus": "PARTIALLY_SUPPORTED"
               }
             ],
@@ -10609,9 +10553,9 @@
             "id": "ev_2",
             "originalText": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
             "locator": {
               "charStart": 479,
@@ -10619,7 +10563,7 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2"
             },
             "competencyIds": [
@@ -10629,7 +10573,7 @@
               "PostgreSQL"
             ],
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "RESUME_SUPPORTED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -10645,14 +10589,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "Reduced PostgreSQL query latency by 38%",
                 "sourceStart": 0,
                 "sourceEnd": 39,
                 "documentStart": 479,
                 "documentEnd": 518,
                 "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "OUTCOME",
                 "metricCategories": [
@@ -10674,14 +10618,14 @@
                   "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
                   "roleOrProject": "Groww India"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.9,
                 "uncertaintyNotes": [
                   "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                 ],
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
                 "credibilityStatus": "PARTIALLY_SUPPORTED"
               }
             ],
@@ -10693,9 +10637,9 @@
             "id": "ev_3",
             "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3",
             "locator": {
               "charStart": 578,
@@ -10703,14 +10647,14 @@
               "lineStart": 13,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_3"
             },
             "competencyIds": [],
             "matchedTerminology": [],
             "actionPerformed": "built",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "RESUME_SUPPORTED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -11255,10 +11199,10 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -11281,10 +11225,10 @@
             "lineStart": 11,
             "lineEnd": 11,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -11307,10 +11251,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
             "claimType": "DIRECT_TECHNOLOGY_USAGE",
             "validationStatus": "AMBIGUOUS",
@@ -12006,10 +11950,10 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -12061,10 +12005,10 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -12116,10 +12060,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION",
               "claimType": "DIRECT_TECHNOLOGY_USAGE",
               "validationStatus": "AMBIGUOUS",
@@ -12804,10 +12748,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "UNCLEAR_CONTRIBUTION",
             "claimType": "DIRECT_TECHNOLOGY_USAGE",
             "validationStatus": "AMBIGUOUS",
@@ -13278,17 +13222,17 @@
           ]
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 51% fit score in the Needs work band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 47% fit score in the Needs work band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "mustHaveCoverage": 10.7,
         "evidenceDepth": 5.5,
-        "impactMetrics": 9.6,
+        "impactMetrics": 7.3,
         "projectsAndOss": 10,
-        "seniorityFit": 2.5,
+        "seniorityFit": 1,
         "formatAndParse": 10,
         "tierFit": 2.5,
         "niceToHaveCoverage": 10,
-        "titleAlignment": 2.5,
+        "titleAlignment": 1,
         "educationAndCerts": 4,
         "parseHealth": 5
       },
@@ -14306,10 +14250,10 @@
               "lineStart": 11,
               "lineEnd": 11,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -14386,10 +14330,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION",
               "claimType": "DIRECT_TECHNOLOGY_USAGE",
               "validationStatus": "AMBIGUOUS",
@@ -14617,11 +14561,11 @@
       "missingKeywordsCount": 6,
       "bestFitTier": "Top Product",
       "seniorityFit": {
-        "candidateYears": 0.3,
+        "candidateYears": 0,
         "requiredYears": 1,
         "level": "entry",
-        "fitExplanation": "Seniority shortfall (PROFESSIONAL): candidate demonstrates 3 months optimistic touched tenure against 1 year required (9 months shortfall).",
-        "shortfallMonths": 9,
+        "fitExplanation": "Seniority shortfall (PROFESSIONAL): candidate demonstrates 0 months optimistic touched tenure against 1 year required (1 year shortfall). (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
+        "shortfallMonths": 12,
         "surplusMonths": 0,
         "status": "BELOW_REQUIREMENT"
       },
@@ -14632,41 +14576,41 @@
         "isMandatoryGateActive": true,
         "requiredYears": 1,
         "requiredMonths": 12,
-        "demonstratedYears": 0.3,
-        "demonstratedMonths": 3,
-        "touchedMonths": 3,
-        "completedYears": 0.3,
-        "completedMonths": 3,
-        "minPossibleQualifyingMonths": 3,
-        "maxPossibleQualifyingMonths": 3,
-        "minPossibleCompletedQualifyingMonths": 3,
-        "maxPossibleCompletedQualifyingMonths": 3,
+        "demonstratedYears": 0,
+        "demonstratedMonths": 0,
+        "touchedMonths": 0,
+        "completedYears": 0,
+        "completedMonths": 0,
+        "minPossibleQualifyingMonths": 0,
+        "maxPossibleQualifyingMonths": 0,
+        "minPossibleCompletedQualifyingMonths": 0,
+        "maxPossibleCompletedQualifyingMonths": 0,
         "reachesRequirementOnlyViaActiveMonth": false,
-        "shortfallMonths": 9,
-        "touchedShortfallMonths": 9,
-        "completedShortfallMonths": 9,
-        "minCompletedShortfallMonths": 9,
-        "maxCompletedShortfallMonths": 9,
-        "expectedCompletedMonths": 3,
-        "expectedCompletedShortfallMonths": 9,
+        "shortfallMonths": 12,
+        "touchedShortfallMonths": 12,
+        "completedShortfallMonths": 12,
+        "minCompletedShortfallMonths": 12,
+        "maxCompletedShortfallMonths": 12,
+        "expectedCompletedMonths": 0,
+        "expectedCompletedShortfallMonths": 12,
         "surplusMonths": 0,
         "isEligible": false,
-        "formattedShortfall": "9 months",
+        "formattedShortfall": "1 year",
         "formattedSurplus": "None",
-        "formattedDemonstrated": "3 months",
+        "formattedDemonstrated": "0 months",
         "formattedRequired": "1 year",
         "tenureBreakdown": {
-          "totalProfessionalMonths": 3,
-          "totalProfessionalYears": 0.3,
-          "totalCompletedProfessionalMonths": 3,
-          "totalCompletedProfessionalYears": 0.3,
-          "minPossibleProfessionalMonths": 3,
-          "maxPossibleProfessionalMonths": 3,
-          "minPossibleCompletedProfessionalMonths": 3,
-          "maxPossibleCompletedProfessionalMonths": 3,
+          "totalProfessionalMonths": 0,
+          "totalProfessionalYears": 0,
+          "totalCompletedProfessionalMonths": 0,
+          "totalCompletedProfessionalYears": 0,
+          "minPossibleProfessionalMonths": 0,
+          "maxPossibleProfessionalMonths": 0,
+          "minPossibleCompletedProfessionalMonths": 0,
+          "maxPossibleCompletedProfessionalMonths": 0,
           "hasProfessionalYearOnlyIntervals": false,
-          "internshipMonths": 0,
-          "internshipYears": 0,
+          "internshipMonths": 3,
+          "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
           "contractMonths": 0,
@@ -14689,10 +14633,10 @@
           "intervals": [
             {
               "employer": "Groww India",
-              "title": "Software Engineer",
-              "type": "FULL_TIME",
-              "arrangement": "FULL_TIME",
-              "professionalClassification": "PROFESSIONAL",
+              "title": "Software Engineering Intern",
+              "type": "INTERNSHIP",
+              "arrangement": "INTERNSHIP",
+              "professionalClassification": "NON_PROFESSIONAL",
               "start": "2025-05",
               "end": "2025-07",
               "months": 3,
@@ -14707,10 +14651,10 @@
           ],
           "gaps": []
         },
-        "scoreFactor": 0.25,
+        "scoreFactor": 0.1,
         "penaltyDeduction": 0,
         "shouldRedistributeWeight": false,
-        "explanation": "Seniority shortfall (PROFESSIONAL): candidate demonstrates 3 months optimistic touched tenure against 1 year required (9 months shortfall).",
+        "explanation": "Seniority shortfall (PROFESSIONAL): candidate demonstrates 0 months optimistic touched tenure against 1 year required (1 year shortfall). (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "parsedRequirements": [
           {
             "rawText": "Level: Entry to Mid (1-3 years experience)",
@@ -14773,7 +14717,7 @@
         "signalsMaxScore": 100,
         "signalsRatio": 1,
         "activeAdviceCards": [],
-        "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+        "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
       },
       "parseQuality": "High",
       "fixFirst": [
@@ -14808,7 +14752,7 @@
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
-          "reason": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "reason": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "typicalBarText": "Early-career intake bar focuses on core CS fundamentals, data structures & algorithms problem-solving track record, competitive coding profiles (LeetCode/Codeforces), academic consistency (CGPA), and demonstrable projects or internship exposure. Non-CS candidates are expected to bridge core operating systems and networks coursework."
         },
         "appliedRolePack": {
@@ -15032,28 +14976,28 @@
               "text": "ADITYA SHARMA",
               "charStart": 0,
               "charEnd": 13,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 2,
               "text": "Bengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
               "charStart": 14,
               "charEnd": 132,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 3,
               "text": "",
               "charStart": 133,
               "charEnd": 133,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 4,
               "text": "EDUCATION",
               "charStart": 134,
               "charEnd": 143,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 5,
@@ -15240,7 +15184,7 @@
           ],
           "sections": [
             {
-              "type": "summary",
+              "type": "header",
               "rawTitle": "Contact & Header",
               "content": "ADITYA SHARMA\nBengaluru, India | +91 98765 43210 | aditya.sharma@example.com | linkedin.com/in/aditya-sharma | github.com/aditya-dev",
               "charStart": 0,
@@ -15836,11 +15780,11 @@
             {
               "factor": "impactMetrics",
               "factorLabel": "Quantified Impact Metrics",
-              "earned": 9.6,
+              "earned": 7.3,
               "max": 15,
               "formula": "min(1.0, metricsRatio / targetRatio) * 15",
               "inputs": {
-                "count": 9.6
+                "count": 7.3
               }
             },
             {
@@ -15856,11 +15800,11 @@
             {
               "factor": "senioritySignals",
               "factorLabel": "Seniority & Level Alignment",
-              "earned": 2.5,
+              "earned": 1,
               "max": 10,
               "formula": "tenureCalibration(candidateYears, requiredYears) * 10",
               "inputs": {
-                "count": 2.5
+                "count": 1
               }
             },
             {
@@ -15884,12 +15828,12 @@
               }
             }
           ],
-          "totalEarned": 50.8,
+          "totalEarned": 47,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 50.8,
+          "preClampScore": 47,
           "wasClamped": false,
-          "roundedScore": 51
+          "roundedScore": 47
         },
         "penalties": [],
         "fixes": [
@@ -16586,12 +16530,12 @@
         "verdict": {
           "band": "Needs work",
           "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 51% fit score in the Needs work band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 47% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
           "detectedCandidateLevel": "entry",
-          "levelSourceQuote": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "levelSourceQuote": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "tier": "top_product",
           "domain": "Software Engineering",
           "parseQuality": "High",
@@ -16649,12 +16593,12 @@
           "signalsMaxScore": 100,
           "signalsRatio": 1,
           "activeAdviceCards": [],
-          "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+          "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
         }
       },
       "quickRoast": {
-        "finalScore": 51,
-        "oneLineVerdict": "Needs work match (51%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (9m shortfall).",
+        "finalScore": 47,
+        "oneLineVerdict": "Needs work match (47%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
         "strengths": [
           {
             "title": "Demonstrated Web Performance Optimization",
@@ -16671,7 +16615,7 @@
         ],
         "gaps": [
           {
-            "title": "Seniority shortfall (3m vs 12m required)",
+            "title": "Seniority shortfall (0m vs 12m required)",
             "gapType": "seniority_shortfall"
           },
           {
@@ -16705,7 +16649,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 51
+            "score": 47
           }
         ],
         "strongestEvidence": [
@@ -16727,7 +16671,7 @@
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
-        "mainRisk": "Seniority shortfall: 3m qualifying experience vs 12m required",
+        "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
           "Missing requirement: Accessibility. Add a concrete project or work experience bullet.",
           "Missing requirement: Design Systems. Add a concrete project or work experience bullet.",
@@ -16736,7 +16680,7 @@
       },
       "audit": {
         "wordCount": 222,
-        "experienceEntriesCount": 2,
+        "experienceEntriesCount": 1,
         "projectsCount": 2,
         "bulletsCount": 9,
         "skillsParsedCount": 8,
@@ -16749,7 +16693,7 @@
           "portfolio": null
         },
         "sectionsFound": [
-          "summary",
+          "header",
           "education",
           "experience",
           "projects",
@@ -17870,13 +17814,13 @@
           ],
           "jdLevel": "entry",
           "resumeSectionsFound": [
-            "summary",
+            "header",
             "education",
             "experience",
             "projects",
             "skills"
           ],
-          "candidateYearsExperience": 0.3,
+          "candidateYearsExperience": 0,
           "requiredYearsExperience": 1
         },
         "profileId": "fresher",
@@ -17924,10 +17868,10 @@
               "totalBullets": 9,
               "metricsRatio": 0.33
             },
-            "rawScore": 63.9,
+            "rawScore": 48.8,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 9.6,
+            "contribution": 7.3,
             "subScores": [],
             "flags": []
           },
@@ -17937,7 +17881,7 @@
             "applicable": true,
             "rawInputs": {
               "projectsCount": 2,
-              "experienceCount": 2
+              "experienceCount": 1
             },
             "rawScore": 100,
             "nominalWeight": 10,
@@ -17951,18 +17895,18 @@
             "label": "Seniority Alignment & Experience Fit",
             "applicable": true,
             "rawInputs": {
-              "candidateYears": 0.3,
-              "demonstratedYears": 0.3,
+              "candidateYears": 0,
+              "demonstratedYears": 0,
               "requiredYears": 1,
               "requiredMonths": 12,
-              "demonstratedMonths": 3,
-              "completedMonths": 3,
-              "seniorityScoreFactor": 0.25
+              "demonstratedMonths": 0,
+              "completedMonths": 0,
+              "seniorityScoreFactor": 0.1
             },
-            "rawScore": 25,
+            "rawScore": 10,
             "nominalWeight": 10,
             "effectiveWeight": 0.1,
-            "contribution": 2.5,
+            "contribution": 1,
             "subScores": [],
             "flags": [
               "SENIORITY_SHORTFALL"
@@ -18001,16 +17945,16 @@
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 50.8,
+        "rawSubtotal": 47,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 50.8,
+        "preClampScore": 47,
         "wasClamped": false,
-        "composite": 51,
-        "compositeDisplay": 51,
+        "composite": 47,
+        "compositeDisplay": 47,
         "band": {
-          "low": 49,
-          "high": 53,
+          "low": 45,
+          "high": 49,
           "width": 4,
           "label": "Moderate"
         },
@@ -18021,8 +17965,8 @@
         ]
       },
       "bandDetails": {
-        "low": 49,
-        "high": 53,
+        "low": 45,
+        "high": 49,
         "width": 4,
         "label": "Moderate"
       },
@@ -18031,14 +17975,14 @@
       "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
       "metricEvidences": [
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "15,000 requests/minute",
           "sourceStart": 63,
           "sourceEnd": 85,
           "documentStart": 427,
           "documentEnd": 449,
           "bulletQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "SCALE",
           "metricCategories": [
@@ -18059,26 +18003,26 @@
             "responsibility": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
             "roleOrProject": "Groww India"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.9,
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "RATE|v:15000|requests||per_minute|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "RATE|v:15000|requests||per_minute|INTERNSHIP",
           "credibilityStatus": "PARTIALLY_SUPPORTED",
           "jdRelevanceScore": 0.75,
-          "impactCredit": 0.55,
+          "impactCredit": 0.41,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "Reduced PostgreSQL query latency by 38%",
           "sourceStart": 0,
           "sourceEnd": 39,
           "documentStart": 479,
           "documentEnd": 518,
           "bulletQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "OUTCOME",
           "metricCategories": [
@@ -18100,19 +18044,19 @@
             "responsibility": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "roleOrProject": "Groww India"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.9,
           "uncertaintyNotes": [
             "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
           ],
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "PERCENTAGE_CHANGE|v:38|%|LATENCY|unspecified|INTERNSHIP",
           "credibilityStatus": "PARTIALLY_SUPPORTED",
           "jdRelevanceScore": 0.75,
-          "impactCredit": 0.8,
+          "impactCredit": 0.6,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
           "id": "proj_entry_1_metric_1",
@@ -18233,21 +18177,21 @@
       ],
       "impactTrace": [
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "15,000 requests/minute",
           "metricCategory": "SCALE",
           "metricCategories": [
             "SCALE"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "NEUTRAL",
           "credited": true,
-          "creditWeight": 0.55,
+          "creditWeight": 0.41,
           "jdRelevanceScore": 0.75,
-          "reason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
-          "entryId": "exp_entry_2",
+          "reason": "CREDITED: base=0.55, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 427,
           "documentEnd": 449,
@@ -18255,22 +18199,22 @@
           "credibilityStatus": "PARTIALLY_SUPPORTED"
         },
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "Reduced PostgreSQL query latency by 38%",
           "metricCategory": "OUTCOME",
           "metricCategories": [
             "OUTCOME",
             "LATENCY"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "POSITIVE",
           "credited": true,
-          "creditWeight": 0.8,
+          "creditWeight": 0.6,
           "jdRelevanceScore": 0.75,
-          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
-          "entryId": "exp_entry_2",
+          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 479,
           "documentEnd": 518,
@@ -18361,7 +18305,7 @@
       ],
       "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
       "candidateName": "RAJESH K",
-      "employerName": "the Role",
+      "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
@@ -18526,9 +18470,9 @@
         "candidateName": "RAJESH K",
         "candidateDisplayName": "RAJESH K",
         "isCandidateIdentified": true,
-        "employerName": "the Role",
-        "employerDisplayName": "the Role",
-        "isEmployerIdentified": true,
+        "employerName": null,
+        "employerDisplayName": "Employer not detected",
+        "isEmployerIdentified": false,
         "jobTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "resumeContentHash": "80ab4bf0",
         "jdContentHash": "e2f88830",
@@ -18831,8 +18775,8 @@
         },
         "sections": [
           {
-            "sectionId": "sec_summary_header",
-            "type": "summary",
+            "sectionId": "sec_contact_header",
+            "type": "header",
             "rawTitle": "Contact & Header",
             "content": "RAJESH K\nrajesh.k@example.com | +91 90000 00000",
             "charStart": 0,
@@ -18843,25 +18787,24 @@
               "charEnd": 49,
               "lineStart": 1,
               "lineEnd": 3,
-              "sectionId": "sec_summary_header"
+              "sectionId": "sec_contact_header"
             }
           },
           {
-            "sectionId": "sec_summary_1",
+            "sectionId": "sec_summary_0",
             "type": "summary",
             "rawTitle": "OBJECTIVE",
             "content": "Looking for an entry-level software engineer job in a top tech company.",
             "charStart": 49,
             "charEnd": 132,
             "confidence": 0.95,
-            "isDuplicate": true,
-            "duplicateIndex": 1,
+            "isDuplicate": false,
             "locator": {
               "charStart": 49,
               "charEnd": 132,
               "lineStart": 4,
               "lineEnd": 6,
-              "sectionId": "sec_summary_1"
+              "sectionId": "sec_summary_0"
             }
           },
           {
@@ -26086,28 +26029,28 @@
               "text": "RAJESH K",
               "charStart": 0,
               "charEnd": 8,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 2,
               "text": "rajesh.k@example.com | +91 90000 00000",
               "charStart": 9,
               "charEnd": 47,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 3,
               "text": "",
               "charStart": 48,
               "charEnd": 48,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 4,
               "text": "OBJECTIVE",
               "charStart": 49,
               "charEnd": 58,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 5,
@@ -26210,7 +26153,7 @@
           ],
           "sections": [
             {
-              "type": "summary",
+              "type": "header",
               "rawTitle": "Contact & Header",
               "content": "RAJESH K\nrajesh.k@example.com | +91 90000 00000",
               "charStart": 0,
@@ -27451,7 +27394,7 @@
           "portfolio": null
         },
         "sectionsFound": [
-          "summary",
+          "header",
           "summary",
           "skills",
           "experience",
@@ -28278,7 +28221,7 @@
           ],
           "jdLevel": "unknown",
           "resumeSectionsFound": [
-            "summary",
+            "header",
             "summary",
             "skills",
             "experience",
@@ -28475,7 +28418,7 @@
       ],
       "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
       "candidateName": "AMIT KUMAR",
-      "employerName": "the Role",
+      "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
@@ -28640,9 +28583,9 @@
         "candidateName": "AMIT KUMAR",
         "candidateDisplayName": "AMIT KUMAR",
         "isCandidateIdentified": true,
-        "employerName": "the Role",
-        "employerDisplayName": "the Role",
-        "isEmployerIdentified": true,
+        "employerName": null,
+        "employerDisplayName": "Employer not detected",
+        "isEmployerIdentified": false,
         "jobTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "resumeContentHash": "bae8c716",
         "jdContentHash": "e2f88830",
@@ -28884,8 +28827,8 @@
         },
         "sections": [
           {
-            "sectionId": "sec_summary_header",
-            "type": "summary",
+            "sectionId": "sec_contact_header",
+            "type": "header",
             "rawTitle": "Contact & Header",
             "content": "AMIT KUMAR\namit.k@example.com | +91 91111 22222 | Delhi, India",
             "charStart": 0,
@@ -28896,25 +28839,24 @@
               "charEnd": 64,
               "lineStart": 1,
               "lineEnd": 3,
-              "sectionId": "sec_summary_header"
+              "sectionId": "sec_contact_header"
             }
           },
           {
-            "sectionId": "sec_summary_1",
+            "sectionId": "sec_summary_0",
             "type": "summary",
             "rawTitle": "OBJECTIVE",
             "content": "Hardworking student seeking a challenging position to learn new technologies and grow in an IT company.",
             "charStart": 64,
             "charEnd": 179,
             "confidence": 0.95,
-            "isDuplicate": true,
-            "duplicateIndex": 1,
+            "isDuplicate": false,
             "locator": {
               "charStart": 64,
               "charEnd": 179,
               "lineStart": 4,
               "lineEnd": 6,
-              "sectionId": "sec_summary_1"
+              "sectionId": "sec_summary_0"
             }
           },
           {
@@ -31144,28 +31086,28 @@
               "text": "AMIT KUMAR",
               "charStart": 0,
               "charEnd": 10,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 2,
               "text": "amit.k@example.com | +91 91111 22222 | Delhi, India",
               "charStart": 11,
               "charEnd": 62,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 3,
               "text": "",
               "charStart": 63,
               "charEnd": 63,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 4,
               "text": "OBJECTIVE",
               "charStart": 64,
               "charEnd": 73,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 5,
@@ -31303,7 +31245,7 @@
           ],
           "sections": [
             {
-              "type": "summary",
+              "type": "header",
               "rawTitle": "Contact & Header",
               "content": "AMIT KUMAR\namit.k@example.com | +91 91111 22222 | Delhi, India",
               "charStart": 0,
@@ -32385,7 +32327,7 @@
           "portfolio": null
         },
         "sectionsFound": [
-          "summary",
+          "header",
           "summary",
           "education",
           "projects",
@@ -33226,7 +33168,7 @@
           ],
           "jdLevel": "unknown",
           "resumeSectionsFound": [
-            "summary",
+            "header",
             "summary",
             "education",
             "projects",
@@ -33402,19 +33344,19 @@
   "ats_strong_backend": {
     "success": true,
     "result": {
-      "score": 66,
-      "band": "Competitive",
+      "score": 63,
+      "band": "Needs work",
       "confidence": "Medium",
       "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
       "confidenceFactors": [
-        "+ Parsed 2 experience entry(ies) and 2 project(s)",
+        "+ Parsed 1 experience entry(ies) and 2 project(s)",
         "+ All expected standard resume sections detected",
         "+ Sufficient resume length (237 words)",
         "- Matched skills rely primarily on generic assertions or skills-list mentions"
       ],
       "headline": "High Risk ATS Profile (1/9 must-haves met) · Missing core job requirements",
       "candidateName": "SNEHA PATEL",
-      "employerName": "the Role",
+      "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
@@ -33579,9 +33521,9 @@
         "candidateName": "SNEHA PATEL",
         "candidateDisplayName": "SNEHA PATEL",
         "isCandidateIdentified": true,
-        "employerName": "the Role",
-        "employerDisplayName": "the Role",
-        "isEmployerIdentified": true,
+        "employerName": null,
+        "employerDisplayName": "Employer not detected",
+        "isEmployerIdentified": false,
         "jobTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "resumeContentHash": "9ae93ffb",
         "jdContentHash": "e2f88830",
@@ -33593,9 +33535,9 @@
           "id": "ev_1",
           "originalText": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_1",
           "locator": {
             "charStart": 406,
@@ -33603,7 +33545,7 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1"
           },
           "competencyIds": [
@@ -33616,7 +33558,7 @@
           ],
           "actionPerformed": "architected",
           "candidateContribution": "ARCHITECTURE_DESIGN",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "SOURCE_VALIDATED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -33637,14 +33579,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "dropping stale cache reads by 92%",
               "sourceStart": 72,
               "sourceEnd": 105,
               "documentStart": 478,
               "documentEnd": 511,
               "bulletQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "OUTCOME",
               "metricCategories": [
@@ -33665,14 +33607,14 @@
                 "responsibility": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                 "roleOrProject": "Zomato"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.9,
               "uncertaintyNotes": [
                 "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
               ],
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|INTERNSHIP",
               "credibilityStatus": "PARTIALLY_SUPPORTED"
             }
           ],
@@ -33684,9 +33626,9 @@
           "id": "ev_2",
           "originalText": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_2",
           "locator": {
             "charStart": 515,
@@ -33694,7 +33636,7 @@
             "lineStart": 13,
             "lineEnd": 13,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2"
           },
           "competencyIds": [
@@ -33705,7 +33647,7 @@
           ],
           "actionPerformed": "optimized",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "SOURCE_VALIDATED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -33721,14 +33663,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "from 140ms to 24ms",
               "sourceStart": 78,
               "sourceEnd": 96,
               "documentStart": 593,
               "documentEnd": 611,
               "bulletQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "OUTCOME",
               "metricCategories": [
@@ -33756,11 +33698,11 @@
                 "responsibility": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
                 "roleOrProject": "Zomato"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.96,
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "DECREASE|140->24|ms||unspecified|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "DECREASE|140->24|ms||unspecified|INTERNSHIP",
               "credibilityStatus": "SUPPORTED"
             }
           ],
@@ -33772,9 +33714,9 @@
           "id": "ev_3",
           "originalText": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
           "sourceSection": "experience",
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
+          "sourceType": "INTERNSHIP",
           "sectionId": "sec_experience_0",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "statementId": "stmt_exp_3",
           "locator": {
             "charStart": 615,
@@ -33782,7 +33724,7 @@
             "lineStart": 14,
             "lineEnd": 14,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3"
           },
           "competencyIds": [
@@ -33793,7 +33735,7 @@
           ],
           "actionPerformed": "wrote",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
-          "environmentMaturity": "PRODUCTION",
+          "environmentMaturity": "DEVELOPMENT",
           "verificationStatus": "SOURCE_VALIDATED",
           "negationSentiment": "POSITIVE_USAGE",
           "isNegated": false,
@@ -33809,14 +33751,14 @@
           ],
           "metricEvidences": [
             {
-              "id": "exp_entry_2_metric_1",
+              "id": "exp_entry_1_metric_1",
               "sourceQuote": "from 64% to 89%",
               "sourceStart": 77,
               "sourceEnd": 92,
               "documentStart": 692,
               "documentEnd": 707,
               "bulletQuote": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "sectionType": "experience",
               "metricCategory": "OUTCOME",
               "metricCategories": [
@@ -33843,11 +33785,11 @@
                 "responsibility": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                 "roleOrProject": "Zomato"
               },
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "extractionConfidence": 0.96,
               "claimSupport": "SUPPORTED",
-              "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|PROFESSIONAL_EXPERIENCE",
+              "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|INTERNSHIP",
               "credibilityStatus": "SUPPORTED"
             }
           ],
@@ -34279,8 +34221,8 @@
         },
         "sections": [
           {
-            "sectionId": "sec_summary_header",
-            "type": "summary",
+            "sectionId": "sec_contact_header",
+            "type": "header",
             "rawTitle": "Contact & Header",
             "content": "SNEHA PATEL\nAhmedabad, Gujarat | sneha.patel@example.com | +91 98760 11223 | github.com/snehapatel-eng | linkedin.com/in/snehapatel-dev",
             "charStart": 0,
@@ -34291,7 +34233,7 @@
               "charEnd": 137,
               "lineStart": 1,
               "lineEnd": 3,
-              "sectionId": "sec_summary_header"
+              "sectionId": "sec_contact_header"
             }
           },
           {
@@ -34367,34 +34309,6 @@
           {
             "company": "Zomato",
             "title": "Software Engineering Intern",
-            "dateRangeStr": "Date Range Not Specified",
-            "isCurrent": false,
-            "bullets": [],
-            "charStart": 335,
-            "charEnd": 382,
-            "id": "exp_entry_1",
-            "employerName": "Zomato",
-            "jobTitle": "Software Engineering Intern",
-            "employmentType": "INTERNSHIP",
-            "originalDateText": "Unspecified",
-            "responsibilities": [],
-            "achievements": [],
-            "technologies": [],
-            "competencies": [],
-            "evidenceRecords": [],
-            "parsingConfidence": 0.75,
-            "locator": {
-              "charStart": 335,
-              "charEnd": 382,
-              "lineStart": 10,
-              "lineEnd": 10,
-              "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_1"
-            }
-          },
-          {
-            "company": "Zomato",
-            "title": "Software Engineer",
             "dateRangeStr": "May 2025 - July 2025",
             "startYear": 2025,
             "endYear": 2025,
@@ -34411,14 +34325,14 @@
                 "metricMatched": "dropping stale cache reads by 92%",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "dropping stale cache reads by 92%",
                     "sourceStart": 72,
                     "sourceEnd": 105,
                     "documentStart": 478,
                     "documentEnd": 511,
                     "bulletQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34439,14 +34353,14 @@
                       "responsibility": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -34478,14 +34392,14 @@
                 "metricMatched": "from 140ms to 24ms",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "from 140ms to 24ms",
                     "sourceStart": 78,
                     "sourceEnd": 96,
                     "documentStart": 593,
                     "documentEnd": 611,
                     "bulletQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34513,11 +34427,11 @@
                       "responsibility": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.96,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "DECREASE|140->24|ms||unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "DECREASE|140->24|ms||unspecified|INTERNSHIP",
                     "credibilityStatus": "SUPPORTED"
                   }
                 ],
@@ -34548,14 +34462,14 @@
                 "metricMatched": "from 64% to 89%",
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "from 64% to 89%",
                     "sourceStart": 77,
                     "sourceEnd": 92,
                     "documentStart": 692,
                     "documentEnd": 707,
                     "bulletQuote": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34582,11 +34496,11 @@
                       "responsibility": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.96,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|INTERNSHIP",
                     "credibilityStatus": "SUPPORTED"
                   }
                 ],
@@ -34610,14 +34524,14 @@
                 }
               }
             ],
-            "charStart": 404,
+            "charStart": 335,
             "charEnd": 708,
-            "id": "exp_entry_2",
+            "id": "exp_entry_1",
             "employerName": "Zomato",
-            "jobTitle": "Software Engineer",
+            "jobTitle": "Software Engineering Intern",
             "startMonth": "May",
             "endMonth": "July",
-            "employmentType": "UNKNOWN",
+            "employmentType": "INTERNSHIP",
             "originalDateText": "May 2025 - July 2025",
             "responsibilities": [],
             "achievements": [
@@ -34642,9 +34556,9 @@
                 "id": "ev_1",
                 "originalText": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_1",
                 "locator": {
                   "charStart": 406,
@@ -34652,7 +34566,7 @@
                   "lineStart": 12,
                   "lineEnd": 12,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_1"
                 },
                 "competencyIds": [
@@ -34665,7 +34579,7 @@
                 ],
                 "actionPerformed": "architected",
                 "candidateContribution": "ARCHITECTURE_DESIGN",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "SOURCE_VALIDATED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -34686,14 +34600,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "dropping stale cache reads by 92%",
                     "sourceStart": 72,
                     "sourceEnd": 105,
                     "documentStart": 478,
                     "documentEnd": 511,
                     "bulletQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34714,14 +34628,14 @@
                       "responsibility": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.9,
                     "uncertaintyNotes": [
                       "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                     ],
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|INTERNSHIP",
                     "credibilityStatus": "PARTIALLY_SUPPORTED"
                   }
                 ],
@@ -34733,9 +34647,9 @@
                 "id": "ev_2",
                 "originalText": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_2",
                 "locator": {
                   "charStart": 515,
@@ -34743,7 +34657,7 @@
                   "lineStart": 13,
                   "lineEnd": 13,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_2"
                 },
                 "competencyIds": [
@@ -34754,7 +34668,7 @@
                 ],
                 "actionPerformed": "optimized",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "SOURCE_VALIDATED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -34770,14 +34684,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "from 140ms to 24ms",
                     "sourceStart": 78,
                     "sourceEnd": 96,
                     "documentStart": 593,
                     "documentEnd": 611,
                     "bulletQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34805,11 +34719,11 @@
                       "responsibility": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.96,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "DECREASE|140->24|ms||unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "DECREASE|140->24|ms||unspecified|INTERNSHIP",
                     "credibilityStatus": "SUPPORTED"
                   }
                 ],
@@ -34821,9 +34735,9 @@
                 "id": "ev_3",
                 "originalText": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                 "sourceSection": "experience",
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
+                "sourceType": "INTERNSHIP",
                 "sectionId": "sec_experience_0",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "statementId": "stmt_exp_3",
                 "locator": {
                   "charStart": 615,
@@ -34831,7 +34745,7 @@
                   "lineStart": 14,
                   "lineEnd": 14,
                   "sectionId": "sec_experience_0",
-                  "entryId": "exp_entry_2",
+                  "entryId": "exp_entry_1",
                   "statementId": "stmt_exp_3"
                 },
                 "competencyIds": [
@@ -34842,7 +34756,7 @@
                 ],
                 "actionPerformed": "wrote",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
-                "environmentMaturity": "PRODUCTION",
+                "environmentMaturity": "DEVELOPMENT",
                 "verificationStatus": "SOURCE_VALIDATED",
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
@@ -34858,14 +34772,14 @@
                 ],
                 "metricEvidences": [
                   {
-                    "id": "exp_entry_2_metric_1",
+                    "id": "exp_entry_1_metric_1",
                     "sourceQuote": "from 64% to 89%",
                     "sourceStart": 77,
                     "sourceEnd": 92,
                     "documentStart": 692,
                     "documentEnd": 707,
                     "bulletQuote": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
-                    "entryId": "exp_entry_2",
+                    "entryId": "exp_entry_1",
                     "sectionType": "experience",
                     "metricCategory": "OUTCOME",
                     "metricCategories": [
@@ -34892,11 +34806,11 @@
                       "responsibility": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                       "roleOrProject": "Zomato"
                     },
-                    "sourceType": "PROFESSIONAL_EXPERIENCE",
-                    "environmentMaturity": "PRODUCTION",
+                    "sourceType": "INTERNSHIP",
+                    "environmentMaturity": "DEVELOPMENT",
                     "extractionConfidence": 0.96,
                     "claimSupport": "SUPPORTED",
-                    "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|PROFESSIONAL_EXPERIENCE",
+                    "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|INTERNSHIP",
                     "credibilityStatus": "SUPPORTED"
                   }
                 ],
@@ -34905,14 +34819,14 @@
                 "extractionConfidence": 0.95
               }
             ],
-            "parsingConfidence": 0.75,
+            "parsingConfidence": 0.95,
             "locator": {
-              "charStart": 404,
+              "charStart": 335,
               "charEnd": 708,
-              "lineStart": 12,
+              "lineStart": 10,
               "lineEnd": 14,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2"
+              "entryId": "exp_entry_1"
             }
           }
         ],
@@ -35419,9 +35333,9 @@
             "id": "ev_1",
             "originalText": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
             "locator": {
               "charStart": 406,
@@ -35429,7 +35343,7 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1"
             },
             "competencyIds": [
@@ -35442,7 +35356,7 @@
             ],
             "actionPerformed": "architected",
             "candidateContribution": "ARCHITECTURE_DESIGN",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "SOURCE_VALIDATED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -35463,14 +35377,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "dropping stale cache reads by 92%",
                 "sourceStart": 72,
                 "sourceEnd": 105,
                 "documentStart": 478,
                 "documentEnd": 511,
                 "bulletQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "OUTCOME",
                 "metricCategories": [
@@ -35491,14 +35405,14 @@
                   "responsibility": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                   "roleOrProject": "Zomato"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.9,
                 "uncertaintyNotes": [
                   "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
                 ],
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|INTERNSHIP",
                 "credibilityStatus": "PARTIALLY_SUPPORTED"
               }
             ],
@@ -35510,9 +35424,9 @@
             "id": "ev_2",
             "originalText": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
             "locator": {
               "charStart": 515,
@@ -35520,7 +35434,7 @@
               "lineStart": 13,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2"
             },
             "competencyIds": [
@@ -35531,7 +35445,7 @@
             ],
             "actionPerformed": "optimized",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "SOURCE_VALIDATED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -35547,14 +35461,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "from 140ms to 24ms",
                 "sourceStart": 78,
                 "sourceEnd": 96,
                 "documentStart": 593,
                 "documentEnd": 611,
                 "bulletQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "OUTCOME",
                 "metricCategories": [
@@ -35582,11 +35496,11 @@
                   "responsibility": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
                   "roleOrProject": "Zomato"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.96,
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "DECREASE|140->24|ms||unspecified|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "DECREASE|140->24|ms||unspecified|INTERNSHIP",
                 "credibilityStatus": "SUPPORTED"
               }
             ],
@@ -35598,9 +35512,9 @@
             "id": "ev_3",
             "originalText": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
             "sourceSection": "experience",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
+            "sourceType": "INTERNSHIP",
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3",
             "locator": {
               "charStart": 615,
@@ -35608,7 +35522,7 @@
               "lineStart": 14,
               "lineEnd": 14,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_3"
             },
             "competencyIds": [
@@ -35619,7 +35533,7 @@
             ],
             "actionPerformed": "wrote",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
-            "environmentMaturity": "PRODUCTION",
+            "environmentMaturity": "DEVELOPMENT",
             "verificationStatus": "SOURCE_VALIDATED",
             "negationSentiment": "POSITIVE_USAGE",
             "isNegated": false,
@@ -35635,14 +35549,14 @@
             ],
             "metricEvidences": [
               {
-                "id": "exp_entry_2_metric_1",
+                "id": "exp_entry_1_metric_1",
                 "sourceQuote": "from 64% to 89%",
                 "sourceStart": 77,
                 "sourceEnd": 92,
                 "documentStart": 692,
                 "documentEnd": 707,
                 "bulletQuote": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
-                "entryId": "exp_entry_2",
+                "entryId": "exp_entry_1",
                 "sectionType": "experience",
                 "metricCategory": "OUTCOME",
                 "metricCategories": [
@@ -35669,11 +35583,11 @@
                   "responsibility": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                   "roleOrProject": "Zomato"
                 },
-                "sourceType": "PROFESSIONAL_EXPERIENCE",
-                "environmentMaturity": "PRODUCTION",
+                "sourceType": "INTERNSHIP",
+                "environmentMaturity": "DEVELOPMENT",
                 "extractionConfidence": 0.96,
                 "claimSupport": "SUPPORTED",
-                "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|PROFESSIONAL_EXPERIENCE",
+                "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|INTERNSHIP",
                 "credibilityStatus": "SUPPORTED"
               }
             ],
@@ -36178,10 +36092,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "ARCHITECTURE_DESIGN",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -36204,10 +36118,10 @@
             "lineStart": 12,
             "lineEnd": 12,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_1",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "ARCHITECTURE_DESIGN",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -36230,10 +36144,10 @@
             "lineStart": 13,
             "lineEnd": 13,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_2",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -36256,10 +36170,10 @@
             "lineStart": 14,
             "lineEnd": 14,
             "sectionId": "sec_experience_0",
-            "entryId": "exp_entry_2",
+            "entryId": "exp_entry_1",
             "statementId": "stmt_exp_3",
-            "sourceType": "PROFESSIONAL_EXPERIENCE",
-            "environmentMaturity": "PRODUCTION",
+            "sourceType": "INTERNSHIP",
+            "environmentMaturity": "DEVELOPMENT",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
             "claimType": "MEASURABLE_ACHIEVEMENT",
             "validationStatus": "VERIFIED_EXACT",
@@ -36871,10 +36785,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "ARCHITECTURE_DESIGN",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -36926,10 +36840,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "ARCHITECTURE_DESIGN",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -36954,10 +36868,10 @@
               "lineStart": 13,
               "lineEnd": 13,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_2",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -37009,10 +36923,10 @@
               "lineStart": 14,
               "lineEnd": 14,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_3",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "DIRECT_IMPLEMENTATION",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -37683,11 +37597,11 @@
             "message_queues"
           ],
           "evidenceContexts": [
-            "PROFESSIONAL_EXPERIENCE::PRODUCTION"
+            "INTERNSHIP::DEVELOPMENT"
           ],
           "limitations": [],
-          "explanation": "Demonstrated through verified production experience at experience with quantified engineering impact.",
-          "confidence": 0.95
+          "explanation": "Demonstrated in professional internship environment.",
+          "confidence": 0.85
         },
         {
           "requirementId": "cpp",
@@ -37852,11 +37766,11 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 66% fit score in the Competitive band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "mustHaveCoverage": 15,
         "evidenceDepth": 8.2,
-        "impactMetrics": 15,
+        "impactMetrics": 12.1,
         "projectsAndOss": 15,
         "seniorityFit": 0,
         "formatAndParse": 10,
@@ -38009,10 +37923,10 @@
               "charStart": 406,
               "charEnd": 512,
               "hasMetric": true,
-              "evidenceTier": 1,
+              "evidenceTier": 0.85,
               "isSubstitute": false,
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "ARCHITECTURE_DESIGN"
             }
           ],
@@ -38038,11 +37952,11 @@
               "message_queues"
             ],
             "evidenceContexts": [
-              "PROFESSIONAL_EXPERIENCE::PRODUCTION"
+              "INTERNSHIP::DEVELOPMENT"
             ],
             "limitations": [],
-            "explanation": "Demonstrated through verified production experience at experience with quantified engineering impact.",
-            "confidence": 0.95
+            "explanation": "Demonstrated in professional internship environment.",
+            "confidence": 0.85
           },
           "isSubstituteMatch": false,
           "validatedCitations": [
@@ -38056,10 +37970,10 @@
               "lineStart": 12,
               "lineEnd": 12,
               "sectionId": "sec_experience_0",
-              "entryId": "exp_entry_2",
+              "entryId": "exp_entry_1",
               "statementId": "stmt_exp_1",
-              "sourceType": "PROFESSIONAL_EXPERIENCE",
-              "environmentMaturity": "PRODUCTION",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "ARCHITECTURE_DESIGN",
               "claimType": "MEASURABLE_ACHIEVEMENT",
               "validationStatus": "VERIFIED_EXACT",
@@ -38075,7 +37989,7 @@
           ],
           "claimSupport": "DIRECTLY_SUPPORTED",
           "citationValidity": "VERIFIED_EXACT",
-          "provenance": "PROFESSIONAL_EXPERIENCE",
+          "provenance": "INTERNSHIP",
           "attribution": "ARCHITECTURE_DESIGN"
         },
         {
@@ -38618,12 +38532,12 @@
       "missingKeywordsCount": 1,
       "bestFitTier": "Top Product",
       "seniorityFit": {
-        "candidateYears": 0.3,
+        "candidateYears": 0,
         "requiredYears": 0,
         "level": "entry",
-        "fitExplanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 3 months qualifying tenure against 0 years required.",
+        "fitExplanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 0 months qualifying tenure against 0 years required. (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "shortfallMonths": 0,
-        "surplusMonths": 3,
+        "surplusMonths": 0,
         "status": "MEETS_REQUIREMENT"
       },
       "seniorityMatchResult": {
@@ -38633,41 +38547,41 @@
         "isMandatoryGateActive": true,
         "requiredYears": 0,
         "requiredMonths": 0,
-        "demonstratedYears": 0.3,
-        "demonstratedMonths": 3,
-        "touchedMonths": 3,
-        "completedYears": 0.3,
-        "completedMonths": 3,
-        "minPossibleQualifyingMonths": 3,
-        "maxPossibleQualifyingMonths": 3,
-        "minPossibleCompletedQualifyingMonths": 3,
-        "maxPossibleCompletedQualifyingMonths": 3,
+        "demonstratedYears": 0,
+        "demonstratedMonths": 0,
+        "touchedMonths": 0,
+        "completedYears": 0,
+        "completedMonths": 0,
+        "minPossibleQualifyingMonths": 0,
+        "maxPossibleQualifyingMonths": 0,
+        "minPossibleCompletedQualifyingMonths": 0,
+        "maxPossibleCompletedQualifyingMonths": 0,
         "reachesRequirementOnlyViaActiveMonth": false,
         "shortfallMonths": 0,
         "touchedShortfallMonths": 0,
         "completedShortfallMonths": 0,
         "minCompletedShortfallMonths": 0,
         "maxCompletedShortfallMonths": 0,
-        "expectedCompletedMonths": 3,
+        "expectedCompletedMonths": 0,
         "expectedCompletedShortfallMonths": 0,
-        "surplusMonths": 3,
+        "surplusMonths": 0,
         "isEligible": true,
         "formattedShortfall": "None",
-        "formattedSurplus": "3 months",
-        "formattedDemonstrated": "3 months",
+        "formattedSurplus": "None",
+        "formattedDemonstrated": "0 months",
         "formattedRequired": "0 years",
         "tenureBreakdown": {
-          "totalProfessionalMonths": 3,
-          "totalProfessionalYears": 0.3,
-          "totalCompletedProfessionalMonths": 3,
-          "totalCompletedProfessionalYears": 0.3,
-          "minPossibleProfessionalMonths": 3,
-          "maxPossibleProfessionalMonths": 3,
-          "minPossibleCompletedProfessionalMonths": 3,
-          "maxPossibleCompletedProfessionalMonths": 3,
+          "totalProfessionalMonths": 0,
+          "totalProfessionalYears": 0,
+          "totalCompletedProfessionalMonths": 0,
+          "totalCompletedProfessionalYears": 0,
+          "minPossibleProfessionalMonths": 0,
+          "maxPossibleProfessionalMonths": 0,
+          "minPossibleCompletedProfessionalMonths": 0,
+          "maxPossibleCompletedProfessionalMonths": 0,
           "hasProfessionalYearOnlyIntervals": false,
-          "internshipMonths": 0,
-          "internshipYears": 0,
+          "internshipMonths": 3,
+          "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
           "contractMonths": 0,
@@ -38690,10 +38604,10 @@
           "intervals": [
             {
               "employer": "Zomato",
-              "title": "Software Engineer",
-              "type": "FULL_TIME",
-              "arrangement": "FULL_TIME",
-              "professionalClassification": "PROFESSIONAL",
+              "title": "Software Engineering Intern",
+              "type": "INTERNSHIP",
+              "arrangement": "INTERNSHIP",
+              "professionalClassification": "NON_PROFESSIONAL",
               "start": "2025-05",
               "end": "2025-07",
               "months": 3,
@@ -38711,7 +38625,7 @@
         "scoreFactor": 1,
         "penaltyDeduction": 0,
         "shouldRedistributeWeight": true,
-        "explanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 3 months qualifying tenure against 0 years required.",
+        "explanation": "Meets experience requirement (PROFESSIONAL): candidate demonstrates 0 months qualifying tenure against 0 years required. (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "parsedRequirements": [
           {
             "rawText": "Level: SDE-1 (0-2 years experience)",
@@ -38774,7 +38688,7 @@
         "signalsMaxScore": 100,
         "signalsRatio": 1,
         "activeAdviceCards": [],
-        "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+        "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
       },
       "parseQuality": "High",
       "fixFirst": [
@@ -38809,7 +38723,7 @@
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
-          "reason": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "reason": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "typicalBarText": "Early-career intake bar focuses on core CS fundamentals, data structures & algorithms problem-solving track record, competitive coding profiles (LeetCode/Codeforces), academic consistency (CGPA), and demonstrable projects or internship exposure. Non-CS candidates are expected to bridge core operating systems and networks coursework."
         },
         "appliedRolePack": {
@@ -38977,28 +38891,28 @@
               "text": "SNEHA PATEL",
               "charStart": 0,
               "charEnd": 11,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 2,
               "text": "Ahmedabad, Gujarat | sneha.patel@example.com | +91 98760 11223 | github.com/snehapatel-eng | linkedin.com/in/snehapatel-dev",
               "charStart": 12,
               "charEnd": 135,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 3,
               "text": "",
               "charStart": 136,
               "charEnd": 136,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 4,
               "text": "EDUCATION",
               "charStart": 137,
               "charEnd": 146,
-              "section": "summary"
+              "section": "header"
             },
             {
               "lineNo": 5,
@@ -39192,7 +39106,7 @@
           ],
           "sections": [
             {
-              "type": "summary",
+              "type": "header",
               "rawTitle": "Contact & Header",
               "content": "SNEHA PATEL\nAhmedabad, Gujarat | sneha.patel@example.com | +91 98760 11223 | github.com/snehapatel-eng | linkedin.com/in/snehapatel-dev",
               "charStart": 0,
@@ -39354,7 +39268,7 @@
             "snippet": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
             "matchedAlias": "Redis",
             "kind": "bullet",
-            "confidence": 0.2,
+            "confidence": 0.16999999999999998,
             "hasMetric": true
           },
           {
@@ -39495,7 +39409,7 @@
                 "snippet": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
                 "matchedAlias": "Redis",
                 "kind": "bullet",
-                "confidence": 0.2,
+                "confidence": 0.16999999999999998,
                 "hasMetric": true
               }
             ],
@@ -39683,11 +39597,11 @@
             {
               "factor": "impactMetrics",
               "factorLabel": "Quantified Impact Metrics",
-              "earned": 15,
+              "earned": 12.1,
               "max": 15,
               "formula": "min(1.0, metricsRatio / targetRatio) * 15",
               "inputs": {
-                "count": 15
+                "count": 12.1
               }
             },
             {
@@ -39731,12 +39645,12 @@
               }
             }
           ],
-          "totalEarned": 65.7,
+          "totalEarned": 62.8,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 65.7,
+          "preClampScore": 62.8,
           "wasClamped": false,
-          "roundedScore": 66
+          "roundedScore": 63
         },
         "penalties": [],
         "fixes": [
@@ -40240,14 +40154,14 @@
           }
         ],
         "verdict": {
-          "band": "Competitive",
+          "band": "Needs work",
           "headline": "High Risk ATS Profile (1/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 66% fit score in the Competitive band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
           "detectedCandidateLevel": "entry",
-          "levelSourceQuote": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+          "levelSourceQuote": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
           "tier": "top_product",
           "domain": "Software Engineering",
           "parseQuality": "High",
@@ -40305,12 +40219,12 @@
           "signalsMaxScore": 100,
           "signalsRatio": 1,
           "activeAdviceCards": [],
-          "explanation": "Entry-Level / Fresher mode (~0.3 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
+          "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts)."
         }
       },
       "quickRoast": {
-        "finalScore": 66,
-        "oneLineVerdict": "Competitive match (66%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); targeted fixes will strengthen candidacy.",
+        "finalScore": 63,
+        "oneLineVerdict": "Needs work (63%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated Redis",
@@ -40356,12 +40270,12 @@
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Developing fit",
+        "overallStatus": "Potential fit with evidence gaps",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Developing fit",
-            "score": 66
+            "fitStatus": "Potential fit with evidence gaps",
+            "score": 63
           }
         ],
         "strongestEvidence": [
@@ -40389,7 +40303,7 @@
       },
       "audit": {
         "wordCount": 237,
-        "experienceEntriesCount": 2,
+        "experienceEntriesCount": 1,
         "projectsCount": 2,
         "bulletsCount": 8,
         "skillsParsedCount": 8,
@@ -40402,7 +40316,7 @@
           "portfolio": null
         },
         "sectionsFound": [
-          "summary",
+          "header",
           "education",
           "experience",
           "projects",
@@ -41163,13 +41077,13 @@
           ],
           "jdLevel": "unknown",
           "resumeSectionsFound": [
-            "summary",
+            "header",
             "education",
             "experience",
             "projects",
             "skills"
           ],
-          "candidateYearsExperience": 0.3,
+          "candidateYearsExperience": 0,
           "requiredYearsExperience": 0
         },
         "profileId": "fresher",
@@ -41217,10 +41131,10 @@
               "totalBullets": 8,
               "metricsRatio": 0.5
             },
-            "rawScore": 100,
+            "rawScore": 80.9,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 15,
+            "contribution": 12.1,
             "subScores": [],
             "flags": []
           },
@@ -41230,7 +41144,7 @@
             "applicable": true,
             "rawInputs": {
               "projectsCount": 2,
-              "experienceCount": 2
+              "experienceCount": 1
             },
             "rawScore": 100,
             "nominalWeight": 10,
@@ -41245,12 +41159,12 @@
             "applicable": false,
             "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
             "rawInputs": {
-              "candidateYears": 0.3,
-              "demonstratedYears": 0.3,
+              "candidateYears": 0,
+              "demonstratedYears": 0,
               "requiredYears": 0,
               "requiredMonths": 0,
-              "demonstratedMonths": 3,
-              "completedMonths": 3,
+              "demonstratedMonths": 0,
+              "completedMonths": 0,
               "seniorityScoreFactor": 1
             },
             "rawScore": 100,
@@ -41293,16 +41207,16 @@
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 65.7,
+        "rawSubtotal": 62.8,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 65.7,
+        "preClampScore": 62.8,
         "wasClamped": false,
-        "composite": 66,
-        "compositeDisplay": 66,
+        "composite": 63,
+        "compositeDisplay": 63,
         "band": {
-          "low": 64,
-          "high": 68,
+          "low": 61,
+          "high": 65,
           "width": 4,
           "label": "Moderate"
         },
@@ -41313,8 +41227,8 @@
         ]
       },
       "bandDetails": {
-        "low": 64,
-        "high": 68,
+        "low": 61,
+        "high": 65,
         "width": 4,
         "label": "Moderate"
       },
@@ -41323,14 +41237,14 @@
       "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
       "metricEvidences": [
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "dropping stale cache reads by 92%",
           "sourceStart": 72,
           "sourceEnd": 105,
           "documentStart": 478,
           "documentEnd": 511,
           "bulletQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "OUTCOME",
           "metricCategories": [
@@ -41351,29 +41265,29 @@
             "responsibility": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
             "roleOrProject": "Zomato"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.9,
           "uncertaintyNotes": [
             "Baseline value omitted; relative % vs absolute delta taken verbatim from source."
           ],
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "PERCENTAGE_CHANGE|v:92|%||unspecified|INTERNSHIP",
           "credibilityStatus": "PARTIALLY_SUPPORTED",
           "jdRelevanceScore": 1,
-          "impactCredit": 0.8,
+          "impactCredit": 0.6,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "from 140ms to 24ms",
           "sourceStart": 78,
           "sourceEnd": 96,
           "documentStart": 593,
           "documentEnd": 611,
           "bulletQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "OUTCOME",
           "metricCategories": [
@@ -41401,26 +41315,26 @@
             "responsibility": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
             "roleOrProject": "Zomato"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.96,
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "DECREASE|140->24|ms||unspecified|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "DECREASE|140->24|ms||unspecified|INTERNSHIP",
           "credibilityStatus": "SUPPORTED",
           "jdRelevanceScore": 1,
-          "impactCredit": 1,
+          "impactCredit": 0.75,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=1.00, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=1.00, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
-          "id": "exp_entry_2_metric_1",
+          "id": "exp_entry_1_metric_1",
           "sourceQuote": "from 64% to 89%",
           "sourceStart": 77,
           "sourceEnd": 92,
           "documentStart": 692,
           "documentEnd": 707,
           "bulletQuote": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "metricCategory": "OUTCOME",
           "metricCategories": [
@@ -41447,16 +41361,16 @@
             "responsibility": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
             "roleOrProject": "Zomato"
           },
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "extractionConfidence": 0.96,
           "claimSupport": "SUPPORTED",
-          "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|PROFESSIONAL_EXPERIENCE",
+          "deduplicationKey": "PERCENTAGE_POINT_CHANGE|64->89|%|QUALITY|unspecified|INTERNSHIP",
           "credibilityStatus": "SUPPORTED",
           "jdRelevanceScore": 1,
-          "impactCredit": 0.25,
+          "impactCredit": 0.19,
           "creditedInImpact": true,
-          "creditDecisionReason": "CREDITED: base=1.00, attr=AMBIGUOUS(0.25), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00"
+          "creditDecisionReason": "CREDITED: base=1.00, attr=AMBIGUOUS(0.25), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00"
         },
         {
           "id": "proj_entry_1_metric_1",
@@ -41500,21 +41414,21 @@
       ],
       "impactTrace": [
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "dropping stale cache reads by 92%",
           "metricCategory": "OUTCOME",
           "metricCategories": [
             "OUTCOME"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "POSITIVE",
           "credited": true,
-          "creditWeight": 0.8,
+          "creditWeight": 0.6,
           "jdRelevanceScore": 1,
-          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
-          "entryId": "exp_entry_2",
+          "reason": "CREDITED: base=0.80, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 478,
           "documentEnd": 511,
@@ -41522,23 +41436,23 @@
           "credibilityStatus": "PARTIALLY_SUPPORTED"
         },
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "from 140ms to 24ms",
           "metricCategory": "OUTCOME",
           "metricCategories": [
             "OUTCOME",
             "LATENCY"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "DIRECT_OWNERSHIP",
           "polarity": "POSITIVE",
           "credited": true,
-          "creditWeight": 1,
+          "creditWeight": 0.75,
           "jdRelevanceScore": 1,
-          "reason": "CREDITED: base=1.00, attr=DIRECT_OWNERSHIP(1.00), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
+          "reason": "CREDITED: base=1.00, attr=DIRECT_OWNERSHIP(1.00), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
           "derivedInterpretation": "Derived: -116 ms (82.86% reduction)",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 593,
           "documentEnd": 611,
@@ -41546,23 +41460,23 @@
           "credibilityStatus": "SUPPORTED"
         },
         {
-          "metricId": "exp_entry_2_metric_1",
+          "metricId": "exp_entry_1_metric_1",
           "sourceQuote": "from 64% to 89%",
           "metricCategory": "OUTCOME",
           "metricCategories": [
             "OUTCOME",
             "QUALITY"
           ],
-          "sourceType": "PROFESSIONAL_EXPERIENCE",
-          "environmentMaturity": "PRODUCTION",
+          "sourceType": "INTERNSHIP",
+          "environmentMaturity": "DEVELOPMENT",
           "attribution": "AMBIGUOUS",
           "polarity": "POSITIVE",
           "credited": true,
-          "creditWeight": 0.25,
+          "creditWeight": 0.19,
           "jdRelevanceScore": 1,
-          "reason": "CREDITED: base=1.00, attr=AMBIGUOUS(0.25), ctx=PROFESSIONAL_EXPERIENCE/PRODUCTION(1.00), jdRel=1.00",
+          "reason": "CREDITED: base=1.00, attr=AMBIGUOUS(0.25), ctx=INTERNSHIP/DEVELOPMENT(0.75), jdRel=1.00",
           "derivedInterpretation": "Derived: +25 percentage points (+39.06% relative)",
-          "entryId": "exp_entry_2",
+          "entryId": "exp_entry_1",
           "sectionType": "experience",
           "documentStart": 692,
           "documentEnd": 707,

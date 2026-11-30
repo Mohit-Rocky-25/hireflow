@@ -80,16 +80,16 @@
           "provenance": "INTERNSHIP",
           "evidence": [
             {
-              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
-              "sourceType": "INTERNSHIP",
-              "environmentMaturity": "STAGING",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            },
-            {
               "quote": "Reduced preparation time from approximately 3 hours to 2 hours 15 minutes across four reporting cycles by indexing SQL queries.",
               "sourceType": "INTERNSHIP",
               "environmentMaturity": "DEVELOPMENT",
               "candidateContribution": "UNCLEAR_CONTRIBUTION"
+            },
+            {
+              "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ]
         },
@@ -568,15 +568,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Worked on Java and Spring Boot services.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Worked on Java and Spring Boot services.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -589,15 +589,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Worked on Java and Spring Boot services.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Worked on Java and Spring Boot services.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -646,15 +646,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -682,15 +682,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -718,15 +718,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -754,15 +754,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -775,15 +775,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
@@ -796,15 +796,15 @@
           "provenance": "PERSONAL_PROJECT",
           "evidence": [
             {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            },
-            {
               "quote": "Used Java, Spring Boot, PostgreSQL, Redis, Docker, Linux, Git, and Unit Testing.",
               "sourceType": "PERSONAL_PROJECT",
               "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "GENERIC_ASSERTION"
+            },
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]

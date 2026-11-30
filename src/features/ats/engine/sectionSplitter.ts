@@ -553,11 +553,11 @@ export function splitResumeSections(
         charEnd: firstSegmentStart,
         lineStart: 1,
         lineEnd: offsetToLineNumber(Math.max(0, firstSegmentStart - 1), lineOffsets),
-        sectionId: 'sec_summary_header',
+        sectionId: 'sec_contact_header',
       };
       sections.push({
-        sectionId: 'sec_summary_header',
-        type: 'summary',
+        sectionId: 'sec_contact_header',
+        type: 'header',
         rawTitle: 'Contact & Header',
         content: preambleLines,
         charStart: 0,
@@ -565,7 +565,7 @@ export function splitResumeSections(
         confidence: 0.9,
         locator: loc,
       });
-      headingCounts.set('summary', 1);
+      headingCounts.set('header', 1);
     }
   }
 
