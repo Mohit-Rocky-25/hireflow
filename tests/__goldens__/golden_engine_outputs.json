@@ -164,6 +164,11 @@
           }
         ],
         "detectedYears": 0,
+        "detectedYearsRange": {
+          "min": 0,
+          "max": 2
+        },
+        "detectedLevel": "entry",
         "rawText": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)\nRole: Software Development Engineer I (Backend)\nLevel: SDE-1 (0-2 years experience)\nLocation: Bengaluru / Hyderabad\n\nAbout the Role:\nWe are looking for an SDE-1 to join our core backend engineering team. You will build and scale distributed microservices handling millions of daily customer requests.\n\nKey Responsibilities:\n- Design and develop scalable backend APIs using Java or Go.\n- Optimize database queries and schema designs across PostgreSQL and Redis.\n- Collaborate with frontend and mobile teams to define contract schemas.\n- Write unit, integration, and performance tests to maintain high reliability.\n\nRequirements:\n- Strong proficiency in Java, Go, or C++.\n- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.\n- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).\n- Hands-on experience with Git, Docker, and Linux environments.\n- Excellent communication and analytical skills.\n"
       },
       "jdState": "ambiguous_or_contradictory",
@@ -5744,60 +5749,6 @@
               "Databases & Tools: P"
             ],
             "ruleOrSkillId": "linux"
-          },
-          {
-            "id": "fnd_9cb90f0f9f1f",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (40/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_3"
-          },
-          {
-            "id": "fnd_d5068485961e",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_4"
-          },
-          {
-            "id": "fnd_54724129c4ea",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_6"
-          },
-          {
-            "id": "fnd_121bf18d3559",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_7"
-          },
-          {
-            "id": "fnd_234059db094e",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_8"
-          },
-          {
-            "id": "fnd_7d0c0012a15b",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_9"
           }
         ],
         "feedbackHooks": {
@@ -6599,18 +6550,13 @@
             "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
             "section": "experience",
             "score": 40,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
-            ],
-            "suggestedRewrite": "Architected built automated reconciliation pipeline verifying end-of-phase balances across payment gateway webhooks, improving task completion time by [X%] across [N] active student users.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -6618,17 +6564,12 @@
             "originalText": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Automated implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -6647,17 +6588,12 @@
             "originalText": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Automated containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -6665,17 +6601,12 @@
             "originalText": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -6683,17 +6614,12 @@
             "originalText": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -6701,17 +6627,12 @@
             "originalText": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           }
         ],
@@ -7190,7 +7111,7 @@
           "skills"
         ],
         "missingStandardSections": [],
-        "weakBulletsCount": 6,
+        "weakBulletsCount": 0,
         "metricsRatio": 0.3333333333333333,
         "stuffedSkills": [
           "Redis",
@@ -7737,74 +7658,7 @@
         "totalSkillsToAcquire": 7,
         "mustHaveCount": 7,
         "niceToHaveCount": 0,
-        "rewrites": [
-          {
-            "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
-            "score": 40,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected",
-            "templateRewrite": "Architected built automated reconciliation pipeline verifying end-of-phase balances across payment gateway webhooks, improving task completion time by [X%] across [N] active student users.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Automated",
-            "templateRewrite": "Automated implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Automated",
-            "templateRewrite": "Automated containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          }
-        ]
+        "rewrites": []
       },
       "trace": {
         "tool": "roaster",
@@ -8626,6 +8480,11 @@
           }
         ],
         "detectedYears": 1,
+        "detectedYearsRange": {
+          "min": 1,
+          "max": 3
+        },
+        "detectedLevel": "mid",
         "rawText": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)\nRole: Frontend Engineer (React & TypeScript)\nLevel: Entry to Mid (1-3 years experience)\nLocation: Remote / Bengaluru\n\nAbout the Role:\nJoin our design systems and web application team building responsive, highly accessible user interfaces for our flagship analytics product.\n\nKey Responsibilities:\n- Build clean, modular components in React 19 and TypeScript.\n- Implement responsive UI with Tailwind CSS ensuring pixel-perfect layout and WCAG accessibility.\n- Manage client state efficiently using Zustand or Redux Toolkit.\n- Optimize web vitals (LCP, FID, CLS) and bundle size.\n\nRequirements:\n- Hands-on expertise with modern JavaScript/TypeScript and React ecosystem.\n- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.\n- Experience writing automated component tests with React Testing Library / Vitest.\n- Understanding of web performance, caching, and REST/GraphQL APIs.\n"
       },
       "jdState": "supported_technical",
@@ -14715,7 +14574,7 @@
       "seniorityFit": {
         "candidateYears": 0,
         "requiredYears": 1,
-        "level": "entry",
+        "level": "mid",
         "fitExplanation": "Seniority shortfall (PROFESSIONAL): candidate demonstrates 0 months optimistic touched tenure against 1 year required (1 year shortfall). (3 months internship tenure noted as supporting context, excluded from professional eligibility).",
         "shortfallMonths": 12,
         "surplusMonths": 0,
@@ -15060,60 +14919,6 @@
             "linkedLedgerFactor": "mustHaveCoverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "rest_apis"
-          },
-          {
-            "id": "fnd_9cb90f0f9f1f",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (40/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_3"
-          },
-          {
-            "id": "fnd_d5068485961e",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_4"
-          },
-          {
-            "id": "fnd_54724129c4ea",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_6"
-          },
-          {
-            "id": "fnd_121bf18d3559",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_7"
-          },
-          {
-            "id": "fnd_234059db094e",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_8"
-          },
-          {
-            "id": "fnd_7d0c0012a15b",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_9"
           }
         ],
         "feedbackHooks": {
@@ -16047,18 +15852,13 @@
             "originalText": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
             "section": "experience",
             "score": 40,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
-            ],
-            "suggestedRewrite": "Architected built automated reconciliation pipeline verifying end-of-phase balances across payment gateway webhooks, improving task completion time by [X%] across [N] active student users.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -16066,17 +15866,12 @@
             "originalText": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Automated implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -16095,17 +15890,12 @@
             "originalText": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Automated containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -16113,17 +15903,12 @@
             "originalText": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -16131,17 +15916,12 @@
             "originalText": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -16149,17 +15929,12 @@
             "originalText": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected and deployed automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           }
         ],
@@ -16854,7 +16629,7 @@
           "skills"
         ],
         "missingStandardSections": [],
-        "weakBulletsCount": 6,
+        "weakBulletsCount": 0,
         "metricsRatio": 0.3333333333333333,
         "stuffedSkills": [
           "React",
@@ -17788,74 +17563,7 @@
         "totalSkillsToAcquire": 12,
         "mustHaveCount": 12,
         "niceToHaveCount": 0,
-        "rewrites": [
-          {
-            "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
-            "score": 40,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected",
-            "templateRewrite": "Architected built automated reconciliation pipeline verifying end-of-phase balances across payment gateway webhooks, improving task completion time by [X%] across [N] active student users.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Automated",
-            "templateRewrite": "Automated implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Automated",
-            "templateRewrite": "Automated containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          }
-        ]
+        "rewrites": []
       },
       "trace": {
         "tool": "roaster",
@@ -18609,6 +18317,11 @@
           }
         ],
         "detectedYears": 0,
+        "detectedYearsRange": {
+          "min": 0,
+          "max": 2
+        },
+        "detectedLevel": "entry",
         "rawText": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)\nRole: Software Development Engineer I (Backend)\nLevel: SDE-1 (0-2 years experience)\nLocation: Bengaluru / Hyderabad\n\nAbout the Role:\nWe are looking for an SDE-1 to join our core backend engineering team. You will build and scale distributed microservices handling millions of daily customer requests.\n\nKey Responsibilities:\n- Design and develop scalable backend APIs using Java or Go.\n- Optimize database queries and schema designs across PostgreSQL and Redis.\n- Collaborate with frontend and mobile teams to define contract schemas.\n- Write unit, integration, and performance tests to maintain high reliability.\n\nRequirements:\n- Strong proficiency in Java, Go, or C++.\n- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.\n- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).\n- Hands-on experience with Git, Docker, and Linux environments.\n- Excellent communication and analytical skills.\n"
       },
       "jdState": "ambiguous_or_contradictory",
@@ -19038,7 +18751,8 @@
               {
                 "rawText": "Created a calculator website using HTML and CSS.",
                 "wordCount": 8,
-                "hasStrongVerb": false,
+                "hasStrongVerb": true,
+                "strongVerb": "Created",
                 "hasWeakPhrase": false,
                 "hasClichéVerb": false,
                 "hasMetric": false,
@@ -19046,21 +18760,19 @@
                 "isNegated": false,
                 "negationSentiment": "POSITIVE_USAGE",
                 "hasTechMention": true,
-                "isKeywordDump": true,
-                "score": 0,
+                "isKeywordDump": false,
+                "score": 40,
                 "issues": [
-                  "Lacks decisive engineering action verb at opening (starts with \"Created\")",
                   "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-                  "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result",
-                  "Keyword dump detected: multiple tools listed without an engineering action or outcome"
+                  "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result"
                 ],
                 "breakdown": {
-                  "actionVerbScore": 0,
+                  "actionVerbScore": 20,
                   "metricScore": 0,
-                  "techScore": 5,
+                  "techScore": 25,
                   "outcomeScore": 0,
                   "deduction": 5,
-                  "total": 0
+                  "total": 40
                 }
               },
               {
@@ -26108,15 +25820,6 @@
             "ruleOrSkillId": "linux"
           },
           {
-            "id": "fnd_ed4880bc7da2",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (0/100)",
-            "explanation": "Lacks decisive engineering action verb at opening (starts with \"Created\")",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_1"
-          },
-          {
             "id": "fnd_52ffa3fa7fc6",
             "type": "weak_bullet",
             "confidence": "verified",
@@ -26943,21 +26646,14 @@
             "id": "bullet_1",
             "originalText": "Created a calculator website using HTML and CSS.",
             "section": "experience",
-            "score": 0,
-            "isUnderperforming": true,
-            "hasVerb": false,
+            "score": 40,
+            "isUnderperforming": false,
+            "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
-              "Lacks decisive engineering action verb at opening (starts with \"Created\")",
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-              "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result",
-              "Keyword dump detected: multiple tools listed without an engineering action or outcome"
-            ],
-            "suggestedRewrite": "Architected and deployed created a calculator website using HTML and CSS, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result"
             ]
           },
           {
@@ -27528,7 +27224,7 @@
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
-        "mainRisk": "Lack of quantifiable scale metrics in 3 bullet point(s)",
+        "mainRisk": "Lack of quantifiable scale metrics in 2 bullet point(s)",
         "threeNextActions": [
           "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
           "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
@@ -27558,7 +27254,7 @@
           "education"
         ],
         "missingStandardSections": [],
-        "weakBulletsCount": 3,
+        "weakBulletsCount": 2,
         "metricsRatio": 0,
         "stuffedSkills": [
           "Microservices Architecture",
@@ -28267,17 +27963,6 @@
         "niceToHaveCount": 0,
         "rewrites": [
           {
-            "originalBullet": "Created a calculator website using HTML and CSS.",
-            "score": 0,
-            "weakness": "Missing strong action verb and concrete verification metrics.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed created a calculator website using HTML and CSS, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
             "originalBullet": "Attended 2-day workshop on Cloud Computing.",
             "score": 0,
             "weakness": "Missing strong action verb and concrete verification metrics.",
@@ -28724,6 +28409,11 @@
           }
         ],
         "detectedYears": 0,
+        "detectedYearsRange": {
+          "min": 0,
+          "max": 2
+        },
+        "detectedLevel": "entry",
         "rawText": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)\nRole: Software Development Engineer I (Backend)\nLevel: SDE-1 (0-2 years experience)\nLocation: Bengaluru / Hyderabad\n\nAbout the Role:\nWe are looking for an SDE-1 to join our core backend engineering team. You will build and scale distributed microservices handling millions of daily customer requests.\n\nKey Responsibilities:\n- Design and develop scalable backend APIs using Java or Go.\n- Optimize database queries and schema designs across PostgreSQL and Redis.\n- Collaborate with frontend and mobile teams to define contract schemas.\n- Write unit, integration, and performance tests to maintain high reliability.\n\nRequirements:\n- Strong proficiency in Java, Go, or C++.\n- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.\n- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).\n- Hands-on experience with Git, Docker, and Linux environments.\n- Excellent communication and analytical skills.\n"
       },
       "jdState": "ambiguous_or_contradictory",
@@ -33664,6 +33354,11 @@
           }
         ],
         "detectedYears": 0,
+        "detectedYearsRange": {
+          "min": 0,
+          "max": 2
+        },
+        "detectedLevel": "entry",
         "rawText": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)\nRole: Software Development Engineer I (Backend)\nLevel: SDE-1 (0-2 years experience)\nLocation: Bengaluru / Hyderabad\n\nAbout the Role:\nWe are looking for an SDE-1 to join our core backend engineering team. You will build and scale distributed microservices handling millions of daily customer requests.\n\nKey Responsibilities:\n- Design and develop scalable backend APIs using Java or Go.\n- Optimize database queries and schema designs across PostgreSQL and Redis.\n- Collaborate with frontend and mobile teams to define contract schemas.\n- Write unit, integration, and performance tests to maintain high reliability.\n\nRequirements:\n- Strong proficiency in Java, Go, or C++.\n- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.\n- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).\n- Hands-on experience with Git, Docker, and Linux environments.\n- Excellent communication and analytical skills.\n"
       },
       "jdState": "ambiguous_or_contradictory",
@@ -34613,7 +34308,8 @@
               {
                 "rawText": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
                 "wordCount": 15,
-                "hasStrongVerb": false,
+                "hasStrongVerb": true,
+                "strongVerb": "Wrote",
                 "hasWeakPhrase": false,
                 "hasClichéVerb": false,
                 "hasMetric": true,
@@ -34668,17 +34364,15 @@
                 "negationSentiment": "POSITIVE_USAGE",
                 "hasTechMention": true,
                 "isKeywordDump": false,
-                "score": 80,
-                "issues": [
-                  "Lacks decisive engineering action verb at opening (starts with \"Wrote\")"
-                ],
+                "score": 100,
+                "issues": [],
                 "breakdown": {
-                  "actionVerbScore": 0,
+                  "actionVerbScore": 20,
                   "metricScore": 30,
                   "techScore": 25,
                   "outcomeScore": 25,
                   "deduction": 0,
-                  "total": 80
+                  "total": 100
                 }
               }
             ],
@@ -35084,7 +34778,8 @@
               {
                 "rawText": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection.",
                 "wordCount": 14,
-                "hasStrongVerb": false,
+                "hasStrongVerb": true,
+                "strongVerb": "Wrote",
                 "hasWeakPhrase": false,
                 "hasClichéVerb": false,
                 "hasMetric": false,
@@ -35092,20 +34787,18 @@
                 "isNegated": false,
                 "negationSentiment": "POSITIVE_USAGE",
                 "hasTechMention": true,
-                "isKeywordDump": true,
-                "score": 5,
+                "isKeywordDump": false,
+                "score": 45,
                 "issues": [
-                  "Lacks decisive engineering action verb at opening (starts with \"Wrote\")",
-                  "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-                  "Keyword dump detected: multiple tools listed without an engineering action or outcome"
+                  "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
                 ],
                 "breakdown": {
-                  "actionVerbScore": 0,
+                  "actionVerbScore": 20,
                   "metricScore": 0,
-                  "techScore": 5,
+                  "techScore": 25,
                   "outcomeScore": 0,
                   "deduction": 0,
-                  "total": 5
+                  "total": 45
                 }
               }
             ],
@@ -35315,7 +35008,8 @@
               {
                 "rawText": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
                 "wordCount": 11,
-                "hasStrongVerb": false,
+                "hasStrongVerb": true,
+                "strongVerb": "Created",
                 "hasWeakPhrase": false,
                 "hasClichéVerb": false,
                 "hasMetric": false,
@@ -35324,19 +35018,18 @@
                 "negationSentiment": "POSITIVE_USAGE",
                 "hasTechMention": true,
                 "isKeywordDump": false,
-                "score": 20,
+                "score": 40,
                 "issues": [
-                  "Lacks decisive engineering action verb at opening (starts with \"Created\")",
                   "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
                   "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
                 ],
                 "breakdown": {
-                  "actionVerbScore": 0,
+                  "actionVerbScore": 20,
                   "metricScore": 0,
                   "techScore": 25,
                   "outcomeScore": 0,
                   "deduction": 5,
-                  "total": 20
+                  "total": 40
                 }
               },
               {
@@ -38999,42 +38692,6 @@
               "- Systems & Cloud: D"
             ],
             "ruleOrSkillId": "linux"
-          },
-          {
-            "id": "fnd_5ea62c362d61",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (45/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_4"
-          },
-          {
-            "id": "fnd_f4eb6ffc7f37",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (5/100)",
-            "explanation": "Lacks decisive engineering action verb at opening (starts with \"Wrote\")",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_6"
-          },
-          {
-            "id": "fnd_725f422c84c5",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (20/100)",
-            "explanation": "Lacks decisive engineering action verb at opening (starts with \"Created\")",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_7"
-          },
-          {
-            "id": "fnd_123294c51ddf",
-            "type": "weak_bullet",
-            "confidence": "verified",
-            "title": "Underperforming Bullet (40/100)",
-            "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
-            "ruleOrSkillId": "bullet_8"
           }
         ],
         "feedbackHooks": {
@@ -39869,31 +39526,24 @@
             "id": "bullet_3",
             "originalText": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
             "section": "experience",
-            "score": 80,
+            "score": 100,
             "isUnderperforming": false,
-            "hasVerb": false,
+            "hasVerb": true,
             "hasMetric": true,
             "hasTech": true,
-            "issues": [
-              "Lacks decisive engineering action verb at opening (starts with \"Wrote\")"
-            ]
+            "issues": []
           },
           {
             "id": "bullet_4",
             "originalText": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning.",
             "section": "experience",
             "score": 45,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
-            ],
-            "suggestedRewrite": "Architected built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, improving task completion time by [X%] across [N] active student users.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -39911,40 +39561,27 @@
             "id": "bullet_6",
             "originalText": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection.",
             "section": "experience",
-            "score": 5,
-            "isUnderperforming": true,
-            "hasVerb": false,
+            "score": 45,
+            "isUnderperforming": false,
+            "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
-              "Lacks decisive engineering action verb at opening (starts with \"Wrote\")",
-              "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-              "Keyword dump detected: multiple tools listed without an engineering action or outcome"
-            ],
-            "suggestedRewrite": "Containerized wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ]
           },
           {
             "id": "bullet_7",
             "originalText": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
             "section": "experience",
-            "score": 20,
-            "isUnderperforming": true,
-            "hasVerb": false,
+            "score": 40,
+            "isUnderperforming": false,
+            "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
-              "Lacks decisive engineering action verb at opening (starts with \"Created\")",
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
-            ],
-            "suggestedRewrite": "Architected and deployed created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           },
           {
@@ -39952,18 +39589,13 @@
             "originalText": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer.",
             "section": "experience",
             "score": 40,
-            "isUnderperforming": true,
+            "isUnderperforming": false,
             "hasVerb": true,
             "hasMetric": false,
             "hasTech": true,
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
-            ],
-            "suggestedRewrite": "Optimized implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
             ]
           }
         ],
@@ -40483,7 +40115,7 @@
           "skills"
         ],
         "missingStandardSections": [],
-        "weakBulletsCount": 4,
+        "weakBulletsCount": 0,
         "metricsRatio": 0.5,
         "stuffedSkills": [
           "PostgreSQL",
@@ -41114,52 +40746,7 @@
         "totalSkillsToAcquire": 8,
         "mustHaveCount": 8,
         "niceToHaveCount": 0,
-        "rewrites": [
-          {
-            "originalBullet": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection.",
-            "score": 5,
-            "weakness": "Missing strong action verb and concrete verification metrics.",
-            "suggestedVerb": "Containerized",
-            "templateRewrite": "Containerized wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
-            "score": 20,
-            "weakness": "Missing strong action verb and concrete verification metrics.",
-            "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer.",
-            "score": 40,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Optimized",
-            "templateRewrite": "Optimized implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, accelerating throughput by [X%] and reducing latency across [N] production requests.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          },
-          {
-            "originalBullet": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning.",
-            "score": 45,
-            "weakness": "Lacks quantified metrics and measurable engineering impact.",
-            "suggestedVerb": "Architected",
-            "templateRewrite": "Architected built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, improving task completion time by [X%] across [N] active student users.",
-            "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
-            ]
-          }
-        ]
+        "rewrites": []
       },
       "trace": {
         "tool": "roaster",

@@ -11,6 +11,7 @@ import {
   getPreset,
   getRegion,
 } from '../../../lib/config/atsConfig';
+import { isWeakBulletWording } from './bulletAnalyzer';
 
 export type SkillProficiencyLevel = 0 | 1 | 2 | 3 | 4 | 5;
 export type SkillStatusCode = 'missing' | 'claimed' | 'verified' | 'strong';
@@ -558,7 +559,7 @@ export interface BuildReportStateParams {
     trace?: any;
   };
   fixes: Array<{ id: string; title: string; reason: string; gain: number; effort?: any; type?: any; skillId?: string }>;
-  bullets: Array<{ rawText: string; score: number; issues?: string[]; hasStrongVerb?: boolean; hasMetric?: boolean; hasTechMention?: boolean }>;
+  bullets: Array<{ rawText: string; score: number; issues?: string[]; hasStrongVerb?: boolean; hasWeakPhrase?: boolean; hasClichéVerb?: boolean; hasMetric?: boolean; hasTechMention?: boolean }>;
   learningPathItems: Array<any>;
   rewrites: Array<{ originalBullet: string; score: number; templateRewrite: string; placeholders?: string[] }>;
   seniority: { candidateYears: number; inferredLevel: string; explanation: string };
@@ -775,7 +776,10 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
 
   // 7. Bullets
   const bullets: ReportBullet[] = params.bullets.map((b, idx) => {
-    const isWeak = b.score < 60;
+    const isWeak =
+      b.hasStrongVerb !== undefined || b.hasWeakPhrase !== undefined || b.hasClichéVerb !== undefined
+        ? isWeakBulletWording(b)
+        : b.score < 60;
     const rewrite = params.rewrites.find((rw) => rw.originalBullet === b.rawText);
     return {
       id: `bullet_${idx + 1}`,

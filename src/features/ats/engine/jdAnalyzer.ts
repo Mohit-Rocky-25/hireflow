@@ -153,17 +153,99 @@ export function analyzeJobDescription(
     }
   }
 
-  // 2. Detect Required Years from JD
+const GENERIC_JD_HEADINGS = new Set([
+  'job description',
+  'job posting',
+  'about the role',
+  'role description',
+  'position description',
+  'job summary',
+  'overview',
+  'company overview',
+  'hiring',
+  'opportunity',
+  'vacancy',
+  'opening',
+  'position',
+]);
+
+const NON_TITLE_LINE_PREFIXES = [
+  'company',
+  'location',
+  'about',
+  'overview',
+  'requirements',
+  'responsibilities',
+  'qualifications',
+  'preferred',
+  'mandatory',
+  'experience',
+  'level',
+  'job level',
+  'seniority',
+  'salary',
+  'compensation',
+  'team',
+  'department',
+  'employment type',
+];
+
+const LABELED_TITLE_PREFIX_REGEX = /^(?:position|role|job\s*title|title)\s*[:\-]\s*(.+)$/i;
+
+function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undefined {
+  const lower = raw.toLowerCase();
+  if (/\b(?:staff|principal|lead|architect|director|vp)\b/i.test(lower)) return 'lead';
+  if (/\b(?:senior|sr\.?|sde[\s-]?3|l5|e5|iii)\b/i.test(lower)) return 'senior';
+  if (/\b(?:mid[\s-]*level|mid|intermediate|sde[\s-]?2|l4|e4|ii)\b/i.test(lower)) return 'mid';
+  if (/\b(?:entry[\s-]*level|entry|junior|jr\.?|fresher|graduate|new\s*grad|intern|trainee|associate|sde[\s-]?1|l3)\b/i.test(lower)) {
+    return 'entry';
+  }
+  return undefined;
+}
+
+  // 2. Detect Required Years (and range) from JD
   let detectedYears: number | undefined = undefined;
+  let detectedYearsRange: { min: number; max?: number } | undefined = undefined;
   const isFresherJd = /\b(?:fresher|campus(?:\s*drive|\s*intake)?|university\s*graduate|entry[\s-]*level|new\s*grad|graduate\s*engineer\s*trainee|intern(?:ship)?)\b/i.test(jdText);
   if (isFresherJd) {
     detectedYears = 0;
+    detectedYearsRange = { min: 0, max: 1 };
   } else {
-    const yearsMatch = jdText.match(/\b(?:(\d+)(?:\s*[-–—to]+\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
-    if (yearsMatch) {
-      const minYears = yearsMatch[1] || yearsMatch[3];
-      if (minYears) {
-        detectedYears = parseInt(minYears, 10);
+    const upperBoundStrictMatch = jdText.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
+    const upperBoundRangeMatch = jdText.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\b/i);
+    if (upperBoundStrictMatch) {
+      detectedYears = 0;
+    } else {
+      const strictYearsMatch = jdText.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
+      if (strictYearsMatch) {
+        const minStr = strictYearsMatch[1] || strictYearsMatch[3];
+        if (minStr) {
+          detectedYears = parseInt(minStr, 10);
+        }
+      }
+    }
+    if (upperBoundRangeMatch) {
+      const maxStr = upperBoundRangeMatch[1];
+      if (maxStr) {
+        detectedYearsRange = { min: 0, max: parseInt(maxStr, 10) };
+      }
+    } else {
+      const rangeYearsMatch = jdText.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\b/i);
+      if (rangeYearsMatch) {
+        const minStr = rangeYearsMatch[1] || rangeYearsMatch[3];
+        const maxStr = rangeYearsMatch[2];
+        if (minStr) {
+          detectedYearsRange = {
+            min: parseInt(minStr, 10),
+            max: maxStr ? parseInt(maxStr, 10) : undefined,
+          };
+        }
+      } else {
+        const monthsMatch = jdText.match(/\b(\d+)\s*(?:months?|mos?)\s*(?:of\s+)?(?:experience|exp|professional\s+experience)\b/i);
+        if (monthsMatch && monthsMatch[1]) {
+          const mos = parseInt(monthsMatch[1], 10);
+          detectedYearsRange = { min: 0, max: Math.max(1, Math.ceil(mos / 12)) };
+        }
       }
     }
   }
@@ -461,8 +543,8 @@ export function analyzeJobDescription(
     }
   }
 
-  // Extract explicit employer title from first non-empty line of JD (strip Markdown formatting)
-  const firstNonEmptyLine = jdText
+  // Extract explicit employer title from JD lines, skipping generic heading lines (data-driven)
+  const normalizedLines = jdText
     .split(/\r?\n/)
     .map((l) =>
       l
@@ -471,12 +553,56 @@ export function analyzeJobDescription(
         .replace(/^[*_]{1,2}|[*_]{1,2}$/g, '')
         .trim()
     )
-    .find((l) => l.length > 0 && !/^(company|location|about|overview|requirements|responsibilities)\b/i.test(l));
+    .filter((l) => l.length > 0);
 
-  const employerProvidedTitle =
-    firstNonEmptyLine && firstNonEmptyLine.length <= 120 && !firstNonEmptyLine.endsWith('.')
-      ? firstNonEmptyLine
-      : undefined;
+  let employerProvidedTitle: string | undefined = undefined;
+  for (const line of normalizedLines.slice(0, 12)) {
+    const labeled = line.match(LABELED_TITLE_PREFIX_REGEX);
+    if (labeled && labeled[1]) {
+      const val = labeled[1].trim();
+      if (val.length > 0 && val.length <= 120 && !GENERIC_JD_HEADINGS.has(val.toLowerCase())) {
+        employerProvidedTitle = val;
+        break;
+      }
+      continue;
+    }
+
+    const lowerLine = line.toLowerCase().replace(/[:\-–—]+$/, '').trim();
+    if (GENERIC_JD_HEADINGS.has(lowerLine)) continue;
+    if (NON_TITLE_LINE_PREFIXES.some((p) => lowerLine === p || lowerLine.startsWith(`${p}:`) || lowerLine.startsWith(`${p} /`))) {
+      continue;
+    }
+    if (/^[-•*]\s+/.test(line)) break;
+    if (line.length <= 120 && !line.endsWith('.')) {
+      employerProvidedTitle = line;
+      break;
+    }
+  }
+
+  // Level precedence: 1) Explicit Level/Job Level/Seniority line, 2) Seniority in title, 3) Years range
+  let detectedLevel: 'entry' | 'mid' | 'senior' | 'lead' | undefined = undefined;
+  for (const line of normalizedLines.slice(0, 15)) {
+    const lvlMatch = line.match(/^(?:job\s*level|seniority(?:\s*\/\s*level)?|level)\s*[:\-]\s*(.+)$/i);
+    if (lvlMatch && lvlMatch[1]) {
+      detectedLevel = mapLevelToken(lvlMatch[1]);
+      if (detectedLevel) break;
+    }
+  }
+  if (!detectedLevel && employerProvidedTitle) {
+    detectedLevel = mapLevelToken(employerProvidedTitle);
+  }
+  if (!detectedLevel && detectedYearsRange) {
+    const { min } = detectedYearsRange;
+    if (min >= 7) {
+      detectedLevel = 'lead';
+    } else if (min >= 4) {
+      detectedLevel = 'senior';
+    } else if (min >= 1) {
+      detectedLevel = 'mid';
+    } else {
+      detectedLevel = 'entry';
+    }
+  }
 
   const roleTitle = employerProvidedTitle || detectedRole.titleAliases[0] || 'Software Engineer';
   const internalClassification = detectedRole.titleAliases[0] || 'Software Engineer';
@@ -490,6 +616,8 @@ export function analyzeJobDescription(
     inferredRecommendations,
     unresolvedRequirements: unresolvedRequirements.length > 0 ? unresolvedRequirements : undefined,
     detectedYears,
+    detectedYearsRange,
+    detectedLevel,
     rawText: jdText,
     requiredEducation,
     requiredCerts,

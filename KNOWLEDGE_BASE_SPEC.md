@@ -51,3 +51,20 @@ Transferable skills allow matching even when an exact lexical keyword is not use
 - `PostgreSQL` <--> `MySQL` (Weight: 0.85, Rationale: Standard SQL relational database engines).
 - `AWS` <--> `GCP` (Weight: 0.80, Rationale: Core cloud infrastructure: compute, storage, networking, IAM).
 - `Jest` <--> `Vitest` (Weight: 0.95, Rationale: Modern JavaScript test runner API compatibility).
+
+---
+
+## 5. Composite Competency Inference Rules (`src/features/ats/knowledge/compositeInferenceRules.json`)
+Table-driven, domain-general inference rules evaluated conservatively by `competencyMatcher.ts` only when direct keyword/ontology matching yields `NOT_DEMONSTRATED`:
+- **Schema per rule**: `targetCompetencyId`, `targetCanonical`, optional `targetAliases`, `minIndependentAtoms` (>= 2), `allowedAdjacentWindow` (`0` = same statement required unless explicitly widened), `validSections` (`["experience", "projects"]`, never `SKILLS_SECTION` alone), `confidence`, `requireProductionWhenJdDemands`, and `atoms` (`id`, `label`, `competencyIds`, `textPatterns`, optional `excludeInMonitoringOrTestingContext`).
+- **Safety guards**: Negated, learning/tutorial/coursework, and evaluation-only (`evaluated`/`considered`) statements are excluded; monitoring/testing bullets mentioning `"rollout"` or `"deploy"` cannot supply `deployment_action`.
+- **Domains covered**: Distributed Systems (`distributed_systems`), Asynchronous Processing (`async_processing`), Application Deployment (`application_deployment`), Web Performance Optimization (`web_performance`), Data Pipelines & ETL (`data_pipelines`), and Model Deployment & Serving (`model_deployment`).
+
+---
+
+## 6. Seniority Field Semantics
+- **`jobAnalysis.detectedLevel`** (`'entry' | 'mid' | 'senior' | 'lead'`): **JD target level** parsed from the job description using precedence: explicit `Level:` / `Job Level:` line -> role title seniority token -> `detectedYearsRange` heuristic.
+- **`seniorityMode.detectedLevel`**: **Candidate level** inferred strictly from the candidate's resume experience, role signals, and scope.
+- **`seniorityFit.level`**: **Target evaluation level** surfaced in UI header (`ResumeChecker`), dossier exports (`dossierModel`), and snapshots (`selectedLevel !== 'auto' ? selectedLevel : (jobAnalysis.detectedLevel || seniorityMode.detectedLevel)`).
+- **`seniorityFit` Scoring Dimension**: Compares the candidate's qualifying tenure months (`seniorityMatchResult.demonstratedMonths`) against the JD's required tenure months (`seniorityMatchResult.requiredMonths`); it never compares `jobAnalysis.detectedLevel` against itself.
+- **Hard-negative guards**: Excludes negated, learning, familiarity-only, evaluation-only, coursework, and skills-list-only mentions, as well as learning-exercise projects when the JD requires production experience. Resulting status is `INFERRED` (never `VERIFIED`) with explicit source citations.

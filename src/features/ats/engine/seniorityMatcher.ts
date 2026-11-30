@@ -162,7 +162,16 @@ export function extractSeniorityRequirements(jdText: string): SeniorityRequireme
     /\b(?:up\s+to|less\s+than|under)\s+(\d+(?:\.\d+)?)\s*(years?|yrs?|year|yr|months?|mos?|month)\s*(?:of\s*)?(?:(professional|hands-on|industry|production|work|relevant|total|full[\s-]*time)\s+)?(?:([a-zA-Z][a-zA-Z0-9.+#/& -]{0,40}?)\s+)?(?:experience|exp|background|tenure)\b/i;
 
   const LABEL_BEFORE_NUMBER_PATTERN =
-    /\b(?:(?:minimum|min\.?|required|total|professional|industry|relevant|work|production)\s+)*(?:experience|exp\.?)(?:\s+(?:required|level|minimum|needed))?\s*[:\-–—]\s*(?:(up\s+to|less\s+than|under)\s+)?(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?))?\s*\+?\s*(years?|yrs?|year|yr|months?|mos?|month)\b/i;
+    /\b(?:(?:minimum|min\.?|required|total|professional|industry|relevant|work|production)\s+)*(?:experience|exp\.?|required|requirements?)(?:\s+(?:required|level|minimum|needed))?\s*[:\-–—]\s*(?:(up\s+to|less\s+than|under)\s+)?(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?))?\s*\+?\s*(years?|yrs?|year|yr|months?|mos?|month)\b/i;
+
+  const FLOOR_WITHOUT_EXP_SUFFIX_PATTERN =
+    /(?:^|[-*•\s])(?:minimum(?:\s+of)?|min\.?|at\s+least)\s*:?\s*(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?))?\s*\+?\s*(years?|yrs?|year|yr|months?|mos?|month)\b/i;
+
+  const BARE_RANGE_OR_FLOOR_PATTERN =
+    /(?:^|[-*•(\s])(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?)\s*\+?|\s*\+)\s*(years?|yrs?|year|yr)\b/i;
+
+  const STANDALONE_BARE_YEARS_PATTERN =
+    /^(?:[-*•]\s*)?(?<![\d.])(\d+(?:\.\d+)?)\s*(years?|yrs?|year|yr)\.?$/i;
 
   const EXPERIENCE_PATTERN =
     /(?:(?:minimum(?:\s+of)?|min\.?|at\s*least|require[ds]?|with)\s*:?\s*)?(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?))?\s*\+?\s*(years?|yrs?|year|yr|months?|mos?|month)\b\s*(?:of\s*)?(?:(professional|hands-on|industry|production|work|relevant|total|full[\s-]*time)\s+)?(?:([a-zA-Z][a-zA-Z0-9.+#/& -]{0,40}?)\s+)?(?:experience|exp|background|tenure)\b(?:\s+(?:with|in|using)\s+([^.;\n]+))?/gi;
@@ -213,8 +222,9 @@ export function extractSeniorityRequirements(jdText: string): SeniorityRequireme
       continue;
     }
 
-    // Handle "Experience Required: 5+ Years" / "Required Experience: 3-5 years"
+    // Handle "Experience Required: 5+ Years" / "Required Experience: 3-5 years" / "Required: 4–6 years"
     const labelMatch = lineToScan.match(LABEL_BEFORE_NUMBER_PATTERN);
+    const floorMatch = !labelMatch && !hasTimeExperienceUnit ? lineToScan.match(FLOOR_WITHOUT_EXP_SUFFIX_PATTERN) : null;
     if (labelMatch && !hasTimeExperienceUnit) {
       const isUpperBoundOnly = Boolean(labelMatch[1]);
       const minVal = isUpperBoundOnly ? 0 : parseFloat(labelMatch[2]);
@@ -233,6 +243,61 @@ export function extractSeniorityRequirements(jdText: string): SeniorityRequireme
         requirements.push({
           rawText: line,
           requiredYears,
+          requiredMonths,
+          scope,
+          provenance: 'EXPLICIT_EMPLOYER',
+          isStrictProduction: scope === 'PRODUCTION',
+        });
+        continue;
+      }
+    }
+    if (floorMatch && !isAcademicExperiencePhrase('', lineToScan)) {
+      const minVal = parseFloat(floorMatch[1]);
+      const unit = (floorMatch[3] || '').toLowerCase();
+      const isMonthsUnit = unit.startsWith('m');
+      if (!isNaN(minVal) && minVal >= 0 && ((isMonthsUnit && minVal <= 360) || (!isMonthsUnit && minVal <= 30))) {
+        const requiredMonths = isMonthsUnit ? Math.round(minVal) : Math.round(minVal * 12);
+        const requiredYears = isMonthsUnit ? Math.round((requiredMonths / 12) * 100) / 100 : minVal;
+        const hasTotalSignal = /\b(?:total|including\s+internships?)\b/i.test(lineToScan);
+        const hasProductionSignal = /\bproduction\b/i.test(lineToScan);
+        const scope: SeniorityScope = hasProductionSignal
+          ? 'PRODUCTION'
+          : hasTotalSignal
+            ? 'TOTAL'
+            : 'PROFESSIONAL';
+        requirements.push({
+          rawText: line,
+          requiredYears,
+          requiredMonths,
+          scope,
+          provenance: 'EXPLICIT_EMPLOYER',
+          isStrictProduction: scope === 'PRODUCTION',
+        });
+        continue;
+      }
+    }
+
+    const bareMatch = !labelMatch && !floorMatch && !hasTimeExperienceUnit
+      ? (lineToScan.match(BARE_RANGE_OR_FLOOR_PATTERN) || lineToScan.match(STANDALONE_BARE_YEARS_PATTERN))
+      : null;
+    if (
+      bareMatch &&
+      !isAcademicExperiencePhrase('', lineToScan) &&
+      !/\b(?:retention|lock-in|contract|vesting|warranty|notice|program(?:me)?|fellowship|scholarship|road\s*map)\b/i.test(lineToScan)
+    ) {
+      const minVal = parseFloat(bareMatch[1]);
+      if (!isNaN(minVal) && minVal >= 0 && minVal <= 30) {
+        const requiredMonths = Math.round(minVal * 12);
+        const hasTotalSignal = /\b(?:total|including\s+internships?)\b/i.test(lineToScan);
+        const hasProductionSignal = /\bproduction\b/i.test(lineToScan);
+        const scope: SeniorityScope = hasProductionSignal
+          ? 'PRODUCTION'
+          : hasTotalSignal
+            ? 'TOTAL'
+            : 'PROFESSIONAL';
+        requirements.push({
+          rawText: line,
+          requiredYears: minVal,
           requiredMonths,
           scope,
           provenance: 'EXPLICIT_EMPLOYER',

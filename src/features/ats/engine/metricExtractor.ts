@@ -263,7 +263,7 @@ const COST_NEGATIVE_WHEN_UP_UNITS = new Set([
 ]);
 
 const COST_NOUN_REGEX =
-  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crashes?|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
+  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crashes?|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
 
 const GAIN_NOUN_REGEX =
   /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau)\b/i;
@@ -571,7 +571,7 @@ function classifyCategories(
     unit === 'queries' ||
     unit === 'sessions';
   const quoteHasLatencySignal =
-    /\b(?:latenc(?:y|ies)|response\s+times?|p99|p95|p90|p50)\b/i.test(quoteLower) || unit === 'ms';
+    /\b(?:latenc(?:y|ies)|response\s+times?|lcp|fcp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|mttr|p99|p95|p90|p50)\b/i.test(quoteLower) || unit === 'ms';
 
   if (isMeasuredChange) {
     cats.push('OUTCOME');
@@ -580,7 +580,7 @@ function classifyCategories(
     percentile ||
     unit === 'ms' ||
     ((!isWorkloadCountUnit || isMeasuredChange || quoteHasLatencySignal) &&
-      /\b(?:latenc(?:y|ies)|response\s+times?|p99|p95|p90|p50)\b/i.test(lower))
+      /\b(?:latenc(?:y|ies)|response\s+times?|lcp|fcp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|mttr|p99|p95|p90|p50)\b/i.test(lower))
   ) {
     cats.push('LATENCY');
   }
@@ -698,7 +698,7 @@ function localizeOffsetInResume(
 }
 
 const KNOWN_WORD_UNITS_ALT =
-  'percent|percentage|milliseconds?|ms|seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr';
+  'percent|percentage|milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr';
 
 const KNOWN_UNIT_ALTERNATION = `%|(?:${KNOWN_WORD_UNITS_ALT})\\b`;
 
@@ -1078,7 +1078,7 @@ export function extractMetricsFromText(
     const [cStart, cEnd] = claimed;
 
     const exactQuote = text.slice(cStart, cEnd);
-    const windowText = text.slice(Math.max(0, matchStart - 25), Math.min(text.length, matchEnd + 25));
+    const windowText = text.slice(Math.max(0, matchStart - 45), Math.min(text.length, matchEnd + 45));
     const tfInfo = detectTimeframe(exactQuote).timeframe !== 'unspecified' ? detectTimeframe(exactQuote) : detectTimeframe(windowText);
     const percentile = detectPercentile(windowText);
 
@@ -1188,7 +1188,7 @@ export function extractMetricsFromText(
     const isNounWorsen = /^(?:spike)$/.test(changeNoun);
     const isNounIncrease = /^(?:increase|rise|growth|jump)$/.test(changeNoun);
 
-    const windowText = text.slice(Math.max(0, matchStart - 25), Math.min(text.length, matchEnd + 25));
+    const windowText = text.slice(Math.max(0, matchStart - 45), Math.min(text.length, matchEnd + 45));
     const { isCost, isGain } = classifyDomainDirection(ndm[0], windowText, '%');
 
     let polarity: MetricPolarity = 'AMBIGUOUS';

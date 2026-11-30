@@ -386,7 +386,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         ...(sd
           ? [
               new Paragraph({
-                text: `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
+                text: `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.inferred ?? 0} Inferred | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
               }),
             ]
           : []),
@@ -414,6 +414,13 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
             ),
           ],
         }),
+        ...(ats.roleTypicalSkills && ats.roleTypicalSkills.length > 0
+          ? [
+              new Paragraph({
+                text: `Role-typical, not stated in this JD (excluded from Target JD skills): ${ats.roleTypicalSkills.map((r) => r.canonical).join(', ')}`,
+              }),
+            ]
+          : []),
         new Paragraph({ text: '' })
       );
     }
@@ -437,10 +444,11 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         heading: HeadingLevel.HEADING_2,
       }),
       new Paragraph({ text: `• Total Word Count: ${fmt.wordCount ?? 0} words` }),
+      new Paragraph({ text: `• Total Bullets: ${fmt.bulletsCount ?? 0} total bullets` }),
       new Paragraph({ text: `• Sections Found: ${sectionsFoundStr}` }),
       new Paragraph({ text: `• Missing Standard Sections: ${missingSectionsStr}` }),
       new Paragraph({ text: `• Weak Bullets: ${fmt.weakBulletsCount ?? 0} weak bullets detected` }),
-      new Paragraph({ text: `• Quantified Metrics: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets include numerical metrics` }),
+      new Paragraph({ text: `• Credited Impact Metrics: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets have credited impact metrics` }),
       ...(fmt.contactInfo
         ? [
             new Paragraph({

@@ -257,7 +257,7 @@ export interface AuthoritativeReportSnapshot {
     required: 'must' | 'nice';
     found: boolean;
     /** Presentation-friendly status */
-    status: 'verified' | 'weak' | 'missing' | 'substituted' | 'partial';
+    status: 'verified' | 'weak' | 'missing' | 'substituted' | 'partial' | 'inferred';
     /** Authoritative engine status */
     engineStatus: RequirementMatchStatus;
     proficiency: number;
@@ -620,7 +620,7 @@ export function createAuthoritativeReportSnapshot(
       category: s.category || 'General',
       required: s.required || 'must',
       found: Boolean(s.found),
-      status: (s.status || (s.found ? 'verified' : 'missing')) as 'verified' | 'weak' | 'missing' | 'substituted' | 'partial',
+      status: (s.status || (s.found ? 'verified' : 'missing')) as 'verified' | 'weak' | 'missing' | 'substituted' | 'partial' | 'inferred',
       engineStatus,
       proficiency: s.proficiency ?? (s.found ? 3 : 0),
       evidenceQuotes: (s.evidence || []).map((e: any) => e.quote).filter(Boolean),

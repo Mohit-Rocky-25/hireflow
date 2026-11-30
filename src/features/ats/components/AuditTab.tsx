@@ -81,7 +81,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
             <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Achievement Bullets</div>
             <div className="text-2xl font-bold font-mono text-white mt-1">{audit.bulletsCount}</div>
             <div className="text-[11px] text-silver mt-0.5">
-              {(audit.metricsRatio * 100).toFixed(0)}% contain metrics
+              {(audit.metricsRatio * 100).toFixed(0)}% with credited impact metrics
             </div>
           </div>
         </div>

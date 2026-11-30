@@ -1548,8 +1548,8 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         borderWidth: 0.5,
       });
       page.drawText(
-        `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing  ||  Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
-        { x: margin + 6, y: y - 10, size: 6.8, font: fontBold, color: rgb(0.15, 0.2, 0.35) }
+        `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.inferred ?? 0} Inferred | ${sd.weak} Skills List Only | ${sd.missing} Missing  ||  Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
+        { x: margin + 6, y: y - 10, size: 6.4, font: fontBold, color: rgb(0.15, 0.2, 0.35) }
       );
       y -= 16;
     }
@@ -1593,7 +1593,14 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         color: item.required === 'must' ? rgb(0.15, 0.2, 0.45) : rgb(0.45, 0.45, 0.55),
       });
 
-      const sColor = item.status === 'verified' ? rgb(0.08, 0.55, 0.25) : item.status === 'weak' ? rgb(0.7, 0.4, 0.05) : rgb(0.75, 0.15, 0.15);
+      const sColor =
+        item.status === 'verified'
+          ? rgb(0.08, 0.55, 0.25)
+          : item.status === 'inferred'
+            ? rgb(0.2, 0.38, 0.72)
+            : item.status === 'weak'
+              ? rgb(0.7, 0.4, 0.05)
+              : rgb(0.75, 0.15, 0.15);
       const substituteTag = item.isSubstituteMatch ? ' [SUB]' : '';
       page.drawText(`${item.status.toUpperCase()}${substituteTag}`, { x: margin + 244, y: y - 10, size: 6.5, font: fontBold, color: sColor });
 
@@ -1602,6 +1609,15 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       }
 
       y -= rowH;
+    }
+    if (ats.roleTypicalSkills && ats.roleTypicalSkills.length > 0) {
+      const rtText = `Role-typical, not stated in this JD (excluded from Target JD skills): ${ats.roleTypicalSkills.map((r) => r.canonical).join(', ')}`;
+      const rtLines = wrapText(rtText, 98);
+      checkNewPage(rtLines.length * 8 + 6);
+      for (const [rtIdx, rtl] of rtLines.entries()) {
+        page.drawText(rtl, { x: margin + 4, y: y - 8 - rtIdx * 8, size: 6.4, font: fontRegular, color: rgb(0.38, 0.42, 0.48) });
+      }
+      y -= rtLines.length * 8 + 4;
     }
     y -= 6;
 
@@ -1624,7 +1640,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     const statCards = [
       { label: 'PARSE QUALITY', val: String(fmt.parseQuality || 'Unknown').toUpperCase(), sub: `${fmt.wordCount ?? 0} words` },
       { label: 'ACTION VERBS', val: `${(fmt.weakBulletsCount ?? 0) === 0 ? 'High' : 'Moderate'}`, sub: `${fmt.weakBulletsCount ?? 0} weak bullets` },
-      { label: 'METRIC DENSITY', val: `${Math.round((fmt.metricsRatio ?? 0) * 100)}%`, sub: 'of bullets quantified' },
+      { label: 'METRIC DENSITY', val: `${Math.round((fmt.metricsRatio ?? 0) * 100)}%`, sub: 'with credited impact metrics' },
       { label: 'STRUCTURE', val: `${(fmt.missingStandardSections || []).length === 0 ? 'Optimal' : 'Needs Sections'}`, sub: `${(fmt.sectionsFound || []).length} sections found` },
     ];
 
@@ -1647,8 +1663,16 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     }
     y -= 46;
 
-    checkNewPage(36);
+    checkNewPage(46);
     const secFound = Array.isArray(fmt.sectionsFound) ? fmt.sectionsFound.join(', ') : 'Standard Experience & Skills';
+    page.drawText(`Total Bullets: ${fmt.bulletsCount ?? 0} total (${fmt.weakBulletsCount ?? 0} weak bullets)`, {
+      x: margin + 6,
+      y: y - 8,
+      size: 7.2,
+      font: fontRegular,
+      color: rgb(0.2, 0.25, 0.3),
+    });
+    y -= 9;
     page.drawText(`Sections Detected: ${secFound || 'Standard Experience & Skills'}`, {
       x: margin + 6,
       y: y - 8,

@@ -1,0 +1,143 @@
+[
+  {
+    "targetCompetencyId": "distributed_systems",
+    "targetCanonical": "Distributed Systems",
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.82,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "messaging_broker",
+        "label": "distributed messaging",
+        "competencyIds": ["kafka", "rabbitmq", "sqs", "pubsub"],
+        "textPatterns": ["\\b(?:kafka|rabbitmq|aws\\s+sqs|pubsub|event\\s+consumers?|message\\s+broker)\\b"]
+      },
+      {
+        "id": "fault_tolerance_consistency",
+        "label": "retries, idempotency, or fault tolerance",
+        "competencyIds": [],
+        "textPatterns": ["\\b(?:exponential\\s+backoff|retr(?:y|ies)|idempoten(?:t|cy)|dead[- ]letter|dlq|circuit\\s+breaker|consensus|raft|sharding|partition(?:s|ing)|read\\s+replicas)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "async_processing",
+    "targetCanonical": "Asynchronous Processing",
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.82,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "async_queue_or_broker",
+        "label": "message queue or event stream",
+        "competencyIds": ["kafka", "rabbitmq", "sqs", "celery"],
+        "textPatterns": ["\\b(?:kafka|rabbitmq|sqs|celery|bullmq|webhooks?|dead[- ]letter)\\b"]
+      },
+      {
+        "id": "async_execution_pattern",
+        "label": "asynchronous or background execution",
+        "competencyIds": [],
+        "textPatterns": ["\\b(?:asynchronous(?:ly)?|async\\b|non[- ]blocking|background\\s+(?:worker|job|task)s?|event[- ]driven|event\\s+consumers?)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "application_deployment",
+    "targetCanonical": "Application Deployment",
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.8,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "deployment_action",
+        "label": "deployment or release action",
+        "competencyIds": [],
+        "excludeInMonitoringOrTestingContext": true,
+        "textPatterns": ["\\b(?:deployed|deploying|deployment|deployments|shipped|hosted\\s+(?:on|in|at|via|using|with)|rollout|canary)\\b"]
+      },
+      {
+        "id": "deployment_target",
+        "label": "cloud or container hosting target",
+        "competencyIds": ["aws", "gcp", "azure", "docker", "kubernetes"],
+        "textPatterns": ["\\b(?:aws|ecs|eks|ec2|gcp|azure|kubernetes|docker|render|vercel|netlify|heroku)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "web_performance",
+    "targetCanonical": "Web Performance Optimization",
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.82,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "perf_technique",
+        "label": "frontend bundle or loading optimization",
+        "competencyIds": [],
+        "textPatterns": ["\\b(?:code\\s+splitting|lazy\\s+loading|tree[- ]shaking|bundle\\s+size|prefetch|memoization)\\b"]
+      },
+      {
+        "id": "perf_metric",
+        "label": "web vitals or load-time outcome",
+        "competencyIds": ["web_vitals"],
+        "textPatterns": ["\\b(?:lcp|fcp|cls|inp|lighthouse|largest\\s+contentful\\s+paint|bundle\\s+load\\s+time)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "data_pipelines",
+    "targetCanonical": "Data Pipelines & ETL",
+    "targetAliases": ["etl", "etl_pipelines", "ETL / ELT Pipelines", "data_pipelines", "data_engineering"],
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.82,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "pipeline_engine",
+        "label": "ETL or workflow orchestration",
+        "competencyIds": ["apache_spark", "airflow", "dbt", "kafka"],
+        "textPatterns": ["\\b(?:etl|elt|airflow|dags?|apache\\s+spark|pyspark|dbt|batch\\s+processing|(?:data|event|kafka|real[- ]time)\\s+streaming|stream\\s+processing)\\b"]
+      },
+      {
+        "id": "warehouse_or_quality",
+        "label": "warehouse sink or data quality checks",
+        "competencyIds": ["snowflake", "bigquery", "redshift"],
+        "textPatterns": ["\\b(?:snowflake|bigquery|redshift|schema\\s+validation|deduplication|data\\s+quality|tb\\s+daily)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "model_deployment",
+    "targetCanonical": "Model Deployment & Serving",
+    "targetAliases": ["mlops", "MLOps", "model_deployment"],
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.8,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "ml_model_artifact",
+        "label": "trained ML model or inference",
+        "competencyIds": ["pytorch", "tensorflow", "scikit_learn", "mlflow"],
+        "textPatterns": ["\\b(?:pytorch|tensorflow|scikit[- ]learn|mlflow|inference\\s+endpoints?|ranking\\s+models?|model\\s+evaluation)\\b"]
+      },
+      {
+        "id": "serving_runtime",
+        "label": "containerized API serving or drift monitoring",
+        "competencyIds": ["fastapi", "docker", "kubernetes"],
+        "textPatterns": ["\\b(?:fastapi|docker|kubernetes|feature[- ]drift|model\\s+serving|rollout)\\b"]
+      }
+    ]
+  }
+]

@@ -35,7 +35,8 @@ export type MatchMethod =
   | 'SEMANTIC'
   | 'ONTOLOGY_RELATIONSHIP'
   | 'ALTERNATIVE'
-  | 'TRANSFERABLE';
+  | 'TRANSFERABLE'
+  | 'INFERRED';
 
 export interface BranchEvaluation {
   expression: string;
@@ -70,7 +71,7 @@ export interface SkillResult {
   found: boolean;
   evidence: EvidenceQuote[];
   proficiency: number; // 0 (missing), 1 (weak/skills-list only), 2-3 (verified standard), 4-5 (verified with metrics)
-  status: 'verified' | 'weak' | 'missing';
+  status: 'verified' | 'weak' | 'missing' | 'inferred';
   evidenceScore?: number; // 0.0 to 1.0 tiered score
   isSubstituteMatch?: boolean;
   substituteSkillName?: string;
@@ -196,6 +197,8 @@ export interface JdAnalysis {
     logicalExpression?: import('./logicalExpression').LogicalExpression;
   }>;
   detectedYears?: number;
+  detectedYearsRange?: { min: number; max?: number };
+  detectedLevel?: 'entry' | 'mid' | 'senior' | 'lead';
   rawText: string;
   requiredEducation?: string;
   requiredCerts?: string[];

@@ -714,7 +714,7 @@ export function runAtsEngine(
     seniorityFit: {
       candidateYears: authoritativeCandidateYears,
       requiredYears: authoritativeRequiredYears,
-      level: seniorityMode.detectedLevel,
+      level: selectedLevel !== 'auto' ? selectedLevel : (jdAnalysis.detectedLevel || seniorityMode.detectedLevel),
       fitExplanation: seniorityMatchResult.explanation || seniorityMode.explanation,
       shortfallMonths: seniorityMatchResult.shortfallMonths,
       surplusMonths: seniorityMatchResult.surplusMonths,

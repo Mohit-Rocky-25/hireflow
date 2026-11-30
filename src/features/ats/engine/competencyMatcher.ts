@@ -31,6 +31,192 @@ import {
   evaluateLogicalExpression,
 } from './logicalExpression';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import compositeInferenceRules from '../knowledge/compositeInferenceRules.json';
+
+interface CompositeRuleAtom {
+  id: string;
+  label: string;
+  competencyIds: string[];
+  textPatterns: string[];
+  excludeInMonitoringOrTestingContext?: boolean;
+}
+
+interface CompositeInferenceRule {
+  targetCompetencyId: string;
+  targetCanonical: string;
+  targetAliases?: string[];
+  minIndependentAtoms: number;
+  allowedAdjacentWindow?: number;
+  validSections: string[];
+  confidence: number;
+  requireProductionWhenJdDemands?: boolean;
+  atoms: CompositeRuleAtom[];
+}
+
+const COMPOSITE_RULES = compositeInferenceRules as CompositeInferenceRule[];
+
+const MONITORING_OR_TESTING_STMT_REGEX =
+  /^\s*(?:monitored|observed|tracked|audited|tested|validated|verified|checked|evaluated|assessed|measured|alerted|implemented\s+(?:[^.?!;]{0,45}\s+)?(?:monitoring|observability|alerting|telemetry|evaluation(?:\s+gates)?|unit\s+tests?|integration\s+tests?|e2e\s+tests?|test\s+suites?|qa\s+checks)|wrote\s+(?:tests?|unit\s+tests?|integration\s+tests?)|added\s+(?:monitoring|alerts?|tests?))\b/i;
+
+const NON_DEPLOYMENT_CLAUSE_REGEX =
+  /\b(?:before\s+rollout|prior\s+to\s+rollout|post[- ]?deploy\s+monitoring|monitor(?:ing)?\s+(?:deployments?|rollouts?)|test(?:ing|s)?\s+(?:deployments?|rollouts?|release)|evaluation\s+gates\s+before\s+rollout)\b/i;
+
+const EVALUATION_PHRASE_IN_STMT_REGEX =
+  /\b(?:evaluated|considered|assessed|explored|benchmarked\s+alternatives|reviewed\s+options|compared\s+tools)\b/i;
+
+function evaluateCompositeInferenceRule(
+  reqId: string,
+  canonical: string,
+  req: JdRequirement,
+  profile: StructuredCandidateProfile,
+  ledger?: CitationLedger,
+  options?: { requiredYears?: number }
+): RequirementMatchResult | null {
+  const rule = COMPOSITE_RULES.find(
+    (r) =>
+      r.targetCompetencyId === reqId ||
+      r.targetCanonical.toLowerCase() === canonical.toLowerCase() ||
+      (r.targetAliases || []).some((a) => a.toLowerCase() === reqId.toLowerCase() || a.toLowerCase() === canonical.toLowerCase())
+  );
+  if (!rule) return null;
+
+  const reqContextText = `${req.canonical || ''} ${req.sourceSentence || ''}`;
+  const reqDemandsProduction =
+    /\b(?:production|prod\b|enterprise|live\s+traffic|high[- ]scale)\b/i.test(reqContextText) ||
+    Boolean(options?.requiredYears && options.requiredYears >= 3);
+
+  const validRecords = profile.allEvidenceRecords.filter((e) => {
+    if (!rule.validSections.includes(e.sourceSection)) return false;
+    if (
+      e.sourceType === 'SKILLS_SECTION' ||
+      e.sourceType === 'COURSEWORK' ||
+      e.sourceType === 'CERTIFICATION' ||
+      e.environmentMaturity === 'COURSEWORK_ENVIRONMENT'
+    ) {
+      return false;
+    }
+    if (e.isNegated || e.negationSentiment !== 'POSITIVE_USAGE') return false;
+    if (
+      e.candidateContribution !== 'DIRECT_IMPLEMENTATION' &&
+      e.candidateContribution !== 'ARCHITECTURE_DESIGN' &&
+      e.candidateContribution !== 'OPERATIONAL_RESPONSIBILITY'
+    ) {
+      return false;
+    }
+    if (EVALUATION_PHRASE_IN_STMT_REGEX.test(e.originalText)) {
+      return false;
+    }
+    if (
+      /\b(?:learning\s+exercise|for\s+learning|tutorial|coursework|homework|assignment|udemy|coursera|edx|bootcamp|workshop)\b/i.test(
+        e.originalText
+      )
+    ) {
+      return false;
+    }
+    if (
+      rule.requireProductionWhenJdDemands &&
+      reqDemandsProduction &&
+      e.sourceType === 'ACADEMIC_PROJECT'
+    ) {
+      return false;
+    }
+    return true;
+  });
+
+  if (validRecords.length === 0) return null;
+
+  const compiledAtoms = rule.atoms.map((atom) => ({
+    atom,
+    regexes: atom.textPatterns.map((p) => new RegExp(p, 'i')),
+  }));
+
+  const recordMatchesAtom = (rec: CandidateEvidenceRecord, entry: (typeof compiledAtoms)[number]): boolean => {
+    if (entry.atom.excludeInMonitoringOrTestingContext) {
+      if (MONITORING_OR_TESTING_STMT_REGEX.test(rec.originalText) || NON_DEPLOYMENT_CLAUSE_REGEX.test(rec.originalText)) {
+        return false;
+      }
+    }
+    return (
+      entry.atom.competencyIds.some((cid) => rec.competencyIds.includes(cid)) ||
+      entry.regexes.some((rx) => rx.test(rec.originalText))
+    );
+  };
+
+  // Group records by entry so any declared adjacent window stays within one job/project
+  const recordsByEntry = new Map<string, CandidateEvidenceRecord[]>();
+  for (const rec of validRecords) {
+    const scopeKey = rec.entryId || `${rec.sourceSection}::${rec.sourceType}`;
+    const list = recordsByEntry.get(scopeKey);
+    if (list) list.push(rec);
+    else recordsByEntry.set(scopeKey, [rec]);
+  }
+
+  const windowSize = Math.max(0, rule.allowedAdjacentWindow ?? 0);
+
+  let matchedAtomLabels: string[] = [];
+  const matchedRecordIds = new Set<string>();
+  const matchedRecords: CandidateEvidenceRecord[] = [];
+
+  for (const entryRecords of recordsByEntry.values()) {
+    for (let i = 0; i < entryRecords.length; i++) {
+      const windowSlice = entryRecords.slice(i, i + 1 + windowSize);
+      const windowAtoms: string[] = [];
+      const windowRecs: CandidateEvidenceRecord[] = [];
+      const windowRecIdSet = new Set<string>();
+
+      for (const compiled of compiledAtoms) {
+        const hits = windowSlice.filter((rec) => recordMatchesAtom(rec, compiled));
+        if (hits.length > 0) {
+          windowAtoms.push(compiled.atom.label);
+          for (const h of hits) {
+            if (!windowRecIdSet.has(h.id)) {
+              windowRecIdSet.add(h.id);
+              windowRecs.push(h);
+            }
+          }
+        }
+      }
+
+      if (windowAtoms.length >= rule.minIndependentAtoms && windowRecs.length > 0) {
+        if (matchedAtomLabels.length === 0) {
+          matchedAtomLabels = windowAtoms;
+        }
+        for (const r of windowRecs) {
+          if (!matchedRecordIds.has(r.id)) {
+            matchedRecordIds.add(r.id);
+            matchedRecords.push(r);
+          }
+        }
+      }
+    }
+  }
+
+  if (matchedAtomLabels.length < rule.minIndependentAtoms || matchedRecords.length === 0) {
+    return null;
+  }
+
+  const citationIds = ledger
+    ? ledger.citations
+        .filter((c) => Boolean(c.evidenceId && matchedRecordIds.has(c.evidenceId)) && c.claimSupport !== 'CONTRADICTED')
+        .map((c) => c.id)
+    : [];
+
+  return {
+    requirementId: reqId,
+    canonical,
+    status: 'PARTIALLY_SATISFIED',
+    matchMethod: 'INFERRED',
+    evidenceIds: matchedRecords.map((r) => r.id),
+    citationIds,
+    competencyIds: Array.from(new Set([reqId, ...matchedRecords.flatMap((r) => r.competencyIds)])),
+    evidenceContexts: matchedRecords.map((r) => `${r.sourceType}::${r.environmentMaturity}`),
+    limitations: [
+      `Inferred from ${matchedAtomLabels.length} independent evidence atoms (${matchedAtomLabels.join(', ')}) rather than an explicit "${canonical}" keyword.`,
+    ],
+    explanation: `Inferred "${canonical}" (confidence ${Math.round(rule.confidence * 100)}%) from ${matchedAtomLabels.join(' + ')} in ${matchedRecords.map((r) => r.sourceSection).join(', ')}.`,
+    confidence: rule.confidence,
+  };
+}
 
 /**
  * Contextual configuration options for requirement matching.
@@ -379,6 +565,11 @@ export function evaluateSingleCompetency(
       }
     }
 
+    const compositeMatch = evaluateCompositeInferenceRule(reqId, canonical, req, profile, ledger, options);
+    if (compositeMatch) {
+      return compositeMatch;
+    }
+
     // No evidence found anywhere
     return {
       requirementId: reqId,
@@ -432,13 +623,16 @@ export function evaluateSingleCompetency(
     };
   }
 
-  if (positiveEvRecords.length === 0) {
-    const hasLearningOnly = candidateEvRecords.some(
-      e => getEffectivePolarity(e, targetIds).negationSentiment === 'LEARNING'
-    );
-    const hasAspirationalOnly = candidateEvRecords.some(
-      e => getEffectivePolarity(e, targetIds).negationSentiment === 'ASPIRATIONAL'
-    );
+  const hasOnlySkillsSectionPositive =
+    positiveEvRecords.length > 0 && positiveEvRecords.every(e => e.sourceType === 'SKILLS_SECTION');
+  const hasLearningOnly = candidateEvRecords.some(
+    e => getEffectivePolarity(e, targetIds).negationSentiment === 'LEARNING'
+  );
+  const hasAspirationalOnly = candidateEvRecords.some(
+    e => getEffectivePolarity(e, targetIds).negationSentiment === 'ASPIRATIONAL'
+  );
+
+  if (positiveEvRecords.length === 0 || (hasOnlySkillsSectionPositive && (hasLearningOnly || hasAspirationalOnly))) {
     if (hasLearningOnly) {
       return {
         requirementId: reqId,
