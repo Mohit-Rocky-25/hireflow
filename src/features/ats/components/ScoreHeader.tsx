@@ -334,6 +334,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
         onClose={() => setIsWhyScoreOpen(false)}
         trace={trace}
         toolName="ATS Resume Roaster"
+        candidateName={result.candidateName || result.audit?.contactInfo?.name || 'Candidate'}
       />
     </div>
   );

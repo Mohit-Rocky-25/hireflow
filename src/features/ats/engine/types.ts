@@ -228,7 +228,7 @@ export interface FixFirstItem {
   title: string;
   reason: string;
   expectedScoreGain: number;
-  type: 'missing_must_have' | 'weak_bullet' | 'keyword_stuffed' | 'missing_section';
+  type: 'missing_must_have' | 'missing_preferred' | 'weak_bullet' | 'keyword_stuffed' | 'missing_section';
   skillId?: string;
 }
 

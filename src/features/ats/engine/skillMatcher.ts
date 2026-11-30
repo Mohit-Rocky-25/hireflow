@@ -35,6 +35,8 @@ import {
 import { matchRequirementsWithContext } from './competencyMatcher';
 import { extractMetricsFromText } from './metricExtractor';
 import { LogicalExpression, parseLogicalRequirement } from './logicalExpression';
+import { isApprenticeshipTitle, isTraineeTitle } from './trainingRoleUtils';
+import { classifyProjectOrigin } from './projectParser';
 
 // Negation regex to prevent false positive matches
 const NEGATION_REGEX =
@@ -226,9 +228,9 @@ function matchSingleSkillInSections(
       let candidateContribution = 'DIRECT_IMPLEMENTATION';
 
       if (isExperience) {
-        const isInternship = /\b(?:intern|internship|co-op|coop)\b/i.test(
-          (section.rawTitle || '') + ' ' + trimmedLine
-        );
+        const expContext = `${section.rawTitle || ''} ${trimmedLine}`;
+        const isInternship = /\b(?:intern|internship|co-op|coop)\b/i.test(expContext);
+        const isTraining = isTraineeTitle(expContext) || isApprenticeshipTitle(expContext);
         if (isInternship) {
           sourceType = 'INTERNSHIP';
           environmentMaturity = 'DEVELOPMENT';
@@ -240,6 +242,13 @@ function matchSingleSkillInSections(
             tier = hasAssistedPhrase ? 0.7 : (hasMetric ? 0.85 : 0.75);
             if (hasMetric) hasMetricEvidence = true;
           }
+        } else if (isTraining) {
+          sourceType = 'UNKNOWN';
+          environmentMaturity = /\b(?:deployed\s+to\s+production|live\s+in\s+production|production)\b/i.test(trimmedLine)
+            ? 'PRODUCTION'
+            : 'UNKNOWN';
+          foundInWeakOrAssistedExperience = true;
+          tier = hasWeakPhrase || hasGenericAssertion ? 0.45 : 0.55;
         } else {
           sourceType = 'PROFESSIONAL_EXPERIENCE';
           environmentMaturity = 'PRODUCTION';
@@ -254,8 +263,23 @@ function matchSingleSkillInSections(
           }
         }
       } else if (isProject) {
-        sourceType = 'PERSONAL_PROJECT';
-        environmentMaturity = 'PROTOTYPE';
+        const origin = classifyProjectOrigin(section.rawTitle || '', trimmedLine);
+        sourceType =
+          origin === 'ACADEMIC_PROJECT'
+            ? 'ACADEMIC_PROJECT'
+            : origin === 'HACKATHON_PROJECT'
+              ? 'HACKATHON'
+              : origin === 'OPEN_SOURCE_PROJECT'
+                ? 'OPEN_SOURCE'
+                : origin === 'CLIENT_PROJECT'
+                  ? 'CLIENT_PROJECT'
+                  : 'PERSONAL_PROJECT';
+        environmentMaturity =
+          origin === 'ACADEMIC_PROJECT'
+            ? 'COURSEWORK_ENVIRONMENT'
+            : /\b(?:deployed\s+to\s+production|live\s+in\s+production|paying\s+customers)\b/i.test(trimmedLine)
+              ? 'PRODUCTION'
+              : 'PROTOTYPE';
         if (hasWeakPhrase || hasAssistedPhrase || hasGenericAssertion) {
           foundInWeakOrAssistedExperience = true;
           if (hasAssistedPhrase) foundInAssistedOnly = true;

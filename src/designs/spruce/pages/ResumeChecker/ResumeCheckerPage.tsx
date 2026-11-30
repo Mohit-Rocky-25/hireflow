@@ -366,7 +366,7 @@ export function SpruceResumeCheckerPage() {
                         />
                       )}
                       <StatBlock
-                        figure={`${engineResult.score}%`}
+                        figure={`${engineResult.trace?.composite ?? engineResult.score}%`}
                         label="Overall ATS Score"
                         isScore
                         withArrowMotif

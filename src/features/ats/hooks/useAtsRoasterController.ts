@@ -36,7 +36,7 @@ export function previewJdRequirementsForModal(
     canonical: req.canonical,
     type: req.required === 'must' ? 'must' : 'nice',
     confidence: 'high',
-    sourceSentence: req.canonical,
+    sourceSentence: req.sourceSentence || req.canonical,
     inTaxonomy: true,
   }));
   const unrecognizedRequirements: ExtractedRequirement[] = (analysis.unresolvedRequirements || []).map(
@@ -74,7 +74,7 @@ export const STAGED_MESSAGES = [
 export function useAtsRoasterController() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { profile, saveFromResumeText, openDrawer } = useProfile();
+  const { saveFromResumeText, openDrawer } = useProfile();
   const [showFullReport, setShowFullReport] = useState(true);
 
   const queryCompanyId = searchParams.get('company');
@@ -354,6 +354,8 @@ export function useAtsRoasterController() {
     const currentScanId = ++activeScanIdRef.current;
     setIsScanning(true);
     setFileError(null);
+    setLatestSnapshot(null);
+    setLatestAuditEntry(null);
     setActiveTab('overview');
 
     const tierMap: Record<string, TargetTierId> = {

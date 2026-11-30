@@ -98,6 +98,8 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
                   <AlertCircle className="w-3.5 h-3.5 text-silver stroke-[1.5px]" />
                   {item.type === 'missing_must_have'
                     ? 'Mandatory Requirement'
+                    : item.type === 'missing_preferred'
+                    ? 'Preferred Requirement'
                     : item.type === 'weak_bullet'
                     ? 'Metric & Verbs Depth'
                     : 'Evidence Grounding'}
@@ -106,7 +108,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
               </div>
 
               <div className="flex flex-wrap gap-2 pt-1">
-                {item.type === 'missing_must_have' ? (
+                {item.type === 'missing_must_have' || item.type === 'missing_preferred' ? (
                   <>
                     <button
                       type="button"

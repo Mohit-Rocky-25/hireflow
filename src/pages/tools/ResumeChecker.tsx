@@ -237,6 +237,7 @@ export function buildFallbackAuditEntry(params: {
       engineResult,
       authoritativeSnapshot: effectiveSnapshot,
       quickSummary,
+      candidateName: engineResult.candidateName || engineResult.audit?.contactInfo?.name || undefined,
       targetCompany: effectiveCompany,
       targetRole: detectedRoleTitle,
       bridgeSkills: jobRoleBridgeSkills,
@@ -424,7 +425,7 @@ export function ResumeChecker() {
     if (!engineResult) return null;
     const facts: SimulationFacts = {
       skillResults: engineResult.skillResults,
-      baseScore: engineResult.score,
+      baseScore: engineResult.trace?.composite ?? engineResult.score,
       wordCount: engineResult.audit.wordCount,
     };
     return buildQuickSummary(facts, profile);
@@ -617,7 +618,7 @@ export function ResumeChecker() {
             {quickSummary && (
               <QuickSummaryCard
                 summary={quickSummary}
-                score={engineResult.score}
+                score={authoritativeScore}
                 isFullReportVisible={showFullReport}
                 onToggleFullReport={() => setShowFullReport((prev) => !prev)}
                 onFixClick={() => {

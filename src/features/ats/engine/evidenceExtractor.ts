@@ -25,6 +25,7 @@ import {
 } from './statementExtractor';
 import { resolveCompetency, ONTOLOGY_BY_ID } from '../knowledge/ontology';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { isTrainingRole } from './trainingRoleUtils';
 
 interface ExtractionOptions {
   documentId?: string;
@@ -232,16 +233,36 @@ export function extractStructuredCandidateProfile(
     statementId?: string
   ): SourceLocator {
     let charStart = resumeText.indexOf(substring, Math.max(0, fallbackOffset));
+    let charEnd = charStart !== -1 ? Math.min(resumeText.length, charStart + substring.length) : -1;
     if (charStart === -1) {
       charStart = resumeText.indexOf(substring, Math.max(0, fallbackOffset - 200));
+      if (charStart !== -1) charEnd = Math.min(resumeText.length, charStart + substring.length);
     }
     if (charStart === -1) {
       charStart = resumeText.indexOf(substring);
+      if (charStart !== -1) charEnd = Math.min(resumeText.length, charStart + substring.length);
+    }
+    // P09: Whitespace-flexible match for wrapped multiline bullets
+    if (charStart === -1 && substring.trim().length > 0) {
+      const tokens = substring.trim().split(/\s+/).filter(Boolean);
+      if (tokens.length >= 2 && tokens.length <= 80) {
+        const flexPattern = tokens
+          .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+          .join('\\s+');
+        const flexRegex = new RegExp(flexPattern);
+        const searchWindowStart = Math.max(0, fallbackOffset - 200);
+        const m = resumeText.slice(searchWindowStart).match(flexRegex) || resumeText.match(flexRegex);
+        if (m && typeof m.index === 'number') {
+          const base = resumeText.slice(searchWindowStart).match(flexRegex) ? searchWindowStart : 0;
+          charStart = base + m.index;
+          charEnd = Math.min(resumeText.length, charStart + m[0].length);
+        }
+      }
     }
     if (charStart === -1) {
       charStart = Math.max(0, Math.min(fallbackOffset, resumeText.length));
+      charEnd = Math.min(resumeText.length, charStart + substring.length);
     }
-    const charEnd = Math.min(resumeText.length, charStart + substring.length);
 
     return {
       documentId: options?.documentId,
@@ -261,10 +282,10 @@ export function extractStructuredCandidateProfile(
   // 1. Process Structured Employment Roles
   for (const role of roles) {
     const isInternship = role.employmentType === 'INTERNSHIP';
-    const isTrainee = /\b(?:trainee|apprentice)\b/i.test(`${role.title || ''} ${role.employerName || ''}`);
+    const isTraining = isTrainingRole(role);
     const defaultSourceType: EvidenceSource = isInternship
       ? 'INTERNSHIP'
-      : isTrainee
+      : isTraining
         ? 'UNKNOWN'
         : 'PROFESSIONAL_EXPERIENCE';
     const roleSectionId = resolveSectionIdForSpan(
@@ -282,6 +303,7 @@ export function extractStructuredCandidateProfile(
       const analyzed = analyzeStatement(bullet.rawText, {
         sectionType: 'experience',
         employmentType: role.employmentType,
+        isTrainingRole: isTraining,
         sourceType: defaultSourceType,
         roleOrProject: role.employerName,
         entryId: role.id,

@@ -9,6 +9,7 @@
 import { EmploymentType, ProfessionalClassification } from './evidenceModel';
 import { resolveCompetency } from '../knowledge/ontology';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { isApprenticeshipTitle, isTraineeTitle } from './trainingRoleUtils';
 
 export interface CalendarMonthInterval {
   startMonthIndex: number; // year * 12 + month (0-11)
@@ -55,6 +56,8 @@ export interface TenureBreakdown {
   totalCompletedProfessionalYears: number;
   internshipMonths: number;
   internshipYears: number;
+  apprenticeshipMonths: number;
+  apprenticeshipYears: number;
   contractMonths: number;
   contractYears: number;
   partTimeMonths: number;
@@ -308,11 +311,13 @@ function resolveEmploymentClassification(
   if (!explicitType) {
     if (
       sourceTypeUpper === 'INTERNSHIP' ||
-      /\b(?:intern|internship|co-op|coop|trainee|summer\s+associate|summer\s+analyst)\b/i.test(combinedTitle)
+      /\b(?:intern|internship|co-op|coop|summer\s+associate|summer\s+analyst)\b/i.test(combinedTitle)
     ) {
       empType = 'INTERNSHIP';
-    } else if (/\b(?:apprentice|apprenticeship)\b/i.test(combinedTitle)) {
+    } else if (isApprenticeshipTitle(combinedTitle)) {
       empType = 'APPRENTICESHIP';
+    } else if (isTraineeTitle(combinedTitle)) {
+      empType = 'UNKNOWN';
     } else if (sourceTypeUpper === 'VOLUNTEER' || /\b(?:volunteer|volunteering|pro\s+bono)\b/i.test(combinedTitle)) {
       empType = 'VOLUNTEER';
     } else if (
@@ -616,6 +621,7 @@ export function calculateTenure(
   const minCompletedProfessionalIntervals: Array<{ start: number; end: number }> = [];
   const fullTimeIntervals: Array<{ start: number; end: number }> = [];
   const internshipIntervals: Array<{ start: number; end: number }> = [];
+  const apprenticeshipIntervals: Array<{ start: number; end: number }> = [];
   const contractIntervals: Array<{ start: number; end: number }> = [];
   const partTimeIntervals: Array<{ start: number; end: number }> = [];
   const projectIntervals: Array<{ start: number; end: number }> = [];
@@ -704,8 +710,10 @@ export function calculateTenure(
         fullTimeIntervals.push(span);
         break;
       case 'INTERNSHIP':
-      case 'APPRENTICESHIP':
         internshipIntervals.push(span);
+        break;
+      case 'APPRENTICESHIP':
+        apprenticeshipIntervals.push(span);
         break;
       case 'CONTRACT':
       case 'FREELANCE':
@@ -733,6 +741,7 @@ export function calculateTenure(
   const maxPossibleCompletedProfessionalMonths = totalCompletedProfessionalMonths;
 
   const internshipMonths = calculateUniqueCoveredMonths(internshipIntervals);
+  const apprenticeshipMonths = calculateUniqueCoveredMonths(apprenticeshipIntervals);
   const contractMonths = calculateUniqueCoveredMonths(contractIntervals);
   const partTimeMonths = calculateUniqueCoveredMonths(partTimeIntervals);
   const projectMonths = calculateUniqueCoveredMonths(projectIntervals);
@@ -776,6 +785,8 @@ export function calculateTenure(
     hasProfessionalYearOnlyIntervals: hasProfessionalYearOnly,
     internshipMonths,
     internshipYears: Math.round((internshipMonths / 12) * 10) / 10,
+    apprenticeshipMonths,
+    apprenticeshipYears: Math.round((apprenticeshipMonths / 12) * 10) / 10,
     contractMonths,
     contractYears: Math.round((contractMonths / 12) * 10) / 10,
     partTimeMonths,

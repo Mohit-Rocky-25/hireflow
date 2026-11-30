@@ -6,7 +6,6 @@ import { cloudRepository } from '@/lib/cloud/cloudRepository';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from '@/features/my-space/useMySpaceStore';
-import { useProfileStore } from '@/features/profile/useProfileStore';
 
 export type DossierFormat = 'pdf' | 'docx' | 'json' | 'md' | 'txt';
 

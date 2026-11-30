@@ -25,6 +25,8 @@ export interface SeniorityEstimate {
   effectiveMonths: number;
   internshipMonths: number;
   internshipYears: number;
+  apprenticeshipMonths: number;
+  apprenticeshipYears: number;
   tenureBreakdown: TenureBreakdown;
   inferredLevel: ExperienceLevelId;
   explanation: string;
@@ -50,10 +52,14 @@ export function estimateCandidateExperience(
     ? getSeniorityLevel(selectedLevel).level
     : inferSeniorityLevelFromYears(professionalYears);
 
-  const internNote =
-    tenure.internshipMonths > 0
-      ? `; ${formatMonthDuration(tenure.internshipMonths)} internship tenure excluded from professional count`
-      : '';
+  const excludedNotes: string[] = [];
+  if (tenure.internshipMonths > 0) {
+    excludedNotes.push(`${formatMonthDuration(tenure.internshipMonths)} internship tenure excluded from professional count`);
+  }
+  if (tenure.apprenticeshipMonths > 0) {
+    excludedNotes.push(`${formatMonthDuration(tenure.apprenticeshipMonths)} apprenticeship tenure excluded from professional count`);
+  }
+  const internNote = excludedNotes.length > 0 ? `; ${excludedNotes.join('; ')}` : '';
   const explanation = `${levelProfile.displayName} (${formatMonthDuration(professionalMonths)} formal professional experience detected${internNote}). ${levelProfile.typicalBarText}`;
 
   return {
@@ -68,6 +74,8 @@ export function estimateCandidateExperience(
     effectiveMonths,
     internshipMonths: tenure.internshipMonths,
     internshipYears: tenure.internshipYears,
+    apprenticeshipMonths: tenure.apprenticeshipMonths,
+    apprenticeshipYears: tenure.apprenticeshipYears,
     tenureBreakdown: tenure,
     inferredLevel: levelProfile.id as ExperienceLevelId,
     explanation,

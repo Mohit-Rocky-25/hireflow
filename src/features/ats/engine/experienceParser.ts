@@ -11,6 +11,8 @@ import {
   StructuredEmploymentEntry,
 } from './evidenceModel';
 import { SourceLocator, buildLineOffsets, offsetToLineNumber } from './sourceLocator';
+import { isApprenticeshipTitle, isTraineeTitle, isTrainingRole } from './trainingRoleUtils';
+import { inferStatementEnvironmentMaturity } from './statementExtractor';
 
 const MONTH_NAMES = [
   'january', 'february', 'march', 'april', 'may', 'june',
@@ -41,7 +43,10 @@ export function detectEmploymentType(title: string, contextLine: string = ''): E
   if (/\b(?:intern|internship|co-op|coop|summer associate)\b/.test(combined)) {
     return 'INTERNSHIP';
   }
-  if (/\b(?:trainee|apprentice)\b/.test(combined)) {
+  if (isApprenticeshipTitle(combined)) {
+    return 'APPRENTICESHIP';
+  }
+  if (isTraineeTitle(combined)) {
     return 'UNKNOWN';
   }
   if (/\b(?:contract|contractor|consultant)\b/.test(combined)) {
@@ -52,9 +57,6 @@ export function detectEmploymentType(title: string, contextLine: string = ''): E
   }
   if (/\b(?:part-time|part time)\b/.test(combined)) {
     return 'PART_TIME';
-  }
-  if (/\b(?:apprentice|apprenticeship)\b/.test(combined)) {
-    return 'APPRENTICESHIP';
   }
   if (/\b(?:volunteer|volunteering)\b/.test(combined)) {
     return 'VOLUNTEER';
@@ -189,11 +191,25 @@ export function parseExperienceSection(
         const dateDetails = parseDateDetails(currentDateRange);
         const employmentType = detectEmploymentType(currentTitle, `${currentCompany} ${currentDateRange}`);
         const isInternship = employmentType === 'INTERNSHIP';
-        const isTrainee = /\b(?:trainee|apprentice)\b/i.test(`${currentTitle} ${currentCompany}`);
+        const isTraining = isTrainingRole({
+          employmentType,
+          title: currentTitle,
+          company: currentCompany,
+        });
         const analyzedBullets = currentBullets.map((b) =>
           analyzeBullet(b, {
-            sourceType: isInternship ? 'INTERNSHIP' : isTrainee ? 'UNKNOWN' : 'PROFESSIONAL_EXPERIENCE',
-            environmentMaturity: isInternship ? 'DEVELOPMENT' : isTrainee ? 'UNKNOWN' : 'PRODUCTION',
+            sourceType: isInternship ? 'INTERNSHIP' : isTraining ? 'UNKNOWN' : 'PROFESSIONAL_EXPERIENCE',
+            environmentMaturity: isInternship
+              ? 'DEVELOPMENT'
+              : isTraining
+                ? inferStatementEnvironmentMaturity(b, {
+                    sectionType: 'experience',
+                    employmentType,
+                    isTrainingRole: true,
+                    sourceType: 'UNKNOWN',
+                    roleOrProject: currentTitle || currentCompany,
+                  })
+                : 'PRODUCTION',
             roleOrProject: currentCompany || currentTitle || 'Professional Role',
             entryId,
             sectionType: 'experience',
@@ -335,7 +351,16 @@ export function parseExperienceSection(
         if (!currentTitle && currentBullets.length === 0) {
           entryStart = docStart;
         }
-        currentBullets.push(line);
+        // P09: Merge wrapped continuation lines into the preceding bullet instead of splitting
+        const prevBullet = currentBullets[currentBullets.length - 1];
+        const isWrappedContinuation =
+          Boolean(prevBullet) &&
+          (!/[.!?]$/.test(prevBullet.trim()) || /^[a-z(,;)\-–—]/.test(line));
+        if (isWrappedContinuation) {
+          currentBullets[currentBullets.length - 1] = `${prevBullet} ${line}`;
+        } else {
+          currentBullets.push(line);
+        }
         entryEnd = docEnd;
       }
     }

@@ -342,6 +342,9 @@ function preprocessExpressionLine(rawLine: string, fullLineContext: string): str
     }
   );
 
+  // P07: Normalize "along with" / "as well as" to explicit AND
+  text = text.replace(/\b(?:along\s+with|as\s+well\s+as)\b/gi, 'AND');
+
   return text;
 }
 
@@ -789,8 +792,8 @@ export function parseLogicalRequirement(line: string): LogicalExpression | null 
   }
 
   // 3. Detect whether the line has boolean / alternative structure
-  const hasExplicitAnd = /\bAND\b|&&/.test(trimmed) || /\balongside\b/i.test(trimmed);
-  const hasOr = /\bOR\b|\|\||\beither\b|\bany\s+one\s+of\b|\bat\s+least\s+one\s+of\b/i.test(trimmed) || hasAnyNonAtomicSlash(trimmed);
+  const hasExplicitAnd = /\bAND\b|&&/.test(trimmed) || /\b(?:alongside|along\s+with)\b/i.test(trimmed);
+  const hasOr = /\bOR\b|\|\||\beither\b|\b(?:any\s+|at\s+least\s+)?one\s+of\b/i.test(trimmed) || hasAnyNonAtomicSlash(trimmed);
 
   // Only treat as compound if there is an OR/slash/explicit-AND/alongside/parenthesized-bool structure
   const hasParenBool = /\([^)]*(?:\bAND\b|\bOR\b|\bor\b|&&|\|\|)[^)]*\)/.test(trimmed);

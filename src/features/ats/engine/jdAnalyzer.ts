@@ -237,6 +237,7 @@ export function analyzeJobDescription(
       continue;
     }
     if (
+      lines.length > 1 &&
       lineIdx === 0 &&
       !/^[-*•▪●]/.test(line) &&
       !MUST_HEADER_REGEX.test(lowerLine) &&

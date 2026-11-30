@@ -20,6 +20,16 @@ import { getVerdictBand } from './reportState';
 import { computeSpecFingerprint } from '../../../scoring/core/fingerprint';
 import type { ScoreTrace, PillarTraceItem, ScoreAdjustment } from '../../../scoring/core/types';
 import { evaluateResumeImpact, ImpactBulletInput } from './metricExtractor';
+import { isTrainingRole } from './trainingRoleUtils';
+import { inferStatementEnvironmentMaturity } from './statementExtractor';
+
+function normalizeBulletForMatch(text: string): string {
+  return text
+    .replace(/^(?:[*\-•▪●]+\s*|\d+[.)]\s+)+/, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
 
 const INLINE_EDUCATION_REGEX = /\b(?:b\.?tech|b\.?e\.?|b\.?s\.?|b\.?sc\.?|m\.?tech|m\.?s\.?|m\.?sc\.?|mba|ph\.?d\.?|bachelor(?:'s)?|master(?:'s)?|university|institute\s+of\s+technology|cgpa|gpa)\b/i;
 
@@ -190,21 +200,57 @@ export function computeAtsScore(input: ScorerInput) {
 
   // 3. Impact Metrics (Weight 15 — Phase 09 Evidence-Quality Intelligence)
   const impactInputs: ImpactBulletInput[] = [
-    ...experience.flatMap((e) =>
-      e.bullets.map((b) => {
-        const isIntern = (e as any).employmentType === 'INTERNSHIP';
+    ...experience.flatMap((e) => {
+      const entryEvidence = (e as any).evidenceRecords as
+        | import('./evidenceModel').CandidateEvidenceRecord[]
+        | undefined;
+      const isIntern = (e as any).employmentType === 'INTERNSHIP';
+      const isTraining = isTrainingRole(e as any);
+
+      return e.bullets.map((b) => {
+        const normBullet = normalizeBulletForMatch(b.rawText);
+        const matchedEvidence = entryEvidence?.find(
+          (r) => normalizeBulletForMatch(r.originalText) === normBullet
+        );
+
+        const sourceType: import('./evidenceModel').EvidenceSource =
+          matchedEvidence?.sourceType ||
+          (isIntern
+            ? 'INTERNSHIP'
+            : isTraining || (e as any).sourceType === 'UNKNOWN'
+              ? 'UNKNOWN'
+              : 'PROFESSIONAL_EXPERIENCE');
+
+        const environmentMaturity: import('./evidenceModel').EnvironmentMaturity =
+          matchedEvidence?.environmentMaturity ||
+          (isIntern
+            ? 'DEVELOPMENT'
+            : isTraining
+              ? inferStatementEnvironmentMaturity(b.rawText, {
+                  sectionType: 'experience',
+                  employmentType: (e as any).employmentType,
+                  isTrainingRole: true,
+                  sourceType: 'UNKNOWN',
+                  roleOrProject:
+                    (e as any).title ||
+                    (e as any).jobTitle ||
+                    (e as any).company ||
+                    (e as any).employerName,
+                })
+              : 'PRODUCTION');
+
         return {
           rawText: b.rawText,
           metricEvidences: b.metricEvidences,
-          sourceType: (isIntern ? 'INTERNSHIP' : 'PROFESSIONAL_EXPERIENCE') as import('./evidenceModel').EvidenceSource,
-          environmentMaturity: (isIntern ? 'DEVELOPMENT' : 'PRODUCTION') as import('./evidenceModel').EnvironmentMaturity,
+          sourceType,
+          environmentMaturity,
           entryId: (e as any).id,
           sectionType: 'experience',
           hasStrongVerb: b.hasStrongVerb,
           isNegated: b.isNegated,
         };
-      })
-    ),
+      });
+    }),
     ...projects.flatMap((p) =>
       p.bullets.map((b) => ({
         rawText: b.rawText,

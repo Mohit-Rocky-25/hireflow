@@ -589,15 +589,21 @@ export function runAtsEngine(
     seniorityMatchResult,
   });
 
-  const fixFirstItems: FixFirstItem[] = rankedFixes.slice(0, 3).map((rf) => ({
-    title: rf.gapClass === 'wording' ? `Align Evidence for ${rf.skillName}` : `Add Verifiable Evidence for ${rf.skillName}`,
-    reason: rf.gapClass === 'wording'
-      ? `Skill "${rf.skillName}" is mentioned but lacks depth or metric evidence.`
-      : `Missing requirement: ${rf.skillName}. Add a concrete project or work experience bullet.`,
-    expectedScoreGain: rf.gain,
-    type: 'missing_must_have',
-    skillId: rf.skillId,
-  }));
+  const fixFirstItems: FixFirstItem[] = rankedFixes.slice(0, 3).map((rf) => {
+    const matchedSkill = skillResults.find((s) => s.skillId === rf.skillId);
+    const isPreferred = matchedSkill?.required === 'nice';
+    return {
+      title: rf.gapClass === 'wording' ? `Align Evidence for ${rf.skillName}` : `Add Verifiable Evidence for ${rf.skillName}`,
+      reason: rf.gapClass === 'wording'
+        ? `Skill "${rf.skillName}" is mentioned but lacks depth or metric evidence.`
+        : isPreferred
+          ? `Preferred requirement: ${rf.skillName}. Add a concrete project or work experience bullet if applicable.`
+          : `Missing requirement: ${rf.skillName}. Add a concrete project or work experience bullet.`,
+      expectedScoreGain: rf.gain,
+      type: isPreferred ? 'missing_preferred' : 'missing_must_have',
+      skillId: rf.skillId,
+    };
+  });
 
   const unifiedTrace = scoring.trace;
   unifiedTrace.context.roleFamily = (options?.roleFamily || jdAnalysis.roleTitle || 'General') as any;
@@ -678,7 +684,7 @@ export function runAtsEngine(
   });
 
   const result: AtsEngineResult = {
-    score: scoring.score,
+    score: finalScore,
     band: scoring.band,
     confidence: scoring.confidence,
     confidenceReason: scoring.confidenceReason,
@@ -696,7 +702,7 @@ export function runAtsEngine(
     structuredProfile,
     citationLedger,
     requirementMatches,
-    oneParagraphSummary: `Evaluation against target ${jdAnalysis.roleTitle} role: Candidate achieves a ${scoring.score}% fit score in the ${scoring.band} band with ${scoring.mustHavesMet} must-have competencies verified. ${seniorityMode.explanation}`,
+    oneParagraphSummary: `Evaluation against target ${jdAnalysis.roleTitle} role: Candidate achieves a ${finalScore}% fit score in the ${scoring.band} band with ${scoring.mustHavesMet} must-have competencies verified. ${seniorityMode.explanation}`,
     subscores: scoring.subscores,
     activeWeights: scoring.activeWeights,
     penalties: scoring.penalties,

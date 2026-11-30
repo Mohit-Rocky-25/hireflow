@@ -13,6 +13,7 @@ import {
 } from './evidenceModel';
 import { extractMetricsFromText } from './metricExtractor';
 import type { MetricEvidence } from './metricModel';
+import { isTrainingRole } from './trainingRoleUtils';
 
 export function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -480,58 +481,38 @@ export function splitAtomicClauses(statement: string): string[] {
   return [trimmed];
 }
 
+export interface StatementContext {
+  sectionType?: string;
+  employmentType?: string;
+  isProject?: boolean;
+  isTrainingRole?: boolean;
+  sourceType?: import('./evidenceModel').EvidenceSource;
+  roleOrProject?: string;
+  entryId?: string;
+  resumeText?: string;
+  searchHintStart?: number;
+}
+
+function isTrainingContext(context?: StatementContext): boolean {
+  if (!context) return false;
+  if (context.isTrainingRole) return true;
+  if (context.employmentType === 'APPRENTICESHIP') return true;
+  if (context.sectionType === 'experience' && context.sourceType === 'UNKNOWN') return true;
+  if (context.roleOrProject && isTrainingRole({ employmentType: context.employmentType, title: context.roleOrProject })) {
+    return true;
+  }
+  return false;
+}
+
 /**
- * Analyzes an individual bullet point or statement for contribution, maturity,
- * negation, and metrics.
+ * Infers environment maturity from statement text and role context,
+ * keeping training-role defaults at UNKNOWN unless explicit evidence is present.
  */
-export function analyzeStatement(
+export function inferStatementEnvironmentMaturity(
   statement: string,
-  context?: {
-    sectionType?: string;
-    employmentType?: string;
-    isProject?: boolean;
-    sourceType?: import('./evidenceModel').EvidenceSource;
-    roleOrProject?: string;
-    entryId?: string;
-    resumeText?: string;
-    searchHintStart?: number;
-  }
-): AnalyzedStatement {
-  const polarity = detectStatementPolarity(statement);
-  const { trimmed, negationSentiment, isNegated, allClausesNegated, clausePolarities } = polarity;
-  const lower = trimmed.toLowerCase();
-
-  // 2. Detect Action Verb & Candidate Contribution
-  // When a sentence has mixed polarity (e.g. "Evaluated Kafka but selected RabbitMQ"),
-  // prefer the positive clause's action verb while preserving familiarity/evaluation-only
-  // when all clauses are familiarity/evaluation/negated.
-  let actionVerb: string | undefined = undefined;
-  let candidateContribution: CandidateContribution = 'DIRECT_IMPLEMENTATION';
-
-  const isClauseNonExecuted = (c: { isNegated: boolean; negationSentiment?: string }) =>
-    c.isNegated || c.negationSentiment === 'LEARNING' || c.negationSentiment === 'ASPIRATIONAL';
-
-  const positiveClauses = clausePolarities.filter(c => !isClauseNonExecuted(c));
-  const verbSearchText =
-    positiveClauses.length > 0 ? positiveClauses.map(c => c.text).join(' ').toLowerCase() : lower;
-
-  const positiveVerbInfo = detectVerbContribution(verbSearchText);
-  if (
-    clausePolarities.length > 0 &&
-    clausePolarities.every(c => c.candidateContribution === 'FAMILIARITY_ONLY')
-  ) {
-    candidateContribution = 'FAMILIARITY_ONLY';
-  } else if (positiveClauses.length > 0 && positiveVerbInfo.candidateContribution !== 'FAMILIARITY_ONLY') {
-    actionVerb = positiveVerbInfo.actionVerb;
-    candidateContribution = positiveVerbInfo.candidateContribution;
-  } else {
-    const fullVerbInfo = detectVerbContribution(lower);
-    actionVerb = fullVerbInfo.actionVerb;
-    candidateContribution = fullVerbInfo.candidateContribution;
-  }
-
-  // 3. Detect Environment Maturity
-  let environmentMaturity: EnvironmentMaturity = 'UNKNOWN';
+  context?: StatementContext
+): EnvironmentMaturity {
+  const lower = statement.replace(/^[*\-•▪●\d.]+\s+/, '').trim().toLowerCase();
 
   const isExplicitNonProductionDisclaimer =
     /\b(?:not\s+(?:a\s+)?production|non-?production|no\s+production)\b/i.test(lower);
@@ -570,36 +551,94 @@ export function analyzeStatement(
         ));
 
   if (isExplicitPrototype) {
-    environmentMaturity = 'PROTOTYPE';
-  } else if (isCoursework || context?.sectionType === 'education') {
-    environmentMaturity = 'COURSEWORK_ENVIRONMENT';
-  } else if (isExplicitLocal) {
-    environmentMaturity = 'LOCAL';
-  } else if (isExplicitStaging) {
-    environmentMaturity = 'STAGING';
-  } else if (isExplicitDevelopment || isExplicitNonProductionDisclaimer) {
-    environmentMaturity = 'DEVELOPMENT';
-  } else if (isExplicitProduction) {
-    environmentMaturity = 'PRODUCTION';
-  } else if (context?.employmentType === 'INTERNSHIP') {
-    environmentMaturity = 'DEVELOPMENT';
-  } else if (context?.employmentType === 'FULL_TIME' || context?.sectionType === 'experience') {
-    // Standard professional employment context
-    environmentMaturity = 'PRODUCTION';
-  } else if (context?.isProject) {
-    environmentMaturity = 'PROTOTYPE';
+    return 'PROTOTYPE';
   }
+  if (isCoursework || context?.sectionType === 'education') {
+    return 'COURSEWORK_ENVIRONMENT';
+  }
+  if (isExplicitLocal) {
+    return 'LOCAL';
+  }
+  if (isExplicitStaging) {
+    return 'STAGING';
+  }
+  if (isExplicitDevelopment || isExplicitNonProductionDisclaimer) {
+    return 'DEVELOPMENT';
+  }
+  if (isExplicitProduction) {
+    return 'PRODUCTION';
+  }
+  if (context?.employmentType === 'INTERNSHIP') {
+    return 'DEVELOPMENT';
+  }
+  if (isTrainingContext(context)) {
+    return 'UNKNOWN';
+  }
+  if (context?.employmentType === 'FULL_TIME' || context?.sectionType === 'experience') {
+    return 'PRODUCTION';
+  }
+  if (context?.isProject) {
+    return 'PROTOTYPE';
+  }
+  return 'UNKNOWN';
+}
+
+/**
+ * Analyzes an individual bullet point or statement for contribution, maturity,
+ * negation, and metrics.
+ */
+export function analyzeStatement(
+  statement: string,
+  context?: StatementContext
+): AnalyzedStatement {
+  const polarity = detectStatementPolarity(statement);
+  const { trimmed, negationSentiment, isNegated, allClausesNegated, clausePolarities } = polarity;
+  const lower = trimmed.toLowerCase();
+
+  // 2. Detect Action Verb & Candidate Contribution
+  // When a sentence has mixed polarity (e.g. "Evaluated Kafka but selected RabbitMQ"),
+  // prefer the positive clause's action verb while preserving familiarity/evaluation-only
+  // when all clauses are familiarity/evaluation/negated.
+  let actionVerb: string | undefined = undefined;
+  let candidateContribution: CandidateContribution = 'DIRECT_IMPLEMENTATION';
+
+  const isClauseNonExecuted = (c: { isNegated: boolean; negationSentiment?: string }) =>
+    c.isNegated || c.negationSentiment === 'LEARNING' || c.negationSentiment === 'ASPIRATIONAL';
+
+  const positiveClauses = clausePolarities.filter(c => !isClauseNonExecuted(c));
+  const verbSearchText =
+    positiveClauses.length > 0 ? positiveClauses.map(c => c.text).join(' ').toLowerCase() : lower;
+
+  const positiveVerbInfo = detectVerbContribution(verbSearchText);
+  if (
+    clausePolarities.length > 0 &&
+    clausePolarities.every(c => c.candidateContribution === 'FAMILIARITY_ONLY')
+  ) {
+    candidateContribution = 'FAMILIARITY_ONLY';
+  } else if (positiveClauses.length > 0 && positiveVerbInfo.candidateContribution !== 'FAMILIARITY_ONLY') {
+    actionVerb = positiveVerbInfo.actionVerb;
+    candidateContribution = positiveVerbInfo.candidateContribution;
+  } else {
+    const fullVerbInfo = detectVerbContribution(lower);
+    actionVerb = fullVerbInfo.actionVerb;
+    candidateContribution = fullVerbInfo.candidateContribution;
+  }
+
+  // 3. Detect Environment Maturity
+  const environmentMaturity: EnvironmentMaturity = inferStatementEnvironmentMaturity(trimmed, context);
 
   // 4. Structured Metrics Detection (Phase 09)
   const inferredSourceType: import('./evidenceModel').EvidenceSource =
     context?.sourceType ||
     (context?.employmentType === 'INTERNSHIP'
       ? 'INTERNSHIP'
-      : context?.isProject || context?.sectionType === 'projects'
-        ? 'PERSONAL_PROJECT'
-        : context?.sectionType === 'experience'
-          ? 'PROFESSIONAL_EXPERIENCE'
-          : 'UNKNOWN');
+      : isTrainingContext(context)
+        ? 'UNKNOWN'
+        : context?.isProject || context?.sectionType === 'projects'
+          ? 'PERSONAL_PROJECT'
+          : context?.sectionType === 'experience'
+            ? 'PROFESSIONAL_EXPERIENCE'
+            : 'UNKNOWN');
 
   const allClausesNonExecuted =
     clausePolarities.length > 0 ? clausePolarities.every(isClauseNonExecuted) : isNegated;

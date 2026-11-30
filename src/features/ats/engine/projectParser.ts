@@ -289,7 +289,16 @@ export function parseProjectSection(
         if (!currentTitle && currentBullets.length === 0) {
           entryStart = docStart;
         }
-        currentBullets.push(line);
+        // P09: Merge wrapped continuation lines into the preceding bullet
+        const prevBullet = currentBullets[currentBullets.length - 1];
+        const isWrappedContinuation =
+          Boolean(prevBullet) &&
+          (!/[.!?]$/.test(prevBullet.trim()) || /^[a-z(,;)\-–—]/.test(line));
+        if (isWrappedContinuation) {
+          currentBullets[currentBullets.length - 1] = `${prevBullet} ${line}`;
+        } else {
+          currentBullets.push(line);
+        }
         entryEnd = docEnd;
       }
     }
