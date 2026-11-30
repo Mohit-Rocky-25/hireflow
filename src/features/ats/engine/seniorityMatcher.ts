@@ -141,6 +141,13 @@ function resolveKnownCompetency(phrase?: string): string | undefined {
 const ACADEMIC_NON_WORK_EXPERIENCE_REGEX =
   /\b(?:undergraduate|coursework|college|university|academic|graduating\s+batch|graduation\s+batch|school|degree|bachelor(?:'s)?|master(?:'s)?|b\.?\s*tech|m\.?\s*tech|phd|doctorate|student\s+project|class\s+project|capstone)\b/i;
 
+const NON_REQUIREMENT_YEARS_REGEX =
+  /\b(?:in\s+business\s+for|(?:years?|yrs?)\s+ago|warranty|contract|service\s+bond|bond\s+of|company\s+history|(?:years?|yrs?)\s+or\s+older|revenue\s+grew|valid\s+for|in\s+the\s+(?:last|past)\s+\d+(?:\s*[-–—]\s*\d+)?\s*(?:years?|yrs?)|graduated(?:\s+in)?|degree|b\.?\s*tech|m\.?\s*tech|bachelor(?:'s)?|master(?:'s)?|phd|retention|lock-in|vesting|notice\s+period|program(?:me)?|fellowship|scholarship|road\s*map)\b/i;
+
+export function isNonRequirementYearsLine(line: string): boolean {
+  return NON_REQUIREMENT_YEARS_REGEX.test(line);
+}
+
 function isAcademicExperiencePhrase(field: string, fullLine: string): boolean {
   if (ACADEMIC_NON_WORK_EXPERIENCE_REGEX.test(field)) {
     return true;
@@ -172,6 +179,9 @@ export function extractSeniorityRequirements(jdText: string): SeniorityRequireme
 
   const STANDALONE_BARE_YEARS_PATTERN =
     /^(?:[-*•]\s*)?(?<![\d.])(\d+(?:\.\d+)?)\s*(years?|yrs?|year|yr)\.?$/i;
+
+  const ACTION_BARE_YEARS_PATTERN =
+    /(?:^|[-*•(\s])(?<![\d.])(\d+(?:\.\d+)?)\s*(years?|yrs?|year|yr)\s+(?:building|developing|designing|working|maintaining|architecting|managing|shipping|running|leading)\b/i;
 
   const EXPERIENCE_PATTERN =
     /(?:(?:minimum(?:\s+of)?|min\.?|at\s*least|require[ds]?|with)\s*:?\s*)?(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:[-–—]|\bto\b)\s*(\d+(?:\.\d+)?))?\s*\+?\s*(years?|yrs?|year|yr|months?|mos?|month)\b\s*(?:of\s*)?(?:(professional|hands-on|industry|production|work|relevant|total|full[\s-]*time)\s+)?(?:([a-zA-Z][a-zA-Z0-9.+#/& -]{0,40}?)\s+)?(?:experience|exp|background|tenure)\b(?:\s+(?:with|in|using)\s+([^.;\n]+))?/gi;
@@ -278,12 +288,12 @@ export function extractSeniorityRequirements(jdText: string): SeniorityRequireme
     }
 
     const bareMatch = !labelMatch && !floorMatch && !hasTimeExperienceUnit
-      ? (lineToScan.match(BARE_RANGE_OR_FLOOR_PATTERN) || lineToScan.match(STANDALONE_BARE_YEARS_PATTERN))
+      ? (lineToScan.match(BARE_RANGE_OR_FLOOR_PATTERN) || lineToScan.match(STANDALONE_BARE_YEARS_PATTERN) || lineToScan.match(ACTION_BARE_YEARS_PATTERN))
       : null;
     if (
       bareMatch &&
       !isAcademicExperiencePhrase('', lineToScan) &&
-      !/\b(?:retention|lock-in|contract|vesting|warranty|notice|program(?:me)?|fellowship|scholarship|road\s*map)\b/i.test(lineToScan)
+      !isNonRequirementYearsLine(lineToScan)
     ) {
       const minVal = parseFloat(bareMatch[1]);
       if (!isNaN(minVal) && minVal >= 0 && minVal <= 30) {

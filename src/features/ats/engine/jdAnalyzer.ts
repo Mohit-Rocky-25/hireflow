@@ -13,6 +13,7 @@ import {
   formatLogicalExpression,
   parseLogicalRequirement,
 } from './logicalExpression';
+import { isNonRequirementYearsLine } from './seniorityMatcher';
 
 const ROLES_LIST = rolesData.roles;
 
@@ -203,20 +204,24 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   return undefined;
 }
 
-  // 2. Detect Required Years (and range) from JD
+  // 2. Detect Required Years (and range) from JD, filtering non-requirement history/warranty/contract lines
   let detectedYears: number | undefined = undefined;
   let detectedYearsRange: { min: number; max?: number } | undefined = undefined;
-  const isFresherJd = /\b(?:fresher|campus(?:\s*drive|\s*intake)?|university\s*graduate|entry[\s-]*level|new\s*grad|graduate\s*engineer\s*trainee|intern(?:ship)?)\b/i.test(jdText);
+  const jdTextForYears = jdText
+    .split(/\r?\n/)
+    .filter((l) => !isNonRequirementYearsLine(l))
+    .join('\n');
+  const isFresherJd = /\b(?:fresher|campus(?:\s*drive|\s*intake)?|university\s*graduate|entry[\s-]*level|new\s*grad|graduate\s*engineer\s*trainee|intern(?:ship)?)\b/i.test(jdTextForYears);
   if (isFresherJd) {
     detectedYears = 0;
     detectedYearsRange = { min: 0, max: 1 };
   } else {
-    const upperBoundStrictMatch = jdText.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
-    const upperBoundRangeMatch = jdText.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\b/i);
+    const upperBoundStrictMatch = jdTextForYears.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
+    const upperBoundRangeMatch = jdTextForYears.match(/\b(?:up\s+to|less\s+than|under)\s+(\d+)\s*(?:years|yrs|year|yr)\b/i);
     if (upperBoundStrictMatch) {
       detectedYears = 0;
     } else {
-      const strictYearsMatch = jdText.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
+      const strictYearsMatch = jdTextForYears.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\s*(?:of\s*)?(?:experience|exp|professional\s+experience)\b/i);
       if (strictYearsMatch) {
         const minStr = strictYearsMatch[1] || strictYearsMatch[3];
         if (minStr) {
@@ -230,7 +235,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         detectedYearsRange = { min: 0, max: parseInt(maxStr, 10) };
       }
     } else {
-      const rangeYearsMatch = jdText.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\b/i);
+      const rangeYearsMatch = jdTextForYears.match(/\b(?:(\d+)(?:\s*(?:[-–—]|\bto\b)\s*(\d+))?|\b(\d+)\+?)\s*(?:years|yrs|year|yr)\b/i);
       if (rangeYearsMatch) {
         const minStr = rangeYearsMatch[1] || rangeYearsMatch[3];
         const maxStr = rangeYearsMatch[2];
@@ -241,7 +246,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
           };
         }
       } else {
-        const monthsMatch = jdText.match(/\b(\d+)\s*(?:months?|mos?)\s*(?:of\s+)?(?:experience|exp|professional\s+experience)\b/i);
+        const monthsMatch = jdTextForYears.match(/\b(\d+)\s*(?:months?|mos?)\s*(?:of\s+)?(?:experience|exp|professional\s+experience)\b/i);
         if (monthsMatch && monthsMatch[1]) {
           const mos = parseInt(monthsMatch[1], 10);
           detectedYearsRange = { min: 0, max: Math.max(1, Math.ceil(mos / 12)) };

@@ -47,6 +47,7 @@ interface CompositeInferenceRule {
   targetAliases?: string[];
   minIndependentAtoms: number;
   allowedAdjacentWindow?: number;
+  requireSharedHeadNounPhrase?: boolean;
   validSections: string[];
   confidence: number;
   requireProductionWhenJdDemands?: boolean;
@@ -63,6 +64,47 @@ const NON_DEPLOYMENT_CLAUSE_REGEX =
 
 const EVALUATION_PHRASE_IN_STMT_REGEX =
   /\b(?:evaluated|considered|assessed|explored|benchmarked\s+alternatives|reviewed\s+options|compared\s+tools)\b/i;
+
+const HEAD_NOUN_PHRASE_STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'using', 'from', 'into', 'over', 'during', 'across',
+  'normal', 'production', 'operations', 'average', 'measured', 'high', 'traffic',
+  'basic', 'various', 'multiple', 'several', 'new', 'existing', 'internal', 'external',
+  'reliability', 'performance', 'system', 'systems', 'service', 'services',
+]);
+
+const HEAD_NOUN_TAIL_WORDS = new Set([
+  'processing', 'handling', 'delivery', 'streaming', 'ingestion', 'routing',
+  'replication', 'partitioning', 'indexing', 'caching', 'deployment', 'serving',
+  'pipeline', 'pipelines', 'workflow', 'workflows', 'queue', 'queues',
+  'worker', 'workers', 'broker', 'brokers', 'cluster', 'clusters', 'gateway',
+  'ledger', 'posting', 'eviction', 'settlement', 'checkout', 'payment', 'payments',
+  'webhooks', 'webhook', 'migration', 'storage', 'replication', 'messaging',
+]);
+
+function extractHeadNounPhrases(text: string): Set<string> {
+  const cleaned = text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ');
+  const tokens = cleaned.split(/\s+/).filter(Boolean);
+  const phrases = new Set<string>();
+  for (let i = 0; i < tokens.length - 1; i++) {
+    const w1 = tokens[i];
+    const w2 = tokens[i + 1];
+    if (w1.length < 4 || w2.length < 4) continue;
+    if (HEAD_NOUN_PHRASE_STOPWORDS.has(w1)) continue;
+    if (!HEAD_NOUN_TAIL_WORDS.has(w2)) continue;
+    phrases.add(`${w1} ${w2}`);
+  }
+  return phrases;
+}
+
+function sharesHeadNounPhrase(textA: string, textB: string): boolean {
+  const a = extractHeadNounPhrases(textA);
+  if (a.size === 0) return false;
+  const b = extractHeadNounPhrases(textB);
+  for (const p of a) {
+    if (b.has(p)) return true;
+  }
+  return false;
+}
 
 function evaluateCompositeInferenceRule(
   reqId: string,
@@ -85,7 +127,7 @@ function evaluateCompositeInferenceRule(
     /\b(?:production|prod\b|enterprise|live\s+traffic|high[- ]scale)\b/i.test(reqContextText) ||
     Boolean(options?.requiredYears && options.requiredYears >= 3);
 
-  const validRecords = profile.allEvidenceRecords.filter((e) => {
+  const isValidCompositeRecord = (e: CandidateEvidenceRecord): boolean => {
     if (!rule.validSections.includes(e.sourceSection)) return false;
     if (
       e.sourceType === 'SKILLS_SECTION' ||
@@ -121,9 +163,18 @@ function evaluateCompositeInferenceRule(
       return false;
     }
     return true;
-  });
+  };
 
-  if (validRecords.length === 0) return null;
+  // Group all section records (before filtering) by entry so adjacency checks true sequential position
+  const recordsByEntry = new Map<string, CandidateEvidenceRecord[]>();
+  for (const rec of profile.allEvidenceRecords) {
+    if (!rule.validSections.includes(rec.sourceSection)) continue;
+    if (rec.sourceType === 'SKILLS_SECTION') continue;
+    const scopeKey = rec.entryId || `${rec.sourceSection}::${rec.sourceType}`;
+    const list = recordsByEntry.get(scopeKey);
+    if (list) list.push(rec);
+    else recordsByEntry.set(scopeKey, [rec]);
+  }
 
   const compiledAtoms = rule.atoms.map((atom) => ({
     atom,
@@ -142,15 +193,6 @@ function evaluateCompositeInferenceRule(
     );
   };
 
-  // Group records by entry so any declared adjacent window stays within one job/project
-  const recordsByEntry = new Map<string, CandidateEvidenceRecord[]>();
-  for (const rec of validRecords) {
-    const scopeKey = rec.entryId || `${rec.sourceSection}::${rec.sourceType}`;
-    const list = recordsByEntry.get(scopeKey);
-    if (list) list.push(rec);
-    else recordsByEntry.set(scopeKey, [rec]);
-  }
-
   const windowSize = Math.max(0, rule.allowedAdjacentWindow ?? 0);
 
   let matchedAtomLabels: string[] = [];
@@ -160,31 +202,60 @@ function evaluateCompositeInferenceRule(
   for (const entryRecords of recordsByEntry.values()) {
     for (let i = 0; i < entryRecords.length; i++) {
       const windowSlice = entryRecords.slice(i, i + 1 + windowSize);
-      const windowAtoms: string[] = [];
-      const windowRecs: CandidateEvidenceRecord[] = [];
-      const windowRecIdSet = new Set<string>();
+      if (windowSlice.length === 0 || !isValidCompositeRecord(windowSlice[0])) continue;
 
+      const validWindowSlice = windowSlice.filter((rec) => {
+        if (!isValidCompositeRecord(rec)) return false;
+        if (windowSlice.length > 1 && rule.requireSharedHeadNounPhrase) {
+          if (MONITORING_OR_TESTING_STMT_REGEX.test(rec.originalText)) return false;
+        }
+        return true;
+      });
+      if (validWindowSlice.length === 0) continue;
+
+      // Try single-statement match first; only use adjacent statement if declared + shares head noun phrase
+      const singleAtoms: string[] = [];
       for (const compiled of compiledAtoms) {
-        const hits = windowSlice.filter((rec) => recordMatchesAtom(rec, compiled));
-        if (hits.length > 0) {
-          windowAtoms.push(compiled.atom.label);
-          for (const h of hits) {
-            if (!windowRecIdSet.has(h.id)) {
-              windowRecIdSet.add(h.id);
-              windowRecs.push(h);
+        if (recordMatchesAtom(windowSlice[0], compiled)) {
+          singleAtoms.push(compiled.atom.label);
+        }
+      }
+      if (singleAtoms.length >= rule.minIndependentAtoms) {
+        if (matchedAtomLabels.length === 0) matchedAtomLabels = singleAtoms;
+        if (!matchedRecordIds.has(windowSlice[0].id)) {
+          matchedRecordIds.add(windowSlice[0].id);
+          matchedRecords.push(windowSlice[0]);
+        }
+        continue;
+      }
+
+      if (windowSize >= 1 && validWindowSlice.length >= 2) {
+        const pair = [validWindowSlice[0], validWindowSlice[1]];
+        if (rule.requireSharedHeadNounPhrase && !sharesHeadNounPhrase(pair[0].originalText, pair[1].originalText)) {
+          continue;
+        }
+        const pairAtoms: string[] = [];
+        const pairRecs: CandidateEvidenceRecord[] = [];
+        const pairRecIdSet = new Set<string>();
+        for (const compiled of compiledAtoms) {
+          const hits = pair.filter((rec) => recordMatchesAtom(rec, compiled));
+          if (hits.length > 0) {
+            pairAtoms.push(compiled.atom.label);
+            for (const h of hits) {
+              if (!pairRecIdSet.has(h.id)) {
+                pairRecIdSet.add(h.id);
+                pairRecs.push(h);
+              }
             }
           }
         }
-      }
-
-      if (windowAtoms.length >= rule.minIndependentAtoms && windowRecs.length > 0) {
-        if (matchedAtomLabels.length === 0) {
-          matchedAtomLabels = windowAtoms;
-        }
-        for (const r of windowRecs) {
-          if (!matchedRecordIds.has(r.id)) {
-            matchedRecordIds.add(r.id);
-            matchedRecords.push(r);
+        if (pairAtoms.length >= rule.minIndependentAtoms && pairRecs.length > 0) {
+          if (matchedAtomLabels.length === 0) matchedAtomLabels = pairAtoms;
+          for (const r of pairRecs) {
+            if (!matchedRecordIds.has(r.id)) {
+              matchedRecordIds.add(r.id);
+              matchedRecords.push(r);
+            }
           }
         }
       }

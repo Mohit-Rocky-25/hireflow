@@ -258,4 +258,146 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(r61.result.seniorityMode?.detectedLevel).toBe('entry');
     expect(r61.result.subscores.seniorityFit).toBe(1);
   });
+
+  it('STEP 2: split-evidence adjacent window infers Distributed Systems on shared head noun phrase and rejects 15+ hard negatives', () => {
+    // Positive control: adjacent bullets sharing "transaction processing" in same entry
+    const splitPositive = `Candidate Positive\ncp@example.test\n\nExperience\nSenior Backend Engineer | BluePeak | Jan 2022 - Present\n- Implemented asynchronous transaction processing using Apache Kafka handling 1.8M events daily.\n- Improved transaction processing reliability by introducing retry handling, dead-letter queues and idempotency checks.\n\nSkills\nJava, Spring Boot`;
+    const posRes = runAtsEngine(splitPositive, 'Senior Backend Engineer\nRequirements:\n- Distributed Systems');
+    expect(posRes.success).toBe(true);
+    if (posRes.success) {
+      const ds = posRes.result.skillResults.find((s) => s.skillId === 'distributed_systems');
+      expect(ds?.status).toBe('inferred');
+      expect(ds?.matchResult?.matchMethod).toBe('INFERRED');
+    }
+
+    const hardNegatives: Array<{ name: string; resume: string }> = [
+      {
+        name: 'HN01. adjacent unrelated topics (no shared head noun phrase)',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Built notification emails using Kafka.\n- Added retry logic for database backups.',
+      },
+      {
+        name: 'HN02. messaging bullet next to tutorial bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Built transaction processing pipelines using Kafka.\n- Completed online tutorial on transaction processing retry handling and dead-letter queues.',
+      },
+      {
+        name: 'HN03. messaging bullet next to negated retry statement',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Built transaction processing pipelines using Kafka.\n- No production experience with transaction processing retry handling or dead-letter queues.',
+      },
+      {
+        name: 'HN04. keyword-stuffed adjacent lines',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Kafka, RabbitMQ, SQS, transaction processing.\n- Retry handling, dead-letter queues, idempotency, transaction processing.',
+      },
+      {
+        name: 'HN05. bullets in different job entries even with shared head noun phrase',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2020 - 2022\n- Built transaction processing with Kafka.\n\nEng | JobTwo | 2022 - Present\n- Added transaction processing retry handling and dead-letter queues.',
+      },
+      {
+        name: 'HN06. job bullet vs project bullet with shared head noun phrase',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n\nProjects\nSide | 2023\n- Added transaction processing retry handling and dead-letter queues.',
+      },
+      {
+        name: 'HN07. non-adjacent bullets separated by unrelated bullet in same job',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n- Updated React CSS styling for admin dashboard.\n- Added transaction processing retry handling and dead-letter queues.',
+      },
+      {
+        name: 'HN08. non-adjacent separated by negated bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n- Never used Kubernetes in production.\n- Added transaction processing retry handling and dead-letter queues.',
+      },
+      {
+        name: 'HN09. messaging bullet next to monitoring bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n- Monitored transaction processing retry handling metrics in Grafana.',
+      },
+      {
+        name: 'HN10. messaging bullet next to testing/QA bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n- Wrote unit tests for transaction processing retry handling.',
+      },
+      {
+        name: 'HN11. messaging bullet next to evaluation-only bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | JobOne | 2022 - Present\n- Built transaction processing with Kafka.\n- Evaluated transaction processing dead-letter queue patterns.',
+      },
+      {
+        name: 'HN12. coursework-only project with adjacent bullets',
+        resume: 'A\na@b.test\n\nProjects\nCoursework Assignment | 2023\n- Built transaction processing with Kafka for university coursework.\n- Added transaction processing retry handling for class project.',
+      },
+      {
+        name: 'HN13. skills section only listing both concepts',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Maintained legacy Java batch scripts.\n\nSkills\nKafka, transaction processing, retry handling, dead-letter queues, idempotency',
+      },
+      {
+        name: 'HN14. familiarity-only phrasing in second bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Built transaction processing with Kafka.\n- Familiar with transaction processing retry handling concepts.',
+      },
+      {
+        name: 'HN15. assisted/participated passive adjacent bullet',
+        resume: 'A\na@b.test\n\nExperience\nEng | Co | 2022 - Present\n- Built transaction processing with Kafka.\n- Assisted with transaction processing dead-letter queue meetings.',
+      },
+    ];
+
+    expect(hardNegatives.length).toBeGreaterThanOrEqual(15);
+    for (const tc of hardNegatives) {
+      const fullResume = `${tc.resume}\n\nSummary\nSoftware engineer building backend applications and services.\n\nEducation\nB.Tech Computer Science, 2018 - 2022\n\nSkills\nJava, SQL, Git`;
+      const res = runAtsEngine(fullResume, 'Senior Backend Engineer\n4+ years of experience\nRequirements:\n- Distributed Systems');
+      expect(res.success, tc.name).toBe(true);
+      if (!res.success) continue;
+      const ds = res.result.skillResults.find((s) => s.skillId === 'distributed_systems');
+      expect(ds?.status, tc.name).not.toBe('inferred');
+      expect(ds?.matchResult?.matchMethod, tc.name).not.toBe('INFERRED');
+    }
+  });
+
+  it('STEP 3: rejects 10+ non-requirement years false positives across 30+ phrasings while preserving real requirements', () => {
+    const falsePositives = [
+      'We have been in business for 12 years.',
+      '5 years of warranty on all hardware.',
+      '2-year contract with renewal option.',
+      'Company founded 15 years ago in Bengaluru.',
+      'Applicants must be 18 years or older.',
+      'Annual revenue grew for 3 years consecutively.',
+      'Offer valid for 2 years from issue date.',
+      'Includes a 3 years service bond.',
+      'Proud of 10 years of company history.',
+      'In the last 5 years we shipped 40 products.',
+      '2 years retention bonus upon joining.',
+      '4-year vesting schedule for equity grants.',
+      '3 years lock-in period applies.',
+      'Graduated in 4 years with honors.',
+      'B.Tech 4 years degree in Computer Science.',
+    ];
+    for (const phrase of falsePositives) {
+      const jd = `Backend Engineer\n${phrase}\nRequirements:\n- Java`;
+      expect(extractSeniorityRequirements(jd), phrase).toHaveLength(0);
+      expect(analyzeJobDescription(jd).detectedYearsRange, phrase).toBeUndefined();
+    }
+
+    const positives: Array<[string, number]> = [
+      ['4-7 years', 4],
+      ['4–7 years', 4],
+      ['4 to 7 years', 4],
+      ['4+ years', 4],
+      ['minimum 4 years', 4],
+      ['5+ years of experience', 5],
+      ['2 yrs building APIs', 2],
+      ['2 years', 2],
+      ['0-2 yrs', 0],
+      ['at least 5 years', 5],
+      ['Required: 4–6 years', 4],
+      ['Experience: 3-5 years', 3],
+      ['1-3 years of software engineering experience', 1],
+      ['7-10 years experience', 7],
+      ['8+ yrs of architecture experience', 8],
+    ];
+    expect(falsePositives.length + positives.length).toBeGreaterThanOrEqual(30);
+    for (const [phrase, expectedMin] of positives) {
+      const jd = `Backend Engineer\n${phrase}\nRequirements:\n- Java`;
+      const sm = extractSeniorityRequirements(jd);
+      expect(sm[0]?.requiredYears, phrase).toBe(expectedMin);
+      expect(analyzeJobDescription(jd).detectedYearsRange?.min, phrase).toBe(expectedMin);
+    }
+
+    // Company history + experience line in same JD: experience line must win
+    const combinedJd = `Backend Engineer\nWe have been in business for 12 years.\nExperience: 4-7 years\nRequirements:\n- Java`;
+    expect(extractSeniorityRequirements(combinedJd)[0]?.requiredYears).toBe(4);
+    expect(analyzeJobDescription(combinedJd).detectedYearsRange).toEqual({ min: 4, max: 7 });
+    expect(analyzeJobDescription(combinedJd).detectedLevel).toBe('senior');
+  });
 });

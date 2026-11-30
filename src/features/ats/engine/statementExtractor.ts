@@ -69,6 +69,11 @@ const DIRECT_IMPLEMENTATION_VERBS = [
   'selected',
   'adopted',
   'migrated',
+  'improved',
+  'enhanced',
+  'hardened',
+  'scaled',
+  'streamlined',
 ];
 
 const OPERATIONAL_VERBS = [
