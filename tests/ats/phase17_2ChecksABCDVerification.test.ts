@@ -400,4 +400,84 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(analyzeJobDescription(combinedJd).detectedYearsRange).toEqual({ min: 4, max: 7 });
     expect(analyzeJobDescription(combinedJd).detectedLevel).toBe('senior');
   });
+
+  it('STEP 4: negated-ownership and familiarity-only statements must NOT grant Kubernetes weak credit', async () => {
+    // Regression: "No claimed production ownership of Kubernetes clusters." and
+    // "Basic familiarity with Kubernetes concepts through internal technical discussions."
+    // lived under an ADDITIONAL EXPOSURE section.  The engine was granting status:"weak"
+    // (PARTIALLY_SATISFIED) for Kubernetes, which is incorrect — both are explicit negation /
+    // familiarity-only and must not credit the skill.
+    const resume = [
+      'Jane Smith',
+      'jane@example.test',
+      '',
+      'Summary',
+      'Senior backend engineer with 5 years building distributed Java microservices.',
+      '',
+      'Experience',
+      'Senior Backend Engineer | Acme Corp | Jan 2022 - Present',
+      '- Designed and implemented distributed microservices using Java and Spring Boot, deployed on AWS ECS.',
+      '- Built asynchronous event processing pipelines using Apache Kafka for order fulfilment.',
+      '- Led database migrations from MySQL to PostgreSQL, reducing query latency by 38%.',
+      '',
+      'Software Engineer | Beta Ltd | Jun 2019 - Dec 2021',
+      '- Implemented REST APIs using Spring MVC serving 2 million requests per day with 99.95% uptime.',
+      '- Integrated monitoring dashboards using Prometheus and Grafana to track p99 latency and error budgets.',
+      '- Automated database schema migrations and rollback scripts in CI/CD pipelines using GitHub Actions.',
+      '- Collaborated with product and QA teams to design integration test suites and reduce regression defects by 42%.',
+      '',
+      'Education',
+      'B.Tech Computer Science | State University | 2015 - 2019',
+      '',
+      'Skills',
+      'Java, Spring Boot, Kafka, PostgreSQL, AWS, Prometheus, Grafana',
+      '',
+      'Additional Exposure',
+      '- No claimed production ownership of Kubernetes clusters.',
+      '- Basic familiarity with Kubernetes concepts through internal technical discussions and local experimentation.',
+      '- No professional Terraform implementation experience.',
+    ].join('\n');
+
+    const jd = [
+      'Senior Backend Engineer — Java & Distributed Systems',
+      '',
+      'Requirements:',
+      '- 4+ years of experience with Java microservices',
+      '- Kubernetes (production cluster management)',
+      '- Terraform (infrastructure as code)',
+    ].join('\n');
+
+    const result = await runAtsEngine(resume, jd);
+    expect(result.success, `Engine error: ${(result as any).error} - ${(result as any).message}`).toBe(true);
+
+    const skillResults = result.data?.skillResults ?? (result as any).result?.skillResults ?? [];
+
+    // Kubernetes: negated ownership + familiarity-only → must NOT be 'weak' or 'inferred'
+    const k8s = skillResults.find(
+      (s) => s.canonical.toLowerCase().includes('kubernetes') || (s as any).requirementId?.toLowerCase().includes('kubernetes')
+    );
+    expect(
+      k8s,
+      `Kubernetes SkillResult should exist (skillResults=${skillResults.length}: ${skillResults.map((s) => s.canonical).join(', ')})`
+    ).toBeDefined();
+    expect(
+      k8s?.status,
+      `Kubernetes must not be "weak" (negated/familiarity-only). Got: ${k8s?.status}`
+    ).not.toBe('weak');
+    expect(
+      k8s?.status,
+      `Kubernetes must not be "inferred" (negated/familiarity-only). Got: ${k8s?.status}`
+    ).not.toBe('inferred');
+
+    // Terraform: "No professional Terraform implementation experience." → must NOT be 'weak'
+    const tf = skillResults.find(
+      (s) => s.canonical.toLowerCase().includes('terraform') || (s as any).requirementId?.toLowerCase().includes('terraform')
+    );
+    if (tf) {
+      expect(
+        tf.status,
+        `Terraform must not be "weak" (negated). Got: ${tf.status}`
+      ).not.toBe('weak');
+    }
+  });
 });

@@ -1,74 +1,74 @@
 # HireFlow v3 Baseline Performance Report (Stage 0.6)
 
-> Recorded on: 2026-11-28
+> Recorded on: 2026-11-30
 > Status: Baseline measurements before any engine changes or refactoring.
 
 ## Baseline Evaluation Matrix
 
 | Test Pair | Candidate & Role | Overall ATS Score | Hard Skills Met | Evidence Score | Seniority / Readiness | Format Safety | Top Warnings / Findings |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pair 1** | Strong CS B.Tech, 8.64 CGPA, Node/React/PG, Internship | **71 / 100** | 2/9 | N/A | 0 | N/A | None |
-| **Pair 2** | ECE B.E., Embedded C, FreeRTOS, STM32/ESP32, No internship | **44 / 100** | 0/9 | N/A | 0 | N/A | None |
-| **Pair 3** | Tier-3 IT B.Tech, 7.15 CGPA, weak verbs, no metrics | **43 / 100** | 0/9 | N/A | 0 | N/A | None |
-| **Pair 4** | Two-column interleaved paste, React/TS/Next, FinTech intern | **7 / 100** | 0/17 | N/A | 0 | N/A | Missing Dedicated SKILLS Section (-3); Missing Dedicated PROJECTS Section (-3) |
-| **Pair 5** | Mechanical B.Tech switcher, Django/Python/SQL projects | **39 / 100** | 0/19 | N/A | 0 | N/A | Missing Dedicated SKILLS Section (-3) |
-| **Pair 6** | 40+ buzzwords listed, only 1 basic portfolio project | **24 / 100** | 0/19 | N/A | 0 | N/A | Keyword Stuffing Detected (-10) |
+| **Pair 1** | Strong CS B.Tech, 8.64 CGPA, Node/React/PG, Internship | **72 / 100** | 1/6 | N/A | 0 | N/A | None |
+| **Pair 2** | ECE B.E., Embedded C, FreeRTOS, STM32/ESP32, No internship | **60 / 100** | 4/9 | N/A | 0 | N/A | None |
+| **Pair 3** | Tier-3 IT B.Tech, 7.15 CGPA, weak verbs, no metrics | **49 / 100** | 1/6 | N/A | 0 | N/A | None |
+| **Pair 4** | Two-column interleaved paste, React/TS/Next, FinTech intern | **6 / 100** | 0/18 | N/A | 0 | N/A | Missing Dedicated SKILLS Section (-3); Missing Dedicated PROJECTS Section (-3) |
+| **Pair 5** | Mechanical B.Tech switcher, Django/Python/SQL projects | **39 / 100** | 1/19 | N/A | 0 | N/A | Missing Dedicated SKILLS Section (-3) |
+| **Pair 6** | 40+ buzzwords listed, only 1 basic portfolio project | **27 / 100** | 0/19 | N/A | 0 | N/A | Keyword Stuffing Detected (-10) |
 
 ## Detailed Fixture Outputs
 
 ### Pair 1: Strong CS Fresher vs Campus SDE Drive
 - **Resume Fixture:** `resume_01_strong_cs.txt`
 - **JD Fixture:** `jd_01_campus_sde_fresher.txt`
-- **ATS Overall Score:** 71
+- **ATS Overall Score:** 72
 - **Band:** Competitive
-- **Confidence:** High
-- **Headline:** High Risk ATS Profile (2/9 must-haves met) · Missing core job requirements
-- **Must Haves Met:** 2/9
+- **Confidence:** Medium
+- **Headline:** High Risk ATS Profile (1/6 must-haves met) · Missing core job requirements
+- **Must Haves Met:** 1/6
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** None
-- **Skills Detected (8):** java, dsa, sql, git, linux, linux_sysadmin, html, rest_apis
+- **Skills Detected (7):** java, dsa, sql, git, linux, html, rest_apis
 - **Missing Sections:** None
-- **Weak Bullets Count:** 5
+- **Weak Bullets Count:** 0
 - **Metrics Ratio:** 44%
 
 ### Pair 2: ECE Embedded Fresher vs Embedded Firmware GET
 - **Resume Fixture:** `resume_02_ece_embedded.txt`
 - **JD Fixture:** `jd_05_embedded_firmware_engineer.txt`
-- **ATS Overall Score:** 44
-- **Band:** Weak match
+- **ATS Overall Score:** 60
+- **Band:** Needs work
 - **Confidence:** High
-- **Headline:** High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements
-- **Must Haves Met:** 0/9
+- **Headline:** High Risk ATS Profile (4/9 must-haves met) · Missing core job requirements
+- **Must Haves Met:** 4/9
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** None
 - **Skills Detected (7):** embedded_c, iot, rtos, hardware_protocols, c, cpp, python
 - **Missing Sections:** None
-- **Weak Bullets Count:** 8
+- **Weak Bullets Count:** 4
 - **Metrics Ratio:** 0%
 
 ### Pair 3: Sparse Bullets Fresher vs Campus SDE Drive
 - **Resume Fixture:** `resume_03_sparse_bullets.txt`
 - **JD Fixture:** `jd_01_campus_sde_fresher.txt`
-- **ATS Overall Score:** 43
-- **Band:** Weak match
-- **Confidence:** High
-- **Headline:** High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements
-- **Must Haves Met:** 0/9
+- **ATS Overall Score:** 49
+- **Band:** Needs work
+- **Confidence:** Medium
+- **Headline:** High Risk ATS Profile (1/6 must-haves met) · Missing core job requirements
+- **Must Haves Met:** 1/6
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** None
-- **Skills Detected (6):** java, sql, git, linux, linux_sysadmin, html
+- **Skills Detected (5):** java, sql, git, linux, html
 - **Missing Sections:** None
-- **Weak Bullets Count:** 10
+- **Weak Bullets Count:** 8
 - **Metrics Ratio:** 0%
 
 ### Pair 4: Two-Column Paste Fresher vs Junior Frontend Startup
 - **Resume Fixture:** `resume_04_twocolumn_raw_paste.txt`
 - **JD Fixture:** `jd_02_startup_frontend_fresher.txt`
-- **ATS Overall Score:** 7
+- **ATS Overall Score:** 6
 - **Band:** Weak match
 - **Confidence:** Low
-- **Headline:** High Risk ATS Profile (0/17 must-haves met) · Missing core job requirements
-- **Must Haves Met:** 0/17
+- **Headline:** High Risk ATS Profile (0/18 must-haves met) · Missing core job requirements
+- **Must Haves Met:** 0/18
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** Missing Dedicated SKILLS Section (-3), Missing Dedicated PROJECTS Section (-3)
 - **Skills Detected (3):** css, react, javascript
@@ -81,28 +81,28 @@
 - **JD Fixture:** `jd_03_backend_intern_to_fte.txt`
 - **ATS Overall Score:** 39
 - **Band:** Weak match
-- **Confidence:** High
-- **Headline:** High Risk ATS Profile (0/19 must-haves met) · Missing core job requirements
-- **Must Haves Met:** 0/19
+- **Confidence:** Medium
+- **Headline:** High Risk ATS Profile (1/19 must-haves met) · Missing core job requirements
+- **Must Haves Met:** 1/19
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** Missing Dedicated SKILLS Section (-3)
-- **Skills Detected (8):** rest_apis, postgresql, sql, node_js, or_mysql_or_postgresql, git, linux, linux_sysadmin
+- **Skills Detected (7):** rest_apis, postgresql, sql, application_deployment, node_js, git, linux
 - **Missing Sections:** skills
-- **Weak Bullets Count:** 6
+- **Weak Bullets Count:** 1
 - **Metrics Ratio:** 14%
 
 ### Pair 6: Overstuffed Skills Fresher vs Fintech Backend SDE 1
 - **Resume Fixture:** `resume_06_overstuffed_skills.txt`
 - **JD Fixture:** `jd_03_backend_intern_to_fte.txt`
-- **ATS Overall Score:** 24
+- **ATS Overall Score:** 27
 - **Band:** Weak match
-- **Confidence:** High
+- **Confidence:** Medium
 - **Headline:** High Risk ATS Profile (0/19 must-haves met) · Missing core job requirements
 - **Must Haves Met:** 0/19
 - **Subscores:** Hard Skills: undefined, Evidence: undefined, Seniority: 0, Format Safety: undefined
 - **Penalties:** Keyword Stuffing Detected (-10)
-- **Skills Detected (11):** rest_apis, postgresql, sql, redis, aws, docker, node_js, or_mysql_or_postgresql, kafka, message_queues, rabbitmq
+- **Skills Detected (13):** rest_apis, postgresql, sql, caching_strategies, redis, application_deployment, aws, docker, node_js, mysql, kafka, message_queues, rabbitmq
 - **Missing Sections:** None
-- **Weak Bullets Count:** 3
+- **Weak Bullets Count:** 1
 - **Metrics Ratio:** 0%
 

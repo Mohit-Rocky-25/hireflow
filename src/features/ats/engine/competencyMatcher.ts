@@ -937,11 +937,20 @@ export function evaluateSingleCompetency(
     limitations.push('Generic usage assertion ("used"/"worked with") without specific implementation activity or measured outcome.');
     explanation = `Candidate asserts generic usage of "${canonical}" without detailing specific implementation activity.`;
   } else if (expFamiliarityRecords.length > 0) {
-    matchedEvidence.push(...expFamiliarityRecords);
-    status = 'PARTIALLY_SATISFIED';
-    confidence = 0.55;
-    limitations.push('Exposure or familiarity phrasing without hands-on engineering implementation.');
-    explanation = `Exposure or familiarity phrasing only; lacks verified hands-on engineering implementation.`;
+    if (requiresProduction) {
+      // Familiarity-only ("familiar with", "exposure to", "basic understanding") cannot satisfy
+      // a senior/production requirement. Return NOT_DEMONSTRATED so the skill is not credited.
+      status = 'NOT_DEMONSTRATED';
+      confidence = 0.85;
+      limitations.push('Familiarity-only phrasing (e.g. "familiar with", "exposure to") does not establish professional implementation; production/senior experience required.');
+      explanation = `Only familiarity-level exposure found for "${canonical}"; does not satisfy the production or senior-level requirement.`;
+    } else {
+      matchedEvidence.push(...expFamiliarityRecords);
+      status = 'PARTIALLY_SATISFIED';
+      confidence = 0.55;
+      limitations.push('Exposure or familiarity phrasing without hands-on engineering implementation.');
+      explanation = `Exposure or familiarity phrasing only; lacks verified hands-on engineering implementation.`;
+    }
   } else if (courseworkRecords.length > 0) {
     matchedEvidence.push(...courseworkRecords);
     status = 'PARTIALLY_SATISFIED';
