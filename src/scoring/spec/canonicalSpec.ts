@@ -7,8 +7,8 @@
 import { ScoringSpec } from './types';
 
 export const CANONICAL_SCORING_SPEC: ScoringSpec = {
-  specVersion: '2.4.0',
-  engineVersion: '4.0.0',
+  specVersion: '3.0.0',
+  engineVersion: '5.0.0',
 
   pillars: [
     {
@@ -55,21 +55,21 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
           id: 'sub_action_verbs',
           label: 'Decisive Action Verbs',
           description: 'Strong architectural and engineering verbs versus passive task descriptions.',
-          nominalWeight: 20,
+          nominalWeight: 10,
           sourceKind: 'editorial',
         },
         {
           id: 'sub_measured_results',
           label: 'Measured Outcomes & Metrics',
           description: 'Verifiable numerical figures tied to latency, throughput, scale, or accuracy.',
-          nominalWeight: 30,
+          nominalWeight: 35,
           sourceKind: 'editorial',
         },
         {
           id: 'sub_tech_in_context',
           label: 'Technology in Context',
           description: 'Skills named alongside concrete operational actions rather than keyword lists.',
-          nominalWeight: 25,
+          nominalWeight: 30,
           sourceKind: 'editorial',
         },
         {
@@ -116,7 +116,7 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
         },
         {
           id: 'sub_practical_artifacts',
-          label: 'Verified Practical Artifacts',
+          label: 'Linked Practical Artifacts',
           description: 'Presence of GitHub repository links, live demo URLs, competitive programming, or hackathons.',
           nominalWeight: 15,
           sourceKind: 'editorial',
@@ -139,21 +139,21 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
           id: 'sub_standard_section_structure',
           label: 'Standard Section Hierarchy',
           description: 'Standard headings (Experience, Education, Projects, Skills) recognized by applicant tracking parsers.',
-          nominalWeight: 50,
+          nominalWeight: 60,
           sourceKind: 'official',
         },
         {
           id: 'sub_layout_cleanliness',
           label: 'Layout Cleanliness & Linear Flow',
           description: 'Single-column text flow, clear contact details, and absence of complex text boxes.',
-          nominalWeight: 35,
+          nominalWeight: 40,
           sourceKind: 'official',
         },
         {
           id: 'sub_regional_advisories',
           label: 'Regional Advisory Standards',
           description: 'Checks for Indian campus resume anti-patterns (photos, declarations, father name).',
-          nominalWeight: 15,
+          nominalWeight: 0,
           sourceKind: 'editorial',
         },
       ],
@@ -643,6 +643,21 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
     unrecognizedTerm: 0.65,
   },
 
+  roasterParameters: {
+    inferenceCredit: 0.75,
+    partialCreditCap: 0.5,
+    overqualificationSurplusYears: 3,
+    scoreRange: {
+      baseByParseQuality: {
+        high: 2,
+        medium: 4,
+        poor: 8,
+      },
+      addPerTenPercentInferredOrAmbiguous: 1,
+      maxAdd: 4,
+    },
+  },
+
   taxonomyReference: {
     version: '2026.1',
     sourceFile: 'src/data/ats/skills-taxonomy.json',
@@ -697,6 +712,13 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       lastReviewed: '2026-10-24',
       citation: 'Market Archetype Calibration (Big Tech, Quant, Unicorn, GCC, IT Services, Startup)',
       notes: 'Archetype nominal weights define differential emphasis across tech hiring sectors.',
+    },
+    {
+      tableId: 'roasterParameters',
+      sourceKind: 'editorial',
+      lastReviewed: '2026-12-01',
+      citation: 'HireFlow methodology review 2026-12-01',
+      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), and score range.',
     },
   ],
 };

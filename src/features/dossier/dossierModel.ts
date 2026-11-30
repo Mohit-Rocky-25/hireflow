@@ -5,6 +5,7 @@ import { buildSkillStates, extractResumeParseSummary, classifySkillKind, normali
 import { validateReport, sanitizeReportPlaceholders } from '@/pages/demo/engine/reportValidator';
 import { generateEvidenceSafeRewrites, BulletRewrite } from '@/pages/demo/engine/bulletRewriteEngine';
 import { runAtsEngine } from '@/features/ats/engine';
+import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
 import { runMarketIntelligenceEngine, formatCompetencyName, generateImprovementPlan } from '@/pages/demo/talentLensEngine';
 import { findCompanyBySlug } from '@/pages/demo/talentLensData';
 
@@ -77,19 +78,28 @@ export interface AtsDimensionModel {
   applicable?: boolean;
   notApplicableReason?: string;
   flags?: string[];
+  subScores?: Array<{ id: string; label: string; score: number; weight: number; contribution: number }>;
 }
 
 export interface AtsDiagnosticsModel {
   subscores: {
-    mustHaveCoverage: number;
-    evidenceDepth: number;
-    impactMetrics: number;
-    projectsAndOss: number;
-    seniorityFit: number;
-    formatAndParse: number;
-    tierFit: number;
+    requirement_coverage?: number;
+    evidence_quality?: number;
+    project_readiness?: number;
+    parser_friendliness?: number;
+    experience_fit?: number;
+    mustHaveCoverage?: number;
+    evidenceDepth?: number;
+    impactMetrics?: number;
+    projectsAndOss?: number;
+    seniorityFit?: number;
+    formatAndParse?: number;
+    tierFit?: number;
   };
   dimensions?: AtsDimensionModel[];
+  scoreRange?: { low: number; high: number };
+  borderline?: boolean;
+  overqualified?: boolean;
   rawSubtotal?: number;
   totalBonuses?: number;
   totalDeductions?: number;
@@ -313,7 +323,7 @@ export interface DossierInputs {
   generatedAt?: IsoDate;
 }
 
-const DEFAULT_ATS_DIMENSIONS: ReadonlyArray<{ id: keyof AtsDiagnosticsModel['subscores']; label: string; nominalWeight: number }> = [
+const LEGACY_SEVEN_DIMENSIONS: ReadonlyArray<{ id: string; label: string; nominalWeight: number }> = [
   { id: 'mustHaveCoverage', label: 'Must-Have Skill Coverage', nominalWeight: 30 },
   { id: 'evidenceDepth', label: 'Evidence & Implementation Depth', nominalWeight: 20 },
   { id: 'impactMetrics', label: 'Quantified Impact & Numerical Metrics', nominalWeight: 15 },
@@ -348,26 +358,27 @@ export function resolveDossierDimensions(
         applicable,
         notApplicableReason: d.notApplicableReason,
         flags: d.flags,
+        subScores: d.subScores,
       };
     });
   }
 
-  const subs = ats?.subscores || {
-    mustHaveCoverage: 0,
-    evidenceDepth: 0,
-    impactMetrics: 0,
-    projectsAndOss: 0,
-    seniorityFit: 0,
-    formatAndParse: 0,
-    tierFit: 0,
-  };
+  const subs = (ats?.subscores || {}) as Record<string, number | undefined>;
+  const isLegacySubscores = subs.mustHaveCoverage !== undefined && subs.requirement_coverage === undefined;
+  const fallbackSpecs = isLegacySubscores
+    ? LEGACY_SEVEN_DIMENSIONS
+    : CANONICAL_SCORING_SPEC.pillars.map((p) => ({
+        id: p.id,
+        label: p.label,
+        nominalWeight: p.nominalWeights.experienced,
+      }));
 
-  return DEFAULT_ATS_DIMENSIONS.map((spec) => {
+  return fallbackSpecs.map((spec) => {
     const weightPct = activeWeights && typeof activeWeights[spec.id] === 'number'
       ? activeWeights[spec.id]
       : spec.nominalWeight;
     const effectiveWeight = weightPct / 100;
-    const contribution = Number((subs as any)[spec.id] ?? 0);
+    const contribution = Number(subs[spec.id] ?? 0);
     const rawScore = effectiveWeight > 0 ? Math.round((contribution / effectiveWeight) * 10) / 10 : 0;
     return {
       id: spec.id,
@@ -377,7 +388,7 @@ export function resolveDossierDimensions(
       effectiveWeight,
       contribution,
       applicable: weightPct > 0,
-      notApplicableReason: weightPct === 0 ? 'Dimension weight redistributed' : undefined,
+      notApplicableReason: weightPct === 0 ? 'Weight redistributed / not applicable' : undefined,
     };
   });
 }
@@ -420,7 +431,7 @@ export function executiveSummary(
   if (kind === 'talentlens') {
     out.push(`TalentLens Benchmark: Evaluated against ${m.target.company || 'target company'}'s bar (${m.target.tier || 'Enterprise'} tier) with multi-layer competency and market currency calibration.`);
   } else if (kind === 'ats_roast') {
-    out.push(`ATS Roaster Audit: Evaluated across 7 weighted dimensions, itemized penalty deductions, and formatting parse safety.`);
+    out.push(`ATS Roaster Audit: Evaluated across 5 weighted pillars, itemized penalty deductions, and formatting parse safety.`);
   }
   if (m.headline.guidance) {
     const rawConf = m.headline.confidence;
@@ -601,26 +612,12 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
   const effectiveSeniority = snapshot?.seniority || effectiveSeniorityMatch;
   const effectiveSubscores = snapshot?.scoring?.subscores || atsResult?.subscores;
   const effectivePenalties = snapshot?.scoring?.penalties ?? atsResult?.penalties ?? [];
-  const computedSubscores = {
-    mustHaveCoverage: effectiveSubscores?.mustHaveCoverage ?? 0,
-    evidenceDepth: effectiveSubscores?.evidenceDepth ?? 0,
-    impactMetrics: effectiveSubscores?.impactMetrics ?? 0,
-    projectsAndOss: effectiveSubscores?.projectsAndOss ?? 0,
-    seniorityFit: effectiveSubscores?.seniorityFit ?? 0,
-    formatAndParse: effectiveSubscores?.formatAndParse ?? 0,
-    tierFit: effectiveSubscores?.tierFit ?? 0,
-  };
+  const computedSubscores = effectiveSubscores ? { ...effectiveSubscores } : {};
   const activeWeightsFromLedger =
-    atsResult?.reportState?.scoreLedger?.lines?.length === 7
-      ? {
-          mustHaveCoverage: atsResult.reportState.scoreLedger.lines[0].max,
-          evidenceDepth: atsResult.reportState.scoreLedger.lines[1].max,
-          impactMetrics: atsResult.reportState.scoreLedger.lines[2].max,
-          projectsAndOss: atsResult.reportState.scoreLedger.lines[3].max,
-          seniorityFit: atsResult.reportState.scoreLedger.lines[4].max,
-          formatAndParse: atsResult.reportState.scoreLedger.lines[5].max,
-          tierFit: atsResult.reportState.scoreLedger.lines[6].max,
-        }
+    atsResult?.reportState?.scoreLedger?.lines?.length
+      ? Object.fromEntries(
+          atsResult.reportState.scoreLedger.lines.map((l: any) => [l.factor, l.max])
+        )
       : undefined;
   const resolvedActiveWeights = atsResult?.activeWeights || rawFindings.activeWeights || activeWeightsFromLedger;
   const resolvedDimensions = resolveDossierDimensions(
@@ -641,6 +638,9 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
   const atsDiagnostics: AtsDiagnosticsModel = {
     subscores: computedSubscores,
     dimensions: resolvedDimensions,
+    scoreRange: atsResult?.scoreRange || (snapshot?.scoring?.trace?.band ? { low: snapshot.scoring.trace.band.low, high: snapshot.scoring.trace.band.high } : undefined),
+    borderline: atsResult?.borderline ?? snapshot?.scoring?.trace?.borderline,
+    overqualified: atsResult?.overqualified ?? snapshot?.scoring?.trace?.overqualified,
     rawSubtotal,
     totalBonuses,
     totalDeductions,

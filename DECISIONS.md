@@ -48,4 +48,13 @@ This file records all architectural decisions, ambiguity resolutions, and depend
   4. Implemented stateMachineReady with initial 'pending' states, unified scoring, and underfill suggestions for short resumes.
 - **Rationale**: Guarantees Prime Directives P1–P7, with 21/21 regression tests passing and 128/128 total tests green across all 5 suites.
 
+## Decision D10: Canonical 5-Pillar Scoring Unification for ATS Resume Roaster (Spec 3.0.0 / Engine 5.0.0)
+- **Context**: Previously, TalentLens and MethodologyPage used the canonical 5-pillar engine (`CANONICAL_SCORING_SPEC`), whereas ATS Resume Roaster used a separate legacy v4 formula (`legacy/scorerV4.ts`), causing methodology divergence.
+- **Decision**:
+  1. **Adapter Over Swap (`pillarAdapter.ts`)**: Instead of replacing the Roaster's high-accuracy evidence layer with raw text tokenization, `pillarAdapter.ts` translates `skillMatcher`, `competencyMatcher` (including composite inference with `0.75` credit), `statementExtractor` negation/learning guards, `impactEval`, and `seniorityMatcher` into `ResolvedRoasterEvidence` consumed by `runScoringEngine`.
+  2. **Shadow Migration (`docs/score-migration-ats-v5.md`)**: Ran a 65-pair corpus comparison (`legacy-v4` vs `pillar-v5`, mean delta `+1.54`, 15 band changes, 0 unexplained >10-pt shifts) prior to cutover.
+  3. **Removal of `tierFit` and Legacy +5/+5 Redistribution**: Dropped the legacy `tierFit` dimension and ad-hoc weight redistribution so all tools share the exact 5 canonical pillars (`35/25/15/10/15`) and proportional N/A redistribution.
+  4. **D2 Profile Follows JD Gate**: Canonical `with_jd` profile is activated only when `hasJD && jobRequirementsCount > 0`; otherwise `no_jd` applies cleanly without penalizing missing JD skills.
+- **Rationale**: Single source of truth across MethodologyPage, TalentLens, and ATS Resume Roaster while preserving Roaster's superior evidence precision.
+
 

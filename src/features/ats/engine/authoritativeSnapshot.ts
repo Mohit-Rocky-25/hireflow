@@ -171,16 +171,8 @@ export interface AuthoritativeReportSnapshot {
     trace?: ScoreTrace;
     /** Phase 09 Impact evaluation trace explaining credited & excluded metrics */
     impactTrace?: ImpactEvidenceTraceItem[];
-    /** Backward-compatible legacy subscores map */
-    subscores: {
-      mustHaveCoverage: number;
-      evidenceDepth: number;
-      impactMetrics: number;
-      projectsAndOss: number;
-      seniorityFit: number;
-      formatAndParse: number;
-      tierFit: number;
-    };
+    /** Authoritative pillar/dimension subscores map */
+    subscores: import('./types').Subscores;
     /** Four presentation projections coexisting over original dimensions */
     presentationGroups: {
       competencyScore: number;
@@ -513,7 +505,7 @@ export function createAuthoritativeReportSnapshot(
   };
 
   const dimensions: AuthoritativeScoringDimension[] =
-    result.trace?.pillars && result.trace.pillars.length === 7
+    result.trace?.pillars && result.trace.pillars.length > 0
       ? result.trace.pillars.map((p) => ({
           id: p.id,
           label: p.label,
@@ -526,22 +518,30 @@ export function createAuthoritativeReportSnapshot(
           flags: p.flags,
         }))
       : [
-          buildFallbackDimension('mustHaveCoverage', 'Must-Have Skill Coverage', rawSubscores.mustHaveCoverage, 30),
-          buildFallbackDimension('evidenceDepth', 'Evidence & Implementation Depth', rawSubscores.evidenceDepth, 20),
-          buildFallbackDimension('impactMetrics', 'Quantified Impact & Numerical Metrics', rawSubscores.impactMetrics, 15),
-          buildFallbackDimension('projectsAndOss', 'Project Relevance & Open-Source Signals', rawSubscores.projectsAndOss, 10),
-          buildFallbackDimension('seniorityFit', 'Seniority Alignment & Experience Fit', rawSubscores.seniorityFit, 10, 'Seniority weight redistributed'),
-          buildFallbackDimension('formatAndParse', 'Format, Layout & Parsing Safety', rawSubscores.formatAndParse, 10),
-          buildFallbackDimension('tierFit', 'Target Company Tier Alignment', rawSubscores.tierFit, 5),
+          buildFallbackDimension('mustHaveCoverage', 'Must-Have Skill Coverage', rawSubscores.mustHaveCoverage ?? 0, 30),
+          buildFallbackDimension('evidenceDepth', 'Evidence & Implementation Depth', rawSubscores.evidenceDepth ?? 0, 20),
+          buildFallbackDimension('impactMetrics', 'Quantified Impact & Numerical Metrics', rawSubscores.impactMetrics ?? 0, 15),
+          buildFallbackDimension('projectsAndOss', 'Project Relevance & Open-Source Signals', rawSubscores.projectsAndOss ?? 0, 10),
+          buildFallbackDimension('seniorityFit', 'Seniority Alignment & Experience Fit', rawSubscores.seniorityFit ?? 0, 10, 'Seniority weight redistributed'),
+          buildFallbackDimension('formatAndParse', 'Format, Layout & Parsing Safety', rawSubscores.formatAndParse ?? 0, 10),
+          buildFallbackDimension('tierFit', 'Target Company Tier Alignment', rawSubscores.tierFit ?? 0, 5),
         ];
 
   // Presentation aggregate projections (coexisting over original dimensions)
-  const presentationGroups = {
-    competencyScore: rawSubscores.mustHaveCoverage + rawSubscores.evidenceDepth,
-    seniorityScore: rawSubscores.seniorityFit,
-    impactScore: rawSubscores.impactMetrics,
-    structuralScore: rawSubscores.formatAndParse + rawSubscores.projectsAndOss + rawSubscores.tierFit,
-  };
+  const isPillarV5 = rawSubscores.mustHaveCoverage === undefined;
+  const presentationGroups = isPillarV5
+    ? {
+        competencyScore: Math.round(((rawSubscores.requirement_coverage ?? 0) + (rawSubscores.evidence_quality ?? 0)) * 10) / 10,
+        seniorityScore: rawSubscores.experience_fit ?? 0,
+        impactScore: Math.round((rawSubscores.project_readiness ?? 0) * 10) / 10,
+        structuralScore: Math.round((rawSubscores.parser_friendliness ?? 0) * 10) / 10,
+      }
+    : {
+        competencyScore: (rawSubscores.mustHaveCoverage ?? 0) + (rawSubscores.evidenceDepth ?? 0),
+        seniorityScore: rawSubscores.seniorityFit ?? 0,
+        impactScore: rawSubscores.impactMetrics ?? 0,
+        structuralScore: (rawSubscores.formatAndParse ?? 0) + (rawSubscores.projectsAndOss ?? 0) + (rawSubscores.tierFit ?? 0),
+      };
 
   // Build authoritative requirements (Gate 1)
   const requirementMatches: AuthoritativeRequirementMatch[] = (result.requirementMatches || []).map((rm: RequirementMatchResult) => {

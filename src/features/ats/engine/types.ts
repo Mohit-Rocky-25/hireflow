@@ -205,13 +205,20 @@ export interface JdAnalysis {
 }
 
 export interface Subscores {
-  mustHaveCoverage: number; // 0-30
-  evidenceDepth: number;    // 0-20
-  impactMetrics: number;    // 0-15
-  projectsAndOss: number;   // 0-10
-  seniorityFit: number;     // 0-10
-  formatAndParse: number;   // 0-10
-  tierFit: number;          // 0-5
+  // Canonical 5-pillar weighted contributions (v5)
+  requirement_coverage?: number;
+  evidence_quality?: number;
+  project_readiness?: number;
+  parser_friendliness?: number;
+  experience_fit?: number;
+  // Legacy v4 subscore fields (optional; only populated by legacy_v4)
+  mustHaveCoverage?: number;
+  evidenceDepth?: number;
+  impactMetrics?: number;
+  projectsAndOss?: number;
+  seniorityFit?: number;
+  formatAndParse?: number;
+  tierFit?: number;
   niceToHaveCoverage?: number;
   titleAlignment?: number;
   educationAndCerts?: number;

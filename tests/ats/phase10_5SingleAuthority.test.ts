@@ -5,11 +5,10 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
-  runAtsEngine,
-  ATS_SEVEN_DIMENSION_SPEC_VERSION,
-  ATS_ENGINE_VERSION,
-  ATS_SEVEN_DIMENSION_FINGERPRINT,
-} from '../../src/features/ats/engine';
+   runAtsEngine as _runAtsEngineBase,
+       } from '../../src/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+import { ATS_SEVEN_DIMENSION_SPEC_VERSION, ATS_ENGINE_VERSION, ATS_SEVEN_DIMENSION_FINGERPRINT } from '../../src/features/ats/engine/legacy/scorerV4';
 import {
   analyzeCanonical,
   CANONICAL_CACHE,

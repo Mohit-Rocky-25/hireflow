@@ -280,7 +280,7 @@ describe('Stage 8: Client-Side Dossier Exporter', () => {
     expect(md).toContain('Recommended Proof-of-Work Project Drops');
     expect(md).toContain('TalentLens™ Competency Intelligence & Market Benchmark Report');
     expect(md).not.toContain('ATS Resume Roaster — 4-Layer In-Depth Evaluation');
-    expect(md).not.toContain('Layer 1: 7-Dimension Weighted Subscores');
+    expect(md).not.toContain('Layer 1: 5-Pillar Weighted Subscores');
 
     // 7. Verify all 5 formats execute cleanly via exportDossier
     const formats: Array<'pdf' | 'docx' | 'md' | 'json' | 'txt'> = ['pdf', 'docx', 'md', 'json', 'txt'];
@@ -424,7 +424,7 @@ describe('Stage 8: Client-Side Dossier Exporter', () => {
 
     const md = generateMarkdownDossier(atsModel);
     expect(md).toContain('ATS Resume Roaster — 4-Layer In-Depth Evaluation');
-    expect(md).toContain('Layer 1: 7-Dimension Weighted Subscores');
+    expect(md).toContain('Layer 1: 5-Pillar Weighted Subscores');
     expect(md).toContain('Layer 2: High-Impact Fix These First');
     expect(md).toContain('Layer 3: Complete Skills Inventory');
     expect(md).toContain('Layer 4: Formatting, Structural & Bullet Audit');

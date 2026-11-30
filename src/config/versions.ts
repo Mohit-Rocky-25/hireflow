@@ -6,7 +6,7 @@
 import { ATS_PILLAR_WEIGHTS, REQUIREMENT_WEIGHT_CLASSES, MATCH_CLASSIFICATION_MULTIPLIERS, EVIDENCE_LEVEL_MULTIPLIERS, VERB_STRENGTH_MODIFIERS } from './scoring';
 import { fnv1a64 } from '../lib/safeUtils';
 
-export const ENGINE_VERSION = '4.0.0';
+export const ENGINE_VERSION = '5.0.0';
 
 /**
  * Computes a deterministic hash fingerprint representing the exact state of all scoring configuration constants.

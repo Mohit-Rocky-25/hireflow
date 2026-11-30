@@ -452,8 +452,8 @@ export function assertReportConsistency(state: ReportState): { valid: boolean; e
     );
   }
 
-  const maxTotal = state.scoreLedger.lines.reduce((acc, line) => acc + line.max, 0);
-  if (maxTotal !== 100) {
+  const maxTotal = Math.round(state.scoreLedger.lines.reduce((acc, line) => acc + line.max, 0) * 10) / 10;
+  if (Math.abs(maxTotal - 100) > 0.15) {
     errors.push(`C7 Violation: Sum of factor max weights in ledger (${maxTotal}) does not equal 100.`);
   }
 
@@ -677,7 +677,23 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
     formatAndParse: 10,
     tierFit: 5,
   };
-  const ledgerLines: ReportScoreLedgerLine[] = [
+  const isPillarV5 = sub.mustHaveCoverage === undefined && (params.scoring.trace?.pillars?.length ?? 0) > 0;
+  const ledgerLines: ReportScoreLedgerLine[] = isPillarV5
+    ? (params.scoring.trace!.pillars || []).map((p: any) => {
+        const earned = Math.round((p.contribution ?? 0) * 10) / 10;
+        const max = p.applicable ? Math.round((p.effectiveWeight ?? 0) * 1000) / 10 : 0;
+        return {
+          factor: p.id,
+          factorLabel: p.label,
+          earned,
+          max,
+          formula: p.applicable
+            ? `raw(${p.rawScore}) * effectiveWeight(${((p.effectiveWeight ?? 0) * 100).toFixed(1)}%)`
+            : `Not Applicable (${p.notApplicableReason || 'excluded'})`,
+          inputs: { count: earned },
+        };
+      })
+    : [
     {
       factor: 'mustHaveCoverage',
       factorLabel: 'Core Competency Coverage',

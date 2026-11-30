@@ -10,7 +10,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import crypto from 'crypto';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { runAtsEngine } from '@/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,

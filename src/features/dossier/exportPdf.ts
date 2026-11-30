@@ -1247,10 +1247,10 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   // IF ATS ROAST: RENDER PURE 4-LAYER ATS DIAGNOSTICS & SCREENING AUDIT
   // =========================================================================
   else if (isAtsRoast) {
-    // Layer 1: 7-Dimension Weighted Subscores Breakdown Table
+    // Layer 1: 5-Pillar Weighted Subscores Breakdown Table
     drawSubsectionBanner(
       'Layer 1',
-      '7-Dimension Weighted Subscores & Penalty Deductions',
+      '5-Pillar Weighted Subscores & Penalty Deductions',
       'Mathematical benchmark breakdown across core engineering pillars',
       rgb(0.08, 0.3, 0.6)
     );
@@ -1917,7 +1917,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   // FALLBACK / COMPOSITE: IF NEITHER SPECIFIED, RENDER FULL DOSSIER
   // =========================================================================
   else {
-    drawSubsectionBanner(1, '7-Dimension Weighted Subscores & Penalty Deductions', undefined, rgb(0.08, 0.3, 0.6));
+    drawSubsectionBanner(1, '5-Pillar Weighted Subscores & Penalty Deductions', undefined, rgb(0.08, 0.3, 0.6));
     const ats = model.atsDiagnostics;
     const dims = resolveDossierDimensions(ats);
     for (const dim of dims) {

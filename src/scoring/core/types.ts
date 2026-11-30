@@ -89,6 +89,8 @@ export interface ScoreTrace {
   composite: number;                                    // Unrounded float (0-100)
   compositeDisplay: number;                             // Math.round(composite) (0-100)
   band: ScoreBand;
+  borderline?: boolean;
+  overqualified?: boolean;
   confidence: number;                                   // 0-1
   warnings: string[];
   advisories: string[];

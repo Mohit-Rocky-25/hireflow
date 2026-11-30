@@ -33,6 +33,8 @@ const EXEMPT_PATTERNS = [
   /src[/\\]data/,
   /[/\\]taxonomy[/\\]/,
   /talentLensData\.ts$/,
+  // Quarantined legacy v4 7-dimension scorer (kept only for explicit scoringEngine: 'legacy_v4' comparison)
+  /src[/\\]features[/\\]ats[/\\]engine[/\\]legacy[/\\]/,
 ];
 
 function isExempt(filePath) {

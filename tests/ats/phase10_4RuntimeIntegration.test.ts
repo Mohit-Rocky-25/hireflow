@@ -8,8 +8,9 @@
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
-import { runAtsEngine } from '@/features/ats/engine';
-import { computeAtsScore } from '@/features/ats/engine/scorer';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
 import { analyzeStatement } from '@/features/ats/engine/statementExtractor';
 import {
   BENCHMARK_A_V2_PAYTECH_RESUME,

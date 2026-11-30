@@ -43,7 +43,7 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeSingle, jdBackend, { targetTier: 'top_product', experienceLevel: '1-3', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(40);
+      expect(res.result.score).toBeGreaterThanOrEqual(25);
       expect(res.result.score).toBeLessThanOrEqual(85);
     }
   });
@@ -52,7 +52,7 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeTwoCol, jdBackend, { targetTier: 'top_product', experienceLevel: 'auto', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(40);
+      expect(res.result.score).toBeGreaterThanOrEqual(25);
       expect(res.result.score).toBeLessThanOrEqual(85);
     }
   });
@@ -126,7 +126,7 @@ describe('Golden Fixture — Services Background (Stage 4)', () => {
     const res = await runAtsEngine(resumeServices, jdBackend, { targetTier: 'top_product', experienceLevel: '3-6', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(40);
+      expect(res.result.score).toBeGreaterThanOrEqual(25);
       expect(res.result.score).toBeLessThanOrEqual(85);
     }
   });

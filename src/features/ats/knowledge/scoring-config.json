@@ -1,15 +1,6 @@
 {
   "_comment": "Heuristic knowledge base. Not real ATS vendor data. Review and extend.",
-  "rationale": "Editorial defaults, not learned from outcome data.",
-  "weights": {
-    "mustHaveCoverage": 30,
-    "evidenceDepth": 20,
-    "impactMetrics": 15,
-    "projectsAndOss": 10,
-    "seniorityFit": 10,
-    "formatAndParse": 10,
-    "tierFit": 5
-  },
+  "rationale": "Editorial defaults, not learned from outcome data. Pillar weights live in CANONICAL_SCORING_SPEC.",
   "penalties": {
     "keywordStuffingMax": -10,
     "noContactInfo": -5,
@@ -21,7 +12,7 @@
     "maxRecommended": 1200,
     "hardMinWords": 80
   },
-  "_capPolicyNote": "Dormant 64-pt cap removed from active ambiguity; existing 4.0.0-ats7d golden scores preserved. Bands aligned to atsConfig.ts (80/65/45).",
+  "_capPolicyNote": "Dormant 64-pt cap removed from active ambiguity; bands aligned to atsConfig.ts (80/65/45).",
   "bands": [
     {
       "id": "strong",

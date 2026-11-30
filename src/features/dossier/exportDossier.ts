@@ -232,7 +232,13 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`---`);
     lines.push(`## ATS Resume Roaster — 4-Layer In-Depth Evaluation`);
     lines.push(``);
-    lines.push(`### Layer 1: 7-Dimension Weighted Subscores`);
+    lines.push(`### Layer 1: 5-Pillar Weighted Subscores`);
+    if (ats.scoreRange) {
+      lines.push(`- **Score Range:** ${ats.scoreRange.low}–${ats.scoreRange.high}${ats.borderline ? ' (borderline)' : ''}`);
+    }
+    if (ats.overqualified) {
+      lines.push(`- **Tenure Advisory:** Overqualified (tenure exceeds requirement by 3+ years; no deduction)`);
+    }
     for (const dim of resolvedDimensions) {
       const maxPts = Math.round((dim.effectiveWeight ?? 0) * 100);
       const isApplicable = dim.applicable !== false && maxPts > 0;

@@ -208,6 +208,21 @@ export interface ArchetypeProfileDefinition {
   note: string;
 }
 
+export interface RoasterParameters {
+  inferenceCredit: number;               // 0.75
+  partialCreditCap: number;              // 0.5
+  overqualificationSurplusYears: number; // 3
+  scoreRange: {
+    baseByParseQuality: {
+      high: number;                      // 2
+      medium: number;                    // 4
+      poor: number;                      // 8
+    };
+    addPerTenPercentInferredOrAmbiguous: number; // 1
+    maxAdd: number;                      // 4
+  };
+}
+
 export interface ScoringSpec {
   specVersion: string;
   engineVersion: string;
@@ -228,6 +243,7 @@ export interface ScoringSpec {
   labelThresholds: LabelThresholds;
   confidenceThresholds: ConfidenceThresholds;
   experienceFitParameters: ExperienceFitParameters;
+  roasterParameters: RoasterParameters;
   taxonomyReference: TaxonomyReference;
   provenance: TableProvenance[];
 }

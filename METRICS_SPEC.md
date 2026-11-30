@@ -33,3 +33,20 @@ $$\text{FII} = 100\% - (\text{Invented Metrics Count} \times 50\% + \text{Unconf
 - **Bullets with Credited Impact Metrics (`metricsRatio`)**:
   $$\text{metricsRatio} = \frac{\text{Count}(\text{parsed bullets containing } \ge 1 \text{ metric with } \text{creditedInImpact} = \text{true})}{\max(1, \text{bulletsCount})}$$
   All UI tabs (`AuditTab`), `authoritativeSnapshot`, `dossierModel`, PDF (`exportPdf.ts`), DOCX (`exportDocx.ts`), and Markdown (`exportDossier.ts`) render these same computed values with aligned `"with credited impact metrics"` wording.
+
+---
+
+## 3. Canonical 5-Pillar Scoring Methodology (Spec 3.0.0 / Engine 5.0.0)
+Both **TalentLens** and **ATS Resume Roaster** (`runAtsEngine`) score resumes using the single canonical 5-pillar specification (`CANONICAL_SCORING_SPEC` v`3.0.0`, `ENGINE_VERSION` `5.0.0`) in `src/scoring/spec/canonicalSpec.ts`:
+
+1. **Role Requirements Alignment (`role_requirements`)** — Nominal weight **35%** (75% mandatory / 25% preferred).
+2. **Evidence Quality & Impact (`evidence_quality`)** — Nominal weight **25%** (10% achievement language, 35% quantified impact, 30% action verbs, 25% linked practical artifacts).
+3. **Experience & Seniority Fit (`experience_depth`)** — Nominal weight **15%** (tenure months vs JD requirement, level alignment, leadership/scope). Redistributes proportionally when JD states no tenure requirement (`requiredMonths === 0`).
+4. **Format & Parser Safety (`parser_friendliness`)** — Nominal weight **10%** (60% section structure, 40% length/density).
+5. **Role & Domain Alignment (`role_alignment`)** — Nominal weight **15%** (domain keyword density + role-signal alignment).
+
+### Roaster Evidence Adapter & Penalties
+- **Evidence Credit Tiers**: Direct / Verified (`1.0`), Composite Inferred (`roasterParameters.inferenceCredit = 0.75`), Partial / Skills-Only (`roasterParameters.partialCreditCap = 0.5`).
+- **Overqualification Flag**: Flagged (`overqualified = true`, non-punitive) when candidate tenure exceeds JD requirement by `>= 3` years (`roasterParameters.overqualificationSurplusYears`).
+- **D7 Deductions**: Up to `-5` for missing email/phone contact info and `-5` for extreme keyword stuffing (`> 3` keyword repetitions).
+- **Score Range & Borderline**: Uncertainty band `+/- 3` (narrow) or `+/- 4` (wide); scores within 3 points of a band boundary are marked `borderline = true`.

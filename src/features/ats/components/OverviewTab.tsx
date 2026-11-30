@@ -13,7 +13,7 @@ import {
   Info,
 } from 'lucide-react';
 import { AtsEngineResult } from '../engine/types';
-import scoringConfigData from '../knowledge/scoring-config.json';
+import { CANONICAL_SCORING_SPEC } from '../../../scoring/spec/canonicalSpec';
 import tiersData from '../knowledge/tiers.json';
 
 interface Props {
@@ -22,7 +22,6 @@ interface Props {
 
 export const OverviewTab: React.FC<Props> = ({ result }) => {
   const { subscores, penalties, bestFitTier } = result;
-  const weights = scoringConfigData.weights;
 
   // Normalized key for tiers lookup
   const tierKey = bestFitTier.toLowerCase().includes('startup')
@@ -54,16 +53,16 @@ export const OverviewTab: React.FC<Props> = ({ result }) => {
     description: string;
   }
 
-  const effectiveWeights = result.activeWeights;
+  const effectiveWeights = result.activeWeights as Record<string, number> | undefined;
 
   const categoryConfigs: CategoryConfigItem[] =
     result.trace?.pillars && result.trace.pillars.length > 0
       ? result.trace.pillars.map((pillar) => {
-          const maxPts = Math.round(pillar.effectiveWeight * 100);
+          const maxPts = Math.round(pillar.effectiveWeight * 1000) / 10;
           return {
             id: pillar.id,
             name: pillar.label,
-            score: pillar.contribution,
+            score: Math.round(pillar.contribution * 10) / 10,
             max: maxPts,
             applicable: pillar.applicable && maxPts > 0,
             notApplicableReason: pillar.notApplicableReason,
@@ -79,64 +78,17 @@ export const OverviewTab: React.FC<Props> = ({ result }) => {
           applicable: line.max > 0,
           description: descMap[line.factor] || line.formula,
         }))
-      : [
-          {
-            id: 'mustHaveCoverage',
-            name: 'Must-Have Coverage',
-            score: subscores.mustHaveCoverage,
-            max: effectiveWeights?.mustHaveCoverage ?? weights.mustHaveCoverage,
-            applicable: (effectiveWeights?.mustHaveCoverage ?? weights.mustHaveCoverage) > 0,
-            description: descMap.mustHaveCoverage,
-          },
-          {
-            id: 'evidenceDepth',
-            name: 'Evidence Depth & Context',
-            score: subscores.evidenceDepth,
-            max: effectiveWeights?.evidenceDepth ?? weights.evidenceDepth,
-            applicable: (effectiveWeights?.evidenceDepth ?? weights.evidenceDepth) > 0,
-            description: descMap.evidenceDepth,
-          },
-          {
-            id: 'impactMetrics',
-            name: 'Quantified Impact Metrics',
-            score: subscores.impactMetrics,
-            max: effectiveWeights?.impactMetrics ?? weights.impactMetrics,
-            applicable: (effectiveWeights?.impactMetrics ?? weights.impactMetrics) > 0,
-            description: descMap.impactMetrics,
-          },
-          {
-            id: 'projectsAndOss',
-            name: 'Projects & Engineering Artifacts',
-            score: subscores.projectsAndOss,
-            max: effectiveWeights?.projectsAndOss ?? weights.projectsAndOss,
-            applicable: (effectiveWeights?.projectsAndOss ?? weights.projectsAndOss) > 0,
-            description: descMap.projectsAndOss,
-          },
-          {
-            id: 'seniorityFit',
-            name: 'Seniority & Track Record',
-            score: subscores.seniorityFit,
-            max: effectiveWeights?.seniorityFit ?? weights.seniorityFit,
-            applicable: (effectiveWeights?.seniorityFit ?? weights.seniorityFit) > 0,
-            description: descMap.seniorityFit,
-          },
-          {
-            id: 'formatAndParse',
-            name: 'Format Safety & Parse Integrity',
-            score: subscores.formatAndParse,
-            max: effectiveWeights?.formatAndParse ?? weights.formatAndParse,
-            applicable: (effectiveWeights?.formatAndParse ?? weights.formatAndParse) > 0,
-            description: descMap.formatAndParse,
-          },
-          {
-            id: 'tierFit',
-            name: 'Tier Competency Fit',
-            score: subscores.tierFit,
-            max: effectiveWeights?.tierFit ?? weights.tierFit,
-            applicable: (effectiveWeights?.tierFit ?? weights.tierFit) > 0,
-            description: descMap.tierFit,
-          },
-        ];
+      : CANONICAL_SCORING_SPEC.pillars.map((p) => {
+          const maxPts = effectiveWeights?.[p.id] ?? p.nominalWeights.experienced;
+          return {
+            id: p.id,
+            name: p.label,
+            score: (subscores as Record<string, number | undefined>)[p.id] ?? 0,
+            max: maxPts,
+            applicable: maxPts > 0,
+            description: p.plainDescription,
+          };
+        });
 
   return (
     <div className="space-y-6">

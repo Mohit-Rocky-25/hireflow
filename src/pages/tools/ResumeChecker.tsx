@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
 import {
   ArrowLeft,
   ArrowRight,
@@ -162,34 +163,17 @@ export function buildFallbackAuditEntry(params: {
             weight: p.effectiveWeight,
           };
         })
-    : (() => {
-        const w = engineResult.activeWeights || {
-          mustHaveCoverage: 30,
-          evidenceDepth: 20,
-          impactMetrics: 15,
-          projectsAndOss: 10,
-          seniorityFit: 10,
-          formatAndParse: 10,
-          tierFit: 5,
+    : CANONICAL_SCORING_SPEC.pillars.map((p) => {
+        const wMap = (engineResult.activeWeights || {}) as Record<string, number>;
+        const weightPct = wMap[p.id] ?? p.nominalWeights.experienced;
+        const val = ((engineResult.subscores || {}) as Record<string, number | undefined>)[p.id] ?? 0;
+        return {
+          key: p.id,
+          label: p.label,
+          score: weightPct > 0 ? Math.round((val / weightPct) * 100) : 0,
+          weight: weightPct / 100,
         };
-        const dims = [
-          { key: 'must_have', label: 'Must-Have Coverage', val: engineResult.subscores?.mustHaveCoverage ?? 0, max: w.mustHaveCoverage ?? 30 },
-          { key: 'evidence', label: 'Evidence Quality', val: engineResult.subscores?.evidenceDepth ?? 0, max: w.evidenceDepth ?? 20 },
-          { key: 'impact', label: 'Impact Metrics', val: engineResult.subscores?.impactMetrics ?? 0, max: w.impactMetrics ?? 15 },
-          { key: 'relevance', label: 'Project Relevance', val: engineResult.subscores?.projectsAndOss ?? 0, max: w.projectsAndOss ?? 10 },
-          { key: 'seniority', label: 'Seniority Fit', val: engineResult.subscores?.seniorityFit ?? 0, max: w.seniorityFit ?? 10 },
-          { key: 'formatting', label: 'Formatting Safety', val: engineResult.subscores?.formatAndParse ?? 0, max: w.formatAndParse ?? 10 },
-          { key: 'tier_fit', label: 'Tier Fit', val: engineResult.subscores?.tierFit ?? 0, max: w.tierFit ?? 5 },
-        ];
-        return dims
-          .filter((d) => d.max > 0)
-          .map((d) => ({
-            key: d.key,
-            label: d.label,
-            score: Math.round((d.val / d.max) * 100),
-            weight: d.max / 100,
-          }));
-      })();
+      });
 
   return {
     schemaVersion: 1,

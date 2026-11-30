@@ -274,17 +274,17 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
     expect(s1.totalBonuses).toBe(0);
     expect(s1.score).toBe(Math.round(s1.rawSubtotal));
 
-    // 2. One penalty (-3 missing_education)
+    // 2. Missing section (D7: no -3 penalty; owned by parser_friendliness pillar)
     const noEduSections = fullSections.filter(s => s.type !== 'education');
     const s2 = computeAtsScore({ wordCount: 400, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: fullContact, sections: noEduSections, candidateYears: 4, requiredYears: 3, targetTier: 'top_product' });
-    expect(s2.totalDeductions).toBe(3);
-    expect(s2.preClampScore).toBe(Math.round((s2.rawSubtotal - 3) * 10) / 10);
+    expect(s2.totalDeductions).toBe(0);
+    expect(s2.preClampScore).toBe(Math.round(s2.rawSubtotal * 10) / 10);
     expect(s2.score).toBe(Math.round(s2.preClampScore));
 
-    // 3. Multiple penalties (-3 missing_education, -4 word_count_outlier, -5 no_contact_info = -12)
-    const s3 = computeAtsScore({ wordCount: 150, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: { ...fullContact, phone: null }, sections: noEduSections, candidateYears: 4, requiredYears: 3, targetTier: 'top_product' });
-    expect(s3.totalDeductions).toBe(12);
-    expect(s3.preClampScore).toBe(Math.round((s3.rawSubtotal - 12) * 10) / 10);
+    // 3. Contact penalty (-5 no_contact_info; word count & missing section are no-deduction advisories per D7)
+    const s3 = computeAtsScore({ wordCount: 150, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: { email: null, phone: null, linkedin: null, github: null, portfolio: null, name: 'Test' }, sections: noEduSections, candidateYears: 4, requiredYears: 3, targetTier: 'top_product' });
+    expect(s3.totalDeductions).toBe(5);
+    expect(s3.preClampScore).toBe(Math.round((s3.rawSubtotal - 5) * 10) / 10);
     expect(s3.score).toBe(Math.round(s3.preClampScore));
 
     // 4. Positive bonus
@@ -294,11 +294,11 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
     expect(s4.preClampScore).toBe(Math.round((s4.rawSubtotal + 3) * 10) / 10);
     expect(s4.score).toBe(Math.min(100, Math.round(s4.preClampScore)));
 
-    // 5. Combined bonuses and deductions (+6 bonus - 3 deduction = net +3)
-    const s5 = computeAtsScore({ wordCount: 400, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: fullContact, sections: noEduSections, candidateYears: 4, requiredYears: 3, targetTier: 'top_product', bonuses: [{ id: 'oss_bonus', label: 'Verified OSS', points: 6, reason: 'Maintainer' }] });
+    // 5. Combined bonuses and deductions (+6 bonus - 5 contact deduction = net +1)
+    const s5 = computeAtsScore({ wordCount: 400, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: { email: null, phone: null, linkedin: null, github: null, portfolio: null, name: 'Test' }, sections: noEduSections, candidateYears: 4, requiredYears: 3, targetTier: 'top_product', bonuses: [{ id: 'oss_bonus', label: 'Verified OSS', points: 6, reason: 'Maintainer' }] });
     expect(s5.totalBonuses).toBe(6);
-    expect(s5.totalDeductions).toBe(3);
-    expect(s5.preClampScore).toBe(Math.round((s5.rawSubtotal + 6 - 3) * 10) / 10);
+    expect(s5.totalDeductions).toBe(5);
+    expect(s5.preClampScore).toBe(Math.round((s5.rawSubtotal + 6 - 5) * 10) / 10);
     expect(s5.score).toBe(Math.max(0, Math.min(100, Math.round(s5.preClampScore))));
 
     // 6. Maximum score clamp (> 100 -> 100)
@@ -312,17 +312,26 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
     const weakSkills = [{ skillId: 'python', canonical: 'Python', category: 'language', required: 'must' as const, weight: 5, found: false, evidence: [], proficiency: 0, status: 'missing' as const }];
     const bareBullet = [{ rawText: 'Worked on backend tasks', wordCount: 4, hasStrongVerb: false, hasWeakPhrase: true, hasMetric: false, hasTechMention: false, score: 20, issues: [] }];
     const minimalExp = [{ company: 'Acme', title: 'Dev', dateRangeStr: '2023', bullets: bareBullet, charStart: 0, charEnd: 30 }];
-    const s7 = computeAtsScore({ wordCount: 100, skillResults: weakSkills, experience: minimalExp, projects: [], contactInfo: { ...fullContact, email: null, phone: null }, sections: [{ type: 'unknown', rawTitle: 'RAW', content: 'x', charStart: 0, charEnd: 10 }], candidateYears: 2, requiredYears: 10, targetTier: 'top_product' });
+    const stuffedSkillsSec = {
+      type: 'skills',
+      rawTitle: 'Skills',
+      content: Array.from({ length: 22 }, (_, i) => `Skill${i + 1}`).join(', '),
+      charStart: 31,
+      charEnd: 200,
+    };
+    const s7 = computeAtsScore({ wordCount: 100, skillResults: weakSkills, experience: minimalExp, projects: [], contactInfo: { ...fullContact, email: null, phone: null, linkedin: null }, sections: [stuffedSkillsSec], candidateYears: 1, requiredYears: 10, targetTier: 'top_product' });
     expect(s7.preClampScore).toBeLessThan(0);
     expect(s7.wasClamped).toBe(true);
     expect(s7.score).toBe(0);
     expect(s7.trace.composite).toBe(0);
 
-    // 8. Effective-weight redistribution (0 YOE / entry-level -> seniorityFit=0, evidenceDepth=25, projectsAndOss=15)
+    // 8. Effective-weight redistribution (0 YOE / entry-level -> experience_fit=0, requirement_coverage=40, evidence_quality=25, project_readiness=20, parser_friendliness=15)
     const s8 = computeAtsScore({ wordCount: 400, skillResults: verifiedSkills, experience: baseExp, projects: twoProjects, contactInfo: fullContact, sections: fullSections, candidateYears: 0.5, requiredYears: 0, targetTier: 'top_product' });
-    expect(s8.activeWeights.seniorityFit).toBe(0);
-    expect(s8.activeWeights.evidenceDepth).toBe(25);
-    expect(s8.activeWeights.projectsAndOss).toBe(15);
+    expect(s8.activeWeights.experience_fit).toBe(0);
+    expect(s8.activeWeights.requirement_coverage).toBe(40);
+    expect(s8.activeWeights.evidence_quality).toBe(25);
+    expect(s8.activeWeights.project_readiness).toBe(20);
+    expect(s8.activeWeights.parser_friendliness).toBe(15);
     const weightSum = Object.values(s8.activeWeights).reduce((acc, w) => acc + w, 0);
     expect(weightSum).toBe(100);
     expect(s8.score).toBe(Math.round(s8.rawSubtotal));

@@ -921,7 +921,7 @@ export function TailorIntelligencePanel({ session }: TailorIntelligencePanelProp
               onClick={handleReanalyze}
               className="w-full py-2 rounded-full border border-[#faff69]/70 text-[#faff69] hover:bg-[#faff69] hover:text-[#0a0a08] font-bold disabled:opacity-40 transition-colors"
             >
-              {actionBusy ? 'Scoring with 4.0.0-ats7d...' : 'Run Canonical ATS Re-Analysis'}
+              {actionBusy ? 'Scoring with canonical 5-pillar engine...' : 'Run Canonical ATS Re-Analysis'}
             </button>
             {session.reanalysisScore !== null && session.reanalysisIsDraftSnapshot && (
               <p className="text-[10px] text-amber-300 leading-relaxed">

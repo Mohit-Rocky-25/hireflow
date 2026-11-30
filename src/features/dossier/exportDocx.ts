@@ -277,7 +277,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     children.push(
       new Paragraph({
-        text: 'LAYER 1: 7-DIMENSION WEIGHTED SUBSCORES',
+        text: 'LAYER 1: 5-PILLAR WEIGHTED SUBSCORES',
         heading: HeadingLevel.HEADING_2,
       }),
       ...resolvedDimensions.map((dim) => {

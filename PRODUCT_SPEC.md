@@ -71,6 +71,7 @@ HireFlow Resume Tailor solves this by providing:
 
 ### Stage G — Validate & Export
 - Automated Quality & Truth Audit:
+  - Canonical 5-pillar scoring (`CANONICAL_SCORING_SPEC` `3.0.0`, `ENGINE_VERSION` `5.0.0`) shared across ATS Resume Roaster, TalentLens, and MethodologyPage.
   - Truth Gate status: 100% verified (0 unconfirmed claims).
   - Metric preservation check: All original numbers intact.
   - ATS parseability index.

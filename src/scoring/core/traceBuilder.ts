@@ -20,6 +20,7 @@ import { PILLAR_CALCULATORS, ResumeScoringInput } from './calculators';
 export interface ScoreEngineOptions {
   tool?: ToolId;
   spec?: ScoringSpec;
+  specFingerprint?: string;
 }
 
 /**
@@ -129,7 +130,7 @@ export function runScoringEngine(
   const tool = options.tool || 'roaster';
 
   const profile = selectProfile(context, spec);
-  const specFingerprint = computeSpecFingerprint(spec);
+  const specFingerprint = options.specFingerprint || computeSpecFingerprint(spec);
 
   const warnings: string[] = [];
   const advisories: string[] = [];

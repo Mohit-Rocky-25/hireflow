@@ -230,11 +230,18 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(analyzeJobDescription('Associate Software Engineer\n0-1 years\nRequirements:\n- Python').detectedLevel).toBe('entry');
     expect(analyzeJobDescription('Staff Software Engineer\nLevel: Mid\nExperience: 2-4 years\nRequirements:\n- Go').detectedLevel).toBe('mid');
 
-    // Benchmark B preservation
+    // Benchmark B preservation (legacy_v4 exact 88, v5 Strong band >= 80)
+    const benchBLegacy = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, { today: new Date(2024, 10, 24), scoringEngine: 'legacy_v4' });
+    expect(benchBLegacy.success).toBe(true);
+    if (benchBLegacy.success) {
+      expect(benchBLegacy.result.score).toBe(88);
+      expect(benchBLegacy.result.band).toBe('Strong');
+      expect(benchBLegacy.result.seniorityFit.requiredYears).toBe(3);
+    }
     const benchB = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, { today: new Date(2024, 10, 24) });
     expect(benchB.success).toBe(true);
     if (benchB.success) {
-      expect(benchB.result.score).toBe(88);
+      expect(benchB.result.score).toBeGreaterThanOrEqual(80);
       expect(benchB.result.band).toBe('Strong');
       expect(benchB.result.seniorityFit.requiredYears).toBe(3);
     }
@@ -248,15 +255,15 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(r03.success && r61.success).toBe(true);
     if (!r03.success || !r61.success) return;
 
-    // p03: 4.8y mid candidate vs 5y senior JD -> 3m shortfall (9.5/10), NOT 10/10
+    // p03: 4.8y mid candidate vs 5y senior JD -> 3m shortfall (0.95 * 15 = 14.3), NOT 15/15
     expect(r03.result.jobAnalysis?.detectedLevel).toBe('senior');
     expect(r03.result.seniorityMode?.detectedLevel).toBe('mid');
-    expect(r03.result.subscores.seniorityFit).toBe(9.5);
+    expect(r03.result.subscores.experience_fit).toBe(14.3);
 
-    // p61: 0y entry candidate vs 1y mid JD -> 12m shortfall (1/10), NOT 10/10
+    // p61: 0y entry candidate vs 1y mid JD -> 12m shortfall (0.1 * 15 = 1.5), NOT 15/15
     expect(r61.result.jobAnalysis?.detectedLevel).toBe('mid');
     expect(r61.result.seniorityMode?.detectedLevel).toBe('entry');
-    expect(r61.result.subscores.seniorityFit).toBe(1);
+    expect(r61.result.subscores.experience_fit).toBe(1.5);
   });
 
   it('STEP 2: split-evidence adjacent window infers Distributed Systems on shared head noun phrase and rejects 15+ hard negatives', () => {

@@ -174,18 +174,11 @@ describe('Case 01 Acceptance Remediation & End-to-End Verification', () => {
     expect(nices.some((s) => s.skillId === 'aws')).toBe(true);
     expect(nices.some((s) => s.skillId === 'ci_cd')).toBe(true);
 
-    // 9. Seven-Dimension Numerical Reconciliation (Section 11.2)
+    // 9. Canonical 5-Pillar Numerical Reconciliation
     const sub = result.subscores;
     const expectedRawSubtotal =
       Math.round(
-        (sub.mustHaveCoverage +
-          sub.evidenceDepth +
-          sub.impactMetrics +
-          sub.projectsAndOss +
-          sub.seniorityFit +
-          sub.formatAndParse +
-          sub.tierFit) *
-          10
+        Object.values(sub).reduce((sum: number, v) => sum + (Number(v) || 0), 0) * 10
       ) / 10;
     expect(result.trace?.rawSubtotal).toBe(expectedRawSubtotal);
     expect(result.trace?.composite).toBe(result.score);

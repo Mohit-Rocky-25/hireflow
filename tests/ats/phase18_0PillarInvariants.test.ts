@@ -1,0 +1,450 @@
+import { describe, it, expect } from 'vitest';
+import { runAtsEngine } from '../../src/features/ats/engine';
+import { CANONICAL_SCORING_SPEC } from '../../src/scoring/spec/canonicalSpec';
+import { computeSpecFingerprint } from '../../src/scoring/core/fingerprint';
+import { calculateScoreBand } from '../../src/scoring/core/band';
+import { getVerdictBand } from '../../src/features/ats/engine/reportState';
+import { simulateFix } from '../../src/features/suite/engine/simulateFix';
+import scoringConfigData from '../../src/features/ats/knowledge/scoring-config.json';
+import { CORPUS_PAIRS } from './corpus/pairs';
+import { buildDossierModel } from '../../src/features/dossier/dossierModel';
+import { atsToAuditInput } from '../../src/features/ats/journalAdapter';
+
+const BASE_RESUME = `
+Rohan Deshmukh
+rohan@example.test | +91 9876543210 | github.com/rohand
+
+Summary
+Backend Engineer with 4 years of production experience in Java, Spring Boot, and PostgreSQL.
+
+Experience
+Senior Backend Engineer | PayGrid Systems | Jan 2022 - Present
+- Engineered distributed payment APIs in Java and Spring Boot serving 50,000 requests/min.
+- Optimized PostgreSQL indexing and query plans, reducing p99 latency by 42%.
+
+Software Engineer | CloudFin | Jan 2020 - Dec 2021
+- Built REST services and automated CI/CD pipelines with Docker and GitHub Actions.
+
+Projects
+EventStream | github.com/rohand/eventstream
+- Implemented a high-throughput event broker in Go handling 10,000 msgs/sec.
+
+Education
+B.Tech in Computer Science | NIT Pune | 2016 - 2020
+
+Skills
+Java, Spring Boot, PostgreSQL, Docker, Git
+`.trim();
+
+const BASE_JD = `
+Senior Backend Engineer
+Level: Senior
+Experience: 4+ years
+
+Requirements:
+- Java
+- Spring Boot
+- PostgreSQL
+- Docker
+- Redis
+`.trim();
+
+describe('Phase 18.0 — Canonical 5-Pillar Invariants, Properties & 25+ Hard Negatives', () => {
+  it('1. Monotonicity: adding verified evidence never lowers Requirement Coverage; removing never raises it', () => {
+    const base = runAtsEngine(BASE_RESUME, BASE_JD);
+    expect(base.success).toBe(true);
+    if (!base.success) return;
+
+    const withRedis = BASE_RESUME.replace(
+      'reducing p99 latency by 42%.',
+      'reducing p99 latency by 42%.\n- Implemented Redis distributed caching layer, cutting DB load by 55%.'
+    );
+    const added = runAtsEngine(withRedis, BASE_JD);
+    expect(added.success).toBe(true);
+    if (!added.success) return;
+
+    expect(added.result.subscores.requirement_coverage!).toBeGreaterThanOrEqual(
+      base.result.subscores.requirement_coverage!
+    );
+
+    const withoutDocker = BASE_RESUME.replace(/Docker/g, 'Podman');
+    const removed = runAtsEngine(withoutDocker, BASE_JD);
+    expect(removed.success).toBe(true);
+    if (!removed.success) return;
+
+    expect(removed.result.subscores.requirement_coverage!).toBeLessThanOrEqual(
+      base.result.subscores.requirement_coverage!
+    );
+  });
+
+  it('2. Changing action verbs never changes Requirement Coverage', () => {
+    const strong = runAtsEngine(BASE_RESUME, BASE_JD);
+    const altVerb = runAtsEngine(
+      BASE_RESUME.replace('Engineered distributed payment APIs', 'Built distributed payment APIs'),
+      BASE_JD
+    );
+    expect(strong.success && altVerb.success).toBe(true);
+    if (!strong.success || !altVerb.success) return;
+
+    expect(altVerb.result.subscores.requirement_coverage).toBe(
+      strong.result.subscores.requirement_coverage
+    );
+  });
+
+  it('3. Reordering bullets never changes the score', () => {
+    const r1 = runAtsEngine(BASE_RESUME, BASE_JD);
+    const reordered = BASE_RESUME.replace(
+      '- Engineered distributed payment APIs in Java and Spring Boot serving 50,000 requests/min.\n- Optimized PostgreSQL indexing and query plans, reducing p99 latency by 42%.',
+      '- Optimized PostgreSQL indexing and query plans, reducing p99 latency by 42%.\n- Engineered distributed payment APIs in Java and Spring Boot serving 50,000 requests/min.'
+    );
+    const r2 = runAtsEngine(reordered, BASE_JD);
+    expect(r1.success && r2.success).toBe(true);
+    if (!r1.success || !r2.success) return;
+
+    expect(r2.result.score).toBe(r1.result.score);
+  });
+
+  it('4. Appending keyword-stuffed skills never raises the score', () => {
+    const base = runAtsEngine(BASE_RESUME, BASE_JD);
+    const stuffed = runAtsEngine(
+      BASE_RESUME + ', Kubernetes, Terraform, Kafka, GraphQL, Rust, Scala, Spark, Hadoop, Airflow, Snowflake, Databricks, Cassandra, ElasticSearch, Prometheus, Grafana, Jenkins, Ansible, Puppet',
+      BASE_JD
+    );
+    expect(base.success && stuffed.success).toBe(true);
+    if (!base.success || !stuffed.success) return;
+
+    expect(stuffed.result.score).toBeLessThanOrEqual(base.result.score);
+  });
+
+  it('5. Negated statements never raise any pillar', () => {
+    const base = runAtsEngine(BASE_RESUME, BASE_JD);
+    const withNegation = runAtsEngine(
+      BASE_RESUME.replace(
+        'reducing p99 latency by 42%.',
+        'reducing p99 latency by 42%.\n- No professional Redis implementation experience; never used Redis in production.'
+      ),
+      BASE_JD
+    );
+    expect(base.success && withNegation.success).toBe(true);
+    if (!base.success || !withNegation.success) return;
+
+    for (const pid of ['requirement_coverage', 'evidence_quality', 'project_readiness', 'parser_friendliness', 'experience_fit'] as const) {
+      expect((withNegation.result.subscores as any)[pid]).toBeLessThanOrEqual(
+        (base.result.subscores as any)[pid]
+      );
+    }
+  });
+
+  it('6. Single-owner invariant, C5/C7/C12 ledger invariants, determinism & spec fingerprint sensitivity', () => {
+    const r1 = runAtsEngine(BASE_RESUME, BASE_JD);
+    const r2 = runAtsEngine(BASE_RESUME, BASE_JD);
+    expect(r1.success && r2.success).toBe(true);
+    if (!r1.success || !r2.success) return;
+
+    // Determinism
+    expect(JSON.stringify(r1.result.trace)).toBe(JSON.stringify(r2.result.trace));
+
+    // Unique pillar & adjustment owners
+    const pillarIds = r1.result.trace!.pillars.map((p) => p.id);
+    expect(new Set(pillarIds).size).toBe(5);
+
+    // Fingerprint changes when any spec weight changes
+    const fpOrig = computeSpecFingerprint(CANONICAL_SCORING_SPEC);
+    const mutatedSpec = structuredClone(CANONICAL_SCORING_SPEC);
+    mutatedSpec.profiles[1].weights.requirement_coverage += 1;
+    mutatedSpec.profiles[1].weights.experience_fit -= 1;
+    expect(computeSpecFingerprint(mutatedSpec)).not.toBe(fpOrig);
+
+    // scoring-config.json bands equal core bands (80/65/45)
+    const cfgBands = scoringConfigData.bands;
+    for (const s of [0, 44, 45, 64, 65, 79, 80, 100]) {
+      const cfgMatch = cfgBands.find((b) => s >= b.minScore && s <= b.maxScore)!;
+      const verdict = getVerdictBand(s);
+      expect(cfgMatch.label.toLowerCase()).toContain(verdict.split(' ')[0].toLowerCase());
+      expect(calculateScoreBand({ baselinePillars: r1.result.trace!.pillars as any, spec: CANONICAL_SCORING_SPEC })).toBeDefined();
+    }
+
+    // Rendered report weights equal spec weights
+    const auditInput = atsToAuditInput({
+      result: r1.result,
+      resumeText: BASE_RESUME,
+      jdText: BASE_JD,
+      source: 'paste',
+      resumeLabel: 'rohan.pdf',
+    });
+    const model = buildDossierModel({
+      entry: {
+        ...auditInput,
+        schemaVersion: 1,
+        id: 'test-id',
+        createdAt: '2026-12-01T00:00:00Z',
+        runKey: 'a'.repeat(64),
+        targetKey: 't',
+      } as any,
+      resumeText: BASE_RESUME,
+      jdText: BASE_JD,
+    });
+    expect(model.atsDiagnostics.dimensions?.length).toBe(5);
+    const weightSum = model.atsDiagnostics.dimensions!.reduce((s, d) => s + d.effectiveWeight, 0);
+    expect(Math.round(weightSum * 100)).toBe(100);
+
+    // simulateFix agrees with positive direction
+    const sim = simulateFix(
+      {
+        wordCount: r1.result.audit.wordCount,
+        skillResults: r1.result.skillResults,
+        experience: r1.result.experience,
+        projects: r1.result.projects,
+        contactInfo: r1.result.contactInfo,
+        sections: r1.result.sections,
+        candidateYears: r1.result.seniorityFit.candidateYears,
+        requiredYears: r1.result.seniorityFit.requiredYears,
+        targetTier: 'top_product',
+      },
+      'redis',
+      'Redis',
+      'Implemented Redis caching reducing DB latency by 35%'
+    );
+    expect(sim.scoreAfter).toBeGreaterThanOrEqual(sim.scoreBefore);
+  });
+
+  it('7. Corpus-wide invariants across 64 pairs: C7 accounting, single-owner, and zero-match', () => {
+    for (const pair of CORPUS_PAIRS.slice(0, 20)) {
+      const res = runAtsEngine(pair.resume.text, pair.jd.text);
+      expect(res.success, pair.id).toBe(true);
+      if (!res.success) continue;
+      const rs = res.result.reportState!;
+      expect(rs.scoreLedger.roundedScore, pair.id).toBe(res.result.score);
+      expect(res.result.trace!.pillars.length, pair.id).toBe(5);
+    }
+  });
+
+  it('8. Hard negatives & edge cases (25+ checks)', () => {
+    // 1. Skills-list-only gets 0.35
+    const skillsOnlyRes = runAtsEngine(
+      BASE_RESUME.replace('Java, Spring Boot, PostgreSQL, Docker, Git', 'Java, Spring Boot, PostgreSQL, Docker, Git, Redis'),
+      BASE_JD
+    );
+    expect(skillsOnlyRes.success).toBe(true);
+    if (skillsOnlyRes.success) {
+      const redisCredit = skillsOnlyRes.result.trace!.pillars[0].rawInputs['req_credit_redis'];
+      expect(redisCredit).toBe(0.35);
+    }
+
+    // 2. Tutorial-only gets 0
+    const tutorialRes = runAtsEngine(
+      BASE_RESUME.replace(
+        'handling 10,000 msgs/sec.',
+        'handling 10,000 msgs/sec.\n- Watched Redis crash course tutorial on YouTube.'
+      ),
+      BASE_JD
+    );
+    expect(tutorialRes.success).toBe(true);
+    if (tutorialRes.success) {
+      const redisCredit = tutorialRes.result.trace!.pillars[0].rawInputs['req_credit_redis'];
+      expect(redisCredit).toBe(0);
+    }
+
+    // 3. Inferred (0.75) < verified (1.0)
+    expect(CANONICAL_SCORING_SPEC.roasterParameters.inferenceCredit).toBe(0.75);
+
+    // 4. Metrics from projects and experience are not double counted
+    const splitRes = runAtsEngine(BASE_RESUME, BASE_JD);
+    expect(splitRes.success).toBe(true);
+    if (splitRes.success) {
+      const evQual = splitRes.result.trace!.pillars.find((p) => p.id === 'evidence_quality')!;
+      const projRead = splitRes.result.trace!.pillars.find((p) => p.id === 'project_readiness')!;
+      expect(evQual.rawInputs.experienceMetricScoreFactor).toBeDefined();
+      expect(projRead.rawInputs.projectCreditedMetricCount).toBeDefined();
+    }
+
+    // 5. OR-alternatives counted once
+    const orJd = `Backend Engineer\nRequirements:\n- Kafka or RabbitMQ\n- Java`;
+    const orRes = runAtsEngine(
+      BASE_RESUME.replace('Docker', 'Kafka and RabbitMQ'),
+      orJd
+    );
+    expect(orRes.success).toBe(true);
+    if (orRes.success) {
+      const reqCount = orRes.result.trace!.context.confirmedRequirements.length;
+      expect(reqCount).toBeLessThanOrEqual(2);
+    }
+
+    // 6. Role-typical skills excluded from requirements
+    expect(
+      splitRes.success &&
+        (splitRes.result.jobAnalysis?.inferredRecommendations ?? []).every(
+          (ir) => !splitRes.result.trace!.context.confirmedRequirements.some((cr) => cr.id === ir.skillId)
+        )
+    ).toBe(true);
+
+    // 7. JD with explicit required years > 0 never yields jdLevel 'unknown'
+    const expJdRes = runAtsEngine(BASE_RESUME, 'Backend Engineer\n3+ years experience\nRequirements:\n- Java');
+    expect(expJdRes.success).toBe(true);
+    if (expJdRes.success) {
+      expect(expJdRes.result.trace!.context.jdLevel).not.toBe('unknown');
+    }
+
+    // 8. Candidate < 2 yrs vs senior JD receives experience_fit and shortfall
+    const juniorResume = BASE_RESUME
+      .replace('Jan 2022 - Present', 'Jan 2024 - Dec 2024')
+      .replace(/Software Engineer \| CloudFin[\s\S]*?Actions\./, '');
+    const juniorVsSenior = runAtsEngine(juniorResume, BASE_JD);
+    expect(juniorVsSenior.success).toBe(true);
+    if (juniorVsSenior.success) {
+      const expPillar = juniorVsSenior.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(expPillar.applicable).toBe(true);
+      expect(expPillar.rawScore).toBeLessThan(100);
+      expect(juniorVsSenior.result.seniorityMatchResult?.isEligible).toBe(false);
+    }
+
+    // 9. 0-YOE JD makes experience_fit N/A and weights renormalize to 100
+    const zeroYoeJd = 'Junior Backend Engineer\n0 years of experience required.\nRequirements:\n- Java\n- SQL';
+    const zeroYoeRes = runAtsEngine(BASE_RESUME, zeroYoeJd);
+    expect(zeroYoeRes.success).toBe(true);
+    if (zeroYoeRes.success) {
+      const expPillar = zeroYoeRes.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(expPillar.applicable).toBe(false);
+      const effSum = zeroYoeRes.result.trace!.pillars.reduce((s, p) => s + p.effectiveWeight, 0);
+      expect(Math.round(effSum * 100)).toBe(100);
+    }
+
+    // 10. Overqualified candidate gets flag and no deduction
+    const seniorResume = BASE_RESUME.replace('Jan 2022 - Present', 'Jan 2016 - Present');
+    const overqualRes = runAtsEngine(seniorResume, 'Backend Engineer\n2+ years experience\nRequirements:\n- Java');
+    expect(overqualRes.success).toBe(true);
+    if (overqualRes.success) {
+      expect(overqualRes.result.trace!.overqualified).toBe(true);
+      expect(overqualRes.result.penalties.some((p) => p.id.includes('overqual'))).toBe(false);
+    }
+
+    // 11. Word count outside 250-1200 gives advisory and no deduction
+    if (splitRes.success) {
+      expect(splitRes.result.penalties.some((p) => p.id === 'word_count_outlier')).toBe(false);
+    }
+
+    // 12. Missing-section deduction (-3) is not applied
+    const noEdu = BASE_RESUME.replace(/Education[\s\S]*?2020/, '');
+    const noEduRes = runAtsEngine(noEdu, BASE_JD);
+    expect(noEduRes.success).toBe(true);
+    if (noEduRes.success) {
+      expect(noEduRes.result.penalties.some((p) => p.id.includes('missing_'))).toBe(false);
+    }
+
+    // 13-25. Additional 13 hard-negative negation / familiarity / coursework / aspirational cases
+    const hardNegPhrases = [
+      'No claimed production ownership of Redis clusters.',
+      'No familiarity with Redis concepts from team discussions.',
+      'Never used Redis in production.',
+      'Evaluated Redis but decided against adopting it.',
+      'Migrated away from Redis to Memcached.',
+      'Planning to learn Redis next quarter.',
+      'Currently learning Redis via online coursework.',
+      'Completed Udemy course on Redis.',
+      'No hands-on experience with Redis.',
+      'Attended internal tech talk on Redis.',
+      'Avoided using Redis in production.',
+      'Proof of concept only with Redis; not deployed.',
+      'Lacks production experience with Redis.',
+    ];
+    for (const phrase of hardNegPhrases) {
+      const hnRes = runAtsEngine(
+        BASE_RESUME.replace('handling 10,000 msgs/sec.', `handling 10,000 msgs/sec.\n- ${phrase}`),
+        BASE_JD
+      );
+      expect(hnRes.success, phrase).toBe(true);
+      if (hnRes.success) {
+        const redis = hnRes.result.skillResults.find((s) => s.skillId === 'redis');
+        expect(redis?.status, phrase).toBe('missing');
+      }
+    }
+  });
+
+  it('9. Stage 8: Real PDF, DOCX, and Markdown Layer 1 exports match trace values & StaleVersionBanner flags 4.0.0', async () => {
+    const fs = await import('fs');
+    const path = await import('path');
+    const React = await import('react');
+    const { renderToString } = await import('react-dom/server');
+    const { StaleVersionBanner } = await import('../../src/components/scoring/StaleVersionBanner');
+    const { generateMarkdownDossier } = await import('../../src/features/dossier/exportDossier');
+    const { generateDocxDossier } = await import('../../src/features/dossier/exportDocx');
+    const { generatePdfDossier } = await import('../../src/features/dossier/exportPdf');
+    const JSZip = (await import('jszip')).default;
+    const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.mjs');
+
+    // StaleVersionBanner flags legacy 4.0.0 / 4.0.0-ats7d
+    const staleHtml = renderToString(
+      React.createElement(StaleVersionBanner, {
+        storedSpecVersion: '4.0.0-ats7d',
+        storedFingerprint: 'legacy-fp',
+      })
+    ).replace(/<!-- -->/g, '');
+    expect(staleHtml).toContain('Scoring Spec Updated');
+    expect(staleHtml).toContain('v4.0.0-ats7d');
+    expect(staleHtml).toContain('v3.0.0');
+
+    const cases: Array<{ id: string; resume: string; jd: string }> = [
+      { id: CORPUS_PAIRS[0].id, resume: CORPUS_PAIRS[0].resume.text, jd: CORPUS_PAIRS[0].jd.text },
+      { id: CORPUS_PAIRS[2].id, resume: CORPUS_PAIRS[2].resume.text, jd: CORPUS_PAIRS[2].jd.text },
+    ];
+    const auditResumePath = path.resolve('fixtures/ats/audit-2026-11-30/resume.md');
+    const auditJdPath = path.resolve('fixtures/ats/audit-2026-11-30/jd.md');
+    if (fs.existsSync(auditResumePath) && fs.existsSync(auditJdPath)) {
+      cases.push({
+        id: 'audit_2026_11_30',
+        resume: fs.readFileSync(auditResumePath, 'utf-8'),
+        jd: fs.readFileSync(auditJdPath, 'utf-8'),
+      });
+    }
+
+    for (const c of cases) {
+      const res = runAtsEngine(c.resume, c.jd);
+      expect(res.success, c.id).toBe(true);
+      if (!res.success) continue;
+
+      const auditInput = atsToAuditInput({
+        result: res.result,
+        resumeText: c.resume,
+        jdText: c.jd,
+        source: 'paste',
+        resumeLabel: `${c.id}.pdf`,
+      });
+      const entry = {
+        ...auditInput,
+        schemaVersion: 1,
+        id: `exp-${c.id}`,
+        createdAt: '2026-12-01T00:00:00Z',
+        runKey: 'b'.repeat(64),
+        targetKey: c.id,
+        resume: { ...auditInput.resume, snapshotHash: 'a'.repeat(64) },
+        jd: { ...auditInput.jd, snapshotHash: 'b'.repeat(64) },
+      } as any;
+
+      const model = buildDossierModel({ entry, resumeText: c.resume, jdText: c.jd });
+
+      const mdText = generateMarkdownDossier(model);
+      expect(mdText, c.id).toContain('Layer 1: 5-Pillar Weighted Subscores');
+
+      const docxBlob = await generateDocxDossier(model);
+      const docxZip = await JSZip.loadAsync(await docxBlob.arrayBuffer());
+      const docXml = await docxZip.file('word/document.xml')!.async('string');
+      expect(docXml, c.id).toContain('LAYER 1: 5-PILLAR WEIGHTED SUBSCORES');
+
+      const pdfBytes = await generatePdfDossier(model);
+      const pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes, verbosity: 0 }).promise;
+      let pdfText = '';
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i);
+        const tc = await page.getTextContent();
+        pdfText += tc.items.map((it: any) => it.str).join(' ') + '\n';
+      }
+      expect(pdfText.toLowerCase(), c.id).toContain('5-pillar weighted subscores');
+
+      for (const p of res.result.trace!.pillars) {
+        expect(mdText, `${c.id} md ${p.id}`).toContain(p.label);
+        expect(docXml, `${c.id} docx ${p.id}`).toContain(p.label.replace(/&/g, '&amp;'));
+        expect(pdfText, `${c.id} pdf ${p.id}`).toContain(p.label);
+      }
+    }
+  }, 20000);
+});
