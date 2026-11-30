@@ -8,8 +8,33 @@ import { BulletAnalysis } from './types';
 import { extractMetricsFromText, MetricExtractionContext } from './metricExtractor';
 import { detectStatementPolarity } from './statementExtractor';
 
-const STRONG_VERBS = new Set((actionVerbsData.strongVerbs as string[]).map(v => v.toLowerCase()));
+const STRONG_VERBS = new Set([
+  ...(actionVerbsData.strongVerbs as string[]).map(v => v.toLowerCase()),
+  'achieved',
+  'build',
+  'created',
+  'implement',
+  'managed',
+  'trained',
+  'write',
+  'wrote',
+]);
 const WEAK_PHRASES = (actionVerbsData.weakPhrases as string[]).map(p => p.toLowerCase());
+const WEAK_PHRASE_REGEXES = WEAK_PHRASES.map(
+  (p) => ({ phrase: p, regex: new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i') })
+);
+
+/**
+ * Weak-bullet predicate based strictly on bullet wording (passive/duty phrase,
+ * cliché verb, or missing strong leading action verb) — never on quantification.
+ */
+export function isWeakBulletWording(b: {
+  hasStrongVerb?: boolean;
+  hasWeakPhrase?: boolean;
+  hasClichéVerb?: boolean;
+}): boolean {
+  return Boolean(b.hasWeakPhrase || b.hasClichéVerb || !b.hasStrongVerb);
+}
 
 export function analyzeBullet(rawText: string, context?: MetricExtractionContext): BulletAnalysis {
   const trimmed = rawText.replace(/^(?:[*\-•▪●]+\s*|\d+[.)]\s+)+/, '').trim();
@@ -49,11 +74,11 @@ export function analyzeBullet(rawText: string, context?: MetricExtractionContext
     }
   }
 
-  // 2. Weak phrase check
+  // 2. Weak phrase check (word-boundary matched so substrings like "unsupported" never false-fire)
   let hasWeakPhrase = false;
   let weakPhraseMatched: string | undefined = undefined;
-  for (const phrase of WEAK_PHRASES) {
-    if (lowerText.includes(phrase)) {
+  for (const { phrase, regex } of WEAK_PHRASE_REGEXES) {
+    if (regex.test(lowerText)) {
       hasWeakPhrase = true;
       weakPhraseMatched = phrase;
       issues.push(`Contains passive or duty-oriented phrasing: "${phrase}"`);
@@ -176,7 +201,13 @@ export function analyzeBullet(rawText: string, context?: MetricExtractionContext
   if (wordCount > 35) deduction += 10;
   else if (wordCount > 28) deduction += 5;
 
-  const score = Math.max(0, Math.min(100, rawScore - deduction));
+  const isWordingWeak = isWeakBulletWording({
+    hasStrongVerb: Boolean(hasStrongVerb || strongVerbMatched),
+    hasWeakPhrase,
+    hasClichéVerb,
+  });
+  const uncappedScore = Math.max(0, Math.min(100, rawScore - deduction));
+  const score = isWordingWeak ? Math.min(uncappedScore, 55) : uncappedScore;
 
   return {
     rawText: trimmed,

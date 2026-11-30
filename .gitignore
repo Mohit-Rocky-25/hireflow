@@ -76,3 +76,8 @@ HANDOFF_*.txt
 .worktree*
 final_prompt*.txt
 docs/level_normalization_impact.csv
+
+# ATS accuracy general harness & ledger
+.agent-progress.md
+scripts/_corpus_run.ts
+scripts/_corpus_diff.ts

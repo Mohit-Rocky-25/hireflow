@@ -293,13 +293,17 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`### Layer 3: Complete Skills Inventory (Must-Have vs Nice-to-Have)`);
       if (ats.skillDivision) {
         const sd = ats.skillDivision;
-        lines.push(`- **Skill Division**: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`);
+        lines.push(`- **Skill Division**: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.inferred ?? 0} Inferred | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`);
       }
       lines.push(`| Skill / Requirement | Category | Importance | Status | Extracted Citation |`);
       lines.push(`| :--- | :--- | :--- | :--- | :--- |`);
       for (const sk of ats.skillsInventory) {
         const quote = Array.isArray(sk.evidenceQuotes) && sk.evidenceQuotes[0] ? `"${escapeMarkdownCell(sk.evidenceQuotes[0])}"` : 'None';
         lines.push(`| ${escapeMarkdownCell(sk.canonical)} | ${escapeMarkdownCell(sk.category)} | ${escapeMarkdownCell(String(sk.required || 'must').toUpperCase())} | ${escapeMarkdownCell(String(sk.status || 'verified').toUpperCase())} | ${quote} |`);
+      }
+      if (ats.roleTypicalSkills && ats.roleTypicalSkills.length > 0) {
+        lines.push(``);
+        lines.push(`- **Role-typical, not stated in this JD** (excluded from Target JD skills): ${ats.roleTypicalSkills.map((r) => r.canonical).join(', ')}`);
       }
       lines.push(``);
     }
@@ -319,10 +323,11 @@ export function generateMarkdownDossier(model: DossierModel): string {
 
     lines.push(`### Layer 4: Formatting, Structural & Bullet Audit`);
     lines.push(`- **Word Count**: ${fmt.wordCount ?? 0} words (Parse Health: ${fmt.parseQuality || 'Unknown'})`);
+    lines.push(`- **Total Bullets**: ${fmt.bulletsCount ?? 0} total bullets`);
     lines.push(`- **Sections Found**: ${sectionsFoundStr}`);
     lines.push(`- **Missing Standard Sections**: ${missingSectionsStr}`);
     lines.push(`- **Weak Bullets**: ${fmt.weakBulletsCount ?? 0} weak bullets detected`);
-    lines.push(`- **Metrics Ratio**: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets include quantified numbers`);
+    lines.push(`- **Credited Impact Metrics**: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets have credited impact metrics`);
     if (fmt.contactInfo) {
       lines.push(`- **Contact Channels**: Email ${fmt.contactInfo.email || 'Missing'} | Phone ${fmt.contactInfo.phone || 'Missing'} | LinkedIn ${fmt.contactInfo.linkedin || 'Missing'} | GitHub ${fmt.contactInfo.github || 'Missing'}`);
     }

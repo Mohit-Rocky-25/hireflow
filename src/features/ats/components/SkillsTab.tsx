@@ -114,11 +114,17 @@ function formatMetaToken(value?: string): string | null {
 
 interface Props {
   skills: SkillResult[];
+  inferredRecommendations?: Array<{
+    skillId: string;
+    canonical: string;
+    sourceRole: string;
+    reason: string;
+  }>;
 }
 
 type FilterType = 'all' | 'missing' | 'must' | 'weak';
 
-export const SkillsTab: React.FC<Props> = ({ skills }) => {
+export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) => {
   const [filter, setFilter] = useState<FilterType>('all');
   const [expandedSkillId, setExpandedSkillId] = useState<string | null>(null);
 
@@ -509,6 +515,29 @@ export const SkillsTab: React.FC<Props> = ({ skills }) => {
           </table>
         </div>
       </div>
+
+      {/* Role-typical competencies (explicitly separated from Target JD skills) */}
+      {inferredRecommendations && inferredRecommendations.length > 0 && (
+        <div className="bg-near-black rounded-lg p-5 border border-charcoal shadow-level-1 space-y-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs font-bold text-silver uppercase tracking-[1.4px]">
+              Role-typical, not stated in this JD ({inferredRecommendations.length})
+            </h4>
+            <span className="text-[11px] text-silver">Excluded from Target JD must-have coverage</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {inferredRecommendations.map((rec) => (
+              <span
+                key={rec.skillId}
+                title={rec.reason}
+                className="px-2.5 py-1 rounded text-xs bg-black text-silver border border-charcoal"
+              >
+                {rec.canonical} ({rec.sourceRole})
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

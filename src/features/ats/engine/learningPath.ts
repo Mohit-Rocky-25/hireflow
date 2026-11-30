@@ -6,6 +6,7 @@
 import prerequisitesData from '../knowledge/prerequisites.json';
 import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
+import { isWeakBulletWording } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
 import {
   SkillResult,
@@ -248,10 +249,10 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
     item.stageOrder = idx + 1;
   });
 
-  // 4. Generate Resume Rewrites only for underperforming bullets (score < 60)
+  // 4. Generate Resume Rewrites only for wording-weak bullets
   const realBullets = (params.bullets || []).filter((b) => b.rawText && b.rawText.trim().length > 15);
   realBullets.sort((a, b) => a.score - b.score);
-  const underperformingBullets = realBullets.filter((b) => b.score < 60);
+  const underperformingBullets = realBullets.filter((b) => isWeakBulletWording(b));
 
   const rewrites: WeakBulletRewrite[] = underperformingBullets.map((bullet) => {
     const verb = selectStrongVerb(bullet.rawText);

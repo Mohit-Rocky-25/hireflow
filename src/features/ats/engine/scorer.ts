@@ -20,6 +20,7 @@ import { getVerdictBand } from './reportState';
 import { computeSpecFingerprint } from '../../../scoring/core/fingerprint';
 import type { ScoreTrace, PillarTraceItem, ScoreAdjustment } from '../../../scoring/core/types';
 import { evaluateResumeImpact, ImpactBulletInput } from './metricExtractor';
+import { isWeakBulletWording } from './bulletAnalyzer';
 import { isTrainingRole } from './trainingRoleUtils';
 import { inferStatementEnvironmentMaturity } from './statementExtractor';
 
@@ -661,11 +662,11 @@ export function computeAtsScore(input: ScorerInput) {
     });
   }
 
-  const weakBullets = allBullets.filter(b => b.rawText && b.rawText.trim().length > 15 && b.score < 60);
+  const weakBullets = allBullets.filter(b => b.rawText && b.rawText.trim().length > 15 && isWeakBulletWording(b));
   if (weakBullets.length > 0 && fixFirst.length < 3) {
     fixFirst.push({
       title: 'Strengthen Impact & Action Verbs in Bullets',
-      reason: `${weakBullets.length} bullet point(s) lack measurable outcomes or strong action verbs.`,
+      reason: `${weakBullets.length} bullet point(s) contain weak/passive phrasing or lack strong action verbs.`,
       expectedScoreGain: 0,
       type: 'weak_bullet',
     });

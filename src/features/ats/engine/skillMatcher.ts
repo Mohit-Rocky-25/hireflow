@@ -1050,6 +1050,12 @@ export function matchRequiredSkills(
       }
 
       if (match.status === 'SATISFIED' || match.status === 'PARTIALLY_SATISFIED') {
+        if (match.matchMethod === 'INFERRED') {
+          result.found = true;
+          result.status = 'inferred';
+          result.proficiency = 3;
+          result.evidenceScore = Math.max(result.evidenceScore || 0, 3);
+        }
         const isOrRequirement = Boolean(
           req.orGroupId ||
             (req.orAlternatives && req.orAlternatives.length > 0) ||
@@ -1184,8 +1190,8 @@ export function matchRequiredSkills(
           // PARTIALLY_SATISFIED
           if (result.evidence.length > 0) {
             result.found = true;
-            result.status = 'weak';
-            result.proficiency = Math.min(result.proficiency || 1, 2);
+            result.status = match.matchMethod === 'INFERRED' ? 'inferred' : 'weak';
+            result.proficiency = match.matchMethod === 'INFERRED' ? 3 : Math.min(result.proficiency || 1, 2);
             result.evidenceScore = Math.min(result.evidenceScore || 0.6, 0.65);
           } else {
             result.found = false;
@@ -1222,7 +1228,10 @@ export function matchRequiredSkills(
         result.claimSupport = 'CONTRADICTED';
         result.validatedCitations = [];
       } else if (match.status === 'NOT_DEMONSTRATED') {
-        if (!result.found || result.evidence.length === 0) {
+        const isLearningOrAspirational =
+          match.matchMethod === 'SEMANTIC' &&
+          /learning|aspirational/i.test(match.explanation || '');
+        if (!result.found || result.evidence.length === 0 || isLearningOrAspirational) {
           result.found = false;
           result.status = 'missing';
           result.proficiency = 0;

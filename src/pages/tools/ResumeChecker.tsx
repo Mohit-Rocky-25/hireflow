@@ -1008,7 +1008,7 @@ export function ResumeChecker() {
                   {/* Tab Content Panes */}
                   <div className="min-h-[450px]">
                     {activeTab === 'overview' && <OverviewTab result={engineResult} />}
-                    {activeTab === 'skills' && <SkillsTab skills={engineResult.skillResults} />}
+                    {activeTab === 'skills' && <SkillsTab skills={engineResult.skillResults} inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations} />}
                     {activeTab === 'audit' && <AuditTab result={engineResult} />}
                     {activeTab === 'learning_path' && <LearningPathTab result={engineResult} />}
                   </div>

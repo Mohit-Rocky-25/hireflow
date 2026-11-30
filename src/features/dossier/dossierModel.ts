@@ -167,7 +167,7 @@ export interface AtsDiagnosticsModel {
     canonical: string;
     category: string;
     required: 'must' | 'nice';
-    status: 'verified' | 'weak' | 'missing';
+    status: 'verified' | 'weak' | 'missing' | 'inferred';
     engineStatus?: string;
     matchMethod?: string | null;
     proficiency: number;
@@ -194,6 +194,7 @@ export interface AtsDiagnosticsModel {
     };
     sectionsFound: string[];
     missingStandardSections: string[];
+    bulletsCount?: number;
     weakBulletsCount: number;
     metricsRatio: number;
     stuffedSkills: string[];
@@ -202,6 +203,7 @@ export interface AtsDiagnosticsModel {
   skillDivision?: {
     total: number;
     verified: number;
+    inferred?: number;
     weak: number;
     missing: number;
     mustHave: number;
@@ -217,6 +219,13 @@ export interface AtsDiagnosticsModel {
     contractMonths: number;
     projectMonths: number;
   };
+  roleTypicalSkills?: Array<{
+    skillId: string;
+    canonical: string;
+    category: string;
+    sourceRole: string;
+    reason: string;
+  }>;
 }
 
 export interface TalentLensIntelModel {
@@ -763,11 +772,19 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
       },
       sectionsFound: snapshot?.audit?.sectionsFound ?? atsResult?.audit?.sectionsFound ?? [],
       missingStandardSections: snapshot?.audit?.missingStandardSections ?? atsResult?.audit?.missingStandardSections ?? [],
+      bulletsCount: snapshot?.audit?.bulletsCount ?? atsResult?.audit?.bulletsCount ?? 0,
       weakBulletsCount: snapshot?.audit?.weakBulletsCount ?? atsResult?.audit?.weakBulletsCount ?? 0,
       metricsRatio: snapshot?.audit?.metricsRatio ?? atsResult?.audit?.metricsRatio ?? 0,
       stuffedSkills: snapshot?.audit?.stuffedSkills ?? atsResult?.audit?.stuffedSkills ?? [],
     },
     atsLearningPath: atsResult?.learningPath || rawFindings.learningPath || undefined,
+    roleTypicalSkills: (atsResult?.jobAnalysis?.inferredRecommendations || rawFindings.jobAnalysis?.inferredRecommendations || []).map((r: any) => ({
+      skillId: r.skillId,
+      canonical: r.canonical,
+      category: r.category || 'Engineering',
+      sourceRole: r.sourceRole || 'Role Archetype',
+      reason: r.reason || 'Role-typical competency not stated in this JD.',
+    })),
     tenureSummary: {
       professionalMonths: effectiveSeniorityMatch?.tenureBreakdown?.totalProfessionalMonths ?? effectiveSeniority?.demonstratedMonths ?? 0,
       internshipMonths: effectiveSeniorityMatch?.tenureBreakdown?.internshipMonths ?? effectiveSeniority?.internshipMonths ?? 0,
@@ -783,6 +800,7 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     atsDiagnostics.skillDivision = {
       total: inv.length,
       verified: inv.filter((s) => s.status === 'verified').length,
+      inferred: inv.filter((s) => s.status === 'inferred').length,
       weak: inv.filter((s) => s.status === 'weak').length,
       missing: inv.filter((s) => s.status === 'missing').length,
       mustHave: inv.filter((s) => s.required === 'must').length,
