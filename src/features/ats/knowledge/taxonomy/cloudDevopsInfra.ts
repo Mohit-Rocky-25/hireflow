@@ -251,7 +251,17 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'application_deployment',
     canonical: 'Application Deployment',
     category: 'cloud_devops',
-    aliases: ['Application Deployment', 'App Deployment', 'Service Deployment', 'Production Deployment'],
+    aliases: [
+      'Application Deployment',
+      'App Deployment',
+      'Service Deployment',
+      'Production Deployment',
+      'Deployed',
+      'Deployment',
+      'Render',
+      'Demonstration Deployment',
+      'Public Deployment',
+    ],
     weight: 4,
   },
   {

@@ -1358,7 +1358,10 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         ? ` (${ats.seniorityMode.demonstratedMonths}m touched, ${ats.seniorityMode.completedMonths}m completed vs ${ats.seniorityMode.requiredMonths ?? (ats.seniorityMode.requiredYears * 12)}m required${ats.seniorityMode.shortfallMonths ? `, shortfall: ${ats.seniorityMode.shortfallMonths}m` : ''})`
         : '';
 
-      const fitText = `Demonstrated: ${ats.seniorityMode.candidateYears} yrs vs Required: ${ats.seniorityMode.requiredYears} yrs${monthDetail}. ${ats.seniorityMode.fitExplanation}`;
+      const trainingNote = (ats.seniorityMode.trainingMonths ?? 0) > 0
+        ? ` Training: ${ats.seniorityMode.trainingMonths}m (excluded from professional tenure).`
+        : '';
+      const fitText = `Demonstrated: ${ats.seniorityMode.candidateYears} yrs vs Required: ${ats.seniorityMode.requiredYears} yrs${monthDetail}.${trainingNote} ${ats.seniorityMode.fitExplanation}`;
       const wrappedFit = wrapText(fitText, 95);
       const boxHeight = Math.max(32, 20 + wrappedFit.length * 10);
       checkNewPage(boxHeight + 8);
@@ -1524,52 +1527,83 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       }
     }
 
-    // Layer 3: Complete Skills Inventory
+    // Layer 3: Complete Skills Inventory & Division Summary
     drawSubsectionBanner(
       'Layer 3',
-      'Target Job Skills Inventory & Candidate Evidence',
-      'Target JD skill requirements compared against verified resume text evidence',
+      'Target Job Skills Division & Candidate Evidence Inventory',
+      'Must-have vs preferred division, verification breakdown, and full candidate evidence citations',
       rgb(0.2, 0.25, 0.45)
     );
 
-    page.drawRectangle({
-      x: margin,
-      y: y - 16,
-      width: contentWidth,
-      height: 16,
-      color: rgb(0.14, 0.16, 0.24),
-    });
-    page.drawText('CATEGORY', { x: margin + 8, y: y - 11, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
-    page.drawText('TARGET JD SKILL', { x: margin + 120, y: y - 11, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
-    page.drawText('STATUS', { x: margin + 250, y: y - 11, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
-    page.drawText('CANDIDATE RESUME EVIDENCE / QUOTE', { x: margin + 340, y: y - 11, size: 7.5, font: fontBold, color: rgb(1, 1, 1) });
-    y -= 16;
-
-    for (const [idx, item] of ats.skillsInventory.entries()) {
-      checkNewPage(18);
+    if (ats.skillDivision) {
+      const sd = ats.skillDivision;
+      checkNewPage(16);
       page.drawRectangle({
         x: margin,
-        y: y - 16,
+        y: y - 14,
         width: contentWidth,
-        height: 16,
+        height: 14,
+        color: rgb(0.95, 0.96, 0.99),
+        borderColor: rgb(0.86, 0.88, 0.93),
+        borderWidth: 0.5,
+      });
+      page.drawText(
+        `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing  ||  Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
+        { x: margin + 6, y: y - 10, size: 6.8, font: fontBold, color: rgb(0.15, 0.2, 0.35) }
+      );
+      y -= 16;
+    }
+
+    page.drawRectangle({
+      x: margin,
+      y: y - 15,
+      width: contentWidth,
+      height: 15,
+      color: rgb(0.14, 0.16, 0.24),
+    });
+    page.drawText('CATEGORY', { x: margin + 6, y: y - 10.5, size: 7, font: fontBold, color: rgb(1, 1, 1) });
+    page.drawText('TARGET JD SKILL', { x: margin + 88, y: y - 10.5, size: 7, font: fontBold, color: rgb(1, 1, 1) });
+    page.drawText('REQ', { x: margin + 212, y: y - 10.5, size: 7, font: fontBold, color: rgb(1, 1, 1) });
+    page.drawText('STATUS', { x: margin + 244, y: y - 10.5, size: 7, font: fontBold, color: rgb(1, 1, 1) });
+    page.drawText('CANDIDATE RESUME EVIDENCE / QUOTE', { x: margin + 305, y: y - 10.5, size: 7, font: fontBold, color: rgb(1, 1, 1) });
+    y -= 15;
+
+    for (const [idx, item] of ats.skillsInventory.entries()) {
+      const rawQuote = item.evidenceQuotes[0] ? `"${item.evidenceQuotes[0]}"` : '—';
+      const quoteLines = wrapText(rawQuote, 46);
+      const rowH = Math.max(14, 6 + quoteLines.length * 8);
+      checkNewPage(rowH + 2);
+      page.drawRectangle({
+        x: margin,
+        y: y - rowH,
+        width: contentWidth,
+        height: rowH,
         color: idx % 2 === 0 ? rgb(0.99, 0.99, 1.0) : rgb(0.95, 0.95, 0.98),
         borderColor: rgb(0.9, 0.91, 0.95),
         borderWidth: 0.5,
       });
 
-      page.drawText(item.category.slice(0, 18), { x: margin + 8, y: y - 11, size: 7, font: fontRegular, color: rgb(0.4, 0.45, 0.5) });
-      page.drawText(item.canonical.slice(0, 24), { x: margin + 120, y: y - 11, size: 7.5, font: fontBold, color: rgb(0.1, 0.12, 0.16) });
+      page.drawText(item.category.slice(0, 15), { x: margin + 6, y: y - 10, size: 6.5, font: fontRegular, color: rgb(0.4, 0.45, 0.5) });
+      page.drawText(item.canonical.slice(0, 24), { x: margin + 88, y: y - 10, size: 7, font: fontBold, color: rgb(0.1, 0.12, 0.16) });
+      page.drawText(item.required === 'must' ? 'MUST' : 'PREF', {
+        x: margin + 212,
+        y: y - 10,
+        size: 6.5,
+        font: fontBold,
+        color: item.required === 'must' ? rgb(0.15, 0.2, 0.45) : rgb(0.45, 0.45, 0.55),
+      });
 
       const sColor = item.status === 'verified' ? rgb(0.08, 0.55, 0.25) : item.status === 'weak' ? rgb(0.7, 0.4, 0.05) : rgb(0.75, 0.15, 0.15);
       const substituteTag = item.isSubstituteMatch ? ' [SUB]' : '';
-      page.drawText(`${item.status.toUpperCase()}${substituteTag}`, { x: margin + 250, y: y - 11, size: 7, font: fontBold, color: sColor });
+      page.drawText(`${item.status.toUpperCase()}${substituteTag}`, { x: margin + 244, y: y - 10, size: 6.5, font: fontBold, color: sColor });
 
-      const quote = item.evidenceQuotes[0] ? `"${item.evidenceQuotes[0].slice(0, 42)}..."` : '—';
-      page.drawText(quote, { x: margin + 340, y: y - 11, size: 6.5, font: fontRegular, color: rgb(0.3, 0.35, 0.4) });
+      for (const [qlIdx, ql] of quoteLines.entries()) {
+        page.drawText(ql, { x: margin + 305, y: y - 10 - qlIdx * 8, size: 6.4, font: fontRegular, color: rgb(0.25, 0.3, 0.35) });
+      }
 
-      y -= 16;
+      y -= rowH;
     }
-    y -= 8;
+    y -= 6;
 
     // Layer 4: Formatting, Structural & Bullet Quality Audit
     drawSubsectionBanner(
@@ -1613,12 +1647,12 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     }
     y -= 46;
 
-    checkNewPage(24);
+    checkNewPage(36);
     const secFound = Array.isArray(fmt.sectionsFound) ? fmt.sectionsFound.join(', ') : 'Standard Experience & Skills';
     page.drawText(`Sections Detected: ${secFound || 'Standard Experience & Skills'}`, {
       x: margin + 6,
       y: y - 8,
-      size: 7.5,
+      size: 7.2,
       font: fontRegular,
       color: rgb(0.2, 0.25, 0.3),
     });
@@ -1626,13 +1660,29 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       `Missing Standard Sections: ${fmt.missingStandardSections.join(', ') || 'None (All standard sections verified)'}`,
       {
         x: margin + 6,
-        y: y - 18,
-        size: 7.5,
+        y: y - 17,
+        size: 7.2,
         font: fontRegular,
         color: fmt.missingStandardSections.length === 0 ? rgb(0.1, 0.5, 0.25) : rgb(0.7, 0.2, 0.2),
       }
     );
-    y -= 28;
+    const ci = fmt.contactInfo;
+    if (ci) {
+      page.drawText(
+        `Contacts: Email ${ci.email || 'Missing'} | Phone ${ci.phone || 'Missing'} | LinkedIn ${ci.linkedin || 'Missing'} | GitHub ${ci.github || 'Missing'}`,
+        { x: margin + 6, y: y - 26, size: 6.8, font: fontRegular, color: rgb(0.25, 0.3, 0.38) }
+      );
+      y -= 9;
+    }
+    if (ats.tenureSummary) {
+      const ts = ats.tenureSummary;
+      page.drawText(
+        `Tenure Breakdown: Professional ${ts.professionalMonths}m | Internship ${ts.internshipMonths}m | Apprenticeship ${ts.apprenticeshipMonths}m | Training ${ts.trainingMonths}m | Contract ${ts.contractMonths}m | Project ${ts.projectMonths}m`,
+        { x: margin + 6, y: y - 26, size: 6.8, font: fontBold, color: rgb(0.15, 0.22, 0.35) }
+      );
+      y -= 9;
+    }
+    y -= 26;
 
     // Layer 5: Evidence Provenance & Citation Validation Ledger
     const citations = ats.citationsList || (ats.authoritativeSnapshot?.evidence?.citations) || [];
@@ -1645,46 +1695,49 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       );
 
       for (const [idx, cit] of citations.entries()) {
-        checkNewPage(44);
+        const quoteLines = wrapText(`"${cit.originalQuotation}"`, 98);
+        const boxH = 24 + quoteLines.length * 8;
+        checkNewPage(boxH + 3);
         page.drawRectangle({
           x: margin,
-          y: y - 40,
+          y: y - boxH,
           width: contentWidth,
-          height: 40,
+          height: boxH,
           color: idx % 2 === 0 ? rgb(0.99, 0.99, 1.0) : rgb(0.96, 0.97, 0.99),
           borderColor: rgb(0.88, 0.9, 0.94),
           borderWidth: 0.5,
         });
 
         // Line 1: Competency & Status Badges
-        page.drawText(`[${cit.competencyId}]`, { x: margin + 8, y: y - 11, size: 7.5, font: fontBold, color: rgb(0.1, 0.15, 0.25) });
+        page.drawText(`[${cit.competencyId}]`, { x: margin + 8, y: y - 10, size: 7.2, font: fontBold, color: rgb(0.1, 0.15, 0.25) });
         const presTag = cit.presentationValidationLabel ? ` (${cit.presentationValidationLabel})` : '';
         page.drawText(`Quote Validity: ${cit.validationStatus}${presTag}`, {
           x: margin + 125,
-          y: y - 11,
-          size: 7,
+          y: y - 10,
+          size: 6.8,
           font: fontBold,
           color: cit.validationStatus.includes('VERIFIED') ? rgb(0.1, 0.5, 0.2) : rgb(0.7, 0.3, 0.1),
         });
         page.drawText(`Claim Support: ${cit.claimSupport}`, {
           x: margin + 320,
-          y: y - 11,
-          size: 7,
+          y: y - 10,
+          size: 6.8,
           font: fontBold,
           color: cit.claimSupport.includes('SUPPORTED') && !cit.claimSupport.includes('PARTIALLY') ? rgb(0.1, 0.5, 0.2) : cit.claimSupport.includes('PARTIALLY') ? rgb(0.7, 0.45, 0.1) : rgb(0.7, 0.15, 0.15),
         });
 
-        // Line 2: Verbatim Quote
-        const quoteSnippet = `"${cit.originalQuotation.slice(0, 95)}${cit.originalQuotation.length > 95 ? '...' : ''}"`;
-        page.drawText(quoteSnippet, { x: margin + 8, y: y - 22, size: 6.5, font: fontRegular, color: rgb(0.2, 0.25, 0.3) });
+        // Line 2+: Full Verbatim Quote
+        for (const [qlIdx, ql] of quoteLines.entries()) {
+          page.drawText(ql, { x: margin + 8, y: y - 20 - qlIdx * 8, size: 6.4, font: fontRegular, color: rgb(0.2, 0.25, 0.3) });
+        }
 
-        // Line 3: Evidence Provenance & Environment Maturity
+        // Bottom Line: Evidence Provenance & Environment Maturity
         const provLine = `Provenance: ${cit.sourceType || 'PROFESSIONAL_EXPERIENCE'} | Maturity: ${cit.environmentMaturity || 'UNKNOWN'} | Section: ${cit.sourceSection || 'experience'}`;
-        page.drawText(provLine, { x: margin + 8, y: y - 33, size: 6, font: fontRegular, color: rgb(0.4, 0.45, 0.55) });
+        page.drawText(provLine, { x: margin + 8, y: y - boxH + 4, size: 5.8, font: fontRegular, color: rgb(0.4, 0.45, 0.55) });
 
-        y -= 44;
+        y -= boxH + 3;
       }
-      y -= 6;
+      y -= 4;
     }
 
     // Layer 5B: Quantified Impact & Outcome Metrics Ledger (Phase 09)
@@ -1698,39 +1751,141 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       );
 
       for (const [idx, m] of metricEvidences.entries()) {
-        checkNewPage(42);
+        const quoteLines = wrapText(`Quote: "${m.sourceQuote || ''}" (${m.sourceType}/${m.environmentMaturity})`, 96);
+        const mathRaw = m.derivedInterpretation
+          ? `${m.derivedInterpretation} | ${m.creditDecisionReason || ''}`
+          : (m.creditDecisionReason || `Unit: ${m.unit || 'none'}`);
+        const mathLines = wrapText(mathRaw, 98);
+        const boxH = 16 + quoteLines.length * 8 + mathLines.length * 7.5;
+        checkNewPage(boxH + 3);
         page.drawRectangle({
           x: margin,
-          y: y - 38,
+          y: y - boxH,
           width: contentWidth,
-          height: 38,
+          height: boxH,
           color: idx % 2 === 0 ? rgb(0.99, 0.99, 1.0) : rgb(0.95, 0.97, 0.99),
           borderColor: rgb(0.88, 0.9, 0.94),
           borderWidth: 0.5,
         });
 
         const statusLabel = m.creditedInImpact ? `CREDITED (+${(m.impactCredit ?? 0).toFixed(2)})` : 'EXCLUDED';
-        page.drawText(`[${m.metricCategory}]`, { x: margin + 8, y: y - 10, size: 7, font: fontBold, color: rgb(0.1, 0.2, 0.35) });
-        page.drawText(`Attribution: ${m.attribution} | Polarity: ${m.polarity}`, { x: margin + 95, y: y - 10, size: 6.5, font: fontRegular, color: rgb(0.25, 0.3, 0.4) });
+        page.drawText(`[${m.metricCategory}]`, { x: margin + 8, y: y - 9.5, size: 6.8, font: fontBold, color: rgb(0.1, 0.2, 0.35) });
+        page.drawText(`Attribution: ${m.attribution} | Polarity: ${m.polarity}`, { x: margin + 95, y: y - 9.5, size: 6.4, font: fontRegular, color: rgb(0.25, 0.3, 0.4) });
         page.drawText(statusLabel, {
           x: margin + 350,
-          y: y - 10,
-          size: 7,
+          y: y - 9.5,
+          size: 6.8,
           font: fontBold,
           color: m.creditedInImpact ? rgb(0.1, 0.5, 0.2) : rgb(0.7, 0.2, 0.15),
         });
 
-        const quoteLine = `Quote: "${(m.sourceQuote || '').slice(0, 72)}" (${m.sourceType}/${m.environmentMaturity})`;
-        page.drawText(quoteLine, { x: margin + 8, y: y - 21, size: 6.5, font: fontRegular, color: rgb(0.15, 0.2, 0.25) });
+        for (const [qlIdx, ql] of quoteLines.entries()) {
+          page.drawText(ql, { x: margin + 8, y: y - 19 - qlIdx * 8, size: 6.3, font: fontRegular, color: rgb(0.15, 0.2, 0.25) });
+        }
+        for (const [mlIdx, ml] of mathLines.entries()) {
+          page.drawText(ml, { x: margin + 8, y: y - 19 - quoteLines.length * 8 - mlIdx * 7.5, size: 5.9, font: fontRegular, color: rgb(0.35, 0.4, 0.5) });
+        }
 
-        const mathOrReason = m.derivedInterpretation
-          ? `${m.derivedInterpretation.slice(0, 82)} | ${(m.creditDecisionReason || '').slice(0, 40)}`
-          : (m.creditDecisionReason || `Unit: ${m.unit || 'none'}`).slice(0, 110);
-        page.drawText(mathOrReason, { x: margin + 8, y: y - 32, size: 6, font: fontRegular, color: rgb(0.35, 0.4, 0.5) });
-
-        y -= 42;
+        y -= boxH + 3;
       }
-      y -= 6;
+      y -= 4;
+    }
+
+    // Layer 6: Prerequisite-Ordered Learning Path (Stages 1-3)
+    const lp = ats.atsLearningPath;
+    if (lp && lp.items && lp.items.length > 0) {
+      drawSubsectionBanner(
+        'Layer 6',
+        `Prerequisite-Ordered Learning Path (${lp.totalSkillsToAcquire} Skills to Acquire)`,
+        'Topological progression ordered by prerequisite dependencies and JD scoring weight',
+        rgb(0.16, 0.3, 0.26)
+      );
+
+      const stageDefs = [
+        { title: 'Stage 1: Foundation', items: lp.byStage.foundation },
+        { title: 'Stage 2: Core Role Skills', items: lp.byStage.core },
+        { title: 'Stage 3: Differentiators', items: lp.byStage.differentiators },
+      ];
+
+      for (const stg of stageDefs) {
+        if (!stg.items || stg.items.length === 0) continue;
+        checkNewPage(24);
+        page.drawText(`${stg.title} (${stg.items.length})`, { x: margin + 4, y: y - 10, size: 8, font: fontBold, color: rgb(0.1, 0.28, 0.22) });
+        y -= 14;
+
+        for (const item of stg.items) {
+          const whyLines = wrapText(item.whyItMatters, 96);
+          const stepsText = item.steps.map((s) => `${s.stepNumber}. ${s.title}: ${s.action}`).join(' | ');
+          const stepLines = wrapText(`Steps: ${stepsText}`, 96);
+          const bulletLines = wrapText(`Resume Bullet Template: ${item.exampleBullet}`, 96);
+          const cardH = 16 + (whyLines.length + stepLines.length + bulletLines.length) * 7.5;
+          checkNewPage(cardH + 3);
+          page.drawRectangle({
+            x: margin,
+            y: y - cardH,
+            width: contentWidth,
+            height: cardH,
+            color: rgb(0.98, 0.99, 0.98),
+            borderColor: rgb(0.85, 0.9, 0.87),
+            borderWidth: 0.5,
+          });
+          page.drawText(
+            `#${item.stageOrder} ${item.canonical} [${item.required === 'must' ? 'MUST-HAVE' : 'PREFERRED'} | ${item.status.toUpperCase()}]`,
+            { x: margin + 6, y: y - 9.5, size: 7, font: fontBold, color: rgb(0.08, 0.16, 0.14) }
+          );
+          let lineY = y - 18.5;
+          for (const l of whyLines) {
+            page.drawText(l, { x: margin + 6, y: lineY, size: 6.2, font: fontRegular, color: rgb(0.25, 0.3, 0.32) });
+            lineY -= 7.5;
+          }
+          for (const l of stepLines) {
+            page.drawText(l, { x: margin + 6, y: lineY, size: 6, font: fontRegular, color: rgb(0.2, 0.28, 0.26) });
+            lineY -= 7.5;
+          }
+          for (const l of bulletLines) {
+            page.drawText(l, { x: margin + 6, y: lineY, size: 6, font: fontBold, color: rgb(0.15, 0.22, 0.35) });
+            lineY -= 7.5;
+          }
+          y -= cardH + 3;
+        }
+      }
+      y -= 4;
+    }
+
+    // Layer 7: Grounded Resume Bullet Rewrites
+    if (lp && lp.rewrites && lp.rewrites.length > 0) {
+      drawSubsectionBanner(
+        'Layer 7',
+        `Grounded Resume Bullet Rewrites (${lp.rewrites.length} Upgrades)`,
+        'Action + What + How + Result upgrades (verify every placeholder with real metrics)',
+        rgb(0.25, 0.22, 0.38)
+      );
+      for (const rw of lp.rewrites) {
+        const beforeLines = wrapText(`Before (Score ${rw.score}): ${rw.originalBullet}`, 96);
+        const afterLines = wrapText(`After (${rw.weakness}): ${rw.templateRewrite}`, 96);
+        const cardH = 8 + (beforeLines.length + afterLines.length) * 7.5;
+        checkNewPage(cardH + 3);
+        page.drawRectangle({
+          x: margin,
+          y: y - cardH,
+          width: contentWidth,
+          height: cardH,
+          color: rgb(0.98, 0.98, 1.0),
+          borderColor: rgb(0.87, 0.87, 0.93),
+          borderWidth: 0.5,
+        });
+        let lineY = y - 9;
+        for (const l of beforeLines) {
+          page.drawText(l, { x: margin + 6, y: lineY, size: 6.2, font: fontRegular, color: rgb(0.45, 0.2, 0.2) });
+          lineY -= 7.5;
+        }
+        for (const l of afterLines) {
+          page.drawText(l, { x: margin + 6, y: lineY, size: 6.2, font: fontBold, color: rgb(0.1, 0.35, 0.2) });
+          lineY -= 7.5;
+        }
+        y -= cardH + 3;
+      }
+      y -= 4;
     }
   }
 

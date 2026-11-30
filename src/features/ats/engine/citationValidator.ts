@@ -334,7 +334,7 @@ export function validateClaimSupport(
   // Training, guided exercise, or sandbox learning statements are valid source quotations whose
   // claim strength is PARTIALLY_SUPPORTED (exposure/training), NOT AMBIGUOUS.
   const isTrainingOrGuidedLearning =
-    /\b(?:trained|training|learned|practiced|studied|completed|guided|supervised|sandbox|coursework|bootcamp|workshop|exercises?)\b/i.test(
+    /\b(?:trained|training|learned|practiced|practised|studied|completed|guided|supervised|supervision|mentor|sandbox|coursework|bootcamp|workshop|exercises?)\b/i.test(
       quotation
     );
 

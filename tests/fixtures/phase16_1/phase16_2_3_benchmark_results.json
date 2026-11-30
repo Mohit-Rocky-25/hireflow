@@ -182,6 +182,11 @@
       "required": "nice"
     },
     {
+      "skillId": "monitoring_observability",
+      "canonical": "Monitoring & Observability",
+      "required": "nice"
+    },
+    {
       "skillId": "crm_platforms",
       "canonical": "CRM Platforms",
       "required": "nice"
@@ -205,7 +210,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -315,6 +320,11 @@
           "status": "missing"
         },
         {
+          "skillId": "monitoring_observability",
+          "required": "nice",
+          "status": "missing"
+        },
+        {
           "skillId": "crm_platforms",
           "required": "nice",
           "status": "verified",
@@ -340,7 +350,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 3.5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -452,6 +462,11 @@
           "provenance": "ACADEMIC_PROJECT"
         },
         {
+          "skillId": "monitoring_observability",
+          "required": "nice",
+          "status": "missing"
+        },
+        {
           "skillId": "crm_platforms",
           "required": "nice",
           "status": "missing"
@@ -475,7 +490,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 2.5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -596,6 +611,11 @@
           "status": "weak",
           "satisfiedBySkillId": "ci_cd",
           "provenance": "UNKNOWN"
+        },
+        {
+          "skillId": "monitoring_observability",
+          "required": "nice",
+          "status": "missing"
         },
         {
           "skillId": "crm_platforms",

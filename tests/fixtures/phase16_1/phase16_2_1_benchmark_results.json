@@ -26,7 +26,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -214,6 +214,12 @@
           "canonical": "CI/CD Pipelines",
           "required": "nice",
           "sourceSentence": "- CI/CD and cloud exposure."
+        },
+        {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "sourceSentence": "- Monitoring and troubleshooting."
         },
         {
           "skillId": "crm_platforms",
@@ -478,6 +484,15 @@
           "evidence": []
         },
         {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "status": "missing",
+          "matchStatus": "NOT_DEMONSTRATED",
+          "claimSupport": "NOT_SUPPORTED",
+          "evidence": []
+        },
+        {
           "skillId": "crm_platforms",
           "canonical": "CRM Platforms",
           "required": "nice",
@@ -562,7 +577,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 3.5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -750,6 +765,12 @@
           "canonical": "CI/CD Pipelines",
           "required": "nice",
           "sourceSentence": "- CI/CD and cloud exposure."
+        },
+        {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "sourceSentence": "- Monitoring and troubleshooting."
         },
         {
           "skillId": "crm_platforms",
@@ -1036,6 +1057,15 @@
           ]
         },
         {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "status": "missing",
+          "matchStatus": "NOT_DEMONSTRATED",
+          "claimSupport": "NOT_SUPPORTED",
+          "evidence": []
+        },
+        {
           "skillId": "crm_platforms",
           "canonical": "CRM Platforms",
           "required": "nice",
@@ -1116,7 +1146,7 @@
         "seniorityFit": 0,
         "formatAndParse": 10,
         "tierFit": 2.5,
-        "niceToHaveCoverage": 6.7,
+        "niceToHaveCoverage": 5.7,
         "titleAlignment": 10,
         "educationAndCerts": 4,
         "parseHealth": 5
@@ -1313,6 +1343,12 @@
           "canonical": "CI/CD Pipelines",
           "required": "nice",
           "sourceSentence": "- CI/CD and cloud exposure."
+        },
+        {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "sourceSentence": "- Monitoring and troubleshooting."
         },
         {
           "skillId": "crm_platforms",
@@ -1633,6 +1669,15 @@
               "candidateContribution": "GENERIC_ASSERTION"
             }
           ]
+        },
+        {
+          "skillId": "monitoring_observability",
+          "canonical": "Monitoring & Observability",
+          "required": "nice",
+          "status": "missing",
+          "matchStatus": "NOT_DEMONSTRATED",
+          "claimSupport": "NOT_SUPPORTED",
+          "evidence": []
         },
         {
           "skillId": "crm_platforms",

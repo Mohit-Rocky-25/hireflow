@@ -119,6 +119,9 @@ export interface AtsDiagnosticsModel {
     formattedRequired?: string;
     formattedDemonstrated?: string;
     formattedShortfall?: string;
+    internshipMonths?: number;
+    apprenticeshipMonths?: number;
+    trainingMonths?: number;
   };
   seniorityMatchResult?: any;
   authoritativeSnapshot?: any;
@@ -194,6 +197,25 @@ export interface AtsDiagnosticsModel {
     weakBulletsCount: number;
     metricsRatio: number;
     stuffedSkills: string[];
+  };
+  atsLearningPath?: import('@/features/ats/engine/types').LearningPathResult;
+  skillDivision?: {
+    total: number;
+    verified: number;
+    weak: number;
+    missing: number;
+    mustHave: number;
+    preferred: number;
+    mustVerified: number;
+    niceVerified: number;
+  };
+  tenureSummary?: {
+    professionalMonths: number;
+    internshipMonths: number;
+    apprenticeshipMonths: number;
+    trainingMonths: number;
+    contractMonths: number;
+    projectMonths: number;
   };
 }
 
@@ -639,6 +661,9 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
       formattedRequired: effectiveSeniority.formattedRequired,
       formattedDemonstrated: effectiveSeniority.formattedDemonstrated,
       formattedShortfall: effectiveSeniority.formattedShortfall,
+      internshipMonths: effectiveSeniority.internshipMonths ?? effectiveSeniorityMatch?.tenureBreakdown?.internshipMonths,
+      apprenticeshipMonths: effectiveSeniority.apprenticeshipMonths ?? effectiveSeniorityMatch?.tenureBreakdown?.apprenticeshipMonths,
+      trainingMonths: effectiveSeniority.trainingMonths ?? effectiveSeniorityMatch?.tenureBreakdown?.trainingMonths,
     } : (atsResult?.seniorityFit ? {
       candidateYears: atsResult.seniorityFit.candidateYears,
       requiredYears: atsResult.seniorityFit.requiredYears,
@@ -742,7 +767,30 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
       metricsRatio: snapshot?.audit?.metricsRatio ?? atsResult?.audit?.metricsRatio ?? 0,
       stuffedSkills: snapshot?.audit?.stuffedSkills ?? atsResult?.audit?.stuffedSkills ?? [],
     },
+    atsLearningPath: atsResult?.learningPath || rawFindings.learningPath || undefined,
+    tenureSummary: {
+      professionalMonths: effectiveSeniorityMatch?.tenureBreakdown?.totalProfessionalMonths ?? effectiveSeniority?.demonstratedMonths ?? 0,
+      internshipMonths: effectiveSeniorityMatch?.tenureBreakdown?.internshipMonths ?? effectiveSeniority?.internshipMonths ?? 0,
+      apprenticeshipMonths: effectiveSeniorityMatch?.tenureBreakdown?.apprenticeshipMonths ?? effectiveSeniority?.apprenticeshipMonths ?? 0,
+      trainingMonths: effectiveSeniorityMatch?.tenureBreakdown?.trainingMonths ?? effectiveSeniority?.trainingMonths ?? 0,
+      contractMonths: effectiveSeniorityMatch?.tenureBreakdown?.contractMonths ?? 0,
+      projectMonths: effectiveSeniorityMatch?.tenureBreakdown?.projectMonths ?? 0,
+    },
   };
+
+  if (Array.isArray(atsDiagnostics.skillsInventory)) {
+    const inv = atsDiagnostics.skillsInventory;
+    atsDiagnostics.skillDivision = {
+      total: inv.length,
+      verified: inv.filter((s) => s.status === 'verified').length,
+      weak: inv.filter((s) => s.status === 'weak').length,
+      missing: inv.filter((s) => s.status === 'missing').length,
+      mustHave: inv.filter((s) => s.required === 'must').length,
+      preferred: inv.filter((s) => s.required === 'nice').length,
+      mustVerified: inv.filter((s) => s.required === 'must' && s.status === 'verified').length,
+      niceVerified: inv.filter((s) => s.required === 'nice' && s.status === 'verified').length,
+    };
+  }
 
   // Ensure TalentLens Market Intelligence is 100% computed
   let talentLensIntel: TalentLensIntelModel;

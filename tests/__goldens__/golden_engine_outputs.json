@@ -602,10 +602,12 @@
             "statementId": "stmt_proj_6"
           },
           "competencyIds": [
-            "docker"
+            "docker",
+            "application_deployment"
           ],
           "matchedTerminology": [
-            "Docker"
+            "Docker",
+            "Deployment"
           ],
           "actionPerformed": "wrote",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -615,6 +617,11 @@
           "isNegated": false,
           "competencySentiments": {
             "docker": {
+              "negationSentiment": "POSITIVE_USAGE",
+              "isNegated": false,
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            "application_deployment": {
               "negationSentiment": "POSITIVE_USAGE",
               "isNegated": false,
               "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -1580,7 +1587,8 @@
               "gRPC",
               "Raft",
               "Node",
-              "Docker"
+              "Docker",
+              "Deployment"
             ],
             "evidenceRecords": [
               {
@@ -1793,10 +1801,12 @@
                   "statementId": "stmt_proj_6"
                 },
                 "competencyIds": [
-                  "docker"
+                  "docker",
+                  "application_deployment"
                 ],
                 "matchedTerminology": [
-                  "Docker"
+                  "Docker",
+                  "Deployment"
                 ],
                 "actionPerformed": "wrote",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -1806,6 +1816,11 @@
                 "isNegated": false,
                 "competencySentiments": {
                   "docker": {
+                    "negationSentiment": "POSITIVE_USAGE",
+                    "isNegated": false,
+                    "candidateContribution": "DIRECT_IMPLEMENTATION"
+                  },
+                  "application_deployment": {
                     "negationSentiment": "POSITIVE_USAGE",
                     "isNegated": false,
                     "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -2490,10 +2505,12 @@
               "statementId": "stmt_proj_6"
             },
             "competencyIds": [
-              "docker"
+              "docker",
+              "application_deployment"
             ],
             "matchedTerminology": [
-              "Docker"
+              "Docker",
+              "Deployment"
             ],
             "actionPerformed": "wrote",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -2503,6 +2520,11 @@
             "isNegated": false,
             "competencySentiments": {
               "docker": {
+                "negationSentiment": "POSITIVE_USAGE",
+                "isNegated": false,
+                "candidateContribution": "DIRECT_IMPLEMENTATION"
+              },
+              "application_deployment": {
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
                 "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -2965,6 +2987,31 @@
           },
           {
             "id": "cit_7",
+            "evidenceId": "ev_6",
+            "competencyId": "application_deployment",
+            "originalQuotation": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "charStart": 981,
+            "charEnd": 1094,
+            "lineStart": 19,
+            "lineEnd": 19,
+            "sectionId": "sec_projects_0",
+            "entryId": "proj_entry_1",
+            "statementId": "stmt_proj_6",
+            "sourceType": "PERSONAL_PROJECT",
+            "environmentMaturity": "PROTOTYPE",
+            "candidateContribution": "DIRECT_IMPLEMENTATION",
+            "claimType": "PROJECT_FAMILIARITY",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Quotation directly validates implementation with engineering actions."
+            ],
+            "validationConfidence": 1,
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_8",
             "evidenceId": "ev_9",
             "competencyId": "web_performance",
             "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -2989,7 +3036,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_8",
+            "id": "cit_9",
             "evidenceId": "ev_9",
             "competencyId": "web_vitals",
             "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -3014,7 +3061,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_9",
+            "id": "cit_10",
             "evidenceId": "ev_10",
             "competencyId": "python",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3041,7 +3088,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_10",
+            "id": "cit_11",
             "evidenceId": "ev_10",
             "competencyId": "sql",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3068,7 +3115,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_11",
+            "id": "cit_12",
             "evidenceId": "ev_10",
             "competencyId": "cpp",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3095,7 +3142,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_12",
+            "id": "cit_13",
             "evidenceId": "ev_10",
             "competencyId": "go",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3122,7 +3169,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_13",
+            "id": "cit_14",
             "evidenceId": "ev_10",
             "competencyId": "java",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3149,7 +3196,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_14",
+            "id": "cit_15",
             "evidenceId": "ev_10",
             "competencyId": "typescript",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3176,7 +3223,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_15",
+            "id": "cit_16",
             "evidenceId": "ev_11",
             "competencyId": "express",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3203,7 +3250,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_16",
+            "id": "cit_17",
             "evidenceId": "ev_11",
             "competencyId": "spring_boot",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3230,7 +3277,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_17",
+            "id": "cit_18",
             "evidenceId": "ev_11",
             "competencyId": "next_js",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3257,7 +3304,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_18",
+            "id": "cit_19",
             "evidenceId": "ev_11",
             "competencyId": "react",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3284,7 +3331,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_19",
+            "id": "cit_20",
             "evidenceId": "ev_11",
             "competencyId": "tailwind_css",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3311,7 +3358,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_20",
+            "id": "cit_21",
             "evidenceId": "ev_11",
             "competencyId": "css",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -3338,7 +3385,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_21",
+            "id": "cit_22",
             "evidenceId": "ev_12",
             "competencyId": "docker",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3365,7 +3412,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_22",
+            "id": "cit_23",
             "evidenceId": "ev_12",
             "competencyId": "kafka",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3392,7 +3439,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_23",
+            "id": "cit_24",
             "evidenceId": "ev_12",
             "competencyId": "kubernetes",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3419,7 +3466,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_24",
+            "id": "cit_25",
             "evidenceId": "ev_12",
             "competencyId": "postgresql",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3446,7 +3493,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_25",
+            "id": "cit_26",
             "evidenceId": "ev_12",
             "competencyId": "redis",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3473,7 +3520,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_26",
+            "id": "cit_27",
             "evidenceId": "ev_12",
             "competencyId": "linux_sysadmin",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3500,7 +3547,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_27",
+            "id": "cit_28",
             "evidenceId": "ev_12",
             "competencyId": "git",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3527,7 +3574,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_28",
+            "id": "cit_29",
             "evidenceId": "ev_12",
             "competencyId": "linux",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3583,7 +3630,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_22",
+              "id": "cit_23",
               "evidenceId": "ev_12",
               "competencyId": "kafka",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3638,7 +3685,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_12",
+              "id": "cit_13",
               "evidenceId": "ev_10",
               "competencyId": "go",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3695,7 +3742,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_24",
+              "id": "cit_25",
               "evidenceId": "ev_12",
               "competencyId": "postgresql",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3806,7 +3853,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_21",
+              "id": "cit_22",
               "evidenceId": "ev_12",
               "competencyId": "docker",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -3833,9 +3880,36 @@
               "version": "5.0.0"
             }
           ],
-          "web_performance": [
+          "application_deployment": [
             {
               "id": "cit_7",
+              "evidenceId": "ev_6",
+              "competencyId": "application_deployment",
+              "originalQuotation": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+              "charStart": 981,
+              "charEnd": 1094,
+              "lineStart": 19,
+              "lineEnd": 19,
+              "sectionId": "sec_projects_0",
+              "entryId": "proj_entry_1",
+              "statementId": "stmt_proj_6",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION",
+              "claimType": "PROJECT_FAMILIARITY",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Quotation directly validates implementation with engineering actions."
+              ],
+              "validationConfidence": 1,
+              "version": "5.0.0"
+            }
+          ],
+          "web_performance": [
+            {
+              "id": "cit_8",
               "evidenceId": "ev_9",
               "competencyId": "web_performance",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -3862,7 +3936,7 @@
           ],
           "web_vitals": [
             {
-              "id": "cit_8",
+              "id": "cit_9",
               "evidenceId": "ev_9",
               "competencyId": "web_vitals",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -3889,7 +3963,7 @@
           ],
           "python": [
             {
-              "id": "cit_9",
+              "id": "cit_10",
               "evidenceId": "ev_10",
               "competencyId": "python",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3918,7 +3992,7 @@
           ],
           "sql": [
             {
-              "id": "cit_10",
+              "id": "cit_11",
               "evidenceId": "ev_10",
               "competencyId": "sql",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3947,7 +4021,7 @@
           ],
           "cpp": [
             {
-              "id": "cit_11",
+              "id": "cit_12",
               "evidenceId": "ev_10",
               "competencyId": "cpp",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -3976,7 +4050,7 @@
           ],
           "java": [
             {
-              "id": "cit_13",
+              "id": "cit_14",
               "evidenceId": "ev_10",
               "competencyId": "java",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -4005,7 +4079,7 @@
           ],
           "typescript": [
             {
-              "id": "cit_14",
+              "id": "cit_15",
               "evidenceId": "ev_10",
               "competencyId": "typescript",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -4034,7 +4108,7 @@
           ],
           "express": [
             {
-              "id": "cit_15",
+              "id": "cit_16",
               "evidenceId": "ev_11",
               "competencyId": "express",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4063,7 +4137,7 @@
           ],
           "spring_boot": [
             {
-              "id": "cit_16",
+              "id": "cit_17",
               "evidenceId": "ev_11",
               "competencyId": "spring_boot",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4092,7 +4166,7 @@
           ],
           "next_js": [
             {
-              "id": "cit_17",
+              "id": "cit_18",
               "evidenceId": "ev_11",
               "competencyId": "next_js",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4121,7 +4195,7 @@
           ],
           "react": [
             {
-              "id": "cit_18",
+              "id": "cit_19",
               "evidenceId": "ev_11",
               "competencyId": "react",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4150,7 +4224,7 @@
           ],
           "tailwind_css": [
             {
-              "id": "cit_19",
+              "id": "cit_20",
               "evidenceId": "ev_11",
               "competencyId": "tailwind_css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4179,7 +4253,7 @@
           ],
           "css": [
             {
-              "id": "cit_20",
+              "id": "cit_21",
               "evidenceId": "ev_11",
               "competencyId": "css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -4208,7 +4282,7 @@
           ],
           "kubernetes": [
             {
-              "id": "cit_23",
+              "id": "cit_24",
               "evidenceId": "ev_12",
               "competencyId": "kubernetes",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4237,7 +4311,7 @@
           ],
           "redis": [
             {
-              "id": "cit_25",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "redis",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4266,7 +4340,7 @@
           ],
           "linux_sysadmin": [
             {
-              "id": "cit_26",
+              "id": "cit_27",
               "evidenceId": "ev_12",
               "competencyId": "linux_sysadmin",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4295,7 +4369,7 @@
           ],
           "git": [
             {
-              "id": "cit_27",
+              "id": "cit_28",
               "evidenceId": "ev_12",
               "competencyId": "git",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4324,7 +4398,7 @@
           ],
           "linux": [
             {
-              "id": "cit_28",
+              "id": "cit_29",
               "evidenceId": "ev_12",
               "competencyId": "linux",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4422,8 +4496,8 @@
           }
         ],
         "metrics": {
-          "totalCandidates": 28,
-          "exactValidCount": 26,
+          "totalCandidates": 29,
+          "exactValidCount": 27,
           "contextualValidCount": 0,
           "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
@@ -4437,8 +4511,8 @@
           "unresolvedCount": 0,
           "duplicateCount": 0,
           "claimsWithoutCitationCount": 2,
-          "citationAccuracyPct": 92.9,
-          "claimSupportAccuracyPct": 21.4
+          "citationAccuracyPct": 93.1,
+          "claimSupportAccuracyPct": 24.1
         }
       },
       "requirementMatches": [
@@ -4487,7 +4561,7 @@
             "ev_12"
           ],
           "citationIds": [
-            "cit_25"
+            "cit_26"
           ],
           "competencyIds": [
             "redis",
@@ -4517,7 +4591,7 @@
             "ev_10"
           ],
           "citationIds": [
-            "cit_11"
+            "cit_12"
           ],
           "competencyIds": [
             "cpp",
@@ -4545,7 +4619,7 @@
             "ev_10"
           ],
           "citationIds": [
-            "cit_13"
+            "cit_14"
           ],
           "competencyIds": [
             "java",
@@ -4591,7 +4665,8 @@
             "cit_6"
           ],
           "competencyIds": [
-            "docker"
+            "docker",
+            "application_deployment"
           ],
           "evidenceContexts": [
             "PERSONAL_PROJECT::PROTOTYPE"
@@ -4609,7 +4684,7 @@
             "ev_12"
           ],
           "citationIds": [
-            "cit_27"
+            "cit_28"
           ],
           "competencyIds": [
             "git",
@@ -4639,7 +4714,7 @@
             "ev_12"
           ],
           "citationIds": [
-            "cit_28"
+            "cit_29"
           ],
           "competencyIds": [
             "linux",
@@ -4836,7 +4911,7 @@
               "ev_12"
             ],
             "citationIds": [
-              "cit_25"
+              "cit_26"
             ],
             "competencyIds": [
               "redis",
@@ -4860,7 +4935,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_25",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "redis",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -4928,7 +5003,7 @@
               "ev_10"
             ],
             "citationIds": [
-              "cit_11"
+              "cit_12"
             ],
             "competencyIds": [
               "cpp",
@@ -4950,7 +5025,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_11",
+              "id": "cit_12",
               "evidenceId": "ev_10",
               "competencyId": "cpp",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -5018,7 +5093,7 @@
               "ev_10"
             ],
             "citationIds": [
-              "cit_13"
+              "cit_14"
             ],
             "competencyIds": [
               "java",
@@ -5040,7 +5115,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_13",
+              "id": "cit_14",
               "evidenceId": "ev_10",
               "competencyId": "java",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -5141,7 +5216,8 @@
               "cit_6"
             ],
             "competencyIds": [
-              "docker"
+              "docker",
+              "application_deployment"
             ],
             "evidenceContexts": [
               "PERSONAL_PROJECT::PROTOTYPE"
@@ -5219,7 +5295,7 @@
               "ev_12"
             ],
             "citationIds": [
-              "cit_27"
+              "cit_28"
             ],
             "competencyIds": [
               "git",
@@ -5243,7 +5319,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_27",
+              "id": "cit_28",
               "evidenceId": "ev_12",
               "competencyId": "git",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -5311,7 +5387,7 @@
               "ev_12"
             ],
             "citationIds": [
-              "cit_28"
+              "cit_29"
             ],
             "competencyIds": [
               "linux",
@@ -5335,7 +5411,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_28",
+              "id": "cit_29",
               "evidenceId": "ev_12",
               "competencyId": "linux",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -5425,6 +5501,8 @@
           "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
+          "trainingMonths": 0,
+          "trainingYears": 0,
           "contractMonths": 0,
           "contractYears": 0,
           "partTimeMonths": 0,
@@ -8986,10 +9064,12 @@
             "statementId": "stmt_proj_6"
           },
           "competencyIds": [
-            "docker"
+            "docker",
+            "application_deployment"
           ],
           "matchedTerminology": [
-            "Docker"
+            "Docker",
+            "Deployment"
           ],
           "actionPerformed": "wrote",
           "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -8999,6 +9079,11 @@
           "isNegated": false,
           "competencySentiments": {
             "docker": {
+              "negationSentiment": "POSITIVE_USAGE",
+              "isNegated": false,
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            "application_deployment": {
               "negationSentiment": "POSITIVE_USAGE",
               "isNegated": false,
               "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -9964,7 +10049,8 @@
               "gRPC",
               "Raft",
               "Node",
-              "Docker"
+              "Docker",
+              "Deployment"
             ],
             "evidenceRecords": [
               {
@@ -10177,10 +10263,12 @@
                   "statementId": "stmt_proj_6"
                 },
                 "competencyIds": [
-                  "docker"
+                  "docker",
+                  "application_deployment"
                 ],
                 "matchedTerminology": [
-                  "Docker"
+                  "Docker",
+                  "Deployment"
                 ],
                 "actionPerformed": "wrote",
                 "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -10190,6 +10278,11 @@
                 "isNegated": false,
                 "competencySentiments": {
                   "docker": {
+                    "negationSentiment": "POSITIVE_USAGE",
+                    "isNegated": false,
+                    "candidateContribution": "DIRECT_IMPLEMENTATION"
+                  },
+                  "application_deployment": {
                     "negationSentiment": "POSITIVE_USAGE",
                     "isNegated": false,
                     "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -10874,10 +10967,12 @@
               "statementId": "stmt_proj_6"
             },
             "competencyIds": [
-              "docker"
+              "docker",
+              "application_deployment"
             ],
             "matchedTerminology": [
-              "Docker"
+              "Docker",
+              "Deployment"
             ],
             "actionPerformed": "wrote",
             "candidateContribution": "DIRECT_IMPLEMENTATION",
@@ -10887,6 +10982,11 @@
             "isNegated": false,
             "competencySentiments": {
               "docker": {
+                "negationSentiment": "POSITIVE_USAGE",
+                "isNegated": false,
+                "candidateContribution": "DIRECT_IMPLEMENTATION"
+              },
+              "application_deployment": {
                 "negationSentiment": "POSITIVE_USAGE",
                 "isNegated": false,
                 "candidateContribution": "DIRECT_IMPLEMENTATION"
@@ -11349,6 +11449,31 @@
           },
           {
             "id": "cit_7",
+            "evidenceId": "ev_6",
+            "competencyId": "application_deployment",
+            "originalQuotation": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "charStart": 981,
+            "charEnd": 1094,
+            "lineStart": 19,
+            "lineEnd": 19,
+            "sectionId": "sec_projects_0",
+            "entryId": "proj_entry_1",
+            "statementId": "stmt_proj_6",
+            "sourceType": "PERSONAL_PROJECT",
+            "environmentMaturity": "PROTOTYPE",
+            "candidateContribution": "DIRECT_IMPLEMENTATION",
+            "claimType": "PROJECT_FAMILIARITY",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "DIRECTLY_SUPPORTED",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Quotation directly validates implementation with engineering actions."
+            ],
+            "validationConfidence": 1,
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_8",
             "evidenceId": "ev_9",
             "competencyId": "web_performance",
             "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -11373,7 +11498,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_8",
+            "id": "cit_9",
             "evidenceId": "ev_9",
             "competencyId": "web_vitals",
             "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -11398,7 +11523,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_9",
+            "id": "cit_10",
             "evidenceId": "ev_10",
             "competencyId": "python",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11425,7 +11550,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_10",
+            "id": "cit_11",
             "evidenceId": "ev_10",
             "competencyId": "sql",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11452,7 +11577,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_11",
+            "id": "cit_12",
             "evidenceId": "ev_10",
             "competencyId": "cpp",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11479,7 +11604,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_12",
+            "id": "cit_13",
             "evidenceId": "ev_10",
             "competencyId": "go",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11506,7 +11631,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_13",
+            "id": "cit_14",
             "evidenceId": "ev_10",
             "competencyId": "java",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11533,7 +11658,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_14",
+            "id": "cit_15",
             "evidenceId": "ev_10",
             "competencyId": "typescript",
             "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -11560,7 +11685,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_15",
+            "id": "cit_16",
             "evidenceId": "ev_11",
             "competencyId": "express",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11587,7 +11712,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_16",
+            "id": "cit_17",
             "evidenceId": "ev_11",
             "competencyId": "spring_boot",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11614,7 +11739,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_17",
+            "id": "cit_18",
             "evidenceId": "ev_11",
             "competencyId": "next_js",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11641,7 +11766,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_18",
+            "id": "cit_19",
             "evidenceId": "ev_11",
             "competencyId": "react",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11668,7 +11793,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_19",
+            "id": "cit_20",
             "evidenceId": "ev_11",
             "competencyId": "tailwind_css",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11695,7 +11820,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_20",
+            "id": "cit_21",
             "evidenceId": "ev_11",
             "competencyId": "css",
             "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -11722,7 +11847,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_21",
+            "id": "cit_22",
             "evidenceId": "ev_12",
             "competencyId": "docker",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11749,7 +11874,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_22",
+            "id": "cit_23",
             "evidenceId": "ev_12",
             "competencyId": "kafka",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11776,7 +11901,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_23",
+            "id": "cit_24",
             "evidenceId": "ev_12",
             "competencyId": "kubernetes",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11803,7 +11928,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_24",
+            "id": "cit_25",
             "evidenceId": "ev_12",
             "competencyId": "postgresql",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11830,7 +11955,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_25",
+            "id": "cit_26",
             "evidenceId": "ev_12",
             "competencyId": "redis",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11857,7 +11982,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_26",
+            "id": "cit_27",
             "evidenceId": "ev_12",
             "competencyId": "linux_sysadmin",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11884,7 +12009,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_27",
+            "id": "cit_28",
             "evidenceId": "ev_12",
             "competencyId": "git",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11911,7 +12036,7 @@
             "version": "5.0.0"
           },
           {
-            "id": "cit_28",
+            "id": "cit_29",
             "evidenceId": "ev_12",
             "competencyId": "linux",
             "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -11967,7 +12092,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_22",
+              "id": "cit_23",
               "evidenceId": "ev_12",
               "competencyId": "kafka",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12022,7 +12147,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_12",
+              "id": "cit_13",
               "evidenceId": "ev_10",
               "competencyId": "go",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12079,7 +12204,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_24",
+              "id": "cit_25",
               "evidenceId": "ev_12",
               "competencyId": "postgresql",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12190,7 +12315,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_21",
+              "id": "cit_22",
               "evidenceId": "ev_12",
               "competencyId": "docker",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12217,9 +12342,36 @@
               "version": "5.0.0"
             }
           ],
-          "web_performance": [
+          "application_deployment": [
             {
               "id": "cit_7",
+              "evidenceId": "ev_6",
+              "competencyId": "application_deployment",
+              "originalQuotation": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+              "charStart": 981,
+              "charEnd": 1094,
+              "lineStart": 19,
+              "lineEnd": 19,
+              "sectionId": "sec_projects_0",
+              "entryId": "proj_entry_1",
+              "statementId": "stmt_proj_6",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION",
+              "claimType": "PROJECT_FAMILIARITY",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "DIRECTLY_SUPPORTED",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Quotation directly validates implementation with engineering actions."
+              ],
+              "validationConfidence": 1,
+              "version": "5.0.0"
+            }
+          ],
+          "web_performance": [
+            {
+              "id": "cit_8",
               "evidenceId": "ev_9",
               "competencyId": "web_performance",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -12246,7 +12398,7 @@
           ],
           "web_vitals": [
             {
-              "id": "cit_8",
+              "id": "cit_9",
               "evidenceId": "ev_9",
               "competencyId": "web_vitals",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -12273,7 +12425,7 @@
           ],
           "python": [
             {
-              "id": "cit_9",
+              "id": "cit_10",
               "evidenceId": "ev_10",
               "competencyId": "python",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12302,7 +12454,7 @@
           ],
           "sql": [
             {
-              "id": "cit_10",
+              "id": "cit_11",
               "evidenceId": "ev_10",
               "competencyId": "sql",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12331,7 +12483,7 @@
           ],
           "cpp": [
             {
-              "id": "cit_11",
+              "id": "cit_12",
               "evidenceId": "ev_10",
               "competencyId": "cpp",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12360,7 +12512,7 @@
           ],
           "java": [
             {
-              "id": "cit_13",
+              "id": "cit_14",
               "evidenceId": "ev_10",
               "competencyId": "java",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12389,7 +12541,7 @@
           ],
           "typescript": [
             {
-              "id": "cit_14",
+              "id": "cit_15",
               "evidenceId": "ev_10",
               "competencyId": "typescript",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -12418,7 +12570,7 @@
           ],
           "express": [
             {
-              "id": "cit_15",
+              "id": "cit_16",
               "evidenceId": "ev_11",
               "competencyId": "express",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12447,7 +12599,7 @@
           ],
           "spring_boot": [
             {
-              "id": "cit_16",
+              "id": "cit_17",
               "evidenceId": "ev_11",
               "competencyId": "spring_boot",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12476,7 +12628,7 @@
           ],
           "next_js": [
             {
-              "id": "cit_17",
+              "id": "cit_18",
               "evidenceId": "ev_11",
               "competencyId": "next_js",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12505,7 +12657,7 @@
           ],
           "react": [
             {
-              "id": "cit_18",
+              "id": "cit_19",
               "evidenceId": "ev_11",
               "competencyId": "react",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12534,7 +12686,7 @@
           ],
           "tailwind_css": [
             {
-              "id": "cit_19",
+              "id": "cit_20",
               "evidenceId": "ev_11",
               "competencyId": "tailwind_css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12563,7 +12715,7 @@
           ],
           "css": [
             {
-              "id": "cit_20",
+              "id": "cit_21",
               "evidenceId": "ev_11",
               "competencyId": "css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -12592,7 +12744,7 @@
           ],
           "kubernetes": [
             {
-              "id": "cit_23",
+              "id": "cit_24",
               "evidenceId": "ev_12",
               "competencyId": "kubernetes",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12621,7 +12773,7 @@
           ],
           "redis": [
             {
-              "id": "cit_25",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "redis",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12650,7 +12802,7 @@
           ],
           "linux_sysadmin": [
             {
-              "id": "cit_26",
+              "id": "cit_27",
               "evidenceId": "ev_12",
               "competencyId": "linux_sysadmin",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12679,7 +12831,7 @@
           ],
           "git": [
             {
-              "id": "cit_27",
+              "id": "cit_28",
               "evidenceId": "ev_12",
               "competencyId": "git",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12708,7 +12860,7 @@
           ],
           "linux": [
             {
-              "id": "cit_28",
+              "id": "cit_29",
               "evidenceId": "ev_12",
               "competencyId": "linux",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -12830,8 +12982,8 @@
           }
         ],
         "metrics": {
-          "totalCandidates": 28,
-          "exactValidCount": 26,
+          "totalCandidates": 29,
+          "exactValidCount": 27,
           "contextualValidCount": 0,
           "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
@@ -12845,8 +12997,8 @@
           "unresolvedCount": 0,
           "duplicateCount": 0,
           "claimsWithoutCitationCount": 8,
-          "citationAccuracyPct": 92.9,
-          "claimSupportAccuracyPct": 21.4
+          "citationAccuracyPct": 93.1,
+          "claimSupportAccuracyPct": 24.1
         }
       },
       "requirementMatches": [
@@ -12859,7 +13011,7 @@
             "ev_11"
           ],
           "citationIds": [
-            "cit_18"
+            "cit_19"
           ],
           "competencyIds": [
             "react",
@@ -12887,7 +13039,7 @@
             "ev_10"
           ],
           "citationIds": [
-            "cit_14"
+            "cit_15"
           ],
           "competencyIds": [
             "typescript",
@@ -12945,7 +13097,7 @@
             "ev_11"
           ],
           "citationIds": [
-            "cit_20"
+            "cit_21"
           ],
           "competencyIds": [
             "css",
@@ -12973,7 +13125,7 @@
             "ev_11"
           ],
           "citationIds": [
-            "cit_19"
+            "cit_20"
           ],
           "competencyIds": [
             "tailwind_css",
@@ -13047,7 +13199,7 @@
             "ev_9"
           ],
           "citationIds": [
-            "cit_7"
+            "cit_8"
           ],
           "competencyIds": [
             "web_performance",
@@ -13069,7 +13221,7 @@
             "ev_9"
           ],
           "citationIds": [
-            "cit_8"
+            "cit_9"
           ],
           "competencyIds": [
             "web_vitals",
@@ -13091,7 +13243,7 @@
             "ev_10"
           ],
           "citationIds": [
-            "cit_14"
+            "cit_15"
           ],
           "competencyIds": [
             "typescript",
@@ -13283,7 +13435,7 @@
               "ev_11"
             ],
             "citationIds": [
-              "cit_18"
+              "cit_19"
             ],
             "competencyIds": [
               "react",
@@ -13305,7 +13457,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_18",
+              "id": "cit_19",
               "evidenceId": "ev_11",
               "competencyId": "react",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -13373,7 +13525,7 @@
               "ev_10"
             ],
             "citationIds": [
-              "cit_14"
+              "cit_15"
             ],
             "competencyIds": [
               "typescript",
@@ -13395,7 +13547,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_14",
+              "id": "cit_15",
               "evidenceId": "ev_10",
               "competencyId": "typescript",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -13523,7 +13675,7 @@
               "ev_11"
             ],
             "citationIds": [
-              "cit_20"
+              "cit_21"
             ],
             "competencyIds": [
               "css",
@@ -13545,7 +13697,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_20",
+              "id": "cit_21",
               "evidenceId": "ev_11",
               "competencyId": "css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -13613,7 +13765,7 @@
               "ev_11"
             ],
             "citationIds": [
-              "cit_19"
+              "cit_20"
             ],
             "competencyIds": [
               "tailwind_css",
@@ -13635,7 +13787,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_19",
+              "id": "cit_20",
               "evidenceId": "ev_11",
               "competencyId": "tailwind_css",
               "originalQuotation": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
@@ -13801,7 +13953,7 @@
               "ev_9"
             ],
             "citationIds": [
-              "cit_7"
+              "cit_8"
             ],
             "competencyIds": [
               "web_performance",
@@ -13817,7 +13969,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_7",
+              "id": "cit_8",
               "evidenceId": "ev_9",
               "competencyId": "web_performance",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -13883,7 +14035,7 @@
               "ev_9"
             ],
             "citationIds": [
-              "cit_8"
+              "cit_9"
             ],
             "competencyIds": [
               "web_vitals",
@@ -13899,7 +14051,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_8",
+              "id": "cit_9",
               "evidenceId": "ev_9",
               "competencyId": "web_vitals",
               "originalQuotation": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
@@ -13989,7 +14141,7 @@
               "ev_10"
             ],
             "citationIds": [
-              "cit_14"
+              "cit_15"
             ],
             "competencyIds": [
               "typescript",
@@ -14030,7 +14182,7 @@
           },
           "validatedCitations": [
             {
-              "id": "cit_14",
+              "id": "cit_15",
               "evidenceId": "ev_10",
               "competencyId": "typescript",
               "originalQuotation": "Languages: Go, Java, TypeScript, C++, SQL, Python",
@@ -14214,7 +14366,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_21",
+              "id": "cit_22",
               "evidenceId": "ev_12",
               "competencyId": "docker",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14267,7 +14419,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_22",
+              "id": "cit_23",
               "evidenceId": "ev_12",
               "competencyId": "kafka",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14294,7 +14446,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_23",
+              "id": "cit_24",
               "evidenceId": "ev_12",
               "competencyId": "kubernetes",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14349,7 +14501,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_24",
+              "id": "cit_25",
               "evidenceId": "ev_12",
               "competencyId": "postgresql",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14376,7 +14528,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_25",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "redis",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14403,7 +14555,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_26",
+              "id": "cit_27",
               "evidenceId": "ev_12",
               "competencyId": "linux_sysadmin",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14430,7 +14582,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_27",
+              "id": "cit_28",
               "evidenceId": "ev_12",
               "competencyId": "git",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14457,7 +14609,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_28",
+              "id": "cit_29",
               "evidenceId": "ev_12",
               "competencyId": "linux",
               "originalQuotation": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
@@ -14613,6 +14765,8 @@
           "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
+          "trainingMonths": 0,
+          "trainingYears": 0,
           "contractMonths": 0,
           "contractYears": 0,
           "partTimeMonths": 0,
@@ -25685,6 +25839,8 @@
           "internshipYears": 0,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
+          "trainingMonths": 0,
+          "trainingYears": 0,
           "contractMonths": 0,
           "contractYears": 0,
           "partTimeMonths": 0,
@@ -30746,6 +30902,8 @@
           "internshipYears": 0,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
+          "trainingMonths": 0,
+          "trainingYears": 0,
           "contractMonths": 0,
           "contractYears": 0,
           "partTimeMonths": 0,
@@ -38584,6 +38742,8 @@
           "internshipYears": 0.3,
           "apprenticeshipMonths": 0,
           "apprenticeshipYears": 0,
+          "trainingMonths": 0,
+          "trainingYears": 0,
           "contractMonths": 0,
           "contractYears": 0,
           "partTimeMonths": 0,

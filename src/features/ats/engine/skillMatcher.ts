@@ -1109,6 +1109,10 @@ export function matchRequiredSkills(
               (hasExplicitMention(b.originalText) ? 1 : 0) -
               (hasExplicitMention(a.originalText) ? 1 : 0);
             if (explicitDiff !== 0) return explicitDiff;
+            const activityDiff =
+              (b.sourceType !== 'SKILLS_SECTION' ? 1 : 0) -
+              (a.sourceType !== 'SKILLS_SECTION' ? 1 : 0);
+            if (activityDiff !== 0) return activityDiff;
             const directDiff =
               (b.competencyIds.includes(chosenCompId) ? 1 : 0) -
               (a.competencyIds.includes(chosenCompId) ? 1 : 0);

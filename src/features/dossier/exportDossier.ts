@@ -257,7 +257,10 @@ export function generateMarkdownDossier(model: DossierModel): string {
           : '';
       lines.push(`### Seniority & Eligibility Assessment`);
       lines.push(`- **Status**: ${senStatus} | **Gate**: ${gateLabel}${scopeStr}${provenanceStr}`);
-      lines.push(`- **Experience**: Demonstrated ${ats.seniorityMode.candidateYears} yrs vs Required ${ats.seniorityMode.requiredYears} yrs${monthDetail}. ${ats.seniorityMode.fitExplanation || ''}`.trim());
+      const trainingStr = (ats.seniorityMode.trainingMonths ?? 0) > 0
+        ? ` | Training: ${ats.seniorityMode.trainingMonths}m (excluded from professional tenure)`
+        : '';
+      lines.push(`- **Experience**: Demonstrated ${ats.seniorityMode.candidateYears} yrs vs Required ${ats.seniorityMode.requiredYears} yrs${monthDetail}${trainingStr}. ${ats.seniorityMode.fitExplanation || ''}`.trim());
       lines.push(``);
     }
 
@@ -288,6 +291,10 @@ export function generateMarkdownDossier(model: DossierModel): string {
 
     if (Array.isArray(ats.skillsInventory) && ats.skillsInventory.length > 0) {
       lines.push(`### Layer 3: Complete Skills Inventory (Must-Have vs Nice-to-Have)`);
+      if (ats.skillDivision) {
+        const sd = ats.skillDivision;
+        lines.push(`- **Skill Division**: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`);
+      }
       lines.push(`| Skill / Requirement | Category | Importance | Status | Extracted Citation |`);
       lines.push(`| :--- | :--- | :--- | :--- | :--- |`);
       for (const sk of ats.skillsInventory) {
@@ -316,6 +323,13 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`- **Missing Standard Sections**: ${missingSectionsStr}`);
     lines.push(`- **Weak Bullets**: ${fmt.weakBulletsCount ?? 0} weak bullets detected`);
     lines.push(`- **Metrics Ratio**: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets include quantified numbers`);
+    if (fmt.contactInfo) {
+      lines.push(`- **Contact Channels**: Email ${fmt.contactInfo.email || 'Missing'} | Phone ${fmt.contactInfo.phone || 'Missing'} | LinkedIn ${fmt.contactInfo.linkedin || 'Missing'} | GitHub ${fmt.contactInfo.github || 'Missing'}`);
+    }
+    if (ats.tenureSummary) {
+      const ts = ats.tenureSummary;
+      lines.push(`- **Tenure Breakdown**: Professional ${ts.professionalMonths}m | Internship ${ts.internshipMonths}m | Apprenticeship ${ts.apprenticeshipMonths}m | Training ${ts.trainingMonths}m | Contract ${ts.contractMonths}m | Project ${ts.projectMonths}m`);
+    }
     lines.push(``);
 
     const citations = ats.citationsList || (ats.authoritativeSnapshot?.evidence?.citations) || [];
@@ -346,6 +360,37 @@ export function generateMarkdownDossier(model: DossierModel): string {
         lines.push(
           `| "${escapeMarkdownCell(m.sourceQuote || '')}" | ${startOff}-${endOff} | ${escapeMarkdownCell(cats)} (${escapeMarkdownCell(m.attribution || 'UNKNOWN')}) | ${escapeMarkdownCell(m.polarity || 'NEUTRAL')}: ${escapeMarkdownCell(mathText)} | ${escapeMarkdownCell(decisionCell)} |`
         );
+      }
+      lines.push(``);
+    }
+
+    const lp = ats.atsLearningPath;
+    if (lp && lp.items && lp.items.length > 0) {
+      lines.push(`### Layer 6: Prerequisite-Ordered Learning Path (${lp.totalSkillsToAcquire} Skills to Acquire)`);
+      const stageDefs = [
+        { title: 'Stage 1: Foundation', items: lp.byStage.foundation },
+        { title: 'Stage 2: Core Role Skills', items: lp.byStage.core },
+        { title: 'Stage 3: Differentiators', items: lp.byStage.differentiators },
+      ];
+      for (const stg of stageDefs) {
+        if (!stg.items || stg.items.length === 0) continue;
+        lines.push(`#### ${stg.title}`);
+        for (const item of stg.items) {
+          lines.push(`- **#${item.stageOrder} ${item.canonical}** [${item.required === 'must' ? 'MUST-HAVE' : 'PREFERRED'} | ${item.status.toUpperCase()}]`);
+          lines.push(`  - Why it matters: ${item.whyItMatters}`);
+          lines.push(`  - 3-Step Mastery: ${item.steps.map((s) => `${s.stepNumber}. ${s.title}: ${s.action}`).join(' | ')}`);
+          lines.push(`  - Resume Bullet Template: \`${item.exampleBullet}\``);
+          lines.push(`  - Evidence of Done: ${item.evidenceOfDone.join('; ')}`);
+        }
+      }
+      lines.push(``);
+    }
+
+    if (lp && lp.rewrites && lp.rewrites.length > 0) {
+      lines.push(`### Layer 7: Grounded Resume Bullet Rewrites (${lp.rewrites.length} Upgrades)`);
+      for (const rw of lp.rewrites) {
+        lines.push(`- **Before (Score ${rw.score})**: ${rw.originalBullet}`);
+        lines.push(`  - **After (${rw.weakness})**: ${rw.templateRewrite}`);
       }
       lines.push(``);
     }

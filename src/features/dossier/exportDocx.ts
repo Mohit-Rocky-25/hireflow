@@ -318,7 +318,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         new Paragraph({
           children: [
             new TextRun({ text: 'Experience: ', bold: true }),
-            new TextRun(`Demonstrated ${ats.seniorityMode.candidateYears} yrs vs Required ${ats.seniorityMode.requiredYears} yrs${monthDetail}. `),
+            new TextRun(`Demonstrated ${ats.seniorityMode.candidateYears} yrs vs Required ${ats.seniorityMode.requiredYears} yrs${monthDetail}${(ats.seniorityMode.trainingMonths ?? 0) > 0 ? ` | Training: ${ats.seniorityMode.trainingMonths}m (excluded from professional tenure)` : ''}. `),
             new TextRun(ats.seniorityMode.fitExplanation || ''),
           ],
         }),
@@ -377,30 +377,38 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
     }
 
     if (Array.isArray(ats.skillsInventory) && ats.skillsInventory.length > 0) {
+      const sd = ats.skillDivision;
       children.push(
         new Paragraph({
           text: 'LAYER 3: TARGET JOB SKILLS INVENTORY',
           heading: HeadingLevel.HEADING_2,
         }),
+        ...(sd
+          ? [
+              new Paragraph({
+                text: `Division: ${sd.total} Total | ${sd.verified} Verified in Bullets | ${sd.weak} Skills List Only | ${sd.missing} Missing | Must-Have: ${sd.mustVerified}/${sd.mustHave} | Preferred: ${sd.niceVerified}/${sd.preferred}`,
+              }),
+            ]
+          : []),
         new Table({
           width: { size: 100, type: WidthType.PERCENTAGE },
           rows: [
             new TableRow({
               children: [
-                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Skill', bold: true })] })] }),
+                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Skill (Importance)', bold: true })] })] }),
                 new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Category', bold: true })] })] }),
-                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Presentation Status', bold: true })] })] }),
-                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Engine Status', bold: true })] })] }),
+                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Status', bold: true })] })] }),
+                new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: 'Evidence Quote', bold: true })] })] }),
               ],
             }),
             ...ats.skillsInventory.map(
               (sk) =>
                 new TableRow({
                   children: [
-                    new TableCell({ children: [new Paragraph(sk.canonical || '')] }),
+                    new TableCell({ children: [new Paragraph(`${sk.canonical || ''} (${String(sk.required || 'must').toUpperCase()})`)] }),
                     new TableCell({ children: [new Paragraph(sk.category || 'Skill')] }),
                     new TableCell({ children: [new Paragraph(String(sk.status || 'Verified').toUpperCase() + (sk.isSubstituteMatch ? ' [SUB]' : ''))] }),
-                    new TableCell({ children: [new Paragraph(sk.engineStatus || (sk.status === 'verified' ? 'SATISFIED' : 'NOT_DEMONSTRATED'))] }),
+                    new TableCell({ children: [new Paragraph(sk.evidenceQuotes?.[0] ? `"${sk.evidenceQuotes[0]}"` : sk.engineStatus || '—')] }),
                   ],
                 })
             ),
@@ -425,7 +433,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     children.push(
       new Paragraph({
-        text: 'LAYER 4: FORMATTING, STRUCTURAL & BULLET AUDIT',
+        text: 'LAYER 4: FORMATTING, CONTACT CHANNELS & TENURE AUDIT',
         heading: HeadingLevel.HEADING_2,
       }),
       new Paragraph({ text: `• Total Word Count: ${fmt.wordCount ?? 0} words` }),
@@ -433,6 +441,20 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       new Paragraph({ text: `• Missing Standard Sections: ${missingSectionsStr}` }),
       new Paragraph({ text: `• Weak Bullets: ${fmt.weakBulletsCount ?? 0} weak bullets detected` }),
       new Paragraph({ text: `• Quantified Metrics: ${Math.round((fmt.metricsRatio ?? 0) * 100)}% of bullets include numerical metrics` }),
+      ...(fmt.contactInfo
+        ? [
+            new Paragraph({
+              text: `• Contact Channels: Email ${fmt.contactInfo.email || 'Missing'} | Phone ${fmt.contactInfo.phone || 'Missing'} | LinkedIn ${fmt.contactInfo.linkedin || 'Missing'} | GitHub ${fmt.contactInfo.github || 'Missing'}`,
+            }),
+          ]
+        : []),
+      ...(ats.tenureSummary
+        ? [
+            new Paragraph({
+              text: `• Tenure Breakdown: Professional ${ats.tenureSummary.professionalMonths}m | Internship ${ats.tenureSummary.internshipMonths}m | Apprenticeship ${ats.tenureSummary.apprenticeshipMonths}m | Training ${ats.tenureSummary.trainingMonths}m | Contract ${ats.tenureSummary.contractMonths}m | Project ${ats.tenureSummary.projectMonths}m`,
+            }),
+          ]
+        : []),
       new Paragraph({ text: '' })
     );
 
@@ -538,6 +560,56 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
             ),
           ],
         }),
+        new Paragraph({ text: '' })
+      );
+    }
+
+    const lp = ats.atsLearningPath;
+    if (lp && lp.items && lp.items.length > 0) {
+      children.push(
+        new Paragraph({
+          text: `LAYER 6: PREREQUISITE-ORDERED LEARNING PATH (${lp.totalSkillsToAcquire} SKILLS)`,
+          heading: HeadingLevel.HEADING_2,
+        })
+      );
+      const stageDefs = [
+        { title: 'Stage 1: Foundation', items: lp.byStage.foundation },
+        { title: 'Stage 2: Core Role Skills', items: lp.byStage.core },
+        { title: 'Stage 3: Differentiators', items: lp.byStage.differentiators },
+      ];
+      for (const stg of stageDefs) {
+        if (!stg.items || stg.items.length === 0) continue;
+        children.push(new Paragraph({ text: stg.title, heading: HeadingLevel.HEADING_3 }));
+        for (const item of stg.items) {
+          children.push(
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: `#${item.stageOrder} ${item.canonical} [${item.required === 'must' ? 'MUST-HAVE' : 'PREFERRED'} | ${item.status.toUpperCase()}]`,
+                  bold: true,
+                }),
+              ],
+            }),
+            new Paragraph({ text: `Why it matters: ${item.whyItMatters}` }),
+            new Paragraph({ text: `3-Step Mastery: ${item.steps.map((s) => `${s.stepNumber}. ${s.title}: ${s.action}`).join(' | ')}` }),
+            new Paragraph({ text: `Resume Bullet Template: ${item.exampleBullet}` }),
+            new Paragraph({ text: `Evidence of Done: ${item.evidenceOfDone.join('; ')}` })
+          );
+        }
+      }
+      children.push(new Paragraph({ text: '' }));
+    }
+
+    if (lp && lp.rewrites && lp.rewrites.length > 0) {
+      children.push(
+        new Paragraph({
+          text: `LAYER 7: GROUNDED RESUME BULLET REWRITES (${lp.rewrites.length} UPGRADES)`,
+          heading: HeadingLevel.HEADING_2,
+        }),
+        ...lp.rewrites.flatMap((rw) => [
+          new Paragraph({ text: `• Before (Score ${rw.score}): ${rw.originalBullet}` }),
+          new Paragraph({ text: `  After (${rw.weakness}): ${rw.templateRewrite}` }),
+        ]),
         new Paragraph({ text: '' })
       );
     }

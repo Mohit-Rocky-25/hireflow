@@ -58,6 +58,8 @@ export interface TenureBreakdown {
   internshipYears: number;
   apprenticeshipMonths: number;
   apprenticeshipYears: number;
+  trainingMonths: number;
+  trainingYears: number;
   contractMonths: number;
   contractYears: number;
   partTimeMonths: number;
@@ -622,6 +624,7 @@ export function calculateTenure(
   const fullTimeIntervals: Array<{ start: number; end: number }> = [];
   const internshipIntervals: Array<{ start: number; end: number }> = [];
   const apprenticeshipIntervals: Array<{ start: number; end: number }> = [];
+  const trainingIntervals: Array<{ start: number; end: number }> = [];
   const contractIntervals: Array<{ start: number; end: number }> = [];
   const partTimeIntervals: Array<{ start: number; end: number }> = [];
   const projectIntervals: Array<{ start: number; end: number }> = [];
@@ -704,6 +707,14 @@ export function calculateTenure(
       minProfessionalIntervals.push(minSpan);
     }
 
+    if (
+      interval.type !== 'INTERNSHIP' &&
+      interval.type !== 'APPRENTICESHIP' &&
+      isTraineeTitle(`${interval.roleTitle || ''} ${interval.employerOrProject || ''}`.trim())
+    ) {
+      trainingIntervals.push(span);
+    }
+
     switch (interval.type) {
       case 'FULL_TIME':
       case 'UNKNOWN':
@@ -742,6 +753,7 @@ export function calculateTenure(
 
   const internshipMonths = calculateUniqueCoveredMonths(internshipIntervals);
   const apprenticeshipMonths = calculateUniqueCoveredMonths(apprenticeshipIntervals);
+  const trainingMonths = calculateUniqueCoveredMonths(trainingIntervals);
   const contractMonths = calculateUniqueCoveredMonths(contractIntervals);
   const partTimeMonths = calculateUniqueCoveredMonths(partTimeIntervals);
   const projectMonths = calculateUniqueCoveredMonths(projectIntervals);
@@ -787,6 +799,8 @@ export function calculateTenure(
     internshipYears: Math.round((internshipMonths / 12) * 10) / 10,
     apprenticeshipMonths,
     apprenticeshipYears: Math.round((apprenticeshipMonths / 12) * 10) / 10,
+    trainingMonths,
+    trainingYears: Math.round((trainingMonths / 12) * 10) / 10,
     contractMonths,
     contractYears: Math.round((contractMonths / 12) * 10) / 10,
     partTimeMonths,

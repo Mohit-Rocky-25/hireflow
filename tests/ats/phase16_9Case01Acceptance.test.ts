@@ -236,11 +236,65 @@ describe('Case 01 Acceptance Remediation & End-to-End Verification', () => {
     expect(md).toContain('- **Candidate**: AARAV MEHTA');
     expect(md).not.toContain('- **Candidate**: AARAV MEHTA (Scanned Resume)');
     expect(md).toContain('- **Source File**: Scanned Resume');
+    expect(md).toContain('Training: 6m (excluded from professional tenure)');
+    expect(md).toContain('**Skill Division**:');
+    expect(md).toContain('**Contact Channels**:');
+    expect(md).toContain('**Tenure Breakdown**: Professional 0m | Internship 0m | Apprenticeship 0m | Training 6m');
+    expect(md).toContain('### Layer 6: Prerequisite-Ordered Learning Path');
+    expect(model.atsDiagnostics?.skillDivision?.total).toBeGreaterThan(0);
+    expect(model.atsDiagnostics?.tenureSummary?.trainingMonths).toBe(6);
+    expect(model.atsDiagnostics?.atsLearningPath?.items.length).toBeGreaterThan(0);
 
     const docx = await generateDocxDossier(model);
     const pdf = await generatePdfDossier(model);
     expect(docx.size).toBeGreaterThan(0);
     expect(pdf.byteLength).toBeGreaterThan(0);
+  });
+
+  it('verifies preferred deployment recognition, practised/supervision quote validity, and 6m training duration', () => {
+    const resumePractised = CASE01_RESUME.replace(
+      '- Participated in supervised debugging and unit testing exercises.',
+      '- Practised debugging, unit testing and API validation using Postman under mentor supervision.'
+    );
+    const { result } = runAtsEngine(resumePractised, CASE01_JD, 'auto');
+    const snap = createAuthoritativeReportSnapshot(result, resumePractised, CASE01_JD, {
+      resumeFileName: 'Scanned Resume',
+      targetCompany: result.employerName || undefined,
+      candidateName: result.candidateName || undefined,
+    });
+
+    // 1. Preferred Application Deployment recognized; Monitoring remains missing; no cloud/container inference
+    const deployComp = snap.competencies.find((c) => c.skillId === 'application_deployment');
+    const monitorComp = snap.competencies.find((c) => c.skillId === 'monitoring_observability');
+    expect(deployComp).toBeDefined();
+    expect(deployComp?.required).toBe('nice');
+    expect(deployComp?.found).toBe(true);
+    expect(monitorComp?.required).toBe('nice');
+    expect(monitorComp?.found).toBe(false);
+    for (const cloudId of ['aws', 'azure', 'docker', 'kubernetes', 'ci_cd']) {
+      const c = snap.competencies.find((x) => x.skillId === cloudId);
+      if (c) expect(c.found).toBe(false);
+    }
+
+    // 2. "Practised debugging, unit testing and API validation using Postman under mentor supervision." -> VERIFIED_EXACT + PARTIALLY_SUPPORTED
+    const practisedCits = (result.citationLedger?.citations || []).filter((c) =>
+      c.originalQuotation.includes('Practised debugging')
+    );
+    expect(practisedCits.length).toBeGreaterThan(0);
+    for (const cit of practisedCits) {
+      expect(cit.validationStatus).toBe('VERIFIED_EXACT');
+      expect(cit.claimSupport).toBe('PARTIALLY_SUPPORTED');
+      expect(cit.sourceType).toBe('UNKNOWN');
+      expect(cit.environmentMaturity).not.toBe('PRODUCTION');
+    }
+
+    // 3. Training duration exposed separately (6m) without inflating professional tenure (0m)
+    const tb = result.seniorityMatchResult?.tenureBreakdown;
+    expect(tb?.totalProfessionalMonths).toBe(0);
+    expect(tb?.internshipMonths).toBe(0);
+    expect(tb?.apprenticeshipMonths).toBe(0);
+    expect(tb?.trainingMonths).toBe(6);
+    expect(snap.seniority.trainingMonths).toBe(6);
   });
 
   it('verifies metric semantics, direct SQL/PostgreSQL selection, quote/claim separation, and markdown employer cleanup', () => {

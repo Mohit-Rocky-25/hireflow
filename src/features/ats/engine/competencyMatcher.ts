@@ -618,6 +618,18 @@ export function evaluateSingleCompetency(
     }
   } else if (projectRecords.length > 0) {
     matchedEvidence.push(...projectRecords);
+    const mentionTok = canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const idTok = reqId.replace(/_/g, '[\\s_-]?').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const explicitRx = new RegExp(`(?:^|[^a-z0-9])${mentionTok}(?:$|[^a-z0-9])|(?:^|[^a-z0-9])${idTok}(?:$|[^a-z0-9])`, 'i');
+    const extraExplicit = positiveEvRecords.filter(
+      e =>
+        e.sourceType !== 'SKILLS_SECTION' &&
+        !projectRecords.some(p => p.id === e.id) &&
+        explicitRx.test(e.originalText)
+    );
+    if (extraExplicit.length > 0) {
+      matchedEvidence.push(...extraExplicit);
+    }
     const hasProductionProject = projectRecords.some(p => p.environmentMaturity === 'PRODUCTION');
     const originLabel =
       projectRecords[0].sourceType === 'PERSONAL_PROJECT' && projectRecords[0].environmentMaturity === 'PROTOTYPE'

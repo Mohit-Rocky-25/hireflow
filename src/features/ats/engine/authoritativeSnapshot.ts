@@ -240,6 +240,8 @@ export interface AuthoritativeReportSnapshot {
     minPossibleWorkMonths?: number;
     maxPossibleWorkMonths?: number;
     internshipMonths?: number;
+    apprenticeshipMonths?: number;
+    trainingMonths?: number;
     explanation: string;
     formattedRequired: string;
     formattedDemonstrated: string;
@@ -764,6 +766,8 @@ export function createAuthoritativeReportSnapshot(
       minPossibleWorkMonths: seniorityMatch?.tenureBreakdown?.minPossibleWorkMonths,
       maxPossibleWorkMonths: seniorityMatch?.tenureBreakdown?.maxPossibleWorkMonths,
       internshipMonths: seniorityMatch?.tenureBreakdown?.internshipMonths,
+      apprenticeshipMonths: seniorityMatch?.tenureBreakdown?.apprenticeshipMonths,
+      trainingMonths: seniorityMatch?.tenureBreakdown?.trainingMonths,
       explanation: seniorityMatch?.explanation ?? result.seniorityFit?.fitExplanation ?? '',
       formattedRequired: seniorityMatch?.formattedRequired ?? `${result.seniorityFit?.requiredYears || 0} years`,
       formattedDemonstrated: seniorityMatch?.formattedDemonstrated ?? `${result.seniorityFit?.candidateYears || 0} years`,
