@@ -335,7 +335,8 @@ export function sanitizeReportPlaceholders<T>(report: T): T {
  */
 export function validateReport(report: any): ValidateReportResult {
   const violations: ReportViolation[] = [];
-  const isDevOrTest = process.env.NODE_ENV !== 'production';
+  const isDevOrTest =
+    typeof process !== 'undefined' && process.env ? process.env.NODE_ENV !== 'production' : Boolean((import.meta as any)?.env?.DEV);
 
   const r = report || {};
 
@@ -1179,7 +1180,9 @@ export function validateReport(report: any): ValidateReportResult {
 
   const isValid = violations.length === 0;
 
-  if (!isValid && isDevOrTest && process.env.STRICT_REPORT_VALIDATOR === 'true') {
+  const strictValidator =
+    typeof process !== 'undefined' && process.env?.STRICT_REPORT_VALIDATOR === 'true';
+  if (!isValid && isDevOrTest && strictValidator) {
     const msg = violations.map((v) => `[${v.check}] ${v.message}`).join('\n');
     throw new Error(`Report Integrity Violations Detected:\n${msg}`);
   }

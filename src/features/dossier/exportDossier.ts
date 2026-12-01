@@ -469,10 +469,14 @@ export function triggerDownload(blob: Blob | Uint8Array | ArrayBuffer, filename:
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  a.rel = 'noopener';
+  a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setTimeout(() => {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 1500);
 }
 
 export async function createDossierModelFromAudit(audit: AuditEntry): Promise<DossierModel> {
@@ -517,19 +521,26 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
 
   const userId = useAuthStore.getState().userId;
 
-  if (!resumeText && audit.resume?.snapshotHash) {
+  const isLocalPlaceholderHash = (h?: string) => !h || h === 'res-snapshot-local' || h === 'jd-snapshot-local';
+  const fetchWithTimeout = async (hash: string) => {
+    const snap = await Promise.race([
+      cloudRepository.fetchSnapshot(hash, userId),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
+    ]);
+    return snap?.text;
+  };
+
+  if (!resumeText && !isLocalPlaceholderHash(audit.resume?.snapshotHash)) {
     try {
-      const snap = await cloudRepository.fetchSnapshot(audit.resume.snapshotHash, userId);
-      resumeText = snap?.text;
+      resumeText = await fetchWithTimeout(audit.resume!.snapshotHash!);
     } catch {
       /* ignore */
     }
   }
 
-  if (!jdText && audit.jd?.snapshotHash) {
+  if (!jdText && !isLocalPlaceholderHash(audit.jd?.snapshotHash)) {
     try {
-      const snap = await cloudRepository.fetchSnapshot(audit.jd.snapshotHash, userId);
-      jdText = snap?.text;
+      jdText = await fetchWithTimeout(audit.jd!.snapshotHash!);
     } catch {
       /* ignore */
     }
