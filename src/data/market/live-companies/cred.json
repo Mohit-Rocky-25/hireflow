@@ -7,8 +7,8 @@
   "sector": "FinTech",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://cred.club",
-  "lastSyncedAt": "2026-11-28T09:59:25.516Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-01T18:55:41.170Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -145,7 +145,7 @@
       "department": "data science",
       "source": "Official CRED Lever ATS Feed",
       "sourceUrl": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
+      "lastVerified": "2026-12-01T18:55:41.170Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "e351eceb0e0fcf7115910ea6993db09a65b061325bfd7274cb81a61e4a0543da",
@@ -177,6 +177,43 @@
       ],
       "requiredQualifications": [],
       "fullText": "fraud analytics engineer\n\nwhat is CRED?\n \nCRED is an exclusive community for India’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. \n \nhere’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better. \n \nhere’s what will be in store for you at CRED once you join as a part of the datascience fraud team:\n\nrole overview\nas a fraud analyst at CRED, you’ll work at the intersection of data, technology and fraud prevention to identify and prevent emerging fraud patterns across products.\nfraud patterns continue to evolve, making it important to identify and address emerging risks and vulnerabilities. you’ll think like an adversary -analyse data and system behaviour, spot unusual patterns and vulnerabilities, and work closely with data science, product and engineering teams to build practical solutions that prevent fraud.\nthis is a hands-on problem-solving role. you don’t need to be a fraud expert or a deep ml specialist. what matters is strong analytical and coding fundamentals, curiosity, and the ability to approach problems from first principles.\n\n\nwhat will you do?:\nanalyse large datasets to identify unusual patterns, behaviours and signals that could indicate emerging fraud.\ninvestigate how fraudsters may be exploiting products, processes or system vulnerabilities.\ndevelop hypotheses, test them through data and translate findings into practical fraud detection approaches.\nwork with data science and engineering to identify and close gaps in fraud detection and prevention.\nidentify new signals and approaches that can improve our ability to detect evolving fraud patterns.\nbuild and iterate on detection logic and solutions as fraud patterns and attack methods change.\npartner with product and engineering teams across CRED to understand new product flows and identify potential fraud risks.\nwork closely with engineering to implement signals, controls and other prevention mechanisms.\noperate across different products and problem statements as fraud is a horizontal problem across CRED.\nstay curious about how systems work and how they can be exploited.\nlearn continuously as new fraud patterns, technologies and vulnerabilities emerge.\nbring an adversarial / \"hacker\" mindset to problem solving , think beyond the obvious solution and challenge existing assumptions.\n\nyou should apply if you::\nhave 1–2 years of experience in data science, analytics, engineering or a related technical role.\nhave strong sql and analytical skills and are comfortable working with large datasets.\nhave good hands-on python/coding experience.\nhave a basic understanding of data science /ML concepts such as features, models and how models are deployed. you do not need to be an ml specialist or have built fraud mo"
+    },
+    {
+      "id": "lever-9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
+      "title": "contact centre platform specialist",
+      "level": "Mid-Level",
+      "desc": "Official live role verified directly from CRED's Lever career feed.",
+      "location": "bengaluru",
+      "workplaceType": "unspecified",
+      "team": "operations excellence",
+      "department": "operations",
+      "source": "Official CRED Lever ATS Feed",
+      "sourceUrl": "https://jobs.lever.co/cred/9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
+      "lastVerified": "2026-12-01T18:55:41.170Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "d8be1bf0f3a274d6c07574e6c94b0a27fd5e869b39b74ddaf91e9763aa0e0e88",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "responsibilities": [
+        "develop and drive the roadmap for dialer and contact-centre platform improvements, prioritising initiatives based on customer impact, agent experience, operational risk, and business needs",
+        "identify opportunities to simplify call-handling processes, improve agent experience, optimise platform integrations, and reduce manual effort and operational friction",
+        "drive the investigation and resolution of recurring platform issues through structured troubleshooting, root-cause analysis, preventive actions, and effective incident and change management",
+        "improve platform health monitoring and ensure critical customer-support workflows are reliable, well-documented, and operationally ready",
+        "partner with Data and Engineering teams to improve the reliability, availability, and integrity of dialer and contact-centre data while reducing manual reporting efforts",
+        "work closely with Operations, Technology, Data, Security, and external platform partners to translate business requirements into technical improvements and drive seamless execution",
+        "support platform configuration, access management, security requirements, and testing of platform and integration changes before release"
+      ],
+      "requiredQualifications": [],
+      "fullText": "contact centre platform specialist\n\nwhat you will do?:\ndevelop and drive the roadmap for dialer and contact-centre platform improvements, prioritising initiatives based on customer impact, agent experience, operational risk, and business needs\nidentify opportunities to simplify call-handling processes, improve agent experience, optimise platform integrations, and reduce manual effort and operational friction\ndrive the investigation and resolution of recurring platform issues through structured troubleshooting, root-cause analysis, preventive actions, and effective incident and change management\nimprove platform health monitoring and ensure critical customer-support workflows are reliable, well-documented, and operationally ready\npartner with Data and Engineering teams to improve the reliability, availability, and integrity of dialer and contact-centre data while reducing manual reporting efforts\nwork closely with Operations, Technology, Data, Security, and external platform partners to translate business requirements into technical improvements and drive seamless execution\nsupport platform configuration, access management, security requirements, and testing of platform and integration changes before release\n\nyou should apply if you::\nhave hands-on experience supporting, administering, or improving dialer, telephony, or cloud-based contact-centre platforms\npossess a strong understanding of contact-centre operations and the technology workflows that enable agent productivity and customer interactions\nhave experience evaluating and managing platform integrations, and coordinating technical requirements and changes with Engineering or Data teams\nbring a structured approach to troubleshooting, incident management, root-cause analysis, testing, and continuous improvement\npossess strong analytical, problem-solving, and prioritisation skills, with the ability to balance customer experience and operational impact\ncan communicate effectively and drive alignment across technical and non-technical stakeholders, including external technology partners\n\n"
     }
   ]
 }
