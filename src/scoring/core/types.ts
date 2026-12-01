@@ -53,7 +53,10 @@ export interface PillarTraceItem {
   rawScore: number;                                     // 0-100
   nominalWeight: number;                                // nominal profile weight
   effectiveWeight: number;                              // renormalized weight (0-1)
-  contribution: number;                                 // rawScore * effectiveWeight
+  contribution: number;                                 // rawScore * effectiveWeight (* relevanceFactor if scaled)
+  rawContribution?: number;                             // unscaled rawScore * effectiveWeight
+  relevanceFactor?: number;                             // domain relevance scaling factor (D20)
+  relevanceReason?: string;                             // D20 scaling explanation
   subScores: SubScoreTraceItem[];
   flags: string[];
 }

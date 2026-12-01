@@ -246,7 +246,11 @@ export function generateMarkdownDossier(model: DossierModel): string {
       const maxPts = Math.round((dim.effectiveWeight ?? 0) * 100);
       const isApplicable = dim.applicable !== false && maxPts > 0;
       if (isApplicable) {
-        lines.push(`- **${dim.label}**: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)`);
+        const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
+        const scaleSuffix = hasRelScale
+          ? ` (raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)} = ${dim.contribution ?? 0})`
+          : '';
+        lines.push(`- **${dim.label}**: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)${scaleSuffix}`);
       } else {
         lines.push(`- **${dim.label}**: N/A (Redistributed) (0%)${dim.notApplicableReason ? ` — ${dim.notApplicableReason}` : ''}`);
       }

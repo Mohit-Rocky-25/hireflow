@@ -1299,9 +1299,14 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       const [okLabel, warnLabel] = DIMENSION_HEALTH_LABELS[dim.id] || ['Optimal', 'Needs Attention'];
       const effectiveWarnLabel =
         dim.id === 'impactMetrics' && (dim.contribution ?? 0) > 0 ? 'Partial Impact' : warnLabel;
+      const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
       return {
         label: dim.label,
-        score: isApplicable ? `${dim.contribution ?? 0} / ${maxPts} pts` : 'N/A (Redistributed)',
+        score: !isApplicable
+          ? 'N/A (Redistributed)'
+          : hasRelScale
+          ? `${dim.contribution ?? 0} / ${maxPts} pts (raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)})`
+          : `${dim.contribution ?? 0} / ${maxPts} pts`,
         weight: `${maxPts}%`,
         status: !isApplicable ? 'Redistributed' : ratio >= 0.7 ? okLabel : effectiveWarnLabel,
       };

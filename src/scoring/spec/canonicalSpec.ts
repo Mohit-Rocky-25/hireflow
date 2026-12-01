@@ -767,6 +767,13 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       maxPerBulletShare: 0.5,
       targetDistinctFamilies: 3,
     },
+    domainRelevanceScaling: {
+      relevanceFloor: 0.4,
+      relevanceFullAt: 0.5,
+      scaledPillars: ['evidence_quality', 'project_readiness', 'experience_fit'],
+    },
+    internshipTenureCredit: 0.5,
+    internshipCreditMaxRequiredMonths: 24,
     scoreRange: {
       baseByParseQuality: {
         high: 2,
@@ -837,8 +844,8 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       tableId: 'roasterParameters',
       sourceKind: 'editorial',
       lastReviewed: '2026-12-01',
-      citation: 'HireFlow methodology review 2026-12-01 (D14, D17, D19)',
-      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), impliedYearsByLevel ({mid:1,senior:4,lead:7}), lowMandatoryCoverageThreshold (0.5), projectReadinessGaming (2 families/2 bullets/0.5 per-bullet cap), and score range.',
+      citation: 'HireFlow methodology review 2026-12-01 (D14, D17, D19, D20, D21)',
+      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), impliedYearsByLevel ({mid:1,senior:4,lead:7}), lowMandatoryCoverageThreshold (0.5), projectReadinessGaming (2 families/2 bullets/0.5 per-bullet cap), domainRelevanceScaling (floor 0.4, fullAt 0.5), internshipTenureCredit (0.5 up to 24m), and score range.',
     },
     {
       tableId: 'subFeatureApplicability',

@@ -2,7 +2,7 @@
   "ats_single_backend": {
     "success": true,
     "result": {
-      "score": 53,
+      "score": 45,
       "band": "Needs work",
       "confidence": "High",
       "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
@@ -4738,11 +4738,11 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 53% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "requirement_coverage": 15.6,
-        "evidence_quality": 15,
-        "project_readiness": 7.2,
+        "evidence_quality": 10,
+        "project_readiness": 4.8,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -6416,21 +6416,21 @@
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 15,
+              "earned": 10,
               "max": 25,
               "formula": "raw(60) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 15
+                "count": 10
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 7.2,
+              "earned": 4.8,
               "max": 20,
               "formula": "raw(36) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 7.2
+                "count": 4.8
               }
             },
             {
@@ -6454,12 +6454,12 @@
               }
             }
           ],
-          "totalEarned": 52.8,
+          "totalEarned": 45.4,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 52.8,
+          "preClampScore": 45.4,
           "wasClamped": false,
-          "roundedScore": 53
+          "roundedScore": 45
         },
         "penalties": [],
         "fixes": [
@@ -6911,7 +6911,7 @@
         "verdict": {
           "band": "Needs work",
           "headline": "Low Core Coverage (2/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 53% fit score in the Needs work band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -6978,8 +6978,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 53,
-        "oneLineVerdict": "Needs work (53%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 45,
+        "oneLineVerdict": "Needs work (45%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated PostgreSQL",
@@ -7030,7 +7030,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 53
+            "score": 45
           }
         ],
         "strongestEvidence": [
@@ -7632,7 +7632,7 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
           "roleFamily": "Frontend",
@@ -7778,7 +7778,10 @@
             "rawScore": 60,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 15,
+            "contribution": 10,
+            "rawContribution": 15,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -7825,7 +7828,10 @@
             "rawScore": 36,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 7.2,
+            "contribution": 4.8,
+            "rawContribution": 7.2,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -7912,16 +7918,19 @@
             "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
+            "rawContribution": 0,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 53,
-        "compositeDisplay": 53,
+        "composite": 45,
+        "compositeDisplay": 45,
         "band": {
-          "low": 51,
-          "high": 55,
+          "low": 43,
+          "high": 47,
           "width": 4,
           "label": "Stable"
         },
@@ -7930,25 +7939,26 @@
           "Low mandatory coverage: 2 of 9 required skills evidenced"
         ],
         "advisories": [
-          "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction)."
+          "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction).",
+          "Borderline score range [43, 47] crosses a verdict band boundary."
         ],
-        "rawSubtotal": 52.8,
+        "rawSubtotal": 45.4,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 52.8,
+        "preClampScore": 45.4,
         "wasClamped": false,
-        "borderline": false,
+        "borderline": true,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 51,
-        "high": 55,
+        "low": 43,
+        "high": 47,
         "width": 4,
         "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -8269,7 +8279,7 @@
   "ats_single_frontend": {
     "success": true,
     "result": {
-      "score": 41,
+      "score": 32,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
@@ -13285,13 +13295,13 @@
           ]
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 41% fit score in the Weak match band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "requirement_coverage": 9.1,
-        "evidence_quality": 15,
-        "project_readiness": 5.4,
+        "evidence_quality": 8.6,
+        "project_readiness": 3.1,
         "parser_friendliness": 10,
-        "experience_fit": 1.5
+        "experience_fit": 1.1
       },
       "activeWeights": {
         "requirement_coverage": 35,
@@ -15773,21 +15783,21 @@
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 15,
+              "earned": 8.6,
               "max": 25,
               "formula": "raw(60) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 15
+                "count": 8.6
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 5.4,
+              "earned": 3.1,
               "max": 15,
               "formula": "raw(36) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 5.4
+                "count": 3.1
               }
             },
             {
@@ -15803,20 +15813,20 @@
             {
               "factor": "experience_fit",
               "factorLabel": "Experience & Seniority Fit",
-              "earned": 1.5,
+              "earned": 1.1,
               "max": 15,
-              "formula": "raw(10) * effectiveWeight(15.0%)",
+              "formula": "raw(13) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 1.5
+                "count": 1.1
               }
             }
           ],
-          "totalEarned": 41,
+          "totalEarned": 31.9,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 41,
+          "preClampScore": 31.9,
           "wasClamped": false,
-          "roundedScore": 41
+          "roundedScore": 32
         },
         "penalties": [],
         "fixes": [
@@ -16483,7 +16493,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low Core Coverage (2/14 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 41% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -16550,8 +16560,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 41,
-        "oneLineVerdict": "Weak match match (41%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
+        "finalScore": 32,
+        "oneLineVerdict": "Weak match match (32%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
         "strengths": [
           {
             "title": "Demonstrated Web Performance Optimization",
@@ -16602,7 +16612,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 41
+            "score": 32
           }
         ],
         "strongestEvidence": [
@@ -17593,7 +17603,7 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "2+ yrs",
           "roleFamily": "Frontend",
@@ -17784,7 +17794,10 @@
             "rawScore": 60,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 15,
+            "contribution": 8.6,
+            "rawContribution": 15,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -17831,7 +17844,10 @@
             "rawScore": 36,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 5.4,
+            "contribution": 3.1,
+            "rawContribution": 5.4,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -17915,37 +17931,41 @@
             "rawInputs": {
               "candidateYears": 0,
               "requiredYears": 1,
-              "demonstratedMonths": 0,
+              "demonstratedMonths": 1.5,
               "requiredMonths": 12,
-              "shortfallMonths": 12,
+              "shortfallMonths": 10.5,
               "requirementSource": "explicit_jd",
               "yearsGap": 1,
               "overqualified": false
             },
-            "rawScore": 10,
+            "rawScore": 13,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 1.5,
+            "contribution": 1.1,
+            "rawContribution": 1.95,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_tenure_alignment",
                 "label": "Tenure & Seniority Alignment",
-                "score": 10,
+                "score": 13,
                 "weight": 100,
-                "contribution": 10
+                "contribution": 13
               }
             ],
             "flags": [
-              "Below stated minimum: demonstrated 0 of required 12 months"
+              "includes 3 months of internship at 50%",
+              "Below stated minimum: demonstrated 1.5 of required 12 months"
             ]
           }
         ],
         "adjustments": [],
-        "composite": 41,
-        "compositeDisplay": 41,
+        "composite": 32,
+        "compositeDisplay": 32,
         "band": {
-          "low": 39,
-          "high": 43,
+          "low": 30,
+          "high": 34,
           "width": 4,
           "label": "Stable"
         },
@@ -17956,23 +17976,23 @@
         "advisories": [
           "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 41,
+        "rawSubtotal": 31.9,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 41,
+        "preClampScore": 31.9,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 39,
-        "high": 43,
+        "low": 30,
+        "high": 34,
         "width": 4,
         "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -18293,7 +18313,7 @@
   "ats_stuffed_backend": {
     "success": true,
     "result": {
-      "score": 29,
+      "score": 23,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (136) outside recommended 250-1200 advisory range (no deduction)",
@@ -24236,11 +24256,11 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 29% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 23% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
         "requirement_coverage": 14,
-        "evidence_quality": 8.3,
-        "project_readiness": 1.2,
+        "evidence_quality": 3.3,
+        "project_readiness": 0.5,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -26639,21 +26659,21 @@
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 8.3,
+              "earned": 3.3,
               "max": 25,
               "formula": "raw(33) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 8.3
+                "count": 3.3
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 1.2,
+              "earned": 0.5,
               "max": 20,
               "formula": "raw(6) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 1.2
+                "count": 0.5
               }
             },
             {
@@ -26677,12 +26697,12 @@
               }
             }
           ],
-          "totalEarned": 38.5,
+          "totalEarned": 32.8,
           "totalBonuses": 0,
           "totalDeductions": 10,
-          "preClampScore": 28.5,
+          "preClampScore": 22.8,
           "wasClamped": false,
-          "roundedScore": 29
+          "roundedScore": 23
         },
         "penalties": [
           {
@@ -27172,7 +27192,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low Core Coverage (0/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 29% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 23% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -27253,8 +27273,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 29,
-        "oneLineVerdict": "Weak match (29%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 23,
+        "oneLineVerdict": "Weak match (23%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -27292,7 +27312,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 29
+            "score": 23
           }
         ],
         "strongestEvidence": [],
@@ -28072,7 +28092,7 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
           "roleFamily": "Frontend",
@@ -28219,7 +28239,10 @@
             "rawScore": 33,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 8.3,
+            "contribution": 3.3,
+            "rawContribution": 8.25,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -28266,7 +28289,10 @@
             "rawScore": 6,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 1.2,
+            "contribution": 0.5,
+            "rawContribution": 1.2,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -28353,6 +28379,9 @@
             "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
+            "rawContribution": 0,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
@@ -28367,11 +28396,11 @@
             "cause": "extreme_keyword_stuffing"
           }
         ],
-        "composite": 29,
-        "compositeDisplay": 29,
+        "composite": 23,
+        "compositeDisplay": 23,
         "band": {
-          "low": 27,
-          "high": 31,
+          "low": 21,
+          "high": 25,
           "width": 4,
           "label": "Stable"
         },
@@ -28382,23 +28411,23 @@
         "advisories": [
           "Word count (136) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 38.5,
+        "rawSubtotal": 32.8,
         "totalBonuses": 0,
         "totalDeductions": 10,
-        "preClampScore": 28.5,
+        "preClampScore": 22.8,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 27,
-        "high": 31,
+        "low": 21,
+        "high": 25,
         "width": 4,
         "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -28406,7 +28435,7 @@
   "ats_weak_backend": {
     "success": true,
     "result": {
-      "score": 20,
+      "score": 18,
       "band": "Weak match",
       "confidence": "Medium",
       "confidenceReason": "Parse quality: Medium; Word count (104) outside recommended 250-1200 advisory range (no deduction)",
@@ -30267,11 +30296,11 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 18% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
         "requirement_coverage": 3.2,
-        "evidence_quality": 3,
-        "project_readiness": 1.2,
+        "evidence_quality": 1.2,
+        "project_readiness": 0.5,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
@@ -31543,21 +31572,21 @@
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 3,
+              "earned": 1.2,
               "max": 25,
               "formula": "raw(12) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 3
+                "count": 1.2
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 1.2,
+              "earned": 0.5,
               "max": 20,
               "formula": "raw(6) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 1.2
+                "count": 0.5
               }
             },
             {
@@ -31581,12 +31610,12 @@
               }
             }
           ],
-          "totalEarned": 20.2,
+          "totalEarned": 17.7,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 20.2,
+          "preClampScore": 17.7,
           "wasClamped": false,
-          "roundedScore": 20
+          "roundedScore": 18
         },
         "penalties": [],
         "fixes": [
@@ -32117,7 +32146,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low Core Coverage (0/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 18% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -32199,8 +32228,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 20,
-        "oneLineVerdict": "Weak match (20%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 18,
+        "oneLineVerdict": "Weak match (18%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -32238,7 +32267,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 20
+            "score": 18
           }
         ],
         "strongestEvidence": [],
@@ -33048,7 +33077,7 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
           "roleFamily": "Frontend",
@@ -33194,7 +33223,10 @@
             "rawScore": 12,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 3,
+            "contribution": 1.2,
+            "rawContribution": 3,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -33241,7 +33273,10 @@
             "rawScore": 6,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 1.2,
+            "contribution": 0.5,
+            "rawContribution": 1.2,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -33330,16 +33365,19 @@
             "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
+            "rawContribution": 0,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 20,
-        "compositeDisplay": 20,
+        "composite": 18,
+        "compositeDisplay": 18,
         "band": {
-          "low": 16,
-          "high": 24,
+          "low": 14,
+          "high": 22,
           "width": 8,
           "label": "Moderate"
         },
@@ -33350,23 +33388,23 @@
         "advisories": [
           "Word count (104) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 20.2,
+        "rawSubtotal": 17.7,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 20.2,
+        "preClampScore": 17.7,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 16,
-        "high": 24,
+        "low": 14,
+        "high": 22,
         "width": 8,
         "label": "Moderate"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -33374,8 +33412,8 @@
   "ats_strong_backend": {
     "success": true,
     "result": {
-      "score": 56,
-      "band": "Needs work",
+      "score": 44,
+      "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (237) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
@@ -37796,11 +37834,11 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 56% fit score in the Needs work band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 44% fit score in the Weak match band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "requirement_coverage": 15.2,
-        "evidence_quality": 17.5,
-        "project_readiness": 7.8,
+        "evidence_quality": 9.3,
+        "project_readiness": 4.2,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -39575,21 +39613,21 @@
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 17.5,
+              "earned": 9.3,
               "max": 25,
               "formula": "raw(70) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 17.5
+                "count": 9.3
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 7.8,
+              "earned": 4.2,
               "max": 20,
               "formula": "raw(39) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 7.8
+                "count": 4.2
               }
             },
             {
@@ -39613,12 +39651,12 @@
               }
             }
           ],
-          "totalEarned": 55.5,
+          "totalEarned": 43.7,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 55.5,
+          "preClampScore": 43.7,
           "wasClamped": false,
-          "roundedScore": 56
+          "roundedScore": 44
         },
         "penalties": [],
         "fixes": [
@@ -40097,9 +40135,9 @@
           }
         ],
         "verdict": {
-          "band": "Needs work",
+          "band": "Weak match",
           "headline": "Low Core Coverage (1/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 56% fit score in the Needs work band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 44% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -40166,8 +40204,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 56,
-        "oneLineVerdict": "Needs work (56%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 44,
+        "oneLineVerdict": "Weak match (44%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [
           {
             "title": "Demonstrated Redis",
@@ -40218,7 +40256,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 56
+            "score": 44
           }
         ],
         "strongestEvidence": [
@@ -40234,8 +40272,7 @@
           "Microservices Architecture"
         ],
         "bestFitCompanyGroups": [
-          "Tier B (Tech Enterprises)",
-          "Tier C (Consultancies)"
+          "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
@@ -40903,7 +40940,7 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
           "roleFamily": "Frontend",
@@ -41049,7 +41086,10 @@
             "rawScore": 70,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 17.5,
+            "contribution": 9.3,
+            "rawContribution": 17.5,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -41096,7 +41136,10 @@
             "rawScore": 39,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 7.8,
+            "contribution": 4.2,
+            "rawContribution": 7.8,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -41183,16 +41226,19 @@
             "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
+            "rawContribution": 0,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 56,
-        "compositeDisplay": 56,
+        "composite": 44,
+        "compositeDisplay": 44,
         "band": {
-          "low": 54,
-          "high": 58,
+          "low": 42,
+          "high": 46,
           "width": 4,
           "label": "Stable"
         },
@@ -41201,25 +41247,26 @@
           "Low mandatory coverage: 1 of 9 required skills evidenced"
         ],
         "advisories": [
-          "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction)."
+          "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction).",
+          "Borderline score range [42, 46] crosses a verdict band boundary."
         ],
-        "rawSubtotal": 55.5,
+        "rawSubtotal": 43.7,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 55.5,
+        "preClampScore": 43.7,
         "wasClamped": false,
-        "borderline": false,
+        "borderline": true,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 54,
-        "high": 58,
+        "low": 42,
+        "high": 46,
         "width": 4,
         "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "db1e5a7dce2273ac5b2a5783f41fc6e075f502e3ded61d44c48181143b088b91",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",

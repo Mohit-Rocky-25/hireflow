@@ -115,6 +115,9 @@ export interface AuthoritativeScoringDimension {
   nominalWeight: number;
   effectiveWeight: number;
   contribution: number;
+  rawContribution?: number;
+  relevanceFactor?: number;
+  relevanceReason?: string;
   applicable?: boolean;
   notApplicableReason?: string;
   flags?: string[];
@@ -513,6 +516,9 @@ export function createAuthoritativeReportSnapshot(
           nominalWeight: p.nominalWeight,
           effectiveWeight: p.effectiveWeight,
           contribution: p.contribution,
+          ...(p.rawContribution !== undefined ? { rawContribution: p.rawContribution } : {}),
+          ...(p.relevanceFactor !== undefined ? { relevanceFactor: p.relevanceFactor } : {}),
+          ...(p.relevanceReason ? { relevanceReason: p.relevanceReason } : {}),
           applicable: p.applicable,
           notApplicableReason: p.notApplicableReason,
           flags: p.flags,

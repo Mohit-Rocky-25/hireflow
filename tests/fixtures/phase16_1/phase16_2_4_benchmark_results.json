@@ -523,12 +523,12 @@
     },
     "C": {
       "name": "KARAN VERMA",
-      "score": 42,
+      "score": 36,
       "mustHavesMet": "0/10",
       "subscores": {
         "requirement_coverage": 17.2,
-        "evidence_quality": 7,
-        "project_readiness": 3,
+        "evidence_quality": 2.8,
+        "project_readiness": 1.2,
         "parser_friendliness": 15,
         "experience_fit": 0
       },

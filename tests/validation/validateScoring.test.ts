@@ -297,12 +297,14 @@ Portal App
     const perturbedScores = sampleResumes.map((r) => {
       const res = runEngine(r.text, BASE_JD);
       const sub = res.subscores as Record<string, number | undefined>;
+      const penaltyPts = (res.penalties || []).reduce((acc, p) => acc + Math.abs(p.points), 0);
       const perturbed = Math.round(
         (sub.requirement_coverage ?? 0) * 1.2 +
         (sub.evidence_quality ?? 0) * 0.8 +
         (sub.project_readiness ?? 0) * 1.2 +
         (sub.parser_friendliness ?? 0) * 0.8 +
-        (sub.experience_fit ?? 0)
+        (sub.experience_fit ?? 0) -
+        penaltyPts
       );
       return { id: r.id, score: perturbed };
     });

@@ -284,8 +284,12 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       ...resolvedDimensions.map((dim) => {
         const maxPts = Math.round((dim.effectiveWeight ?? 0) * 100);
         const isApplicable = dim.applicable !== false && maxPts > 0;
+        const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
+        const scaleSuffix = hasRelScale
+          ? ` [raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)} = ${dim.contribution ?? 0}]`
+          : '';
         const lineText = isApplicable
-          ? `• ${dim.label}: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)`
+          ? `• ${dim.label}: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)${scaleSuffix}`
           : `• ${dim.label}: N/A (Redistributed) (0%)${dim.notApplicableReason ? ` — ${dim.notApplicableReason}` : ''}`;
         return new Paragraph({ text: lineText });
       }),

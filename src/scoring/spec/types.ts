@@ -225,6 +225,13 @@ export interface RoasterParameters {
     maxPerBulletShare: number;                // 0.5 (D19)
     targetDistinctFamilies: number;           // 3 (D19)
   };
+  domainRelevanceScaling?: {
+    relevanceFloor: number;                   // 0.4 (D20)
+    relevanceFullAt: number;                  // 0.5 (D20)
+    scaledPillars: PillarId[];                // ['evidence_quality', 'project_readiness', 'experience_fit']
+  };
+  internshipTenureCredit?: number;            // 0.5 (D21)
+  internshipCreditMaxRequiredMonths?: number; // 24 (D21)
   scoreRange: {
     baseByParseQuality: {
       high: number;                      // 2

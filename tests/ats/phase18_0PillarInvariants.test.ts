@@ -458,7 +458,25 @@ describe('Phase 18.0 — Canonical 5-Pillar Invariants, Properties & 25+ Hard Ne
         .replace(/\r\n?/g, '\n');
 
     const jdBackend = readGoldenFixture('golden_jd_01_backend_sde.txt');
-    const strong = runAtsEngine(readGoldenFixture('golden_resume_07_strong_fresher.txt'), jdBackend, {
+    const strongBackend = `ROHAN DESHMUKH
+rohan@example.test | +91 98765 43210 | github.com/rohand
+
+EXPERIENCE
+Software Engineer | PayGrid Systems | Jan 2022 - Present
+- Engineered distributed microservices in Java and Spring Boot using PostgreSQL and Redis caching, cutting p99 latency by 42%.
+- Containerized backend services with Docker, automated CI/CD with Git and Linux, and improved throughput by 60%.
+
+PROJECTS
+EventStream | github.com/rohand/eventstream
+- Implemented a high-throughput message broker in C++ handling 15,000 msgs/sec with unit tests.
+
+EDUCATION
+B.Tech Computer Science | NIT Pune | 2018 - 2022
+
+SKILLS
+Java, C++, PostgreSQL, Redis, Docker, Git, Linux, Microservices, DSA`;
+
+    const strong = runAtsEngine(strongBackend, jdBackend, {
       targetTier: 'top_product',
       experienceLevel: '1-3',
       skipAi: true,
@@ -918,6 +936,200 @@ Requirements:
       const pol = detectStatementPolarity(stmt);
       expect(pol.isNegated, `negated false-positive on: ${stmt}`).toBe(false);
       expect(pol.negationSentiment, `learning false-positive on: ${stmt}`).not.toBe('LEARNING');
+    }
+  });
+
+  it('24. D20: Domain relevance scaling — factor grid, <=44 zero-coverage property across 5 domains & corpus, Layer 1 exports, no-JD/0-req/75% f=1, monotonicity', async () => {
+    const { generatePdfDossier } = await import('../../src/features/dossier/exportPdf');
+    const { generateDocxDossier } = await import('../../src/features/dossier/exportDocx');
+    const { generateMarkdownDossier } = await import('../../src/features/dossier/exportDossier');
+
+    const jd4Must = `Backend Engineer\nRequirements:\n- Java\n- Kafka\n- Kubernetes\n- Terraform`;
+    const makeResume = (skillsBlock: string, expYearsText: string, bullets: string[]) => `CANDIDATE
+c@example.com | +91 98765 43210
+
+EXPERIENCE
+Engineer | Acme Corp
+${expYearsText}
+${bullets.map((b) => `- ${b}`).join('\n')}
+
+PROJECTS
+Distributed Cache | github.com/c/cache
+- Built distributed cache with Redis and Prometheus metrics reducing latency by 45%.
+
+EDUCATION
+NIT, B.Tech CS (2018 - 2022)
+
+SKILLS
+${skillsBlock}`;
+
+    // Factor grid: 0/4 -> 0.4, 1/4 (0.25) -> 0.7, 2/4 (0.5) -> 1.0, 3/4 (0.75) -> 1.0, 4/4 (1.0) -> 1.0
+    const gridCases: Array<[string[], number]> = [
+      [['Built REST services in Python reducing latency by 20%.'], 0.4],
+      [['Built microservices in Java reducing latency by 20%.'], 0.7],
+      [['Built microservices in Java and Kafka reducing latency by 20%.'], 1.0],
+      [['Built microservices in Java, Kafka, and Kubernetes reducing latency by 20%.'], 1.0],
+      [['Built microservices in Java, Kafka, Kubernetes, and Terraform reducing latency by 20%.'], 1.0],
+    ];
+    let prevScore = -1;
+    for (const [bullets, expectedF] of gridCases) {
+      const r = runAtsEngine(makeResume('Python, Redis', 'Jan 2021 - Dec 2024', bullets), jd4Must, { skipAi: true });
+      expect(r.success).toBe(true);
+      if (!r.success) continue;
+      const eq = r.result.trace!.pillars.find((p) => p.id === 'evidence_quality')!;
+      expect(eq.relevanceFactor).toBeCloseTo(expectedF, 2);
+      expect(r.result.score).toBeGreaterThanOrEqual(prevScore);
+      prevScore = r.result.score;
+    }
+
+    // No-JD f = 1, JD with 0 parsed must-have requirements f = 1
+    const noJdRes = runAtsEngine(makeResume('Python', 'Jan 2021 - Dec 2024', ['Built Python APIs reducing latency by 20%.']), '', { skipAi: true });
+    expect(noJdRes.success).toBe(true);
+    if (noJdRes.success) {
+      expect(noJdRes.result.trace!.pillars.find((p) => p.id === 'evidence_quality')!.relevanceFactor).toBe(1);
+    }
+    const zeroReqJd = runAtsEngine(
+      makeResume('Python', 'Jan 2021 - Dec 2024', ['Built Python APIs reducing latency by 20%.']),
+      'General Software Engineer\nWe are hiring a collaborative engineer who loves building great products for customers.',
+      { skipAi: true }
+    );
+    expect(zeroReqJd.success).toBe(true);
+    if (zeroReqJd.success) {
+      expect(zeroReqJd.result.trace!.pillars.find((p) => p.id === 'evidence_quality')!.relevanceFactor).toBe(1);
+    }
+
+    // Zero-coverage <= 44 property across 10 synthetic cases in 5 domains (fresher + experienced)
+    const zeroCases: Array<[string, string]> = [
+      ['Backend JD', 'Backend Engineer\nRequirements:\n- Go\n- Kafka\n- Kubernetes\n- Terraform'],
+      ['Frontend JD', 'Frontend Engineer\nRequirements:\n- React\n- TypeScript\n- Next.js\n- GraphQL'],
+      ['Data/ML JD', 'Data Engineer\nRequirements:\n- PyTorch\n- Spark\n- Airflow\n- Snowflake'],
+      ['DevOps JD', 'DevOps Engineer\nRequirements:\n- Terraform\n- Ansible\n- Helm\n- Prometheus'],
+      ['Mobile JD', 'Mobile Engineer\nRequirements:\n- Swift\n- SwiftUI\n- CoreData\n- Xcode'],
+    ];
+    for (const [label, jdTxt] of zeroCases) {
+      const neutralRes = makeResume(
+        'Accounting, Excel, Tally',
+        'Jan 2020 - Dec 2024',
+        ['Managed financial ledgers and quarterly tax audits reducing processing time by 35%.', 'Automated payroll reconciliation across 500 employees.']
+      );
+      const fresherNeutral = makeResume(
+        'Accounting, Excel, Tally',
+        'Jan 2024 - Jun 2024',
+        ['Managed financial ledgers and quarterly tax audits reducing processing time by 35%.']
+      ).replace('Jan 2024 - Jun 2024', 'Jan 2024 - Jun 2024');
+      for (const [prof, rTxt] of [['experienced', neutralRes], ['fresher', fresherNeutral]] as const) {
+        const out = runAtsEngine(rTxt, jdTxt, { skipAi: true });
+        expect(out.success, `${label}-${prof}`).toBe(true);
+        if (!out.success) continue;
+        expect(out.result.score, `${label}-${prof}`).toBeLessThanOrEqual(44);
+      }
+    }
+
+    // Corpus zero-coverage <= 44 property & monotonicity
+    for (const pair of CORPUS_PAIRS) {
+      const out = runAtsEngine(pair.resume.text, pair.jd.text, { skipAi: true });
+      if (!out.success) continue;
+      const mustSkills = out.result.skillResults.filter((s) => s.required === 'must');
+      const verC = mustSkills.filter((s) => s.status === 'verified').length;
+      const infC = mustSkills.filter((s) => s.status === 'inferred').length;
+      if (mustSkills.length >= 3 && verC === 0 && infC === 0) {
+        expect(out.result.score, `corpus zero-cov ${pair.id}`).toBeLessThanOrEqual(44);
+      }
+    }
+
+    // Layer 1 exports (PDF, DOCX, Markdown) include raw, factor, and scaled values
+    const scaledResume = makeResume('Python, Redis', 'Jan 2021 - Dec 2024', ['Built microservices in Java reducing latency by 20%.']);
+    const scaledOut = runAtsEngine(scaledResume, jd4Must, { skipAi: true });
+    expect(scaledOut.success).toBe(true);
+    if (scaledOut.success) {
+      const auditInput = atsToAuditInput({
+        result: scaledOut.result,
+        resumeText: scaledResume,
+        jdText: jd4Must,
+        workspaceId: 'w',
+        resumeVersionId: 'v',
+        source: 'paste',
+      });
+      const model = buildDossierModel({
+        entry: {
+          ...auditInput,
+          schemaVersion: 1,
+          id: 'd20',
+          createdAt: '2026-12-01T00:00:00Z',
+          runKey: 'b'.repeat(64),
+          targetKey: 't',
+          resume: { ...auditInput.resume, snapshotHash: 'a'.repeat(64) },
+          jd: { ...auditInput.jd, snapshotHash: 'b'.repeat(64) },
+        } as any,
+        resumeText: scaledResume,
+        jdText: jd4Must,
+      });
+      const md = generateMarkdownDossier(model);
+      expect(md).toContain('0.70');
+      const pdfBytes = await generatePdfDossier(model);
+      expect(pdfBytes.byteLength).toBeGreaterThan(500);
+      const docxBlob = await generateDocxDossier(model);
+      expect(docxBlob.size).toBeGreaterThan(500);
+    }
+  });
+
+  it('25. D21: Internship tenure credit — 6m vs 12m => 3m demonstrated, 6m vs 36m unchanged, explicit JD wins, overqualification unaffected', () => {
+    const internResume = `ALEX RIVERA\nalex@example.com | +91 98765 43210\n\nEXPERIENCE\nSoftware Engineering Intern | Acme Corp\nJan 2024 - Jun 2024\n- Built Node.js and PostgreSQL REST APIs with 95% test coverage.\n\nEDUCATION\nCity University, B.Tech CS (2020 - 2024)\n\nSKILLS\nNode.js, PostgreSQL`;
+    const fresherNoIntern = `SAM PATEL\nsam@example.com | +91 98765 43210\n\nPROJECTS\nAPI Gateway\n- Built Node.js and PostgreSQL REST APIs with 95% test coverage.\n\nEDUCATION\nCity University, B.Tech CS (2020 - 2024)\n\nSKILLS\nNode.js, PostgreSQL`;
+
+    const jd12 = `Backend Engineer\nMinimum 1 year experience\nRequirements:\n- Node.js\n- PostgreSQL`;
+    const jd36 = `Backend Engineer\nMinimum 3 years experience\nRequirements:\n- Node.js\n- PostgreSQL`;
+    const jd12Excl = `Backend Engineer\nMinimum 1 year experience (excluding internships)\nRequirements:\n- Node.js\n- PostgreSQL`;
+    const jd12Incl = `Backend Engineer\nMinimum 1 year total experience including internships\nRequirements:\n- Node.js\n- PostgreSQL`;
+
+    // 6m intern vs 12m => 3m demonstrated + flag
+    const r12 = runAtsEngine(internResume, jd12, { skipAi: true });
+    expect(r12.success).toBe(true);
+    if (r12.success) {
+      const exp = r12.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(3);
+      expect(exp.flags.some((f) => f.includes('includes 6 months of internship at 50%'))).toBe(true);
+    }
+
+    // 6m intern vs 36m => unchanged (0m demonstrated)
+    const r36 = runAtsEngine(internResume, jd36, { skipAi: true });
+    expect(r36.success).toBe(true);
+    if (r36.success) {
+      const exp = r36.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(0);
+      expect(exp.flags.some((f) => f.includes('internship at 50%'))).toBe(false);
+    }
+
+    // Explicit JD wins (excluding => 0m, including => 6m full)
+    const rExcl = runAtsEngine(internResume, jd12Excl, { skipAi: true });
+    expect(rExcl.success).toBe(true);
+    if (rExcl.success) {
+      const exp = rExcl.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(0);
+    }
+    const rIncl = runAtsEngine(internResume, jd12Incl, { skipAi: true });
+    expect(rIncl.success).toBe(true);
+    if (rIncl.success) {
+      const exp = rIncl.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(6);
+      expect(exp.flags.some((f) => f.includes('internship at 50%'))).toBe(false);
+    }
+
+    // Fresher with no internship unchanged
+    const rNoInt = runAtsEngine(fresherNoIntern, jd12, { skipAi: true });
+    expect(rNoInt.success).toBe(true);
+    if (rNoInt.success) {
+      const exp = rNoInt.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(0);
+    }
+
+    // Overqualification unaffected by internship months
+    const fourYrPlusIntern = `PRIYA SHARMA\npriya@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2021 - Dec 2024\n- Built Node.js and PostgreSQL services.\n\nSoftware Engineering Intern | Beta Corp\nJan 2020 - Jun 2020\n- Built Node.js APIs.\n\nEDUCATION\nUniversity, B.Tech CS (2016 - 2020)\n\nSKILLS\nNode.js, PostgreSQL`;
+    const rOver = runAtsEngine(fourYrPlusIntern, jd12, { skipAi: true });
+    expect(rOver.success).toBe(true);
+    if (rOver.success) {
+      // 4.0 yrs professional vs 1 yr required => surplus 3.0 yrs => overqualified, NOT inflated by intern
+      expect(rOver.result.trace!.overqualified).toBe(true);
     }
   });
 });

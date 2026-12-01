@@ -75,6 +75,9 @@ export interface AtsDimensionModel {
   nominalWeight: number;
   effectiveWeight: number;
   contribution: number;
+  rawContribution?: number;
+  relevanceFactor?: number;
+  relevanceReason?: string;
   applicable?: boolean;
   notApplicableReason?: string;
   flags?: string[];
@@ -355,6 +358,9 @@ export function resolveDossierDimensions(
         nominalWeight: d.nominalWeight ?? Math.round(effectiveWeight * 100),
         effectiveWeight,
         contribution: d.contribution ?? 0,
+        ...(d.rawContribution !== undefined ? { rawContribution: d.rawContribution } : {}),
+        ...(d.relevanceFactor !== undefined ? { relevanceFactor: d.relevanceFactor } : {}),
+        ...(d.relevanceReason ? { relevanceReason: d.relevanceReason } : {}),
         applicable,
         notApplicableReason: d.notApplicableReason,
         flags: d.flags,

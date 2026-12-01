@@ -416,6 +416,11 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                             +{pillar.contribution.toFixed(1)}
                             <span className="text-xs text-silver font-normal"> pts</span>
                           </span>
+                          {pillar.relevanceFactor !== undefined && pillar.relevanceFactor < 1 && pillar.rawContribution !== undefined && (
+                            <span className="block text-[10px] font-mono text-amber-300 mt-0.5" title={pillar.relevanceReason}>
+                              raw {pillar.rawContribution.toFixed(1)} x {pillar.relevanceFactor.toFixed(2)} = {pillar.contribution.toFixed(1)}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>

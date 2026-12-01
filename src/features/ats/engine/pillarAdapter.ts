@@ -556,15 +556,38 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     jdLevel = effectiveRequiredYears >= 4 ? 'senior' : effectiveRequiredYears >= 2 ? 'mid' : 'entry';
   }
 
-  const demonstratedMonths =
+  const baseDemonstratedMonths =
     seniorityMatchResult !== undefined
       ? seniorityMatchResult.demonstratedMonths
       : Math.round(effectiveProfessionalYears * 12);
   const requiredMonths = Math.round(effectiveRequiredYears * 12);
+
+  // D21: Internship, co-op, and trainee tenure credit (50% when requiredMonths <= 24 and JD has no explicit internship rule)
+  const rawInternTraineeMonths =
+    (seniorityMatchResult?.tenureBreakdown?.internshipMonths ?? 0) +
+    (seniorityMatchResult?.tenureBreakdown?.trainingMonths ?? 0);
+  const maxReqForInternCredit = spec.roasterParameters.internshipCreditMaxRequiredMonths ?? 24;
+  const internCreditRatio = spec.roasterParameters.internshipTenureCredit ?? 0.5;
+  const jdExplicitlyExcludesInternships = /\b(?:excluding|no|not\s+including|without)\s+internships?\b/i.test(jdText || '');
+  const jdExplicitlyIncludesInternships = seniorityMatchResult?.scope === 'TOTAL';
+  const jdStrictProductionOnly = seniorityMatchResult?.scope === 'PRODUCTION';
+  const canApplyInternCredit =
+    rawInternTraineeMonths > 0 &&
+    requiredMonths > 0 &&
+    requiredMonths <= maxReqForInternCredit &&
+    !jdExplicitlyExcludesInternships &&
+    !jdExplicitlyIncludesInternships &&
+    !jdStrictProductionOnly;
+  const internshipMonthsCredited = canApplyInternCredit ? rawInternTraineeMonths : 0;
+  const internshipCreditApplied = canApplyInternCredit
+    ? Math.round(rawInternTraineeMonths * internCreditRatio * 10) / 10
+    : 0;
+
+  const demonstratedMonths = baseDemonstratedMonths + internshipCreditApplied;
   const shortfallMonths = Math.max(0, requiredMonths - demonstratedMonths);
 
   let tenureScoreFactor = 1.0;
-  if (requirementSource === 'implied_by_title' && requiredMonths > 0) {
+  if ((requirementSource === 'implied_by_title' || internshipCreditApplied > 0) && requiredMonths > 0) {
     if (shortfallMonths === 0) {
       tenureScoreFactor = 1.0;
     } else if (shortfallMonths <= 2) {
@@ -619,6 +642,16 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
   const inferredOrAmbiguousRatio =
     dedupedSkills.length > 0 ? inferredOrAmbiguousCount / dedupedSkills.length : 0;
 
+  const mustSkillsForRel = dedupedSkills.filter((s) => s.required === 'must');
+  const verMustRel = mustSkillsForRel.filter((s) => s.status === 'verified').length;
+  const infMustRel = mustSkillsForRel.filter((s) => s.status === 'inferred').length;
+  const weightedMustRel = verMustRel + infMustRel * spec.roasterParameters.inferenceCredit;
+  const domainRelevance = {
+    coverage: mustSkillsForRel.length > 0 ? weightedMustRel / mustSkillsForRel.length : 1,
+    evidenced: weightedMustRel,
+    mustHaveCount: mustSkillsForRel.length,
+  };
+
   const resolvedEvidence: ResolvedRoasterEvidence = {
     requirements: effectiveResolvedRequirements,
     bullets: resolvedBullets,
@@ -639,10 +672,12 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
       demonstratedMonths,
       requiredMonths,
       shortfallMonths,
+      internshipMonthsCredited,
       requirementSource,
       scoreFactor: tenureScoreFactor,
       overqualified,
     },
+    domainRelevance,
     zeroRequirementMatch: zeroMatchOverride,
   };
 

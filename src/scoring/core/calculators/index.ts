@@ -47,9 +47,15 @@ export interface ResolvedRoasterEvidence {
     demonstratedMonths?: number;
     requiredMonths?: number;
     shortfallMonths?: number;
+    internshipMonthsCredited?: number;
     requirementSource?: 'explicit_jd' | 'implied_by_title' | 'none';
     scoreFactor: number;
     overqualified: boolean;
+  };
+  domainRelevance?: {
+    coverage: number;
+    evidenced: number;
+    mustHaveCount: number;
   };
   zeroRequirementMatch?: boolean;
 }
@@ -727,6 +733,9 @@ export function computeExperienceFit(
     const shortfallM = t.shortfallMonths ?? Math.max(0, reqM - demoM);
     if (t.requirementSource === 'implied_by_title') {
       flags.push('implied by title; no years stated');
+    }
+    if (t.internshipMonthsCredited && t.internshipMonthsCredited > 0) {
+      flags.push(`includes ${t.internshipMonthsCredited} months of internship at 50%`);
     }
     if (shortfallM > 0 || gap > 0) {
       flags.push(`Below stated minimum: demonstrated ${demoM} of required ${reqM} months`);

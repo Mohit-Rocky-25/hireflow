@@ -577,7 +577,11 @@ export function MethodologyPage() {
                           <td className="p-3 text-neutral-400">{p.nominalWeight}%</td>
                           <td className="p-3 text-volt font-bold">{Math.round(p.effectiveWeight * 100)}%</td>
                           <td className="p-3 text-white font-bold">{p.rawScore} / 100</td>
-                          <td className="p-3 text-volt font-bold">{Math.round(p.contribution)}</td>
+                          <td className="p-3 text-volt font-bold">
+                            {p.relevanceFactor !== undefined && p.relevanceFactor < 1 && p.rawContribution !== undefined
+                              ? `${p.contribution.toFixed(1)} (raw ${p.rawContribution.toFixed(1)} x ${p.relevanceFactor.toFixed(2)})`
+                              : Math.round(p.contribution)}
+                          </td>
                         </tr>
                       );
                     })}
@@ -586,6 +590,17 @@ export function MethodologyPage() {
               </div>
               <p className="text-[11px] text-neutral-500 font-mono">
                 * When Experience Fit is excluded for fresher roles, effective weights dynamically renormalize to guarantee a 100-point composite sum.
+                {spec.roasterParameters.domainRelevanceScaling && (
+                  <>
+                    {' '}
+                    Domain Relevance Scaling (D20): when JD mandatory coverage is below{' '}
+                    {Math.round(spec.roasterParameters.domainRelevanceScaling.relevanceFullAt * 100)}%,{' '}
+                    {spec.roasterParameters.domainRelevanceScaling.scaledPillars.join(', ')} scale by{' '}
+                    {spec.roasterParameters.domainRelevanceScaling.relevanceFloor} +{' '}
+                    {Math.round((1 - spec.roasterParameters.domainRelevanceScaling.relevanceFloor) * 10) / 10} * min(1, coverage /{' '}
+                    {spec.roasterParameters.domainRelevanceScaling.relevanceFullAt}).
+                  </>
+                )}
               </p>
             </div>
 

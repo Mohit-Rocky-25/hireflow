@@ -74,8 +74,17 @@ This file records all architectural decisions, ambiguity resolutions, and depend
 - **Decision:** Kept the shortfall curve (`<= 2m -> 1 - (shortfall/req)*0.5`, `> 2m -> max(0.10, 1 - shortfall/req)`) unchanged and added trace flag `"Below stated minimum: demonstrated X of required Y months"` plus a Fix-First advisory explaining non-internship counting.
 
 ## Decision D16: Layout Floors (Two-Column & Sidebar)
-- **Assumption check:** Verified `Two-column` (`39`) and `Sidebar` (`29`) both score `100` on `parser_friendliness` (`0` parse flags, `0` double-counted penalties).
-- **Decision:** Preserved documented layout risk thresholds (`>= 38` measured `39`, `>= 28` measured `29`) without altering parser weights.
+- **Assumption check:** Verified `Two-column` (`32` post-D20) and `Sidebar` (`21` post-D20) both score `100` on `parser_friendliness` (`sub_standard_section_structure=100`, `sub_layout_cleanliness=100`, `0` parse flags).
+- **Decision:** Replaced legacy layout-risk attribution with the true trace cause: low `requirement_coverage` (`23` / `10`), weak `sub_measured_results` (`14` / `11`), zero `project_readiness` architecture/rigor/metric signals (`15`), and D20 domain relevance scaling (`f=0.533` / `f=0.486`).
+
+## Decision D20: Domain Relevance Scaling
+- **Assumption check:** Inspected `calculators/index.ts` and all wrong-domain corpus pairs (`p53..p64`). `Evidence Quality` (`sub_action_verbs`, `sub_measured_results`, `sub_tech_in_context`, `sub_outcome_impact`), `Project Readiness` (`sub_quantified_engineering_metrics`, `sub_practical_artifacts`), and `Experience Fit` (`sub_tenure_alignment`) do not gate on JD domain/skill relevance, allowing `p62` (`0/3` mandatory skills) to reach `51` (`Needs work`).
+- **Decision:** Added `domainRelevanceScaling` (`relevanceFloor: 0.4`, `relevanceFullAt: 0.5`, `scaledPillars: ['evidence_quality', 'project_readiness', 'experience_fit']`) in `CANONICAL_SCORING_SPEC.roasterParameters`. Computes `f = relevanceFloor + (1 - relevanceFloor) * min(1, coverage / relevanceFullAt)` using credited mandatory coverage (`1.0` when no JD or `0` must-have requirements) and scales those three pillar contributions (`contribution = rawContribution * f`) while preserving ledger invariants C5 and C7.
+- **Exception Note (Rule A3):** Mandatory coverage influences both the Requirement Coverage pillar and this scaling factor. This is a deliberate relevance gate (documented exception to Rule A3), not a re-scoring of coverage.
+
+## Decision D21: Internship Tenure Credit
+- **Assumption check:** Verified `tenureCalculator.ts` and `seniorityMatcher.ts` track `internshipMonths` (intern, co-op, summer associate/analyst) and `trainingMonths` (trainee) separately from `totalProfessionalMonths`.
+- **Decision:** Added `internshipTenureCredit: 0.5` and `internshipCreditMaxRequiredMonths: 24` in `CANONICAL_SCORING_SPEC.roasterParameters`. When `requiredMonths` (explicit or D14 implied) is `<= 24` and the JD has no explicit internship inclusion/exclusion rule, internship/co-op/trainee months count at `50%` toward `demonstratedMonths` for the shortfall calculation (never for `overqualified`), emitting trace flag `"includes N months of internship at 50%"`.
 
 ## Decision D17: Low Mandatory Coverage Flag (Display-Only)
 - **Decision:** Added `lowMandatoryCoverageThreshold: 0.5` in `roasterParameters`. When weighted mandatory coverage (`(verified + inferred * 0.75) / mustCount`) is below `0.5`, emits trace warning and Fix-First headline `"Low mandatory coverage: X of Y required skills evidenced"` with zero score/band/cap impact.
