@@ -32,7 +32,7 @@ import {
   AlertCircle,
   HelpCircle,
 } from 'lucide-react';
-import { CANONICAL_SCORING_SPEC } from '../../scoring/spec/canonicalSpec';
+import { CANONICAL_SCORING_SPEC, SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { computeSpecFingerprint } from '../../scoring/core/fingerprint';
 import { runScoringEngine } from '../../scoring/core/traceBuilder';
 import { buildScoringContext } from '../../scoring/core/context';
@@ -270,6 +270,7 @@ export function MethodologyPage() {
             <code className="text-volt font-mono">CANONICAL_SCORING_SPEC</code> with zero UI arithmetic,
             zero network egress, and client-side execution.
           </p>
+          <p className="mt-2 text-xs font-mono text-neutral-400 max-w-4xl">{SCORE_DESCRIPTOR}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-400 bg-surface p-3.5 rounded-md border border-charcoal">
             <span>Spec Version: <strong className="text-white">{spec.specVersion}</strong></span>

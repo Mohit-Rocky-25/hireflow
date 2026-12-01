@@ -1,4 +1,5 @@
 import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 
 export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const { Document, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, Packer } =
@@ -633,6 +634,8 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       new Paragraph({ text: `Evaluation complete for ${roleTitle} at ${companyName}.` })
     );
   }
+
+  children.push(new Paragraph({ text: '' }), new Paragraph({ children: [new TextRun({ text: SCORE_DESCRIPTOR, italics: true })] }));
 
   const doc = new Document({
     sections: [

@@ -1,4 +1,5 @@
 import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
 export function safePdfText(str: unknown): string {
@@ -1971,6 +1972,15 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       font: fontRegular,
       color: rgb(0.45, 0.5, 0.55),
     });
+    if (i === pageCount - 1) {
+      p.drawText(safePdfText(SCORE_DESCRIPTOR), {
+        x: margin,
+        y: margin + 18,
+        size: 6.5,
+        font: fontRegular,
+        color: rgb(0.45, 0.5, 0.55),
+      });
+    }
   }
 
   return await doc.save();

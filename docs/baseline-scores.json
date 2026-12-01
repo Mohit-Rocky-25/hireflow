@@ -9,13 +9,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 57,
+      "score": 55,
       "band": "Needs work",
       "headline": "Low Core Coverage (2/7 must-haves met)",
       "subscores": {
         "requirement_coverage": 13.2,
         "evidence_quality": 12.5,
-        "project_readiness": 18,
+        "project_readiness": 16,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
@@ -415,13 +415,13 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 59,
+      "score": 54,
       "band": "Needs work",
-      "headline": "59% ATS Fit (Needs work)",
+      "headline": "54% ATS Fit (Needs work)",
       "subscores": {
         "requirement_coverage": 22.4,
         "evidence_quality": 11.5,
-        "project_readiness": 12,
+        "project_readiness": 7.6,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },

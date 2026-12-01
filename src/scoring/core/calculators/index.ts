@@ -44,6 +44,10 @@ export interface ResolvedRoasterEvidence {
   tenure: {
     demonstratedYears: number;
     requiredYears: number;
+    demonstratedMonths?: number;
+    requiredMonths?: number;
+    shortfallMonths?: number;
+    requirementSource?: 'explicit_jd' | 'implied_by_title' | 'none';
     scoreFactor: number;
     overqualified: boolean;
   };
@@ -718,8 +722,14 @@ export function computeExperienceFit(
     const rawScore = Math.min(100, Math.max(0, Math.round(t.scoreFactor * 100)));
     const gap = Math.max(0, t.requiredYears - t.demonstratedYears);
     const flags: string[] = [];
-    if (gap > 0) {
-      flags.push(`Experience tenure gap of ${gap.toFixed(1)} yr(s) detected.`);
+    const demoM = t.demonstratedMonths ?? Math.round(t.demonstratedYears * 12);
+    const reqM = t.requiredMonths ?? Math.round(t.requiredYears * 12);
+    const shortfallM = t.shortfallMonths ?? Math.max(0, reqM - demoM);
+    if (t.requirementSource === 'implied_by_title') {
+      flags.push('implied by title; no years stated');
+    }
+    if (shortfallM > 0 || gap > 0) {
+      flags.push(`Below stated minimum: demonstrated ${demoM} of required ${reqM} months`);
     }
     if (t.overqualified) {
       flags.push(`Candidate tenure exceeds target requirement by ${spec.roasterParameters.overqualificationSurplusYears}+ years (overqualification advisory; zero deduction).`);
@@ -738,6 +748,10 @@ export function computeExperienceFit(
       rawInputs: {
         candidateYears: t.demonstratedYears,
         requiredYears: t.requiredYears,
+        demonstratedMonths: demoM,
+        requiredMonths: reqM,
+        shortfallMonths: shortfallM,
+        requirementSource: t.requirementSource || 'explicit_jd',
         yearsGap: gap,
         overqualified: t.overqualified,
       },

@@ -200,12 +200,12 @@
   "candidates": {
     "A": {
       "name": "AARAV MEHTA",
-      "score": 78,
+      "score": 76,
       "mustHavesMet": "9/10",
       "subscores": {
         "requirement_coverage": 32.4,
         "evidence_quality": 16.3,
-        "project_readiness": 14.4,
+        "project_readiness": 12,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -332,12 +332,12 @@
     },
     "B": {
       "name": "RIYA SHARMA",
-      "score": 66,
+      "score": 64,
       "mustHavesMet": "8/10",
       "subscores": {
         "requirement_coverage": 26,
         "evidence_quality": 12.3,
-        "project_readiness": 15,
+        "project_readiness": 12.6,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
@@ -465,12 +465,12 @@
     },
     "C": {
       "name": "KARAN VERMA",
-      "score": 49,
+      "score": 42,
       "mustHavesMet": "0/10",
       "subscores": {
         "requirement_coverage": 17.2,
         "evidence_quality": 7,
-        "project_readiness": 9.4,
+        "project_readiness": 3,
         "parser_friendliness": 15,
         "experience_fit": 0
       },

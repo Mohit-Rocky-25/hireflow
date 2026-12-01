@@ -74,6 +74,7 @@ const DIRECT_IMPLEMENTATION_VERBS = [
   'hardened',
   'scaled',
   'streamlined',
+  'shipped',
 ];
 
 const OPERATIONAL_VERBS = [
@@ -273,7 +274,7 @@ function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' |
 }
 
 const CLAUSE_SPLIT_REGEX =
-  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|,\s*(?=never\s+(?:used|implemented|deployed|built|worked)\b)|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
+  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|,\s*then\s+|\s+and\s+(?=(?:implemented|built|migrated|deployed|led|architected|designed|created|reduced|improved|scaled|managed|wrote|automated|shipped|engineered|maintained|tested|resolved)\b)|,\s*(?=never\s+(?:used|implemented|deployed|built|worked)\b)|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
 
 const MIGRATION_TARGET_SPLIT_REGEX =
   /^(.*?\b(?:migrated|moved|transitioned|re-?architected|switched)\s+away\s+from\s+.+?)\s+((?<!\b(?:due|prior|up|according|related)\s)\b(?:to|into|in\s+favor\s+of)\b\s+(?!(?:improve|reduce|avoid|prevent|ensure|achieve|support|handle|scale|maintain|enable)\b).+)$/i;
@@ -397,11 +398,30 @@ export function detectStatementPolarity(statement: string): {
   const lower = trimmed.toLowerCase();
   const clausePolarities = extractClausePolarities(trimmed);
 
-  const negatedClauses = clausePolarities.filter(c => c.isNegated);
-  let negationSentiment: NegationSentiment = 'POSITIVE_USAGE';
-  let isNegated = negatedClauses.length > 0;
+  const hasPositiveDirectClause =
+    clausePolarities.length > 1 &&
+    clausePolarities.some(
+      (c) =>
+        c.negationSentiment === 'POSITIVE_USAGE' &&
+        (c.candidateContribution === 'DIRECT_IMPLEMENTATION' || c.candidateContribution === 'ARCHITECTURE_DESIGN')
+    );
 
-  if (isNegated) {
+  const negatedClauses = clausePolarities.filter(c => c.isNegated);
+  const hasHardNegation = negatedClauses.some(
+    (c) =>
+      c.negationSentiment === 'MIGRATED_AWAY' ||
+      c.negationSentiment === 'REPLACED_TECHNOLOGY' ||
+      (c.negationSentiment === 'NEGATED_USAGE' && /^\s*without\b/i.test(c.text))
+  );
+  const overrideWithPositive = hasPositiveDirectClause && !hasHardNegation;
+
+  let negationSentiment: NegationSentiment = 'POSITIVE_USAGE';
+  let isNegated = !overrideWithPositive && negatedClauses.length > 0;
+
+  if (overrideWithPositive) {
+    negationSentiment = 'POSITIVE_USAGE';
+    isNegated = false;
+  } else if (isNegated) {
     if (EVALUATION_EXPLICIT_REGEX.test(lower) && negatedClauses.some(c => c.negationSentiment === 'EVALUATION_ONLY')) {
       negationSentiment = 'EVALUATION_ONLY';
     } else {

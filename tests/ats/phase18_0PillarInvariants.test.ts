@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../src/features/ats/engine';
-import { CANONICAL_SCORING_SPEC } from '../../src/scoring/spec/canonicalSpec';
+import { CANONICAL_SCORING_SPEC, SCORE_DESCRIPTOR } from '../../src/scoring/spec/canonicalSpec';
+import { detectStatementPolarity } from '../../src/features/ats/engine/statementExtractor';
 import { computeSpecFingerprint } from '../../src/scoring/core/fingerprint';
 import { calculateScoreBand } from '../../src/scoring/core/band';
 import { getVerdictBand } from '../../src/features/ats/engine/reportState';
@@ -714,6 +715,209 @@ Requirements:
       expect(out.success, title).toBe(true);
       if (!out.success) continue;
       expect(out.result.trace!.context.roleFamily, title).not.toBe('General');
+    }
+  });
+
+  it('18. D14: Implied years from level (mid=1, senior=4, lead=7), explicit overrides, entry N/A, no overqualification on implied', () => {
+    const zeroResume = `PRIYA NAIR\npriya@example.com | +91 98765 43211\n\nPROJECTS\nURL Shortener\n- Built Node.js and PostgreSQL REST API with 95% test coverage.\n\nEDUCATION\nCity Institute, B.Tech CS (2022 - 2026)\n\nSKILLS\nNode.js, PostgreSQL, Docker`;
+    const sixYrResume = `ALEX MERCER\nalex@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2019 - Dec 2024\n- Built Node.js and PostgreSQL microservices handling 10k QPS.\n\nEDUCATION\nState University, B.Tech CS (2014 - 2018)\n\nSKILLS\nNode.js, PostgreSQL, Docker`;
+
+    const seniorNoYearsJd = `Senior Backend Engineer\nRequirements:\n- Strong Node.js and PostgreSQL production experience.`;
+    const out0 = runAtsEngine(zeroResume, seniorNoYearsJd, { skipAi: true });
+    expect(out0.success).toBe(true);
+    if (out0.success) {
+      const exp = out0.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.applicable).toBe(true);
+      expect(exp.rawInputs.requirementSource).toBe('implied_by_title');
+      expect(exp.rawInputs.requiredMonths).toBe(48);
+      expect(exp.rawScore).toBe(10);
+      expect(exp.flags).toContain('implied by title; no years stated');
+      expect(out0.result.trace!.advisories).toContain('implied by title; no years stated');
+    }
+
+    // 6-year candidate vs Senior with no years -> NO overqualification flag
+    const out6 = runAtsEngine(sixYrResume, seniorNoYearsJd, { skipAi: true });
+    expect(out6.success).toBe(true);
+    if (out6.success) {
+      expect(out6.result.trace!.overqualified).toBe(false);
+    }
+
+    // Explicit years override implied level
+    const explicitJd = `Senior Backend Engineer\nRequirements:\n- 2+ years experience with Node.js and PostgreSQL.`;
+    const outExp = runAtsEngine(zeroResume, explicitJd, { skipAi: true });
+    expect(outExp.success).toBe(true);
+    if (outExp.success) {
+      const exp = outExp.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.requirementSource).toBe('explicit_jd');
+      expect(exp.rawInputs.requiredMonths).toBe(24);
+    }
+
+    // Entry/unknown stays not applicable
+    const entryJd = `Junior Backend Engineer\nRequirements:\n- Node.js and PostgreSQL.`;
+    const outEntry = runAtsEngine(zeroResume, entryJd, { skipAi: true });
+    expect(outEntry.success).toBe(true);
+    if (outEntry.success) {
+      const exp = outEntry.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.applicable).toBe(false);
+    }
+  });
+
+  it('19. D15: Experience Fit shortfall reason & Fix-First transparency', () => {
+    const oneYrResume = `ROHAN DAS\nrohan@example.com | +91 98765 43212\n\nEXPERIENCE\nSoftware Engineer | Beta Corp\nJan 2023 - Dec 2023\n- Built Node.js and PostgreSQL APIs.\n\nEDUCATION\nTech University, B.Tech CS (2018 - 2022)\n\nSKILLS\nNode.js, PostgreSQL`;
+    const fourYrJd = `Senior Backend Engineer\nRequirements:\n- 4+ years experience with Node.js and PostgreSQL.`;
+    const outShort = runAtsEngine(oneYrResume, fourYrJd, { skipAi: true });
+    expect(outShort.success).toBe(true);
+    if (outShort.success) {
+      const exp = outShort.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.flags.some((f) => /Below stated minimum: demonstrated \d+ of required 48 months/.test(f))).toBe(true);
+      expect(outShort.result.fixFirst.some((f) => f.type === 'experience_gap' && f.reason.includes('non-internship'))).toBe(true);
+    }
+
+    const twoYrResume = BASE_RESUME;
+    const oneYrJd = `Backend Engineer\nRequirements:\n- 1+ year experience with Node.js and PostgreSQL.`;
+    const outMet = runAtsEngine(twoYrResume, oneYrJd, { skipAi: true });
+    expect(outMet.success).toBe(true);
+    if (outMet.success) {
+      expect(outMet.result.fixFirst.some((f) => f.type === 'experience_gap')).toBe(false);
+    }
+  });
+
+  it('20. D17: Low mandatory coverage flag fires below 0.5 and never above, display-only', () => {
+    expect(CANONICAL_SCORING_SPEC.roasterParameters.lowMandatoryCoverageThreshold).toBe(0.5);
+    const lowRes = `CANDIDATE\nc@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Corp\nJan 2021 - Dec 2024\n- Built Java REST APIs.\n\nEDUCATION\nUniversity, B.Tech CS (2016 - 2020)\n\nSKILLS\nJava`;
+    const jd = `Backend Engineer\nRequirements:\n- Java, Spring Boot, Kafka, Redis, PostgreSQL, Docker, Kubernetes`;
+    const outLow = runAtsEngine(lowRes, jd, { skipAi: true });
+    expect(outLow.success).toBe(true);
+    if (outLow.success) {
+      expect(outLow.result.trace!.warnings.some((w) => w.startsWith('Low mandatory coverage:'))).toBe(true);
+    }
+
+    const highOut = runAtsEngine(BASE_RESUME, BASE_JD, { skipAi: true });
+    expect(highOut.success).toBe(true);
+    if (highOut.success) {
+      expect(highOut.result.trace!.warnings.some((w) => w.startsWith('Low mandatory coverage:'))).toBe(false);
+    }
+  });
+
+  it('21. D18: SCORE_DESCRIPTOR matches single source across MethodologyPage, WhyThisScoreDrawer, and PDF/DOCX/MD exports', async () => {
+    const methSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/methodology/MethodologyPage.tsx'), 'utf8');
+    const drawerSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/scoring/WhyThisScoreDrawer.tsx'), 'utf8');
+    expect(methSrc).toContain('SCORE_DESCRIPTOR');
+    expect(drawerSrc).toContain('SCORE_DESCRIPTOR');
+
+    const r1 = runAtsEngine(BASE_RESUME, BASE_JD);
+    expect(r1.success).toBe(true);
+    if (!r1.success) return;
+    const { generateMarkdownDossier } = await import('../../src/features/dossier/exportDossier');
+    const { generateDocxDossier } = await import('../../src/features/dossier/exportDocx');
+    const { generatePdfDossier } = await import('../../src/features/dossier/exportPdf');
+    const JSZip = (await import('jszip')).default;
+    const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.mjs');
+
+    const auditInput = atsToAuditInput({
+      result: r1.result,
+      resumeText: BASE_RESUME,
+      jdText: BASE_JD,
+      source: 'paste',
+      resumeLabel: 'base.pdf',
+    });
+    const model = buildDossierModel({
+      entry: {
+        ...auditInput,
+        id: 'd18_test',
+        createdAt: '2026-12-01T00:00:00Z',
+        runKey: 'b'.repeat(64),
+        targetKey: 't',
+        resume: { ...auditInput.resume, snapshotHash: 'a'.repeat(64) },
+        jd: { ...auditInput.jd, snapshotHash: 'b'.repeat(64) },
+      } as any,
+      resumeText: BASE_RESUME,
+      jdText: BASE_JD,
+    });
+
+    expect(generateMarkdownDossier(model)).toContain(SCORE_DESCRIPTOR);
+
+    const docxZip = await JSZip.loadAsync(await (await generateDocxDossier(model)).arrayBuffer());
+    const docXml = await docxZip.file('word/document.xml')!.async('string');
+    expect(docXml).toContain(SCORE_DESCRIPTOR.replace(/'/g, '&apos;'));
+
+    const pdfBytes = await generatePdfDossier(model);
+    const pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes, verbosity: 0 }).promise;
+    const lastPage = await pdfDoc.getPage(pdfDoc.numPages);
+    const tc = await lastPage.getTextContent();
+    const lastText = tc.items.map((it: any) => it.str).join(' ');
+    expect(lastText).toContain('HireFlow match-and-evidence score: deterministic and explainable.');
+  }, 15000);
+
+  it('22. D19: Gaming resistance — 40 stuffed bullets and 12-family single bullet never exceed 3 real bullets', () => {
+    const jd = `Senior Backend Engineer\nRequirements:\n- 4+ years experience with Go, Redis, Kafka, Docker, Kubernetes.`;
+    const makeRes = (bullets: string[]) =>
+      `CANDIDATE\nc@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Corp\nJan 2020 - Dec 2024\n${bullets.join('\n')}\n\nEDUCATION\nUniversity, B.Tech CS (2015 - 2019)\n\nSKILLS\nGo, Redis, Kafka, Docker, Kubernetes`;
+
+    const spam40 = makeRes(Array.from({ length: 40 }, () => '- Redis, Kafka, Sharding, Replication, Load Balancing, Idempotency'));
+    const singleBullet12 = makeRes(['- Built service using Redis, Kafka, Sharding, Replication, Load Balancing, Rate Limiting, Idempotency, Microservices, gRPC, Docker, Kubernetes, Prometheus.']);
+    const real3 = makeRes([
+      '- Architected Redis caching layer with Docker and unit tests cutting database reads by 40%.',
+      '- Implemented Kafka event streaming with idempotency keys and Kubernetes integration tests.',
+      '- Designed microservices load balancing with GitHub Actions CI/CD and Prometheus alerting.',
+    ]);
+
+    const outSpam40 = runAtsEngine(spam40, jd, { skipAi: true });
+    const outSingle12 = runAtsEngine(singleBullet12, jd, { skipAi: true });
+    const outReal3 = runAtsEngine(real3, jd, { skipAi: true });
+
+    expect(outSpam40.success && outSingle12.success && outReal3.success).toBe(true);
+    if (!outSpam40.success || !outSingle12.success || !outReal3.success) return;
+
+    const pSpam40 = outSpam40.result.trace!.pillars.find((p) => p.id === 'project_readiness')!.rawScore;
+    const pSingle12 = outSingle12.result.trace!.pillars.find((p) => p.id === 'project_readiness')!.rawScore;
+    const pReal3 = outReal3.result.trace!.pillars.find((p) => p.id === 'project_readiness')!.rawScore;
+
+    expect(pSpam40).toBeLessThan(pReal3);
+    expect(pSingle12).toBeLessThanOrEqual(50);
+    expect(pSingle12).toBeLessThan(pReal3);
+    expect(pReal3).toBe(100);
+  });
+
+  it('23. Check B: 30+ regex positive controls are NOT marked learning or negated', () => {
+    const positiveControls = [
+      'Delivered best-in-class latency under 15ms p99 across payment APIs.',
+      'Architected a world-class platform serving 10M daily active users.',
+      'Shipped first-in-class feature for real-time fraud scoring.',
+      'Learned the payment domain and implemented the settlement service in production.',
+      'Learned about Kafka internals, then implemented consumer groups serving 2M events/day.',
+      'Taught a class of 30 engineers and led the Kafka migration.',
+      'Excluded legacy endpoints from scope and migrated 40 services.',
+      'Completed zero-downtime migration with no downtime during migration.',
+      'Enforced retry policy with no more than 2 retries per request.',
+      'Eliminated manual steps with zero manual intervention in CI/CD.',
+      'Reduced error rates to no failures across 50M requests.',
+      'Engineered fault-tolerant pipeline with zero data loss during failover.',
+      'Maintained 99.99% uptime with no outage over 18 months.',
+      'Built in-memory LRU cache supporting 65k QPS.',
+      'Designed class-leading distributed lock service in Go.',
+      'Led first-class observability rollout using Prometheus and Grafana.',
+      'Implemented enterprise-class RBAC and OAuth2 token validation.',
+      'Mentored junior engineers through internal architecture workshops and shipped v2.',
+      'Studied bottleneck traces and implemented connection pooling reducing p99 by 40%.',
+      'Evaluated PostgreSQL partitioning, then deployed sharded cluster in production.',
+      'Investigated production incidents and resolved Kafka consumer lag.',
+      'Built automated regression suite with zero regressions in 6 releases.',
+      'Shipped production-class GraphQL gateway handling 20k RPS.',
+      'Delivered top-of-class throughput for distributed ledger.',
+      'Implemented non-blocking async workers with Celery and RabbitMQ.',
+      'Optimized SQL queries cutting memory leaks to zero memory leaks.',
+      'Automated canary rollouts preventing dropped packets (no dropped events).',
+      'Built self-healing Kubernetes operators for stateful workloads.',
+      'Integrated OpenTelemetry tracing across 18 Go microservices.',
+      'Led load testing and capacity planning for peak sale traffic.',
+    ];
+
+    expect(positiveControls.length).toBeGreaterThanOrEqual(30);
+    for (const stmt of positiveControls) {
+      const pol = detectStatementPolarity(stmt);
+      expect(pol.isNegated, `negated false-positive on: ${stmt}`).toBe(false);
+      expect(pol.negationSentiment, `learning false-positive on: ${stmt}`).not.toBe('LEARNING');
     }
   });
 });

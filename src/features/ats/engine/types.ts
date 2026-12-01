@@ -238,7 +238,14 @@ export interface FixFirstItem {
   title: string;
   reason: string;
   expectedScoreGain: number;
-  type: 'missing_must_have' | 'missing_preferred' | 'weak_bullet' | 'keyword_stuffed' | 'missing_section';
+  type:
+    | 'missing_must_have'
+    | 'missing_preferred'
+    | 'weak_bullet'
+    | 'keyword_stuffed'
+    | 'missing_section'
+    | 'experience_gap'
+    | 'low_mandatory_coverage';
   skillId?: string;
 }
 

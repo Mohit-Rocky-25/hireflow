@@ -267,6 +267,15 @@ export function computeAtsScore(input: ScorerInput) {
 
   // FixFirst items
   const fixFirst: FixFirstItem[] = [];
+  const mustSkillsAll = adapted.dedupedSkills.filter((s) => s.required === 'must');
+  const verifiedMustCount = mustSkillsAll.filter((s) => s.status === 'verified').length;
+  const inferredMustCount = mustSkillsAll.filter((s) => s.status === 'inferred').length;
+  const weightedMustEvidenced =
+    verifiedMustCount + inferredMustCount * spec.roasterParameters.inferenceCredit;
+  const lowMustThreshold = spec.roasterParameters.lowMandatoryCoverageThreshold ?? 0.5;
+  const isLowMandatoryCoverage =
+    mustSkillsAll.length > 0 && weightedMustEvidenced / mustSkillsAll.length < lowMustThreshold;
+
   const missingMust = adapted.dedupedSkills.filter(
     (s) => s.required === 'must' && s.status === 'missing'
   );
@@ -277,6 +286,26 @@ export function computeAtsScore(input: ScorerInput) {
       expectedScoreGain: 8,
       type: 'missing_must_have',
       skillId: m.skillId,
+    });
+  }
+  const tenureInfo = adapted.resumeData.resolvedEvidence?.tenure;
+  const shortfallMonths = tenureInfo?.shortfallMonths ?? 0;
+  if (shortfallMonths > 0 && fixFirst.length < 3) {
+    const demoM = tenureInfo?.demonstratedMonths ?? 0;
+    const reqM = tenureInfo?.requiredMonths ?? 0;
+    fixFirst.push({
+      title: `Experience Shortfall (${demoM}/${reqM} months)`,
+      reason: 'Only non-internship professional experience counts toward stated years unless the JD explicitly says total or including internships.',
+      expectedScoreGain: 4,
+      type: 'experience_gap',
+    });
+  }
+  if (isLowMandatoryCoverage && fixFirst.length < 3) {
+    fixFirst.push({
+      title: `Low mandatory coverage: ${Math.round(weightedMustEvidenced * 10) / 10} of ${mustSkillsAll.length} required skills evidenced`,
+      reason: 'Mandatory requirement coverage is below the 50% threshold.',
+      expectedScoreGain: 0,
+      type: 'low_mandatory_coverage',
     });
   }
   if (weakBullets.length > 0 && fixFirst.length < 3) {
@@ -330,7 +359,15 @@ export function computeAtsScore(input: ScorerInput) {
   if (adapted.zeroMatchOverride) {
     warnings.push('Zero-match override triggered: 0 evidenced skills and 0 bullets.');
   }
+  if (isLowMandatoryCoverage) {
+    warnings.push(
+      `Low mandatory coverage: ${Math.round(weightedMustEvidenced * 10) / 10} of ${mustSkillsAll.length} required skills evidenced`
+    );
+  }
   const advisories = [...coreTrace.advisories];
+  if (tenureInfo?.requirementSource === 'implied_by_title') {
+    advisories.push('implied by title; no years stated');
+  }
   if (overqualified) {
     advisories.push(
       `Overqualification advisory: candidate tenure (${demonstratedYrs.toFixed(1)}y) exceeds requirement (${requiredYrs}y) by ${spec.roasterParameters.overqualificationSurplusYears}+ years (no deduction).`

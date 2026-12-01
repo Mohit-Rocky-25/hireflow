@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:28:12.988Z",
+  "generatedAt": "2026-12-01T09:31:34.350Z",
   "engine": "pillar_v5",
   "counts": {
     "resumes": 26,
@@ -458,7 +458,7 @@
       "dimensions": {
         "requirement_coverage": 25.5,
         "evidence_quality": 11.8,
-        "project_readiness": 10.7,
+        "project_readiness": 9.2,
         "parser_friendliness": 8.5,
         "experience_fit": 14.3
       },
@@ -492,10 +492,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 71,
+          "rawScore": 61,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 10.7
+          "weightedContribution": 9.2
         },
         {
           "pillarId": "parser_friendliness",
@@ -516,7 +516,7 @@
           "weightedContribution": 14.3
         }
       ],
-      "finalScore": 71,
+      "finalScore": 69,
       "band": "Competitive",
       "actionPlanItems": [
         {
@@ -604,7 +604,7 @@
       "dimensions": {
         "requirement_coverage": 35,
         "evidence_quality": 11.8,
-        "project_readiness": 10.7,
+        "project_readiness": 9.2,
         "parser_friendliness": 8.5,
         "experience_fit": 15
       },
@@ -638,10 +638,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 71,
+          "rawScore": 61,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 10.7
+          "weightedContribution": 9.2
         },
         {
           "pillarId": "parser_friendliness",
@@ -662,7 +662,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 81,
+      "finalScore": 80,
       "band": "Strong",
       "actionPlanItems": []
     },
@@ -755,7 +755,7 @@
       "dimensions": {
         "requirement_coverage": 20,
         "evidence_quality": 16,
-        "project_readiness": 15,
+        "project_readiness": 10,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -789,10 +789,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 100,
+          "rawScore": 67,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 15
+          "weightedContribution": 10
         },
         {
           "pillarId": "parser_friendliness",
@@ -813,7 +813,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 73,
+      "finalScore": 68,
       "band": "Competitive",
       "actionPlanItems": [
         {
@@ -929,18 +929,18 @@
         "missingStandardSections": []
       },
       "dimensions": {
-        "requirement_coverage": 38.4,
+        "requirement_coverage": 33.6,
         "evidence_quality": 17,
-        "project_readiness": 8.4,
-        "parser_friendliness": 10.5,
-        "experience_fit": 0
+        "project_readiness": 9.6,
+        "parser_friendliness": 7,
+        "experience_fit": 15
       },
       "activeWeights": {
-        "requirement_coverage": 40,
+        "requirement_coverage": 35,
         "evidence_quality": 25,
-        "project_readiness": 20,
-        "parser_friendliness": 15,
-        "experience_fit": 0
+        "project_readiness": 15,
+        "parser_friendliness": 10,
+        "experience_fit": 15
       },
       "tracePillars": [
         {
@@ -948,9 +948,9 @@
           "label": "Requirement Coverage",
           "applicable": true,
           "rawScore": 96,
-          "nominalWeight": 40,
-          "effectiveWeight": 0.4,
-          "weightedContribution": 38.4
+          "nominalWeight": 35,
+          "effectiveWeight": 0.35,
+          "weightedContribution": 33.6
         },
         {
           "pillarId": "evidence_quality",
@@ -965,32 +965,32 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 42,
-          "nominalWeight": 20,
-          "effectiveWeight": 0.2,
-          "weightedContribution": 8.4
+          "rawScore": 64,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
+          "weightedContribution": 9.6
         },
         {
           "pillarId": "parser_friendliness",
           "label": "Parser-Friendliness",
           "applicable": true,
           "rawScore": 70,
-          "nominalWeight": 15,
-          "effectiveWeight": 0.15,
-          "weightedContribution": 10.5
+          "nominalWeight": 10,
+          "effectiveWeight": 0.1,
+          "weightedContribution": 7
         },
         {
           "pillarId": "experience_fit",
           "label": "Experience & Seniority Fit",
-          "applicable": false,
-          "rawScore": 0,
-          "nominalWeight": 0,
-          "effectiveWeight": 0,
-          "weightedContribution": 0
+          "applicable": true,
+          "rawScore": 100,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
+          "weightedContribution": 15
         }
       ],
-      "finalScore": 74,
-      "band": "Competitive",
+      "finalScore": 82,
+      "band": "Strong",
       "actionPlanItems": []
     },
     "p07_r05_lead_platform_sre__jd19_devops_cloud_release": {
@@ -1222,7 +1222,7 @@
       "dimensions": {
         "requirement_coverage": 28,
         "evidence_quality": 14.5,
-        "project_readiness": 15,
+        "project_readiness": 12.3,
         "parser_friendliness": 7,
         "experience_fit": 13.2
       },
@@ -1256,10 +1256,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 100,
+          "rawScore": 82,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 15
+          "weightedContribution": 12.3
         },
         {
           "pillarId": "parser_friendliness",
@@ -1280,7 +1280,7 @@
           "weightedContribution": 13.2
         }
       ],
-      "finalScore": 78,
+      "finalScore": 75,
       "band": "Competitive",
       "actionPlanItems": [
         {
@@ -1377,7 +1377,7 @@
       "dimensions": {
         "requirement_coverage": 30.4,
         "evidence_quality": 12.8,
-        "project_readiness": 13,
+        "project_readiness": 10.6,
         "parser_friendliness": 10.5,
         "experience_fit": 0
       },
@@ -1411,10 +1411,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 65,
+          "rawScore": 53,
           "nominalWeight": 20,
           "effectiveWeight": 0.2,
-          "weightedContribution": 13
+          "weightedContribution": 10.6
         },
         {
           "pillarId": "parser_friendliness",
@@ -1435,8 +1435,8 @@
           "weightedContribution": 0
         }
       ],
-      "finalScore": 67,
-      "band": "Competitive",
+      "finalScore": 64,
+      "band": "Needs work",
       "actionPlanItems": [
         {
           "title": "Align Evidence for HTML5",
@@ -1550,7 +1550,7 @@
       "dimensions": {
         "requirement_coverage": 30.1,
         "evidence_quality": 18.5,
-        "project_readiness": 12.8,
+        "project_readiness": 10,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -1584,10 +1584,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 85,
+          "rawScore": 67,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 12.8
+          "weightedContribution": 10
         },
         {
           "pillarId": "parser_friendliness",
@@ -1608,7 +1608,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 83,
+      "finalScore": 81,
       "band": "Strong",
       "actionPlanItems": [
         {
@@ -1720,7 +1720,7 @@
       "dimensions": {
         "requirement_coverage": 19.3,
         "evidence_quality": 15.3,
-        "project_readiness": 6.9,
+        "project_readiness": 4.6,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -1754,10 +1754,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 46,
+          "rawScore": 31,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 6.9
+          "weightedContribution": 4.6
         },
         {
           "pillarId": "parser_friendliness",
@@ -1778,7 +1778,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 64,
+      "finalScore": 61,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -2042,7 +2042,7 @@
       "dimensions": {
         "requirement_coverage": 22.4,
         "evidence_quality": 12.3,
-        "project_readiness": 7.4,
+        "project_readiness": 5,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -2076,10 +2076,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 49,
+          "rawScore": 33,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 7.4
+          "weightedContribution": 5
         },
         {
           "pillarId": "parser_friendliness",
@@ -2100,7 +2100,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 64,
+      "finalScore": 62,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -2379,7 +2379,7 @@
       "dimensions": {
         "requirement_coverage": 25.5,
         "evidence_quality": 8.8,
-        "project_readiness": 6.9,
+        "project_readiness": 4.6,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -2413,10 +2413,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 46,
+          "rawScore": 31,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 6.9
+          "weightedContribution": 4.6
         },
         {
           "pillarId": "parser_friendliness",
@@ -2437,7 +2437,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 63,
+      "finalScore": 61,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -2549,7 +2549,7 @@
       "dimensions": {
         "requirement_coverage": 18.2,
         "evidence_quality": 13.8,
-        "project_readiness": 6.9,
+        "project_readiness": 2.3,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -2583,10 +2583,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 46,
+          "rawScore": 15,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 6.9
+          "weightedContribution": 2.3
         },
         {
           "pillarId": "parser_friendliness",
@@ -2607,7 +2607,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 61,
+      "finalScore": 56,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -3414,7 +3414,7 @@
       "dimensions": {
         "requirement_coverage": 24.2,
         "evidence_quality": 14,
-        "project_readiness": 9.6,
+        "project_readiness": 5,
         "parser_friendliness": 5.5,
         "experience_fit": 15
       },
@@ -3448,10 +3448,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 64,
+          "rawScore": 33,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 9.6
+          "weightedContribution": 5
         },
         {
           "pillarId": "parser_friendliness",
@@ -3472,8 +3472,8 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 68,
-      "band": "Competitive",
+      "finalScore": 64,
+      "band": "Needs work",
       "actionPlanItems": [
         {
           "title": "Add Verifiable Evidence for Git",
@@ -3582,18 +3582,18 @@
         "missingStandardSections": []
       },
       "dimensions": {
-        "requirement_coverage": 26.8,
+        "requirement_coverage": 23.5,
         "evidence_quality": 11.3,
-        "project_readiness": 8.4,
-        "parser_friendliness": 10.5,
-        "experience_fit": 0
+        "project_readiness": 7.4,
+        "parser_friendliness": 7,
+        "experience_fit": 12.8
       },
       "activeWeights": {
-        "requirement_coverage": 40,
+        "requirement_coverage": 35,
         "evidence_quality": 25,
-        "project_readiness": 20,
-        "parser_friendliness": 15,
-        "experience_fit": 0
+        "project_readiness": 15,
+        "parser_friendliness": 10,
+        "experience_fit": 15
       },
       "tracePillars": [
         {
@@ -3601,9 +3601,9 @@
           "label": "Requirement Coverage",
           "applicable": true,
           "rawScore": 67,
-          "nominalWeight": 40,
-          "effectiveWeight": 0.4,
-          "weightedContribution": 26.8
+          "nominalWeight": 35,
+          "effectiveWeight": 0.35,
+          "weightedContribution": 23.5
         },
         {
           "pillarId": "evidence_quality",
@@ -3618,31 +3618,31 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 42,
-          "nominalWeight": 20,
-          "effectiveWeight": 0.2,
-          "weightedContribution": 8.4
+          "rawScore": 49,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
+          "weightedContribution": 7.4
         },
         {
           "pillarId": "parser_friendliness",
           "label": "Parser-Friendliness",
           "applicable": true,
           "rawScore": 70,
-          "nominalWeight": 15,
-          "effectiveWeight": 0.15,
-          "weightedContribution": 10.5
+          "nominalWeight": 10,
+          "effectiveWeight": 0.1,
+          "weightedContribution": 7
         },
         {
           "pillarId": "experience_fit",
           "label": "Experience & Seniority Fit",
-          "applicable": false,
-          "rawScore": 0,
-          "nominalWeight": 0,
-          "effectiveWeight": 0,
-          "weightedContribution": 0
+          "applicable": true,
+          "rawScore": 85,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
+          "weightedContribution": 12.8
         }
       ],
-      "finalScore": 57,
+      "finalScore": 62,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -3745,7 +3745,7 @@
       "dimensions": {
         "requirement_coverage": 21.7,
         "evidence_quality": 11.3,
-        "project_readiness": 9.6,
+        "project_readiness": 7.4,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -3779,10 +3779,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 64,
+          "rawScore": 49,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 9.6
+          "weightedContribution": 7.4
         },
         {
           "pillarId": "parser_friendliness",
@@ -3803,8 +3803,8 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 65,
-      "band": "Competitive",
+      "finalScore": 62,
+      "band": "Needs work",
       "actionPlanItems": [
         {
           "title": "Add Verifiable Evidence for CI/CD Pipelines",
@@ -6701,7 +6701,7 @@
       "dimensions": {
         "requirement_coverage": 14,
         "evidence_quality": 14,
-        "project_readiness": 6.9,
+        "project_readiness": 4.6,
         "parser_friendliness": 8.5,
         "experience_fit": 10.2
       },
@@ -6735,10 +6735,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 46,
+          "rawScore": 31,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 6.9
+          "weightedContribution": 4.6
         },
         {
           "pillarId": "parser_friendliness",
@@ -6759,7 +6759,7 @@
           "weightedContribution": 10.2
         }
       ],
-      "finalScore": 54,
+      "finalScore": 51,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -7717,7 +7717,7 @@
       "dimensions": {
         "requirement_coverage": 30.4,
         "evidence_quality": 12.8,
-        "project_readiness": 13,
+        "project_readiness": 10.6,
         "parser_friendliness": 10.5,
         "experience_fit": 0
       },
@@ -7751,10 +7751,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 65,
+          "rawScore": 53,
           "nominalWeight": 20,
           "effectiveWeight": 0.2,
-          "weightedContribution": 13
+          "weightedContribution": 10.6
         },
         {
           "pillarId": "parser_friendliness",
@@ -7775,8 +7775,8 @@
           "weightedContribution": 0
         }
       ],
-      "finalScore": 67,
-      "band": "Competitive",
+      "finalScore": 64,
+      "band": "Needs work",
       "actionPlanItems": [
         {
           "title": "Align Evidence for HTML5",
@@ -7854,7 +7854,7 @@
       "dimensions": {
         "requirement_coverage": 8.8,
         "evidence_quality": 16,
-        "project_readiness": 15,
+        "project_readiness": 10,
         "parser_friendliness": 7,
         "experience_fit": 15
       },
@@ -7888,10 +7888,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 100,
+          "rawScore": 67,
           "nominalWeight": 15,
           "effectiveWeight": 0.15,
-          "weightedContribution": 15
+          "weightedContribution": 10
         },
         {
           "pillarId": "parser_friendliness",
@@ -7912,7 +7912,7 @@
           "weightedContribution": 15
         }
       ],
-      "finalScore": 62,
+      "finalScore": 57,
       "band": "Needs work",
       "actionPlanItems": [
         {
@@ -9026,7 +9026,7 @@
       "dimensions": {
         "requirement_coverage": 3.6,
         "evidence_quality": 12.5,
-        "project_readiness": 6,
+        "project_readiness": 4,
         "parser_friendliness": 10.5,
         "experience_fit": 0
       },
@@ -9060,10 +9060,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 30,
+          "rawScore": 20,
           "nominalWeight": 20,
           "effectiveWeight": 0.2,
-          "weightedContribution": 6
+          "weightedContribution": 4
         },
         {
           "pillarId": "parser_friendliness",
@@ -9084,7 +9084,7 @@
           "weightedContribution": 0
         }
       ],
-      "finalScore": 33,
+      "finalScore": 31,
       "band": "Weak match",
       "actionPlanItems": [
         {
@@ -9501,15 +9501,15 @@
         "requirement_coverage": 0,
         "evidence_quality": 17,
         "project_readiness": 0,
-        "parser_friendliness": 10.5,
-        "experience_fit": 0
+        "parser_friendliness": 7,
+        "experience_fit": 8.4
       },
       "activeWeights": {
-        "requirement_coverage": 40,
+        "requirement_coverage": 35,
         "evidence_quality": 25,
-        "project_readiness": 20,
-        "parser_friendliness": 15,
-        "experience_fit": 0
+        "project_readiness": 15,
+        "parser_friendliness": 10,
+        "experience_fit": 15
       },
       "tracePillars": [
         {
@@ -9517,8 +9517,8 @@
           "label": "Requirement Coverage",
           "applicable": true,
           "rawScore": 0,
-          "nominalWeight": 40,
-          "effectiveWeight": 0.4,
+          "nominalWeight": 35,
+          "effectiveWeight": 0.35,
           "weightedContribution": 0
         },
         {
@@ -9535,8 +9535,8 @@
           "label": "Project & Practical Readiness",
           "applicable": true,
           "rawScore": 0,
-          "nominalWeight": 20,
-          "effectiveWeight": 0.2,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
           "weightedContribution": 0
         },
         {
@@ -9544,21 +9544,21 @@
           "label": "Parser-Friendliness",
           "applicable": true,
           "rawScore": 70,
-          "nominalWeight": 15,
-          "effectiveWeight": 0.15,
-          "weightedContribution": 10.5
+          "nominalWeight": 10,
+          "effectiveWeight": 0.1,
+          "weightedContribution": 7
         },
         {
           "pillarId": "experience_fit",
           "label": "Experience & Seniority Fit",
-          "applicable": false,
-          "rawScore": 0,
-          "nominalWeight": 0,
-          "effectiveWeight": 0,
-          "weightedContribution": 0
+          "applicable": true,
+          "rawScore": 56,
+          "nominalWeight": 15,
+          "effectiveWeight": 0.15,
+          "weightedContribution": 8.4
         }
       ],
-      "finalScore": 28,
+      "finalScore": 32,
       "band": "Weak match",
       "actionPlanItems": [
         {
@@ -10108,7 +10108,7 @@
       "dimensions": {
         "requirement_coverage": 0,
         "evidence_quality": 12.8,
-        "project_readiness": 4,
+        "project_readiness": 2,
         "parser_friendliness": 8.3,
         "experience_fit": 0
       },
@@ -10142,10 +10142,10 @@
           "pillarId": "project_readiness",
           "label": "Project & Practical Readiness",
           "applicable": true,
-          "rawScore": 20,
+          "rawScore": 10,
           "nominalWeight": 20,
           "effectiveWeight": 0.2,
-          "weightedContribution": 4
+          "weightedContribution": 2
         },
         {
           "pillarId": "parser_friendliness",
@@ -10166,7 +10166,7 @@
           "weightedContribution": 0
         }
       ],
-      "finalScore": 25,
+      "finalScore": 23,
       "band": "Weak match",
       "actionPlanItems": [
         {

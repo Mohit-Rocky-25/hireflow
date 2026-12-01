@@ -65,4 +65,25 @@ This file records all architectural decisions, ambiguity resolutions, and depend
 - **Context**: `roleSignalLibraries` lacked common system-design vocabulary families and used substring `.includes()` matching.
 - **Decision**: Expanded all 7 `roleSignalLibraries` tracks with 15 vocabulary families (caching, sharding/partitioning, replication, queues/streaming, load balancing, rate limiting, idempotency, consensus/CRDT, observability, CI/CD, containers/orchestration, data pipelines, model serving, mobile/offline sync, test automation) evaluated via word-boundary matching (`matchSignalWordBoundary`) with negation filtering.
 
+## Decision D14: Implied Years from Title Level
+- **Assumption check:** Verified `jdAnalyzer.ts:599-610` maps `min >= 7 -> 'lead'`, `min >= 4 -> 'senior'`, `min >= 1 -> 'mid'`, else `'entry'`.
+- **Decision:** When a JD states no explicit years (`explicitRequiredYears === 0`) and `jobAnalysis.detectedLevel` is `mid`, `senior`, or `lead`, `pillarAdapter.ts` sets `requiredMonths` from `CANONICAL_SCORING_SPEC.roasterParameters.impliedYearsByLevel` (`{ mid: 1, senior: 4, lead: 7 }`), marks `requirementSource: 'implied_by_title'` with advisory `"implied by title; no years stated"`, applies the same shortfall curve, and NEVER uses implied years for `overqualified`. Explicit years always override; `entry`/`unknown` stays N/A.
+
+## Decision D15: Experience Fit Shortfall Policy & Transparency
+- **Assumption check:** Verified `seniorityMatcher.ts:646,765-766` excludes internship/co-op tenure from `PROFESSIONAL` and `PRODUCTION` scope unless the JD explicitly states `total` or `including internships`.
+- **Decision:** Kept the shortfall curve (`<= 2m -> 1 - (shortfall/req)*0.5`, `> 2m -> max(0.10, 1 - shortfall/req)`) unchanged and added trace flag `"Below stated minimum: demonstrated X of required Y months"` plus a Fix-First advisory explaining non-internship counting.
+
+## Decision D16: Layout Floors (Two-Column & Sidebar)
+- **Assumption check:** Verified `Two-column` (`39`) and `Sidebar` (`29`) both score `100` on `parser_friendliness` (`0` parse flags, `0` double-counted penalties).
+- **Decision:** Preserved documented layout risk thresholds (`>= 38` measured `39`, `>= 28` measured `29`) without altering parser weights.
+
+## Decision D17: Low Mandatory Coverage Flag (Display-Only)
+- **Decision:** Added `lowMandatoryCoverageThreshold: 0.5` in `roasterParameters`. When weighted mandatory coverage (`(verified + inferred * 0.75) / mustCount`) is below `0.5`, emits trace warning and Fix-First headline `"Low mandatory coverage: X of Y required skills evidenced"` with zero score/band/cap impact.
+
+## Decision D18: Canonical Score Descriptor
+- **Decision:** Added single shared `SCORE_DESCRIPTOR` in `src/scoring/spec/canonicalSpec.ts` and rendered it on `MethodologyPage`, `WhyThisScoreDrawer`, and PDF, DOCX, and Markdown dossier footers.
+
+## Decision D19: Gaming Resistance in Project Readiness
+- **Decision:** Added `projectReadinessGaming` (`minDistinctFamiliesForFullCredit: 2`, `minDistinctBulletsForFullCredit: 2`, `maxPerBulletShare: 0.5`, `targetDistinctFamilies: 3`) in `roasterParameters`. Pure comma-separated keyword dumps are ignored, per-bullet credit is capped at `50%`, and full credit requires `>= 2` distinct families across `>= 2` distinct real bullets.
+
 

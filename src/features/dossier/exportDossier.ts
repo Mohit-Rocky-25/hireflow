@@ -1,5 +1,6 @@
 import type { AuditEntry, PlanItem, TextSnapshot } from '@/domain/types';
 import { buildDossierModel, resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { generatePdfDossier } from './exportPdf';
 import { generateDocxDossier } from './exportDocx';
 import { cloudRepository } from '@/lib/cloud/cloudRepository';
@@ -195,6 +196,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`### Cryptographic Integrity Hashes`);
     lines.push(`- **Resume SHA-256**: \`${model.meta?.integrity?.resumeHash || 'N/A'}\``);
     lines.push(`- **JD SHA-256**: \`${model.meta?.integrity?.jdHash || 'N/A'}\``);
+    lines.push(``);
+    lines.push(`> ${SCORE_DESCRIPTOR}`);
     lines.push(``);
 
     return lines.join('\n');
@@ -426,6 +429,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`### Cryptographic Integrity Hashes`);
     lines.push(`- **Resume SHA-256**: \`${model.meta?.integrity?.resumeHash || 'N/A'}\``);
     lines.push(`- **JD SHA-256**: \`${model.meta?.integrity?.jdHash || 'N/A'}\``);
+    lines.push(``);
+    lines.push(`> ${SCORE_DESCRIPTOR}`);
     lines.push(``);
 
     return lines.join('\n');

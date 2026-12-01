@@ -6,6 +6,9 @@
 
 import { ScoringSpec } from './types';
 
+export const SCORE_DESCRIPTOR =
+  "HireFlow match-and-evidence score: deterministic and explainable. Real applicant tracking systems do not publish scores, so this is not a prediction of any employer's system.";
+
 export const CANONICAL_SCORING_SPEC: ScoringSpec = {
   specVersion: '3.0.0',
   engineVersion: '5.0.0',
@@ -752,6 +755,18 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
     inferenceCredit: 0.75,
     partialCreditCap: 0.5,
     overqualificationSurplusYears: 3,
+    lowMandatoryCoverageThreshold: 0.5,
+    impliedYearsByLevel: {
+      mid: 1,
+      senior: 4,
+      lead: 7,
+    },
+    projectReadinessGaming: {
+      minDistinctFamiliesForFullCredit: 2,
+      minDistinctBulletsForFullCredit: 2,
+      maxPerBulletShare: 0.5,
+      targetDistinctFamilies: 3,
+    },
     scoreRange: {
       baseByParseQuality: {
         high: 2,
@@ -822,8 +837,8 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       tableId: 'roasterParameters',
       sourceKind: 'editorial',
       lastReviewed: '2026-12-01',
-      citation: 'HireFlow methodology review 2026-12-01',
-      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), and score range.',
+      citation: 'HireFlow methodology review 2026-12-01 (D14, D17, D19)',
+      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), impliedYearsByLevel ({mid:1,senior:4,lead:7}), lowMandatoryCoverageThreshold (0.5), projectReadinessGaming (2 families/2 bullets/0.5 per-bullet cap), and score range.',
     },
     {
       tableId: 'subFeatureApplicability',

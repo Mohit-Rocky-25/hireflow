@@ -6,6 +6,7 @@
 // ============================================================
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import {
   X,
   Shield,
@@ -597,7 +598,8 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
         {/* ============================================================ */}
         <div className="p-4 sm:p-5 border-t border-charcoal bg-[#121316] flex items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="text-[11px] text-silver hidden sm:block">
-            Strictly derived from <strong className="text-white">CANONICAL_SCORING_SPEC</strong>. Zero UI arithmetic.
+            Strictly derived from <strong className="text-white">CANONICAL_SCORING_SPEC</strong>. Zero UI arithmetic.{' '}
+            <span className="text-neutral-400">{SCORE_DESCRIPTOR}</span>
           </div>
           <button
             type="button"

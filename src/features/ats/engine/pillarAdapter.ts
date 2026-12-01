@@ -178,7 +178,7 @@ export function resolveRoleFamily(input: PillarAdapterInput): RoleFamily {
   const classifyText = (src: string, includeBroadInfra: boolean): RoleFamily | null => {
     if (/\b(?:full[- ]?stack|mern|mean)\b/.test(src)) return 'Full-stack';
     if (/\b(?:data scientist|machine learning|ml engineer|data engineer|ai engineer)\b/.test(src)) return 'Data/ML';
-    if (/\b(?:android|ios|mobile|react native|flutter)\b/.test(src)) return 'Mobile';
+    if (/\b(?:android\s+(?:engineer|developer)|ios\s+(?:engineer|developer)|mobile\s+(?:engineer|developer)|react native|flutter)\b/.test(src)) return 'Mobile';
     if (/\b(?:frontend|front-end|ui engineer|react developer)\b/.test(src)) return 'Frontend';
     if (/\b(?:devops|sre|site reliability|platform engineer|cloud infrastructure)\b/.test(src)) return 'DevOps';
     if (/\b(?:backend|back-end|server-side|distributed systems)\b/.test(src)) return 'Backend';
@@ -450,22 +450,76 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     ...projBullets.map((b) => buildResolvedBullet(b, 'project')),
   ];
 
-  // Architecture & Production rigor counts across experience & project bullets (D13 word-boundary matching)
+  // Architecture & Production rigor counts across experience & project bullets (D13 word-boundary + D19 gaming resistance)
   const roleFamily: RoleFamily = roleFamilyForBaseline;
   const roleLib =
     spec.roasterSignalFamilies?.[roleFamily] ||
     spec.roleSignalLibraries[roleFamily] ||
     spec.roleSignalLibraries.General;
-  const bulletCorpus = allBullets.filter((b) => !b.isNegated).map((b) => b.rawText).join('\n');
 
-  const architectureSignalsCount = roleLib.architectureKeywords.filter((kw) =>
-    matchSignalWordBoundary(bulletCorpus, kw)
-  ).length;
-  const productionRigorSignalsCount = roleLib.productionPatterns.filter((pat) =>
-    matchSignalWordBoundary(bulletCorpus, pat)
-  ).length;
+  const gamingCfg = spec.roasterParameters.projectReadinessGaming ?? {
+    minDistinctFamiliesForFullCredit: 2,
+    minDistinctBulletsForFullCredit: 2,
+    maxPerBulletShare: 0.5,
+    targetDistinctFamilies: 3,
+  };
 
-  // Candidate tenure & D2 evaluation profile
+  const isRealEngineeringStatement = (text: string): boolean => {
+    const trimmed = text.trim();
+    if (trimmed.length < 15) return false;
+    const commaCount = (trimmed.match(/,/g) || []).length;
+    const words = trimmed.split(/\s+/).length;
+    const hasStatementVerb =
+      /\b(?:built|designed|architected|implemented|developed|deployed|managed|configured|created|optimized|reduced|improved|led|wrote|automated|monitored|migrated|integrated|scaled|handled|maintained|tested|instrumented|refactored|engineered|shipped|ran|established|set\s+up|using|with|for|cut|eliminated|achieved|served|supported)\b/i.test(
+        trimmed
+      );
+    if (commaCount >= 3 && words <= commaCount * 3 && !hasStatementVerb) return false;
+    return hasStatementVerb || commaCount < 3;
+  };
+
+  const computeGamingResistantMatches = (keywords: string[]): number => {
+    const nonNegatedRealBullets = allBullets.filter(
+      (b) => !b.isNegated && isRealEngineeringStatement(b.rawText)
+    );
+    const maxPerBullet = Math.max(
+      1,
+      Math.floor(gamingCfg.targetDistinctFamilies * gamingCfg.maxPerBulletShare)
+    );
+    const distinctMatchedKeywords = new Set<string>();
+    const bulletsWithMatches = new Set<number>();
+    let cappedContributionSum = 0;
+
+    nonNegatedRealBullets.forEach((b, idx) => {
+      let matchedInThisBullet = 0;
+      for (const kw of keywords) {
+        if (matchSignalWordBoundary(b.rawText, kw)) {
+          distinctMatchedKeywords.add(kw.toLowerCase());
+          matchedInThisBullet++;
+        }
+      }
+      if (matchedInThisBullet > 0) {
+        bulletsWithMatches.add(idx);
+        cappedContributionSum += Math.min(maxPerBullet, matchedInThisBullet);
+      }
+    });
+
+    const rawCount = Math.min(distinctMatchedKeywords.size, cappedContributionSum);
+    const meetsDiversityGate =
+      distinctMatchedKeywords.size >= gamingCfg.minDistinctFamiliesForFullCredit &&
+      bulletsWithMatches.size >= gamingCfg.minDistinctBulletsForFullCredit;
+    if (!meetsDiversityGate) {
+      return Math.min(
+        rawCount,
+        gamingCfg.targetDistinctFamilies * gamingCfg.maxPerBulletShare
+      );
+    }
+    return rawCount;
+  };
+
+  const architectureSignalsCount = computeGamingResistantMatches(roleLib.architectureKeywords);
+  const productionRigorSignalsCount = computeGamingResistantMatches(roleLib.productionPatterns);
+
+  // Candidate tenure & D2/D14 evaluation profile
   const effectiveProfessionalYears =
     seniorityMatchResult !== undefined ? seniorityMatchResult.demonstratedYears : candidateYears;
   const isCandidateFresher = effectiveProfessionalYears <= 1;
@@ -476,29 +530,55 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
       ? seniorityMatchResult.requiredYears
       : (requiredYears ?? 0);
 
+  let effectiveRequiredYears = explicitRequiredYears;
+  let requirementSource: 'explicit_jd' | 'implied_by_title' | 'none' =
+    explicitRequiredYears > 0 ? 'explicit_jd' : 'none';
+
+  // D14: When JD states no explicit years and detectedLevel is mid/senior/lead, imply years from level
+  if (jdPresent && explicitRequiredYears === 0) {
+    const detLevel = jobAnalysis?.detectedLevel;
+    const impliedMap = spec.roasterParameters.impliedYearsByLevel;
+    if (detLevel && detLevel !== 'entry' && impliedMap && impliedMap[detLevel]) {
+      effectiveRequiredYears = impliedMap[detLevel];
+      requirementSource = 'implied_by_title';
+    }
+  }
+
   let evaluationExperienceLevel: ScoringContext['experienceLevel'];
   if (jdPresent) {
-    const shouldRedistribute =
-      seniorityMatchResult !== undefined
-        ? seniorityMatchResult.shouldRedistributeWeight
-        : explicitRequiredYears === 0;
-    evaluationExperienceLevel = shouldRedistribute ? '0-2 yrs' : '2+ yrs';
+    evaluationExperienceLevel = effectiveRequiredYears === 0 ? '0-2 yrs' : '2+ yrs';
   } else {
     evaluationExperienceLevel = effectiveProfessionalYears < 2 ? '0-2 yrs' : '2+ yrs';
   }
 
   let jdLevel = mapJdLevel(jobAnalysis?.detectedLevel);
-  if (explicitRequiredYears > 0 && jdLevel === 'unknown') {
-    jdLevel = explicitRequiredYears >= 4 ? 'senior' : explicitRequiredYears >= 2 ? 'mid' : 'entry';
+  if (effectiveRequiredYears > 0 && jdLevel === 'unknown') {
+    jdLevel = effectiveRequiredYears >= 4 ? 'senior' : effectiveRequiredYears >= 2 ? 'mid' : 'entry';
   }
 
-  const tenureScoreFactor =
+  const demonstratedMonths =
     seniorityMatchResult !== undefined
-      ? seniorityMatchResult.scoreFactor
-      : explicitRequiredYears <= 0 || effectiveProfessionalYears >= explicitRequiredYears
-        ? 1.0
-        : Math.max(0.1, effectiveProfessionalYears / Math.max(1, explicitRequiredYears));
+      ? seniorityMatchResult.demonstratedMonths
+      : Math.round(effectiveProfessionalYears * 12);
+  const requiredMonths = Math.round(effectiveRequiredYears * 12);
+  const shortfallMonths = Math.max(0, requiredMonths - demonstratedMonths);
 
+  let tenureScoreFactor = 1.0;
+  if (requirementSource === 'implied_by_title' && requiredMonths > 0) {
+    if (shortfallMonths === 0) {
+      tenureScoreFactor = 1.0;
+    } else if (shortfallMonths <= 2) {
+      tenureScoreFactor = Math.round((1.0 - (shortfallMonths / Math.max(1, requiredMonths)) * 0.5) * 100) / 100;
+    } else {
+      tenureScoreFactor = Math.max(0.1, Math.round((1.0 - shortfallMonths / Math.max(1, requiredMonths)) * 100) / 100);
+    }
+  } else if (seniorityMatchResult !== undefined) {
+    tenureScoreFactor = seniorityMatchResult.scoreFactor;
+  } else if (effectiveRequiredYears > 0 && effectiveProfessionalYears < effectiveRequiredYears) {
+    tenureScoreFactor = Math.max(0.1, effectiveProfessionalYears / Math.max(1, effectiveRequiredYears));
+  }
+
+  // D14: NEVER use implied years for the overqualification flag (explicit years only)
   const overqualified =
     explicitRequiredYears > 0 &&
     effectiveProfessionalYears >=
@@ -555,7 +635,11 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     parseFlags,
     tenure: {
       demonstratedYears: effectiveProfessionalYears,
-      requiredYears: explicitRequiredYears,
+      requiredYears: effectiveRequiredYears,
+      demonstratedMonths,
+      requiredMonths,
+      shortfallMonths,
+      requirementSource,
       scoreFactor: tenureScoreFactor,
       overqualified,
     },
@@ -570,7 +654,7 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     jdLevel,
     resumeSectionsFound: sectionTypes,
     candidateYearsExperience: effectiveProfessionalYears,
-    requiredYearsExperience: explicitRequiredYears,
+    requiredYearsExperience: effectiveRequiredYears,
   };
 
   const skillsSection = sections.find((s) => s.type === 'skills');

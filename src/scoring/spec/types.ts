@@ -213,6 +213,18 @@ export interface RoasterParameters {
   inferenceCredit: number;               // 0.75
   partialCreditCap: number;              // 0.5
   overqualificationSurplusYears: number; // 3
+  lowMandatoryCoverageThreshold?: number; // 0.5 (D17)
+  impliedYearsByLevel?: {
+    mid: number;                         // 1 (D14)
+    senior: number;                      // 4 (D14)
+    lead: number;                        // 7 (D14)
+  };
+  projectReadinessGaming?: {
+    minDistinctFamiliesForFullCredit: number; // 2 (D19)
+    minDistinctBulletsForFullCredit: number;  // 2 (D19)
+    maxPerBulletShare: number;                // 0.5 (D19)
+    targetDistinctFamilies: number;           // 3 (D19)
+  };
   scoreRange: {
     baseByParseQuality: {
       high: number;                      // 2
