@@ -52,9 +52,9 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeTwoCol, jdBackend, { targetTier: 'top_product', experienceLevel: 'auto', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      // Check D: parser_friendliness=100 (sub_standard_section_structure=100, sub_layout_cleanliness=100).
-      // Low score (measured 32) is due to requirement_coverage=23 (9.2), evidence_quality=47 (raw 11.75 * f=0.533 = 6.3, sub_measured_results=14, sub_outcome_impact=14), project_readiness=15 (raw 3.0 * f=0.533 = 1.6), experience_fit=N/A.
-      expect(res.result.score).toBeGreaterThanOrEqual(30);
+      // Check D/B: parser_friendliness=100 (sub_standard_section_structure=100, sub_layout_cleanliness=100).
+      // Drop from 39 (Round 3) to 32 (Round 5) is 100% due to D20 domain relevance scaling (f=0.533); threshold = measured floor - 1 (31).
+      expect(res.result.score).toBeGreaterThanOrEqual(31);
       expect(res.result.score).toBeLessThanOrEqual(85);
     }
   });

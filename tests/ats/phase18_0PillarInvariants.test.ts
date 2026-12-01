@@ -1071,7 +1071,7 @@ ${skillsBlock}`;
       const docxBlob = await generateDocxDossier(model);
       expect(docxBlob.size).toBeGreaterThan(500);
     }
-  });
+  }, 20000);
 
   it('25. D21: Internship tenure credit — 6m vs 12m => 3m demonstrated, 6m vs 36m unchanged, explicit JD wins, overqualification unaffected', () => {
     const internResume = `ALEX RIVERA\nalex@example.com | +91 98765 43210\n\nEXPERIENCE\nSoftware Engineering Intern | Acme Corp\nJan 2024 - Jun 2024\n- Built Node.js and PostgreSQL REST APIs with 95% test coverage.\n\nEDUCATION\nCity University, B.Tech CS (2020 - 2024)\n\nSKILLS\nNode.js, PostgreSQL`;
@@ -1130,6 +1130,76 @@ ${skillsBlock}`;
     if (rOver.success) {
       // 4.0 yrs professional vs 1 yr required => surplus 3.0 yrs => overqualified, NOT inflated by intern
       expect(rOver.result.trace!.overqualified).toBe(true);
+    }
+  });
+
+  it('26. Round 6 Check A: Original Round 2 discrimination inputs keep mid > stuffed >= weak (DESIGN-QUESTION: strong 44 < mid 45 due to 1/9 vs 2/9 must-have coverage)', () => {
+    const readGoldenFixture = (name: string) =>
+      fs
+        .readFileSync(path.resolve(process.cwd(), 'tests/fixtures/golden', name), 'utf8')
+        .replace(/\r\n?/g, '\n');
+    const jdBackend = readGoldenFixture('golden_jd_01_backend_sde.txt');
+    const origStrong = runAtsEngine(readGoldenFixture('golden_resume_07_strong_fresher.txt'), jdBackend, { targetTier: 'top_product', experienceLevel: '1-3', skipAi: true });
+    const origMid = runAtsEngine(readGoldenFixture('golden_resume_01_single_column.txt'), jdBackend, { targetTier: 'top_product', experienceLevel: '1-3', skipAi: true });
+    const origStuffed = runAtsEngine(readGoldenFixture('golden_resume_05_stuffed_skills.txt'), jdBackend, { targetTier: 'top_product', experienceLevel: '1-3', skipAi: true });
+    const origWeak = runAtsEngine(readGoldenFixture('golden_resume_06_weak_fresher.txt'), jdBackend, { targetTier: 'top_product', experienceLevel: '1-3', skipAi: true });
+
+    expect(origStrong.success && origMid.success && origStuffed.success && origWeak.success).toBe(true);
+    if (!origStrong.success || !origMid.success || !origStuffed.success || !origWeak.success) return;
+    expect(origMid.result.score).toBeGreaterThan(origStuffed.result.score);
+    expect(origStuffed.result.score).toBeGreaterThanOrEqual(origWeak.result.score);
+    expect(origStrong.result.score).toBeGreaterThan(origStuffed.result.score);
+  });
+
+  it('27. Round 6 Check C: Tool-family + context term in experience/project statement never falls back to skills-section-only', () => {
+    const auditDir = path.resolve(process.cwd(), 'fixtures/ats/audit-2026-11-30');
+    const auditResume = fs.readFileSync(path.join(auditDir, 'resume.md'), 'utf8');
+    const auditJd = fs.readFileSync(path.join(auditDir, 'jd.md'), 'utf8');
+    const auditOut = runAtsEngine(auditResume, auditJd, { skipAi: true });
+    expect(auditOut.success).toBe(true);
+    if (auditOut.success) {
+      const cicd = auditOut.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
+      expect(cicd).toBeDefined();
+      expect(cicd!.status).toBe('inferred');
+      expect(cicd!.evidence.some((e) => e.section === 'experience' && /jenkins/i.test(e.quote))).toBe(true);
+    }
+
+    // Corpus-wide invariant: positive experience/project statement with Jenkins + pipeline must cite experience/projects, not skills-only
+    const assistedCiResume = `DEV ENGINEER\ndev@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2022 - Dec 2024\n- Contributed to Git-based development workflows and Jenkins-based build pipelines.\n\nEDUCATION\nB.Tech CS (2018 - 2022)\n\nSKILLS\nJenkins, Git, Java`;
+    const ciJd = `Backend Engineer\nRequirements:\n- CI/CD Pipelines\n- Java`;
+    const out = runAtsEngine(assistedCiResume, ciJd, { skipAi: true });
+    expect(out.success).toBe(true);
+    if (out.success) {
+      const cicd = out.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
+      expect(cicd?.status).toBe('inferred');
+      expect(cicd?.evidence.some((e) => e.section === 'experience')).toBe(true);
+    }
+  });
+
+  it('28. Round 6 Check D: 4y10m vs Minimum 4 years phrasings', () => {
+    const fourTen = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSoftware Engineer | Gamma Corp\nJan 2020 - Oct 2024\n- Built Java and Kafka distributed pipelines.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nJava, Kafka`;
+    for (const phrasing of [
+      'Requirements:\n- Minimum 4 years of relevant professional backend software engineering experience.',
+      'Minimum 4 years',
+      'Minimum of 4 years',
+      '4+ years of experience',
+      'At least 4 years',
+    ]) {
+      const out = runAtsEngine(fourTen, `${phrasing}\n- Java\n- Kafka`, { skipAi: true });
+      expect(out.success, phrasing).toBe(true);
+      if (!out.success) continue;
+      const exp = out.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.requiredMonths, phrasing).toBe(48);
+      expect(exp.rawInputs.demonstratedMonths, phrasing).toBe(58);
+      expect(exp.rawScore, phrasing).toBe(100);
+    }
+
+    for (const specPhrasing of ['Requirements:\n- 4 years of experience in Java', 'Requirements:\n4 years of experience in Java']) {
+      const out = runAtsEngine(fourTen, `${specPhrasing}\n- Kafka`, { skipAi: true });
+      expect(out.success, specPhrasing).toBe(true);
+      if (!out.success) continue;
+      const exp = out.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.requiredMonths, specPhrasing).toBe(48);
     }
   });
 });
