@@ -1,6 +1,6 @@
 // ============================================================
 // HireFlow Scoring Suite — Canonical Scoring Specification
-// Version: 2.4.0 (India Market & Standard Technology Tracks)
+// Version: 3.0.0 (India Market & Standard Technology Tracks)
 // Single Source of Truth: All tools and documentation derive here.
 // ============================================================
 

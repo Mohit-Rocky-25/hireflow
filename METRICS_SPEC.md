@@ -39,11 +39,11 @@ $$\text{FII} = 100\% - (\text{Invented Metrics Count} \times 50\% + \text{Unconf
 ## 3. Canonical 5-Pillar Scoring Methodology (Spec 3.0.0 / Engine 5.0.0)
 Both **TalentLens** and **ATS Resume Roaster** (`runAtsEngine`) score resumes using the single canonical 5-pillar specification (`CANONICAL_SCORING_SPEC` v`3.0.0`, `ENGINE_VERSION` `5.0.0`) in `src/scoring/spec/canonicalSpec.ts`:
 
-1. **Role Requirements Alignment (`role_requirements`)** — Nominal weight **35%** (75% mandatory / 25% preferred).
-2. **Evidence Quality & Impact (`evidence_quality`)** — Nominal weight **25%** (10% achievement language, 35% quantified impact, 30% action verbs, 25% linked practical artifacts).
-3. **Experience & Seniority Fit (`experience_depth`)** — Nominal weight **15%** (tenure months vs JD requirement, level alignment, leadership/scope). Redistributes proportionally when JD states no tenure requirement (`requiredMonths === 0`).
-4. **Format & Parser Safety (`parser_friendliness`)** — Nominal weight **10%** (60% section structure, 40% length/density).
-5. **Role & Domain Alignment (`role_alignment`)** — Nominal weight **15%** (domain keyword density + role-signal alignment).
+1. **Requirement Coverage (`requirement_coverage`)** — Nominal weight **35%** experienced / **40%** fresher (`75%` mandatory / `25%` preferred).
+2. **Evidence Quality (`evidence_quality`)** — Nominal weight **25%** (`10%` Decisive Action Verbs, `35%` Measured Outcomes & Metrics, `30%` Technology in Context, `25%` Business & System Impact).
+3. **Project & Practical Readiness (`project_readiness`)** — Nominal weight **15%** experienced / **20%** fresher (`35%` Architecture & Systems Depth, `30%` Production Rigor & Testing, `20%` Quantified Engineering Metrics, `15%` Linked Practical Artifacts).
+4. **Parser-Friendliness (`parser_friendliness`)** — Nominal weight **10%** experienced / **15%** fresher (`60%` Standard Section Hierarchy, `40%` Layout Cleanliness & Linear Flow).
+5. **Experience & Seniority Fit (`experience_fit`)** — Nominal weight **15%** experienced / **0%** fresher (`100%` Tenure & Seniority Alignment). Redistributes proportionally when JD states no tenure requirement (`requiredMonths === 0`).
 
 ### Roaster Evidence Adapter & Penalties
 - **Evidence Credit Tiers**: Direct / Verified (`1.0`), Composite Inferred (`roasterParameters.inferenceCredit = 0.75`), Partial / Skills-Only (`roasterParameters.partialCreditCap = 0.5`).
@@ -52,5 +52,5 @@ Both **TalentLens** and **ATS Resume Roaster** (`runAtsEngine`) score resumes us
 - **Domain Relevance Scaling (D20)**: When a JD is present with `>= 1` must-have requirement, `f = 0.4 + 0.6 * min(1, mandatoryCoverage / 0.5)` (`relevanceFloor = 0.4`, `relevanceFullAt = 0.5`) scales `evidence_quality`, `project_readiness`, and `experience_fit` contributions (`1.0` when no JD or `0` must-have requirements). This is a documented relevance-gate exception to Rule A3.
 - **Assisted Activity (D22) & Skill-Specific Tenure (D23)**: Single-statement `ASSISTED_ACTIVITY` tool-family matches yield `status: 'weak'` (`partialCreditCap = 0.50`) citing the experience bullet. For `SPECIFIC_COMPETENCY` (`"N years in X"`), `demonstratedMonths` is the union of months across `PROFESSIONAL` entries (plus D21 50% internship credit for `requiredMonths <= 24`) with positive non-familiarity clauses or entry-scoped `Technology:` lines, capped at total demonstrated tenure.
 - **Overqualification Flag**: Flagged (`overqualified = true`, non-punitive) when candidate tenure exceeds JD requirement by `>= 3` years (`roasterParameters.overqualificationSurplusYears`).
-- **D7 Deductions**: Up to `-5` for missing email/phone contact info and `-5` for extreme keyword stuffing (`> 3` keyword repetitions).
-- **Score Range & Borderline**: Uncertainty band `+/- 3` (narrow) or `+/- 4` (wide); scores within 3 points of a band boundary are marked `borderline = true`.
+- **D7 Deductions**: `-5` (`noContactInfo`) for missing email/phone/LinkedIn contact info and `-10` (`keywordStuffingMax`) for extreme keyword stuffing (`> 85%` un-evidenced listed skills on `>= 25` skills for fresher, or `> 70%` on `>= 20` skills for experienced).
+- **Score Range & Borderline**: Uncertainty spread `baseByParseQuality` (`high: 2`, `medium: 4`, `poor: 8`) + `1` per `10%` inferred/ambiguous requirements (capped at `+4`); scores whose `[bandLow, bandHigh]` interval crosses a band boundary are marked `borderline = true`.
