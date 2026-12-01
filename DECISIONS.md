@@ -96,3 +96,11 @@ This file records all architectural decisions, ambiguity resolutions, and depend
 - **Decision:** Added `projectReadinessGaming` (`minDistinctFamiliesForFullCredit: 2`, `minDistinctBulletsForFullCredit: 2`, `maxPerBulletShare: 0.5`, `targetDistinctFamilies: 3`) in `roasterParameters`. Pure comma-separated keyword dumps are ignored, per-bullet credit is capped at `50%`, and full credit requires `>= 2` distinct families across `>= 2` distinct real bullets.
 
 
+
+## Decision D22: Assisted Activity Stays Weak
+- **Assumption check:** Verified `pillarAdapter.ts:266-270` (`inferred` -> `0.75`, `weak` -> `cap: 0.50` `partialCreditCap`) and `skillMatcher.ts:1052-1058, 1193-1198` (`matchMethod: 'INFERRED'` forced `status: 'inferred'` even for `ASSISTED_ACTIVITY`).
+- **Decision:** Single-statement `ASSISTED_ACTIVITY` experience bullets (`"contributed to"`, `"participated in"`, `"assisted with"`, `"helped"`) matching a tool-family composite rule now resolve to `status: 'weak'` (`PARTIALLY_SATISFIED`, credit capped at `partialCreditCap = 0.50`) with the experience bullet as the citation (never `SKILLS_SECTION`), while direct/strong verbs remain `inferred` and third-party delegation (`while|as they`) stays rejected.
+
+## Decision D23: Skill-Specific Tenure (`SPECIFIC_COMPETENCY`)
+- **Assumption check:** Verified `seniorityMatcher.ts:545-558` sets `demonstratedMonths = 0` (`scoreFactor = 0.7`) on `ROLE_BOUNDED_UNCERTAIN` for `"N years of experience in X"` (`SPECIFIC_COMPETENCY`), and `experienceParser.ts` stores per-entry dates, `employmentType`, and `bullets` (including entry-scoped `Technology:` lines).
+- **Decision:** For `SPECIFIC_COMPETENCY` requirements in `pillarAdapter.ts`, `demonstratedMonths` is computed as the union of covered months (`calculateUniqueCoveredMonths`) across `PROFESSIONAL` entries (plus 50% `INTERNSHIP` months per D21 when `requiredMonths <= 24`) where the skill is evidenced in a positive, non-negated, non-familiarity, non-learning clause or entry-scoped `Technology:` line, capped at total demonstrated tenure. If absent from experience, existing neutral behavior is preserved.

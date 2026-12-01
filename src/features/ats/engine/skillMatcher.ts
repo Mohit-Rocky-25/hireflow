@@ -1051,10 +1051,13 @@ export function matchRequiredSkills(
 
       if (match.status === 'SATISFIED' || match.status === 'PARTIALLY_SATISFIED') {
         if (match.matchMethod === 'INFERRED') {
+          const isAssistedOnly = (match.limitations || []).some((l) =>
+            /assisted or supporting capacity/i.test(l)
+          );
           result.found = true;
-          result.status = 'inferred';
-          result.proficiency = 3;
-          result.evidenceScore = Math.max(result.evidenceScore || 0, 3);
+          result.status = isAssistedOnly ? 'weak' : 'inferred';
+          result.proficiency = isAssistedOnly ? 2 : 3;
+          result.evidenceScore = Math.max(result.evidenceScore || 0, isAssistedOnly ? 2 : 3);
         }
         const isOrRequirement = Boolean(
           req.orGroupId ||
@@ -1189,9 +1192,13 @@ export function matchRequiredSkills(
         } else {
           // PARTIALLY_SATISFIED
           if (result.evidence.length > 0) {
+            const isAssistedOnly = (match.limitations || []).some((l) =>
+              /assisted or supporting capacity/i.test(l)
+            );
             result.found = true;
-            result.status = match.matchMethod === 'INFERRED' ? 'inferred' : 'weak';
-            result.proficiency = match.matchMethod === 'INFERRED' ? 3 : Math.min(result.proficiency || 1, 2);
+            result.status = match.matchMethod === 'INFERRED' && !isAssistedOnly ? 'inferred' : 'weak';
+            result.proficiency =
+              match.matchMethod === 'INFERRED' && !isAssistedOnly ? 3 : Math.min(result.proficiency || 1, 2);
             result.evidenceScore = Math.min(result.evidenceScore || 0.6, 0.65);
           } else {
             result.found = false;

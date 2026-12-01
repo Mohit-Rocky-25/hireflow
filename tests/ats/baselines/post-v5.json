@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:35:48.790Z",
+  "generatedAt": "2026-12-01T12:32:03.678Z",
   "engine": "pillar_v5",
   "counts": {
     "resumes": 26,
@@ -31299,8 +31299,8 @@
               "req_credit_monitoring_observability": 0.75,
               "req_evidenced_site_reliability_engineering": "none",
               "req_credit_site_reliability_engineering": 0,
-              "req_evidenced_ci_cd": "skillsBlockOnly",
-              "req_credit_ci_cd": 0.35,
+              "req_evidenced_ci_cd": "experience",
+              "req_credit_ci_cd": 0.5,
               "req_evidenced_postgresql": "experience",
               "req_credit_postgresql": 1,
               "req_evidenced_database_query_optimization": "experience",
@@ -31354,14 +31354,14 @@
                 "label": "Mandatory / Must-Have Requirements",
                 "score": 59,
                 "weight": 75,
-                "contribution": 44.09090909090909
+                "contribution": 44.43181818181818
               },
               {
                 "id": "sub_preferred_skills",
                 "label": "Preferred / Nice-to-Have Skills",
                 "score": 59,
                 "weight": 25,
-                "contribution": 14.696969696969697
+                "contribution": 14.810606060606057
               }
             ],
             "flags": []

@@ -31,6 +31,12 @@ import type { SeniorityMatchResult } from './seniorityMatcher';
 import { evaluateResumeImpact, ImpactBulletInput } from './metricExtractor';
 import { isWeakBulletWording } from './bulletAnalyzer';
 import { isTrainingRole } from './trainingRoleUtils';
+import { detectStatementPolarity } from './statementExtractor';
+import {
+  buildCompetencyAliases,
+  calculateUniqueCoveredMonths,
+  extractIntervalFromEntry,
+} from './tenureCalculator';
 import { inferStatementEnvironmentMaturity } from './statementExtractor';
 
 const INLINE_EDUCATION_REGEX =
@@ -583,11 +589,73 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     ? Math.round(rawInternTraineeMonths * internCreditRatio * 10) / 10
     : 0;
 
-  const demonstratedMonths = baseDemonstratedMonths + internshipCreditApplied;
-  const shortfallMonths = Math.max(0, requiredMonths - demonstratedMonths);
+  let demonstratedMonths = baseDemonstratedMonths + internshipCreditApplied;
+  let shortfallMonths = Math.max(0, requiredMonths - demonstratedMonths);
+
+  // D23: Skill-specific tenure for SPECIFIC_COMPETENCY requirements
+  let d23SkillTenureActive = false;
+  const specCompId =
+    seniorityMatchResult?.scope === 'SPECIFIC_COMPETENCY'
+      ? seniorityMatchResult.parsedRequirements?.[0]?.competency
+      : undefined;
+  if (specCompId && requiredMonths > 0) {
+    const { matchTerms } = buildCompetencyAliases(specCompId);
+    const termRegexes = matchTerms.map((t) => {
+      const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[-_]/g, '[-\\s_]?');
+      return new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
+    });
+    const profSkillIntervals: Array<{ start: number; end: number }> = [];
+    const internSkillIntervals: Array<{ start: number; end: number }> = [];
+    for (const exp of experience) {
+      const interval = extractIntervalFromEntry(exp as any);
+      if (!interval) continue;
+      const hasEntryEvidence = exp.bullets.some((b) => {
+        if (b.isNegated) return false;
+        if (b.negationSentiment === 'LEARNING' || b.negationSentiment === 'ASPIRATIONAL') return false;
+        const isTechLine = /^\s*(?:technolog(?:y|ies)|tech\s*stack|tools|stack)\s*:/i.test(b.rawText);
+        if (isTechLine) return termRegexes.some((rx) => rx.test(b.rawText));
+        const clauses = detectStatementPolarity(b.rawText).clausePolarities;
+        if (clauses && clauses.length > 0) {
+          return clauses.some(
+            (c) =>
+              !c.isNegated &&
+              c.negationSentiment !== 'LEARNING' &&
+              c.negationSentiment !== 'ASPIRATIONAL' &&
+              c.candidateContribution !== 'FAMILIARITY_ONLY' &&
+              termRegexes.some((rx) => rx.test(c.text))
+          );
+        }
+        return termRegexes.some((rx) => rx.test(b.rawText));
+      });
+      if (!hasEntryEvidence) continue;
+      const span = { start: interval.startMonthIndex, end: interval.endMonthIndex };
+      if (interval.professionalClassification === 'PROFESSIONAL') {
+        profSkillIntervals.push(span);
+      } else if (
+        /\b(?:intern|internship|co-?op)\b/i.test(`${exp.title || ''} ${exp.company || ''}`) ||
+        isTrainingRole({ title: exp.title, company: exp.company })
+      ) {
+        internSkillIntervals.push(span);
+      }
+    }
+    const profSkillM = calculateUniqueCoveredMonths(profSkillIntervals);
+    const internSkillM =
+      canApplyInternCredit && !jdExplicitlyExcludesInternships
+        ? Math.round(calculateUniqueCoveredMonths(internSkillIntervals) * internCreditRatio * 10) / 10
+        : 0;
+    const rawSkillM = profSkillM + internSkillM;
+    if (rawSkillM > 0) {
+      const totalCapMonths =
+        (seniorityMatchResult?.tenureBreakdown?.totalProfessionalMonths ?? baseDemonstratedMonths) +
+        internshipCreditApplied;
+      demonstratedMonths = Math.min(rawSkillM, totalCapMonths);
+      shortfallMonths = Math.max(0, requiredMonths - demonstratedMonths);
+      d23SkillTenureActive = true;
+    }
+  }
 
   let tenureScoreFactor = 1.0;
-  if ((requirementSource === 'implied_by_title' || internshipCreditApplied > 0) && requiredMonths > 0) {
+  if ((requirementSource === 'implied_by_title' || internshipCreditApplied > 0 || d23SkillTenureActive) && requiredMonths > 0) {
     if (shortfallMonths === 0) {
       tenureScoreFactor = 1.0;
     } else if (shortfallMonths <= 2) {

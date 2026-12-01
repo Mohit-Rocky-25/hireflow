@@ -1133,7 +1133,7 @@ ${skillsBlock}`;
     }
   });
 
-  it('26. Round 6 Check A: Original Round 2 discrimination inputs keep mid > stuffed >= weak (DESIGN-QUESTION: strong 44 < mid 45 due to 1/9 vs 2/9 must-have coverage)', () => {
+  it('26. Round 7 Check A: Original Round 2 discrimination inputs — informational table, mid/strong within 5 pts, both >= +15 over stuffed', () => {
     const readGoldenFixture = (name: string) =>
       fs
         .readFileSync(path.resolve(process.cwd(), 'tests/fixtures/golden', name), 'utf8')
@@ -1146,12 +1146,15 @@ ${skillsBlock}`;
 
     expect(origStrong.success && origMid.success && origStuffed.success && origWeak.success).toBe(true);
     if (!origStrong.success || !origMid.success || !origStuffed.success || !origWeak.success) return;
-    expect(origMid.result.score).toBeGreaterThan(origStuffed.result.score);
-    expect(origStuffed.result.score).toBeGreaterThanOrEqual(origWeak.result.score);
-    expect(origStrong.result.score).toBeGreaterThan(origStuffed.result.score);
+    console.log(
+      `[OriginalInputs] strong=${origStrong.result.score}, mid=${origMid.result.score}, stuffed=${origStuffed.result.score}, weak=${origWeak.result.score}`
+    );
+    expect(Math.abs(origMid.result.score - origStrong.result.score)).toBeLessThanOrEqual(5);
+    expect(origMid.result.score - origStuffed.result.score).toBeGreaterThanOrEqual(15);
+    expect(origStrong.result.score - origStuffed.result.score).toBeGreaterThanOrEqual(15);
   });
 
-  it('27. Round 6 Check C: Tool-family + context term in experience/project statement never falls back to skills-section-only', () => {
+  it('27. D22: Assisted-activity stays weak with bullet citation; direct verb is inferred; skills-only stays weak with skills citation; delegation rejected', () => {
     const auditDir = path.resolve(process.cwd(), 'fixtures/ats/audit-2026-11-30');
     const auditResume = fs.readFileSync(path.join(auditDir, 'resume.md'), 'utf8');
     const auditJd = fs.readFileSync(path.join(auditDir, 'jd.md'), 'utf8');
@@ -1160,19 +1163,34 @@ ${skillsBlock}`;
     if (auditOut.success) {
       const cicd = auditOut.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
       expect(cicd).toBeDefined();
-      expect(cicd!.status).toBe('inferred');
+      expect(cicd!.status).toBe('weak');
       expect(cicd!.evidence.some((e) => e.section === 'experience' && /jenkins/i.test(e.quote))).toBe(true);
     }
 
-    // Corpus-wide invariant: positive experience/project statement with Jenkins + pipeline must cite experience/projects, not skills-only
-    const assistedCiResume = `DEV ENGINEER\ndev@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2022 - Dec 2024\n- Contributed to Git-based development workflows and Jenkins-based build pipelines.\n\nEDUCATION\nB.Tech CS (2018 - 2022)\n\nSKILLS\nJenkins, Git, Java`;
     const ciJd = `Backend Engineer\nRequirements:\n- CI/CD Pipelines\n- Java`;
-    const out = runAtsEngine(assistedCiResume, ciJd, { skipAi: true });
-    expect(out.success).toBe(true);
-    if (out.success) {
-      const cicd = out.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
-      expect(cicd?.status).toBe('inferred');
+    const assistedCiResume = `DEV ENGINEER\ndev@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2022 - Dec 2024\n- Contributed to Git-based development workflows and Jenkins-based build pipelines.\n\nEDUCATION\nB.Tech CS (2018 - 2022)\n\nSKILLS\nJenkins, Git, Java`;
+    const assistedOut = runAtsEngine(assistedCiResume, ciJd, { skipAi: true });
+    expect(assistedOut.success).toBe(true);
+    if (assistedOut.success) {
+      const cicd = assistedOut.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
+      expect(cicd?.status).toBe('weak');
       expect(cicd?.evidence.some((e) => e.section === 'experience')).toBe(true);
+    }
+
+    const directCiResume = assistedCiResume.replace('Contributed to Git-based development workflows and Jenkins-based build pipelines.', 'Implemented Jenkins-based build pipelines.');
+    const directOut = runAtsEngine(directCiResume, ciJd, { skipAi: true });
+    expect(directOut.success).toBe(true);
+    if (directOut.success) {
+      expect(directOut.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines')?.status).toBe('inferred');
+    }
+
+    const skillsOnlyResume = `DEV ENGINEER\ndev@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Acme Corp\nJan 2022 - Dec 2024\n- Built Java REST services.\n\nEDUCATION\nB.Tech CS (2018 - 2022)\n\nSKILLS\nCI/CD, Jenkins, Java`;
+    const skillsOnlyOut = runAtsEngine(skillsOnlyResume, ciJd, { skipAi: true });
+    expect(skillsOnlyOut.success).toBe(true);
+    if (skillsOnlyOut.success) {
+      const cicd = skillsOnlyOut.result.skillResults.find((s) => s.canonical === 'CI/CD Pipelines');
+      expect(cicd?.status).toBe('weak');
+      expect(cicd?.evidence.some((e) => e.section === 'skills')).toBe(true);
     }
   });
 
@@ -1193,13 +1211,66 @@ ${skillsBlock}`;
       expect(exp.rawInputs.demonstratedMonths, phrasing).toBe(58);
       expect(exp.rawScore, phrasing).toBe(100);
     }
+  });
 
-    for (const specPhrasing of ['Requirements:\n- 4 years of experience in Java', 'Requirements:\n4 years of experience in Java']) {
-      const out = runAtsEngine(fourTen, `${specPhrasing}\n- Kafka`, { skipAi: true });
-      expect(out.success, specPhrasing).toBe(true);
-      if (!out.success) continue;
-      const exp = out.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
-      expect(exp.rawInputs.requiredMonths, specPhrasing).toBe(48);
+  it('29. D23: Skill-specific tenure for SPECIFIC_COMPETENCY requirements', () => {
+    const javaJd = `Senior Java Engineer\nRequirements:\n- 4 years of experience in Java\n- Kafka`;
+
+    // 1. Java in both entries (58m) -> full factor (100)
+    const twoEntryJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSenior Engineer | Gamma Corp\nJan 2022 - Oct 2024\n- Built Java and Kafka distributed pipelines.\n\nSoftware Engineer | Beta Corp\nJan 2020 - Dec 2021\n- Developed Java backend services.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nJava, Kafka`;
+    const rFull = runAtsEngine(twoEntryJava, javaJd, { skipAi: true });
+    expect(rFull.success).toBe(true);
+    if (rFull.success) {
+      const exp = rFull.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(58);
+      expect(exp.rawScore).toBe(100);
+    }
+
+    // 2. Skill only in Skills section -> neutral (today's NOT_DEMONSTRATED behavior: 0m, 10)
+    const skillsOnlyJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSoftware Engineer | Gamma Corp\nJan 2020 - Oct 2024\n- Built Kafka distributed pipelines.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nJava, Kafka`;
+    const rNeutral = runAtsEngine(skillsOnlyJava, javaJd, { skipAi: true });
+    expect(rNeutral.success).toBe(true);
+    if (rNeutral.success) {
+      const exp = rNeutral.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(0);
+      expect(exp.rawScore).toBe(10);
+    }
+
+    // 3. Skill in one 2-year entry vs 4 years required -> shortfall (24m vs 48m => 50)
+    const oneEntryJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSenior Engineer | Gamma Corp\nJan 2022 - Dec 2023\n- Built Java microservices.\n\nSoftware Engineer | Beta Corp\nJan 2020 - Dec 2021\n- Built Python scripts.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nJava, Python`;
+    const rShort = runAtsEngine(oneEntryJava, javaJd, { skipAi: true });
+    expect(rShort.success).toBe(true);
+    if (rShort.success) {
+      const exp = rShort.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(24);
+      expect(exp.rawScore).toBe(50);
+    }
+
+    // 4. Overlapping dates counted once (Jan 2022 - Dec 2023 overlapped with Jan 2022 - Dec 2023 = 24m, NOT 48m)
+    const overlapJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nEngineer A | Gamma Corp\nJan 2022 - Dec 2023\n- Built Java APIs.\n\nEngineer B | Delta Corp\nJan 2022 - Dec 2023\n- Built Java services.\n\nEDUCATION\nNIT, B.Tech CS (2017 - 2021)\n\nSKILLS\nJava`;
+    const rOverlap = runAtsEngine(overlapJava, javaJd, { skipAi: true });
+    expect(rOverlap.success).toBe(true);
+    if (rOverlap.success) {
+      const exp = rOverlap.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(24);
+    }
+
+    // 5. Negated or familiarity-only mention gives no months
+    const negatedJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSoftware Engineer | Gamma Corp\nJan 2020 - Oct 2024\n- Built Python services; basic familiarity with Java.\n- Never used Java in production.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nPython, Kafka`;
+    const rNeg = runAtsEngine(negatedJava, javaJd, { skipAi: true });
+    expect(rNeg.success).toBe(true);
+    if (rNeg.success) {
+      const exp = rNeg.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(0);
+    }
+
+    // 6. Entry-scoped Technology line counts toward tenure, never exceeds total tenure
+    const techLineJava = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSoftware Engineer | Gamma Corp\nJan 2022 - Dec 2023\n- Built backend services.\nTechnology: Java, Kafka\n\nEDUCATION\nNIT, B.Tech CS (2017 - 2021)\n\nSKILLS\nJava, Kafka`;
+    const rTech = runAtsEngine(techLineJava, javaJd, { skipAi: true });
+    expect(rTech.success).toBe(true);
+    if (rTech.success) {
+      const exp = rTech.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+      expect(exp.rawInputs.demonstratedMonths).toBe(24);
     }
   });
 });

@@ -1,11 +1,12 @@
 # ATS Resume Roaster Score Migration Report (legacy_v4 -> pillar_v5)
 
-Machine-derived comparison of `legacy_v4` (4.0.0-ats7d) vs `pillar_v5` (canonical 5-pillar, spec `3.0.0`, engine `5.0.0`, Round 5 D20–D21) across 65 corpus pairs and 5 ATS golden fixtures.
+Machine-derived comparison of `legacy_v4` (4.0.0-ats7d) vs `pillar_v5` (canonical 5-pillar, spec `3.0.0`, engine `5.0.0`, Round 7 D22–D23) across 65 pairs (64 corpus pairs plus 1 audit fixture) and 5 ATS golden fixtures.
 
 ## Summary
-- **Pairs compared:** 65 (64 corpus + 1 audit fixture)
+- **Pairs compared:** 65 (64 corpus pairs + 1 audit fixture)
 - **Band changes:** 13
 - **Delta (v5 - v4):** mean = 1.63, min = -26, max = 15
+- **Wrong-domain max score:** 28
 - **v4 Band Histogram:** {"Strong":6,"Competitive":12,"Needs work":17,"Weak match":30}
 - **v5 Band Histogram:** {"Strong":8,"Competitive":8,"Needs work":21,"Weak match":28}
 
