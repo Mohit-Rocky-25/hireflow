@@ -315,7 +315,7 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
     const stuffedSkillsSec = {
       type: 'skills',
       rawTitle: 'Skills',
-      content: Array.from({ length: 22 }, (_, i) => `Skill${i + 1}`).join(', '),
+      content: Array.from({ length: 26 }, (_, i) => `Skill${i + 1}`).join(', '),
       charStart: 31,
       charEnd: 200,
     };

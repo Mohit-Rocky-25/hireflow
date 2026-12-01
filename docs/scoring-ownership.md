@@ -25,3 +25,15 @@ Every Roaster signal has **exactly one** target owner per Design Decision D7.
 | Word count outside 250–1200 | `penalties.wordCountOutlier (-4)` | Advisory only (`0` deduction) | Word count outlier penalty REMOVED per D7. |
 | Target Company Tier Alignment | `tierFit` (5 pts) | **REMOVED** (`tierFit` deleted) | `config/tiers.json` remains only as input for target metric ratio. |
 | Role-typical skills (not stated in JD) | `inferredRecommendations` (0 pts) | Display-only group (`0` pts) | Excluded from `requirement_coverage` and `confirmedRequirements`. |
+
+---
+
+## Remaining `spec-exempt` Markers in Roaster (`src/features/ats/**`, excluding `legacy/`)
+| File:Line | Constant / Expression | Justification |
+|---|---|---|
+| `src/features/ats/engine/bm25.ts:35` | `b = 0.75` | Classic BM25 length-normalization hyperparameter (lexical retrieval, not pillar scoring). |
+| `src/features/ats/engine/reportState.ts:461` | `0.001` | Floating-point comparison tolerance when validating ledger arithmetic. |
+| `src/features/ats/engine/reportState.ts:710` | `verified * 1.0 + weak * 0.25 + tiers * 0.1` | Legacy v4 display formula fallback string (unused when canonical `trace.pillars` is present). |
+| `src/features/ats/fileParser.ts:77` | `0.15` | Binary text corruption detection ratio threshold (document ingestion guard). |
+| `src/features/ats/fileParser.ts:195` | `0.95`, `0.05` | PDF header/footer margin geometry coordinates. |
+| `src/features/ats/fileParser.ts:219-220` | `0.46`, `0.54` | PDF two-column layout split geometry coordinates. |

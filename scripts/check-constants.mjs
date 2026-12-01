@@ -126,6 +126,38 @@ for (const f of uniqueFiles) {
 
 console.log(`\n🔍 check:constants — Audited ${uniqueFiles.length} scoring files outside spec/`);
 
+const countsByFile = {};
+for (const v of violations) {
+  countsByFile[v.file] = (countsByFile[v.file] || 0) + 1;
+}
+
+const strictMode = process.argv.includes('--strict');
+const baselinePath = path.join(rootDir, 'scripts', 'check-constants-baseline.json');
+
+if (!strictMode && fs.existsSync(baselinePath)) {
+  const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+  const baseFiles = baseline.files || {};
+  const regressions = [];
+  for (const [file, count] of Object.entries(countsByFile)) {
+    const allowed = baseFiles[file] ?? 0;
+    if (count > allowed) {
+      regressions.push({ file, count, allowed });
+    }
+  }
+  console.log(
+    `📊 Constants Ratchet: ${violations.length} hits across ${Object.keys(countsByFile).length} files (baseline: ${baseline.total}, previous base: ${baseline.previousTotal ?? baseline.total}).`
+  );
+  if (regressions.length > 0) {
+    console.error(`\n❌ Constants Ratchet FAILED — per-file count increased in ${regressions.length} file(s):\n`);
+    for (const r of regressions) {
+      console.error(`  - ${r.file}: ${r.count} > baseline ${r.allowed}`);
+    }
+    process.exit(1);
+  }
+  console.log(`✅ Constants Ratchet PASSED (no file exceeded its committed baseline).\n`);
+  process.exit(0);
+}
+
 if (violations.length > 0) {
   console.error(`\n❌ Found ${violations.length} hardcoded scoring constants outside spec:\n`);
   for (const v of violations) {

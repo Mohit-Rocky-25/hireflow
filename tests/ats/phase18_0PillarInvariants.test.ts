@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import { runAtsEngine } from '../../src/features/ats/engine';
 import { CANONICAL_SCORING_SPEC } from '../../src/scoring/spec/canonicalSpec';
 import { computeSpecFingerprint } from '../../src/scoring/core/fingerprint';
@@ -447,4 +449,92 @@ describe('Phase 18.0 — Canonical 5-Pillar Invariants, Properties & 25+ Hard Ne
       }
     }
   }, 20000);
+
+  it('10. Discrimination invariant: strong > mid > stuffed >= weak for same target role', () => {
+    const readGoldenFixture = (name: string) =>
+      fs
+        .readFileSync(path.resolve(process.cwd(), 'tests/fixtures/golden', name), 'utf8')
+        .replace(/\r\n?/g, '\n');
+
+    const jdBackend = readGoldenFixture('golden_jd_01_backend_sde.txt');
+    const strong = runAtsEngine(readGoldenFixture('golden_resume_07_strong_fresher.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+    const mid = runAtsEngine(readGoldenFixture('golden_resume_01_single_column.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+    const stuffed = runAtsEngine(readGoldenFixture('golden_resume_05_stuffed_skills.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+    const weak = runAtsEngine(readGoldenFixture('golden_resume_06_weak_fresher.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+
+    expect(strong.success && mid.success && stuffed.success && weak.success).toBe(true);
+    if (!strong.success || !mid.success || !stuffed.success || !weak.success) return;
+
+    const sStrong = strong.result.score;
+    const sMid = mid.result.score;
+    const sStuffed = stuffed.result.score;
+    const sWeak = weak.result.score;
+
+    console.log(
+      `[Discrimination] strong=${sStrong}, mid=${sMid}, stuffed=${sStuffed}, weak=${sWeak} | margins: strong-mid=${sStrong - sMid}, mid-stuffed=${sMid - sStuffed}, stuffed-weak=${sStuffed - sWeak}`
+    );
+
+    expect(sStrong).toBeGreaterThan(sMid);
+    expect(sMid).toBeGreaterThan(sStuffed);
+    expect(sStuffed).toBeGreaterThanOrEqual(sWeak);
+  });
+
+  it('11. Stuffing penalty: applies -10 from scoring-config on stuffed resume and 0 on categorized strong resume', () => {
+    const readGoldenFixture = (name: string) =>
+      fs
+        .readFileSync(path.resolve(process.cwd(), 'tests/fixtures/golden', name), 'utf8')
+        .replace(/\r\n?/g, '\n');
+
+    const jdBackend = readGoldenFixture('golden_jd_01_backend_sde.txt');
+    const strong = runAtsEngine(readGoldenFixture('golden_resume_07_strong_fresher.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+    const stuffed = runAtsEngine(readGoldenFixture('golden_resume_05_stuffed_skills.txt'), jdBackend, {
+      targetTier: 'top_product',
+      experienceLevel: '1-3',
+      skipAi: true,
+    });
+
+    expect(strong.success && stuffed.success).toBe(true);
+    if (!strong.success || !stuffed.success) return;
+
+    expect(strong.result.trace!.adjustments.some((a) => a.id === 'keyword_stuffing')).toBe(false);
+    const stuffingAdj = stuffed.result.trace!.adjustments.find((a) => a.id === 'keyword_stuffing');
+    expect(stuffingAdj).toBeDefined();
+    expect(stuffingAdj!.delta).toBe(-10);
+  });
+
+  it('12. Profile & applicability matrix: JD tenure gate governs Experience Fit including <2 yrs vs senior JD', () => {
+    const oneHalfResume = `ROHAN DAS\nrohan@example.com | +91 98765 43212\n\nEXPERIENCE\nJunior Software Engineer | Beta Corp\nJan 2023 - Jun 2024\n- Built Node.js and PostgreSQL backend services improving latency by 25%.\n- Containerized worker queues with Docker and added integration tests.\n\nEDUCATION\nTech University, B.Tech CS (2018 - 2022)\n\nSKILLS\nNode.js, PostgreSQL, Docker`;
+    const seniorJd = `Senior Backend Engineer\nRequirements:\n- 6+ years of experience with Node.js and PostgreSQL.\n- Production experience with Docker.`;
+
+    const res = runAtsEngine(oneHalfResume, seniorJd, { skipAi: true });
+    expect(res.success).toBe(true);
+    if (!res.success) return;
+
+    const expFit = res.result.trace!.pillars.find((p) => p.id === 'experience_fit')!;
+    expect(res.result.jobAnalysis.detectedLevel).toBe('senior');
+    expect(res.result.seniorityFit.level).toBe('senior');
+    expect(expFit.applicable).toBe(true);
+    expect(expFit.effectiveWeight).toBeCloseTo(0.15, 2);
+    expect(expFit.rawScore).toBeLessThan(50);
+  });
 });

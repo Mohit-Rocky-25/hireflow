@@ -121,21 +121,41 @@ export function computeAtsScore(input: ScorerInput) {
   // Extreme keyword stuffing check (D7: extreme pattern only; never penalize normal skills lists)
   const skillsSection = sections.find((s) => s.type === 'skills');
   const resumeSkillsList = skillsSection
-    ? skillsSection.content.split(/[,;\n|/]+/).map((s) => s.trim()).filter((s) => s.length > 1)
+    ? skillsSection.content
+        .split(/[,;\n|/]+/)
+        .map((s) =>
+          s
+            .trim()
+            .replace(/^[-*•\s]+/, '')
+            .replace(/^[a-z][a-z\s&/+.-]{1,30}:\s*/i, '')
+            .trim()
+        )
+        .filter(
+          (s) =>
+            s.length > 0 &&
+            !/^(skills|technical skills|proficiencies|tools|languages|frameworks|databases|cloud|core concepts|systems & cloud|databases & storage):?$/i.test(
+              s
+            )
+        )
     : [];
   const expBullets = experience
     .filter((e) => !isTrainingRole({ title: e.title, company: e.company }))
     .flatMap((e) => e.bullets);
   const allBullets = [...expBullets, ...projects.flatMap((p) => p.bullets)];
   const bulletTextLower = allBullets.map((b) => b.rawText.toLowerCase()).join(' ');
-  const evidencedSkillTokens = resumeSkillsList.filter((sk) =>
-    bulletTextLower.includes(sk.toLowerCase())
-  ).length;
-  const stuffingThreshold = adapted.isCandidateFresher ? 16 : 20;
-  const isExtremeStuffing =
-    resumeSkillsList.length >= stuffingThreshold &&
-    evidencedSkillTokens <= 2 &&
-    (allBullets.length <= 2 || evidencedSkillTokens / Math.max(1, resumeSkillsList.length) <= 0.12);
+  const evidencedSkillTokens = resumeSkillsList.filter((sk) => {
+    const low = sk.toLowerCase();
+    if (low.length <= 2) {
+      const escaped = low.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(bulletTextLower);
+    }
+    return bulletTextLower.includes(low);
+  }).length;
+  const listedSkillsCount = resumeSkillsList.length;
+  const listedOnlyCount = listedSkillsCount - evidencedSkillTokens;
+  const isExtremeStuffing = adapted.isCandidateFresher
+    ? listedOnlyCount / Math.max(1, listedSkillsCount) > 0.85 && listedSkillsCount >= 25
+    : listedOnlyCount / Math.max(1, listedSkillsCount) > 0.70 && listedSkillsCount >= 20;
 
   const stuffedSkills = adapted.dedupedSkills.filter((s) => s.status === 'weak');
   if (isExtremeStuffing) {
@@ -143,7 +163,7 @@ export function computeAtsScore(input: ScorerInput) {
       id: 'keyword_stuffing',
       label: 'Extreme Keyword Stuffing',
       points: penaltiesConfig.keywordStuffingMax,
-      reason: `${resumeSkillsList.length} skills listed with almost no supporting bullet evidence (${evidencedSkillTokens} evidenced).`,
+      reason: `${listedOnlyCount} of ${listedSkillsCount} listed skills lack supporting bullet evidence (${evidencedSkillTokens} evidenced).`,
       owner: 'penalties',
       cause: 'extreme_keyword_stuffing',
     });

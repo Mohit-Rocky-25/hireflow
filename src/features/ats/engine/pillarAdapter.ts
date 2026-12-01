@@ -224,7 +224,58 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     };
   });
 
-  const confirmedRequirements: ConfirmedRequirement[] = resolvedRequirements.map((r) => ({
+  const jdPresentBaseline = Boolean(jdText && jdText.trim().length > 30);
+  const roleFamilyForBaseline: RoleFamily = input.roleFamily || 'General';
+  const roleLibForBaseline =
+    spec.roleSignalLibraries[roleFamilyForBaseline] || spec.roleSignalLibraries.General;
+
+  let effectiveResolvedRequirements = resolvedRequirements;
+  if (!jdPresentBaseline && effectiveResolvedRequirements.length === 0) {
+    const expTextLower = experience
+      .filter((e) => !isTrainingRole({ title: e.title, company: e.company }))
+      .flatMap((e) => e.bullets)
+      .map((b) => b.rawText.toLowerCase())
+      .join('\n');
+    const projTextLower = projects
+      .flatMap((p) => p.bullets)
+      .map((b) => b.rawText.toLowerCase())
+      .join('\n');
+    const skillsTextLower = sections
+      .filter((s) => s.type === 'skills')
+      .map((s) => s.content.toLowerCase())
+      .join('\n');
+
+    effectiveResolvedRequirements = (roleLibForBaseline.baselineRequirements || []).map((reqName, idx) => {
+      const low = reqName.toLowerCase();
+      let bestContext: MentionContext = 'none';
+      let status: 'verified' | 'weak' | 'missing' = 'missing';
+      if (expTextLower.includes(low)) {
+        bestContext = 'experience';
+        status = 'verified';
+      } else if (projTextLower.includes(low)) {
+        bestContext = hasGithubOrDemoLink ? 'projectWithLink' : 'academicProject';
+        status = 'verified';
+      } else if (skillsTextLower.includes(low)) {
+        bestContext = 'skillsBlockOnly';
+        status = 'weak';
+      }
+      return {
+        id: `baseline_req_${idx + 1}_${low.replace(/[^a-z0-9]/g, '_')}`,
+        canonical: reqName,
+        class: 'must' as const,
+        bestContext,
+        status,
+        creditModifier:
+          status === 'missing'
+            ? { multiplier: 0 }
+            : status === 'weak'
+              ? { cap: spec.roasterParameters.partialCreditCap }
+              : undefined,
+      };
+    });
+  }
+
+  const confirmedRequirements: ConfirmedRequirement[] = effectiveResolvedRequirements.map((r) => ({
     id: r.id,
     text: r.canonical,
     category: r.class,
@@ -431,7 +482,7 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     dedupedSkills.length > 0 ? inferredOrAmbiguousCount / dedupedSkills.length : 0;
 
   const resolvedEvidence: ResolvedRoasterEvidence = {
-    requirements: resolvedRequirements,
+    requirements: effectiveResolvedRequirements,
     bullets: resolvedBullets,
     experienceMetricScoreFactor: experienceImpactEval.metricScoreFactor,
     projectCreditedMetricCount: projectImpactEval.creditedMetricsCount,

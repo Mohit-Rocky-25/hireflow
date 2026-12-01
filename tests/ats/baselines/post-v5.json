@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:41:51.697Z",
+  "generatedAt": "2026-12-01T04:37:58.864Z",
   "engine": "pillar_v5",
   "counts": {
     "resumes": 26,
@@ -4849,7 +4849,7 @@
           "weightedContribution": 1.5
         }
       ],
-      "finalScore": 15,
+      "finalScore": 25,
       "band": "Weak match",
       "actionPlanItems": [
         {
@@ -5019,7 +5019,7 @@
           "weightedContribution": 1.5
         }
       ],
-      "finalScore": 20,
+      "finalScore": 30,
       "band": "Weak match",
       "actionPlanItems": [
         {
@@ -5180,7 +5180,7 @@
           "weightedContribution": 1.5
         }
       ],
-      "finalScore": 20,
+      "finalScore": 30,
       "band": "Weak match",
       "actionPlanItems": [
         {

@@ -415,11 +415,11 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 36,
-      "band": "Weak match",
-      "headline": "36% ATS Fit (Weak match)",
+      "score": 59,
+      "band": "Needs work",
+      "headline": "59% ATS Fit (Needs work)",
       "subscores": {
-        "requirement_coverage": 0,
+        "requirement_coverage": 22.4,
         "evidence_quality": 11.5,
         "project_readiness": 12,
         "parser_friendliness": 12.8,
@@ -473,11 +473,11 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 24,
+      "score": 38,
       "band": "Weak match",
-      "headline": "24% ATS Fit (Weak match)",
+      "headline": "38% ATS Fit (Weak match)",
       "subscores": {
-        "requirement_coverage": 0,
+        "requirement_coverage": 14.8,
         "evidence_quality": 10.9,
         "project_readiness": 2.6,
         "parser_friendliness": 10,
@@ -546,7 +546,7 @@
           "id": "keyword_stuffing",
           "label": "Extreme Keyword Stuffing",
           "points": -10,
-          "reason": "32 skills listed with almost no supporting bullet evidence (0 evidenced).",
+          "reason": "32 of 32 listed skills lack supporting bullet evidence (0 evidenced).",
           "owner": "penalties",
           "cause": "extreme_keyword_stuffing"
         }
@@ -598,7 +598,7 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 27,
+      "score": 37,
       "band": "Weak match",
       "headline": "Low Core Coverage (0/7 must-haves met)",
       "subscores": {
@@ -608,16 +608,7 @@
         "parser_friendliness": 15,
         "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Extreme Keyword Stuffing",
-          "points": -10,
-          "reason": "20 skills listed with almost no supporting bullet evidence (0 evidenced).",
-          "owner": "penalties",
-          "cause": "extreme_keyword_stuffing"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 31,
@@ -1013,7 +1004,7 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 16,
+      "score": 26,
       "band": "Weak match",
       "headline": "Low Core Coverage (0/4 must-haves met)",
       "subscores": {
@@ -1023,16 +1014,7 @@
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Extreme Keyword Stuffing",
-          "points": -10,
-          "reason": "22 skills listed with almost no supporting bullet evidence (0 evidenced).",
-          "owner": "penalties",
-          "cause": "extreme_keyword_stuffing"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 26,
@@ -1138,8 +1120,8 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 81,
-      "band": "Strong",
+      "score": 71,
+      "band": "Competitive",
       "headline": "Strong Core Match (2/2 must-haves met)",
       "subscores": {
         "requirement_coverage": 35,
@@ -1148,7 +1130,16 @@
         "parser_friendliness": 8.5,
         "experience_fit": 15
       },
-      "penalties": []
+      "penalties": [
+        {
+          "id": "keyword_stuffing",
+          "label": "Extreme Keyword Stuffing",
+          "points": -10,
+          "reason": "15 of 20 listed skills lack supporting bullet evidence (5 evidenced).",
+          "owner": "penalties",
+          "cause": "extreme_keyword_stuffing"
+        }
+      ]
     },
     "talentLens": {
       "simulatedScore": 61,
@@ -1254,8 +1245,8 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 62,
-      "band": "Needs work",
+      "score": 72,
+      "band": "Competitive",
       "headline": "Strong Core Match (1/1 must-haves met)",
       "subscores": {
         "requirement_coverage": 35,
@@ -1264,16 +1255,7 @@
         "parser_friendliness": 10,
         "experience_fit": 1.5
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Extreme Keyword Stuffing",
-          "points": -10,
-          "reason": "19 skills listed with almost no supporting bullet evidence (1 evidenced).",
-          "owner": "penalties",
-          "cause": "extreme_keyword_stuffing"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 35,

@@ -18277,7 +18277,7 @@
   "ats_stuffed_backend": {
     "success": true,
     "result": {
-      "score": 39,
+      "score": 29,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (136) outside recommended 250-1200 advisory range (no deduction)",
@@ -24220,7 +24220,7 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 39% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 29% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
         "requirement_coverage": 14,
         "evidence_quality": 8.3,
@@ -24235,7 +24235,16 @@
         "parser_friendliness": 15,
         "experience_fit": 0
       },
-      "penalties": [],
+      "penalties": [
+        {
+          "id": "keyword_stuffing",
+          "label": "Extreme Keyword Stuffing",
+          "points": -10,
+          "reason": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
+          "owner": "penalties",
+          "cause": "extreme_keyword_stuffing"
+        }
+      ],
       "skillResults": [
         {
           "skillId": "microservices",
@@ -25932,6 +25941,15 @@
             "ruleOrSkillId": "bullet_3"
           },
           {
+            "id": "fnd_fce9bc4defbe",
+            "type": "penalty",
+            "confidence": "verified",
+            "title": "Extreme Keyword Stuffing",
+            "explanation": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
+            "linkedLedgerFactor": "formatAndParse",
+            "ruleOrSkillId": "keyword_stuffing"
+          },
+          {
             "id": "fnd_98271e81fecf",
             "type": "seniority_signal",
             "confidence": "verified",
@@ -26645,12 +26663,21 @@
           ],
           "totalEarned": 38.5,
           "totalBonuses": 0,
-          "totalDeductions": 0,
-          "preClampScore": 38.5,
+          "totalDeductions": 10,
+          "preClampScore": 28.5,
           "wasClamped": false,
-          "roundedScore": 39
+          "roundedScore": 29
         },
-        "penalties": [],
+        "penalties": [
+          {
+            "id": "keyword_stuffing",
+            "label": "Extreme Keyword Stuffing",
+            "severity": "high",
+            "points": 10,
+            "reason": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
+            "applicableLevel": "all"
+          }
+        ],
         "fixes": [
           {
             "id": "fix-dsa",
@@ -27129,7 +27156,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low Core Coverage (0/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 39% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 29% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -27210,8 +27237,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 39,
-        "oneLineVerdict": "Weak match (39%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 29,
+        "oneLineVerdict": "Weak match (29%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -27249,7 +27276,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 39
+            "score": 29
           }
         ],
         "strongestEvidence": [],
@@ -28310,12 +28337,21 @@
             "flags": []
           }
         ],
-        "adjustments": [],
-        "composite": 39,
-        "compositeDisplay": 39,
+        "adjustments": [
+          {
+            "id": "keyword_stuffing",
+            "label": "Extreme Keyword Stuffing",
+            "delta": -10,
+            "rationale": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
+            "owner": "penalties",
+            "cause": "extreme_keyword_stuffing"
+          }
+        ],
+        "composite": 29,
+        "compositeDisplay": 29,
         "band": {
-          "low": 37,
-          "high": 41,
+          "low": 27,
+          "high": 31,
           "width": 4,
           "label": "Stable"
         },
@@ -28326,15 +28362,15 @@
         ],
         "rawSubtotal": 38.5,
         "totalBonuses": 0,
-        "totalDeductions": 0,
-        "preClampScore": 38.5,
+        "totalDeductions": 10,
+        "preClampScore": 28.5,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 37,
-        "high": 41,
+        "low": 27,
+        "high": 31,
         "width": 4,
         "label": "Stable"
       },
@@ -33310,8 +33346,8 @@
   "ats_strong_backend": {
     "success": true,
     "result": {
-      "score": 43,
-      "band": "Weak match",
+      "score": 53,
+      "band": "Needs work",
       "confidence": "High",
       "confidenceReason": "Word count (237) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
@@ -37732,7 +37768,7 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 43% fit score in the Weak match band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 53% fit score in the Needs work band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "requirement_coverage": 15.2,
         "evidence_quality": 17.5,
@@ -37747,16 +37783,7 @@
         "parser_friendliness": 15,
         "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Extreme Keyword Stuffing",
-          "points": -10,
-          "reason": "21 skills listed with almost no supporting bullet evidence (2 evidenced).",
-          "owner": "penalties",
-          "cause": "extreme_keyword_stuffing"
-        }
-      ],
+      "penalties": [],
       "skillResults": [
         {
           "skillId": "microservices",
@@ -38808,15 +38835,6 @@
               "- Systems & Cloud: D"
             ],
             "ruleOrSkillId": "linux"
-          },
-          {
-            "id": "fnd_fce9bc4defbe",
-            "type": "penalty",
-            "confidence": "verified",
-            "title": "Extreme Keyword Stuffing",
-            "explanation": "21 skills listed with almost no supporting bullet evidence (2 evidenced).",
-            "linkedLedgerFactor": "formatAndParse",
-            "ruleOrSkillId": "keyword_stuffing"
           }
         ],
         "feedbackHooks": {
@@ -39569,21 +39587,12 @@
           ],
           "totalEarned": 53.1,
           "totalBonuses": 0,
-          "totalDeductions": 10,
-          "preClampScore": 43.1,
+          "totalDeductions": 0,
+          "preClampScore": 53.1,
           "wasClamped": false,
-          "roundedScore": 43
+          "roundedScore": 53
         },
-        "penalties": [
-          {
-            "id": "keyword_stuffing",
-            "label": "Extreme Keyword Stuffing",
-            "severity": "high",
-            "points": 10,
-            "reason": "21 skills listed with almost no supporting bullet evidence (2 evidenced).",
-            "applicableLevel": "all"
-          }
-        ],
+        "penalties": [],
         "fixes": [
           {
             "id": "fix-microservices",
@@ -40060,9 +40069,9 @@
           }
         ],
         "verdict": {
-          "band": "Weak match",
+          "band": "Needs work",
           "headline": "Low Core Coverage (1/9 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 43% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 53% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -40129,8 +40138,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 43,
-        "oneLineVerdict": "Weak match (43%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 53,
+        "oneLineVerdict": "Needs work (53%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated Redis",
@@ -40181,7 +40190,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 43
+            "score": 53
           }
         ],
         "strongestEvidence": [
@@ -41145,41 +41154,31 @@
             "flags": []
           }
         ],
-        "adjustments": [
-          {
-            "id": "keyword_stuffing",
-            "label": "Extreme Keyword Stuffing",
-            "delta": -10,
-            "rationale": "21 skills listed with almost no supporting bullet evidence (2 evidenced).",
-            "owner": "penalties",
-            "cause": "extreme_keyword_stuffing"
-          }
-        ],
-        "composite": 43,
-        "compositeDisplay": 43,
+        "adjustments": [],
+        "composite": 53,
+        "compositeDisplay": 53,
         "band": {
-          "low": 41,
-          "high": 45,
+          "low": 51,
+          "high": 55,
           "width": 4,
           "label": "Stable"
         },
         "confidence": 0.9,
         "warnings": [],
         "advisories": [
-          "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction).",
-          "Borderline score range [41, 45] crosses a verdict band boundary."
+          "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
         "rawSubtotal": 53.1,
         "totalBonuses": 0,
-        "totalDeductions": 10,
-        "preClampScore": 43.1,
+        "totalDeductions": 0,
+        "preClampScore": 53.1,
         "wasClamped": false,
-        "borderline": true,
+        "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 41,
-        "high": 45,
+        "low": 51,
+        "high": 55,
         "width": 4,
         "label": "Stable"
       },
