@@ -57,7 +57,8 @@ import { _setCloudGatewayForTesting, type CloudGateway } from '@/sync/supabaseGa
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
-import { runAtsEngine } from '@/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 
 const ROOT = path.resolve(__dirname, '../..');
 

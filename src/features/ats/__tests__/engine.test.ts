@@ -138,7 +138,7 @@ describe('Stage 3 — ATS Engine Invariants & Deterministic Scoring', () => {
       expect(stuffedRes.result.band).toBe('Weak match');
     }
 
-    // 7b. Strong backend resume vs backend JD scores >= 75
+    // 7b. Strong backend resume vs backend JD lands in Competitive or Strong band
     const backendResume = loadFixture('03-senior-backend-resume.txt');
     const backendJd = loadFixture('03-senior-backend-jd.txt');
     const backendRes = runAtsEngine(backendResume, backendJd);

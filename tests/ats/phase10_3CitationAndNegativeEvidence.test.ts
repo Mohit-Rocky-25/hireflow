@@ -12,7 +12,8 @@
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
-import { runAtsEngine } from '@/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import { splitResumeSections } from '@/features/ats/engine/sectionSplitter';
 import { parseExperienceSection } from '@/features/ats/engine/experienceParser';
 import { parseProjectSection } from '@/features/ats/engine/projectParser';

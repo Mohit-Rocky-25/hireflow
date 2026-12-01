@@ -375,48 +375,71 @@ export function SpruceResumeCheckerPage() {
                     </div>
                   </div>
 
-                  {/* 7 Authoritative Sub-scores SpecGrid */}
+                  {/* Authoritative 5-Pillar Sub-scores SpecGrid */}
                   <div className="pt-6">
                     <SpecGrid columns={3}>
-                      <SpecCell
-                        label="Must-Have Coverage"
-                        value={formatDimSpec('mustHaveCoverage', engineResult.subscores.mustHaveCoverage)}
-                        hint={engineResult.mustHavesMet ? `${engineResult.mustHavesMet} Met` : 'Requirements met'}
-                      />
-                      <SpecCell
-                        label="Evidence Depth"
-                        value={formatDimSpec('evidenceDepth', engineResult.subscores.evidenceDepth)}
-                        hint="Project and bullet depth"
-                      />
-                      <SpecCell
-                        label="Impact Metrics"
-                        value={formatDimSpec('impactMetrics', engineResult.subscores.impactMetrics)}
-                        hint="Quantified business scale"
-                      />
-                      <SpecCell
-                        label="Projects & OSS"
-                        value={formatDimSpec('projectsAndOss', engineResult.subscores.projectsAndOss)}
-                        hint="Code & system scope"
-                      />
-                      <SpecCell
-                        label="Seniority Fit"
-                        value={formatDimSpec('seniorityFit', engineResult.subscores.seniorityFit)}
-                        hint={
-                          dimensionDisplay?.seniorityFit && !dimensionDisplay.seniorityFit.applicable
-                            ? 'Weight redistributed'
-                            : engineResult.seniorityFit?.level || 'Title & years match'
-                        }
-                      />
-                      <SpecCell
-                        label="Format & Parse"
-                        value={formatDimSpec('formatAndParse', engineResult.subscores.formatAndParse)}
-                        hint={engineResult.parseQuality || 'Clean parser stream'}
-                      />
-                      <SpecCell
-                        label="Tier Fit"
-                        value={formatDimSpec('tierFit', engineResult.subscores.tierFit)}
-                        hint={engineResult.bestFitTier || 'Calibrated bar'}
-                      />
+                      {engineResult.trace?.pillars && engineResult.trace.pillars.length > 0 ? (
+                        engineResult.trace.pillars.map((p) => {
+                          const maxPts = p.applicable ? Math.round(p.effectiveWeight * 1000) / 10 : 0;
+                          const valStr = p.applicable
+                            ? `${Math.round(p.contribution * 10) / 10} / ${maxPts}`
+                            : 'N/A';
+                          return (
+                            <SpecCell
+                              key={p.id}
+                              label={p.label}
+                              value={valStr}
+                              hint={
+                                !p.applicable
+                                  ? p.notApplicableReason || 'Not applicable'
+                                  : `Raw ${p.rawScore}% · ${(p.effectiveWeight * 100).toFixed(0)}% weight`
+                              }
+                            />
+                          );
+                        })
+                      ) : (
+                        <>
+                          <SpecCell
+                            label="Must-Have Coverage"
+                            value={formatDimSpec('mustHaveCoverage', engineResult.subscores.mustHaveCoverage ?? 0)}
+                            hint={engineResult.mustHavesMet ? `${engineResult.mustHavesMet} Met` : 'Requirements met'}
+                          />
+                          <SpecCell
+                            label="Evidence Depth"
+                            value={formatDimSpec('evidenceDepth', engineResult.subscores.evidenceDepth ?? 0)}
+                            hint="Project and bullet depth"
+                          />
+                          <SpecCell
+                            label="Impact Metrics"
+                            value={formatDimSpec('impactMetrics', engineResult.subscores.impactMetrics ?? 0)}
+                            hint="Quantified business scale"
+                          />
+                          <SpecCell
+                            label="Projects & OSS"
+                            value={formatDimSpec('projectsAndOss', engineResult.subscores.projectsAndOss ?? 0)}
+                            hint="Code & system scope"
+                          />
+                          <SpecCell
+                            label="Seniority Fit"
+                            value={formatDimSpec('seniorityFit', engineResult.subscores.seniorityFit ?? 0)}
+                            hint={
+                              dimensionDisplay?.seniorityFit && !dimensionDisplay.seniorityFit.applicable
+                                ? 'Weight redistributed'
+                                : engineResult.seniorityFit?.level || 'Title & years match'
+                            }
+                          />
+                          <SpecCell
+                            label="Format & Parse"
+                            value={formatDimSpec('formatAndParse', engineResult.subscores.formatAndParse ?? 0)}
+                            hint={engineResult.parseQuality || 'Clean parser stream'}
+                          />
+                          <SpecCell
+                            label="Tier Fit"
+                            value={formatDimSpec('tierFit', engineResult.subscores.tierFit ?? 0)}
+                            hint={engineResult.bestFitTier || 'Calibrated bar'}
+                          />
+                        </>
+                      )}
                     </SpecGrid>
                   </div>
                 </Card>

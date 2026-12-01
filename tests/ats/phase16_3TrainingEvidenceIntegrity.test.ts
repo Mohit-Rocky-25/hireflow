@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { detectEmploymentType } from '../../src/features/ats/engine/experienceParser';
 import { analyzeStatement } from '../../src/features/ats/engine/statementExtractor';
-import { computeAtsScore } from '../../src/features/ats/engine/scorer';
+import { computeAtsScore } from '../../src/features/ats/engine/legacy/scorerV4';
 import { calculateTenure } from '../../src/features/ats/engine/tenureCalculator';
 import { estimateCandidateExperience } from '../../src/features/ats/engine/experienceEstimator';
-import { runAtsEngine } from '../../src/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import type { CandidateEvidenceRecord } from '../../src/features/ats/engine/evidenceModel';
 import type { ExperienceEntry } from '../../src/features/ats/engine/types';
 

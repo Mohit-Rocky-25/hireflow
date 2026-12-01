@@ -40,13 +40,19 @@ export function getDirectContextCredit(
   }
 }
 
+export interface CreditModifier {
+  multiplier?: number;
+  cap?: number;
+}
+
 /**
  * Evaluates a set of requirements against candidate skill evidence and spec implication edges.
  */
 export function evaluateEvidenceCredit(
   requirements: { id: string; name: string; priorityWeight: number }[],
   candidateMentions: Map<string, MentionContext>,
-  spec: ScoringSpec
+  spec: ScoringSpec,
+  creditModifiers?: Map<string, CreditModifier>
 ): {
   assessments: Map<string, SkillEvidenceAssessment>;
   weightedCoverageScore: number;
@@ -58,7 +64,16 @@ export function evaluateEvidenceCredit(
   for (const req of requirements) {
     const canonicalLower = req.name.toLowerCase();
     const mention = candidateMentions.get(canonicalLower) || 'none';
-    const directCredit = getDirectContextCredit(mention, contextWeight);
+    let directCredit = getDirectContextCredit(mention, contextWeight);
+    const mod = creditModifiers?.get(req.id) ?? creditModifiers?.get(canonicalLower);
+    if (mod) {
+      if (mod.multiplier !== undefined) {
+        directCredit = directCredit * mod.multiplier;
+      }
+      if (mod.cap !== undefined) {
+        directCredit = Math.min(directCredit, mod.cap);
+      }
+    }
 
     assessments.set(canonicalLower, {
       skill: req.name,
@@ -67,7 +82,7 @@ export function evaluateEvidenceCredit(
       impliedCredit: 0.0,
       effectiveCredit: directCredit,
       isImpliedOnly: false,
-      notes: mention === 'none' ? 'Not demonstrated in resume text.' : `Direct mention in ${mention} (credit: ${directCredit}).`,
+      notes: mention === 'none' ? 'Not demonstrated in resume text.' : `Direct mention in ${mention} (credit: ${mod ? directCredit.toFixed(2) : directCredit}).`,
     });
   }
 
@@ -80,10 +95,14 @@ export function evaluateEvidenceCredit(
     if (parentMention && parentMention !== 'none') {
       const parentCredit = getDirectContextCredit(parentMention, contextWeight);
       const targetAssessment = assessments.get(toLower);
+      const targetMod = creditModifiers?.get(toLower);
 
-      if (targetAssessment) {
+      if (targetAssessment && targetMod?.multiplier !== 0) {
         if (edge.type === 'STRONG') {
-          const impliedVal = edge.creditMultiplier * parentCredit;
+          let impliedVal = edge.creditMultiplier * parentCredit;
+          if (targetMod?.cap !== undefined) {
+            impliedVal = Math.min(impliedVal, targetMod.cap);
+          }
           if (impliedVal > targetAssessment.effectiveCredit) {
             targetAssessment.impliedFrom = edge.fromSkill;
             targetAssessment.impliedCredit = impliedVal;

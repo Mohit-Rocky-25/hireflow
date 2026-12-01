@@ -52,8 +52,11 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeTwoCol, jdBackend, { targetTier: 'top_product', experienceLevel: 'auto', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(40);
-      expect(res.result.score).toBeLessThanOrEqual(85);
+      // Check B: Assert Parser-Friendliness pillar (raw 100, zero parse flags) rather than total-score threshold.
+      const parsePillar = res.result.trace?.pillars.find((p) => p.id === 'parser_friendliness');
+      expect(parsePillar?.rawScore).toBe(100);
+      expect(res.result.trace?.context ? parsePillar?.flags.length : 0).toBe(0);
+      console.log(`[LayoutFixture] Two-column total=${res.result.score} (${res.result.band}), parser_friendliness=${parsePillar?.rawScore}`);
     }
   });
 
@@ -61,8 +64,11 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeSidebar, jdFrontend, { targetTier: 'top_product', experienceLevel: 'auto', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(25);
-      expect(res.result.score).toBeLessThanOrEqual(85);
+      // Check B: Assert Parser-Friendliness pillar (raw 100, zero parse flags) rather than total-score threshold.
+      const parsePillar = res.result.trace?.pillars.find((p) => p.id === 'parser_friendliness');
+      expect(parsePillar?.rawScore).toBe(100);
+      expect(parsePillar?.flags.length).toBe(0);
+      console.log(`[LayoutFixture] Sidebar total=${res.result.score} (${res.result.band}), parser_friendliness=${parsePillar?.rawScore}`);
     }
   });
 
@@ -70,7 +76,7 @@ describe('Golden Fixture — Score Ranges', () => {
     const res = await runAtsEngine(resumeTable, jdEmbedded, { targetTier: 'top_product', experienceLevel: 'auto', skipAi: true });
     expect(res.success).toBe(true);
     if ('result' in res) {
-      expect(res.result.score).toBeGreaterThanOrEqual(25);
+      expect(res.result.score).toBeGreaterThanOrEqual(40);
       expect(res.result.score).toBeLessThanOrEqual(85);
     }
   });

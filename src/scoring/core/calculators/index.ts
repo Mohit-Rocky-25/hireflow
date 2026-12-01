@@ -5,9 +5,60 @@
 
 import { ScoringSpec, PillarId, RoleFamily } from '../../spec/types';
 import { ConfirmedRequirement, SubScoreTraceItem, ScoringContext } from '../types';
-import { evaluateEvidenceCredit, MentionContext } from '../evidenceCredit';
+import { evaluateEvidenceCredit, MentionContext, CreditModifier } from '../evidenceCredit';
 import { scoreBullets, scoreBullet } from '../bulletScorer';
 import { matchTokenInText } from '../tokenizer';
+import { evaluateApplicabilityRule } from '../applicability';
+
+export interface ResolvedRequirementEvidence {
+  id: string;
+  canonical: string;
+  class: 'must' | 'preferred';
+  bestContext: MentionContext;
+  status: 'verified' | 'inferred' | 'weak' | 'missing';
+  creditModifier?: CreditModifier;
+}
+
+export interface ResolvedBulletEvidence {
+  weak: boolean;
+  creditedMetricType: 'outcome' | 'scale' | 'none';
+  provenance: 'experience' | 'project' | 'other';
+  hasTechInContext: boolean;
+  hasBusinessImpact: boolean;
+}
+
+export interface ResolvedRoasterEvidence {
+  requirements: ResolvedRequirementEvidence[];
+  bullets: ResolvedBulletEvidence[];
+  experienceMetricScoreFactor: number;
+  projectCreditedMetricCount: number;
+  projectMetricScoreFactor: number;
+  architectureSignalsCount: number;
+  productionRigorSignalsCount: number;
+  linkedArtifactsCount: number;
+  sectionFlags: {
+    missingStandardSections: string[];
+    hasContactInfo: boolean;
+  };
+  parseFlags: string[];
+  tenure: {
+    demonstratedYears: number;
+    requiredYears: number;
+    demonstratedMonths?: number;
+    requiredMonths?: number;
+    shortfallMonths?: number;
+    internshipMonthsCredited?: number;
+    requirementSource?: 'explicit_jd' | 'implied_by_title' | 'none';
+    scoreFactor: number;
+    overqualified: boolean;
+  };
+  domainRelevance?: {
+    coverage: number;
+    evidenced: number;
+    mustHaveCount: number;
+  };
+  zeroRequirementMatch?: boolean;
+}
 
 export interface PillarCalculatorResult {
   rawScore: number;                                     // 0-100
@@ -33,6 +84,7 @@ export interface ResumeScoringInput {
   hasDeclaration: boolean;
   hasFatherNameOrFullAddress: boolean;
   detectedWordCount: number;
+  resolvedEvidence?: ResolvedRoasterEvidence;
 }
 
 function getSubFeatureWeight(spec: ScoringSpec, pillarId: string, subFeatureId: string, fallback: number): number {
@@ -68,43 +120,60 @@ export function computeRequirementCoverage(
 
   // Map each candidate mention context
   const candidateMentions = new Map<string, MentionContext>();
-  const allBullets = [...resumeData.experienceBullets, ...resumeData.projectBullets];
+  const creditModifiers = new Map<string, CreditModifier>();
 
-  for (const req of reqs) {
-    const term = req.text.toLowerCase();
-
-    // Check experience bullets
-    let bestContext: MentionContext = 'none';
-    for (const b of resumeData.experienceBullets) {
-      if (matchTokenInText(req.text, b).found) {
-        bestContext = 'experience';
-        break;
+  if (resumeData.resolvedEvidence) {
+    const resolvedByKey = new Map<string, ResolvedRequirementEvidence>();
+    for (const ev of resumeData.resolvedEvidence.requirements) {
+      resolvedByKey.set(ev.id, ev);
+      resolvedByKey.set(ev.canonical.toLowerCase(), ev);
+    }
+    for (const req of reqs) {
+      const term = req.text.toLowerCase();
+      const match = resolvedByKey.get(req.id) ?? resolvedByKey.get(term);
+      candidateMentions.set(term, match ? match.bestContext : 'none');
+      if (match?.creditModifier) {
+        creditModifiers.set(req.id, match.creditModifier);
+        creditModifiers.set(term, match.creditModifier);
       }
     }
+  } else {
+    for (const req of reqs) {
+      const term = req.text.toLowerCase();
 
-    if (bestContext === 'none') {
-      for (const b of resumeData.projectBullets) {
+      // Check experience bullets
+      let bestContext: MentionContext = 'none';
+      for (const b of resumeData.experienceBullets) {
         if (matchTokenInText(req.text, b).found) {
-          bestContext = resumeData.hasGithubOrDemoLink ? 'projectWithLink' : 'academicProject';
+          bestContext = 'experience';
           break;
         }
       }
-    }
 
-    if (bestContext === 'none' && resumeData.skillsBlockText) {
-      if (matchTokenInText(req.text, resumeData.skillsBlockText, true).found) {
-        bestContext = 'skillsBlockOnly';
+      if (bestContext === 'none') {
+        for (const b of resumeData.projectBullets) {
+          if (matchTokenInText(req.text, b).found) {
+            bestContext = resumeData.hasGithubOrDemoLink ? 'projectWithLink' : 'academicProject';
+            break;
+          }
+        }
       }
-    }
 
-    if (bestContext === 'none') {
-      // General full text fallback if not in detected sections
-      if (matchTokenInText(req.text, resumeData.rawText).found) {
-        bestContext = 'skillsBlockOnly';
+      if (bestContext === 'none' && resumeData.skillsBlockText) {
+        if (matchTokenInText(req.text, resumeData.skillsBlockText, true).found) {
+          bestContext = 'skillsBlockOnly';
+        }
       }
-    }
 
-    candidateMentions.set(term, bestContext);
+      if (bestContext === 'none') {
+        // General full text fallback if not in detected sections
+        if (matchTokenInText(req.text, resumeData.rawText).found) {
+          bestContext = 'skillsBlockOnly';
+        }
+      }
+
+      candidateMentions.set(term, bestContext);
+    }
   }
 
   // Weight by priority class: mandatory (3), preferred (1.5), mentioned (1)
@@ -122,7 +191,8 @@ export function computeRequirementCoverage(
   const { assessments, weightedCoverageScore } = evaluateEvidenceCredit(
     reqListForEval,
     candidateMentions,
-    spec
+    spec,
+    resumeData.resolvedEvidence ? creditModifiers : undefined
   );
 
   // Separate subScores for must vs preferred
@@ -204,6 +274,49 @@ export function computeEvidenceQuality(
   resumeData: ResumeScoringInput,
   spec: ScoringSpec
 ): PillarCalculatorResult {
+  if (resumeData.resolvedEvidence) {
+    const ev = resumeData.resolvedEvidence;
+    const bullets = ev.bullets;
+    const totalBullets = bullets.length;
+    const nonWeakCount = bullets.filter((b) => !b.weak).length;
+    const techContextCount = bullets.filter((b) => b.hasTechInContext).length;
+    const impactCount = bullets.filter((b) => b.hasBusinessImpact).length;
+
+    const avgVerb = totalBullets > 0 ? (nonWeakCount / totalBullets) * 100 : 0;
+    const avgMetric = Math.min(100, Math.max(0, ev.experienceMetricScoreFactor * 100));
+    const avgTech = totalBullets > 0 ? (techContextCount / totalBullets) * 100 : 0;
+    const avgOutcome = totalBullets > 0 ? (impactCount / totalBullets) * 100 : 0;
+
+    const verbWeight = getSubFeatureWeight(spec, 'evidence_quality', 'sub_action_verbs', 10);
+    const metricWeight = getSubFeatureWeight(spec, 'evidence_quality', 'sub_measured_results', 35);
+    const techWeight = getSubFeatureWeight(spec, 'evidence_quality', 'sub_tech_in_context', 30);
+    const outcomeWeight = getSubFeatureWeight(spec, 'evidence_quality', 'sub_outcome_impact', 25);
+
+    const subScores: SubScoreTraceItem[] = [
+      { id: 'sub_action_verbs', label: 'Decisive Action Verbs', score: Math.round(avgVerb), weight: verbWeight, contribution: (avgVerb * verbWeight) / 100 },
+      { id: 'sub_measured_results', label: 'Measured Outcomes & Metrics', score: Math.round(avgMetric), weight: metricWeight, contribution: (avgMetric * metricWeight) / 100 },
+      { id: 'sub_tech_in_context', label: 'Technology in Context', score: Math.round(avgTech), weight: techWeight, contribution: (avgTech * techWeight) / 100 },
+      { id: 'sub_outcome_impact', label: 'Business & System Impact', score: Math.round(avgOutcome), weight: outcomeWeight, contribution: (avgOutcome * outcomeWeight) / 100 },
+    ];
+
+    const rawScore = Math.round(
+      (avgVerb * verbWeight + avgMetric * metricWeight + avgTech * techWeight + avgOutcome * outcomeWeight) / 100
+    );
+
+    return {
+      rawScore: Math.min(100, Math.max(0, rawScore)),
+      subScores,
+      rawInputs: {
+        uniqueBulletCount: totalBullets,
+        strongVerbBullets: nonWeakCount,
+        techContextBullets: techContextCount,
+        businessImpactBullets: impactCount,
+        experienceMetricScoreFactor: Math.round(ev.experienceMetricScoreFactor * 1000) / 1000,
+      },
+      flags: [],
+    };
+  }
+
   const allBullets = [...resumeData.experienceBullets, ...resumeData.projectBullets];
   const knownTech = context.confirmedRequirements.map((r) => r.text);
 
@@ -279,6 +392,93 @@ export function computeProjectReadiness(
   resumeData: ResumeScoringInput,
   spec: ScoringSpec
 ): PillarCalculatorResult {
+  if (resumeData.resolvedEvidence) {
+    const ev = resumeData.resolvedEvidence;
+    const archScore = Math.min(100, (ev.architectureSignalsCount / 3) * 100);
+    const prodScore = Math.min(100, (ev.productionRigorSignalsCount / 3) * 100);
+    const metricScore = Math.min(100, Math.max(0, ev.projectMetricScoreFactor * 100));
+    const artifactScore = ev.linkedArtifactsCount > 0 ? 100 : (resumeData.projectBullets.length > 0 ? 40 : 0);
+
+    const projectPillarDef = spec.pillars.find((p) => p.id === 'project_readiness');
+    const getSubDef = (id: string) => projectPillarDef?.subFeatures.find((sf) => sf.id === id);
+
+    const rawSubItems: Array<{
+      id: string;
+      label: string;
+      score: number;
+      nominalWeight: number;
+      applies: boolean;
+      reason?: string;
+    }> = [
+      {
+        id: 'sub_architecture_depth',
+        label: 'Architecture & Systems Depth',
+        score: archScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_architecture_depth', 35),
+      },
+      {
+        id: 'sub_production_rigor',
+        label: 'Production Rigor & Testing',
+        score: prodScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_production_rigor', 30),
+      },
+      {
+        id: 'sub_quantified_engineering_metrics',
+        label: 'Quantified Engineering Metrics',
+        score: metricScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_quantified_engineering_metrics', 20),
+      },
+      {
+        id: 'sub_practical_artifacts',
+        label: 'Linked Practical Artifacts',
+        score: artifactScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_practical_artifacts', 15),
+      },
+    ].map((item) => {
+      const rules = getSubDef(item.id)?.appliesWhen || [];
+      let applies = true;
+      let reason: string | undefined;
+      for (const rId of rules) {
+        const res = evaluateApplicabilityRule(rId, context, resumeData);
+        if (!res.applies) {
+          applies = false;
+          reason = res.reason;
+          break;
+        }
+      }
+      return { ...item, applies, reason };
+    });
+
+    const activeWeightSum = rawSubItems.reduce((acc, s) => acc + (s.applies ? s.nominalWeight : 0), 0);
+    const subScores: SubScoreTraceItem[] = rawSubItems.map((s) => {
+      const effWeight = s.applies && activeWeightSum > 0 ? (s.nominalWeight / activeWeightSum) * 100 : 0;
+      return {
+        id: s.id,
+        label: s.label,
+        score: s.applies ? Math.round(s.score) : 0,
+        weight: Math.round(effWeight * 100) / 100,
+        contribution: s.applies ? (s.score * effWeight) / 100 : 0,
+        applicable: s.applies,
+        ...(s.reason ? { notApplicableReason: s.reason } : {}),
+      };
+    });
+
+    const rawScore = Math.round(subScores.reduce((acc, s) => acc + s.contribution, 0));
+
+    return {
+      rawScore: Math.min(100, Math.max(0, rawScore)),
+      subScores,
+      rawInputs: {
+        roleFamily: context.roleFamily,
+        architectureMatches: ev.architectureSignalsCount,
+        productionMatches: ev.productionRigorSignalsCount,
+        projectCreditedMetricCount: ev.projectCreditedMetricCount,
+        linkedArtifactsCount: ev.linkedArtifactsCount,
+      },
+      flags: rawSubItems.filter((s) => !s.applies && s.reason).map((s) => s.reason!),
+    };
+  }
+
   const roleLib = spec.roleSignalLibraries[context.roleFamily] || spec.roleSignalLibraries.General;
   const textLower = resumeData.rawText.toLowerCase();
   const flags: string[] = [];
@@ -356,6 +556,67 @@ export function computeParserFriendliness(
   resumeData: ResumeScoringInput,
   spec: ScoringSpec
 ): PillarCalculatorResult {
+  if (resumeData.resolvedEvidence) {
+    const ev = resumeData.resolvedEvidence;
+    const flags: string[] = [];
+    const missingCount = ev.sectionFlags.missingStandardSections.length;
+    const sectionScore = Math.max(0, 100 - missingCount * 25);
+    if (missingCount > 0) {
+      flags.push(`Missing standard section(s): ${ev.sectionFlags.missingStandardSections.join(', ')}.`);
+    }
+
+    let layoutScore = 100;
+    for (const pf of ev.parseFlags) {
+      if (pf === 'UNSEGMENTED_DOCUMENT' || pf === 'SINGLE_SECTION_LAYOUT' || pf === 'NO_EXTRACTABLE_BULLETS') {
+        layoutScore -= 30;
+        flags.push(`Parse flag: ${pf}`);
+      } else if (pf === 'EMPTY_EDUCATION' || pf === 'INLINE_EDUCATION') {
+        layoutScore -= 15;
+        flags.push(`Parse flag: ${pf}`);
+      }
+    }
+    layoutScore = Math.max(0, Math.min(100, layoutScore));
+
+    const { advisories } = spec.evidenceTables.parserFriendliness;
+    let regionalCount = 0;
+    if (resumeData.hasPhoto) {
+      const adv = advisories.find((item) => item.id === 'adv_photo_included');
+      if (adv) { regionalCount++; flags.push(`Advisory: ${adv.label}`); }
+    }
+    if (resumeData.hasDeclaration) {
+      const adv = advisories.find((item) => item.id === 'adv_declaration_statement');
+      if (adv) { regionalCount++; flags.push(`Advisory: ${adv.label}`); }
+    }
+    if (resumeData.hasFatherNameOrFullAddress) {
+      const adv = advisories.find((item) => item.id === 'adv_personal_identifiers');
+      if (adv) { regionalCount++; flags.push(`Advisory: ${adv.label}`); }
+    }
+
+    const sectionWeight = getSubFeatureWeight(spec, 'parser_friendliness', 'sub_standard_section_structure', 60);
+    const layoutWeight = getSubFeatureWeight(spec, 'parser_friendliness', 'sub_layout_cleanliness', 40);
+    const regionalWeight = getSubFeatureWeight(spec, 'parser_friendliness', 'sub_regional_advisories', 0);
+
+    const subScores: SubScoreTraceItem[] = [
+      { id: 'sub_standard_section_structure', label: 'Standard Section Hierarchy', score: sectionScore, weight: sectionWeight, contribution: (sectionScore * sectionWeight) / 100 },
+      { id: 'sub_layout_cleanliness', label: 'Layout Cleanliness & Linear Flow', score: layoutScore, weight: layoutWeight, contribution: (layoutScore * layoutWeight) / 100 },
+      { id: 'sub_regional_advisories', label: 'Regional Advisory Standards', score: Math.max(0, 100 - regionalCount * 10), weight: regionalWeight, contribution: 0 },
+    ];
+
+    const rawScore = Math.round((sectionScore * sectionWeight + layoutScore * layoutWeight) / 100);
+    return {
+      rawScore: Math.min(100, Math.max(0, rawScore)),
+      subScores,
+      rawInputs: {
+        sectionsDetectedCount: resumeData.sectionsFound.length,
+        missingStandardSectionsCount: missingCount,
+        parseFlagsCount: ev.parseFlags.length,
+        detectedWordCount: resumeData.detectedWordCount,
+        hasRegionalAdvisories: regionalCount > 0,
+      },
+      flags,
+    };
+  }
+
   const { deductions, advisories, baseScore } = spec.evidenceTables.parserFriendliness;
   let score = baseScore;
   const flags: string[] = [];
@@ -462,6 +723,51 @@ export function computeExperienceFit(
   resumeData: ResumeScoringInput,
   spec: ScoringSpec
 ): PillarCalculatorResult {
+  if (resumeData.resolvedEvidence) {
+    const t = resumeData.resolvedEvidence.tenure;
+    const rawScore = Math.min(100, Math.max(0, Math.round(t.scoreFactor * 100)));
+    const gap = Math.max(0, t.requiredYears - t.demonstratedYears);
+    const flags: string[] = [];
+    const demoM = t.demonstratedMonths ?? Math.round(t.demonstratedYears * 12);
+    const reqM = t.requiredMonths ?? Math.round(t.requiredYears * 12);
+    const shortfallM = t.shortfallMonths ?? Math.max(0, reqM - demoM);
+    if (t.requirementSource === 'implied_by_title') {
+      flags.push('implied by title; no years stated');
+    }
+    if (t.internshipMonthsCredited && t.internshipMonthsCredited > 0) {
+      flags.push(`includes ${t.internshipMonthsCredited} months of internship at 50%`);
+    }
+    if (shortfallM > 0 || gap > 0) {
+      flags.push(`Below stated minimum: demonstrated ${demoM} of required ${reqM} months`);
+    }
+    if (t.overqualified) {
+      flags.push(`Candidate tenure exceeds target requirement by ${spec.roasterParameters.overqualificationSurplusYears}+ years (overqualification advisory; zero deduction).`);
+    }
+    return {
+      rawScore,
+      subScores: [
+        {
+          id: 'sub_tenure_alignment',
+          label: 'Tenure & Seniority Alignment',
+          score: rawScore,
+          weight: 100,
+          contribution: rawScore,
+        },
+      ],
+      rawInputs: {
+        candidateYears: t.demonstratedYears,
+        requiredYears: t.requiredYears,
+        demonstratedMonths: demoM,
+        requiredMonths: reqM,
+        shortfallMonths: shortfallM,
+        requirementSource: t.requirementSource || 'explicit_jd',
+        yearsGap: gap,
+        overqualified: t.overqualified,
+      },
+      flags,
+    };
+  }
+
   const { maxGapYearsTolerance, penaltySlopePerYear, minFloorScore, maxScore } =
     spec.experienceFitParameters;
 

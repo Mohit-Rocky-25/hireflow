@@ -260,6 +260,31 @@ export function validateScoringSpec(spec: ScoringSpec): ValidationResult {
     errors.push(`bandParameters stableWidthMax must be less than moderateWidthMax.`);
   }
 
+  // 6b. Roaster parameters
+  if (!spec.roasterParameters) {
+    errors.push('Scoring spec must include roasterParameters.');
+  } else {
+    const rp = spec.roasterParameters;
+    if (rp.inferenceCredit < 0 || rp.inferenceCredit > 1) {
+      errors.push(`roasterParameters.inferenceCredit (${rp.inferenceCredit}) outside [0, 1].`);
+    }
+    if (rp.partialCreditCap < 0 || rp.partialCreditCap > 1) {
+      errors.push(`roasterParameters.partialCreditCap (${rp.partialCreditCap}) outside [0, 1].`);
+    }
+    if (rp.overqualificationSurplusYears < 0) {
+      errors.push(`roasterParameters.overqualificationSurplusYears must be >= 0.`);
+    }
+    if (
+      rp.scoreRange.baseByParseQuality.high < 0 ||
+      rp.scoreRange.baseByParseQuality.medium < 0 ||
+      rp.scoreRange.baseByParseQuality.poor < 0 ||
+      rp.scoreRange.addPerTenPercentInferredOrAmbiguous < 0 ||
+      rp.scoreRange.maxAdd < 0
+    ) {
+      errors.push(`roasterParameters.scoreRange values must be >= 0.`);
+    }
+  }
+
   // 7. Provenance checks
   if (!spec.provenance || spec.provenance.length === 0) {
     errors.push('Scoring spec must include provenance records.');

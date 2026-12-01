@@ -74,6 +74,7 @@ const DIRECT_IMPLEMENTATION_VERBS = [
   'hardened',
   'scaled',
   'streamlined',
+  'shipped',
 ];
 
 const OPERATIONAL_VERBS = [
@@ -122,7 +123,7 @@ const TEAM_OBSERVER_REGEX =
 
 // Negation & special sentiments
 const NEGATED_USAGE_REGEX =
-  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|(?:no|zero|lack(?:s|ing)?)\s+(?:professional\s+|prior\s+|production\s+|direct\s+|hands[\s-]?on\s+)?(?:[a-z0-9.#+/-]+\s+){1,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\b|no\s+production\s+use\s+of|(?:no|zero)\s+(?!(?:downtime|outage|failures?|errors?|regressions?|memory\s+leaks?|dropped|data\s+loss|manual|failed)\b)[^.?!;]{1,80}\b(?:work\s+)?(?:performed|done|conducted|implemented|deployed|executed|completed)\b|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:independently\s+)?(?:use|implement|deploy|adopt|achieve|own|manage|lead|operate|handle)|not\s+(?:a\s+)?production\s+(?:incident[- ]?response|system|deployment|operations?)|not\s+(?:used|implemented|deployed|adopted|achieved)|decided\s+against|avoided\s+using|no\s+claimed\s+(?:[a-z0-9-]+\s+){0,4}(?:ownership|implementation|deployment|experience|proficiency|expertise)\b|no\s+(?:professional|production|direct)\s+(?:[a-z0-9-]+\s+){0,3}(?:ownership|implementation|deployment|involvement)\b)\b/i;
+  /\b(?:(?:no|zero|lack(?:s|ing)?)\s+(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\s+(?:with|in|of|using)|(?:no|zero|lack(?:s|ing)?)\s+(?:professional\s+|prior\s+|production\s+|direct\s+|hands[\s-]?on\s+)?(?:[a-z0-9.#+/-]+\s+){1,3}(?:experience|exposure|knowledge|background|proficiency|familiarity)\b|no\s+production\s+use\s+of|(?:no|zero)\s+(?!(?:downtime|outage|failures?|errors?|regressions?|memory\s+leaks?|dropped|data\s+loss|manual|failed)\b)[^.?!;]{1,80}\b(?:work\s+)?(?:performed|done|conducted|implemented|deployed|executed|completed)\b|without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)|never\s+(?:used|implemented|deployed|achieved|built|worked\s+with)|did\s+not\s+(?:independently\s+)?(?:use|implement|deploy|adopt|achieve|own|manage|lead|operate|handle)|not\s+(?:a\s+)?production\s+(?:incident[- ]?response|system|deployment|operations?)|not\s+(?:used|implemented|deployed|adopted|achieved)|decided\s+against|avoided\s+using|excluded\s+[^.?!;]{1,60}\bfrom\s+(?:scope|production|deployment)|out\s+of\s+scope|no\s+claimed\s+(?:[a-z0-9-]+\s+){0,4}(?:ownership|implementation|deployment|experience|proficiency|expertise)\b|no\s+(?:professional|production|direct)\s+(?:[a-z0-9-]+\s+){0,3}(?:ownership|implementation|deployment|involvement)\b)\b/i;
 
 const RESEARCH_DOCUMENTATION_REGEX =
   /\b(?:investigated|studied|read|reviewed|examined)\b[^.?!;]{0,70}\b(?:documentation|docs|manual|man\s+pages|specification|rfc|architecture\s+guide|reference)\b/i;
@@ -145,7 +146,7 @@ const POSITIVE_ADOPTION_REGEX =
   /\b(?:selected|chose|adopted|deployed|implemented|built|engineered|architected|integrated|migrated\s+to|used\s+in\s+production|troubleshot|resolved|diagnosed|debugged|mitigated|tuned|configured|administered|remediated|patched|fixed)\b/i;
 
 const LEARNING_REGEX =
-  /\b(?:(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)|(?:^|[.;]\s*)(?:learning|studying)\s+(?!models|algorithms|systems|curves)|self[- ]studying|interested\s+in\s+learning|(?:completed|took|finished|watched|followed)\s+(?:an?\s+)?(?:online\s+)?(?:udemy|coursera|edx|pluralsight|youtube|bootcamp|video|certification)?\s*(?:courses?|tutorials?|workshops?|bootcamp)|(?:through|via|in)\s+(?:an?\s+)?(?:online\s+|weekend\s+)?(?:udemy|coursera|edx|bootcamp\s+)?(?:tutorials?|courses?|coursework|videos?|workshops?|bootcamp|docs|documentation))\b/i;
+  /\b(?:(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)|(?:^|[.;]\s*)(?:learning|studying)\s+(?!models|algorithms|systems|curves)|(?:^|[.;]\s*)learned\s+(?:about|the\s+basics\s+of)|self[- ]studying|interested\s+in\s+learning|(?:completed|took|finished|watched|followed|attended)\s+(?:an?\s+)?(?:online\s+|internal\s+)?(?:[a-z0-9.#+/-]+\s+){0,4}(?:courses?|tutorials?|workshops?|bootcamp|tech\s+talks?|seminars?|webinars?)|(?:through|via|in)\s+(?:an?\s+)?(?:online\s+|weekend\s+)?(?:[a-z0-9.#+/-]+\s+){0,3}(?:tutorials?|courses?|coursework|videos?|workshops?|bootcamp|docs|documentation)|\bin\s+class\b)\b/i;
 
 const ASPIRATIONAL_INTENT_REGEX =
   /\b(?:(?:planning|planned|plan)\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore|migrate|reduce|improve|optimize|cut|achieve|deliver|scale)|aiming\s+to\s+(?:adopt|introduce|use|learn|reduce|improve|achieve)|looking\s+to\s+(?:learn|adopt|introduce)|exploring\s+(?:the\s+use\s+of|adopting|introducing))\b/i;
@@ -273,7 +274,7 @@ function classifySingleClause(clauseText: string): Omit<ClausePolarity, 'text' |
 }
 
 const CLAUSE_SPLIT_REGEX =
-  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|,\s*(?=never\s+(?:used|implemented|deployed|built|worked)\b)|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
+  /;\s+|,?\s+(?:but|however|yet|though|although|whereas)\s+|,\s*then\s+|\s+and\s+(?=(?:implemented|built|migrated|deployed|led|architected|designed|created|reduced|improved|scaled|managed|wrote|automated|shipped|engineered|maintained|tested|resolved)\b)|,\s*(?=never\s+(?:used|implemented|deployed|built|worked)\b)|\s+(?=without\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}(?:experience|exposure|knowledge|background|using|use\s+of|adopting|deploying|achieving)\b)|,?\s+(?=with\s+(?:basic\s+|introductory\s+|some\s+|limited\s+)?(?:exposure\s+to|familiarity\s+with)\b)|,?\s+(?=(?:currently|actively|presently|still)\s+(?:learning|studying|exploring)\b)|,?\s+(?=planning\s+to\s+(?:introduce|adopt|use|learn|implement|deploy|evaluate|explore)\b)|\s+(?=(?:after\s+migrating\s+to|in\s+favor\s+of)\b)/gi;
 
 const MIGRATION_TARGET_SPLIT_REGEX =
   /^(.*?\b(?:migrated|moved|transitioned|re-?architected|switched)\s+away\s+from\s+.+?)\s+((?<!\b(?:due|prior|up|according|related)\s)\b(?:to|into|in\s+favor\s+of)\b\s+(?!(?:improve|reduce|avoid|prevent|ensure|achieve|support|handle|scale|maintain|enable)\b).+)$/i;
@@ -397,11 +398,30 @@ export function detectStatementPolarity(statement: string): {
   const lower = trimmed.toLowerCase();
   const clausePolarities = extractClausePolarities(trimmed);
 
-  const negatedClauses = clausePolarities.filter(c => c.isNegated);
-  let negationSentiment: NegationSentiment = 'POSITIVE_USAGE';
-  let isNegated = negatedClauses.length > 0;
+  const hasPositiveDirectClause =
+    clausePolarities.length > 1 &&
+    clausePolarities.some(
+      (c) =>
+        c.negationSentiment === 'POSITIVE_USAGE' &&
+        (c.candidateContribution === 'DIRECT_IMPLEMENTATION' || c.candidateContribution === 'ARCHITECTURE_DESIGN')
+    );
 
-  if (isNegated) {
+  const negatedClauses = clausePolarities.filter(c => c.isNegated);
+  const hasHardNegation = negatedClauses.some(
+    (c) =>
+      c.negationSentiment === 'MIGRATED_AWAY' ||
+      c.negationSentiment === 'REPLACED_TECHNOLOGY' ||
+      (c.negationSentiment === 'NEGATED_USAGE' && /^\s*without\b/i.test(c.text))
+  );
+  const overrideWithPositive = hasPositiveDirectClause && !hasHardNegation;
+
+  let negationSentiment: NegationSentiment = 'POSITIVE_USAGE';
+  let isNegated = !overrideWithPositive && negatedClauses.length > 0;
+
+  if (overrideWithPositive) {
+    negationSentiment = 'POSITIVE_USAGE';
+    isNegated = false;
+  } else if (isNegated) {
     if (EVALUATION_EXPLICIT_REGEX.test(lower) && negatedClauses.some(c => c.negationSentiment === 'EVALUATION_ONLY')) {
       negationSentiment = 'EVALUATION_ONLY';
     } else {

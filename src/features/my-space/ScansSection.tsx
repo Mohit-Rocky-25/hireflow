@@ -265,7 +265,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                       </span>
                     </div>
                     <p className="text-xs text-[#9b9b8c] mt-0.5">
-                      Deterministic 7-dimension keyword coverage, bullet quality, and format safety audits.
+                      Deterministic 5-pillar keyword coverage, bullet quality, and format safety audits.
                     </p>
                   </div>
                 </div>

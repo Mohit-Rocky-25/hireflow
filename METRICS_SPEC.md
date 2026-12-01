@@ -33,3 +33,24 @@ $$\text{FII} = 100\% - (\text{Invented Metrics Count} \times 50\% + \text{Unconf
 - **Bullets with Credited Impact Metrics (`metricsRatio`)**:
   $$\text{metricsRatio} = \frac{\text{Count}(\text{parsed bullets containing } \ge 1 \text{ metric with } \text{creditedInImpact} = \text{true})}{\max(1, \text{bulletsCount})}$$
   All UI tabs (`AuditTab`), `authoritativeSnapshot`, `dossierModel`, PDF (`exportPdf.ts`), DOCX (`exportDocx.ts`), and Markdown (`exportDossier.ts`) render these same computed values with aligned `"with credited impact metrics"` wording.
+
+---
+
+## 3. Canonical 5-Pillar Scoring Methodology (Spec 3.0.0 / Engine 5.0.0)
+Both **TalentLens** and **ATS Resume Roaster** (`runAtsEngine`) score resumes using the single canonical 5-pillar specification (`CANONICAL_SCORING_SPEC` v`3.0.0`, `ENGINE_VERSION` `5.0.0`) in `src/scoring/spec/canonicalSpec.ts`:
+
+1. **Role Requirements Alignment (`role_requirements`)** — Nominal weight **35%** (75% mandatory / 25% preferred).
+2. **Evidence Quality & Impact (`evidence_quality`)** — Nominal weight **25%** (10% achievement language, 35% quantified impact, 30% action verbs, 25% linked practical artifacts).
+3. **Experience & Seniority Fit (`experience_depth`)** — Nominal weight **15%** (tenure months vs JD requirement, level alignment, leadership/scope). Redistributes proportionally when JD states no tenure requirement (`requiredMonths === 0`).
+4. **Format & Parser Safety (`parser_friendliness`)** — Nominal weight **10%** (60% section structure, 40% length/density).
+5. **Role & Domain Alignment (`role_alignment`)** — Nominal weight **15%** (domain keyword density + role-signal alignment).
+
+### Roaster Evidence Adapter & Penalties
+- **Evidence Credit Tiers**: Direct / Verified (`1.0`), Composite Inferred (`roasterParameters.inferenceCredit = 0.75`), Partial / Skills-Only (`roasterParameters.partialCreditCap = 0.5`).
+- **Project Readiness Sub-Feature Applicability (D12)**: For `2+ yrs` candidates without a `projects` section, `sub_quantified_engineering_metrics` and `sub_practical_artifacts` are `applicable: false` (`rule_has_projects_or_fresher`); `sub_architecture_depth` (`53.85%`) and `sub_production_rigor` (`46.15%`) renormalize within the pillar.
+- **Experience Fit Shortfall Curve (`seniorityMatcher.ts`)**: `requiredMonths` uses the **lower bound** of a JD range (upper bound is used only for the `overqualified` flag). If no explicit years are stated and `detectedLevel` is `mid`/`senior`/`lead`, `impliedYearsByLevel` (`{ mid: 1, senior: 4, lead: 7 }`) supplies `requiredMonths` (`implied_by_title`, never used for `overqualified`). When `demonstratedMonths >= requiredMonths`, `scoreFactor = 1.0`. For `shortfallMonths <= 2`, `scoreFactor = 1.0 - (shortfallMonths / requiredMonths) * 0.50`. For `shortfallMonths > 2`, `scoreFactor = max(0.10, 1.0 - (shortfallMonths / requiredMonths))` (so `0` vs `12` months yields `10/100`). Internships/co-ops/trainee roles are excluded from `PROFESSIONAL`/`PRODUCTION` tenure unless the JD states `total` or `including internships`, except under **D21**: when `requiredMonths <= 24` and no explicit JD internship rule is present, internship/co-op/trainee months count at `50%` (`internshipTenureCredit = 0.5`) toward `demonstratedMonths` for shortfall (never for `overqualified`).
+- **Domain Relevance Scaling (D20)**: When a JD is present with `>= 1` must-have requirement, `f = 0.4 + 0.6 * min(1, mandatoryCoverage / 0.5)` (`relevanceFloor = 0.4`, `relevanceFullAt = 0.5`) scales `evidence_quality`, `project_readiness`, and `experience_fit` contributions (`1.0` when no JD or `0` must-have requirements). This is a documented relevance-gate exception to Rule A3.
+- **Assisted Activity (D22) & Skill-Specific Tenure (D23)**: Single-statement `ASSISTED_ACTIVITY` tool-family matches yield `status: 'weak'` (`partialCreditCap = 0.50`) citing the experience bullet. For `SPECIFIC_COMPETENCY` (`"N years in X"`), `demonstratedMonths` is the union of months across `PROFESSIONAL` entries (plus D21 50% internship credit for `requiredMonths <= 24`) with positive non-familiarity clauses or entry-scoped `Technology:` lines, capped at total demonstrated tenure.
+- **Overqualification Flag**: Flagged (`overqualified = true`, non-punitive) when candidate tenure exceeds JD requirement by `>= 3` years (`roasterParameters.overqualificationSurplusYears`).
+- **D7 Deductions**: Up to `-5` for missing email/phone contact info and `-5` for extreme keyword stuffing (`> 3` keyword repetitions).
+- **Score Range & Borderline**: Uncertainty band `+/- 3` (narrow) or `+/- 4` (wide); scores within 3 points of a band boundary are marked `borderline = true`.

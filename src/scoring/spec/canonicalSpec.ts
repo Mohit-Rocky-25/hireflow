@@ -6,9 +6,12 @@
 
 import { ScoringSpec } from './types';
 
+export const SCORE_DESCRIPTOR =
+  "HireFlow match-and-evidence score: deterministic and explainable. Real applicant tracking systems do not publish scores, so this is not a prediction of any employer's system.";
+
 export const CANONICAL_SCORING_SPEC: ScoringSpec = {
-  specVersion: '2.4.0',
-  engineVersion: '4.0.0',
+  specVersion: '3.0.0',
+  engineVersion: '5.0.0',
 
   pillars: [
     {
@@ -55,21 +58,21 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
           id: 'sub_action_verbs',
           label: 'Decisive Action Verbs',
           description: 'Strong architectural and engineering verbs versus passive task descriptions.',
-          nominalWeight: 20,
+          nominalWeight: 10,
           sourceKind: 'editorial',
         },
         {
           id: 'sub_measured_results',
           label: 'Measured Outcomes & Metrics',
           description: 'Verifiable numerical figures tied to latency, throughput, scale, or accuracy.',
-          nominalWeight: 30,
+          nominalWeight: 35,
           sourceKind: 'editorial',
         },
         {
           id: 'sub_tech_in_context',
           label: 'Technology in Context',
           description: 'Skills named alongside concrete operational actions rather than keyword lists.',
-          nominalWeight: 25,
+          nominalWeight: 30,
           sourceKind: 'editorial',
         },
         {
@@ -113,13 +116,15 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
           description: 'System-level benchmarks: p99 latency drops, throughput increases, or Lighthouse scores.',
           nominalWeight: 20,
           sourceKind: 'editorial',
+          appliesWhen: ['rule_has_projects_or_fresher'],
         },
         {
           id: 'sub_practical_artifacts',
-          label: 'Verified Practical Artifacts',
+          label: 'Linked Practical Artifacts',
           description: 'Presence of GitHub repository links, live demo URLs, competitive programming, or hackathons.',
           nominalWeight: 15,
           sourceKind: 'editorial',
+          appliesWhen: ['rule_has_projects_or_fresher'],
         },
       ],
     },
@@ -139,21 +144,21 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
           id: 'sub_standard_section_structure',
           label: 'Standard Section Hierarchy',
           description: 'Standard headings (Experience, Education, Projects, Skills) recognized by applicant tracking parsers.',
-          nominalWeight: 50,
+          nominalWeight: 60,
           sourceKind: 'official',
         },
         {
           id: 'sub_layout_cleanliness',
           label: 'Layout Cleanliness & Linear Flow',
           description: 'Single-column text flow, clear contact details, and absence of complex text boxes.',
-          nominalWeight: 35,
+          nominalWeight: 40,
           sourceKind: 'official',
         },
         {
           id: 'sub_regional_advisories',
           label: 'Regional Advisory Standards',
           description: 'Checks for Indian campus resume anti-patterns (photos, declarations, father name).',
-          nominalWeight: 15,
+          nominalWeight: 0,
           sourceKind: 'editorial',
         },
       ],
@@ -316,6 +321,11 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       id: 'rule_is_experienced_candidate',
       description: 'Candidate experience level is 2+ years.',
       predicateId: 'is_experienced_level',
+    },
+    {
+      id: 'rule_has_projects_or_fresher',
+      description: 'Sub-feature applies for fresher/early-career profiles or when an experienced resume includes a Projects section.',
+      predicateId: 'has_projects_or_fresher',
     },
   ],
 
@@ -611,6 +621,104 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
     },
   },
 
+  roasterSignalFamilies: {
+    Backend: {
+      architectureKeywords: [
+        'redis', 'memcached', 'cache invalidation', 'lru', 'write-through', 'ttl', 'caching',
+        'sharding', 'consistent hashing', 'partitioning', 'virtual nodes',
+        'replication', 'read replicas', 'multi-region', 'failover', 'leader election',
+        'kafka', 'rabbitmq', 'sqs', 'pubsub', 'dead-letter', 'dlq', 'backpressure', 'event streaming',
+        'load balancing', 'reverse proxy', 'nginx', 'envoy', 'api gateway', 'service mesh',
+        'rate limiting', 'token bucket', 'throttling', 'circuit breaker',
+        'idempotency', 'idempotent', 'distributed transactions', 'saga', 'outbox pattern', 'two-phase commit',
+        'consensus', 'raft', 'paxos', 'crdt', 'optimistic locking', 'distributed lock',
+        'connection pooling', 'microservices', 'grpc',
+      ],
+      productionPatterns: [
+        'docker', 'kubernetes', 'k8s', 'helm', 'ecs', 'eks', 'container orchestration', 'terraform',
+        'ci/cd', 'github actions', 'gitlab ci', 'jenkins', 'circleci', 'canary', 'blue-green',
+        'unit tests', 'integration tests', 'e2e tests', 'junit', 'pytest', 'load testing', 'benchmark harness',
+        'prometheus', 'grafana', 'datadog', 'opentelemetry', 'distributed tracing', 'structured logging', 'alerting', 'slo', 'sli',
+        'aws', 'gcp', 'postgresql', 'mysql',
+      ],
+    },
+    Frontend: {
+      architectureKeywords: [
+        'component architecture', 'state management', 'code splitting', 'bundle size', 'lazy loading', 'tree-shaking',
+        'server-side rendering', 'client-side routing', 'design system', 'design tokens',
+        'cdn', 'caching', 'prefetch', 'memoization', 'crdt', 'optimistic updates', 'websockets',
+      ],
+      productionPatterns: [
+        'vitest', 'jest', 'react testing library', 'playwright', 'cypress', 'storybook', 'e2e tests', 'unit tests',
+        'ci/cd', 'github actions', 'gitlab ci', 'docker', 'sentry', 'opentelemetry', 'lighthouse',
+        'tailwind css', 'vite', 'webpack', 'next.js',
+      ],
+    },
+    'Full-stack': {
+      architectureKeywords: [
+        'restful api', 'graphql', 'client-server', 'microservices', 'caching', 'redis', 'cdn',
+        'rate limiting', 'idempotency', 'load balancing', 'api gateway', 'websockets', 'crdt',
+        'sharding', 'partitioning', 'read replicas', 'relational database',
+      ],
+      productionPatterns: [
+        'docker', 'kubernetes', 'k8s', 'ci/cd', 'github actions', 'gitlab ci', 'jenkins',
+        'automated tests', 'unit tests', 'integration tests', 'e2e tests', 'playwright', 'jest', 'vitest',
+        'prometheus', 'grafana', 'opentelemetry', 'structured logging', 'postgresql', 'react', 'node.js', 'typescript',
+      ],
+    },
+    'Data/ML': {
+      architectureKeywords: [
+        'data pipeline', 'etl', 'elt', 'feature store', 'model training', 'model serving', 'inference server',
+        'batch processing', 'stream processing', 'kafka', 'spark', 'airflow', 'dbt',
+        'embedding', 'vector search', 'sharding', 'partitioning', 'caching', 'idempotency', 'backpressure',
+      ],
+      productionPatterns: [
+        'pytorch', 'tensorflow', 'scikit-learn', 'mlflow', 'airflow', 'spark', 'fastapi',
+        'triton', 'vllm', 'torchserve', 'docker', 'kubernetes', 'k8s', 'ci/cd', 'github actions',
+        'pytest', 'unit tests', 'integration tests', 'prometheus', 'grafana', 'data validation',
+      ],
+    },
+    Mobile: {
+      architectureKeywords: [
+        'mvvm', 'mvi', 'clean architecture', 'offline-first', 'background sync', 'dependency injection',
+        'coroutines', 'modularization', 'caching', 'sqlite', 'coredata', 'deep linking', 'push notifications',
+      ],
+      productionPatterns: [
+        'jetpack compose', 'swiftui', 'room database', 'hilt', 'retrofit', 'workmanager',
+        'fastlane', 'firebase crashlytics', 'ci/cd', 'github actions', 'unit tests', 'ui tests', 'e2e tests',
+        'opentelemetry', 'structured logging',
+      ],
+    },
+    DevOps: {
+      architectureKeywords: [
+        'infrastructure as code', 'gitops', 'service mesh', 'container orchestration',
+        'zero-trust', 'observability', 'disaster recovery', 'load balancing', 'reverse proxy',
+        'nginx', 'envoy', 'rate limiting', 'circuit breaker', 'replication', 'multi-region', 'failover',
+        'sharding', 'caching', 'cdn',
+      ],
+      productionPatterns: [
+        'terraform', 'kubernetes', 'k8s', 'docker', 'helm', 'ecs', 'eks', 'github actions', 'gitlab ci', 'jenkins', 'circleci',
+        'canary', 'blue-green', 'automated rollback', 'prometheus', 'grafana', 'datadog', 'opentelemetry',
+        'distributed tracing', 'structured logging', 'alerting', 'slo', 'sli', 'aws', 'gcp', 'linux',
+        'load testing', 'integration tests',
+      ],
+    },
+    General: {
+      architectureKeywords: [
+        'data structures', 'algorithms', 'operating systems', 'networks', 'concurrency', 'oop',
+        'caching', 'redis', 'sharding', 'partitioning', 'consistent hashing', 'replication',
+        'load balancing', 'rate limiting', 'idempotency', 'kafka', 'rabbitmq', 'crdt', 'consensus',
+        'microservices', 'api gateway', 'data pipeline', 'offline-first',
+      ],
+      productionPatterns: [
+        'git', 'unit testing', 'unit tests', 'integration tests', 'e2e tests', 'load testing',
+        'ci/cd', 'github actions', 'gitlab ci', 'jenkins', 'docker', 'kubernetes', 'k8s',
+        'prometheus', 'grafana', 'datadog', 'opentelemetry', 'structured logging',
+        'clean code', 'documentation', 'code review',
+      ],
+    },
+  },
+
   bandParameters: {
     weightPerturbationFactor: 0.2, // perturb applicable weights by x0.8 and x1.2
     confidenceThreshold: 0.75,     // requirement classification confidence threshold
@@ -641,6 +749,40 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
     preferredStandard: 0.85,
     mentioned: 0.70,
     unrecognizedTerm: 0.65,
+  },
+
+  roasterParameters: {
+    inferenceCredit: 0.75,
+    partialCreditCap: 0.5,
+    overqualificationSurplusYears: 3,
+    lowMandatoryCoverageThreshold: 0.5,
+    impliedYearsByLevel: {
+      mid: 1,
+      senior: 4,
+      lead: 7,
+    },
+    projectReadinessGaming: {
+      minDistinctFamiliesForFullCredit: 2,
+      minDistinctBulletsForFullCredit: 2,
+      maxPerBulletShare: 0.5,
+      targetDistinctFamilies: 3,
+    },
+    domainRelevanceScaling: {
+      relevanceFloor: 0.4,
+      relevanceFullAt: 0.5,
+      scaledPillars: ['evidence_quality', 'project_readiness', 'experience_fit'],
+    },
+    internshipTenureCredit: 0.5,
+    internshipCreditMaxRequiredMonths: 24,
+    scoreRange: {
+      baseByParseQuality: {
+        high: 2,
+        medium: 4,
+        poor: 8,
+      },
+      addPerTenPercentInferredOrAmbiguous: 1,
+      maxAdd: 4,
+    },
   },
 
   taxonomyReference: {
@@ -697,6 +839,20 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       lastReviewed: '2026-10-24',
       citation: 'Market Archetype Calibration (Big Tech, Quant, Unicorn, GCC, IT Services, Startup)',
       notes: 'Archetype nominal weights define differential emphasis across tech hiring sectors.',
+    },
+    {
+      tableId: 'roasterParameters',
+      sourceKind: 'editorial',
+      lastReviewed: '2026-12-01',
+      citation: 'HireFlow methodology review 2026-12-01 (D14, D17, D19, D20, D21)',
+      notes: 'Unified Roaster 5-pillar parameters: composite inference credit (0.75), partial credit cap (0.5), overqualification surplus flag (3 yrs), impliedYearsByLevel ({mid:1,senior:4,lead:7}), lowMandatoryCoverageThreshold (0.5), projectReadinessGaming (2 families/2 bullets/0.5 per-bullet cap), domainRelevanceScaling (floor 0.4, fullAt 0.5), internshipTenureCredit (0.5 up to 24m), and score range.',
+    },
+    {
+      tableId: 'subFeatureApplicability',
+      sourceKind: 'editorial',
+      lastReviewed: '2026-12-01',
+      citation: 'HireFlow methodology review D12/D13 (2026-12-01)',
+      notes: 'D12 sub-feature applicability (rule_has_projects_or_fresher) and D13 vocabulary families across roleSignalLibraries.',
     },
   ],
 };

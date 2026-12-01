@@ -8,13 +8,14 @@ import { describe, it, expect } from 'vitest';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {
-  runAtsEngine,
+   runAtsEngine as _runAtsEngineBase,
   extractMetricsFromText,
   evaluateResumeImpact,
   evaluateSeniorityFit,
   analyzeBullet,
-  computeAtsScore,
-} from '@/features/ats/engine';
+ } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,

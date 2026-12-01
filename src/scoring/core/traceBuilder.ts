@@ -16,10 +16,13 @@ import { calculateComposite, PillarInput } from './composite';
 import { calculateScoreBand } from './band';
 import { computeSpecFingerprint } from './fingerprint';
 import { PILLAR_CALCULATORS, ResumeScoringInput } from './calculators';
+import { evaluateApplicabilityRule } from './applicability';
+export { evaluateApplicabilityRule };
 
 export interface ScoreEngineOptions {
   tool?: ToolId;
   spec?: ScoringSpec;
+  specFingerprint?: string;
 }
 
 /**
@@ -54,67 +57,7 @@ export function selectProfile(context: ScoringContext, spec: ScoringSpec): Profi
   return profile;
 }
 
-/**
- * Checks if a specific applicability rule holds under the given context & resume
- */
-export function evaluateApplicabilityRule(
-  ruleId: string,
-  context: ScoringContext,
-  resumeData: ResumeScoringInput
-): { applies: boolean; reason?: string } {
-  switch (ruleId) {
-    case 'rule_always_applies':
-      return { applies: true };
-
-    case 'rule_has_bullets': {
-      const bulletCount = (resumeData.experienceBullets?.length || 0) + (resumeData.projectBullets?.length || 0);
-      if (bulletCount === 0) {
-        return { applies: false, reason: 'No experience or project bullet points found in resume.' };
-      }
-      return { applies: true };
-    }
-
-    case 'rule_requires_experience': {
-      // Rule 2.2: Experience Fit is NOT applicable when jdLevel is entry/unknown AND candidate is Student/Intern/0-1 yr
-      const isEntryCandidate =
-        context.experienceLevel === 'Student' ||
-        context.experienceLevel === 'Intern' ||
-        (context.candidateYearsExperience !== undefined && context.candidateYearsExperience <= 1);
-
-      const isEntryJd = context.jdLevel === 'entry' || context.jdLevel === 'unknown';
-
-      if (isEntryCandidate && isEntryJd) {
-        return {
-          applies: false,
-          reason: 'Target role is entry-level or has unspecified tenure expectations for fresher profiles.',
-        };
-      }
-
-      // If experience required is 0 or undefined, not applicable
-      if (context.requiredYearsExperience === undefined || context.requiredYearsExperience <= 0) {
-        return { applies: false, reason: 'Job description specifies no minimum tenure requirement.' };
-      }
-
-      return { applies: true };
-    }
-
-    case 'rule_is_fresher_candidate':
-      return {
-        applies:
-          context.experienceLevel === 'Student' ||
-          context.experienceLevel === 'Intern' ||
-          context.experienceLevel === '0-2 yrs',
-      };
-
-    case 'rule_is_experienced_candidate':
-      return {
-        applies: context.experienceLevel === '2+ yrs',
-      };
-
-    default:
-      return { applies: true };
-  }
-}
+// evaluateApplicabilityRule moved to ./applicability and re-exported above.
 
 /**
  * Executes the core scoring engine and produces an authoritative ScoreTrace.
@@ -129,7 +72,7 @@ export function runScoringEngine(
   const tool = options.tool || 'roaster';
 
   const profile = selectProfile(context, spec);
-  const specFingerprint = computeSpecFingerprint(spec);
+  const specFingerprint = options.specFingerprint || computeSpecFingerprint(spec);
 
   const warnings: string[] = [];
   const advisories: string[] = [];
@@ -213,9 +156,31 @@ export function runScoringEngine(
   const compositeResult = calculateComposite(compositeInputs);
 
   // 3. Construct trace items with renormalized effective weights and contributions
+  const relEvidence = resumeData.resolvedEvidence?.domainRelevance;
+  const relCfg = spec.roasterParameters.domainRelevanceScaling;
+  const relFloor = relCfg?.relevanceFloor ?? 0.4;
+  const relFullAt = relCfg?.relevanceFullAt ?? 0.5;
+  const scaledPillarSet = new Set<string>(
+    relCfg?.scaledPillars ?? ['evidence_quality', 'project_readiness', 'experience_fit']
+  );
+  const relevanceFactor =
+    !relEvidence || !effectiveContext.jdPresent || relEvidence.mustHaveCount === 0
+      ? 1
+      : relFloor + (1 - relFloor) * Math.min(1, relEvidence.coverage / relFullAt);
+  const roundedRelFactor = Math.round(relevanceFactor * 1000) / 1000;
+  const evidencedDisplay = relEvidence ? Math.round(relEvidence.evidenced * 10) / 10 : 0;
+
   const pillarTraceItems: PillarTraceItem[] = pillarResults.map((pr) => {
     const effWeight = compositeResult.effectiveWeights.get(pr.pillar.id) || 0;
-    const contrib = compositeResult.contributions.get(pr.pillar.id) || 0;
+    const rawContrib = compositeResult.contributions.get(pr.pillar.id) || 0;
+    const isScaledPillar = Boolean(relEvidence) && scaledPillarSet.has(pr.pillar.id);
+    const contrib = isScaledPillar && relevanceFactor < 1
+      ? Math.round(rawContrib * relevanceFactor * 1000) / 1000
+      : rawContrib;
+    const relevanceReason =
+      isScaledPillar && relevanceFactor < 1 && relEvidence
+        ? `scaled by domain relevance ${relevanceFactor.toFixed(2)}: ${evidencedDisplay} of ${relEvidence.mustHaveCount} required skills evidenced`
+        : undefined;
 
     return {
       id: pr.pillar.id,
@@ -227,10 +192,22 @@ export function runScoringEngine(
       nominalWeight: pr.nominalWeight,
       effectiveWeight: effWeight,
       contribution: contrib,
+      ...(isScaledPillar
+        ? {
+            rawContribution: Math.round(rawContrib * 1000) / 1000,
+            relevanceFactor: roundedRelFactor,
+            ...(relevanceReason ? { relevanceReason } : {}),
+          }
+        : {}),
       subScores: pr.subScores,
       flags: pr.flags,
     };
   });
+
+  const finalComposite = relEvidence
+    ? pillarTraceItems.reduce((sum, p) => sum + p.contribution, 0)
+    : compositeResult.composite;
+  const finalCompositeDisplay = relEvidence ? Math.round(finalComposite) : compositeResult.compositeDisplay;
 
   // 4. Sensitivity Band Calculation
   const band = calculateScoreBand({
@@ -264,8 +241,8 @@ export function runScoringEngine(
     profileId: profile.id,
     pillars: pillarTraceItems,
     adjustments: [],
-    composite: compositeResult.composite,
-    compositeDisplay: compositeResult.compositeDisplay,
+    composite: finalComposite,
+    compositeDisplay: finalCompositeDisplay,
     band,
     confidence: Math.round(confSum * 100) / 100,
     warnings,

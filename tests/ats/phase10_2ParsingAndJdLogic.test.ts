@@ -14,7 +14,8 @@ import { analyzeJobDescription } from '@/features/ats/engine/jdAnalyzer';
 import { splitResumeSections } from '@/features/ats/engine/sectionSplitter';
 import { parseExperienceSection } from '@/features/ats/engine/experienceParser';
 import { parseProjectSection } from '@/features/ats/engine/projectParser';
-import { runAtsEngine } from '@/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import { TEST_CORPUS } from '../corpus/corpusData';
 
 describe('Phase 10.2 — Workstream B: JD Logical Expressions & Resume Structure', () => {

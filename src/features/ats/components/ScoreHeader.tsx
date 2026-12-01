@@ -16,8 +16,8 @@ import {
 import { AtsEngineResult } from '../engine/types';
 import {
   ATS_ENGINE_VERSION,
-  ATS_SEVEN_DIMENSION_FINGERPRINT,
-  ATS_SEVEN_DIMENSION_SPEC_VERSION,
+  ATS_SPEC_FINGERPRINT,
+  ATS_SPEC_VERSION,
 } from '../engine/scorer';
 import { HonestyExplainerModal } from '../../../components/common/HonestyExplainerModal';
 import { CalculationBreakdownCollapsible } from '../../../components/common/CalculationBreakdownCollapsible';
@@ -40,7 +40,8 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
   const displayScore = trace?.compositeDisplay ?? score;
 
   // Honest band label — aligned with authoritative engine band & oneParagraphSummary
-  const honestBandLabel = band ? `${band} match` : (trace?.band ? `${trace.band.label} match` : (score >= 80 ? 'Strong match' : score >= 60 ? 'Partial match' : 'Weak match'));
+  const baseBandLabel = band ? `${band} match` : (trace?.band ? `${trace.band.label} match` : (score >= 80 ? 'Strong match' : score >= 60 ? 'Partial match' : 'Weak match'));
+  const honestBandLabel = trace?.borderline ? `${baseBandLabel} (borderline)` : baseBandLabel;
   const cautionText = 'Score is based on a local rule-based engine that simulates keyword and structure screening. Real ATS systems differ by employer, vendor, and role. This score is a directional signal, not a guarantee.';
 
   // Top 3 reasons moving the score — strictly derived from authoritative ScoreTrace & canonical skills
@@ -112,8 +113,8 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
       <StaleVersionBanner
         storedSpecVersion={result.specVersion}
         storedFingerprint={result.specFingerprint}
-        currentSpecVersion={ATS_SEVEN_DIMENSION_SPEC_VERSION}
-        currentFingerprint={ATS_SEVEN_DIMENSION_FINGERPRINT}
+        currentSpecVersion={ATS_SPEC_VERSION}
+        currentFingerprint={ATS_SPEC_FINGERPRINT}
       />
 
       {/* Low / Medium Confidence Warning Banner */}
@@ -262,7 +263,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
                             reason: 'Weight redistributed to active dimensions when seniority gate is inactive.',
                           })),
                     engineVersion: trace?.engineVersion || result.engineVersion || ATS_ENGINE_VERSION,
-                    taxonomyVersion: trace?.specVersion || result.specVersion || ATS_SEVEN_DIMENSION_SPEC_VERSION,
+                    taxonomyVersion: trace?.specVersion || result.specVersion || ATS_SPEC_VERSION,
                     lastReviewedDate: 'October 2026',
                   }}
                 />

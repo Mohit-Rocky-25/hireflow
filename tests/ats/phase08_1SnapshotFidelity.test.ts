@@ -15,7 +15,8 @@
 import { describe, it, expect } from 'vitest';
 import JSZip from 'jszip';
 import { PDFDocument } from 'pdf-lib';
-import { runAtsEngine } from '@/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,
@@ -458,7 +459,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       // Assert overall score
       expect(documentXml).toContain(`${response.result.score} / 100`);
       // Assert Layer 1, Layer 3, and Layer 5 sections exist
-      expect(documentXml).toContain('LAYER 1: 7-DIMENSION WEIGHTED SUBSCORES');
+      expect(documentXml).toContain('LAYER 1: 5-PILLAR WEIGHTED SUBSCORES');
       expect(documentXml).toContain('LAYER 3: TARGET JOB SKILLS INVENTORY');
       expect(documentXml).toContain('LAYER 5: EVIDENCE PROVENANCE &amp; CITATION VALIDATION LEDGER');
       // Assert citation quote validity and claim support columns exist

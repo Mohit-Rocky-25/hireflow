@@ -2,17 +2,14 @@
   "ats_single_backend": {
     "success": true,
     "result": {
-      "score": 60,
+      "score": 45,
       "band": "Needs work",
-      "confidence": "Medium",
-      "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
+      "confidence": "High",
+      "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "+ Parsed 1 experience entry(ies) and 2 project(s)",
-        "+ All expected standard resume sections detected",
-        "+ Sufficient resume length (222 words)",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Word count (222) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "High Risk ATS Profile (2/9 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (2/9 must-haves met)",
       "candidateName": "ADITYA SHARMA",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -4741,28 +4738,20 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band with 2/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 10.1,
-        "impactMetrics": 7.4,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 15.6,
+        "evidence_quality": 10,
+        "project_readiness": 4.8,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "activeWeights": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 25,
-        "impactMetrics": 15,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 25,
+        "project_readiness": 20,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "penalties": [],
       "skillResults": [
@@ -5619,21 +5608,21 @@
         {
           "title": "Add Verifiable Evidence for DSA",
           "reason": "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "dsa"
         },
         {
           "title": "Add Verifiable Evidence for Microservices Architecture",
           "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "microservices"
         },
         {
           "title": "Align Evidence for C++",
           "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "cpp"
         }
@@ -6415,82 +6404,62 @@
         "scoreLedger": {
           "lines": [
             {
-              "factor": "mustHaveCoverage",
-              "factorLabel": "Core Competency Coverage",
-              "earned": 15,
-              "max": 30,
-              "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
+              "factor": "requirement_coverage",
+              "factorLabel": "Requirement Coverage",
+              "earned": 15.6,
+              "max": 40,
+              "formula": "raw(39) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 15
+                "count": 15.6
               }
             },
             {
-              "factor": "evidenceDepth",
-              "factorLabel": "Depth of Evidence",
-              "earned": 10.1,
-              "max": 25,
-              "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 25",
-              "inputs": {
-                "count": 10.1
-              }
-            },
-            {
-              "factor": "impactMetrics",
-              "factorLabel": "Quantified Impact Metrics",
-              "earned": 7.4,
-              "max": 15,
-              "formula": "min(1.0, metricsRatio / targetRatio) * 15",
-              "inputs": {
-                "count": 7.4
-              }
-            },
-            {
-              "factor": "projectsAndArtifacts",
-              "factorLabel": "Projects & Engineering Artifacts",
-              "earned": 15,
-              "max": 15,
-              "formula": "gradedProjectDepth(projects.length) * 15",
-              "inputs": {
-                "count": 15
-              }
-            },
-            {
-              "factor": "senioritySignals",
-              "factorLabel": "Seniority & Level Alignment",
-              "earned": 0,
-              "max": 0,
-              "formula": "tenureCalibration(candidateYears, requiredYears) * 0",
-              "inputs": {
-                "count": 0
-              }
-            },
-            {
-              "factor": "formatAndParse",
-              "factorLabel": "Format Integrity & Parsability",
+              "factor": "evidence_quality",
+              "factorLabel": "Evidence Quality",
               "earned": 10,
-              "max": 10,
-              "formula": "standardSectionsRatio(present / expected) * 10",
+              "max": 25,
+              "formula": "raw(60) * effectiveWeight(25.0%)",
               "inputs": {
                 "count": 10
               }
             },
             {
-              "factor": "tierFit",
-              "factorLabel": "Target Market Tier Fit",
-              "earned": 2.5,
-              "max": 5,
-              "formula": "tierCalibration(metricsRatio, mustMetRatio) * 5",
+              "factor": "project_readiness",
+              "factorLabel": "Project & Practical Readiness",
+              "earned": 4.8,
+              "max": 20,
+              "formula": "raw(36) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 2.5
+                "count": 4.8
+              }
+            },
+            {
+              "factor": "parser_friendliness",
+              "factorLabel": "Parser-Friendliness",
+              "earned": 15,
+              "max": 15,
+              "formula": "raw(100) * effectiveWeight(15.0%)",
+              "inputs": {
+                "count": 15
+              }
+            },
+            {
+              "factor": "experience_fit",
+              "factorLabel": "Experience & Seniority Fit",
+              "earned": 0,
+              "max": 0,
+              "formula": "Not Applicable (Target role is entry-level or has unspecified tenure expectations for fresher profiles.)",
+              "inputs": {
+                "count": 0
               }
             }
           ],
-          "totalEarned": 60,
+          "totalEarned": 45.4,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 60,
+          "preClampScore": 45.4,
           "wasClamped": false,
-          "roundedScore": 60
+          "roundedScore": 45
         },
         "penalties": [],
         "fixes": [
@@ -6498,7 +6467,7 @@
             "id": "fix-dsa",
             "title": "Add Verifiable Evidence for DSA",
             "reason": "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "dsa"
@@ -6507,7 +6476,7 @@
             "id": "fix-microservices",
             "title": "Add Verifiable Evidence for Microservices Architecture",
             "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "microservices"
@@ -6516,7 +6485,7 @@
             "id": "fix-cpp",
             "title": "Align Evidence for C++",
             "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "cpp"
@@ -6941,8 +6910,8 @@
         ],
         "verdict": {
           "band": "Needs work",
-          "headline": "High Risk ATS Profile (2/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 60% fit score in the Needs work band."
+          "headline": "Low Core Coverage (2/9 must-haves met)",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 45% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -7009,8 +6978,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 60,
-        "oneLineVerdict": "Needs work (60%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 45,
+        "oneLineVerdict": "Needs work (45%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (2/9 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated PostgreSQL",
@@ -7061,7 +7030,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 60
+            "score": 45
           }
         ],
         "strongestEvidence": [
@@ -7079,8 +7048,7 @@
           "DSA"
         ],
         "bestFitCompanyGroups": [
-          "Tier B (Tech Enterprises)",
-          "Tier C (Consultancies)"
+          "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
@@ -7662,12 +7630,12 @@
       },
       "trace": {
         "tool": "roaster",
-        "specVersion": "4.0.0-ats7d",
-        "engineVersion": "4.0.0",
-        "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+        "specVersion": "3.0.0",
+        "engineVersion": "5.0.0",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -7734,7 +7702,7 @@
               "inTaxonomy": true
             }
           ],
-          "jdLevel": "unknown",
+          "jdLevel": "entry",
           "resumeSectionsFound": [
             "header",
             "education",
@@ -7748,152 +7716,249 @@
         "profileId": "fresher",
         "pillars": [
           {
-            "id": "mustHaveCoverage",
-            "label": "Must-Have Skill Coverage",
+            "id": "requirement_coverage",
+            "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "mustTotalCount": 9,
-              "mustMetCount": 2,
-              "mustPartialCount": 5,
-              "earnedCreditSum": 4.5
+              "totalRequirements": 9,
+              "demonstratedRequirements": 7,
+              "impliedRequirements": 0,
+              "req_evidenced_microservices": "none",
+              "req_credit_microservices": 0,
+              "req_evidenced_postgresql": "experience",
+              "req_credit_postgresql": 1,
+              "req_evidenced_redis": "skillsBlockOnly",
+              "req_credit_redis": 0.35,
+              "req_evidenced_cpp": "skillsBlockOnly",
+              "req_credit_cpp": 0.35,
+              "req_evidenced_java": "skillsBlockOnly",
+              "req_credit_java": 0.35,
+              "req_evidenced_dsa": "none",
+              "req_credit_dsa": 0,
+              "req_evidenced_docker": "projectWithLink",
+              "req_credit_docker": 0.8,
+              "req_evidenced_git": "skillsBlockOnly",
+              "req_credit_git": 0.35,
+              "req_evidenced_linux": "skillsBlockOnly",
+              "req_credit_linux": 0.35
             },
-            "rawScore": 50,
-            "nominalWeight": 30,
-            "effectiveWeight": 0.3,
-            "contribution": 15,
-            "subScores": [],
+            "rawScore": 39,
+            "nominalWeight": 40,
+            "effectiveWeight": 0.4,
+            "contribution": 15.6,
+            "subScores": [
+              {
+                "id": "sub_must_have_skills",
+                "label": "Mandatory / Must-Have Requirements",
+                "score": 39,
+                "weight": 75,
+                "contribution": 29.58333333333333
+              },
+              {
+                "id": "sub_preferred_skills",
+                "label": "Preferred / Nice-to-Have Skills",
+                "score": 39,
+                "weight": 25,
+                "contribution": 9.861111111111114
+              }
+            ],
             "flags": []
           },
           {
-            "id": "evidenceDepth",
-            "label": "Evidence & Implementation Depth",
+            "id": "evidence_quality",
+            "label": "Evidence Quality",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 2,
-              "weakCount": 5
+              "uniqueBulletCount": 9,
+              "strongVerbBullets": 9,
+              "techContextBullets": 9,
+              "businessImpactBullets": 3,
+              "experienceMetricScoreFactor": 0.337
             },
-            "rawScore": 40.3,
-            "nominalWeight": 20,
+            "rawScore": 60,
+            "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 10.1,
-            "subScores": [],
+            "contribution": 10,
+            "rawContribution": 15,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_action_verbs",
+                "label": "Decisive Action Verbs",
+                "score": 100,
+                "weight": 10,
+                "contribution": 10
+              },
+              {
+                "id": "sub_measured_results",
+                "label": "Measured Outcomes & Metrics",
+                "score": 34,
+                "weight": 35,
+                "contribution": 11.783333333333333
+              },
+              {
+                "id": "sub_tech_in_context",
+                "label": "Technology in Context",
+                "score": 100,
+                "weight": 30,
+                "contribution": 30
+              },
+              {
+                "id": "sub_outcome_impact",
+                "label": "Business & System Impact",
+                "score": 33,
+                "weight": 25,
+                "contribution": 8.333333333333332
+              }
+            ],
             "flags": []
           },
           {
-            "id": "impactMetrics",
-            "label": "Impact & Quantified Numerical Metrics",
+            "id": "project_readiness",
+            "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "totalMetricsExtracted": 5,
-              "creditedMetricsCount": 5,
-              "excludedMetricsCount": 0,
-              "totalBullets": 9,
-              "metricsRatio": 0.33
+              "roleFamily": "Frontend",
+              "architectureMatches": 0,
+              "productionMatches": 2,
+              "projectCreditedMetricCount": 3,
+              "linkedArtifactsCount": 1
             },
-            "rawScore": 49.2,
+            "rawScore": 36,
+            "nominalWeight": 20,
+            "effectiveWeight": 0.2,
+            "contribution": 4.8,
+            "rawContribution": 7.2,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_architecture_depth",
+                "label": "Architecture & Systems Depth",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_production_rigor",
+                "label": "Production Rigor & Testing",
+                "score": 67,
+                "weight": 30,
+                "contribution": 19.999999999999996,
+                "applicable": true
+              },
+              {
+                "id": "sub_quantified_engineering_metrics",
+                "label": "Quantified Engineering Metrics",
+                "score": 3,
+                "weight": 20,
+                "contribution": 0.6533333333333334,
+                "applicable": true
+              },
+              {
+                "id": "sub_practical_artifacts",
+                "label": "Linked Practical Artifacts",
+                "score": 100,
+                "weight": 15,
+                "contribution": 15,
+                "applicable": true
+              }
+            ],
+            "flags": []
+          },
+          {
+            "id": "parser_friendliness",
+            "label": "Parser-Friendliness",
+            "applicable": true,
+            "rawInputs": {
+              "sectionsDetectedCount": 5,
+              "missingStandardSectionsCount": 0,
+              "parseFlagsCount": 0,
+              "detectedWordCount": 222,
+              "hasRegionalAdvisories": false
+            },
+            "rawScore": 100,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 7.4,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "projectsAndOss",
-            "label": "Project Relevance & Open-Source Signals",
-            "applicable": true,
-            "rawInputs": {
-              "projectsCount": 2,
-              "experienceCount": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.15,
             "contribution": 15,
-            "subScores": [],
+            "subScores": [
+              {
+                "id": "sub_standard_section_structure",
+                "label": "Standard Section Hierarchy",
+                "score": 100,
+                "weight": 60,
+                "contribution": 60
+              },
+              {
+                "id": "sub_layout_cleanliness",
+                "label": "Layout Cleanliness & Linear Flow",
+                "score": 100,
+                "weight": 40,
+                "contribution": 40
+              },
+              {
+                "id": "sub_regional_advisories",
+                "label": "Regional Advisory Standards",
+                "score": 100,
+                "weight": 0,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "seniorityFit",
-            "label": "Seniority Alignment & Experience Fit",
+            "id": "experience_fit",
+            "label": "Experience & Seniority Fit",
             "applicable": false,
-            "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
-            "rawInputs": {
-              "candidateYears": 0,
-              "demonstratedYears": 0,
-              "requiredYears": 0,
-              "requiredMonths": 0,
-              "demonstratedMonths": 0,
-              "completedMonths": 0,
-              "seniorityScoreFactor": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
+            "notApplicableReason": "Target role is entry-level or has unspecified tenure expectations for fresher profiles.",
+            "rawInputs": {},
+            "rawScore": 0,
+            "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "formatAndParse",
-            "label": "Format, Layout & Parsing Safety",
-            "applicable": true,
-            "rawInputs": {
-              "sectionsCount": 5,
-              "bulletsCount": 9,
-              "hasInlineEducationContent": false
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 10,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "tierFit",
-            "label": "Target Company Tier Alignment",
-            "applicable": true,
-            "rawInputs": {
-              "tier": "top_product",
-              "mustMetRatio": 0.22
-            },
-            "rawScore": 50,
-            "nominalWeight": 5,
-            "effectiveWeight": 0.05,
-            "contribution": 2.5,
+            "rawContribution": 0,
+            "relevanceFactor": 0.667,
+            "relevanceReason": "scaled by domain relevance 0.67: 2 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 60,
+        "composite": 45,
+        "compositeDisplay": 45,
+        "band": {
+          "low": 43,
+          "high": 47,
+          "width": 4,
+          "label": "Stable"
+        },
+        "confidence": 0.9,
+        "warnings": [
+          "Low mandatory coverage: 2 of 9 required skills evidenced"
+        ],
+        "advisories": [
+          "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction).",
+          "Borderline score range [43, 47] crosses a verdict band boundary."
+        ],
+        "rawSubtotal": 45.4,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 60,
+        "preClampScore": 45.4,
         "wasClamped": false,
-        "composite": 60,
-        "compositeDisplay": 60,
-        "band": {
-          "low": 58,
-          "high": 62,
-          "width": 4,
-          "label": "Moderate"
-        },
-        "confidence": 0.72,
-        "warnings": [],
-        "advisories": [
-          "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence."
-        ]
+        "borderline": true,
+        "overqualified": false
       },
       "bandDetails": {
-        "low": 58,
-        "high": 62,
+        "low": 43,
+        "high": 47,
         "width": 4,
-        "label": "Moderate"
+        "label": "Stable"
       },
-      "specVersion": "4.0.0-ats7d",
-      "engineVersion": "4.0.0",
-      "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+      "specVersion": "3.0.0",
+      "engineVersion": "5.0.0",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -8214,17 +8279,14 @@
   "ats_single_frontend": {
     "success": true,
     "result": {
-      "score": 47,
-      "band": "Needs work",
-      "confidence": "Medium",
-      "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
+      "score": 32,
+      "band": "Weak match",
+      "confidence": "High",
+      "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "+ Parsed 1 experience entry(ies) and 2 project(s)",
-        "+ All expected standard resume sections detected",
-        "+ Sufficient resume length (222 words)",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Word count (222) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (2/14 must-haves met)",
       "candidateName": "ADITYA SHARMA",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -13233,28 +13295,20 @@
           ]
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 47% fit score in the Needs work band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 10.7,
-        "evidenceDepth": 5.5,
-        "impactMetrics": 7.3,
-        "projectsAndOss": 10,
-        "seniorityFit": 1,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 1,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 9.1,
+        "evidence_quality": 8.6,
+        "project_readiness": 3.1,
+        "parser_friendliness": 10,
+        "experience_fit": 1.1
       },
       "activeWeights": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 20,
-        "impactMetrics": 15,
-        "projectsAndOss": 10,
-        "seniorityFit": 10,
-        "formatAndParse": 10,
-        "tierFit": 5
+        "requirement_coverage": 35,
+        "evidence_quality": 25,
+        "project_readiness": 15,
+        "parser_friendliness": 10,
+        "experience_fit": 15
       },
       "penalties": [],
       "skillResults": [
@@ -14737,21 +14791,21 @@
         {
           "title": "Add Verifiable Evidence for Accessibility",
           "reason": "Missing requirement: Accessibility. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 2,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "accessibility"
         },
         {
           "title": "Add Verifiable Evidence for Design Systems",
           "reason": "Missing requirement: Design Systems. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 2,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "design_systems"
         },
         {
           "title": "Add Verifiable Evidence for Testing Library",
           "reason": "Missing requirement: Testing Library. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 2,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "react_testing_library"
         }
@@ -15717,82 +15771,62 @@
         "scoreLedger": {
           "lines": [
             {
-              "factor": "mustHaveCoverage",
-              "factorLabel": "Core Competency Coverage",
-              "earned": 10.7,
-              "max": 30,
-              "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
+              "factor": "requirement_coverage",
+              "factorLabel": "Requirement Coverage",
+              "earned": 9.1,
+              "max": 35,
+              "formula": "raw(26) * effectiveWeight(35.0%)",
               "inputs": {
-                "count": 10.7
+                "count": 9.1
               }
             },
             {
-              "factor": "evidenceDepth",
-              "factorLabel": "Depth of Evidence",
-              "earned": 5.5,
-              "max": 20,
-              "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 20",
+              "factor": "evidence_quality",
+              "factorLabel": "Evidence Quality",
+              "earned": 8.6,
+              "max": 25,
+              "formula": "raw(60) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 5.5
+                "count": 8.6
               }
             },
             {
-              "factor": "impactMetrics",
-              "factorLabel": "Quantified Impact Metrics",
-              "earned": 7.3,
+              "factor": "project_readiness",
+              "factorLabel": "Project & Practical Readiness",
+              "earned": 3.1,
               "max": 15,
-              "formula": "min(1.0, metricsRatio / targetRatio) * 15",
+              "formula": "raw(36) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 7.3
+                "count": 3.1
               }
             },
             {
-              "factor": "projectsAndArtifacts",
-              "factorLabel": "Projects & Engineering Artifacts",
+              "factor": "parser_friendliness",
+              "factorLabel": "Parser-Friendliness",
               "earned": 10,
               "max": 10,
-              "formula": "gradedProjectDepth(projects.length) * 10",
+              "formula": "raw(100) * effectiveWeight(10.0%)",
               "inputs": {
                 "count": 10
               }
             },
             {
-              "factor": "senioritySignals",
-              "factorLabel": "Seniority & Level Alignment",
-              "earned": 1,
-              "max": 10,
-              "formula": "tenureCalibration(candidateYears, requiredYears) * 10",
+              "factor": "experience_fit",
+              "factorLabel": "Experience & Seniority Fit",
+              "earned": 1.1,
+              "max": 15,
+              "formula": "raw(13) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 1
-              }
-            },
-            {
-              "factor": "formatAndParse",
-              "factorLabel": "Format Integrity & Parsability",
-              "earned": 10,
-              "max": 10,
-              "formula": "standardSectionsRatio(present / expected) * 10",
-              "inputs": {
-                "count": 10
-              }
-            },
-            {
-              "factor": "tierFit",
-              "factorLabel": "Target Market Tier Fit",
-              "earned": 2.5,
-              "max": 5,
-              "formula": "tierCalibration(metricsRatio, mustMetRatio) * 5",
-              "inputs": {
-                "count": 2.5
+                "count": 1.1
               }
             }
           ],
-          "totalEarned": 47,
+          "totalEarned": 31.9,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 47,
+          "preClampScore": 31.9,
           "wasClamped": false,
-          "roundedScore": 47
+          "roundedScore": 32
         },
         "penalties": [],
         "fixes": [
@@ -15800,7 +15834,7 @@
             "id": "fix-accessibility",
             "title": "Add Verifiable Evidence for Accessibility",
             "reason": "Missing requirement: Accessibility. Add a concrete project or work experience bullet.",
-            "gain": 2,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "accessibility"
@@ -15809,7 +15843,7 @@
             "id": "fix-design_systems",
             "title": "Add Verifiable Evidence for Design Systems",
             "reason": "Missing requirement: Design Systems. Add a concrete project or work experience bullet.",
-            "gain": 2,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "design_systems"
@@ -15818,7 +15852,7 @@
             "id": "fix-react_testing_library",
             "title": "Add Verifiable Evidence for Testing Library",
             "reason": "Missing requirement: Testing Library. Add a concrete project or work experience bullet.",
-            "gain": 2,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "react_testing_library"
@@ -16457,9 +16491,9 @@
           }
         ],
         "verdict": {
-          "band": "Needs work",
-          "headline": "High Risk ATS Profile (2/14 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 47% fit score in the Needs work band."
+          "band": "Weak match",
+          "headline": "Low Core Coverage (2/14 must-haves met)",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -16526,8 +16560,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 47,
-        "oneLineVerdict": "Needs work match (47%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
+        "finalScore": 32,
+        "oneLineVerdict": "Weak match match (32%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
         "strengths": [
           {
             "title": "Demonstrated Web Performance Optimization",
@@ -16578,7 +16612,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 47
+            "score": 32
           }
         ],
         "strongestEvidence": [
@@ -17567,12 +17601,12 @@
       },
       "trace": {
         "tool": "roaster",
-        "specVersion": "4.0.0-ats7d",
-        "engineVersion": "4.0.0",
-        "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+        "specVersion": "3.0.0",
+        "engineVersion": "5.0.0",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
-          "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "experienceLevel": "2+ yrs",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -17674,7 +17708,7 @@
               "inTaxonomy": true
             }
           ],
-          "jdLevel": "entry",
+          "jdLevel": "mid",
           "resumeSectionsFound": [
             "header",
             "education",
@@ -17685,156 +17719,280 @@
           "candidateYearsExperience": 0,
           "requiredYearsExperience": 1
         },
-        "profileId": "fresher",
+        "profileId": "experienced",
         "pillars": [
           {
-            "id": "mustHaveCoverage",
-            "label": "Must-Have Skill Coverage",
+            "id": "requirement_coverage",
+            "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "mustTotalCount": 14,
-              "mustMetCount": 2,
-              "mustPartialCount": 6,
-              "earnedCreditSum": 5
+              "totalRequirements": 14,
+              "demonstratedRequirements": 8,
+              "impliedRequirements": 0,
+              "req_evidenced_react": "skillsBlockOnly",
+              "req_credit_react": 0.35,
+              "req_evidenced_typescript": "skillsBlockOnly",
+              "req_credit_typescript": 0.35,
+              "req_evidenced_design_systems": "none",
+              "req_credit_design_systems": 0,
+              "req_evidenced_accessibility": "none",
+              "req_credit_accessibility": 0,
+              "req_evidenced_css": "skillsBlockOnly",
+              "req_credit_css": 0.35,
+              "req_evidenced_tailwind_css": "skillsBlockOnly",
+              "req_credit_tailwind_css": 0.35,
+              "req_evidenced_web_accessibility": "none",
+              "req_credit_web_accessibility": 0,
+              "req_evidenced_zustand": "none",
+              "req_credit_zustand": 0,
+              "req_evidenced_web_performance": "projectWithLink",
+              "req_credit_web_performance": 0.8,
+              "req_evidenced_web_vitals": "projectWithLink",
+              "req_credit_web_vitals": 0.8,
+              "req_evidenced_javascript": "skillsBlockOnly",
+              "req_credit_javascript": 0.35,
+              "req_evidenced_react_testing_library": "none",
+              "req_credit_react_testing_library": 0,
+              "req_evidenced_caching_strategies": "skillsBlockOnly",
+              "req_credit_caching_strategies": 0.35,
+              "req_evidenced_rest_apis": "none",
+              "req_credit_rest_apis": 0
             },
-            "rawScore": 35.7,
-            "nominalWeight": 30,
-            "effectiveWeight": 0.3,
-            "contribution": 10.7,
-            "subScores": [],
+            "rawScore": 26,
+            "nominalWeight": 35,
+            "effectiveWeight": 0.35,
+            "contribution": 9.1,
+            "subScores": [
+              {
+                "id": "sub_must_have_skills",
+                "label": "Mandatory / Must-Have Requirements",
+                "score": 26,
+                "weight": 75,
+                "contribution": 19.82142857142857
+              },
+              {
+                "id": "sub_preferred_skills",
+                "label": "Preferred / Nice-to-Have Skills",
+                "score": 26,
+                "weight": 25,
+                "contribution": 6.6071428571428585
+              }
+            ],
             "flags": []
           },
           {
-            "id": "evidenceDepth",
-            "label": "Evidence & Implementation Depth",
+            "id": "evidence_quality",
+            "label": "Evidence Quality",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 2,
-              "weakCount": 5
+              "uniqueBulletCount": 9,
+              "strongVerbBullets": 9,
+              "techContextBullets": 9,
+              "businessImpactBullets": 3,
+              "experienceMetricScoreFactor": 0.337
             },
-            "rawScore": 27.3,
-            "nominalWeight": 20,
-            "effectiveWeight": 0.2,
-            "contribution": 5.5,
-            "subScores": [],
+            "rawScore": 60,
+            "nominalWeight": 25,
+            "effectiveWeight": 0.25,
+            "contribution": 8.6,
+            "rawContribution": 15,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_action_verbs",
+                "label": "Decisive Action Verbs",
+                "score": 100,
+                "weight": 10,
+                "contribution": 10
+              },
+              {
+                "id": "sub_measured_results",
+                "label": "Measured Outcomes & Metrics",
+                "score": 34,
+                "weight": 35,
+                "contribution": 11.783333333333333
+              },
+              {
+                "id": "sub_tech_in_context",
+                "label": "Technology in Context",
+                "score": 100,
+                "weight": 30,
+                "contribution": 30
+              },
+              {
+                "id": "sub_outcome_impact",
+                "label": "Business & System Impact",
+                "score": 33,
+                "weight": 25,
+                "contribution": 8.333333333333332
+              }
+            ],
             "flags": []
           },
           {
-            "id": "impactMetrics",
-            "label": "Impact & Quantified Numerical Metrics",
+            "id": "project_readiness",
+            "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "totalMetricsExtracted": 5,
-              "creditedMetricsCount": 5,
-              "excludedMetricsCount": 0,
-              "totalBullets": 9,
-              "metricsRatio": 0.33
+              "roleFamily": "Frontend",
+              "architectureMatches": 0,
+              "productionMatches": 2,
+              "projectCreditedMetricCount": 3,
+              "linkedArtifactsCount": 1
             },
-            "rawScore": 48.8,
+            "rawScore": 36,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 7.3,
-            "subScores": [],
+            "contribution": 3.1,
+            "rawContribution": 5.4,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_architecture_depth",
+                "label": "Architecture & Systems Depth",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_production_rigor",
+                "label": "Production Rigor & Testing",
+                "score": 67,
+                "weight": 30,
+                "contribution": 19.999999999999996,
+                "applicable": true
+              },
+              {
+                "id": "sub_quantified_engineering_metrics",
+                "label": "Quantified Engineering Metrics",
+                "score": 3,
+                "weight": 20,
+                "contribution": 0.5866666666666667,
+                "applicable": true
+              },
+              {
+                "id": "sub_practical_artifacts",
+                "label": "Linked Practical Artifacts",
+                "score": 100,
+                "weight": 15,
+                "contribution": 15,
+                "applicable": true
+              }
+            ],
             "flags": []
           },
           {
-            "id": "projectsAndOss",
-            "label": "Project Relevance & Open-Source Signals",
+            "id": "parser_friendliness",
+            "label": "Parser-Friendliness",
             "applicable": true,
             "rawInputs": {
-              "projectsCount": 2,
-              "experienceCount": 1
+              "sectionsDetectedCount": 5,
+              "missingStandardSectionsCount": 0,
+              "parseFlagsCount": 0,
+              "detectedWordCount": 222,
+              "hasRegionalAdvisories": false
             },
             "rawScore": 100,
             "nominalWeight": 10,
             "effectiveWeight": 0.1,
             "contribution": 10,
-            "subScores": [],
+            "subScores": [
+              {
+                "id": "sub_standard_section_structure",
+                "label": "Standard Section Hierarchy",
+                "score": 100,
+                "weight": 60,
+                "contribution": 60
+              },
+              {
+                "id": "sub_layout_cleanliness",
+                "label": "Layout Cleanliness & Linear Flow",
+                "score": 100,
+                "weight": 40,
+                "contribution": 40
+              },
+              {
+                "id": "sub_regional_advisories",
+                "label": "Regional Advisory Standards",
+                "score": 100,
+                "weight": 0,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "seniorityFit",
-            "label": "Seniority Alignment & Experience Fit",
+            "id": "experience_fit",
+            "label": "Experience & Seniority Fit",
             "applicable": true,
             "rawInputs": {
               "candidateYears": 0,
-              "demonstratedYears": 0,
               "requiredYears": 1,
+              "demonstratedMonths": 1.5,
               "requiredMonths": 12,
-              "demonstratedMonths": 0,
-              "completedMonths": 0,
-              "seniorityScoreFactor": 0.1
+              "shortfallMonths": 10.5,
+              "requirementSource": "explicit_jd",
+              "yearsGap": 1,
+              "overqualified": false
             },
-            "rawScore": 10,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 1,
-            "subScores": [],
+            "rawScore": 13,
+            "nominalWeight": 15,
+            "effectiveWeight": 0.15,
+            "contribution": 1.1,
+            "rawContribution": 1.95,
+            "relevanceFactor": 0.571,
+            "relevanceReason": "scaled by domain relevance 0.57: 2 of 14 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_tenure_alignment",
+                "label": "Tenure & Seniority Alignment",
+                "score": 13,
+                "weight": 100,
+                "contribution": 13
+              }
+            ],
             "flags": [
-              "SENIORITY_SHORTFALL"
+              "includes 3 months of internship at 50%",
+              "Below stated minimum: demonstrated 1.5 of required 12 months"
             ]
-          },
-          {
-            "id": "formatAndParse",
-            "label": "Format, Layout & Parsing Safety",
-            "applicable": true,
-            "rawInputs": {
-              "sectionsCount": 5,
-              "bulletsCount": 9,
-              "hasInlineEducationContent": false
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 10,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "tierFit",
-            "label": "Target Company Tier Alignment",
-            "applicable": true,
-            "rawInputs": {
-              "tier": "top_product",
-              "mustMetRatio": 0.14
-            },
-            "rawScore": 50,
-            "nominalWeight": 5,
-            "effectiveWeight": 0.05,
-            "contribution": 2.5,
-            "subScores": [],
-            "flags": []
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 47,
+        "composite": 32,
+        "compositeDisplay": 32,
+        "band": {
+          "low": 30,
+          "high": 34,
+          "width": 4,
+          "label": "Stable"
+        },
+        "confidence": 0.9,
+        "warnings": [
+          "Low mandatory coverage: 2 of 14 required skills evidenced"
+        ],
+        "advisories": [
+          "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction)."
+        ],
+        "rawSubtotal": 31.9,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 47,
+        "preClampScore": 31.9,
         "wasClamped": false,
-        "composite": 47,
-        "compositeDisplay": 47,
-        "band": {
-          "low": 45,
-          "high": 49,
-          "width": 4,
-          "label": "Moderate"
-        },
-        "confidence": 0.72,
-        "warnings": [],
-        "advisories": [
-          "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence."
-        ]
+        "borderline": false,
+        "overqualified": false
       },
       "bandDetails": {
-        "low": 45,
-        "high": 49,
+        "low": 30,
+        "high": 34,
         "width": 4,
-        "label": "Moderate"
+        "label": "Stable"
       },
-      "specVersion": "4.0.0-ats7d",
-      "engineVersion": "4.0.0",
-      "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+      "specVersion": "3.0.0",
+      "engineVersion": "5.0.0",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -18155,17 +18313,14 @@
   "ats_stuffed_backend": {
     "success": true,
     "result": {
-      "score": 32,
+      "score": 23,
       "band": "Weak match",
-      "confidence": "Medium",
-      "confidenceReason": "Resume text is unusually brief (136 words). A full technical resume typically requires 300–800 words for comprehensive evaluation.",
+      "confidence": "High",
+      "confidenceReason": "Word count (136) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "+ Parsed 0 experience entry(ies) and 1 project(s)",
-        "+ All expected standard resume sections detected",
-        "- Brief resume length (136 words < 200-word reliability threshold)",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Word count (136) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/9 must-haves met)",
       "candidateName": "RAJESH K",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -18456,10 +18611,10 @@
           },
           "competencyIds": [],
           "matchedTerminology": [],
-          "candidateContribution": "UNCLEAR_CONTRIBUTION",
+          "candidateContribution": "FAMILIARITY_ONLY",
           "environmentMaturity": "PROTOTYPE",
-          "verificationStatus": "RESUME_SUPPORTED",
-          "negationSentiment": "POSITIVE_USAGE",
+          "verificationStatus": "CONTEXT_UNRESOLVED",
+          "negationSentiment": "LEARNING",
           "isNegated": false,
           "metricsReferences": [],
           "metricEvidences": [],
@@ -18811,7 +18966,7 @@
                 "hasMetric": false,
                 "metricEvidences": [],
                 "isNegated": false,
-                "negationSentiment": "POSITIVE_USAGE",
+                "negationSentiment": "LEARNING",
                 "hasTechMention": true,
                 "isKeywordDump": true,
                 "score": 0,
@@ -18954,10 +19109,10 @@
                 },
                 "competencyIds": [],
                 "matchedTerminology": [],
-                "candidateContribution": "UNCLEAR_CONTRIBUTION",
+                "candidateContribution": "FAMILIARITY_ONLY",
                 "environmentMaturity": "PROTOTYPE",
-                "verificationStatus": "RESUME_SUPPORTED",
-                "negationSentiment": "POSITIVE_USAGE",
+                "verificationStatus": "CONTEXT_UNRESOLVED",
+                "negationSentiment": "LEARNING",
                 "isNegated": false,
                 "metricsReferences": [],
                 "metricEvidences": [],
@@ -19157,10 +19312,10 @@
             },
             "competencyIds": [],
             "matchedTerminology": [],
-            "candidateContribution": "UNCLEAR_CONTRIBUTION",
+            "candidateContribution": "FAMILIARITY_ONLY",
             "environmentMaturity": "PROTOTYPE",
-            "verificationStatus": "RESUME_SUPPORTED",
-            "negationSentiment": "POSITIVE_USAGE",
+            "verificationStatus": "CONTEXT_UNRESOLVED",
+            "negationSentiment": "LEARNING",
             "isNegated": false,
             "metricsReferences": [],
             "metricEvidences": [],
@@ -24101,45 +24256,29 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 23% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 6.1,
-        "impactMetrics": 0,
-        "projectsAndOss": 12.8,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 14,
+        "evidence_quality": 3.3,
+        "project_readiness": 0.5,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "activeWeights": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 25,
-        "impactMetrics": 15,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 25,
+        "project_readiness": 20,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "penalties": [
         {
           "id": "keyword_stuffing",
-          "label": "Keyword Stuffing Detected",
+          "label": "Extreme Keyword Stuffing",
           "points": -10,
-          "reason": "64 of 67 skills listed in skills section lack any project or experience evidence.",
+          "reason": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
           "owner": "penalties",
-          "cause": "keyword_stuffing"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 136 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
+          "cause": "extreme_keyword_stuffing"
         }
       ],
       "skillResults": [
@@ -25655,26 +25794,26 @@
         ],
         "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts)."
       },
-      "parseQuality": "Medium",
+      "parseQuality": "High",
       "fixFirst": [
         {
           "title": "Align Evidence for DSA",
           "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "dsa"
         },
         {
           "title": "Align Evidence for C++",
           "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "cpp"
         },
         {
           "title": "Align Evidence for Docker",
           "reason": "Skill \"Docker\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "docker"
         }
@@ -25841,19 +25980,10 @@
             "id": "fnd_fce9bc4defbe",
             "type": "penalty",
             "confidence": "verified",
-            "title": "Keyword Stuffing Detected",
-            "explanation": "64 of 67 skills listed in skills section lack any project or experience evidence.",
+            "title": "Extreme Keyword Stuffing",
+            "explanation": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
             "linkedLedgerFactor": "formatAndParse",
             "ruleOrSkillId": "keyword_stuffing"
-          },
-          {
-            "id": "fnd_cf822e79fd38",
-            "type": "penalty",
-            "confidence": "verified",
-            "title": "Resume Abnormally Brief",
-            "explanation": "Resume has 136 words (ideal technical resumes range between 140 and 1,200 words).",
-            "linkedLedgerFactor": "formatAndParse",
-            "ruleOrSkillId": "word_count_outlier"
           },
           {
             "id": "fnd_98271e81fecf",
@@ -26517,98 +26647,70 @@
         "scoreLedger": {
           "lines": [
             {
-              "factor": "mustHaveCoverage",
-              "factorLabel": "Core Competency Coverage",
+              "factor": "requirement_coverage",
+              "factorLabel": "Requirement Coverage",
+              "earned": 14,
+              "max": 40,
+              "formula": "raw(35) * effectiveWeight(40.0%)",
+              "inputs": {
+                "count": 14
+              }
+            },
+            {
+              "factor": "evidence_quality",
+              "factorLabel": "Evidence Quality",
+              "earned": 3.3,
+              "max": 25,
+              "formula": "raw(33) * effectiveWeight(25.0%)",
+              "inputs": {
+                "count": 3.3
+              }
+            },
+            {
+              "factor": "project_readiness",
+              "factorLabel": "Project & Practical Readiness",
+              "earned": 0.5,
+              "max": 20,
+              "formula": "raw(6) * effectiveWeight(20.0%)",
+              "inputs": {
+                "count": 0.5
+              }
+            },
+            {
+              "factor": "parser_friendliness",
+              "factorLabel": "Parser-Friendliness",
               "earned": 15,
-              "max": 30,
-              "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
+              "max": 15,
+              "formula": "raw(100) * effectiveWeight(15.0%)",
               "inputs": {
                 "count": 15
               }
             },
             {
-              "factor": "evidenceDepth",
-              "factorLabel": "Depth of Evidence",
-              "earned": 6.1,
-              "max": 25,
-              "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 25",
-              "inputs": {
-                "count": 6.1
-              }
-            },
-            {
-              "factor": "impactMetrics",
-              "factorLabel": "Quantified Impact Metrics",
-              "earned": 0,
-              "max": 15,
-              "formula": "min(1.0, metricsRatio / targetRatio) * 15",
-              "inputs": {
-                "count": 0
-              }
-            },
-            {
-              "factor": "projectsAndArtifacts",
-              "factorLabel": "Projects & Engineering Artifacts",
-              "earned": 12.8,
-              "max": 15,
-              "formula": "gradedProjectDepth(projects.length) * 15",
-              "inputs": {
-                "count": 12.8
-              }
-            },
-            {
-              "factor": "senioritySignals",
-              "factorLabel": "Seniority & Level Alignment",
+              "factor": "experience_fit",
+              "factorLabel": "Experience & Seniority Fit",
               "earned": 0,
               "max": 0,
-              "formula": "tenureCalibration(candidateYears, requiredYears) * 0",
+              "formula": "Not Applicable (Target role is entry-level or has unspecified tenure expectations for fresher profiles.)",
               "inputs": {
                 "count": 0
-              }
-            },
-            {
-              "factor": "formatAndParse",
-              "factorLabel": "Format Integrity & Parsability",
-              "earned": 10,
-              "max": 10,
-              "formula": "standardSectionsRatio(present / expected) * 10",
-              "inputs": {
-                "count": 10
-              }
-            },
-            {
-              "factor": "tierFit",
-              "factorLabel": "Target Market Tier Fit",
-              "earned": 2.5,
-              "max": 5,
-              "formula": "tierCalibration(metricsRatio, mustMetRatio) * 5",
-              "inputs": {
-                "count": 2.5
               }
             }
           ],
-          "totalEarned": 46.4,
+          "totalEarned": 32.8,
           "totalBonuses": 0,
-          "totalDeductions": 14,
-          "preClampScore": 32.4,
+          "totalDeductions": 10,
+          "preClampScore": 22.8,
           "wasClamped": false,
-          "roundedScore": 32
+          "roundedScore": 23
         },
         "penalties": [
           {
             "id": "keyword_stuffing",
-            "label": "Keyword Stuffing Detected",
+            "label": "Extreme Keyword Stuffing",
             "severity": "high",
             "points": 10,
-            "reason": "64 of 67 skills listed in skills section lack any project or experience evidence.",
-            "applicableLevel": "all"
-          },
-          {
-            "id": "word_count_outlier",
-            "label": "Resume Abnormally Brief",
-            "severity": "medium",
-            "points": 4,
-            "reason": "Resume has 136 words (ideal technical resumes range between 140 and 1,200 words).",
+            "reason": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
             "applicableLevel": "all"
           }
         ],
@@ -26617,7 +26719,7 @@
             "id": "fix-dsa",
             "title": "Align Evidence for DSA",
             "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "dsa"
@@ -26626,7 +26728,7 @@
             "id": "fix-cpp",
             "title": "Align Evidence for C++",
             "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "cpp"
@@ -26635,7 +26737,7 @@
             "id": "fix-docker",
             "title": "Align Evidence for Docker",
             "reason": "Skill \"Docker\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "docker"
@@ -27089,8 +27191,8 @@
         ],
         "verdict": {
           "band": "Weak match",
-          "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 32% fit score in the Weak match band."
+          "headline": "Low Core Coverage (0/9 must-haves met)",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 23% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -27098,7 +27200,7 @@
           "levelSourceQuote": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
           "tier": "top_product",
           "domain": "Software Engineering",
-          "parseQuality": "Medium",
+          "parseQuality": "High",
           "engineVersion": "2.5.0",
           "warnings": []
         },
@@ -27171,8 +27273,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 32,
-        "oneLineVerdict": "Weak match (32%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 23,
+        "oneLineVerdict": "Weak match (23%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -27210,7 +27312,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 32
+            "score": 23
           }
         ],
         "strongestEvidence": [],
@@ -27988,12 +28090,12 @@
       },
       "trace": {
         "tool": "roaster",
-        "specVersion": "4.0.0-ats7d",
-        "engineVersion": "4.0.0",
-        "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+        "specVersion": "3.0.0",
+        "engineVersion": "5.0.0",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -28060,7 +28162,7 @@
               "inTaxonomy": true
             }
           ],
-          "jdLevel": "unknown",
+          "jdLevel": "entry",
           "resumeSectionsFound": [
             "header",
             "summary",
@@ -28075,121 +28177,211 @@
         "profileId": "fresher",
         "pillars": [
           {
-            "id": "mustHaveCoverage",
-            "label": "Must-Have Skill Coverage",
+            "id": "requirement_coverage",
+            "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "mustTotalCount": 9,
-              "mustMetCount": 0,
-              "mustPartialCount": 9,
-              "earnedCreditSum": 4.5
+              "totalRequirements": 9,
+              "demonstratedRequirements": 9,
+              "impliedRequirements": 0,
+              "req_evidenced_microservices": "skillsBlockOnly",
+              "req_credit_microservices": 0.35,
+              "req_evidenced_postgresql": "skillsBlockOnly",
+              "req_credit_postgresql": 0.35,
+              "req_evidenced_redis": "skillsBlockOnly",
+              "req_credit_redis": 0.35,
+              "req_evidenced_cpp": "skillsBlockOnly",
+              "req_credit_cpp": 0.35,
+              "req_evidenced_java": "skillsBlockOnly",
+              "req_credit_java": 0.35,
+              "req_evidenced_dsa": "skillsBlockOnly",
+              "req_credit_dsa": 0.35,
+              "req_evidenced_docker": "skillsBlockOnly",
+              "req_credit_docker": 0.35,
+              "req_evidenced_git": "skillsBlockOnly",
+              "req_credit_git": 0.35,
+              "req_evidenced_linux": "skillsBlockOnly",
+              "req_credit_linux": 0.35
             },
-            "rawScore": 50,
-            "nominalWeight": 30,
-            "effectiveWeight": 0.3,
-            "contribution": 15,
-            "subScores": [],
+            "rawScore": 35,
+            "nominalWeight": 40,
+            "effectiveWeight": 0.4,
+            "contribution": 14,
+            "subScores": [
+              {
+                "id": "sub_must_have_skills",
+                "label": "Mandatory / Must-Have Requirements",
+                "score": 35,
+                "weight": 75,
+                "contribution": 26.25
+              },
+              {
+                "id": "sub_preferred_skills",
+                "label": "Preferred / Nice-to-Have Skills",
+                "score": 35,
+                "weight": 25,
+                "contribution": 8.75
+              }
+            ],
             "flags": []
           },
           {
-            "id": "evidenceDepth",
-            "label": "Evidence & Implementation Depth",
+            "id": "evidence_quality",
+            "label": "Evidence Quality",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 0,
-              "weakCount": 9
+              "uniqueBulletCount": 3,
+              "strongVerbBullets": 1,
+              "techContextBullets": 3,
+              "businessImpactBullets": 0,
+              "experienceMetricScoreFactor": 0
             },
-            "rawScore": 24.3,
-            "nominalWeight": 20,
+            "rawScore": 33,
+            "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 6.1,
-            "subScores": [],
+            "contribution": 3.3,
+            "rawContribution": 8.25,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_action_verbs",
+                "label": "Decisive Action Verbs",
+                "score": 33,
+                "weight": 10,
+                "contribution": 3.3333333333333326
+              },
+              {
+                "id": "sub_measured_results",
+                "label": "Measured Outcomes & Metrics",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0
+              },
+              {
+                "id": "sub_tech_in_context",
+                "label": "Technology in Context",
+                "score": 100,
+                "weight": 30,
+                "contribution": 30
+              },
+              {
+                "id": "sub_outcome_impact",
+                "label": "Business & System Impact",
+                "score": 0,
+                "weight": 25,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "impactMetrics",
-            "label": "Impact & Quantified Numerical Metrics",
+            "id": "project_readiness",
+            "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "totalMetricsExtracted": 0,
-              "creditedMetricsCount": 0,
-              "excludedMetricsCount": 0,
-              "totalBullets": 3,
-              "metricsRatio": 0
+              "roleFamily": "Frontend",
+              "architectureMatches": 0,
+              "productionMatches": 0,
+              "projectCreditedMetricCount": 0,
+              "linkedArtifactsCount": 0
             },
-            "rawScore": 0,
+            "rawScore": 6,
+            "nominalWeight": 20,
+            "effectiveWeight": 0.2,
+            "contribution": 0.5,
+            "rawContribution": 1.2,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_architecture_depth",
+                "label": "Architecture & Systems Depth",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_production_rigor",
+                "label": "Production Rigor & Testing",
+                "score": 0,
+                "weight": 30,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_quantified_engineering_metrics",
+                "label": "Quantified Engineering Metrics",
+                "score": 0,
+                "weight": 20,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_practical_artifacts",
+                "label": "Linked Practical Artifacts",
+                "score": 40,
+                "weight": 15,
+                "contribution": 6,
+                "applicable": true
+              }
+            ],
+            "flags": []
+          },
+          {
+            "id": "parser_friendliness",
+            "label": "Parser-Friendliness",
+            "applicable": true,
+            "rawInputs": {
+              "sectionsDetectedCount": 6,
+              "missingStandardSectionsCount": 0,
+              "parseFlagsCount": 0,
+              "detectedWordCount": 136,
+              "hasRegionalAdvisories": false
+            },
+            "rawScore": 100,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 0,
-            "subScores": [],
-            "flags": [
-              "NO_CREDITED_METRICS_DETECTED"
-            ]
-          },
-          {
-            "id": "projectsAndOss",
-            "label": "Project Relevance & Open-Source Signals",
-            "applicable": true,
-            "rawInputs": {
-              "projectsCount": 1,
-              "experienceCount": 0
-            },
-            "rawScore": 85,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.15,
-            "contribution": 12.8,
-            "subScores": [],
+            "contribution": 15,
+            "subScores": [
+              {
+                "id": "sub_standard_section_structure",
+                "label": "Standard Section Hierarchy",
+                "score": 100,
+                "weight": 60,
+                "contribution": 60
+              },
+              {
+                "id": "sub_layout_cleanliness",
+                "label": "Layout Cleanliness & Linear Flow",
+                "score": 100,
+                "weight": 40,
+                "contribution": 40
+              },
+              {
+                "id": "sub_regional_advisories",
+                "label": "Regional Advisory Standards",
+                "score": 100,
+                "weight": 0,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "seniorityFit",
-            "label": "Seniority Alignment & Experience Fit",
+            "id": "experience_fit",
+            "label": "Experience & Seniority Fit",
             "applicable": false,
-            "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
-            "rawInputs": {
-              "candidateYears": 0,
-              "demonstratedYears": 0,
-              "requiredYears": 0,
-              "requiredMonths": 0,
-              "demonstratedMonths": 0,
-              "completedMonths": 0,
-              "seniorityScoreFactor": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
+            "notApplicableReason": "Target role is entry-level or has unspecified tenure expectations for fresher profiles.",
+            "rawInputs": {},
+            "rawScore": 0,
+            "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "formatAndParse",
-            "label": "Format, Layout & Parsing Safety",
-            "applicable": true,
-            "rawInputs": {
-              "sectionsCount": 6,
-              "bulletsCount": 3,
-              "hasInlineEducationContent": false
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 10,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "tierFit",
-            "label": "Target Company Tier Alignment",
-            "applicable": true,
-            "rawInputs": {
-              "tier": "top_product",
-              "mustMetRatio": 0
-            },
-            "rawScore": 50,
-            "nominalWeight": 5,
-            "effectiveWeight": 0.05,
-            "contribution": 2.5,
+            "rawContribution": 0,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
@@ -28197,49 +28389,45 @@
         "adjustments": [
           {
             "id": "keyword_stuffing",
-            "label": "Keyword Stuffing Detected",
+            "label": "Extreme Keyword Stuffing",
             "delta": -10,
-            "rationale": "64 of 67 skills listed in skills section lack any project or experience evidence.",
+            "rationale": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
             "owner": "penalties",
-            "cause": "keyword_stuffing"
-          },
-          {
-            "id": "word_count_outlier",
-            "label": "Resume Abnormally Brief",
-            "delta": -4,
-            "rationale": "Resume has 136 words (ideal technical resumes range between 140 and 1,200 words).",
-            "owner": "penalties",
-            "cause": "word_count_outlier"
+            "cause": "extreme_keyword_stuffing"
           }
         ],
-        "rawSubtotal": 46.4,
-        "totalBonuses": 0,
-        "totalDeductions": 14,
-        "preClampScore": 32.4,
-        "wasClamped": false,
-        "composite": 32,
-        "compositeDisplay": 32,
+        "composite": 23,
+        "compositeDisplay": 23,
         "band": {
-          "low": 28,
-          "high": 36,
-          "width": 8,
-          "label": "Moderate"
+          "low": 21,
+          "high": 25,
+          "width": 4,
+          "label": "Stable"
         },
-        "confidence": 0.72,
-        "warnings": [],
+        "confidence": 0.9,
+        "warnings": [
+          "Low mandatory coverage: 0 of 9 required skills evidenced"
+        ],
         "advisories": [
-          "Resume text is unusually brief (136 words). A full technical resume typically requires 300–800 words for comprehensive evaluation."
-        ]
+          "Word count (136) is outside the recommended 250-1200 range (advisory only; no deduction)."
+        ],
+        "rawSubtotal": 32.8,
+        "totalBonuses": 0,
+        "totalDeductions": 10,
+        "preClampScore": 22.8,
+        "wasClamped": false,
+        "borderline": false,
+        "overqualified": false
       },
       "bandDetails": {
-        "low": 28,
-        "high": 36,
-        "width": 8,
-        "label": "Moderate"
+        "low": 21,
+        "high": 25,
+        "width": 4,
+        "label": "Stable"
       },
-      "specVersion": "4.0.0-ats7d",
-      "engineVersion": "4.0.0",
-      "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+      "specVersion": "3.0.0",
+      "engineVersion": "5.0.0",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -28247,17 +28435,15 @@
   "ats_weak_backend": {
     "success": true,
     "result": {
-      "score": 28,
+      "score": 18,
       "band": "Weak match",
       "confidence": "Medium",
-      "confidenceReason": "Resume text is unusually brief (104 words). A full technical resume typically requires 300–800 words for comprehensive evaluation.",
+      "confidenceReason": "Parse quality: Medium; Word count (104) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "+ Parsed 0 experience entry(ies) and 2 project(s)",
-        "+ All expected standard resume sections detected",
-        "- Brief resume length (104 words < 200-word reliability threshold)",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Parse quality: Medium",
+        "Word count (104) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/9 must-haves met)",
       "candidateName": "AMIT KUMAR",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -30110,39 +30296,22 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 28% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 18% fit score in the Weak match band with 0/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 3.3,
-        "evidenceDepth": 1.3,
-        "impactMetrics": 0,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 3.2,
+        "evidence_quality": 1.2,
+        "project_readiness": 0.5,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "activeWeights": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 25,
-        "impactMetrics": 15,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 25,
+        "project_readiness": 20,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 104 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ],
+      "penalties": [],
       "skillResults": [
         {
           "skillId": "microservices",
@@ -30702,21 +30871,21 @@
         {
           "title": "Add Verifiable Evidence for DSA",
           "reason": "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "dsa"
         },
         {
           "title": "Add Verifiable Evidence for Docker",
           "reason": "Missing requirement: Docker. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "docker"
         },
         {
           "title": "Add Verifiable Evidence for Linux",
           "reason": "Missing requirement: Linux. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "linux"
         }
@@ -30891,15 +31060,6 @@
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Helped\")",
             "linkedLedgerFactor": "impactMetrics",
             "ruleOrSkillId": "bullet_5"
-          },
-          {
-            "id": "fnd_cf822e79fd38",
-            "type": "penalty",
-            "confidence": "verified",
-            "title": "Resume Abnormally Brief",
-            "explanation": "Resume has 104 words (ideal technical resumes range between 140 and 1,200 words).",
-            "linkedLedgerFactor": "formatAndParse",
-            "ruleOrSkillId": "word_count_outlier"
           },
           {
             "id": "fnd_98271e81fecf",
@@ -31400,99 +31560,70 @@
         "scoreLedger": {
           "lines": [
             {
-              "factor": "mustHaveCoverage",
-              "factorLabel": "Core Competency Coverage",
-              "earned": 3.3,
-              "max": 30,
-              "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
+              "factor": "requirement_coverage",
+              "factorLabel": "Requirement Coverage",
+              "earned": 3.2,
+              "max": 40,
+              "formula": "raw(8) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 3.3
+                "count": 3.2
               }
             },
             {
-              "factor": "evidenceDepth",
-              "factorLabel": "Depth of Evidence",
-              "earned": 1.3,
+              "factor": "evidence_quality",
+              "factorLabel": "Evidence Quality",
+              "earned": 1.2,
               "max": 25,
-              "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 25",
+              "formula": "raw(12) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 1.3
+                "count": 1.2
               }
             },
             {
-              "factor": "impactMetrics",
-              "factorLabel": "Quantified Impact Metrics",
-              "earned": 0,
+              "factor": "project_readiness",
+              "factorLabel": "Project & Practical Readiness",
+              "earned": 0.5,
+              "max": 20,
+              "formula": "raw(6) * effectiveWeight(20.0%)",
+              "inputs": {
+                "count": 0.5
+              }
+            },
+            {
+              "factor": "parser_friendliness",
+              "factorLabel": "Parser-Friendliness",
+              "earned": 12.8,
               "max": 15,
-              "formula": "min(1.0, metricsRatio / targetRatio) * 15",
+              "formula": "raw(85) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 0
+                "count": 12.8
               }
             },
             {
-              "factor": "projectsAndArtifacts",
-              "factorLabel": "Projects & Engineering Artifacts",
-              "earned": 15,
-              "max": 15,
-              "formula": "gradedProjectDepth(projects.length) * 15",
-              "inputs": {
-                "count": 15
-              }
-            },
-            {
-              "factor": "senioritySignals",
-              "factorLabel": "Seniority & Level Alignment",
+              "factor": "experience_fit",
+              "factorLabel": "Experience & Seniority Fit",
               "earned": 0,
               "max": 0,
-              "formula": "tenureCalibration(candidateYears, requiredYears) * 0",
+              "formula": "Not Applicable (Target role is entry-level or has unspecified tenure expectations for fresher profiles.)",
               "inputs": {
                 "count": 0
-              }
-            },
-            {
-              "factor": "formatAndParse",
-              "factorLabel": "Format Integrity & Parsability",
-              "earned": 10,
-              "max": 10,
-              "formula": "standardSectionsRatio(present / expected) * 10",
-              "inputs": {
-                "count": 10
-              }
-            },
-            {
-              "factor": "tierFit",
-              "factorLabel": "Target Market Tier Fit",
-              "earned": 2.5,
-              "max": 5,
-              "formula": "tierCalibration(metricsRatio, mustMetRatio) * 5",
-              "inputs": {
-                "count": 2.5
               }
             }
           ],
-          "totalEarned": 32.1,
+          "totalEarned": 17.7,
           "totalBonuses": 0,
-          "totalDeductions": 4,
-          "preClampScore": 28.1,
+          "totalDeductions": 0,
+          "preClampScore": 17.7,
           "wasClamped": false,
-          "roundedScore": 28
+          "roundedScore": 18
         },
-        "penalties": [
-          {
-            "id": "word_count_outlier",
-            "label": "Resume Abnormally Brief",
-            "severity": "medium",
-            "points": 4,
-            "reason": "Resume has 104 words (ideal technical resumes range between 140 and 1,200 words).",
-            "applicableLevel": "all"
-          }
-        ],
+        "penalties": [],
         "fixes": [
           {
             "id": "fix-dsa",
             "title": "Add Verifiable Evidence for DSA",
             "reason": "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "dsa"
@@ -31501,7 +31632,7 @@
             "id": "fix-docker",
             "title": "Add Verifiable Evidence for Docker",
             "reason": "Missing requirement: Docker. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "docker"
@@ -31510,7 +31641,7 @@
             "id": "fix-linux",
             "title": "Add Verifiable Evidence for Linux",
             "reason": "Missing requirement: Linux. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "linux"
@@ -32014,8 +32145,8 @@
         ],
         "verdict": {
           "band": "Weak match",
-          "headline": "High Risk ATS Profile (0/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 28% fit score in the Weak match band."
+          "headline": "Low Core Coverage (0/9 must-haves met)",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 18% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -32097,8 +32228,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 28,
-        "oneLineVerdict": "Weak match (28%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 18,
+        "oneLineVerdict": "Weak match (18%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -32136,7 +32267,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 28
+            "score": 18
           }
         ],
         "strongestEvidence": [],
@@ -32181,7 +32312,9 @@
           "projects",
           "skills"
         ],
-        "missingStandardSections": [],
+        "missingStandardSections": [
+          "experience"
+        ],
         "weakBulletsCount": 5,
         "metricsRatio": 0,
         "stuffedSkills": [
@@ -32942,12 +33075,12 @@
       },
       "trace": {
         "tool": "roaster",
-        "specVersion": "4.0.0-ats7d",
-        "engineVersion": "4.0.0",
-        "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+        "specVersion": "3.0.0",
+        "engineVersion": "5.0.0",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -33014,7 +33147,7 @@
               "inTaxonomy": true
             }
           ],
-          "jdLevel": "unknown",
+          "jdLevel": "entry",
           "resumeSectionsFound": [
             "header",
             "summary",
@@ -33028,163 +33161,250 @@
         "profileId": "fresher",
         "pillars": [
           {
-            "id": "mustHaveCoverage",
-            "label": "Must-Have Skill Coverage",
+            "id": "requirement_coverage",
+            "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "mustTotalCount": 9,
-              "mustMetCount": 0,
-              "mustPartialCount": 2,
-              "earnedCreditSum": 1
+              "totalRequirements": 9,
+              "demonstratedRequirements": 2,
+              "impliedRequirements": 0,
+              "req_evidenced_microservices": "none",
+              "req_credit_microservices": 0,
+              "req_evidenced_postgresql": "none",
+              "req_credit_postgresql": 0,
+              "req_evidenced_redis": "none",
+              "req_credit_redis": 0,
+              "req_evidenced_cpp": "skillsBlockOnly",
+              "req_credit_cpp": 0.35,
+              "req_evidenced_java": "skillsBlockOnly",
+              "req_credit_java": 0.35,
+              "req_evidenced_dsa": "none",
+              "req_credit_dsa": 0,
+              "req_evidenced_docker": "none",
+              "req_credit_docker": 0,
+              "req_evidenced_git": "none",
+              "req_credit_git": 0,
+              "req_evidenced_linux": "none",
+              "req_credit_linux": 0
             },
-            "rawScore": 11.1,
-            "nominalWeight": 30,
-            "effectiveWeight": 0.3,
-            "contribution": 3.3,
-            "subScores": [],
+            "rawScore": 8,
+            "nominalWeight": 40,
+            "effectiveWeight": 0.4,
+            "contribution": 3.2,
+            "subScores": [
+              {
+                "id": "sub_must_have_skills",
+                "label": "Mandatory / Must-Have Requirements",
+                "score": 8,
+                "weight": 75,
+                "contribution": 5.833333333333334
+              },
+              {
+                "id": "sub_preferred_skills",
+                "label": "Preferred / Nice-to-Have Skills",
+                "score": 8,
+                "weight": 25,
+                "contribution": 1.9444444444444442
+              }
+            ],
             "flags": []
           },
           {
-            "id": "evidenceDepth",
-            "label": "Evidence & Implementation Depth",
+            "id": "evidence_quality",
+            "label": "Evidence Quality",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 0,
-              "weakCount": 2
+              "uniqueBulletCount": 5,
+              "strongVerbBullets": 0,
+              "techContextBullets": 2,
+              "businessImpactBullets": 0,
+              "experienceMetricScoreFactor": 0
             },
-            "rawScore": 5.4,
-            "nominalWeight": 20,
+            "rawScore": 12,
+            "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 1.3,
-            "subScores": [],
+            "contribution": 1.2,
+            "rawContribution": 3,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_action_verbs",
+                "label": "Decisive Action Verbs",
+                "score": 0,
+                "weight": 10,
+                "contribution": 0
+              },
+              {
+                "id": "sub_measured_results",
+                "label": "Measured Outcomes & Metrics",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0
+              },
+              {
+                "id": "sub_tech_in_context",
+                "label": "Technology in Context",
+                "score": 40,
+                "weight": 30,
+                "contribution": 12
+              },
+              {
+                "id": "sub_outcome_impact",
+                "label": "Business & System Impact",
+                "score": 0,
+                "weight": 25,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "impactMetrics",
-            "label": "Impact & Quantified Numerical Metrics",
+            "id": "project_readiness",
+            "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "totalMetricsExtracted": 0,
-              "creditedMetricsCount": 0,
-              "excludedMetricsCount": 0,
-              "totalBullets": 5,
-              "metricsRatio": 0
+              "roleFamily": "Frontend",
+              "architectureMatches": 0,
+              "productionMatches": 0,
+              "projectCreditedMetricCount": 0,
+              "linkedArtifactsCount": 0
             },
-            "rawScore": 0,
+            "rawScore": 6,
+            "nominalWeight": 20,
+            "effectiveWeight": 0.2,
+            "contribution": 0.5,
+            "rawContribution": 1.2,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_architecture_depth",
+                "label": "Architecture & Systems Depth",
+                "score": 0,
+                "weight": 35,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_production_rigor",
+                "label": "Production Rigor & Testing",
+                "score": 0,
+                "weight": 30,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_quantified_engineering_metrics",
+                "label": "Quantified Engineering Metrics",
+                "score": 0,
+                "weight": 20,
+                "contribution": 0,
+                "applicable": true
+              },
+              {
+                "id": "sub_practical_artifacts",
+                "label": "Linked Practical Artifacts",
+                "score": 40,
+                "weight": 15,
+                "contribution": 6,
+                "applicable": true
+              }
+            ],
+            "flags": []
+          },
+          {
+            "id": "parser_friendliness",
+            "label": "Parser-Friendliness",
+            "applicable": true,
+            "rawInputs": {
+              "sectionsDetectedCount": 5,
+              "missingStandardSectionsCount": 1,
+              "parseFlagsCount": 0,
+              "detectedWordCount": 104,
+              "hasRegionalAdvisories": false
+            },
+            "rawScore": 85,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 0,
-            "subScores": [],
+            "contribution": 12.8,
+            "subScores": [
+              {
+                "id": "sub_standard_section_structure",
+                "label": "Standard Section Hierarchy",
+                "score": 75,
+                "weight": 60,
+                "contribution": 45
+              },
+              {
+                "id": "sub_layout_cleanliness",
+                "label": "Layout Cleanliness & Linear Flow",
+                "score": 100,
+                "weight": 40,
+                "contribution": 40
+              },
+              {
+                "id": "sub_regional_advisories",
+                "label": "Regional Advisory Standards",
+                "score": 100,
+                "weight": 0,
+                "contribution": 0
+              }
+            ],
             "flags": [
-              "NO_CREDITED_METRICS_DETECTED"
+              "Missing standard section(s): experience."
             ]
           },
           {
-            "id": "projectsAndOss",
-            "label": "Project Relevance & Open-Source Signals",
-            "applicable": true,
-            "rawInputs": {
-              "projectsCount": 2,
-              "experienceCount": 0
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.15,
-            "contribution": 15,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "seniorityFit",
-            "label": "Seniority Alignment & Experience Fit",
+            "id": "experience_fit",
+            "label": "Experience & Seniority Fit",
             "applicable": false,
-            "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
-            "rawInputs": {
-              "candidateYears": 0,
-              "demonstratedYears": 0,
-              "requiredYears": 0,
-              "requiredMonths": 0,
-              "demonstratedMonths": 0,
-              "completedMonths": 0,
-              "seniorityScoreFactor": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
+            "notApplicableReason": "Target role is entry-level or has unspecified tenure expectations for fresher profiles.",
+            "rawInputs": {},
+            "rawScore": 0,
+            "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "formatAndParse",
-            "label": "Format, Layout & Parsing Safety",
-            "applicable": true,
-            "rawInputs": {
-              "sectionsCount": 5,
-              "bulletsCount": 5,
-              "hasInlineEducationContent": false
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 10,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "tierFit",
-            "label": "Target Company Tier Alignment",
-            "applicable": true,
-            "rawInputs": {
-              "tier": "top_product",
-              "mustMetRatio": 0
-            },
-            "rawScore": 50,
-            "nominalWeight": 5,
-            "effectiveWeight": 0.05,
-            "contribution": 2.5,
+            "rawContribution": 0,
+            "relevanceFactor": 0.4,
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
-        "adjustments": [
-          {
-            "id": "word_count_outlier",
-            "label": "Resume Abnormally Brief",
-            "delta": -4,
-            "rationale": "Resume has 104 words (ideal technical resumes range between 140 and 1,200 words).",
-            "owner": "penalties",
-            "cause": "word_count_outlier"
-          }
-        ],
-        "rawSubtotal": 32.1,
-        "totalBonuses": 0,
-        "totalDeductions": 4,
-        "preClampScore": 28.1,
-        "wasClamped": false,
-        "composite": 28,
-        "compositeDisplay": 28,
+        "adjustments": [],
+        "composite": 18,
+        "compositeDisplay": 18,
         "band": {
-          "low": 24,
-          "high": 32,
+          "low": 14,
+          "high": 22,
           "width": 8,
           "label": "Moderate"
         },
         "confidence": 0.72,
-        "warnings": [],
+        "warnings": [
+          "Low mandatory coverage: 0 of 9 required skills evidenced"
+        ],
         "advisories": [
-          "Resume text is unusually brief (104 words). A full technical resume typically requires 300–800 words for comprehensive evaluation."
-        ]
+          "Word count (104) is outside the recommended 250-1200 range (advisory only; no deduction)."
+        ],
+        "rawSubtotal": 17.7,
+        "totalBonuses": 0,
+        "totalDeductions": 0,
+        "preClampScore": 17.7,
+        "wasClamped": false,
+        "borderline": false,
+        "overqualified": false
       },
       "bandDetails": {
-        "low": 24,
-        "high": 32,
+        "low": 14,
+        "high": 22,
         "width": 8,
         "label": "Moderate"
       },
-      "specVersion": "4.0.0-ats7d",
-      "engineVersion": "4.0.0",
-      "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+      "specVersion": "3.0.0",
+      "engineVersion": "5.0.0",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -33192,17 +33412,14 @@
   "ats_strong_backend": {
     "success": true,
     "result": {
-      "score": 63,
-      "band": "Needs work",
-      "confidence": "Medium",
-      "confidenceReason": "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence.",
+      "score": 44,
+      "band": "Weak match",
+      "confidence": "High",
+      "confidenceReason": "Word count (237) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "+ Parsed 1 experience entry(ies) and 2 project(s)",
-        "+ All expected standard resume sections detected",
-        "+ Sufficient resume length (237 words)",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Word count (237) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "High Risk ATS Profile (1/9 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (1/9 must-haves met)",
       "candidateName": "SNEHA PATEL",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -37617,28 +37834,20 @@
           "confidence": 0.5
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 44% fit score in the Weak match band with 1/9 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 8.2,
-        "impactMetrics": 12.1,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 15.2,
+        "evidence_quality": 9.3,
+        "project_readiness": 4.2,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "activeWeights": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 25,
-        "impactMetrics": 15,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 25,
+        "project_readiness": 20,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "penalties": [],
       "skillResults": [
@@ -38548,21 +38757,21 @@
         {
           "title": "Add Verifiable Evidence for Microservices Architecture",
           "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "microservices"
         },
         {
           "title": "Align Evidence for DSA",
           "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "dsa"
         },
         {
           "title": "Align Evidence for C++",
           "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 3,
+          "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "cpp"
         }
@@ -39392,82 +39601,62 @@
         "scoreLedger": {
           "lines": [
             {
-              "factor": "mustHaveCoverage",
-              "factorLabel": "Core Competency Coverage",
-              "earned": 15,
-              "max": 30,
-              "formula": "sum(verifiedMustWeight * 1.0 + weakMustWeight * 0.5) / totalMustWeight * 30",
+              "factor": "requirement_coverage",
+              "factorLabel": "Requirement Coverage",
+              "earned": 15.2,
+              "max": 40,
+              "formula": "raw(38) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 15
+                "count": 15.2
               }
             },
             {
-              "factor": "evidenceDepth",
-              "factorLabel": "Depth of Evidence",
-              "earned": 8.2,
+              "factor": "evidence_quality",
+              "factorLabel": "Evidence Quality",
+              "earned": 9.3,
               "max": 25,
-              "formula": "min(1.0, (verified * 1.0 + weak * 0.25 + tiers * 0.1) / target) * 25",
+              "formula": "raw(70) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 8.2
+                "count": 9.3
               }
             },
             {
-              "factor": "impactMetrics",
-              "factorLabel": "Quantified Impact Metrics",
-              "earned": 12.1,
-              "max": 15,
-              "formula": "min(1.0, metricsRatio / targetRatio) * 15",
+              "factor": "project_readiness",
+              "factorLabel": "Project & Practical Readiness",
+              "earned": 4.2,
+              "max": 20,
+              "formula": "raw(39) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 12.1
+                "count": 4.2
               }
             },
             {
-              "factor": "projectsAndArtifacts",
-              "factorLabel": "Projects & Engineering Artifacts",
+              "factor": "parser_friendliness",
+              "factorLabel": "Parser-Friendliness",
               "earned": 15,
               "max": 15,
-              "formula": "gradedProjectDepth(projects.length) * 15",
+              "formula": "raw(100) * effectiveWeight(15.0%)",
               "inputs": {
                 "count": 15
               }
             },
             {
-              "factor": "senioritySignals",
-              "factorLabel": "Seniority & Level Alignment",
+              "factor": "experience_fit",
+              "factorLabel": "Experience & Seniority Fit",
               "earned": 0,
               "max": 0,
-              "formula": "tenureCalibration(candidateYears, requiredYears) * 0",
+              "formula": "Not Applicable (Target role is entry-level or has unspecified tenure expectations for fresher profiles.)",
               "inputs": {
                 "count": 0
               }
-            },
-            {
-              "factor": "formatAndParse",
-              "factorLabel": "Format Integrity & Parsability",
-              "earned": 10,
-              "max": 10,
-              "formula": "standardSectionsRatio(present / expected) * 10",
-              "inputs": {
-                "count": 10
-              }
-            },
-            {
-              "factor": "tierFit",
-              "factorLabel": "Target Market Tier Fit",
-              "earned": 2.5,
-              "max": 5,
-              "formula": "tierCalibration(metricsRatio, mustMetRatio) * 5",
-              "inputs": {
-                "count": 2.5
-              }
             }
           ],
-          "totalEarned": 62.8,
+          "totalEarned": 43.7,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 62.8,
+          "preClampScore": 43.7,
           "wasClamped": false,
-          "roundedScore": 63
+          "roundedScore": 44
         },
         "penalties": [],
         "fixes": [
@@ -39475,7 +39664,7 @@
             "id": "fix-microservices",
             "title": "Add Verifiable Evidence for Microservices Architecture",
             "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-            "gain": 3,
+            "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "microservices"
@@ -39484,7 +39673,7 @@
             "id": "fix-dsa",
             "title": "Align Evidence for DSA",
             "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "dsa"
@@ -39493,7 +39682,7 @@
             "id": "fix-cpp",
             "title": "Align Evidence for C++",
             "reason": "Skill \"C++\" is mentioned but lacks depth or metric evidence.",
-            "gain": 3,
+            "gain": 1,
             "effort": "wording_fix",
             "type": "missing_must_have",
             "targetSkillId": "cpp"
@@ -39946,9 +40135,9 @@
           }
         ],
         "verdict": {
-          "band": "Needs work",
-          "headline": "High Risk ATS Profile (1/9 must-haves met) · Missing core job requirements",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 63% fit score in the Needs work band."
+          "band": "Weak match",
+          "headline": "Low Core Coverage (1/9 must-haves met)",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 44% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -40015,8 +40204,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 63,
-        "oneLineVerdict": "Needs work (63%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 44,
+        "oneLineVerdict": "Weak match (44%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (1/9 must-haves met); significant skill and experience gaps remain.",
         "strengths": [
           {
             "title": "Demonstrated Redis",
@@ -40067,7 +40256,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 63
+            "score": 44
           }
         ],
         "strongestEvidence": [
@@ -40083,8 +40272,7 @@
           "Microservices Architecture"
         ],
         "bestFitCompanyGroups": [
-          "Tier B (Tech Enterprises)",
-          "Tier C (Consultancies)"
+          "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
@@ -40750,12 +40938,12 @@
       },
       "trace": {
         "tool": "roaster",
-        "specVersion": "4.0.0-ats7d",
-        "engineVersion": "4.0.0",
-        "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+        "specVersion": "3.0.0",
+        "engineVersion": "5.0.0",
+        "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -40822,7 +41010,7 @@
               "inTaxonomy": true
             }
           ],
-          "jdLevel": "unknown",
+          "jdLevel": "entry",
           "resumeSectionsFound": [
             "header",
             "education",
@@ -40836,152 +41024,249 @@
         "profileId": "fresher",
         "pillars": [
           {
-            "id": "mustHaveCoverage",
-            "label": "Must-Have Skill Coverage",
+            "id": "requirement_coverage",
+            "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "mustTotalCount": 9,
-              "mustMetCount": 1,
-              "mustPartialCount": 7,
-              "earnedCreditSum": 4.5
+              "totalRequirements": 9,
+              "demonstratedRequirements": 8,
+              "impliedRequirements": 0,
+              "req_evidenced_microservices": "none",
+              "req_credit_microservices": 0,
+              "req_evidenced_postgresql": "skillsBlockOnly",
+              "req_credit_postgresql": 0.35,
+              "req_evidenced_redis": "experience",
+              "req_credit_redis": 1,
+              "req_evidenced_cpp": "skillsBlockOnly",
+              "req_credit_cpp": 0.35,
+              "req_evidenced_java": "skillsBlockOnly",
+              "req_credit_java": 0.35,
+              "req_evidenced_dsa": "skillsBlockOnly",
+              "req_credit_dsa": 0.35,
+              "req_evidenced_docker": "skillsBlockOnly",
+              "req_credit_docker": 0.35,
+              "req_evidenced_git": "skillsBlockOnly",
+              "req_credit_git": 0.35,
+              "req_evidenced_linux": "skillsBlockOnly",
+              "req_credit_linux": 0.35
             },
-            "rawScore": 50,
-            "nominalWeight": 30,
-            "effectiveWeight": 0.3,
-            "contribution": 15,
-            "subScores": [],
+            "rawScore": 38,
+            "nominalWeight": 40,
+            "effectiveWeight": 0.4,
+            "contribution": 15.2,
+            "subScores": [
+              {
+                "id": "sub_must_have_skills",
+                "label": "Mandatory / Must-Have Requirements",
+                "score": 38,
+                "weight": 75,
+                "contribution": 28.75
+              },
+              {
+                "id": "sub_preferred_skills",
+                "label": "Preferred / Nice-to-Have Skills",
+                "score": 38,
+                "weight": 25,
+                "contribution": 9.583333333333334
+              }
+            ],
             "flags": []
           },
           {
-            "id": "evidenceDepth",
-            "label": "Evidence & Implementation Depth",
+            "id": "evidence_quality",
+            "label": "Evidence Quality",
             "applicable": true,
             "rawInputs": {
-              "verifiedCount": 1,
-              "weakCount": 7
+              "uniqueBulletCount": 8,
+              "strongVerbBullets": 8,
+              "techContextBullets": 8,
+              "businessImpactBullets": 4,
+              "experienceMetricScoreFactor": 0.513
             },
-            "rawScore": 32.7,
-            "nominalWeight": 20,
+            "rawScore": 70,
+            "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 8.2,
-            "subScores": [],
+            "contribution": 9.3,
+            "rawContribution": 17.5,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_action_verbs",
+                "label": "Decisive Action Verbs",
+                "score": 100,
+                "weight": 10,
+                "contribution": 10
+              },
+              {
+                "id": "sub_measured_results",
+                "label": "Measured Outcomes & Metrics",
+                "score": 51,
+                "weight": 35,
+                "contribution": 17.966666666666665
+              },
+              {
+                "id": "sub_tech_in_context",
+                "label": "Technology in Context",
+                "score": 100,
+                "weight": 30,
+                "contribution": 30
+              },
+              {
+                "id": "sub_outcome_impact",
+                "label": "Business & System Impact",
+                "score": 50,
+                "weight": 25,
+                "contribution": 12.5
+              }
+            ],
             "flags": []
           },
           {
-            "id": "impactMetrics",
-            "label": "Impact & Quantified Numerical Metrics",
+            "id": "project_readiness",
+            "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "totalMetricsExtracted": 4,
-              "creditedMetricsCount": 4,
-              "excludedMetricsCount": 0,
-              "totalBullets": 8,
-              "metricsRatio": 0.5
+              "roleFamily": "Frontend",
+              "architectureMatches": 1,
+              "productionMatches": 1,
+              "projectCreditedMetricCount": 1,
+              "linkedArtifactsCount": 1
             },
-            "rawScore": 80.9,
+            "rawScore": 39,
+            "nominalWeight": 20,
+            "effectiveWeight": 0.2,
+            "contribution": 4.2,
+            "rawContribution": 7.8,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
+            "subScores": [
+              {
+                "id": "sub_architecture_depth",
+                "label": "Architecture & Systems Depth",
+                "score": 33,
+                "weight": 35,
+                "contribution": 11.666666666666664,
+                "applicable": true
+              },
+              {
+                "id": "sub_production_rigor",
+                "label": "Production Rigor & Testing",
+                "score": 33,
+                "weight": 30,
+                "contribution": 9.999999999999998,
+                "applicable": true
+              },
+              {
+                "id": "sub_quantified_engineering_metrics",
+                "label": "Quantified Engineering Metrics",
+                "score": 9,
+                "weight": 20,
+                "contribution": 1.866666666666667,
+                "applicable": true
+              },
+              {
+                "id": "sub_practical_artifacts",
+                "label": "Linked Practical Artifacts",
+                "score": 100,
+                "weight": 15,
+                "contribution": 15,
+                "applicable": true
+              }
+            ],
+            "flags": []
+          },
+          {
+            "id": "parser_friendliness",
+            "label": "Parser-Friendliness",
+            "applicable": true,
+            "rawInputs": {
+              "sectionsDetectedCount": 5,
+              "missingStandardSectionsCount": 0,
+              "parseFlagsCount": 0,
+              "detectedWordCount": 237,
+              "hasRegionalAdvisories": false
+            },
+            "rawScore": 100,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 12.1,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "projectsAndOss",
-            "label": "Project Relevance & Open-Source Signals",
-            "applicable": true,
-            "rawInputs": {
-              "projectsCount": 2,
-              "experienceCount": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.15,
             "contribution": 15,
-            "subScores": [],
+            "subScores": [
+              {
+                "id": "sub_standard_section_structure",
+                "label": "Standard Section Hierarchy",
+                "score": 100,
+                "weight": 60,
+                "contribution": 60
+              },
+              {
+                "id": "sub_layout_cleanliness",
+                "label": "Layout Cleanliness & Linear Flow",
+                "score": 100,
+                "weight": 40,
+                "contribution": 40
+              },
+              {
+                "id": "sub_regional_advisories",
+                "label": "Regional Advisory Standards",
+                "score": 100,
+                "weight": 0,
+                "contribution": 0
+              }
+            ],
             "flags": []
           },
           {
-            "id": "seniorityFit",
-            "label": "Seniority Alignment & Experience Fit",
+            "id": "experience_fit",
+            "label": "Experience & Seniority Fit",
             "applicable": false,
-            "notApplicableReason": "Entry-level / 0 YOE requirement; seniority weight redistributed to evidenceDepth and projectsAndOss.",
-            "rawInputs": {
-              "candidateYears": 0,
-              "demonstratedYears": 0,
-              "requiredYears": 0,
-              "requiredMonths": 0,
-              "demonstratedMonths": 0,
-              "completedMonths": 0,
-              "seniorityScoreFactor": 1
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
+            "notApplicableReason": "Target role is entry-level or has unspecified tenure expectations for fresher profiles.",
+            "rawInputs": {},
+            "rawScore": 0,
+            "nominalWeight": 0,
             "effectiveWeight": 0,
             "contribution": 0,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "formatAndParse",
-            "label": "Format, Layout & Parsing Safety",
-            "applicable": true,
-            "rawInputs": {
-              "sectionsCount": 5,
-              "bulletsCount": 8,
-              "hasInlineEducationContent": false
-            },
-            "rawScore": 100,
-            "nominalWeight": 10,
-            "effectiveWeight": 0.1,
-            "contribution": 10,
-            "subScores": [],
-            "flags": []
-          },
-          {
-            "id": "tierFit",
-            "label": "Target Company Tier Alignment",
-            "applicable": true,
-            "rawInputs": {
-              "tier": "top_product",
-              "mustMetRatio": 0.11
-            },
-            "rawScore": 50,
-            "nominalWeight": 5,
-            "effectiveWeight": 0.05,
-            "contribution": 2.5,
+            "rawContribution": 0,
+            "relevanceFactor": 0.533,
+            "relevanceReason": "scaled by domain relevance 0.53: 1 of 9 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "rawSubtotal": 62.8,
+        "composite": 44,
+        "compositeDisplay": 44,
+        "band": {
+          "low": 42,
+          "high": 46,
+          "width": 4,
+          "label": "Stable"
+        },
+        "confidence": 0.9,
+        "warnings": [
+          "Low mandatory coverage: 1 of 9 required skills evidenced"
+        ],
+        "advisories": [
+          "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction).",
+          "Borderline score range [42, 46] crosses a verdict band boundary."
+        ],
+        "rawSubtotal": 43.7,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 62.8,
+        "preClampScore": 43.7,
         "wasClamped": false,
-        "composite": 63,
-        "compositeDisplay": 63,
-        "band": {
-          "low": 61,
-          "high": 65,
-          "width": 4,
-          "label": "Moderate"
-        },
-        "confidence": 0.72,
-        "warnings": [],
-        "advisories": [
-          "Matched competencies rely primarily on generic assertions or skills-list mentions rather than specific implementation evidence."
-        ]
+        "borderline": true,
+        "overqualified": false
       },
       "bandDetails": {
-        "low": 61,
-        "high": 65,
+        "low": 42,
+        "high": 46,
         "width": 4,
-        "label": "Moderate"
+        "label": "Stable"
       },
-      "specVersion": "4.0.0-ats7d",
-      "engineVersion": "4.0.0",
-      "specFingerprint": "a5ef0b35c6006cad0c6118f98f25869af1982a2a2ffab0c64998660b4674ed08",
+      "specVersion": "3.0.0",
+      "engineVersion": "5.0.0",
+      "specFingerprint": "d8316b69fdd8896550718cd3a6a2cae1a98618ffe3fdfecbd4db850d4fc01b5f",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",

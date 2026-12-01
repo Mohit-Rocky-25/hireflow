@@ -93,13 +93,7 @@ describe('ATS Engine Stage 0 Bug Reproduction Suite', () => {
   test('B8: Factor scores sum to ~43.6 but displayed total is 37, unexplained', () => {
     const res = runAtsEngine(fresherResume, microsoftSweJd).result;
     const factorSum = Math.round(
-      res.subscores.mustHaveCoverage +
-      res.subscores.evidenceDepth +
-      res.subscores.impactMetrics +
-      res.subscores.projectsAndOss +
-      res.subscores.seniorityFit +
-      res.subscores.formatAndParse +
-      res.subscores.tierFit
+      Object.values(res.subscores).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
     );
 
     expect(factorSum).toBe(res.score);

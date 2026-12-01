@@ -9,21 +9,15 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 63,
+      "score": 47,
       "band": "Needs work",
-      "headline": "High Risk ATS Profile (2/7 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (2/7 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 11,
-        "impactMetrics": 9.8,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 13.2,
+        "evidence_quality": 9.3,
+        "project_readiness": 11.9,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "penalties": []
     },
@@ -73,21 +67,15 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 77,
+      "score": 68,
       "band": "Competitive",
-      "headline": "Moderate Alignment (6/11 must-haves met) · Key requirements missing",
+      "headline": "Partial Core Match (6/11 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 19.1,
-        "evidenceDepth": 17.7,
-        "impactMetrics": 13.3,
-        "projectsAndOss": 14.2,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 23.6,
+        "evidence_quality": 17.8,
+        "project_readiness": 11.4,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
       "penalties": []
     },
@@ -137,40 +125,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 67,
+      "score": 66,
       "band": "Competitive",
-      "headline": "High Risk ATS Profile (3/8 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (3/8 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 18.8,
-        "evidenceDepth": 11.5,
-        "impactMetrics": 14.2,
-        "projectsAndOss": 10,
-        "seniorityFit": 10,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 19.3,
+        "evidence_quality": 18.3,
+        "project_readiness": 6,
+        "parser_friendliness": 10,
+        "experience_fit": 12.8
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Keyword Stuffing Detected",
-          "points": -6,
-          "reason": "16 of 20 skills listed in skills section lack any project or experience evidence.",
-          "owner": "penalties",
-          "cause": "keyword_stuffing"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 204 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 47,
@@ -218,40 +183,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 62,
-      "band": "Needs work",
-      "headline": "Moderate Alignment (5/10 must-haves met) · Key requirements missing",
+      "score": 77,
+      "band": "Competitive",
+      "headline": "Partial Core Match (5/10 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 19.5,
-        "evidenceDepth": 13.7,
-        "impactMetrics": 7.9,
-        "projectsAndOss": 9,
-        "seniorityFit": 10,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 21.3,
+        "evidence_quality": 19.5,
+        "project_readiness": 12.8,
+        "parser_friendliness": 8.5,
+        "experience_fit": 15
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Keyword Stuffing Detected",
-          "points": -7,
-          "reason": "17 of 21 skills listed in skills section lack any project or experience evidence.",
-          "owner": "penalties",
-          "cause": "keyword_stuffing"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 204 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 44,
@@ -299,21 +241,15 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 77,
-      "band": "Competitive",
-      "headline": "Moderate Alignment (3/5 must-haves met) · Key requirements missing",
+      "score": 63,
+      "band": "Needs work",
+      "headline": "Partial Core Match (3/5 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 24,
-        "evidenceDepth": 19.7,
-        "impactMetrics": 4.7,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 22,
+        "evidence_quality": 11,
+        "project_readiness": 17,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "penalties": []
     },
@@ -363,40 +299,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 54,
-      "band": "Needs work",
-      "headline": "High Risk ATS Profile (3/9 must-haves met) · Missing core job requirements",
+      "score": 65,
+      "band": "Competitive",
+      "headline": "Low Core Coverage (4/9 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 18.3,
-        "evidenceDepth": 13.4,
-        "impactMetrics": 12.3,
-        "projectsAndOss": 7.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 22.8,
+        "evidence_quality": 19.1,
+        "project_readiness": 10.3,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "keyword_stuffing",
-          "label": "Keyword Stuffing Detected",
-          "points": -6,
-          "reason": "15 of 20 skills listed in skills section lack any project or experience evidence.",
-          "owner": "penalties",
-          "cause": "keyword_stuffing"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 145 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 35,
@@ -444,21 +357,15 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 52,
-      "band": "Needs work",
-      "headline": "High Risk ATS Profile (1/4 must-haves met) · Missing core job requirements",
+      "score": 39,
+      "band": "Weak match",
+      "headline": "Low Core Coverage (1/4 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 9.8,
-        "impactMetrics": 0,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 15.2,
+        "evidence_quality": 6.8,
+        "project_readiness": 3.8,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "penalties": []
     },
@@ -508,32 +415,17 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 56,
+      "score": 54,
       "band": "Needs work",
-      "headline": "No Mandatory Requirements Extracted (0/0) · Add a full JD or confirm requirements",
+      "headline": "54% ATS Fit (Needs work)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 0,
-        "impactMetrics": 1.6,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 22.4,
+        "evidence_quality": 11.5,
+        "project_readiness": 7.6,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 117 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 41,
@@ -581,32 +473,17 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 47,
-      "band": "Needs work",
-      "headline": "No Mandatory Requirements Extracted (0/0) · Add a full JD or confirm requirements",
+      "score": 36,
+      "band": "Weak match",
+      "headline": "36% ATS Fit (Weak match)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 0,
-        "impactMetrics": 0,
-        "projectsAndOss": 7.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 14.8,
+        "evidence_quality": 10.9,
+        "project_readiness": 0,
+        "parser_friendliness": 10,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 95 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 41,
@@ -654,38 +531,24 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 29,
+      "score": 17,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/8 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/8 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 11.3,
-        "evidenceDepth": 4.5,
-        "impactMetrics": 0,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 10.4,
+        "evidence_quality": 2.8,
+        "project_readiness": 0.5,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "penalties": [
         {
           "id": "keyword_stuffing",
-          "label": "Keyword Stuffing Detected",
+          "label": "Extreme Keyword Stuffing",
           "points": -10,
-          "reason": "32 of 32 skills listed in skills section lack any project or experience evidence.",
+          "reason": "32 of 32 listed skills lack supporting bullet evidence (0 evidenced).",
           "owner": "penalties",
-          "cause": "keyword_stuffing"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 129 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
+          "cause": "extreme_keyword_stuffing"
         }
       ]
     },
@@ -735,40 +598,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 34,
+      "score": 32,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/7 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/7 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 6,
-        "impactMetrics": 0,
-        "projectsAndOss": 7.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 14,
+        "evidence_quality": 3.3,
+        "project_readiness": 0,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "missing_projects",
-          "label": "Missing Dedicated PROJECTS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for projects.",
-          "owner": "penalties",
-          "cause": "missing_projects_section"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 97 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 31,
@@ -816,32 +656,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 24,
+      "score": 22,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/5 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/5 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 6,
-        "evidenceDepth": 2.3,
-        "impactMetrics": 0,
-        "projectsAndOss": 7.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 5.6,
+        "evidence_quality": 3.5,
+        "project_readiness": 0,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 89 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 25,
@@ -889,32 +714,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 73,
-      "band": "Competitive",
-      "headline": "Strong Core Match (3/4 must-haves met) · Minor evidence gaps detected",
+      "score": 54,
+      "band": "Needs work",
+      "headline": "Strong Core Match (3/4 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 26.3,
-        "evidenceDepth": 22.4,
-        "impactMetrics": 0,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 21.6,
+        "evidence_quality": 12,
+        "project_readiness": 7.6,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 134 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 32,
@@ -962,32 +772,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 47,
-      "band": "Needs work",
-      "headline": "High Risk ATS Profile (0/1 must-haves met) · Missing core job requirements",
+      "score": 34,
+      "band": "Weak match",
+      "headline": "Low Core Coverage (0/1 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 4.1,
-        "impactMetrics": 3.9,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 14,
+        "evidence_quality": 6,
+        "project_readiness": 0.8,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 104 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 32,
@@ -1035,32 +830,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 76,
+      "score": 71,
       "band": "Competitive",
-      "headline": "Meets 100% of Must-Have Requirements (3/3) · Verified ATS Compatibility",
+      "headline": "Strong Core Match (3/3 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 25,
-        "impactMetrics": 1.4,
-        "projectsAndOss": 10.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 11,
+        "project_readiness": 5,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 97 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 32,
@@ -1108,56 +888,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 9,
+      "score": 0,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/5 must-haves met) · Missing core job requirements",
+      "headline": "0% ATS Fit — No evidenced skills or bullets detected",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 5.9,
-        "impactMetrics": 0,
-        "projectsAndOss": 0,
-        "seniorityFit": 0,
-        "formatAndParse": 1,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 0.5
+        "requirement_coverage": 0,
+        "evidence_quality": 0,
+        "project_readiness": 0,
+        "parser_friendliness": 5,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "no_contact_info",
-          "label": "Missing Phone Contact Channel",
-          "points": -5,
-          "reason": "Resume is missing direct recruiter contact channels (email or phone).",
-          "owner": "penalties",
-          "cause": "missing_contact_channels"
-        },
-        {
-          "id": "missing_skills",
-          "label": "Missing Dedicated SKILLS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for skills.",
-          "owner": "penalties",
-          "cause": "missing_skills_section"
-        },
-        {
-          "id": "missing_projects",
-          "label": "Missing Dedicated PROJECTS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for projects.",
-          "owner": "penalties",
-          "cause": "missing_projects_section"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 76 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 18,
@@ -1205,48 +946,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 10,
+      "score": 0,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/5 must-haves met) · Missing core job requirements",
+      "headline": "0% ATS Fit — No evidenced skills or bullets detected",
       "subscores": {
-        "mustHaveCoverage": 12,
-        "evidenceDepth": 3.8,
-        "impactMetrics": 0,
-        "projectsAndOss": 0,
-        "seniorityFit": 1,
-        "formatAndParse": 1,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 1,
-        "educationAndCerts": 4,
-        "parseHealth": 0.5
+        "requirement_coverage": 0,
+        "evidence_quality": 0,
+        "project_readiness": 0,
+        "parser_friendliness": 3.3,
+        "experience_fit": 0.8
       },
-      "penalties": [
-        {
-          "id": "missing_skills",
-          "label": "Missing Dedicated SKILLS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for skills.",
-          "owner": "penalties",
-          "cause": "missing_skills_section"
-        },
-        {
-          "id": "missing_projects",
-          "label": "Missing Dedicated PROJECTS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for projects.",
-          "owner": "penalties",
-          "cause": "missing_projects_section"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 95 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 35,
@@ -1294,32 +1004,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 37,
+      "score": 20,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/4 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/4 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 11.3,
-        "evidenceDepth": 4.5,
-        "impactMetrics": 0,
-        "projectsAndOss": 12.8,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 3.6,
+        "evidence_quality": 3.3,
+        "project_readiness": 0.5,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 81 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 26,
@@ -1367,48 +1062,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 39,
+      "score": 44,
       "band": "Weak match",
-      "headline": "Moderate Alignment (2/4 must-haves met) · Key requirements missing",
+      "headline": "Partial Core Match (2/4 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 13.9,
-        "impactMetrics": 0,
-        "projectsAndOss": 7.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 20,
+        "evidence_quality": 5,
+        "project_readiness": 6,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "missing_skills",
-          "label": "Missing Dedicated SKILLS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for skills.",
-          "owner": "penalties",
-          "cause": "missing_skills_section"
-        },
-        {
-          "id": "missing_projects",
-          "label": "Missing Dedicated PROJECTS Section",
-          "points": -3,
-          "reason": "ATS parser expects a dedicated header for projects.",
-          "owner": "penalties",
-          "cause": "missing_projects_section"
-        },
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 88 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 26,
@@ -1456,30 +1120,24 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 79,
+      "score": 73,
       "band": "Competitive",
-      "headline": "Meets 100% of Must-Have Requirements (2/2) · Verified ATS Compatibility",
+      "headline": "Strong Core Match (2/2 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 19.7,
-        "impactMetrics": 1.2,
-        "projectsAndOss": 9,
-        "seniorityFit": 10,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 35,
+        "evidence_quality": 11.8,
+        "project_readiness": 12.8,
+        "parser_friendliness": 8.5,
+        "experience_fit": 15
       },
       "penalties": [
         {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 193 words (ideal technical resumes range between 250 and 1,200 words).",
+          "id": "keyword_stuffing",
+          "label": "Extreme Keyword Stuffing",
+          "points": -10,
+          "reason": "15 of 20 listed skills lack supporting bullet evidence (5 evidenced).",
           "owner": "penalties",
-          "cause": "word_count_outlier"
+          "cause": "extreme_keyword_stuffing"
         }
       ]
     },
@@ -1531,30 +1189,15 @@
       "success": true,
       "score": 57,
       "band": "Needs work",
-      "headline": "High Risk ATS Profile (3/11 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (3/11 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 16.4,
-        "evidenceDepth": 9.4,
-        "impactMetrics": 3.3,
-        "projectsAndOss": 9,
-        "seniorityFit": 10,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 16.1,
+        "evidence_quality": 10.9,
+        "project_readiness": 10.9,
+        "parser_friendliness": 8.5,
+        "experience_fit": 10.9
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 191 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 38,
@@ -1602,32 +1245,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 81,
-      "band": "Strong",
-      "headline": "Meets 100% of Must-Have Requirements (1/1) · Verified ATS Compatibility",
+      "score": 70,
+      "band": "Competitive",
+      "headline": "Strong Core Match (1/1 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 14.7,
-        "impactMetrics": 15,
-        "projectsAndOss": 9,
-        "seniorityFit": 1,
-        "formatAndParse": 10,
-        "tierFit": 5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 1,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 35,
+        "evidence_quality": 21.5,
+        "project_readiness": 2.3,
+        "parser_friendliness": 10,
+        "experience_fit": 1.5
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 182 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 35,
@@ -1675,32 +1303,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 20,
+      "score": 13,
       "band": "Weak match",
-      "headline": "High Risk ATS Profile (0/3 must-haves met) · Missing core job requirements",
+      "headline": "Low Core Coverage (0/3 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 0,
-        "evidenceDepth": 0,
-        "impactMetrics": 0,
-        "projectsAndOss": 10,
-        "seniorityFit": 1,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 1,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 0,
+        "evidence_quality": 3.8,
+        "project_readiness": 0.4,
+        "parser_friendliness": 8.5,
+        "experience_fit": 0.6
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 87 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 26,
@@ -1748,32 +1361,17 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 76,
+      "score": 75,
       "band": "Competitive",
-      "headline": "Meets 100% of Must-Have Requirements (1/1) · Verified ATS Compatibility",
+      "headline": "Strong Core Match (1/1 must-haves met)",
       "subscores": {
-        "mustHaveCoverage": 30,
-        "evidenceDepth": 18.3,
-        "impactMetrics": 4.7,
-        "projectsAndOss": 13.5,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 10,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 40,
+        "evidence_quality": 15.3,
+        "project_readiness": 6.4,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 102 words (ideal technical resumes range between 250 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     },
     "talentLens": {
       "simulatedScore": 36,

@@ -131,7 +131,7 @@ describe('My Space UI Components', () => {
 
       // Verify ATS subsection
       expect(html).toContain('ATS Resume Roaster Scans');
-      expect(html).toContain('Deterministic 7-dimension keyword coverage');
+      expect(html).toContain('Deterministic 5-pillar keyword coverage');
       expect(html).toContain('+ New ATS Roast');
 
       // Verify TalentLens subsection

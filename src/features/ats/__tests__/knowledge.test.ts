@@ -111,19 +111,11 @@ describe('Stage 2 — Static Knowledge Base Validation', () => {
     expect(tiers.service_mnc.minMetricBulletRatio).toBe(0.35);
   });
 
-  it('scoring-config.json weights sum to 100 with penalties and bands defined', () => {
+  it('scoring-config.json has penalties, wordCountLimits, and bands defined (weights moved to canonicalSpec)', () => {
     const data = JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, 'scoring-config.json'), 'utf-8'));
-    const weights = data.weights;
-    const sum = Object.values(weights).reduce((a: any, b: any) => a + b, 0);
-    expect(sum).toBe(100);
-
-    expect(weights.mustHaveCoverage).toBe(30);
-    expect(weights.evidenceDepth).toBe(20);
-    expect(weights.impactMetrics).toBe(15);
-    expect(weights.projectsAndOss).toBe(10);
-    expect(weights.seniorityFit).toBe(10);
-    expect(weights.formatAndParse).toBe(10);
-    expect(weights.tierFit).toBe(5);
+    expect(data.weights).toBeUndefined();
+    expect(Array.isArray(data.bands)).toBe(true);
+    expect(data.bands.length).toBe(4);
 
     expect(data.penalties.keywordStuffingMax).toBe(-10);
     expect(data.penalties.noContactInfo).toBe(-5);

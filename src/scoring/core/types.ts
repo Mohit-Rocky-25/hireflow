@@ -38,8 +38,10 @@ export interface SubScoreTraceItem {
   id: string;
   label: string;
   score: number;        // 0-100
-  weight: number;       // nominal sub-weight (0-100)
+  weight: number;       // nominal or renormalized sub-weight (0-100)
   contribution: number; // score * (weight / 100)
+  applicable?: boolean;
+  notApplicableReason?: string;
 }
 
 export interface PillarTraceItem {
@@ -51,7 +53,10 @@ export interface PillarTraceItem {
   rawScore: number;                                     // 0-100
   nominalWeight: number;                                // nominal profile weight
   effectiveWeight: number;                              // renormalized weight (0-1)
-  contribution: number;                                 // rawScore * effectiveWeight
+  contribution: number;                                 // rawScore * effectiveWeight (* relevanceFactor if scaled)
+  rawContribution?: number;                             // unscaled rawScore * effectiveWeight
+  relevanceFactor?: number;                             // domain relevance scaling factor (D20)
+  relevanceReason?: string;                             // D20 scaling explanation
   subScores: SubScoreTraceItem[];
   flags: string[];
 }
@@ -89,6 +94,8 @@ export interface ScoreTrace {
   composite: number;                                    // Unrounded float (0-100)
   compositeDisplay: number;                             // Math.round(composite) (0-100)
   band: ScoreBand;
+  borderline?: boolean;
+  overqualified?: boolean;
   confidence: number;                                   // 0-1
   warnings: string[];
   advisories: string[];

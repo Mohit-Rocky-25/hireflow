@@ -83,8 +83,13 @@ export function simulateFix(
     seniorityMatchResult: facts.seniorityMatchResult,
   });
 
-  const skillDelta = (simulatedResult.subscores.mustHaveCoverage - baseResult.subscores.mustHaveCoverage) +
-                     (simulatedResult.subscores.evidenceDepth - baseResult.subscores.evidenceDepth);
+  const reqDelta =
+    (simulatedResult.subscores.requirement_coverage ?? simulatedResult.subscores.mustHaveCoverage ?? 0) -
+    (baseResult.subscores.requirement_coverage ?? baseResult.subscores.mustHaveCoverage ?? 0);
+  const evDelta =
+    (simulatedResult.subscores.evidence_quality ?? simulatedResult.subscores.evidenceDepth ?? 0) -
+    (baseResult.subscores.evidence_quality ?? baseResult.subscores.evidenceDepth ?? 0);
+  const skillDelta = reqDelta + evDelta;
   let rawGain = Math.max(0, Math.round(skillDelta));
   if (rawGain === 0 && scoreBefore < 100) {
     // Invariant C6: Resolving an unmet competency must strictly increase score by >= +1 point

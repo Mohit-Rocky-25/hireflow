@@ -6,6 +6,7 @@
 // ============================================================
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import {
   X,
   Shield,
@@ -415,6 +416,11 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                             +{pillar.contribution.toFixed(1)}
                             <span className="text-xs text-silver font-normal"> pts</span>
                           </span>
+                          {pillar.relevanceFactor !== undefined && pillar.relevanceFactor < 1 && pillar.rawContribution !== undefined && (
+                            <span className="block text-[10px] font-mono text-amber-300 mt-0.5" title={pillar.relevanceReason}>
+                              raw {pillar.rawContribution.toFixed(1)} x {pillar.relevanceFactor.toFixed(2)} = {pillar.contribution.toFixed(1)}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -597,7 +603,8 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
         {/* ============================================================ */}
         <div className="p-4 sm:p-5 border-t border-charcoal bg-[#121316] flex items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="text-[11px] text-silver hidden sm:block">
-            Strictly derived from <strong className="text-white">CANONICAL_SCORING_SPEC</strong>. Zero UI arithmetic.
+            Strictly derived from <strong className="text-white">CANONICAL_SCORING_SPEC</strong>. Zero UI arithmetic.{' '}
+            <span className="text-neutral-400">{SCORE_DESCRIPTOR}</span>
           </div>
           <button
             type="button"

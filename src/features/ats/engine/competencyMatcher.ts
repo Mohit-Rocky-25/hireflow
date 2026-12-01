@@ -141,11 +141,15 @@ function evaluateCompositeInferenceRule(
     if (
       e.candidateContribution !== 'DIRECT_IMPLEMENTATION' &&
       e.candidateContribution !== 'ARCHITECTURE_DESIGN' &&
-      e.candidateContribution !== 'OPERATIONAL_RESPONSIBILITY'
+      e.candidateContribution !== 'OPERATIONAL_RESPONSIBILITY' &&
+      e.candidateContribution !== 'ASSISTED_ACTIVITY'
     ) {
       return false;
     }
     if (EVALUATION_PHRASE_IN_STMT_REGEX.test(e.originalText)) {
+      return false;
+    }
+    if (/\b(?:while|as)\s+they\s+/i.test(e.originalText)) {
       return false;
     }
     if (
@@ -231,6 +235,9 @@ function evaluateCompositeInferenceRule(
 
       if (windowSize >= 1 && validWindowSlice.length >= 2) {
         const pair = [validWindowSlice[0], validWindowSlice[1]];
+        if (pair.some((r) => r.candidateContribution === 'ASSISTED_ACTIVITY' && r.sourceType !== 'INTERNSHIP')) {
+          continue;
+        }
         if (rule.requireSharedHeadNounPhrase && !sharesHeadNounPhrase(pair[0].originalText, pair[1].originalText)) {
           continue;
         }
@@ -272,6 +279,17 @@ function evaluateCompositeInferenceRule(
         .map((c) => c.id)
     : [];
 
+  const allAssistedOnly = matchedRecords.every(
+    (r) => r.candidateContribution === 'ASSISTED_ACTIVITY' && r.sourceType !== 'INTERNSHIP'
+  );
+  const effectiveConfidence = allAssistedOnly ? Math.min(rule.confidence, 0.7) : rule.confidence;
+  const limitations = [
+    `Inferred from ${matchedAtomLabels.length} independent evidence atoms (${matchedAtomLabels.join(', ')}) rather than an explicit "${canonical}" keyword.`,
+    ...(allAssistedOnly
+      ? ['Demonstrated in an assisted or supporting capacity rather than independent direct ownership.']
+      : []),
+  ];
+
   return {
     requirementId: reqId,
     canonical,
@@ -281,11 +299,9 @@ function evaluateCompositeInferenceRule(
     citationIds,
     competencyIds: Array.from(new Set([reqId, ...matchedRecords.flatMap((r) => r.competencyIds)])),
     evidenceContexts: matchedRecords.map((r) => `${r.sourceType}::${r.environmentMaturity}`),
-    limitations: [
-      `Inferred from ${matchedAtomLabels.length} independent evidence atoms (${matchedAtomLabels.join(', ')}) rather than an explicit "${canonical}" keyword.`,
-    ],
-    explanation: `Inferred "${canonical}" (confidence ${Math.round(rule.confidence * 100)}%) from ${matchedAtomLabels.join(' + ')} in ${matchedRecords.map((r) => r.sourceSection).join(', ')}.`,
-    confidence: rule.confidence,
+    limitations,
+    explanation: `Inferred "${canonical}" (confidence ${Math.round(effectiveConfidence * 100)}%) from ${matchedAtomLabels.join(' + ')} in ${matchedRecords.map((r) => r.sourceSection).join(', ')}.`,
+    confidence: effectiveConfidence,
   };
 }
 
@@ -964,6 +980,12 @@ export function evaluateSingleCompetency(
     limitations.push('Listed as certification without verified production implementation.');
     explanation = `Listed under certifications only; lacks verified production implementation.`;
   } else if (skillsOnlyRecords.length > 0) {
+    // Check A: If only skills-list records matched directly, check composite inference rules
+    // against experience/project bullets before downgrading to WEAK (SKILLS_LIST_ONLY).
+    const compositeMatch = evaluateCompositeInferenceRule(reqId, canonical, req, profile, ledger, options);
+    if (compositeMatch) {
+      return compositeMatch;
+    }
     matchedEvidence.push(...skillsOnlyRecords);
     status = 'PARTIALLY_SATISFIED';
     confidence = 0.5;

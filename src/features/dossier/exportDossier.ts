@@ -1,5 +1,6 @@
 import type { AuditEntry, PlanItem, TextSnapshot } from '@/domain/types';
 import { buildDossierModel, resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { generatePdfDossier } from './exportPdf';
 import { generateDocxDossier } from './exportDocx';
 import { cloudRepository } from '@/lib/cloud/cloudRepository';
@@ -196,6 +197,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`- **Resume SHA-256**: \`${model.meta?.integrity?.resumeHash || 'N/A'}\``);
     lines.push(`- **JD SHA-256**: \`${model.meta?.integrity?.jdHash || 'N/A'}\``);
     lines.push(``);
+    lines.push(`> ${SCORE_DESCRIPTOR}`);
+    lines.push(``);
 
     return lines.join('\n');
   }
@@ -232,12 +235,22 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`---`);
     lines.push(`## ATS Resume Roaster — 4-Layer In-Depth Evaluation`);
     lines.push(``);
-    lines.push(`### Layer 1: 7-Dimension Weighted Subscores`);
+    lines.push(`### Layer 1: 5-Pillar Weighted Subscores`);
+    if (ats.scoreRange) {
+      lines.push(`- **Score Range:** ${ats.scoreRange.low}–${ats.scoreRange.high}${ats.borderline ? ' (borderline)' : ''}`);
+    }
+    if (ats.overqualified) {
+      lines.push(`- **Tenure Advisory:** Overqualified (tenure exceeds requirement by 3+ years; no deduction)`);
+    }
     for (const dim of resolvedDimensions) {
       const maxPts = Math.round((dim.effectiveWeight ?? 0) * 100);
       const isApplicable = dim.applicable !== false && maxPts > 0;
       if (isApplicable) {
-        lines.push(`- **${dim.label}**: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)`);
+        const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
+        const scaleSuffix = hasRelScale
+          ? ` (raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)} = ${dim.contribution ?? 0})`
+          : '';
+        lines.push(`- **${dim.label}**: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)${scaleSuffix}`);
       } else {
         lines.push(`- **${dim.label}**: N/A (Redistributed) (0%)${dim.notApplicableReason ? ` — ${dim.notApplicableReason}` : ''}`);
       }
@@ -420,6 +433,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`### Cryptographic Integrity Hashes`);
     lines.push(`- **Resume SHA-256**: \`${model.meta?.integrity?.resumeHash || 'N/A'}\``);
     lines.push(`- **JD SHA-256**: \`${model.meta?.integrity?.jdHash || 'N/A'}\``);
+    lines.push(``);
+    lines.push(`> ${SCORE_DESCRIPTOR}`);
     lines.push(``);
 
     return lines.join('\n');

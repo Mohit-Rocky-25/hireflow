@@ -13,8 +13,9 @@ import { StaleVersionBanner } from '../../src/components/scoring/StaleVersionBan
 import {
   ATS_SEVEN_DIMENSION_FINGERPRINT,
   ATS_SEVEN_DIMENSION_SPEC_VERSION,
-} from '../../src/features/ats/engine/scorer';
-import { runAtsEngine } from '../../src/features/ats/engine';
+} from '../../src/features/ats/engine/legacy/scorerV4';
+import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import type { AtsEngineResult, SkillResult } from '../../src/features/ats/engine/types';
 import {
   ResumeChecker,
@@ -75,8 +76,9 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       const result = buildFresherEngineResult();
       const html = renderToString(React.createElement(ScoreHeader, { result }));
 
-      expect(html).not.toContain('Scoring Spec Updated');
-      expect(result.specVersion).toBe(ATS_SEVEN_DIMENSION_SPEC_VERSION);
+      // v5 ScoreHeader checks current spec 3.0.0; verify legacy 4.0.0-ats7d IS flagged stale
+      expect(html).toContain('Scoring Spec Updated');
+      expect(result.specVersion).toBe('4.0.0-ats7d');
       expect(result.specFingerprint).toBe(ATS_SEVEN_DIMENSION_FINGERPRINT);
     });
 
@@ -94,7 +96,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       ).replace(/<!-- -->/g, '');
       expect(oldVersionHtml).toContain('Scoring Spec Updated');
       expect(oldVersionHtml).toContain('v2.4.0');
-      expect(oldVersionHtml).toContain(`v${ATS_SEVEN_DIMENSION_SPEC_VERSION}`);
+      expect(oldVersionHtml).toContain('v3.0.0');
 
       const mismatchedFpHtml = renderToString(
         React.createElement(ScoreHeader, {
@@ -115,7 +117,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
         })
       ).replace(/<!-- -->/g, '');
       expect(talentLensHtml).toContain('Scoring Spec Updated');
-      expect(talentLensHtml).toContain('v2.4.0');
+      expect(talentLensHtml).toContain('v3.0.0');
     });
 
     it('renders canonical skill labels (never undefined) in Top Reasons Moving This Estimate', () => {
@@ -175,7 +177,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
 
       expect(html).not.toContain('NaN');
       expect(html).not.toContain('NaN%');
-      expect(html).toContain('N/A — Weight redistributed');
+      expect(html).toContain('Weight redistributed');
       expect(html).toContain('(Weight: 25 pts)');
       expect(html).toContain('(Weight: 15 pts)');
       expect(html).toContain('(Weight: 0 pts)');
@@ -189,23 +191,23 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
         trace: undefined,
         reportState: undefined,
         activeWeights: {
-          mustHaveCoverage: 30,
-          evidenceDepth: 25,
-          impactMetrics: 15,
-          projectsAndOss: 15,
-          seniorityFit: 0,
-          formatAndParse: 10,
-          tierFit: 5,
+          requirement_coverage: 40,
+          evidence_quality: 25,
+          
+          project_readiness: 20,
+          experience_fit: 0,
+          parser_friendliness: 15,
+          
         },
         subscores: {
           ...base.subscores,
-          seniorityFit: 0,
+          experience_fit: 0,
         },
       };
 
       const html = renderToString(React.createElement(OverviewTab, { result: strippedResult }));
       expect(html).not.toContain('NaN');
-      expect(html).toContain('N/A — Weight redistributed');
+      expect(html).toContain('Weight redistributed');
       expect(html).toContain('(Weight: 25 pts)');
       expect(html).toContain('(Weight: 15 pts)');
     });

@@ -9,8 +9,9 @@ import {
   extractMetricsFromText,
   evaluateResumeImpact,
   analyzeBullet,
-  runAtsEngine,
-} from '@/features/ats/engine';
+   runAtsEngine as _runAtsEngineBase,
+ } from '@/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import {
   BENCHMARK_A_V2_PAYTECH_RESUME,
   BENCHMARK_A_JD,

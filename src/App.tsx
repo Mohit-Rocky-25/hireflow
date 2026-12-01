@@ -80,7 +80,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'HireFlow — Free Candidate-Side Career Toolkit',
   '/demo': 'TalentLens — Role Benchmark & Fit Evaluation | HireFlow',
   '/tools': 'Central Tools Hub | HireFlow',
-  '/tools/resume-checker': 'ATS Resume Roaster — 7-Dimension Evaluation | HireFlow',
+  '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
   '/tools/jd-compare': 'Compare JDs — Head-to-Head Evaluation | HireFlow',
   '/tools/tailor': 'Tailor My Resume — Grounded Adaptation Studio | HireFlow',
   '/tools/reach-out': 'Reach Out — Channel-Calibrated Networking Studio | HireFlow',

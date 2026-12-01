@@ -40,6 +40,7 @@ export interface SubFeatureDefinition {
   description: string;
   nominalWeight: number; // weight within the pillar (0-100)
   sourceKind: SourceKind;
+  appliesWhen?: string[]; // optional sub-feature applicability rule IDs (D12)
 }
 
 export interface PillarDefinition {
@@ -208,6 +209,40 @@ export interface ArchetypeProfileDefinition {
   note: string;
 }
 
+export interface RoasterParameters {
+  inferenceCredit: number;               // 0.75
+  partialCreditCap: number;              // 0.5
+  overqualificationSurplusYears: number; // 3
+  lowMandatoryCoverageThreshold?: number; // 0.5 (D17)
+  impliedYearsByLevel?: {
+    mid: number;                         // 1 (D14)
+    senior: number;                      // 4 (D14)
+    lead: number;                        // 7 (D14)
+  };
+  projectReadinessGaming?: {
+    minDistinctFamiliesForFullCredit: number; // 2 (D19)
+    minDistinctBulletsForFullCredit: number;  // 2 (D19)
+    maxPerBulletShare: number;                // 0.5 (D19)
+    targetDistinctFamilies: number;           // 3 (D19)
+  };
+  domainRelevanceScaling?: {
+    relevanceFloor: number;                   // 0.4 (D20)
+    relevanceFullAt: number;                  // 0.5 (D20)
+    scaledPillars: PillarId[];                // ['evidence_quality', 'project_readiness', 'experience_fit']
+  };
+  internshipTenureCredit?: number;            // 0.5 (D21)
+  internshipCreditMaxRequiredMonths?: number; // 24 (D21)
+  scoreRange: {
+    baseByParseQuality: {
+      high: number;                      // 2
+      medium: number;                    // 4
+      poor: number;                      // 8
+    };
+    addPerTenPercentInferredOrAmbiguous: number; // 1
+    maxAdd: number;                      // 4
+  };
+}
+
 export interface ScoringSpec {
   specVersion: string;
   engineVersion: string;
@@ -215,6 +250,7 @@ export interface ScoringSpec {
   profiles: ProfileDefinition[];
   archetypeProfiles?: Record<MarketArchetypeId, ArchetypeProfileDefinition>;
   applicabilityRules: ApplicabilityRule[];
+  roasterSignalFamilies?: Record<RoleFamily, { architectureKeywords: string[]; productionPatterns: string[] }>;
   evidenceTables: {
     contextWeight: ContextWeightTable;
     bulletScoring: BulletScoringTable;
@@ -228,6 +264,7 @@ export interface ScoringSpec {
   labelThresholds: LabelThresholds;
   confidenceThresholds: ConfidenceThresholds;
   experienceFitParameters: ExperienceFitParameters;
+  roasterParameters: RoasterParameters;
   taxonomyReference: TaxonomyReference;
   provenance: TableProvenance[];
 }

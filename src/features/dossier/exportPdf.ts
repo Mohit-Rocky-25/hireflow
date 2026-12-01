@@ -1,4 +1,5 @@
 import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
 export function safePdfText(str: unknown): string {
@@ -1247,10 +1248,10 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   // IF ATS ROAST: RENDER PURE 4-LAYER ATS DIAGNOSTICS & SCREENING AUDIT
   // =========================================================================
   else if (isAtsRoast) {
-    // Layer 1: 7-Dimension Weighted Subscores Breakdown Table
+    // Layer 1: 5-Pillar Weighted Subscores Breakdown Table
     drawSubsectionBanner(
       'Layer 1',
-      '7-Dimension Weighted Subscores & Penalty Deductions',
+      '5-Pillar Weighted Subscores & Penalty Deductions',
       'Mathematical benchmark breakdown across core engineering pillars',
       rgb(0.08, 0.3, 0.6)
     );
@@ -1298,9 +1299,14 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       const [okLabel, warnLabel] = DIMENSION_HEALTH_LABELS[dim.id] || ['Optimal', 'Needs Attention'];
       const effectiveWarnLabel =
         dim.id === 'impactMetrics' && (dim.contribution ?? 0) > 0 ? 'Partial Impact' : warnLabel;
+      const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
       return {
         label: dim.label,
-        score: isApplicable ? `${dim.contribution ?? 0} / ${maxPts} pts` : 'N/A (Redistributed)',
+        score: !isApplicable
+          ? 'N/A (Redistributed)'
+          : hasRelScale
+          ? `${dim.contribution ?? 0} / ${maxPts} pts (raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)})`
+          : `${dim.contribution ?? 0} / ${maxPts} pts`,
         weight: `${maxPts}%`,
         status: !isApplicable ? 'Redistributed' : ratio >= 0.7 ? okLabel : effectiveWarnLabel,
       };
@@ -1917,7 +1923,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   // FALLBACK / COMPOSITE: IF NEITHER SPECIFIED, RENDER FULL DOSSIER
   // =========================================================================
   else {
-    drawSubsectionBanner(1, '7-Dimension Weighted Subscores & Penalty Deductions', undefined, rgb(0.08, 0.3, 0.6));
+    drawSubsectionBanner(1, '5-Pillar Weighted Subscores & Penalty Deductions', undefined, rgb(0.08, 0.3, 0.6));
     const ats = model.atsDiagnostics;
     const dims = resolveDossierDimensions(ats);
     for (const dim of dims) {
@@ -1971,6 +1977,15 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       font: fontRegular,
       color: rgb(0.45, 0.5, 0.55),
     });
+    if (i === pageCount - 1) {
+      p.drawText(safePdfText(SCORE_DESCRIPTOR), {
+        x: margin,
+        y: margin + 18,
+        size: 6.5,
+        font: fontRegular,
+        color: rgb(0.45, 0.5, 0.55),
+      });
+    }
   }
 
   return await doc.save();

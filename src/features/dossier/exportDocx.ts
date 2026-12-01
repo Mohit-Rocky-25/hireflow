@@ -1,4 +1,5 @@
 import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 
 export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const { Document, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, Packer } =
@@ -277,14 +278,18 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     children.push(
       new Paragraph({
-        text: 'LAYER 1: 7-DIMENSION WEIGHTED SUBSCORES',
+        text: 'LAYER 1: 5-PILLAR WEIGHTED SUBSCORES',
         heading: HeadingLevel.HEADING_2,
       }),
       ...resolvedDimensions.map((dim) => {
         const maxPts = Math.round((dim.effectiveWeight ?? 0) * 100);
         const isApplicable = dim.applicable !== false && maxPts > 0;
+        const hasRelScale = dim.relevanceFactor !== undefined && dim.relevanceFactor < 1 && dim.rawContribution !== undefined;
+        const scaleSuffix = hasRelScale
+          ? ` [raw ${dim.rawContribution} x ${dim.relevanceFactor!.toFixed(2)} = ${dim.contribution ?? 0}]`
+          : '';
         const lineText = isApplicable
-          ? `• ${dim.label}: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)`
+          ? `• ${dim.label}: ${dim.contribution ?? 0} / ${maxPts} pts (${maxPts}%)${scaleSuffix}`
           : `• ${dim.label}: N/A (Redistributed) (0%)${dim.notApplicableReason ? ` — ${dim.notApplicableReason}` : ''}`;
         return new Paragraph({ text: lineText });
       }),
@@ -633,6 +638,8 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       new Paragraph({ text: `Evaluation complete for ${roleTitle} at ${companyName}.` })
     );
   }
+
+  children.push(new Paragraph({ text: '' }), new Paragraph({ children: [new TextRun({ text: SCORE_DESCRIPTOR, italics: true })] }));
 
   const doc = new Document({
     sections: [

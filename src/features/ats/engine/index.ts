@@ -14,6 +14,7 @@ import { evaluateSenioritySignals, normalizeSeniorityLevel } from './senioritySi
 import { analyzeJobDescription } from './jdAnalyzer';
 import { matchRequiredSkills } from './skillMatcher';
 import { computeAtsScore } from './scorer';
+import { computeAtsScore as computeAtsScoreLegacyV4 } from './legacy/scorerV4';
 import { generateLearningPath } from './learningPath';
 import { rankFixes } from '../../suite/engine/simulateFix';
 import { buildReportState, assertReportConsistency, ReportState } from './reportState';
@@ -66,11 +67,15 @@ export { evaluateSingleCompetency, matchRequirementsWithContext } from './compet
 export { parseLogicalRequirement, evaluateLogicalExpression } from './logicalExpression';
 export {
   computeAtsScore,
-  ATS_SEVEN_DIMENSION_SPEC_VERSION,
+  ATS_PILLAR_ENGINE_ID,
+  ATS_SPEC_VERSION,
   ATS_ENGINE_VERSION,
-  ATS_SEVEN_DIMENSION_FINGERPRINT,
+  ATS_SPEC_FINGERPRINT,
 } from './scorer';
 export { generateLearningPath } from './learningPath';
+
+export type AtsScoringEngineMode = 'pillar_v5' | 'legacy_v4';
+export const DEFAULT_ATS_SCORING_ENGINE: AtsScoringEngineMode = 'pillar_v5';
 
 export interface AtsEngineOptions {
   tier?: TargetTierId;
@@ -85,6 +90,7 @@ export interface AtsEngineOptions {
   jdSource?: WordLimitSource;
   today?: Date;
   confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>;
+  scoringEngine?: AtsScoringEngineMode;
 }
 
 export type AtsEngineResponse =
@@ -93,7 +99,7 @@ export type AtsEngineResponse =
 
 /**
  * Pure presentation-only projection deriving Quick Roast, Application Guidance,
- * and TalentLens readiness strictly from the already-computed authoritative 7-dimension result.
+ * and TalentLens readiness strictly from the already-computed authoritative 5-pillar result.
  * Zero re-parsing, zero secondary matching, zero secondary composite scoring.
  */
 function buildPresentationProjections(input: {
@@ -552,8 +558,10 @@ export function runAtsEngine(
     ? seniorityMatchResult.demonstratedYears
     : seniority.professionalYears;
 
-  // 8. Deterministic Scoring
-  const scoring = computeAtsScore({
+  // 8. Deterministic Scoring (v5 canonical 5-pillar default, or explicit legacy_v4)
+  const engineMode: AtsScoringEngineMode = options?.scoringEngine || DEFAULT_ATS_SCORING_ENGINE;
+  const scorerPayload = {
+    resumeText,
     wordCount,
     skillResults,
     experience: experienceEntries,
@@ -564,8 +572,14 @@ export function runAtsEngine(
     requiredYears: authoritativeRequiredYears,
     targetTier,
     jdText,
+    jobAnalysis: jdAnalysis,
     seniorityMatchResult,
-  });
+    roleFamily: options?.roleFamily as any,
+  };
+  const scoring =
+    engineMode === 'legacy_v4'
+      ? computeAtsScoreLegacyV4(scorerPayload)
+      : computeAtsScore(scorerPayload);
 
   const learningPath = generateLearningPath({
     skillResults,
@@ -606,7 +620,9 @@ export function runAtsEngine(
   });
 
   const unifiedTrace = scoring.trace;
-  unifiedTrace.context.roleFamily = (options?.roleFamily || jdAnalysis.roleTitle || 'General') as any;
+  if (options?.roleFamily) {
+    unifiedTrace.context.roleFamily = options.roleFamily as any;
+  }
 
   const scoringForReportState = {
     score: scoring.score,
@@ -742,7 +758,7 @@ export function runAtsEngine(
       stuffedSkills: scoring.stuffedSkills.map((s: any) => typeof s === 'string' ? s : s.canonical || s.skillId),
     },
     learningPath,
-    // Single authoritative 7-dimension ScoreTrace: zero dual-engine execution or composite overwrites.
+    // Single authoritative 5-pillar ScoreTrace: zero dual-engine execution or composite overwrites.
     trace: unifiedTrace,
     bandDetails: unifiedTrace.band,
     specVersion: unifiedTrace.specVersion,

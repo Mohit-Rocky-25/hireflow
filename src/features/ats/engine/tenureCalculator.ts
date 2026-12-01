@@ -842,7 +842,7 @@ function escapeCompetencyRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function buildCompetencyAliases(competencyId: string): { resolvedId: string; matchTerms: string[] } {
+export function buildCompetencyAliases(competencyId: string): { resolvedId: string; matchTerms: string[] } {
   const targetLower = competencyId.trim().toLowerCase();
   const terms = new Set<string>([targetLower]);
   let resolvedId = targetLower;

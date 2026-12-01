@@ -573,7 +573,7 @@ export function AnalysisResultView({
               Evaluate in ATS Resume Roaster
             </div>
             <div className="text-xs text-silver mt-0.5">
-              Test job-specific fit with full 7-dimension scoring and safe bullet rewrites for this
+              Test job-specific fit with full 5-pillar scoring and safe bullet rewrites for this
               exact position.
             </div>
           </div>

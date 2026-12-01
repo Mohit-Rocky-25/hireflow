@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { analyzeJobDescription } from '../../src/features/ats/engine/jdAnalyzer';
-import { runAtsEngine } from '../../src/features/ats/engine';
+import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
 import { previewJdRequirementsForModal } from '../../src/features/ats/hooks/useAtsRoasterController';
 
 const CANDIDATE_JAVA_SQL_RESUME = `

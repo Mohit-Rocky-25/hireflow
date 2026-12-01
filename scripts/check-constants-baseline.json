@@ -1,0 +1,24 @@
+{
+  "generatedFrom": "feat/ats-pillar-scoring-v5",
+  "previousBaseCommit": "933a356e",
+  "previousTotal": 102,
+  "total": 98,
+  "files": {
+    "src/features/ats/engine/authoritativeSnapshot.ts": 4,
+    "src/features/ats/engine/citationValidator.ts": 1,
+    "src/features/ats/engine/competencyMatcher.ts": 16,
+    "src/features/ats/engine/evidenceExtractor.ts": 3,
+    "src/features/ats/engine/experienceParser.ts": 1,
+    "src/features/ats/engine/metricExtractor.ts": 18,
+    "src/features/ats/engine/reportState.ts": 0,
+    "src/features/ats/engine/scorer.ts": 5,
+    "src/features/ats/engine/sectionSplitter.ts": 6,
+    "src/features/ats/engine/seniorityMatcher.ts": 6,
+    "src/features/ats/engine/skillMatcher.ts": 19,
+    "src/pages/demo/engine/conceptTagValidator.ts": 1,
+    "src/pages/demo/engine/domainFitTable.ts": 4,
+    "src/pages/demo/engine/projectMatcherIntegrity.ts": 6,
+    "src/pages/demo/engine/reportValidator.ts": 2,
+    "src/pages/demo/engine/skillStateEngine.ts": 6
+  }
+}

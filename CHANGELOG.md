@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.0] - 2026-12-01
+
+### Changed (Canonical 5-Pillar Scoring Unification)
+- **Canonical Spec `3.0.0` & Engine `5.0.0` (`canonicalSpec.ts`, `versions.ts`):** Unified ATS Resume Roaster (`runAtsEngine`) on the canonical 5-pillar methodology (`role_requirements` 35%, `evidence_quality` 25%, `experience_depth` 15%, `parser_friendliness` 10%, `role_alignment` 15%) shared with TalentLens and MethodologyPage.
+- **Roaster Evidence Adapter (`pillarAdapter.ts`, `calculators/index.ts`):** Connected Roaster's evidence layer (`skillMatcher`, `competencyMatcher`, `statementExtractor`, `impactEval`, `seniorityMatcher`) to the canonical calculators via `ResolvedRoasterEvidence`, preserving negation/learning guards, `0.75` composite inference credit, `0.5` skills-only partial cap, and non-punitive `overqualified` / `borderline` indicators.
+- **Legacy Quarantine & Shadow Migration:** Quarantined the retired 7-dimension scorer in `src/features/ats/engine/legacy/scorerV4.ts` and generated the 65-pair shadow migration report in `docs/score-migration-ats-v5.md`.
+
+---
+
 ## [2.2.0] - 2026-11-30
 
 ### Fixed & Hardened (ATS Resume Roaster General Accuracy)

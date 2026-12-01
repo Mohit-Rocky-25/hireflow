@@ -24,7 +24,7 @@ HireFlow consists of specialized candidate-side career tools and an integrated C
 
 ### ATS Resume Roaster
 - Input: Plain-text or uploaded PDF/DOCX candidate resume and an optional target Job Description.
-- Output: A deterministic 0-100 evaluation score across four pillars (Hard Skills Alignment, Evidence and Impact, Fresher Readiness, Format Safety) with span-level citations and actionable rewrite recommendations.
+- Output: A deterministic 0-100 evaluation score across five canonical pillars (Role Requirements Alignment, Evidence Quality & Impact, Experience & Seniority Fit, Format & Parser Safety, Role & Domain Alignment) with span-level citations and actionable rewrite recommendations.
 - Operation: Parses resume structure client-side, extracts technical entities against an offline taxonomy, and calculates calibrated scores with explicit mathematical subscores.
 
 ### Resume Tailor
@@ -245,7 +245,7 @@ HireFlow maintains an extensive automated testing suite executed through Vitest:
 - Tests: 1,967 tests passing (zero failing, zero skipped)
 - Core Coverage Areas:
   - Document & Text Parsers: PDF/DOCX extractors, section segmenters, contact info extractors, and mojibake prevention.
-  - Evaluation Engines: ATS Roaster 4-pillar math, calibration curves, score uncertainty intervals, and sensitivity gates.
+  - Evaluation Engines: Canonical 5-pillar math (spec `3.0.0` / engine `5.0.0`), calibration curves, score uncertainty intervals, and sensitivity gates.
   - Fact Ledger & Tailoring: Truth Gate integrity invariants, bullet point rewrite safety, and export format parity.
   - Client Stores: Zustand persistence, storage quota limits, version migrations, and factory reset verification.
   - Security & Egress: Static and runtime zero-egress checks, secret leakage scans, and red-team prompt injection resistance.

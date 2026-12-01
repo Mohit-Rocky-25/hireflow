@@ -108,3 +108,39 @@ HireFlow Resume Tailor is an evidence-first, deterministic-anchored AI resume ta
 - Binary DOCX generation using `docx` npm package: ATS-compatible typography, standard paragraph styles, bullet margins.
 - Clean PDF rendering with printable styling and layout height sentinels.
 - Quality report evaluating ATS parseability, readability, and page count sentinel.
+
+---
+
+## 4. Scoring Architecture (Canonical 5-Pillar Engine + Roaster Evidence Adapter)
+
+HireFlow unifies **MethodologyPage**, **TalentLens**, and **ATS Resume Roaster** on a single canonical 5-pillar specification (`CANONICAL_SCORING_SPEC` `3.0.0`, `ENGINE_VERSION` `5.0.0`).
+
+```
+  Resume + Optional JD
+         │
+         ▼
+  Roaster Evidence Layer (src/features/ats/engine/)
+  [sectionSplitter, skillMatcher, competencyMatcher, statementExtractor, impactEval, seniorityMatcher]
+         │
+         ▼
+  Pillar Adapter (src/features/ats/engine/pillarAdapter.ts)
+  [Maps evidence tiers, negation/learning guards, composite inferences (0.75), skills-only cap (0.5)]
+         │
+         ▼
+  Canonical Scoring Engine (src/scoring/core/runScoringEngine)
+  [5 Pillars: role_requirements 35%, evidence_quality 25%, experience_depth 15%, parser_friendliness 10%, role_alignment 15%]
+         │
+         ▼
+  Roaster Scorer & Report (scorer.ts -> reportState.ts -> authoritativeSnapshot.ts -> UI & PDF/DOCX/MD Exports)
+  [D7 contact/stuffing penalties, overqualified flag, borderline indicator, scoreRange]
+```
+
+### Signal Ownership & D2 Profile Rules
+- **Single-Owner Mapping** (`docs/scoring-ownership.md`): Every Roaster signal maps to exactly one canonical pillar or D7 penalty — no double-counting across pillars.
+- **D2 Profile Selection**: `with_jd` is selected when `hasJD && jobRequirementsCount > 0`; otherwise `no_jd` is used and `role_requirements` weight redistributes proportionally across applicable pillars.
+- **Tenure N/A Redistribution**: When `seniorityMatchResult.requiredMonths === 0`, `experience_depth` marks `applicable: false` and redistributes its 15% weight proportionally.
+- **D12 Project Readiness Sub-Feature Applicability**: In the `experienced` (`2+ yrs`) profile, when a resume has no `projects` section/bullets, `sub_quantified_engineering_metrics` and `sub_practical_artifacts` mark `applicable: false` via `rule_has_projects_or_fresher`, and `sub_architecture_depth` (`53.85%`) + `sub_production_rigor` (`46.15%`) renormalize within `project_readiness` across experience and project bullets.
+- **D14 Implied Years & D19 Gaming Resistance**: When a JD omits explicit years but `detectedLevel` is `mid`/`senior`/`lead`, `impliedYearsByLevel` (`1/4/7`) applies for `experience_fit` shortfall (`requirementSource: 'implied_by_title'`) without triggering `overqualified`. `project_readiness` enforces `>= 2` distinct signal families across `>= 2` distinct non-negated engineering statements with a `50%` per-bullet cap.
+- **D20 Domain Relevance Scaling & D21 Internship Tenure Credit**: When a JD has mandatory skills and credited mandatory coverage is below `50%` (`relevanceFullAt`), `evidence_quality`, `project_readiness`, and `experience_fit` contributions scale by `f = 0.4 + 0.6 * min(1, coverage / 0.5)` (`rawContribution`, `relevanceFactor`, `relevanceReason` recorded on `PillarTraceItem` and Layer 1 exports). For `requiredMonths <= 24` without an explicit JD internship rule, internship/co-op/trainee months count at `50%` (`internshipTenureCredit`) toward shortfall (never `overqualified`).
+- **D22 Assisted Activity & D23 Skill-Specific Tenure**: Single-statement `ASSISTED_ACTIVITY` tool-family matches stay `weak` (`partialCreditCap = 0.50`) while citing the experience bullet. `SPECIFIC_COMPETENCY` tenure (`"N years of experience in X"`) computes the union of non-overlapping months across qualifying `PROFESSIONAL` entries (plus D21 50% internship credit when `requiredMonths <= 24`), capped at total demonstrated tenure.
+- **Legacy Quarantine**: The retired legacy v4 scorer is preserved exclusively in `src/features/ats/engine/legacy/scorerV4.ts` for regression comparison (`scoringEngine: 'legacy_v4'`).
