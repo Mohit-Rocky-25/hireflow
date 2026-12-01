@@ -47,6 +47,8 @@ Both **TalentLens** and **ATS Resume Roaster** (`runAtsEngine`) score resumes us
 
 ### Roaster Evidence Adapter & Penalties
 - **Evidence Credit Tiers**: Direct / Verified (`1.0`), Composite Inferred (`roasterParameters.inferenceCredit = 0.75`), Partial / Skills-Only (`roasterParameters.partialCreditCap = 0.5`).
+- **Project Readiness Sub-Feature Applicability (D12)**: For `2+ yrs` candidates without a `projects` section, `sub_quantified_engineering_metrics` and `sub_practical_artifacts` are `applicable: false` (`rule_has_projects_or_fresher`); `sub_architecture_depth` (`53.85%`) and `sub_production_rigor` (`46.15%`) renormalize within the pillar.
+- **Experience Fit Shortfall Curve (`seniorityMatcher.ts`)**: `requiredMonths` uses the **lower bound** of a JD range (upper bound is used only for the `overqualified` flag). When `demonstratedMonths >= requiredMonths`, `scoreFactor = 1.0`. For `shortfallMonths <= 2`, `scoreFactor = 1.0 - (shortfallMonths / requiredMonths) * 0.50`. For `shortfallMonths > 2`, `scoreFactor = max(0.10, 1.0 - (shortfallMonths / requiredMonths))` (so `0` vs `12` months yields `10/100`).
 - **Overqualification Flag**: Flagged (`overqualified = true`, non-punitive) when candidate tenure exceeds JD requirement by `>= 3` years (`roasterParameters.overqualificationSurplusYears`).
 - **D7 Deductions**: Up to `-5` for missing email/phone contact info and `-5` for extreme keyword stuffing (`> 3` keyword repetitions).
 - **Score Range & Borderline**: Uncertainty band `+/- 3` (narrow) or `+/- 4` (wide); scores within 3 points of a band boundary are marked `borderline = true`.

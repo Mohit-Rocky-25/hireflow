@@ -12,6 +12,10 @@
     "maxRecommended": 1200,
     "hardMinWords": 80
   },
+  "ledgerTolerances": {
+    "weightSumTolerance": 0.15,
+    "floatingPointTolerance": 0.001
+  },
   "_capPolicyNote": "Dormant 64-pt cap removed from active ambiguity; bands aligned to atsConfig.ts (80/65/45).",
   "bands": [
     {

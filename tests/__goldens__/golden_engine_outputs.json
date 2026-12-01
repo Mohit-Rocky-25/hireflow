@@ -7632,10 +7632,10 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+        "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Mobile",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -7816,7 +7816,7 @@
             "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "roleFamily": "General",
+              "roleFamily": "Mobile",
               "architectureMatches": 0,
               "productionMatches": 0,
               "projectCreditedMetricCount": 3,
@@ -7832,28 +7832,32 @@
                 "label": "Architecture & Systems Depth",
                 "score": 0,
                 "weight": 35,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_production_rigor",
                 "label": "Production Rigor & Testing",
                 "score": 0,
                 "weight": 30,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_quantified_engineering_metrics",
                 "label": "Quantified Engineering Metrics",
                 "score": 3,
                 "weight": 20,
-                "contribution": 0.6533333333333334
+                "contribution": 0.6533333333333334,
+                "applicable": true
               },
               {
                 "id": "sub_practical_artifacts",
                 "label": "Linked Practical Artifacts",
                 "score": 100,
                 "weight": 15,
-                "contribution": 15
+                "contribution": 15,
+                "applicable": true
               }
             ],
             "flags": []
@@ -7942,7 +7946,7 @@
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+      "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -8263,7 +8267,7 @@
   "ats_single_frontend": {
     "success": true,
     "result": {
-      "score": 38,
+      "score": 41,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
@@ -13279,11 +13283,11 @@
           ]
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 38% fit score in the Weak match band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 41% fit score in the Weak match band with 2/14 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
         "requirement_coverage": 9.1,
         "evidence_quality": 15,
-        "project_readiness": 2.4,
+        "project_readiness": 5.4,
         "parser_friendliness": 10,
         "experience_fit": 1.5
       },
@@ -15777,11 +15781,11 @@
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 2.4,
+              "earned": 5.4,
               "max": 15,
-              "formula": "raw(16) * effectiveWeight(15.0%)",
+              "formula": "raw(36) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 2.4
+                "count": 5.4
               }
             },
             {
@@ -15805,12 +15809,12 @@
               }
             }
           ],
-          "totalEarned": 38,
+          "totalEarned": 41,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 38,
+          "preClampScore": 41,
           "wasClamped": false,
-          "roundedScore": 38
+          "roundedScore": 41
         },
         "penalties": [],
         "fixes": [
@@ -16477,7 +16481,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low Core Coverage (2/14 must-haves met)",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 38% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 41% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -16544,8 +16548,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 38,
-        "oneLineVerdict": "Weak match match (38%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
+        "finalScore": 41,
+        "oneLineVerdict": "Weak match match (41%, 2/14 must-haves met) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark), but below required 1 YOE (12m shortfall).",
         "strengths": [
           {
             "title": "Demonstrated Web Performance Optimization",
@@ -16596,7 +16600,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 38
+            "score": 41
           }
         ],
         "strongestEvidence": [
@@ -17587,10 +17591,10 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+        "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
         "context": {
           "experienceLevel": "2+ yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Frontend",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -17816,44 +17820,48 @@
             "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "roleFamily": "General",
+              "roleFamily": "Frontend",
               "architectureMatches": 0,
-              "productionMatches": 0,
+              "productionMatches": 2,
               "projectCreditedMetricCount": 3,
               "linkedArtifactsCount": 1
             },
-            "rawScore": 16,
+            "rawScore": 36,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 2.4,
+            "contribution": 5.4,
             "subScores": [
               {
                 "id": "sub_architecture_depth",
                 "label": "Architecture & Systems Depth",
                 "score": 0,
                 "weight": 35,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_production_rigor",
                 "label": "Production Rigor & Testing",
-                "score": 0,
+                "score": 67,
                 "weight": 30,
-                "contribution": 0
+                "contribution": 19.999999999999996,
+                "applicable": true
               },
               {
                 "id": "sub_quantified_engineering_metrics",
                 "label": "Quantified Engineering Metrics",
                 "score": 3,
                 "weight": 20,
-                "contribution": 0.5866666666666667
+                "contribution": 0.5866666666666667,
+                "applicable": true
               },
               {
                 "id": "sub_practical_artifacts",
                 "label": "Linked Practical Artifacts",
                 "score": 100,
                 "weight": 15,
-                "contribution": 15
+                "contribution": 15,
+                "applicable": true
               }
             ],
             "flags": []
@@ -17927,11 +17935,11 @@
           }
         ],
         "adjustments": [],
-        "composite": 38,
-        "compositeDisplay": 38,
+        "composite": 41,
+        "compositeDisplay": 41,
         "band": {
-          "low": 36,
-          "high": 40,
+          "low": 39,
+          "high": 43,
           "width": 4,
           "label": "Stable"
         },
@@ -17940,23 +17948,23 @@
         "advisories": [
           "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 38,
+        "rawSubtotal": 41,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 38,
+        "preClampScore": 41,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 36,
-        "high": 40,
+        "low": 39,
+        "high": 43,
         "width": 4,
         "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+      "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",
@@ -28056,10 +28064,10 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+        "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Mobile",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -28241,7 +28249,7 @@
             "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "roleFamily": "General",
+              "roleFamily": "Mobile",
               "architectureMatches": 0,
               "productionMatches": 0,
               "projectCreditedMetricCount": 0,
@@ -28257,28 +28265,32 @@
                 "label": "Architecture & Systems Depth",
                 "score": 0,
                 "weight": 35,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_production_rigor",
                 "label": "Production Rigor & Testing",
                 "score": 0,
                 "weight": 30,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_quantified_engineering_metrics",
                 "label": "Quantified Engineering Metrics",
                 "score": 0,
                 "weight": 20,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_practical_artifacts",
                 "label": "Linked Practical Artifacts",
                 "score": 40,
                 "weight": 15,
-                "contribution": 6
+                "contribution": 6,
+                "applicable": true
               }
             ],
             "flags": []
@@ -28376,7 +28388,7 @@
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+      "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -33026,10 +33038,10 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+        "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Mobile",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -33210,7 +33222,7 @@
             "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "roleFamily": "General",
+              "roleFamily": "Mobile",
               "architectureMatches": 0,
               "productionMatches": 0,
               "projectCreditedMetricCount": 0,
@@ -33226,28 +33238,32 @@
                 "label": "Architecture & Systems Depth",
                 "score": 0,
                 "weight": 35,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_production_rigor",
                 "label": "Production Rigor & Testing",
                 "score": 0,
                 "weight": 30,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_quantified_engineering_metrics",
                 "label": "Quantified Engineering Metrics",
                 "score": 0,
                 "weight": 20,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_practical_artifacts",
                 "label": "Linked Practical Artifacts",
                 "score": 40,
                 "weight": 15,
-                "contribution": 6
+                "contribution": 6,
+                "applicable": true
               }
             ],
             "flags": []
@@ -33338,7 +33354,7 @@
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+      "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
       "metricEvidences": [],
       "impactTrace": []
     }
@@ -40874,10 +40890,10 @@
         "tool": "roaster",
         "specVersion": "3.0.0",
         "engineVersion": "5.0.0",
-        "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+        "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
         "context": {
           "experienceLevel": "0-2 yrs",
-          "roleFamily": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
+          "roleFamily": "Mobile",
           "jdPresent": true,
           "confirmedRequirements": [
             {
@@ -41058,7 +41074,7 @@
             "label": "Project & Practical Readiness",
             "applicable": true,
             "rawInputs": {
-              "roleFamily": "General",
+              "roleFamily": "Mobile",
               "architectureMatches": 0,
               "productionMatches": 1,
               "projectCreditedMetricCount": 1,
@@ -41074,28 +41090,32 @@
                 "label": "Architecture & Systems Depth",
                 "score": 0,
                 "weight": 35,
-                "contribution": 0
+                "contribution": 0,
+                "applicable": true
               },
               {
                 "id": "sub_production_rigor",
                 "label": "Production Rigor & Testing",
                 "score": 33,
                 "weight": 30,
-                "contribution": 9.999999999999998
+                "contribution": 9.999999999999998,
+                "applicable": true
               },
               {
                 "id": "sub_quantified_engineering_metrics",
                 "label": "Quantified Engineering Metrics",
                 "score": 9,
                 "weight": 20,
-                "contribution": 1.866666666666667
+                "contribution": 1.866666666666667,
+                "applicable": true
               },
               {
                 "id": "sub_practical_artifacts",
                 "label": "Linked Practical Artifacts",
                 "score": 100,
                 "weight": 15,
-                "contribution": 15
+                "contribution": 15,
+                "applicable": true
               }
             ],
             "flags": []
@@ -41184,7 +41204,7 @@
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
-      "specFingerprint": "d8e9417c83a305a7632465a9b49878a01c00f114ba91a853e782756a67ce9bc5",
+      "specFingerprint": "d088015133c2e552b5d7ac24a8179f4f3e89249cece9d32470dd8fec68588576",
       "metricEvidences": [
         {
           "id": "exp_entry_1_metric_1",

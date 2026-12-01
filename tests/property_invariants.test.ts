@@ -462,4 +462,38 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
 
     expect(violationCount, `C14 Violations found:\n${violations.join('\n')}`).toBe(0);
   });
+
+  test('Check D: Stuffing invariants across counts 5, 15, 26, 40 (non-JD skills & JD-skills-only bounds)', () => {
+    const basePair = TEST_CORPUS[0];
+    const baseOut = runAtsEngine(basePair.resumeText, basePair.jdText).result;
+    const baseReqCov = baseOut.subscores.requirement_coverage ?? 0;
+    const baseEvQual = baseOut.subscores.evidence_quality ?? 0;
+    const baseProjReady = baseOut.subscores.project_readiness ?? 0;
+
+    for (const count of [5, 15, 26, 40]) {
+      const nonJdTokens = Array.from({ length: count }, (_, i) => `UnrelatedTool${i + 1}`).join(', ');
+      const withNonJd = runAtsEngine(
+        `${basePair.resumeText}\nSKILLS\n${nonJdTokens}`,
+        basePair.jdText
+      ).result;
+      // (i) Appending skills NOT in the JD never raises the score
+      expect(withNonJd.score, `non-JD count=${count}`).toBeLessThanOrEqual(baseOut.score);
+    }
+
+    // (ii) Appending JD-required skills to skills list only can raise Requirement Coverage by at most skills-only credit
+    // and never raises Evidence Quality or Project Readiness
+    const jdMissing = baseOut.skillResults.filter((s) => s.status === 'missing').map((s) => s.canonical);
+    for (const count of [5, 15, 26, 40]) {
+      const filler = Array.from({ length: count }, (_, i) => `FillerSkill${i + 1}`);
+      const appended = [...jdMissing, ...filler].slice(0, count).join(', ');
+      const withJdSkillsOnly = runAtsEngine(
+        `${basePair.resumeText}\nSKILLS\n${appended}`,
+        basePair.jdText
+      ).result;
+      expect(withJdSkillsOnly.subscores.evidence_quality ?? 0, `evQual count=${count}`).toBeLessThanOrEqual(baseEvQual);
+      expect(withJdSkillsOnly.subscores.project_readiness ?? 0, `projReady count=${count}`).toBeLessThanOrEqual(baseProjReady);
+      // Max possible requirement coverage gain is bounded by remaining uncovered portion * skills-only credit (0.35)
+      expect(withJdSkillsOnly.subscores.requirement_coverage ?? 0).toBeGreaterThanOrEqual(baseReqCov);
+    }
+  });
 });

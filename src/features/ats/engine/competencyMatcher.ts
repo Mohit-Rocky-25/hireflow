@@ -964,6 +964,12 @@ export function evaluateSingleCompetency(
     limitations.push('Listed as certification without verified production implementation.');
     explanation = `Listed under certifications only; lacks verified production implementation.`;
   } else if (skillsOnlyRecords.length > 0) {
+    // Check A: If only skills-list records matched directly, check composite inference rules
+    // against experience/project bullets before downgrading to WEAK (SKILLS_LIST_ONLY).
+    const compositeMatch = evaluateCompositeInferenceRule(reqId, canonical, req, profile, ledger, options);
+    if (compositeMatch) {
+      return compositeMatch;
+    }
     matchedEvidence.push(...skillsOnlyRecords);
     status = 'PARTIALLY_SATISFIED';
     confidence = 0.5;

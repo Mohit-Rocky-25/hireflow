@@ -144,7 +144,7 @@ describe('Stage 3 — ATS Engine Invariants & Deterministic Scoring', () => {
     const backendRes = runAtsEngine(backendResume, backendJd);
     expect(backendRes.success).toBe(true);
     if (backendRes.success) {
-      expect(backendRes.result.score).toBeGreaterThanOrEqual(70);
+      expect(backendRes.result.score).toBeGreaterThanOrEqual(75);
       expect(['Strong', 'Competitive']).toContain(backendRes.result.band);
     }
 

@@ -620,7 +620,9 @@ export function runAtsEngine(
   });
 
   const unifiedTrace = scoring.trace;
-  unifiedTrace.context.roleFamily = (options?.roleFamily || jdAnalysis.roleTitle || 'General') as any;
+  if (options?.roleFamily) {
+    unifiedTrace.context.roleFamily = options.roleFamily as any;
+  }
 
   const scoringForReportState = {
     score: scoring.score,

@@ -40,6 +40,7 @@ export interface SubFeatureDefinition {
   description: string;
   nominalWeight: number; // weight within the pillar (0-100)
   sourceKind: SourceKind;
+  appliesWhen?: string[]; // optional sub-feature applicability rule IDs (D12)
 }
 
 export interface PillarDefinition {
@@ -230,6 +231,7 @@ export interface ScoringSpec {
   profiles: ProfileDefinition[];
   archetypeProfiles?: Record<MarketArchetypeId, ArchetypeProfileDefinition>;
   applicabilityRules: ApplicabilityRule[];
+  roasterSignalFamilies?: Record<RoleFamily, { architectureKeywords: string[]; productionPatterns: string[] }>;
   evidenceTables: {
     contextWeight: ContextWeightTable;
     bulletScoring: BulletScoringTable;

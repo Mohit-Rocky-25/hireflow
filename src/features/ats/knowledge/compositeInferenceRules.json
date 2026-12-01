@@ -140,5 +140,77 @@
         "textPatterns": ["\\b(?:fastapi|docker|kubernetes|feature[- ]drift|model\\s+serving|rollout)\\b"]
       }
     ]
+  },
+  {
+    "targetCompetencyId": "monitoring_observability",
+    "targetCanonical": "Monitoring & Observability",
+    "targetAliases": ["observability", "monitoring", "Monitoring and Observability", "monitoring_observability"],
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.82,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "monitoring_tool",
+        "label": "monitoring or telemetry platform",
+        "competencyIds": ["prometheus", "grafana", "datadog", "cloudwatch"],
+        "textPatterns": ["\\b(?:prometheus|grafana|datadog|new\\s+relic|cloudwatch|elk|kibana|splunk)\\b"]
+      },
+      {
+        "id": "monitoring_context",
+        "label": "dashboards, alerting, or latency/health telemetry",
+        "competencyIds": [],
+        "textPatterns": ["\\b(?:dashboards?|alerting|alerts?|metrics?|latency|error\\s+rates?|service\\s+health|health\\s+checks?|observability|monitoring)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "ci_cd",
+    "targetCanonical": "CI/CD Pipelines",
+    "targetAliases": ["ci/cd", "cicd", "CI/CD", "ci_cd"],
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.80,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "ci_tool",
+        "label": "CI/CD automation tool",
+        "competencyIds": ["jenkins", "github_actions", "gitlab_ci"],
+        "textPatterns": ["\\b(?:jenkins|github\\s+actions|gitlab\\s+ci|circleci|azure\\s+devops)\\b"]
+      },
+      {
+        "id": "ci_context",
+        "label": "pipeline, build, deploy, or workflow context",
+        "competencyIds": [],
+        "textPatterns": ["\\b(?:pipelines?|builds?|deploy(?:ed|ing|ments?)?|workflows?|releases?|ci/cd|automated)\\b"]
+      }
+    ]
+  },
+  {
+    "targetCompetencyId": "microservices",
+    "targetCanonical": "Microservices Architecture",
+    "targetAliases": ["microservices", "Microservices", "microservice"],
+    "minIndependentAtoms": 2,
+    "allowedAdjacentWindow": 0,
+    "validSections": ["experience", "projects"],
+    "confidence": 0.80,
+    "requireProductionWhenJdDemands": true,
+    "atoms": [
+      {
+        "id": "service_topology",
+        "label": "microservice or service-to-service architecture",
+        "competencyIds": ["microservices"],
+        "textPatterns": ["\\b(?:microservices?|service-to-service(?:\\s+communication)?|api\\s+gateway|grpc\\s+between\\s+services|decomposed\\s+into\\s+services|inter-service)\\b"]
+      },
+      {
+        "id": "service_implementation",
+        "label": "distributed service communication or runtime",
+        "competencyIds": ["grpc", "rest_apis", "kafka"],
+        "textPatterns": ["\\b(?:communication|grpc|rest\\s+apis?|kafka|rabbitmq|spring\\s+boot|services|endpoints?)\\b"]
+      }
+    ]
   }
 ]

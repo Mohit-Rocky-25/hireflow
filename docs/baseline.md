@@ -7,7 +7,7 @@
 
 | Test Pair | Candidate & Role | Overall ATS Score | Hard Skills Met | Evidence Score | Seniority / Readiness | Format Safety | Top Warnings / Findings |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pair 1** | Strong CS B.Tech, 8.64 CGPA, Node/React/PG, Internship | **60 / 100** | 1/6 | N/A | N/A | N/A | None |
+| **Pair 1** | Strong CS B.Tech, 8.64 CGPA, Node/React/PG, Internship | **67 / 100** | 1/6 | N/A | N/A | N/A | None |
 | **Pair 2** | ECE B.E., Embedded C, FreeRTOS, STM32/ESP32, No internship | **42 / 100** | 4/9 | N/A | N/A | N/A | None |
 | **Pair 3** | Tier-3 IT B.Tech, 7.15 CGPA, weak verbs, no metrics | **30 / 100** | 1/6 | N/A | N/A | N/A | None |
 | **Pair 4** | Two-column interleaved paste, React/TS/Next, FinTech intern | **0 / 100** | 0/18 | N/A | N/A | N/A | None |
@@ -19,8 +19,8 @@
 ### Pair 1: Strong CS Fresher vs Campus SDE Drive
 - **Resume Fixture:** `resume_01_strong_cs.txt`
 - **JD Fixture:** `jd_01_campus_sde_fresher.txt`
-- **ATS Overall Score:** 60
-- **Band:** Needs work
+- **ATS Overall Score:** 67
+- **Band:** Competitive
 - **Confidence:** High
 - **Headline:** Low Core Coverage (1/6 must-haves met)
 - **Must Haves Met:** 1/6

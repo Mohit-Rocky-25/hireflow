@@ -57,4 +57,12 @@ This file records all architectural decisions, ambiguity resolutions, and depend
   4. **D2 Profile Follows JD Gate**: Canonical `with_jd` profile is activated only when `hasJD && jobRequirementsCount > 0`; otherwise `no_jd` applies cleanly without penalizing missing JD skills.
 - **Rationale**: Single source of truth across MethodologyPage, TalentLens, and ATS Resume Roaster while preserving Roaster's superior evidence precision.
 
+## Decision D12: Project Readiness Sub-Feature Applicability (Experienced Profile Without Projects)
+- **Context**: Experienced engineers (`2+ yrs`) frequently omit a standalone `PROJECTS` section while demonstrating architecture depth and production rigor inside `EXPERIENCE` bullets. Scoring `sub_quantified_engineering_metrics` (20%) and `sub_practical_artifacts` (15%) as `0` penalized them by 35% of `project_readiness`.
+- **Decision**: Added `rule_has_projects_or_fresher` in `CANONICAL_SCORING_SPEC.applicabilityRules` and attached it via `appliesWhen` to `sub_quantified_engineering_metrics` and `sub_practical_artifacts`. When `experienceLevel === '2+ yrs'` and no `projects` section/bullets exist, those two sub-features mark `applicable: false` and `sub_architecture_depth` / `sub_production_rigor` renormalize to `53.85%` / `46.15%` across experience + project bullets. Fresher profiles (`0-2 yrs`) remain unchanged.
+
+## Decision D13: Role Signal Library Vocabulary Families & Word-Boundary Matching
+- **Context**: `roleSignalLibraries` lacked common system-design vocabulary families and used substring `.includes()` matching.
+- **Decision**: Expanded all 7 `roleSignalLibraries` tracks with 15 vocabulary families (caching, sharding/partitioning, replication, queues/streaming, load balancing, rate limiting, idempotency, consensus/CRDT, observability, CI/CD, containers/orchestration, data pipelines, model serving, mobile/offline sync, test automation) evaluated via word-boundary matching (`matchSignalWordBoundary`) with negation filtering.
+
 

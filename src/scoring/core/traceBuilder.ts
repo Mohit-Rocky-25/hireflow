@@ -16,6 +16,8 @@ import { calculateComposite, PillarInput } from './composite';
 import { calculateScoreBand } from './band';
 import { computeSpecFingerprint } from './fingerprint';
 import { PILLAR_CALCULATORS, ResumeScoringInput } from './calculators';
+import { evaluateApplicabilityRule } from './applicability';
+export { evaluateApplicabilityRule };
 
 export interface ScoreEngineOptions {
   tool?: ToolId;
@@ -55,67 +57,7 @@ export function selectProfile(context: ScoringContext, spec: ScoringSpec): Profi
   return profile;
 }
 
-/**
- * Checks if a specific applicability rule holds under the given context & resume
- */
-export function evaluateApplicabilityRule(
-  ruleId: string,
-  context: ScoringContext,
-  resumeData: ResumeScoringInput
-): { applies: boolean; reason?: string } {
-  switch (ruleId) {
-    case 'rule_always_applies':
-      return { applies: true };
-
-    case 'rule_has_bullets': {
-      const bulletCount = (resumeData.experienceBullets?.length || 0) + (resumeData.projectBullets?.length || 0);
-      if (bulletCount === 0) {
-        return { applies: false, reason: 'No experience or project bullet points found in resume.' };
-      }
-      return { applies: true };
-    }
-
-    case 'rule_requires_experience': {
-      // Rule 2.2: Experience Fit is NOT applicable when jdLevel is entry/unknown AND candidate is Student/Intern/0-1 yr
-      const isEntryCandidate =
-        context.experienceLevel === 'Student' ||
-        context.experienceLevel === 'Intern' ||
-        (context.candidateYearsExperience !== undefined && context.candidateYearsExperience <= 1);
-
-      const isEntryJd = context.jdLevel === 'entry' || context.jdLevel === 'unknown';
-
-      if (isEntryCandidate && isEntryJd) {
-        return {
-          applies: false,
-          reason: 'Target role is entry-level or has unspecified tenure expectations for fresher profiles.',
-        };
-      }
-
-      // If experience required is 0 or undefined, not applicable
-      if (context.requiredYearsExperience === undefined || context.requiredYearsExperience <= 0) {
-        return { applies: false, reason: 'Job description specifies no minimum tenure requirement.' };
-      }
-
-      return { applies: true };
-    }
-
-    case 'rule_is_fresher_candidate':
-      return {
-        applies:
-          context.experienceLevel === 'Student' ||
-          context.experienceLevel === 'Intern' ||
-          context.experienceLevel === '0-2 yrs',
-      };
-
-    case 'rule_is_experienced_candidate':
-      return {
-        applies: context.experienceLevel === '2+ yrs',
-      };
-
-    default:
-      return { applies: true };
-  }
-}
+// evaluateApplicabilityRule moved to ./applicability and re-exported above.
 
 /**
  * Executes the core scoring engine and produces an authoritative ScoreTrace.

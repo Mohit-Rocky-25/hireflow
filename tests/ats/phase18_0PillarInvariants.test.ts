@@ -537,4 +537,183 @@ describe('Phase 18.0 — Canonical 5-Pillar Invariants, Properties & 25+ Hard Ne
     expect(expFit.effectiveWeight).toBeCloseTo(0.15, 2);
     expect(expFit.rawScore).toBeLessThan(50);
   });
+
+  it('13. D12 Acceptance: experienced candidate without projects renormalizes Project Readiness & irrelevant project bound holds', () => {
+    const expNoProj = `ALEX MERCER
+alex@example.com | +91 98765 43210
+
+EXPERIENCE
+Senior Backend Engineer | Acme Corp
+Jan 2020 - Dec 2024
+- Architected Redis caching and Kafka event streaming pipelines with idempotency and circuit breaker guards.
+- Deployed containerized services with Docker, Kubernetes, and GitHub Actions CI/CD, monitored via Prometheus and Grafana.
+- Added unit tests and integration tests cutting p99 latency by 40%.
+
+EDUCATION
+State University, B.Tech CS (2015 - 2019)
+
+SKILLS
+Go, PostgreSQL, Redis, Kafka, Docker, Kubernetes`;
+
+    const jd = `Senior Backend Engineer
+Requirements:
+- 4+ years experience with Go, PostgreSQL, Redis, Kafka, Docker, Kubernetes.`;
+
+    const resNoProj = runAtsEngine(expNoProj, jd, { skipAi: true });
+    expect(resNoProj.success).toBe(true);
+    if (!resNoProj.success) return;
+
+    const projPillar = resNoProj.result.trace!.pillars.find((p) => p.id === 'project_readiness')!;
+    const archSub = projPillar.subScores.find((s) => s.id === 'sub_architecture_depth')!;
+    const prodSub = projPillar.subScores.find((s) => s.id === 'sub_production_rigor')!;
+    const metSub = projPillar.subScores.find((s) => s.id === 'sub_quantified_engineering_metrics')!;
+    const artSub = projPillar.subScores.find((s) => s.id === 'sub_practical_artifacts')!;
+
+    expect(metSub.applicable).toBe(false);
+    expect(artSub.applicable).toBe(false);
+    expect(archSub.weight).toBeCloseTo(53.85, 1);
+    expect(prodSub.weight).toBeCloseTo(46.15, 1);
+    expect(projPillar.rawScore).toBe(Math.round(archSub.contribution + prodSub.contribution));
+
+    // Acceptance 2: adding an irrelevant project never raises score beyond artifacts & project-metrics allowance
+    const withIrrelevantProj = `${expNoProj}
+
+PROJECTS
+Recipe Blog | HTML, CSS
+- Built static recipe blog pages for personal notes.`;
+    const resWithProj = runAtsEngine(withIrrelevantProj, jd, { skipAi: true });
+    expect(resWithProj.success).toBe(true);
+    if (!resWithProj.success) return;
+    expect(resWithProj.result.score - resNoProj.result.score).toBeLessThanOrEqual(6);
+  });
+
+  it('14. D13 Signal libraries: positive & hard-negative word-boundary checks across 6 domains', () => {
+    const domains: Array<{ jdTitle: string; pos: string; neg: string }> = [
+      { jdTitle: 'Backend Engineer', pos: 'Implemented Redis caching and idempotency keys with Prometheus alerting.', neg: 'Studied distributed systems concepts.' },
+      { jdTitle: 'Frontend Engineer', pos: 'Built React component architecture with code splitting and Playwright e2e tests.', neg: 'Viewed UI mockups.' },
+      { jdTitle: 'Full-stack Engineer', pos: 'Designed RESTful API with rate limiting, Docker, and Vitest unit tests.', neg: 'Read fullstack blog posts.' },
+      { jdTitle: 'Data/ML Engineer', pos: 'Built Airflow ETL data pipeline and Triton model serving with pytest.', neg: 'Watched ML lecture.' },
+      { jdTitle: 'Mobile Engineer', pos: 'Built offline-first Android app with WorkManager background sync and Fastlane CI/CD.', neg: 'Downloaded mobile SDK.' },
+      { jdTitle: 'DevOps Engineer', pos: 'Managed Kubernetes GitOps with Terraform, canary deployments, and Grafana SLOs.', neg: 'Attended cloud webinar.' },
+    ];
+
+    for (const d of domains) {
+      const makeRes = (bullet: string) => `CANDIDATE
+cand@example.com | +91 98765 43210
+
+EXPERIENCE
+${d.jdTitle} | Corp
+Jan 2021 - Dec 2024
+- ${bullet}
+
+EDUCATION
+University, B.Tech CS (2016 - 2020)
+
+SKILLS
+Git, SQL`;
+      const posOut = runAtsEngine(makeRes(d.pos), `${d.jdTitle}\nRequirements:\n- 3+ years experience.`, { skipAi: true });
+      const negOut = runAtsEngine(makeRes(d.neg), `${d.jdTitle}\nRequirements:\n- 3+ years experience.`, { skipAi: true });
+      expect(posOut.success && negOut.success).toBe(true);
+      if (!posOut.success || !negOut.success) continue;
+      const posProj = posOut.result.trace!.pillars.find((p) => p.id === 'project_readiness')!;
+      const negProj = negOut.result.trace!.pillars.find((p) => p.id === 'project_readiness')!;
+      expect(posProj.rawScore, d.jdTitle).toBeGreaterThan(negProj.rawScore);
+    }
+  });
+
+  it('15. Check A: 20 hard negatives for monitoring/CI/microservices & directly-supported-skill invariant', () => {
+    const hardNegatives = [
+      'SKILLS\nPrometheus, Grafana, Datadog, Jenkins, GitHub Actions, Microservices',
+      '- Never used Prometheus or Grafana dashboards in production.',
+      '- Did not implement CI/CD pipelines with Jenkins or GitHub Actions.',
+      '- No experience with microservices or service-to-service communication.',
+      '- Watched Prometheus and Grafana monitoring tutorial on YouTube.',
+      '- Completed online course on Jenkins CI/CD pipelines.',
+      '- Learned about microservices architecture and API gateway in class.',
+      '- Evaluated Datadog for alerting metrics but did not adopt it.',
+      '- Considered GitHub Actions for build workflows without implementing.',
+      '- Assisted team members while they managed New Relic dashboards.',
+      '- Familiar with CloudWatch logs and ELK Splunk terminology.',
+      '- Basic understanding of GitLab CI and CircleCI pipelines.',
+      '- Exposure to Azure DevOps release workflows in bootcamp.',
+      '- Read documentation on gRPC between services and API gateways.',
+      '- Not responsible for Kibana error rate alerting dashboards.',
+      '- Excluded Jenkins automated deployments from scope.',
+      '- Zero hands-on experience with Prometheus health checks.',
+      '- Academic assignment on decomposed into services architecture.',
+      '- Attended workshop on observability metrics and alerting.',
+      '- Self-taught Docker and Kubernetes without production deployment.',
+    ];
+
+    const jd = `Senior Backend Engineer
+Requirements:
+- Monitoring and Observability
+- CI/CD Pipelines
+- Microservices Architecture`;
+
+    for (const neg of hardNegatives) {
+      const resume = `CANDIDATE\ncand@example.com | +91 98765 43210\n\nEXPERIENCE\nBackend Engineer | Corp\nJan 2021 - Dec 2024\n- Built Java REST APIs for internal reporting.\n${neg.startsWith('SKILLS') ? '' : neg}\n\nEDUCATION\nUniversity, B.Tech CS (2016 - 2020)\n\n${neg.startsWith('SKILLS') ? neg : 'SKILLS\nJava'}`;
+      const out = runAtsEngine(resume, jd, { skipAi: true });
+      expect(out.success).toBe(true);
+      if (!out.success) continue;
+      for (const id of ['monitoring_observability', 'ci_cd', 'microservices']) {
+        const sr = out.result.skillResults.find((s) => s.skillId === id);
+        if (sr) {
+          expect(sr.status, `${id} on ${neg}`).not.toBe('verified');
+          expect(sr.status, `${id} on ${neg}`).not.toBe('inferred');
+        }
+      }
+    }
+
+    // Directly-supported-skill invariant across corpus + audit pair
+    const auditResume = fs.readFileSync(path.resolve(process.cwd(), 'fixtures/ats/audit-2026-11-30/resume.md'), 'utf8');
+    const auditJd = fs.readFileSync(path.resolve(process.cwd(), 'fixtures/ats/audit-2026-11-30/jd.md'), 'utf8');
+    const auditOut = runAtsEngine(auditResume, auditJd, { skipAi: true });
+    expect(auditOut.success).toBe(true);
+    if (auditOut.success) {
+      const mon = auditOut.result.skillResults.find((s) => s.skillId === 'monitoring_observability')!;
+      expect(mon.status).toBe('inferred');
+    }
+
+    for (const pair of CORPUS_PAIRS) {
+      const out = runAtsEngine(pair.resume.text, pair.jd.text, { skipAi: true });
+      if (!out.success) continue;
+      for (const sr of out.result.skillResults) {
+        if (sr.status === 'weak') {
+          const limitations = sr.matchResult?.limitations || [];
+          expect(
+            limitations.length > 0 || (sr.matchResult?.evidenceContexts || []).every((c) => c.startsWith('SKILLS_SECTION') || c.startsWith('PERSONAL_PROJECT') || c.startsWith('COURSEWORK') || c.startsWith('CERTIFICATION')),
+            `${pair.id} ${sr.skillId} weak without reason`
+          ).toBe(true);
+        }
+      }
+    }
+  }, 20000);
+
+  it('16. Check B: 4y10m vs bare 4-7 years uses lower bound 48m (scoreFactor 1.0) and upper bound only for overqualification', () => {
+    const fourTen = `VIKRAM RAO\nvikram@example.com | +91 98765 43213\n\nEXPERIENCE\nSoftware Engineer | Gamma Corp\nJan 2020 - Oct 2024\n- Built Java and Kafka distributed pipelines.\n\nEDUCATION\nNIT, B.Tech CS (2015 - 2019)\n\nSKILLS\nJava, Kafka`;
+    const bareRangeJd = `Senior Backend Engineer\n4-7 years\nRequirements:\n- Java and Kafka.`;
+    const out = runAtsEngine(fourTen, bareRangeJd, { skipAi: true });
+    expect(out.success).toBe(true);
+    if (!out.success) return;
+    expect(out.result.seniorityFit.requiredYears).toBe(4);
+    expect(out.result.subscores.experience_fit).toBe(15);
+    expect(out.result.trace!.overqualified).toBe(false);
+  });
+
+  it('17. Check C: No-JD baseline detects roleFamily across 4 domains', () => {
+    const cases: Array<[string, string]> = [
+      ['Backend Engineer', 'Built Go and PostgreSQL microservices handling 10k QPS.'],
+      ['Frontend Engineer', 'Built React TypeScript design system and optimized LCP.'],
+      ['Data Engineer', 'Built PyTorch and Airflow ETL data pipelines on Spark.'],
+      ['DevOps Engineer', 'Managed Kubernetes clusters, Terraform IaC, and CI/CD pipelines.'],
+    ];
+    for (const [title, bullet] of cases) {
+      const resume = `CANDIDATE\nc@example.com | +91 98765 43210\n\nEXPERIENCE\n${title} | Acme Corp\nJan 2021 - Dec 2024\n- ${bullet}\n- Automated integration tests and production monitoring.\n\nEDUCATION\nUniversity, B.Tech CS (2016 - 2020)\n\nSKILLS\nGit, Docker`;
+      const out = runAtsEngine(resume, '', { skipAi: true });
+      expect(out.success, title).toBe(true);
+      if (!out.success) continue;
+      expect(out.result.trace!.context.roleFamily, title).not.toBe('General');
+    }
+  });
 });

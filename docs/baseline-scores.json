@@ -9,13 +9,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 54,
+      "score": 57,
       "band": "Needs work",
       "headline": "Low Core Coverage (2/7 must-haves met)",
       "subscores": {
         "requirement_coverage": 13.2,
         "evidence_quality": 12.5,
-        "project_readiness": 15.6,
+        "project_readiness": 18,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
@@ -183,13 +183,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 75,
+      "score": 77,
       "band": "Competitive",
       "headline": "Partial Core Match (5/10 must-haves met)",
       "subscores": {
         "requirement_coverage": 21.3,
         "evidence_quality": 19.5,
-        "project_readiness": 10.5,
+        "project_readiness": 12.8,
         "parser_friendliness": 8.5,
         "experience_fit": 15
       },
@@ -299,11 +299,11 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 67,
+      "score": 68,
       "band": "Competitive",
-      "headline": "Low Core Coverage (3/9 must-haves met)",
+      "headline": "Low Core Coverage (4/9 must-haves met)",
       "subscores": {
-        "requirement_coverage": 21.2,
+        "requirement_coverage": 22.8,
         "evidence_quality": 21.3,
         "project_readiness": 11.4,
         "parser_friendliness": 12.8,
@@ -357,13 +357,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 41,
+      "score": 43,
       "band": "Weak match",
       "headline": "Low Core Coverage (1/4 must-haves met)",
       "subscores": {
         "requirement_coverage": 15.2,
         "evidence_quality": 9.8,
-        "project_readiness": 3,
+        "project_readiness": 5.4,
         "parser_friendliness": 12.8,
         "experience_fit": 0
       },
@@ -473,13 +473,13 @@
     "hasJd": false,
     "atsRoaster": {
       "success": true,
-      "score": 38,
+      "score": 36,
       "band": "Weak match",
-      "headline": "38% ATS Fit (Weak match)",
+      "headline": "36% ATS Fit (Weak match)",
       "subscores": {
         "requirement_coverage": 14.8,
         "evidence_quality": 10.9,
-        "project_readiness": 2.6,
+        "project_readiness": 0,
         "parser_friendliness": 10,
         "experience_fit": 0
       },
@@ -1120,13 +1120,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 71,
+      "score": 73,
       "band": "Competitive",
       "headline": "Strong Core Match (2/2 must-haves met)",
       "subscores": {
         "requirement_coverage": 35,
         "evidence_quality": 11.8,
-        "project_readiness": 10.5,
+        "project_readiness": 12.8,
         "parser_friendliness": 8.5,
         "experience_fit": 15
       },
@@ -1187,13 +1187,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 63,
-      "band": "Needs work",
+      "score": 70,
+      "band": "Competitive",
       "headline": "Low Core Coverage (3/11 must-haves met)",
       "subscores": {
         "requirement_coverage": 16.1,
         "evidence_quality": 15,
-        "project_readiness": 8.7,
+        "project_readiness": 15,
         "parser_friendliness": 8.5,
         "experience_fit": 15
       },
@@ -1245,13 +1245,13 @@
     "hasJd": true,
     "atsRoaster": {
       "success": true,
-      "score": 72,
+      "score": 70,
       "band": "Competitive",
       "headline": "Strong Core Match (1/1 must-haves met)",
       "subscores": {
         "requirement_coverage": 35,
         "evidence_quality": 21.5,
-        "project_readiness": 3.8,
+        "project_readiness": 2.3,
         "parser_friendliness": 10,
         "experience_fit": 1.5
       },

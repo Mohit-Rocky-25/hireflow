@@ -8,6 +8,7 @@ import { ConfirmedRequirement, SubScoreTraceItem, ScoringContext } from '../type
 import { evaluateEvidenceCredit, MentionContext, CreditModifier } from '../evidenceCredit';
 import { scoreBullets, scoreBullet } from '../bulletScorer';
 import { matchTokenInText } from '../tokenizer';
+import { evaluateApplicabilityRule } from '../applicability';
 
 export interface ResolvedRequirementEvidence {
   id: string;
@@ -388,21 +389,71 @@ export function computeProjectReadiness(
     const metricScore = Math.min(100, Math.max(0, ev.projectMetricScoreFactor * 100));
     const artifactScore = ev.linkedArtifactsCount > 0 ? 100 : (resumeData.projectBullets.length > 0 ? 40 : 0);
 
-    const archWeight = getSubFeatureWeight(spec, 'project_readiness', 'sub_architecture_depth', 35);
-    const prodWeight = getSubFeatureWeight(spec, 'project_readiness', 'sub_production_rigor', 30);
-    const metricWeight = getSubFeatureWeight(spec, 'project_readiness', 'sub_quantified_engineering_metrics', 20);
-    const artifactWeight = getSubFeatureWeight(spec, 'project_readiness', 'sub_practical_artifacts', 15);
+    const projectPillarDef = spec.pillars.find((p) => p.id === 'project_readiness');
+    const getSubDef = (id: string) => projectPillarDef?.subFeatures.find((sf) => sf.id === id);
 
-    const subScores: SubScoreTraceItem[] = [
-      { id: 'sub_architecture_depth', label: 'Architecture & Systems Depth', score: Math.round(archScore), weight: archWeight, contribution: (archScore * archWeight) / 100 },
-      { id: 'sub_production_rigor', label: 'Production Rigor & Testing', score: Math.round(prodScore), weight: prodWeight, contribution: (prodScore * prodWeight) / 100 },
-      { id: 'sub_quantified_engineering_metrics', label: 'Quantified Engineering Metrics', score: Math.round(metricScore), weight: metricWeight, contribution: (metricScore * metricWeight) / 100 },
-      { id: 'sub_practical_artifacts', label: 'Linked Practical Artifacts', score: Math.round(artifactScore), weight: artifactWeight, contribution: (artifactScore * artifactWeight) / 100 },
-    ];
+    const rawSubItems: Array<{
+      id: string;
+      label: string;
+      score: number;
+      nominalWeight: number;
+      applies: boolean;
+      reason?: string;
+    }> = [
+      {
+        id: 'sub_architecture_depth',
+        label: 'Architecture & Systems Depth',
+        score: archScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_architecture_depth', 35),
+      },
+      {
+        id: 'sub_production_rigor',
+        label: 'Production Rigor & Testing',
+        score: prodScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_production_rigor', 30),
+      },
+      {
+        id: 'sub_quantified_engineering_metrics',
+        label: 'Quantified Engineering Metrics',
+        score: metricScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_quantified_engineering_metrics', 20),
+      },
+      {
+        id: 'sub_practical_artifacts',
+        label: 'Linked Practical Artifacts',
+        score: artifactScore,
+        nominalWeight: getSubFeatureWeight(spec, 'project_readiness', 'sub_practical_artifacts', 15),
+      },
+    ].map((item) => {
+      const rules = getSubDef(item.id)?.appliesWhen || [];
+      let applies = true;
+      let reason: string | undefined;
+      for (const rId of rules) {
+        const res = evaluateApplicabilityRule(rId, context, resumeData);
+        if (!res.applies) {
+          applies = false;
+          reason = res.reason;
+          break;
+        }
+      }
+      return { ...item, applies, reason };
+    });
 
-    const rawScore = Math.round(
-      (archScore * archWeight + prodScore * prodWeight + metricScore * metricWeight + artifactScore * artifactWeight) / 100
-    );
+    const activeWeightSum = rawSubItems.reduce((acc, s) => acc + (s.applies ? s.nominalWeight : 0), 0);
+    const subScores: SubScoreTraceItem[] = rawSubItems.map((s) => {
+      const effWeight = s.applies && activeWeightSum > 0 ? (s.nominalWeight / activeWeightSum) * 100 : 0;
+      return {
+        id: s.id,
+        label: s.label,
+        score: s.applies ? Math.round(s.score) : 0,
+        weight: Math.round(effWeight * 100) / 100,
+        contribution: s.applies ? (s.score * effWeight) / 100 : 0,
+        applicable: s.applies,
+        ...(s.reason ? { notApplicableReason: s.reason } : {}),
+      };
+    });
+
+    const rawScore = Math.round(subScores.reduce((acc, s) => acc + s.contribution, 0));
 
     return {
       rawScore: Math.min(100, Math.max(0, rawScore)),
@@ -414,7 +465,7 @@ export function computeProjectReadiness(
         projectCreditedMetricCount: ev.projectCreditedMetricCount,
         linkedArtifactsCount: ev.linkedArtifactsCount,
       },
-      flags: [],
+      flags: rawSubItems.filter((s) => !s.applies && s.reason).map((s) => s.reason!),
     };
   }
 

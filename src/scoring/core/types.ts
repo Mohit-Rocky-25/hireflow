@@ -38,8 +38,10 @@ export interface SubScoreTraceItem {
   id: string;
   label: string;
   score: number;        // 0-100
-  weight: number;       // nominal sub-weight (0-100)
+  weight: number;       // nominal or renormalized sub-weight (0-100)
   contribution: number; // score * (weight / 100)
+  applicable?: boolean;
+  notApplicableReason?: string;
 }
 
 export interface PillarTraceItem {

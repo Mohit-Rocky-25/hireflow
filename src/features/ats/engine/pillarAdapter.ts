@@ -153,6 +153,61 @@ function mapJdLevel(
   return detectedLevel;
 }
 
+export function matchSignalWordBoundary(text: string, term: string): boolean {
+  if (!text || !term) return false;
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(text);
+}
+
+export function resolveRoleFamily(input: PillarAdapterInput): RoleFamily {
+  if (input.roleFamily) return input.roleFamily;
+
+  const jdText = (input.jdText || '').trim();
+  const hasJd = jdText.length > 30;
+  const titleSource = hasJd
+    ? [
+        input.jobAnalysis?.internalClassification || '',
+        input.jobAnalysis?.roleId || '',
+        input.jobAnalysis?.employerProvidedTitle || '',
+        input.jobAnalysis?.roleTitle || '',
+      ]
+        .join(' ')
+        .toLowerCase()
+    : input.experience.map((e) => e.title || '').join(' ').toLowerCase();
+
+  const classifyText = (src: string, includeBroadInfra: boolean): RoleFamily | null => {
+    if (/\b(?:full[- ]?stack|mern|mean)\b/.test(src)) return 'Full-stack';
+    if (/\b(?:data scientist|machine learning|ml engineer|data engineer|ai engineer)\b/.test(src)) return 'Data/ML';
+    if (/\b(?:android|ios|mobile|react native|flutter)\b/.test(src)) return 'Mobile';
+    if (/\b(?:frontend|front-end|ui engineer|react developer)\b/.test(src)) return 'Frontend';
+    if (/\b(?:devops|sre|site reliability|platform engineer|cloud infrastructure)\b/.test(src)) return 'DevOps';
+    if (/\b(?:backend|back-end|server-side|distributed systems)\b/.test(src)) return 'Backend';
+    if (!includeBroadInfra) return null;
+    if (/\b(?:pytorch|tensorflow|etl|airflow|spark)\b/.test(src)) return 'Data/ML';
+    if (/\b(?:swiftui|jetpack compose|kotlin)\b/.test(src)) return 'Mobile';
+    if (/\b(?:angular|vue\.js|next\.js|lighthouse|wcag)\b/.test(src)) return 'Frontend';
+    if (/\b(?:microservices|spring boot|golang|go\b|postgresql|kafka|redis)\b/.test(src)) return 'Backend';
+    if (/\b(?:kubernetes|k8s|terraform)\b/.test(src)) return 'DevOps';
+    return null;
+  };
+
+  const fromTitle = classifyText(titleSource, false);
+  if (fromTitle) return fromTitle;
+
+  const combinedSource = hasJd
+    ? `${titleSource} ${jdText.slice(0, 600).toLowerCase()}`
+    : [
+        titleSource,
+        ...input.experience.map((e) => e.bullets.map((b) => b.rawText).join(' ')),
+        ...input.projects.map((p) => `${p.title} ${p.bullets.map((b) => b.rawText).join(' ')}`),
+        input.sections.filter((s) => s.type === 'skills').map((s) => s.content).join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+  return classifyText(combinedSource, true) || 'General';
+}
+
 export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarAdapterOutput {
   const spec = CANONICAL_SCORING_SPEC;
   const {
@@ -225,7 +280,7 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
   });
 
   const jdPresentBaseline = Boolean(jdText && jdText.trim().length > 30);
-  const roleFamilyForBaseline: RoleFamily = input.roleFamily || 'General';
+  const roleFamilyForBaseline = resolveRoleFamily(input);
   const roleLibForBaseline =
     spec.roleSignalLibraries[roleFamilyForBaseline] || spec.roleSignalLibraries.General;
 
@@ -395,16 +450,19 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
     ...projBullets.map((b) => buildResolvedBullet(b, 'project')),
   ];
 
-  // Architecture & Production rigor counts across experience & project bullets
-  const roleFamily: RoleFamily = input.roleFamily || 'General';
-  const roleLib = spec.roleSignalLibraries[roleFamily] || spec.roleSignalLibraries.General;
-  const bulletCorpusLower = allBullets.map((b) => b.rawText.toLowerCase()).join('\n');
+  // Architecture & Production rigor counts across experience & project bullets (D13 word-boundary matching)
+  const roleFamily: RoleFamily = roleFamilyForBaseline;
+  const roleLib =
+    spec.roasterSignalFamilies?.[roleFamily] ||
+    spec.roleSignalLibraries[roleFamily] ||
+    spec.roleSignalLibraries.General;
+  const bulletCorpus = allBullets.filter((b) => !b.isNegated).map((b) => b.rawText).join('\n');
 
   const architectureSignalsCount = roleLib.architectureKeywords.filter((kw) =>
-    bulletCorpusLower.includes(kw.toLowerCase())
+    matchSignalWordBoundary(bulletCorpus, kw)
   ).length;
   const productionRigorSignalsCount = roleLib.productionPatterns.filter((pat) =>
-    bulletCorpusLower.includes(pat.toLowerCase())
+    matchSignalWordBoundary(bulletCorpus, pat)
   ).length;
 
   // Candidate tenure & D2 evaluation profile

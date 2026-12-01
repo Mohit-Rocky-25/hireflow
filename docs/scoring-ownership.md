@@ -32,8 +32,6 @@ Every Roaster signal has **exactly one** target owner per Design Decision D7.
 | File:Line | Constant / Expression | Justification |
 |---|---|---|
 | `src/features/ats/engine/bm25.ts:35` | `b = 0.75` | Classic BM25 length-normalization hyperparameter (lexical retrieval, not pillar scoring). |
-| `src/features/ats/engine/reportState.ts:461` | `0.001` | Floating-point comparison tolerance when validating ledger arithmetic. |
-| `src/features/ats/engine/reportState.ts:710` | `verified * 1.0 + weak * 0.25 + tiers * 0.1` | Legacy v4 display formula fallback string (unused when canonical `trace.pillars` is present). |
 | `src/features/ats/fileParser.ts:77` | `0.15` | Binary text corruption detection ratio threshold (document ingestion guard). |
 | `src/features/ats/fileParser.ts:195` | `0.95`, `0.05` | PDF header/footer margin geometry coordinates. |
 | `src/features/ats/fileParser.ts:219-220` | `0.46`, `0.54` | PDF two-column layout split geometry coordinates. |
