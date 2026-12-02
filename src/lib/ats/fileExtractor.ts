@@ -21,7 +21,11 @@ import {
   verifyMagicBytes,
   withParserTimeout,
 } from '../secureFileValidator';
-import { parseResumeFile } from '../../features/ats/fileParser';
+import {
+  parseResumeFile,
+  resolveV5CompatibleResumeText,
+  normalizeExtractedText as p2NormalizeExtractedText,
+} from '../../features/ats/fileParser';
 import JSZip from 'jszip';
 import { DOMParser } from '@xmldom/xmldom';
 
@@ -570,6 +574,8 @@ async function extractFromPdfBuffer(
     ok: true,
     data: {
       text: normalizedText,
+      v51Text: p2NormalizeExtractedText(rawJoined),
+      rawText: rawJoined,
       lines: allLines,
       pages: totalPages,
       links: Array.from(linksSet),
@@ -850,6 +856,8 @@ async function extractFromDocxBuffer(
           ok: true as const,
           data: {
             text: normalizedText,
+            v51Text: p2NormalizeExtractedText(rawJoined),
+            rawText: rawJoined,
             lines: extractionLines,
             pages: 1,
             links: Array.from(linksSet),
@@ -868,12 +876,15 @@ async function extractFromDocxBuffer(
     if (originalFile) {
       try {
         const fallbackRes = await parseResumeFile(originalFile);
-        if (fallbackRes.success) {
+        const compat = resolveV5CompatibleResumeText(fallbackRes);
+        if (compat) {
           return {
             ok: true,
             data: {
-              text: normalizeExtractedText(fallbackRes.text),
-              lines: fallbackRes.text.split('\n').map((l, i) => ({ text: l, page: 1, x: 0, y: i, fontSize: 10 })),
+              text: compat.v5Text,
+              v51Text: compat.v51Text,
+              rawText: compat.rawText,
+              lines: compat.v5Text.split('\n').map((l, i) => ({ text: l, page: 1, x: 0, y: i, fontSize: 10 })),
               pages: fallbackRes.pageCount || 1,
               links: [],
               warnings: ['mammoth-fallback', ...(fallbackRes.isScanned ? ['image-only-docx'] : [])],
@@ -1010,6 +1021,8 @@ export async function extractFromFile(file: File): Promise<ExtractorOutcome> {
       ok: true,
       data: {
         text,
+        v51Text: p2NormalizeExtractedText(raw),
+        rawText: raw,
         lines: text.split('\n').map((l, i) => ({ text: l, page: 1, x: 0, y: i, fontSize: 10 })),
         pages: 1,
         links: [],

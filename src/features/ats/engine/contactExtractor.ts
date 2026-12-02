@@ -35,16 +35,22 @@ export function extractContactInfo(resumeText: string): ContactInfo {
 
   // 6. Candidate Name heuristic (first non-empty line without emails, URLs, or section titles)
   let candidateName: string | null = null;
-  const invalidNameTokens = /\b(?:resume|curriculum|vitae|phone|email|profile|github|linkedin|portfolio|summary|experience|education|skills|projects|objective|contact|page)\b/i;
+  const invalidNameTokens = /\b(?:resume|curriculum|vitae|phone|email|profile|github|linkedin|portfolio|summary|experience|education|skills|projects|objective|contact|page|redacted|anonymous|candidate|references?|referees?)\b/i;
+  const sectionStopHeading = /^(?:summary|experience|education|skills|projects|objective|references?|referees?|certifications?|achievements?)\s*:?$/i;
   for (let i = 0; i < Math.min(lines.length, 6); i++) {
     const line = lines[i]
       .trim()
       .replace(/^#{1,6}\s+/, '')
       .replace(/^[*_]{1,2}|[*_]{1,2}$/g, '')
       .trim();
+    if (sectionStopHeading.test(line)) {
+      break;
+    }
     if (
       line.length >= 2 &&
       line.length < 50 &&
+      !/^[*\-•▪●]\s+/.test(line) &&
+      !(line.endsWith('.') && line.split(/\s+/).length > 2) &&
       !line.includes('@') &&
       !line.includes('http') &&
       !line.includes('www.') &&
@@ -52,7 +58,7 @@ export function extractContactInfo(resumeText: string): ContactInfo {
       !line.includes('+') &&
       !/\d/.test(line) &&
       !invalidNameTokens.test(line) &&
-      /^[A-Za-z\s.'-]+$/.test(line)
+      /^[\p{L}\s.'-]+$/u.test(line)
     ) {
       candidateName = line;
       break;

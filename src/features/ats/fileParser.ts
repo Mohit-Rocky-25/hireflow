@@ -29,11 +29,41 @@ async function getPdfJs() {
 export interface FileParseResult {
   success: boolean;
   text: string;
+  rawText?: string;
+  v5CompatibleText?: string;
+  extractionMethod?: 'pdf' | 'docx' | 'text';
+  removedHeadersFooters?: Array<{ page: number; text: string; position: 'header' | 'footer' }>;
   wordCount: number;
   pageCount?: number;
   fileName: string;
   error?: string;
   isScanned?: boolean;
+}
+
+/**
+ * Deterministic P2.0.2.1 V5/V5.1 compatibility adapter:
+ * - Returns null for failed, scanned, or empty parses (never turns unreadable docs into V5 evaluations).
+ * - Routes pre-P2.0-compatible representation to V5 and improved P2.0 normalized text to V5.1.
+ */
+export function resolveV5CompatibleResumeText(
+  parsed: FileParseResult
+): { v5Text: string; v51Text: string; rawText: string } | null {
+  if (!parsed.success || parsed.isScanned) return null;
+  const v51Text = (parsed.text || '').trim();
+  const rawText = parsed.rawText ?? parsed.text ?? '';
+  const candidateV5 =
+    parsed.v5CompatibleText && parsed.v5CompatibleText.trim().length > 0
+      ? parsed.v5CompatibleText
+      : rawText.trim().length > 0
+        ? normalizeExtractedText(rawText)
+        : v51Text;
+
+  if (!candidateV5.trim() || !v51Text) return null;
+  return {
+    v5Text: candidateV5,
+    v51Text,
+    rawText,
+  };
 }
 
 import { countWords } from '../../lib/wordCount';
@@ -103,7 +133,9 @@ export function normalizeExtractedText(raw: string): string {
       // Fix hyphenated line breaks (word split across lines)
       .replace(/(\b[A-Za-z]+)-\s*\r?\n\s*([A-Za-z]+\b)/g, '$1$2')
       // Convert standard and exotic bullet glyphs at line start or after space to "- "
-      .replace(/(?:^|[\r\n])\s*[•▪●◦–—*→►›\u2022\u25E6\u25AA\u25AB\u2043\u2219]\s+/gm, '\n- ')
+      // (preserve en/em dashes when followed by digits/years to avoid corrupting date ranges or negative numbers)
+      .replace(/(?:^|[\r\n])\s*[•▪●◦*→►›\u2022\u25E6\u25AA\u25AB\u2043\u2219]\s+/gm, '\n- ')
+      .replace(/(?:^|[\r\n])\s*[–—]\s+(?!\d)/gm, '\n- ')
       .replace(/\s+[•▪●◦→►›\u2022\u25E6\u25AA\u25AB]\s+/g, ' - ')
       // Normalize line breaks
       .replace(/\r\n|\r/g, '\n')
@@ -157,10 +189,49 @@ function assembleLinesFromItems(items: TextItemWithPos[]): string[] {
   return lines;
 }
 
+function assemblePdfPageLines(items: TextItemWithPos[], pageWidth: number, pageHeight: number): string[] {
+  if (items.length === 0) return [];
+  const midX = pageWidth * 0.5;
+  const leftMargin = pageWidth * 0.46; // spec-exempt: PDF column geometry
+  const rightMargin = pageWidth * 0.54; // spec-exempt: PDF column geometry
+
+  const leftColItems = items.filter(it => it.x < leftMargin);
+  const rightColItems = items.filter(it => it.x > rightMargin);
+  const bridgingItems = items.filter(it => it.x >= leftMargin && it.x <= rightMargin);
+
+  const isTwoColumn =
+    items.length >= 10 &&
+    leftColItems.length >= items.length * 0.25 &&
+    rightColItems.length >= items.length * 0.25 &&
+    bridgingItems.length <= items.length * 0.15;
+
+  if (isTwoColumn) {
+    const columnItems = items.filter(it => (it.x < leftMargin || it.x > rightMargin) && (it.width || 0) < pageWidth * 0.55);
+    const topColY = columnItems.length > 0 ? Math.max(...columnItems.map(it => it.y)) : pageHeight;
+
+    const headerItems = items.filter(it => it.y > topColY + 4 || (it.width || 0) >= pageWidth * 0.55);
+    const remainingItems = items.filter(it => !headerItems.includes(it));
+
+    const headerLines = assembleLinesFromItems(headerItems);
+    const col1Lines = assembleLinesFromItems(remainingItems.filter(it => it.x < midX));
+    const col2Lines = assembleLinesFromItems(remainingItems.filter(it => it.x >= midX));
+
+    return headerLines.length > 0
+      ? [...headerLines, '', ...col1Lines, '', ...col2Lines]
+      : [...col1Lines, '', ...col2Lines];
+  }
+  return assembleLinesFromItems(items);
+}
+
 /**
  * Extracts clean text from PDF using PDF.js with two-column detection and header/footer filtering.
  */
-async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{ text: string; pageCount: number }> {
+async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{
+  text: string;
+  rawText: string;
+  pageCount: number;
+  removedHeadersFooters: Array<{ page: number; text: string; position: 'header' | 'footer' }>;
+}> {
   const pdfjsLib = await getPdfJs();
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(buffer),
@@ -171,6 +242,9 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{ text: string; 
   const pdf = await loadingTask.promise;
   const pageCount = Math.min(pdf.numPages, MAX_PDF_PAGES);
   const pageTexts: string[] = [];
+  const rawPageTexts: string[] = [];
+  const removedHeadersFooters: Array<{ page: number; text: string; position: 'header' | 'footer' }> = [];
+  const rawPageItems: Array<{ pageNum: number; items: TextItemWithPos[]; pageWidth: number; pageHeight: number }> = [];
   let totalExtractedChars = 0;
 
   for (let pageNum = 1; pageNum <= pageCount; pageNum++) {
@@ -195,6 +269,11 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{ text: string; 
           const isHeaderOrFooterY = y > pageHeight * 0.95 || y < pageHeight * 0.05; // spec-exempt: PDF margin geometry
           const isPageNumberPattern = /^(?:page\s*\d+(?:\s*(?:of|\/)\s*\d+)?|\d+\s*(?:of|\/)\s*\d+|\d+)$/i.test(trimmedStr);
           if (isHeaderOrFooterY && isPageNumberPattern) {
+            removedHeadersFooters.push({
+              page: pageNum,
+              text: trimmedStr,
+              position: y > pageHeight * 0.95 ? 'header' : 'footer',
+            });
             continue;
           }
         }
@@ -207,55 +286,62 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{ text: string; 
         });
       }
     }
+    rawPageItems.push({ pageNum, items, pageWidth, pageHeight });
+    rawPageTexts.push(assemblePdfPageLines(items, pageWidth, pageHeight).join('\n'));
+  }
 
-    if (items.length === 0) {
-      pageTexts.push('');
-      continue;
+  // Detect repeated running headers/footers across multiple pages (top 7% or bottom 7% appearing on >= 2 pages)
+  // Guard: never strip lines that contain employment date ranges or standard section headings
+  const repeatedMarginTexts = new Set<string>();
+  if (pageCount > 1) {
+    const marginFreq = new Map<string, number>();
+    for (const p of rawPageItems) {
+      const seenOnPage = new Set<string>();
+      for (const it of p.items) {
+        if (it.y > p.pageHeight * 0.93 || it.y < p.pageHeight * 0.07) {
+          const trimmed = it.str.trim();
+          const key = trimmed.toLowerCase();
+          const isSectionOrDate =
+            /\b(?:19|20)\d{2}\b/.test(trimmed) ||
+            /^(?:experience|education|projects|skills|summary)\b/i.test(trimmed);
+          if (key.length >= 3 && !isSectionOrDate && !seenOnPage.has(key)) {
+            seenOnPage.add(key);
+            marginFreq.set(key, (marginFreq.get(key) || 0) + 1);
+          }
+        }
+      }
     }
-
-    // Two-column layout detection:
-    // Check if items cluster distinctly on the left and right halves with a clear column gutter
-    const midX = pageWidth * 0.5;
-    const leftMargin = pageWidth * 0.46; // spec-exempt: PDF column geometry
-    const rightMargin = pageWidth * 0.54; // spec-exempt: PDF column geometry
-
-    const leftColItems = items.filter(it => it.x < leftMargin);
-    const rightColItems = items.filter(it => it.x > rightMargin);
-    const bridgingItems = items.filter(it => it.x >= leftMargin && it.x <= rightMargin);
-
-    const isTwoColumn =
-      items.length >= 10 &&
-      leftColItems.length >= items.length * 0.25 &&
-      rightColItems.length >= items.length * 0.25 &&
-      bridgingItems.length <= items.length * 0.15;
-
-    let pageLines: string[];
-    if (isTwoColumn) {
-      // Preserve full-width header band before splitting columns (Flaw 3.3)
-      const columnItems = items.filter(it => (it.x < leftMargin || it.x > rightMargin) && (it.width || 0) < pageWidth * 0.55);
-      const topColY = columnItems.length > 0 ? Math.max(...columnItems.map(it => it.y)) : pageHeight;
-
-      const headerItems = items.filter(it => it.y > topColY + 4 || (it.width || 0) >= pageWidth * 0.55);
-      const remainingItems = items.filter(it => !headerItems.includes(it));
-
-      const headerLines = assembleLinesFromItems(headerItems);
-      const col1Lines = assembleLinesFromItems(remainingItems.filter(it => it.x < midX));
-      const col2Lines = assembleLinesFromItems(remainingItems.filter(it => it.x >= midX));
-
-      pageLines = headerLines.length > 0
-        ? [...headerLines, '', ...col1Lines, '', ...col2Lines]
-        : [...col1Lines, '', ...col2Lines];
-    } else {
-      // Standard single-column top-to-bottom reading order
-      pageLines = assembleLinesFromItems(items);
+    for (const [k, count] of marginFreq.entries()) {
+      if (count >= 2) repeatedMarginTexts.add(k);
     }
+  }
 
+  for (const p of rawPageItems) {
+    const items = repeatedMarginTexts.size > 0
+      ? p.items.filter(it => {
+          const inMargin = it.y > p.pageHeight * 0.93 || it.y < p.pageHeight * 0.07;
+          const isRepeated = inMargin && repeatedMarginTexts.has(it.str.trim().toLowerCase());
+          if (isRepeated) {
+            removedHeadersFooters.push({
+              page: p.pageNum,
+              text: it.str.trim(),
+              position: it.y > p.pageHeight * 0.93 ? 'header' : 'footer',
+            });
+          }
+          return !isRepeated;
+        })
+      : p.items;
+    const { pageWidth, pageHeight } = p;
+
+    const pageLines = assemblePdfPageLines(items, pageWidth, pageHeight);
     pageTexts.push(pageLines.join('\n'));
   }
 
   return {
     text: pageTexts.join('\n\n'),
+    rawText: rawPageTexts.join('\n\n'),
     pageCount,
+    removedHeadersFooters,
   };
 }
 
@@ -374,6 +460,8 @@ export async function parseResumeFile(file: File): Promise<FileParseResult> {
     }
 
     let rawExtracted = '';
+    let rawOriginalText: string | undefined;
+    let removedHeadersFooters: FileParseResult['removedHeadersFooters'];
     let pageCount: number | undefined;
 
     if (ext === '.pdf') {
@@ -383,6 +471,8 @@ export async function parseResumeFile(file: File): Promise<FileParseResult> {
         'PDF extraction timed out. The file may be password-protected or contain complex structures.'
       );
       rawExtracted = pdfResult.text;
+      rawOriginalText = pdfResult.rawText;
+      removedHeadersFooters = pdfResult.removedHeadersFooters.length > 0 ? pdfResult.removedHeadersFooters : undefined;
       pageCount = pdfResult.pageCount;
 
       // Scanned PDF detection: Under 200 characters
@@ -431,6 +521,10 @@ export async function parseResumeFile(file: File): Promise<FileParseResult> {
     return {
       success: true,
       text: normalizedText,
+      rawText: rawOriginalText ?? rawExtracted,
+      v5CompatibleText: removedHeadersFooters ? normalizeExtractedText(rawOriginalText ?? rawExtracted) : normalizedText,
+      extractionMethod: ext === '.pdf' ? 'pdf' : ext === '.docx' ? 'docx' : 'text',
+      removedHeadersFooters,
       wordCount,
       pageCount,
       fileName,

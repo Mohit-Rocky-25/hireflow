@@ -96,6 +96,10 @@ export type ExtractionMethod = 'pdf-text' | 'docx' | 'paste' | 'ocr' | 'fallback
 
 export interface ExtractionResult {
   text: string;
+  /** Optional P2.0-cleaned text for V5.1 shadow evaluation (kept separate from V5 `text`). */
+  v51Text?: string;
+  /** Optional unfiltered raw extracted text for provenance. */
+  rawText?: string;
   lines: ExtractionLine[];
   pages: number;
   links: string[];

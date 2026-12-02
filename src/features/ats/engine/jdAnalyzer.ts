@@ -14,6 +14,9 @@ import {
   parseLogicalRequirement,
 } from './logicalExpression';
 import { isNonRequirementYearsLine } from './seniorityMatcher';
+import { KnowledgeGovernanceRegistry } from '../v51/knowledge/knowledgeGovernance';
+
+const GOVERNED_KB_FOR_JD = new KnowledgeGovernanceRegistry();
 
 const ROLES_LIST = rolesData.roles;
 
@@ -461,7 +464,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         for (const alias of aliases) {
           const pattern = new RegExp(`(?<![A-Za-z0-9+#.])${escapeRegex(alias)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
           if (pattern.test(clause)) {
-            if (!verifyAmbiguityGuard(skill, clause)) {
+            if (!verifyAmbiguityGuard(skill, clause) || !GOVERNED_KB_FOR_JD.isAliasMatchValidInContext(alias, clause, skill.id)) {
               continue;
             }
             upsertSingleSkill(

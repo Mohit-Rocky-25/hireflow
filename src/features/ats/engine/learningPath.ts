@@ -255,7 +255,8 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
   const underperformingBullets = realBullets.filter((b) => isWeakBulletWording(b));
 
   const rewrites: WeakBulletRewrite[] = underperformingBullets.map((bullet) => {
-    const verb = selectStrongVerb(bullet.rawText);
+    const isAssisted = /\b(?:assisted|helped|shadowed|contributed\s+to|participated\s+in|supported)\b/i.test(bullet.rawText);
+    const verb = isAssisted ? 'Collaborated on' : selectStrongVerb(bullet.rawText);
     const cleaned = stripWeakPrefix(bullet.rawText);
 
     let weakness = 'Lacks quantified metrics and measurable engineering impact.';
@@ -267,15 +268,10 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       weakness = 'Missing strong action verb and concrete verification metrics.';
     }
 
-    const isApiOrService = /api|endpoint|backend|server|service|microservice|database|query|latency|throughput/i.test(bullet.rawText);
-    const isLostAndFoundOrNonService = /lost\s*and\s*found|belongings|portfolio|landing\s*page|ui|frontend|mobile\s*app/i.test(bullet.rawText);
-
-    let rawTemplate = '';
-    if (isLostAndFoundOrNonService && !isApiOrService) {
-      rawTemplate = `${verb} ${cleaned.replace(/\.$/, '')}, improving task completion time by [X%] across [N] active student users.`;
-    } else {
-      rawTemplate = `${verb} ${cleaned.replace(/\.$/, '')}, accelerating throughput by [X%] and reducing latency across [N] production requests.`;
-    }
+    const baseClause = `${verb} ${cleaned.replace(/\.$/, '')}`;
+    const rawTemplate = bullet.hasMetric
+      ? `${baseClause}.`
+      : `${baseClause} [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].`;
     const templateRewrite = sanitizeTimeWords(rawTemplate);
 
     return {
@@ -285,8 +281,8 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       suggestedVerb: verb,
       templateRewrite,
       placeholders: [
-        '[X%] — Replace with measured speedup, capacity gain, or error rate drop',
-        '[N] — Replace with true count of endpoints, database rows, or active users',
+        '[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)',
+        '[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)',
       ],
     };
   });

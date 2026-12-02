@@ -38,6 +38,21 @@ import { validateCitationLedger } from './citationValidator';
 import { evaluateSeniorityFit } from './seniorityMatcher';
 import { DEFAULT_ANCHOR_DATE } from './tenureCalculator';
 import { classifyJdStateAndDomain } from './domainClassifier';
+import {
+  runV51Evaluation,
+  compareV5VsV51Shadow,
+  JdSnapshotStore,
+  type V51EvaluationResult,
+  type ShadowModeComparison,
+} from '../v51';
+
+let sharedV51JdSnapshotStore: JdSnapshotStore | null = null;
+function getSharedV51JdSnapshotStore(): JdSnapshotStore {
+  if (!sharedV51JdSnapshotStore) {
+    sharedV51JdSnapshotStore = new JdSnapshotStore();
+  }
+  return sharedV51JdSnapshotStore;
+}
 
 export * from './types';
 export * from './evidenceModel';
@@ -91,6 +106,11 @@ export interface AtsEngineOptions {
   today?: Date;
   confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>;
   scoringEngine?: AtsScoringEngineMode;
+}
+
+export interface AtsShadowOptions extends AtsEngineOptions {
+  /** Optional P2.0 normalized resume text routed strictly to V5.1 shadow path while V5 consumes `resumeText`. */
+  v51ResumeText?: string;
 }
 
 export type AtsEngineResponse =
@@ -397,6 +417,97 @@ function buildPresentationProjections(input: {
 /**
  * Primary deterministic execution entry point.
  */
+export type AtsShadowStatus = 'SUCCEEDED' | 'FAILED' | 'NOT_EXECUTED';
+
+export type AtsShadowDiagnostics =
+  | {
+      status: 'SUCCEEDED';
+      evaluation: V51EvaluationResult;
+      shadowComparison: ShadowModeComparison;
+    }
+  | {
+      status: 'FAILED';
+      error: string;
+    }
+  | {
+      status: 'NOT_EXECUTED';
+      reason: string;
+    };
+
+export interface AtsShadowEvaluationBundle {
+  v5Response: AtsEngineResponse;
+  shadow: AtsShadowDiagnostics;
+}
+
+function executeV51ShadowSafe(params: {
+  jdText: string;
+  resumeText: string;
+  evaluationId: string;
+  jdAnalysis: AtsEngineResult['jobAnalysis'];
+}): AtsShadowDiagnostics {
+  if (!params.jdAnalysis) {
+    return {
+      status: 'NOT_EXECUTED',
+      reason: 'V5 jobAnalysis is unavailable for shadow comparison.',
+    };
+  }
+  try {
+    const v51EvaluationRaw = runV51Evaluation({
+      jdText: params.jdText,
+      resumeText: params.resumeText,
+      evaluationId: params.evaluationId,
+      jdSnapshotStore: getSharedV51JdSnapshotStore(),
+    });
+    // Keep serialized shadow output deterministic across consecutive runs (exclude mutable cache-hit flag)
+    const evaluation = { ...v51EvaluationRaw, jdCacheHit: false };
+    const shadowComparison = compareV5VsV51Shadow(
+      params.jdAnalysis,
+      evaluation.jdLedger,
+      evaluation.jdValidation
+    );
+    return {
+      status: 'SUCCEEDED',
+      evaluation,
+      shadowComparison,
+    };
+  } catch (err) {
+    return {
+      status: 'FAILED',
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+/**
+ * Sole public entry point for opt-in V5.1 shadow execution:
+ * Executes ordinary V5 once without mutating `AtsEngineResult`, and returns V5.1
+ * shadow diagnostics in a separate `shadow` channel with explicit status and error isolation.
+ */
+export function runAtsWithShadowDiagnostics(
+  resumeText: string,
+  jdText: string,
+  options?: AtsShadowOptions
+): AtsShadowEvaluationBundle {
+  const { v51ResumeText, ...v5Options } = options || {};
+  const v5Response = runAtsEngine(resumeText, jdText, v5Options);
+  if (!v5Response.success) {
+    return {
+      v5Response,
+      shadow: {
+        status: 'NOT_EXECUTED',
+        reason: v5Response.message || 'V5 evaluation did not produce a result for shadow comparison.',
+      },
+    };
+  }
+  const shadow = executeV51ShadowSafe({
+    jdText,
+    resumeText: v51ResumeText ?? resumeText,
+    evaluationId: v5Response.result.scanIdentity?.scanId || 'shadow_eval',
+    jdAnalysis: v5Response.result.jobAnalysis,
+  });
+  return { v5Response, shadow };
+}
+
 export function runAtsEngine(
   resumeText: string,
   jdText: string,
