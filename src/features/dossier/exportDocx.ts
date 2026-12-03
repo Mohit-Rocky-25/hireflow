@@ -639,6 +639,64 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
     );
   }
 
+  if (model.experimentalCompetencyIntelligence) {
+    const exp = model.experimentalCompetencyIntelligence;
+    children.push(
+      new Paragraph({ text: '' }),
+      new Paragraph({
+        heading: HeadingLevel.HEADING_2,
+        children: [
+          new TextRun({
+            text: `EXPERIMENTAL V5.1 COMPETENCY INTELLIGENCE (${exp.experimental_scoring.designation})`,
+            bold: true,
+          }),
+        ],
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({
+            text: `Evaluation ID: ${exp.evaluation_id} | Document ID: ${exp.document_id} | Profile ID: ${exp.candidate_profile_id ?? 'UNBOUND'} | Parsed Name: ${exp.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (${exp.integrity_and_confidence.identity_resolution_status})`,
+          }),
+        ],
+      })
+    );
+    if (exp.integrity_and_confidence.identity_conflicts.length > 0) {
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: `Identity Conflict Warning: ${exp.integrity_and_confidence.identity_conflicts.join('; ')}`,
+              bold: true,
+            }),
+          ],
+        })
+      );
+    }
+    for (const item of exp.competency_inventory) {
+      const tierLabel = item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED');
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: `• ${item.canonical_name} [${item.domain}] — ${item.assessment_state} (${tierLabel}) | Evidence: ${item.evidence_references.join(', ') || 'none'}`,
+            }),
+          ],
+        })
+      );
+    }
+    for (const req of exp.jd_evaluation.requirement_assessments) {
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: `  Req ${req.requirement_id} (${req.canonical_skill_id}): ${req.outcome} [${req.requirement_classification}] — ${req.explanation}`,
+            }),
+          ],
+        })
+      );
+    }
+  }
+
   children.push(new Paragraph({ text: '' }), new Paragraph({ children: [new TextRun({ text: SCORE_DESCRIPTOR, italics: true })] }));
 
   const doc = new Document({

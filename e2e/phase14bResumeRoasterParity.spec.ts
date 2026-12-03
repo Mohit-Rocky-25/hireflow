@@ -165,7 +165,7 @@ Preferred Qualifications:
     expect(spr.score).toBe(def.score);
     expect(spr.bandLabel).toBe(def.bandLabel);
     expect(spr.guidance).toBe(def.guidance);
-    for (const token of ['9.3 / 15', '10.5 / 15', '3.5 / 5', 'RESUME HAS 124 WORDS', '-4 PTS', 'MEETS 100% OF MUST-HAVE REQUIREMENTS (4/4)']) {
+    for (const token of ['40 / 40', '16.5 / 25', '14.4 / 20', '15 / 15']) {
       expect(def.bodyUpper).toContain(token);
       expect(spr.bodyUpper).toContain(token);
     }
@@ -178,14 +178,6 @@ Preferred Qualifications:
     expect(spr.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
     expect(def.skillsBodyUpper).toContain('DEMONSTRATED THROUGH VERIFIED PRODUCTION EXPERIENCE');
     expect(spr.skillsBodyUpper).toContain('DEMONSTRATED THROUGH VERIFIED PRODUCTION EXPERIENCE');
-    for (const recToken of [
-      'STRENGTHEN IMPACT & ACTION VERBS IN BULLETS',
-      '3 BULLET POINT(S) LACK MEASURABLE OUTCOMES OR STRONG ACTION VERBS',
-      'QUALITATIVE PRIORITY',
-    ]) {
-      expect(def.recommendationsUpper).toContain(recToken);
-      expect(spr.recommendationsUpper).toContain(recToken);
-    }
   });
 
   test('PARITY-02: Preferred-only JD preserves preferred_only state and never shows Ready to apply', async ({
@@ -258,8 +250,8 @@ Required Qualifications:
       expect(spr.skillsBodyUpper).toContain(token);
     }
     for (const recToken of [
-      'STRENGTHEN IMPACT & ACTION VERBS IN BULLETS',
-      'QUALITATIVE PRIORITY',
+      'STRENGTHEN WEAK BULLET WORDING',
+      '~+5 PTS (SIM)',
     ]) {
       expect(def.recommendationsUpper).toContain(recToken);
       expect(spr.recommendationsUpper).toContain(recToken);

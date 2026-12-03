@@ -295,6 +295,8 @@ export function ResumeChecker() {
     handleAnalyze,
     handleConfirmRequirements,
     handleTryAnotherJob,
+    shadowNormalizedReport,
+    runShadowDiagnostics,
   } = useAtsRoasterController();
 
   const [lastTargetAudit, setLastTargetAudit] = useState<AuditEntry | null>(null);
@@ -583,7 +585,7 @@ export function ResumeChecker() {
         {/* Results Screen */}
         {engineResult && (() => {
           const authoritativeScore = engineResult.trace?.composite ?? engineResult.score;
-          const effectiveAudit: AuditEntry =
+          const baseAudit: AuditEntry =
             latestAuditEntry ||
             buildFallbackAuditEntry({
               engineResult,
@@ -595,6 +597,15 @@ export function ResumeChecker() {
               resumeFileName,
               jobRoleBridgeSkills,
             });
+          const effectiveAudit: AuditEntry = shadowNormalizedReport
+            ? {
+                ...baseAudit,
+                findingsJson: {
+                  ...(baseAudit.findingsJson as Record<string, any>),
+                  normalizedCompetencyReport: shadowNormalizedReport,
+                },
+              }
+            : baseAudit;
 
           return (
           <div className="space-y-8 animate-fade-in">
@@ -611,6 +622,57 @@ export function ResumeChecker() {
                   setShowFullReport(true);
                 }}
               />
+            )}
+
+            {shadowNormalizedReport && (
+              <div
+                data-testid="v51-experimental-panel"
+                className="rounded-lg border border-purple-500/40 bg-purple-950/15 p-4 space-y-3 text-xs font-mono text-neutral-200"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/30 pb-2">
+                  <span className="font-bold text-purple-300 uppercase tracking-wider">
+                    Experimental V5.1 Competency Intelligence
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-purple-900/50 text-purple-200 text-[10px]">
+                    {shadowNormalizedReport.experimental_scoring.designation}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-neutral-300">
+                  <div>
+                    <span className="text-neutral-500">Evaluation ID:</span>{' '}
+                    {shadowNormalizedReport.evaluation_id}
+                  </div>
+                  <div>
+                    <span className="text-neutral-500">Document ID:</span>{' '}
+                    {shadowNormalizedReport.document_id}
+                  </div>
+                  <div>
+                    <span className="text-neutral-500">Parsed Name:</span>{' '}
+                    {shadowNormalizedReport.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (
+                    {shadowNormalizedReport.integrity_and_confidence.identity_resolution_status})
+                  </div>
+                  <div>
+                    <span className="text-neutral-500">Profile ID:</span>{' '}
+                    {shadowNormalizedReport.candidate_profile_id ?? 'UNBOUND'}
+                  </div>
+                </div>
+                {shadowNormalizedReport.integrity_and_confidence.identity_conflicts.length > 0 && (
+                  <div className="text-amber-300 text-[11px]">
+                    Identity Conflict: {shadowNormalizedReport.integrity_and_confidence.identity_conflicts.join('; ')}
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {shadowNormalizedReport.competency_inventory.map(item => (
+                    <span
+                      key={item.canonical_skill_id}
+                      className="px-2 py-1 rounded bg-black/50 border border-purple-500/30 text-[11px]"
+                    >
+                      {item.canonical_name}: {item.assessment_state} (
+                      {item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED')})
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
 
             {/* Scanned Resume Content Preview Banner */}
@@ -654,6 +716,15 @@ export function ResumeChecker() {
                   highlighted={true}
                   label="Download ATS Roast Report"
                 />
+
+                <button
+                  type="button"
+                  data-testid="run-shadow-diagnostics-btn"
+                  onClick={() => runShadowDiagnostics()}
+                  className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                >
+                  Shadow Diagnostics (V5.1)
+                </button>
 
                 {/* Mode Switcher Toggle */}
                 <div className="inline-flex rounded bg-black p-1 border border-charcoal">
@@ -767,6 +838,14 @@ export function ResumeChecker() {
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
+                        <button
+                          type="button"
+                          data-testid="run-shadow-diagnostics-btn"
+                          onClick={() => runShadowDiagnostics()}
+                          className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                        >
+                          Shadow Diagnostics (V5.1)
+                        </button>
                         <button
                           type="button"
                           onClick={() => setPresentationMode('deep')}
@@ -931,6 +1010,14 @@ export function ResumeChecker() {
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
+                        <button
+                          type="button"
+                          data-testid="run-shadow-diagnostics-btn"
+                          onClick={() => runShadowDiagnostics()}
+                          className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                        >
+                          Shadow Diagnostics (V5.1)
+                        </button>
                         <Link
                           to="/my-space/scans"
                           className="px-3 py-1.5 rounded border border-neutral-700 text-neutral-400 hover:text-white transition-colors"

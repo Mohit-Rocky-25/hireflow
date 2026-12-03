@@ -50,21 +50,32 @@ export function SpruceResumeCheckerPage() {
     handleClearResume,
     handleClearJob,
     executeAnalysis,
+    shadowNormalizedReport,
+    runShadowDiagnostics,
   } = useAtsRoasterController();
 
   const effectiveAudit = React.useMemo(() => {
     if (!engineResult) return null;
-    if (latestAuditEntry) return latestAuditEntry;
-    return buildFallbackAuditEntry({
-      engineResult,
-      quickRoast: buildQuickRoastProjection(engineResult),
-      effectiveSnapshot: latestSnapshot,
-      quickSummary: null,
-      detectedTargetCompany,
-      detectedRoleTitle,
-      resumeFileName,
-      jobRoleBridgeSkills,
-    });
+    const base =
+      latestAuditEntry ||
+      buildFallbackAuditEntry({
+        engineResult,
+        quickRoast: buildQuickRoastProjection(engineResult),
+        effectiveSnapshot: latestSnapshot,
+        quickSummary: null,
+        detectedTargetCompany,
+        detectedRoleTitle,
+        resumeFileName,
+        jobRoleBridgeSkills,
+      });
+    if (!shadowNormalizedReport) return base;
+    return {
+      ...base,
+      findingsJson: {
+        ...(base.findingsJson as Record<string, any>),
+        normalizedCompetencyReport: shadowNormalizedReport,
+      },
+    };
   }, [
     engineResult,
     latestAuditEntry,
@@ -73,6 +84,7 @@ export function SpruceResumeCheckerPage() {
     detectedRoleTitle,
     resumeFileName,
     jobRoleBridgeSkills,
+    shadowNormalizedReport,
   ]);
 
   const [inputTab, setInputTab] = useState<'paste' | 'upload'>('paste');
@@ -365,6 +377,14 @@ export function SpruceResumeCheckerPage() {
                           label="Download ATS Roast Report"
                         />
                       )}
+                      <button
+                        type="button"
+                        data-testid="run-shadow-diagnostics-btn"
+                        onClick={() => runShadowDiagnostics()}
+                        className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-purple-500/50 bg-purple-950/20 text-purple-800 dark:text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                      >
+                        Shadow Diagnostics (V5.1)
+                      </button>
                       <StatBlock
                         figure={`${engineResult.trace?.composite ?? engineResult.score}%`}
                         label="Overall ATS Score"
@@ -376,6 +396,41 @@ export function SpruceResumeCheckerPage() {
                   </div>
 
                   {/* Authoritative 5-Pillar Sub-scores SpecGrid */}
+                  {shadowNormalizedReport && (
+                    <div
+                      data-testid="v51-experimental-panel"
+                      className="mt-4 rounded-lg border border-purple-500/40 bg-purple-950/10 p-4 space-y-2 text-xs font-mono"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold uppercase tracking-wider">
+                          Experimental V5.1 Competency Intelligence
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-purple-900/20 text-[10px]">
+                          {shadowNormalizedReport.experimental_scoring.designation}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-1 text-[11px]">
+                        <div>Evaluation ID: {shadowNormalizedReport.evaluation_id}</div>
+                        <div>Document ID: {shadowNormalizedReport.document_id}</div>
+                        <div>
+                          Parsed Name: {shadowNormalizedReport.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (
+                          {shadowNormalizedReport.integrity_and_confidence.identity_resolution_status})
+                        </div>
+                        <div>Profile ID: {shadowNormalizedReport.candidate_profile_id ?? 'UNBOUND'}</div>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {shadowNormalizedReport.competency_inventory.map(item => (
+                          <span
+                            key={item.canonical_skill_id}
+                            className="px-2 py-0.5 rounded border border-purple-500/30 text-[11px]"
+                          >
+                            {item.canonical_name}: {item.assessment_state} (
+                            {item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED')})
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="pt-6">
                     <SpecGrid columns={3}>
                       {engineResult.trace?.pillars && engineResult.trace.pillars.length > 0 ? (

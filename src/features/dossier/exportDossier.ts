@@ -25,6 +25,24 @@ export function escapeMarkdownCell(value: unknown): string {
     .replace(/`/g, '\\`');
 }
 
+function appendExperimentalCompetencyMarkdown(lines: string[], model: DossierModel): void {
+  if (!model.experimentalCompetencyIntelligence) return;
+  const exp = model.experimentalCompetencyIntelligence;
+  lines.push(``);
+  lines.push(`### Experimental V5.1 Competency Intelligence (${exp.experimental_scoring.designation})`);
+  lines.push(`- **Evaluation ID**: ${exp.evaluation_id}`);
+  lines.push(`- **Document ID**: ${exp.document_id}`);
+  lines.push(`- **Candidate Profile ID**: ${exp.candidate_profile_id ?? 'UNBOUND'}`);
+  lines.push(`- **Parsed Candidate Name**: ${exp.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (${exp.integrity_and_confidence.identity_resolution_status})`);
+  if (exp.integrity_and_confidence.identity_conflicts.length > 0) {
+    lines.push(`- **Identity Conflicts**: ${exp.integrity_and_confidence.identity_conflicts.join('; ')}`);
+  }
+  for (const item of exp.competency_inventory) {
+    const tierLabel = item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED');
+    lines.push(`- **${escapeMarkdownCell(item.canonical_name)}** (${item.domain}): ${item.assessment_state} — Tier: ${tierLabel}`);
+  }
+}
+
 export function generateMarkdownDossier(model: DossierModel): string {
   const isTalentLens = model.meta?.kind === 'talentlens';
   const isAtsRoast = model.meta?.kind === 'ats_roast';
@@ -199,6 +217,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(``);
     lines.push(`> ${SCORE_DESCRIPTOR}`);
     lines.push(``);
+    appendExperimentalCompetencyMarkdown(lines, model);
 
     return lines.join('\n');
   }
@@ -436,6 +455,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(``);
     lines.push(`> ${SCORE_DESCRIPTOR}`);
     lines.push(``);
+    appendExperimentalCompetencyMarkdown(lines, model);
 
     return lines.join('\n');
   }
@@ -447,6 +467,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
   lines.push(`- **Candidate**: ${candidateName}`);
   lines.push(`- **Source File**: ${resumeLabel}`);
   lines.push(`- **Engine Version**: v${engineVer}`);
+  appendExperimentalCompetencyMarkdown(lines, model);
+
   lines.push(``);
   lines.push(`## Overall Benchmark Score: ${model.headline?.score ?? 0} / 100`);
   return lines.join('\n');

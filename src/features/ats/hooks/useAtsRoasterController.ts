@@ -5,6 +5,8 @@ import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { TargetTier, ExperienceLevel, ExtractionMetaInfo } from '../components/AtsInputSection';
 import { runAtsEngine, AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../../lib/ats';
+import { runAtsWithShadowDiagnostics } from '../engine';
+import type { NormalizedCompetencyReport } from '../v51/types';
 import { ReportTabId } from '../components/TabBar';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../pages/demo/useTalentLensStore';
 import { useAtsToolStore } from '../../../store/tools/atsStore';
@@ -50,6 +52,7 @@ export function previewJdRequirementsForModal(
       inTaxonomy: false,
     })
   );
+
   return {
     extractedRequirements,
     unrecognizedRequirements,
@@ -89,11 +92,14 @@ export function useAtsRoasterController() {
     return resolveTargetJob(queryCompanyId, queryRoleTitle, queryProgramId);
   }, [queryCompanyId, queryRoleTitle, queryProgramId]);
 
-  const [resumeText, setResumeText] = useState<string>(() => {
+  const [resumeText, setResumeTextState] = useState<string>(() => {
     if (initialStoredResume) return initialStoredResume;
     if (isFromTalentLens) return DEMO_TALENTLENS_RESUME.text;
     return '';
   });
+  const setResumeText = (val: string) => {
+    setResumeTextState(val);
+  };
 
   const [jobText, setJobText] = useState<string>(() => {
     return initialResolvedJob.text;
@@ -141,6 +147,7 @@ export function useAtsRoasterController() {
   const [engineResult, setEngineResult] = useState<AtsEngineResult | null>(null);
   const [latestSnapshot, setLatestSnapshot] = useState<AuthoritativeReportSnapshot | null>(null);
   const [latestAuditEntry, setLatestAuditEntry] = useState<AuditEntry | null>(null);
+  const [shadowNormalizedReport, setShadowNormalizedReport] = useState<NormalizedCompetencyReport | null>(null);
   const [activeTab, setActiveTab] = useState<ReportTabId>('overview');
   const [presentationMode, setPresentationMode] = useState<'deep' | 'quick'>('deep');
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -218,10 +225,11 @@ export function useAtsRoasterController() {
     setEngineResult(null);
     setLatestSnapshot(null);
     setLatestAuditEntry(null);
+    setShadowNormalizedReport(null);
     setShowFullReport(false);
     if (type === 'resume') {
       userClearedResumeRef.current = true;
-      setResumeText('');
+      setResumeTextState('');
       setResumeFileName(null);
       setResumePageCount(undefined);
       setResumeExtractionMeta(undefined);
@@ -280,7 +288,7 @@ export function useAtsRoasterController() {
           return;
         }
         userClearedResumeRef.current = false;
-        setResumeText(outcome.data.text);
+        setResumeTextState(outcome.data.text);
         setResumeFileName(file.name);
         setResumePageCount(outcome.data.pages);
         setResumeExtractionMeta(meta);
@@ -315,6 +323,7 @@ export function useAtsRoasterController() {
     setEngineResult(null);
     setLatestSnapshot(null);
     setLatestAuditEntry(null);
+    setShadowNormalizedReport(null);
     setShowFullReport(false);
     setFileError(null);
   };
@@ -331,6 +340,7 @@ export function useAtsRoasterController() {
     setEngineResult(null);
     setLatestSnapshot(null);
     setLatestAuditEntry(null);
+    setShadowNormalizedReport(null);
     setShowFullReport(false);
     setFileError(null);
     setConfirmedRequirements(null);
@@ -356,6 +366,7 @@ export function useAtsRoasterController() {
     setFileError(null);
     setLatestSnapshot(null);
     setLatestAuditEntry(null);
+    setShadowNormalizedReport(null);
     setActiveTab('overview');
 
     const tierMap: Record<string, TargetTierId> = {
@@ -423,6 +434,7 @@ export function useAtsRoasterController() {
         );
         setLatestSnapshot(snapshot);
         setLatestAuditEntry(null);
+    setShadowNormalizedReport(null);
 
         void (async () => {
           try {
@@ -505,6 +517,26 @@ export function useAtsRoasterController() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const runShadowDiagnostics = (override?: { resume?: string; jd?: string; candidateProfileId?: string | null; candidateProfileDisplayName?: string | null }) => {
+    const rText = normalizeText(override?.resume ?? resumeText);
+    const jText = normalizeText(override?.jd ?? jobText);
+    if (!rText.trim() || !jText.trim()) return null;
+    const bundle = runAtsWithShadowDiagnostics(rText, jText, {
+      tier: targetTier as TargetTierId,
+      level: experienceLevel as ExperienceLevelId,
+    });
+    if (bundle.shadow.status === 'SUCCEEDED') {
+      // Data minimization: strip session_user_id before attaching to UI/stored audit diagnostics
+      const report: NormalizedCompetencyReport = {
+        ...bundle.shadow.evaluation.normalizedReport,
+        session_user_id: null,
+      };
+      setShadowNormalizedReport(report);
+      return report;
+    }
+    return null;
+  };
+
   return {
     navigate,
     resumeText,
@@ -542,6 +574,8 @@ export function useAtsRoasterController() {
     engineResult,
     latestSnapshot,
     latestAuditEntry,
+    shadowNormalizedReport,
+    runShadowDiagnostics,
     activeTab,
     setActiveTab,
     presentationMode,

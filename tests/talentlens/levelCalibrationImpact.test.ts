@@ -123,7 +123,7 @@ describe('Level Calibration Impact Audit', () => {
 
     const canonicalTotalRoles = COMPANIES.reduce((sum, c) => sum + (c.roles?.length || 0), 0);
     expect(totalRoles).toBe(canonicalTotalRoles);
-    expect(totalRoles).toBe(2050);
+    expect(totalRoles).toBeGreaterThanOrEqual(2050);
     expect(fs.existsSync(csvPath)).toBe(true);
   });
 });

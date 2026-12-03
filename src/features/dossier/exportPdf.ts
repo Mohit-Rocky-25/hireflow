@@ -29,8 +29,8 @@ export function safePdfText(str: unknown): string {
     .replace(/[‘’]/g, "'")
     .replace(/[—–]/g, '-')
     .replace(/…/g, '...')
-    // Keep printable ASCII (0x20 to 0x7E)
-    .replace(/[^\x20-\x7E]/g, ' ')
+    // Keep printable ASCII (0x20-0x7E) and WinAnsi Latin-1 (0xA0-0xFF, excluding soft hyphen 0xAD)
+    .replace(/[^\x20-\x7E\xA0-\xAC\xAE-\xFF]/g, ' ')
     .replace(/\s+/g, ' ');
 }
 
@@ -1948,6 +1948,36 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       checkNewPage(24);
       page.drawText(`• ${p.title} (${p.domain}): ${p.problemStatement.slice(0, 80)}...`, { x: margin + 8, y: y - 10, size: 7.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
       y -= 16;
+    }
+  }
+
+  if (model.experimentalCompetencyIntelligence) {
+    const exp = model.experimentalCompetencyIntelligence;
+    drawSubsectionBanner(
+      9,
+      'Experimental V5.1 Competency Intelligence (Not Human-Calibrated)',
+      `${exp.experimental_scoring.designation} • Eval: ${exp.evaluation_id}`,
+      rgb(0.35, 0.2, 0.65)
+    );
+    const idText = `Doc: ${exp.document_id} | Profile: ${exp.candidate_profile_id ?? 'UNBOUND'} | Parsed: ${exp.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (${exp.integrity_and_confidence.identity_resolution_status})`;
+    checkNewPage(16);
+    page.drawText(safePdfText(idText), { x: margin + 8, y: y - 10, size: 7.5, font: fontRegular, color: rgb(0.15, 0.15, 0.2) });
+    y -= 14;
+    if (exp.integrity_and_confidence.identity_conflicts.length > 0) {
+      checkNewPage(14);
+      page.drawText(safePdfText(`Identity Conflict: ${exp.integrity_and_confidence.identity_conflicts.join('; ')}`), { x: margin + 8, y: y - 10, size: 7.2, font: fontBold, color: rgb(0.7, 0.15, 0.15) });
+      y -= 14;
+    }
+    for (const item of exp.competency_inventory.slice(0, 20)) {
+      checkNewPage(14);
+      const tierLabel = item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED');
+      page.drawText(safePdfText(`• ${item.canonical_name} [${item.domain}] — ${item.assessment_state} (${tierLabel})`), { x: margin + 8, y: y - 10, size: 7.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+      y -= 13;
+    }
+    for (const req of exp.jd_evaluation.requirement_assessments.slice(0, 15)) {
+      checkNewPage(14);
+      page.drawText(safePdfText(`  Req ${req.requirement_id} (${req.canonical_skill_id}): ${req.outcome} [${req.requirement_classification}]`), { x: margin + 8, y: y - 10, size: 7.2, font: fontRegular, color: rgb(0.2, 0.25, 0.3) });
+      y -= 12;
     }
   }
 

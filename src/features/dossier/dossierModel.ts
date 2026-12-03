@@ -313,6 +313,15 @@ export interface DossierModel {
   realityFactors: string[];
   planned: Array<{ title: string; kind: PlanKind; status: PlanStatus }>;
   companyContext?: CompanyHiringContextModel;
+  identityProvenance?: {
+    document_id: string;
+    parsed_candidate_name: string | null;
+    candidate_profile_id: string | null;
+    evaluation_id: string;
+    identity_resolution_status: string;
+    identity_conflicts: string[];
+  } | null;
+  experimentalCompetencyIntelligence?: import('@/features/ats/v51/types').NormalizedCompetencyReport | null;
   appendix: { resumeText: string; jdText: string };
 }
 
@@ -324,6 +333,7 @@ export interface DossierInputs {
   candidate?: { name?: string; email?: string };
   planItems?: readonly PlanItem[];
   generatedAt?: IsoDate;
+  normalizedReport?: import('@/features/ats/v51/types').NormalizedCompetencyReport | null;
 }
 
 const LEGACY_SEVEN_DIMENSIONS: ReadonlyArray<{ id: string; label: string; nominalWeight: number }> = [
@@ -1172,7 +1182,34 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     appendix: { resumeText: i.resumeText, jdText: i.jdText },
   };
 
-  const fullModel = { ...model, summary: executiveSummary(model, entry.kind) };
+  const rawNormReport =
+    (i.normalizedReport ||
+      rawFindings.normalizedCompetencyReport ||
+      rawFindings.v51NormalizedReport ||
+      null) as import('@/features/ats/v51/types').NormalizedCompetencyReport | null;
+
+  // Data minimization & export safety: never leak session_user_id into exported DossierModel
+  const sanitizedNormReport = rawNormReport
+    ? { ...rawNormReport, session_user_id: null }
+    : null;
+
+  const identityProvenance = sanitizedNormReport
+    ? {
+        document_id: sanitizedNormReport.document_id,
+        parsed_candidate_name: sanitizedNormReport.parsed_candidate_identity.candidate_name,
+        candidate_profile_id: sanitizedNormReport.candidate_profile_id,
+        evaluation_id: sanitizedNormReport.evaluation_id,
+        identity_resolution_status: sanitizedNormReport.integrity_and_confidence.identity_resolution_status,
+        identity_conflicts: [...sanitizedNormReport.integrity_and_confidence.identity_conflicts],
+      }
+    : null;
+
+  const fullModel = {
+    ...model,
+    identityProvenance,
+    experimentalCompetencyIntelligence: sanitizedNormReport,
+    summary: executiveSummary(model, entry.kind),
+  };
   const sanitizedModel = sanitizeReportPlaceholders(fullModel);
   const { sanitizedReport } = validateReport(sanitizedModel);
   return sanitizedReport;

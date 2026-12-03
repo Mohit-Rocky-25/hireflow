@@ -26772,10 +26772,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (5 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Architected and deployed submitted college assignment in Python, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedRewrite": "Architected and deployed submitted college assignment in Python [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -26793,10 +26793,10 @@
               "Too brief (6 words; 12–28 recommended) — expand on the architectural context and result",
               "Keyword dump detected: multiple tools listed without an engineering action or outcome"
             ],
-            "suggestedRewrite": "Architected and deployed attended 2-phase workshop on Cloud Computing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedRewrite": "Architected and deployed attended 2-phase workshop on Cloud Computing [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           }
         ],
@@ -28069,10 +28069,10 @@
             "score": 0,
             "weakness": "Missing strong action verb and concrete verification metrics.",
             "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed attended 2-phase workshop on Cloud Computing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "templateRewrite": "Architected and deployed attended 2-phase workshop on Cloud Computing [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -28080,10 +28080,10 @@
             "score": 10,
             "weakness": "Missing strong action verb and concrete verification metrics.",
             "suggestedVerb": "Architected and deployed",
-            "templateRewrite": "Architected and deployed submitted college assignment in Python, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "templateRewrite": "Architected and deployed submitted college assignment in Python [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           }
         ]
@@ -31663,10 +31663,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (9 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Architected doing the frontend part of the website, improving task completion time by [X%] across [N] active student users.",
+            "suggestedRewrite": "Architected doing the frontend part of the website [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -31685,10 +31685,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (7 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Optimized database connections and worked on forms, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedRewrite": "Optimized database connections and worked on forms [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -31706,10 +31706,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Eliminated assisted team members in testing and bug fixing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedRewrite": "Collaborated on assisted team members in testing and bug fixing [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -31727,10 +31727,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Keyword dump detected: multiple tools listed without an engineering action or outcome"
             ],
-            "suggestedRewrite": "Architected the UI and made pages using HTML, CSS and JS, improving task completion time by [X%] across [N] active student users.",
+            "suggestedRewrite": "Architected the UI and made pages using HTML, CSS and JS [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -31747,10 +31747,10 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (5 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Engineered helped in connecting backend APIs, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedRewrite": "Collaborated on helped in connecting backend APIs [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "rewritePlaceholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           }
         ],
@@ -33021,10 +33021,10 @@
             "score": 0,
             "weakness": "Starts with passive phrase \"worked on\" and contains zero quantifiable results.",
             "suggestedVerb": "Optimized",
-            "templateRewrite": "Optimized database connections and worked on forms, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "templateRewrite": "Optimized database connections and worked on forms [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -33032,10 +33032,10 @@
             "score": 0,
             "weakness": "Starts with passive phrase \"worked on\" and contains zero quantifiable results.",
             "suggestedVerb": "Architected",
-            "templateRewrite": "Architected the UI and made pages using HTML, CSS and JS, improving task completion time by [X%] across [N] active student users.",
+            "templateRewrite": "Architected the UI and made pages using HTML, CSS and JS [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
@@ -33043,32 +33043,32 @@
             "score": 5,
             "weakness": "Starts with passive phrase \"responsible for\" and contains zero quantifiable results.",
             "suggestedVerb": "Architected",
-            "templateRewrite": "Architected doing the frontend part of the website, improving task completion time by [X%] across [N] active student users.",
+            "templateRewrite": "Architected doing the frontend part of the website [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
             "originalBullet": "Helped in connecting backend APIs.",
             "score": 10,
             "weakness": "Missing strong action verb and concrete verification metrics.",
-            "suggestedVerb": "Engineered",
-            "templateRewrite": "Engineered helped in connecting backend APIs, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedVerb": "Collaborated on",
+            "templateRewrite": "Collaborated on helped in connecting backend APIs [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           },
           {
             "originalBullet": "Assisted team members in testing and bug fixing.",
             "score": 20,
             "weakness": "Missing strong action verb and concrete verification metrics.",
-            "suggestedVerb": "Eliminated",
-            "templateRewrite": "Eliminated assisted team members in testing and bug fixing, accelerating throughput by [X%] and reducing latency across [N] production requests.",
+            "suggestedVerb": "Collaborated on",
+            "templateRewrite": "Collaborated on assisted team members in testing and bug fixing [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].",
             "placeholders": [
-              "[X%] — Replace with measured speedup, capacity gain, or error rate drop",
-              "[N] — Replace with true count of endpoints, database rows, or active users"
+              "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
+              "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ]
           }
         ]
