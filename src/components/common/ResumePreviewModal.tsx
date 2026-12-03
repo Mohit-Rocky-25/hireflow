@@ -22,6 +22,7 @@ import {
 export interface ResumePreviewModalProps {
   resumeText: string;
   fileName?: string | null;
+  documentType?: 'resume' | 'jd';
   triggerButtonText?: string;
   triggerClassName?: string;
   showSnippetBanner?: boolean;
@@ -39,6 +40,7 @@ function calculateReadingMinutes(words: number): number {
 export function ResumePreviewModal({
   resumeText,
   fileName,
+  documentType = 'resume',
   triggerButtonText,
   triggerClassName,
   showSnippetBanner = false,
@@ -50,9 +52,10 @@ export function ResumePreviewModal({
   const wordCount = useMemo(() => countWords(resumeText), [resumeText]);
   const readingTime = useMemo(() => calculateReadingMinutes(wordCount), [wordCount]);
 
-  const displayFileName = fileName?.trim() || 'Active Resume';
-  const isTooShort = wordCount > 0 && wordCount < 80;
-  const isHealthy = wordCount >= 80;
+  const isJd = documentType === 'jd';
+  const displayFileName = fileName?.trim() || (isJd ? 'Active Job Description' : 'Active Resume');
+  const isTooShort = !isJd && wordCount > 0 && wordCount < 80;
+  const isHealthy = isJd ? wordCount >= 10 : wordCount >= 80;
 
   const handleCopy = () => {
     if (!resumeText) return;
@@ -103,7 +106,9 @@ export function ResumePreviewModal({
                 </span>
               </div>
               <p className="text-[11px] text-silver mt-0.5">
-                Extracted resume text used for this scan. Verify your file contents below.
+                {isJd
+                  ? 'Extracted job description text used for this scan. Verify your target requirements below.'
+                  : 'Extracted resume text used for this scan. Verify your file contents below.'}
               </p>
             </div>
           </div>
@@ -145,7 +150,7 @@ export function ResumePreviewModal({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                      Scanned Resume Text Preview
+                      {isJd ? 'Scanned Job Description Preview' : 'Scanned Resume Text Preview'}
                     </h3>
                     <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-black border border-volt/40 text-volt">
                       {displayFileName}
@@ -190,7 +195,7 @@ export function ResumePreviewModal({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search inside resume..."
+                  placeholder={isJd ? 'Search inside job description...' : 'Search inside resume...'}
                   className="w-full pl-8 pr-3 py-1.5 rounded bg-near-black border border-charcoal text-xs text-white placeholder:text-silver/60 focus:outline-none focus:border-volt"
                 />
               </div>
@@ -206,33 +211,39 @@ export function ResumePreviewModal({
               </div>
             )}
 
-            {/* Resume Text Content Area */}
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto bg-[#0a0a0a] text-xs sm:text-sm font-mono text-neutral-200 leading-relaxed selection:bg-volt selection:text-black space-y-1">
-              {resumeText ? (
-                highlightedLines.map((line, idx) => {
-                  const isMatch = matchesSearch(line);
-                  return (
-                    <div
-                      key={idx}
-                      className={`px-2 py-0.5 rounded transition-colors ${
-                        isMatch
-                          ? 'bg-volt/20 text-white font-bold border-l-2 border-volt'
-                          : line.trim() === ''
-                          ? 'h-3'
-                          : 'hover:bg-near-black/50'
-                      }`}
-                    >
-                      {line || '\u00A0'}
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="text-center py-16 text-silver">
-                  <AlertTriangle className="w-8 h-8 text-danger mx-auto mb-2" />
-                  <p className="font-bold text-white">No resume text detected</p>
-                  <p className="text-xs text-silver mt-1">Please attach or paste a valid resume to inspect.</p>
-                </div>
-              )}
+            {/* Document Paper Content Area */}
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto bg-neutral-200">
+              <div className="bg-white text-neutral-900 border border-neutral-300 rounded-lg shadow-md p-5 sm:p-7 text-xs sm:text-sm font-mono leading-relaxed selection:bg-volt selection:text-black space-y-1 min-h-full">
+                {resumeText ? (
+                  highlightedLines.map((line, idx) => {
+                    const isMatch = matchesSearch(line);
+                    return (
+                      <div
+                        key={idx}
+                        className={`px-2 py-0.5 rounded transition-colors ${
+                          isMatch
+                            ? 'bg-amber-200 text-neutral-950 font-bold border-l-4 border-amber-500'
+                            : line.trim() === ''
+                            ? 'h-3'
+                            : 'hover:bg-neutral-100'
+                        }`}
+                      >
+                        {line || '\u00A0'}
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-center py-16 text-neutral-600">
+                    <AlertTriangle className="w-8 h-8 text-danger mx-auto mb-2" />
+                    <p className="font-bold text-neutral-900">
+                      {isJd ? 'No job description text detected' : 'No resume text detected'}
+                    </p>
+                    <p className="text-xs text-neutral-600 mt-1">
+                      {isJd ? 'Please attach or paste a job description to inspect.' : 'Please attach or paste a valid resume to inspect.'}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Modal Actions Footer */}

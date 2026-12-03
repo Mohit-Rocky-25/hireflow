@@ -675,12 +675,21 @@ export function ResumeChecker() {
               </div>
             )}
 
-            {/* Scanned Resume Content Preview Banner */}
-            <ResumePreviewModal
-              resumeText={resumeText}
-              fileName={resumeFileName}
-              showSnippetBanner={true}
-            />
+            {/* Scanned Resume & Job Description Content Preview Banners */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ResumePreviewModal
+                resumeText={resumeText}
+                fileName={resumeFileName}
+                documentType="resume"
+                showSnippetBanner={true}
+              />
+              <ResumePreviewModal
+                resumeText={jobText}
+                fileName={jobFileName || 'Target Job Description'}
+                documentType="jd"
+                showSnippetBanner={true}
+              />
+            </div>
 
             {/* Top Re-Scan Action Bar with Mode Switcher & Download Button */}
             <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg bg-near-black border border-charcoal shadow-level-1 print:hidden">

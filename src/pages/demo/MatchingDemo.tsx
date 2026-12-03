@@ -24,6 +24,7 @@ import { searchCompanies, deduplicateCompanies, isLiveAtsCompany } from "../../l
 import { getMarketSummary } from "../../data/market";
 import { CompanyLogo } from "../../components/common/CompanyLogo";
 import { DataProvenanceModal } from "../../components/common/DataProvenanceModal";
+import { ResumePreviewModal } from "../../components/common/ResumePreviewModal";
 import { validateResumeAuthenticity } from "../../lib/resumeValidator";
 
 setCompaniesResolver(() => COMPANIES);
@@ -284,6 +285,26 @@ Include:
                     className="hidden"
                     onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); }}
                   />
+                </div>
+              )}
+
+              {uploadMode === "upload" && resumeText.trim() && (
+                <div className="mt-4 rounded-lg border border-charcoal bg-near-black overflow-hidden">
+                  <div className="px-3.5 py-2 bg-black border-b border-charcoal flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[11px] font-mono uppercase tracking-[1px] text-silver">
+                      Extracted Resume Paper Preview ({resumeFileName || "Uploaded Document"})
+                    </span>
+                    <ResumePreviewModal
+                      resumeText={resumeText}
+                      fileName={resumeFileName}
+                      documentType="resume"
+                      triggerButtonText="Inspect Full Paper"
+                      triggerClassName="px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal hover:border-volt text-[11px] font-mono font-semibold text-volt inline-flex items-center gap-1 cursor-pointer transition-colors"
+                    />
+                  </div>
+                  <div className="p-4 max-h-[220px] overflow-y-auto bg-white text-neutral-900 font-mono text-xs leading-relaxed whitespace-pre-wrap selection:bg-volt selection:text-black">
+                    {resumeText}
+                  </div>
                 </div>
               )}
 

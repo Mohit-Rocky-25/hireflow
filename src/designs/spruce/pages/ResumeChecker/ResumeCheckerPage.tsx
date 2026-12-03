@@ -20,6 +20,7 @@ import {
 import { useAtsRoasterController, STAGED_MESSAGES } from '../../../../features/ats/hooks/useAtsRoasterController';
 import { TargetTier, ExperienceLevel } from '../../../../features/ats/components/AtsInputSection';
 import { ExportDossierButton } from '../../../../features/dossier/ExportDossierButton';
+import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
 import { buildFallbackAuditEntry, buildQuickRoastProjection } from '../../../../pages/tools/ResumeChecker';
 import { Upload, FileText, CheckCircle2, AlertTriangle, ArrowRight, X } from 'lucide-react';
 
@@ -261,11 +262,27 @@ export function SpruceResumeCheckerPage() {
                     </label>
                   </div>
                   {resumeFileName && (
-                    <div className="flex items-center justify-between p-3 rounded-sp-xs bg-sp-mint-50 border border-sp-hairline">
-                      <span className="sp-caption font-semibold text-sp-ink truncate">{resumeFileName}</span>
-                      <button onClick={handleClearResume} className="text-sp-muted hover:text-sp-error-text">
-                        <X className="w-4 h-4" />
-                      </button>
+                    <div className="rounded-sp-xs border border-sp-hairline overflow-hidden bg-sp-surface">
+                      <div className="flex items-center justify-between p-3 bg-sp-mint-50 border-b border-sp-hairline gap-2">
+                        <span className="sp-caption font-semibold text-sp-ink truncate">{resumeFileName}</span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <ResumePreviewModal
+                            resumeText={resumeText}
+                            fileName={resumeFileName}
+                            documentType="resume"
+                            triggerButtonText="Inspect Full Paper"
+                            triggerClassName="px-2.5 py-1 rounded bg-sp-surface border border-sp-hairline hover:border-sp-primary-text text-[11px] font-mono font-semibold text-sp-ink cursor-pointer"
+                          />
+                          <button onClick={handleClearResume} className="text-sp-muted hover:text-sp-error-text">
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                      {resumeText && (
+                        <div className="p-3 max-h-[180px] overflow-y-auto text-xs font-mono text-neutral-900 bg-white whitespace-pre-wrap leading-relaxed">
+                          {resumeText}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -337,6 +354,22 @@ export function SpruceResumeCheckerPage() {
               </Card>
             ) : (
               <div className="space-y-6">
+                {/* 0. Uploaded Resume & JD Document Preview Banners */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <ResumePreviewModal
+                    resumeText={resumeText}
+                    fileName={resumeFileName}
+                    documentType="resume"
+                    showSnippetBanner={true}
+                  />
+                  <ResumePreviewModal
+                    resumeText={jobText}
+                    fileName={jobFileName || 'Target Job Description'}
+                    documentType="jd"
+                    showSnippetBanner={true}
+                  />
+                </div>
+
                 {/* 1. Score Summary Header */}
                 <Card className="p-6 bg-sp-surface">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-sp-hairline">

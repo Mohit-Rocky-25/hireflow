@@ -8,6 +8,7 @@ import { matchProjectsWithIntegrity } from '../engine/projectMatcherIntegrity';
 import { ExplainScorePanel } from './ExplainScorePanel';
 import { HonestyExplainerModal } from '../../../components/common/HonestyExplainerModal';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
+import { ResumePreviewModal } from '../../../components/common/ResumePreviewModal';
 import { CalculationBreakdownCollapsible, CalculationDetails } from '../../../components/common/CalculationBreakdownCollapsible';
 import { RealityFactorsPanel } from '../../../components/common/RealityFactorsPanel';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
@@ -280,6 +281,17 @@ export function AnalysisResultView({
         </div>
         <span className="text-[11px] text-silver/60 shrink-0 hidden sm:inline">Canonical Spec v{result.trace?.specVersion || '4.1.0'}</span>
       </div>
+
+      {resumeText && (
+        <div className="mb-6">
+          <ResumePreviewModal
+            resumeText={resumeText}
+            fileName={useTalentLensStore.getState().resumeFileName}
+            documentType="resume"
+            showSnippetBanner={true}
+          />
+        </div>
+      )}
 
       {/* 1. Placement Readiness Quick Summary Card */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-6 sm:p-8 mb-6 space-y-6">

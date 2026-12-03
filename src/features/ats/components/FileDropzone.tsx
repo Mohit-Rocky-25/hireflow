@@ -90,7 +90,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 }) => {
   const [mode, setMode] = useState<'paste' | 'upload'>('paste');
   const [dragActive, setDragActive] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -436,7 +436,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                     {showPreview ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
                   {showPreview && (
-                    <div className="p-3.5 max-h-[140px] overflow-y-auto text-xs text-silver font-mono leading-relaxed bg-black whitespace-pre-wrap selection:bg-volt selection:text-black">
+                    <div className="p-3.5 max-h-[160px] overflow-y-auto text-xs text-neutral-900 font-mono leading-relaxed bg-white border-t border-charcoal whitespace-pre-wrap selection:bg-volt selection:text-black">
                       {text}
                     </div>
                   )}
@@ -446,6 +446,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 <ResumePreviewModal
                   resumeText={text}
                   fileName={fileName}
+                  documentType={type === 'job' ? 'jd' : 'resume'}
                   triggerButtonText="Inspect Full Extracted Text (Pure English)"
                   triggerClassName="w-full mt-2 py-2 px-3 rounded bg-black hover:bg-near-black border border-charcoal hover:border-volt text-volt text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer uppercase tracking-wider"
                 />
