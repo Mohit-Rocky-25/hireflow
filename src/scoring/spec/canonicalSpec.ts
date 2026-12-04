@@ -714,12 +714,16 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
         'caching', 'redis', 'sharding', 'partitioning', 'consistent hashing', 'replication',
         'load balancing', 'rate limiting', 'idempotency', 'kafka', 'rabbitmq', 'crdt', 'consensus',
         'microservices', 'api gateway', 'data pipeline', 'offline-first',
+        // Embedded and firmware systems (General covers roles outside the software catalog)
+        'firmware', 'device drivers', 'drivers', 'rtos', 'freertos', 'interrupts', 'dma', 'bootloader',
+        'state machine', 'can bus', 'i2c', 'spi', 'uart', 'pwm', 'low-power', 'memory-mapped',
       ],
       productionPatterns: [
         'git', 'unit testing', 'unit tests', 'integration tests', 'e2e tests', 'load testing',
         'ci/cd', 'github actions', 'gitlab ci', 'jenkins', 'docker', 'kubernetes', 'k8s',
         'prometheus', 'grafana', 'datadog', 'opentelemetry', 'structured logging',
         'clean code', 'documentation', 'code review',
+        'logic analyzer', 'oscilloscope', 'jtag', 'hardware-in-the-loop', 'datasheet', 'fault logging',
       ],
     },
   },
