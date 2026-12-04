@@ -18,6 +18,7 @@ import type {
   TailoredSection,
 } from '@/lib/tailor/types';
 import { CLAIM_STRENGTH_LADDER } from '@/config/thresholds';
+import { scanSkillMentions } from '@/features/ats/engine/jdSpecification';
 import type {
   AtomicClaim,
   ClaimVerificationStatus,
@@ -816,7 +817,7 @@ export function analyzeTailorWorkspace(params: {
 
   // Mode 3: JD parsing & requirement coverage using canonical ATS engine + jobParser
   if (mode === 'jd' && jdText.trim().length > 20) {
-    const atsResponse = runAtsEngine(serialized, jdText);
+    const atsResponse = runAtsEngine(serialized, jdText, { today: new Date() });
     const parsedJd = parseJobDescription(jdText);
 
     if (atsResponse.success) {
@@ -831,7 +832,8 @@ export function analyzeTailorWorkspace(params: {
       atsResult.skillResults.forEach((sr, idx) => {
         const matchedClaim = claims.find((c) =>
           c.normalizedConcepts.some((nc) => nc.toLowerCase() === sr.canonical.toLowerCase()) ||
-          c.claimText.toLowerCase().includes(sr.canonical.toLowerCase())
+          // word-boundary match: "Go" must not match "MongoDB", "Java" must not match "JavaScript"
+          new RegExp(`(^|[^a-z0-9+#.])${sr.canonical.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9+#])`).test(c.claimText.toLowerCase())
         );
 
         let status: RequirementAssessment['status'] = 'not_found';
@@ -1371,7 +1373,7 @@ export function validateBeforeFinalize(params: {
     const allTaxAllowed =
       taxMatches.length > 0 && taxMatches.every((m) => allowedSkillNames.has(m.name.toLowerCase()));
     const rawMatched =
-      baselineSkillsLower.has(skLower) || allowedCorpusLower.includes(skLower);
+      baselineSkillsLower.has(skLower) || new RegExp(`(^|[^a-z0-9+#.])${skLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9+#.])`).test(allowedCorpusLower);
 
     if (!rawMatched && !allTaxAllowed) {
       blockingIssues.push({
@@ -1542,6 +1544,46 @@ export function validateBeforeFinalize(params: {
           }
         }
       }
+    }
+  }
+
+  // Whole-document fabrication scan (audit T-01/T-02): nothing in the tailored resume may introduce a
+  // skill, number or seniority word that the original resume (plus confirmed claims) does not contain.
+  {
+    const sourceCorpus = `${doc.rawSourceText || ''}\n${confirmedBullets.join('\n')}`;
+    const tailoredText = serializeDocumentToText(doc).replace(/^.*\n?/, ''); // drop the name line
+    const sourceSkillIds = new Set(scanSkillMentions(sourceCorpus).map((m) => m.skill.id));
+    const alreadyFlagged = new Set(blockingIssues.map((b) => b.message.toLowerCase()));
+    for (const line of tailoredText.split(/\n+/)) {
+      for (const m of scanSkillMentions(line)) {
+        if (sourceSkillIds.has(m.skill.id)) continue;
+        const msg = `Unverified skill "${m.skill.canonical}" is not in your original resume. Add it only if you really have this experience, and confirm it first.`;
+        if (alreadyFlagged.has(msg.toLowerCase())) continue;
+        alreadyFlagged.add(msg.toLowerCase());
+        blockingIssues.push({ id: `val_fab_skill_${m.skill.id}`, category: 'factual', severity: 'blocking', message: msg });
+      }
+    }
+    const numbersIn = (t: string) => new Set((t.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(/,/g, '')));
+    const sourceNumbers = numbersIn(sourceCorpus);
+    for (const n of numbersIn(tailoredText)) {
+      if (sourceNumbers.has(n)) continue;
+      blockingIssues.push({
+        id: `val_fab_number_${n}`,
+        category: 'factual',
+        severity: 'blocking',
+        message: `The number "${n}" does not appear in your original resume. Numbers (CGPA, percentages, years, team sizes) must come from your real record.`,
+      });
+    }
+    const SENIORITY = /\b(?:senior|sr\.|lead|principal|staff|head|manager|director|architect)\b/gi;
+    const sourceSeniority = new Set((sourceCorpus.match(SENIORITY) || []).map((w) => w.toLowerCase()));
+    for (const w of new Set((tailoredText.match(SENIORITY) || []).map((x) => x.toLowerCase()))) {
+      if (sourceSeniority.has(w)) continue;
+      blockingIssues.push({
+        id: `val_fab_seniority_${w.replace(/\W/g, '')}`,
+        category: 'factual',
+        severity: 'blocking',
+        message: `"${w}" is a seniority claim that your original resume does not make. Use the titles you actually held.`,
+      });
     }
   }
 

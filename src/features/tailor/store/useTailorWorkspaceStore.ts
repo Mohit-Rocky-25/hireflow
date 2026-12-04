@@ -1864,7 +1864,7 @@ export const useTailorWorkspaceStore = create<TailorWorkspaceState>()((set, get)
       ? cur.parentVersionId
       : null;
 
-    const atsResponse = runAtsEngine(resumeText, jdText);
+    const atsResponse = runAtsEngine(resumeText, jdText, { today: new Date() });
     if (!atsResponse.success) {
       throw new Error(atsResponse.message || 'Canonical ATS engine could not parse the tailored resume.');
     }
