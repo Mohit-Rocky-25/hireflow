@@ -234,11 +234,27 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       { t: s.status === 'inferred' && s.satisfiedByCanonical ? `${SKILL_STATUS_LABEL.inferred} (${s.satisfiedByCanonical})` : SKILL_STATUS_LABEL[s.status], color: statusColor(s.status) },
       { t: s.evidence?.[0]?.quote ? `"${s.evidence[0].quote.slice(0, 180)}"` : '-', color: MUTED },
     ]));
-    const unresolved = r?.jobAnalysis?.unresolvedRequirements ?? [];
-    if (unresolved.length) {
-      sub(c, 'Requirements HireFlow could not map to a known skill');
-      text(c, 'Check these yourself: they are in the job description but were not scored.', { size: 8.5, color: MUTED, gap: 2 });
-      bullets(c, unresolved.slice(0, 15).map((u) => `${u.required === 'must' ? 'Must' : 'Preferred'}: ${u.rawText}`), { size: 8.5 });
+    const ja = r?.jobAnalysis;
+    const unresolved = ja?.unresolvedRequirements ?? [];
+    const unmapped = ja?.unmappedRequirements ?? [];
+    if (unresolved.length || unmapped.length) {
+      sub(c, 'In the job description but not scored');
+      text(c, 'HireFlow could not match these lines to a skill it can check, so they do not change your score. Read them yourself and show them in your resume if they apply to you.', { size: 8.5, color: MUTED, gap: 2 });
+      const groups: Array<[string, string[]]> = [
+        ['Soft skills and ways of working', unmapped.filter((u) => u.kind === 'soft').map((u) => u.text)],
+        ['Certifications', unmapped.filter((u) => u.kind === 'certification').map((u) => u.text)],
+        ['Other requirements', [...unmapped.filter((u) => !u.kind || u.kind === 'other').map((u) => u.text), ...unresolved.map((u) => u.rawText)]],
+      ];
+      for (const [label, items] of groups) {
+        if (!items.length) continue;
+        text(c, label, { size: 9, font: c.bold, gap: 1 });
+        bullets(c, items.slice(0, 12), { size: 8.5 });
+      }
+    }
+    const excluded = ja?.excludedRequirements ?? [];
+    if (excluded.length) {
+      sub(c, 'Mentioned in the job description but not required');
+      text(c, `The posting names these but says they are not part of this role (for example "handled by other teams" or "not required"), so they were left out: ${excluded.map((e) => e.canonical).join(', ')}.`, { size: 8.5, color: MUTED, gap: 4 });
     }
   }
 
