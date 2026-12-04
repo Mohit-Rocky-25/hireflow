@@ -58,3 +58,50 @@ describe('ATS known issues: score bookkeeping', () => {
     }
   });
 });
+
+// User-reported case (2026-12-04): SOC analyst scored 17/100 because the JD's company blurb and
+// "A Note on Scope" became requirements, SIEM work was not recognised, and the skills list was
+// counted as keyword stuffing. Text extracted from the user's PDFs (synthetic test material).
+describe('ATS known issues: user-reported SOC analyst case', () => {
+  const dir = 'fixtures/user-reported/soc-analyst';
+  const jd = fs.readFileSync(path.join(dir, 'JD_Security_Operations_Analyst.txt'), 'utf8');
+  const cv = fs.readFileSync(path.join(dir, 'Resume_Riya_Nair.txt'), 'utf8');
+  const res = runAtsEngine(cv, jd, { today: new Date('2026-12-04') });
+
+  it('does not require what the posting rules out or only mentions in passing', () => {
+    expect(res.success).toBe(true);
+    if (!res.success) return;
+    const required = res.result.skillResults.flatMap((s) => [s.skillId, ...(s.orAlternatives || [])]);
+    for (const id of ['kubernetes', 'terraform', 'snowflake', 'data_warehousing', 'ansible', 'site_reliability_engineering']) {
+      expect(required, id).not.toContain(id);
+    }
+    expect(res.result.skillResults.find((s) => s.skillId === 'powershell' && s.required === 'must')).toBeUndefined();
+  });
+
+  it('recognises the SOC work the resume shows in its bullets', () => {
+    if (!res.success) return;
+    for (const id of ['siem_soc', 'kql', 'edr', 'phishing_analysis']) {
+      const s = res.result.skillResults.find((r) => r.skillId === id);
+      expect(s?.required, id).toBe('must');
+      expect(s?.status, id).toBe('verified');
+    }
+  });
+
+  it('does not treat a normal, mostly-evidenced skills list as keyword stuffing', () => {
+    if (!res.success) return;
+    expect(res.result.penalties.map((p) => p.id)).not.toContain('keyword_stuffing');
+  });
+
+  it('keeps the employer and title, not the PDF page header', () => {
+    if (!res.success) return;
+    expect(res.result.targetRoleTitle).toBe('Security Operations Analyst (L1/L2)');
+    expect(res.result.employerName).toMatch(/^NorthBridge/);
+  });
+
+  it('rewrites without inventing verbs or credit', () => {
+    if (!res.success) return;
+    const all = res.result.learningPath.rewrites.map((r) => `${r.structuredRewrite} ${r.rewriteIfTrue || ''}`).join('\n');
+    expect(all).not.toMatch(/\bDelivered a senior analyst\b|\bEngineered (?:investigate|use|review)\b|\bArchitected\b/i);
+    expect(all).toMatch(/Tuned 8 Sentinel analytic rules with a senior analyst/);
+  });
+});

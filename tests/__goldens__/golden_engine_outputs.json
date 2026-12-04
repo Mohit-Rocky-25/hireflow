@@ -7689,35 +7689,35 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 2,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -7730,35 +7730,35 @@
             "category": "core_engineering",
             "stage": "foundation",
             "priority": 3,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Git Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -7939,35 +7939,33 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 8,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Stakeholder Management & Communication Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -8221,7 +8219,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -8229,23 +8227,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
+            ],
+            "topics": [
+              "Core concepts of Linux",
+              "Configuration as code",
+              "Where Linux fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
             ],
             "resources": [
               {
@@ -8264,7 +8268,7 @@
             "required": "must",
             "status": "weak",
             "weight": 3,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "orderRationale": "Must-have in this job description (priority 3 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -8272,23 +8276,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
+            ],
+            "topics": [
+              "Fundamentals of Git",
+              "Standard tools and software used for it",
+              "Worked examples from your discipline",
+              "Common mistakes and how they are checked"
             ],
             "resources": [
               {
@@ -8510,7 +8520,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -8518,23 +8528,28 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Stakeholder Management & Communication measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
             ],
             "resources": [],
             "effort": "Medium"
@@ -8602,7 +8617,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -8610,23 +8625,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
+              ],
+              "topics": [
+                "Core concepts of Linux",
+                "Configuration as code",
+                "Where Linux fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -8645,7 +8666,7 @@
               "required": "must",
               "status": "weak",
               "weight": 3,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+              "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
               "orderRationale": "Must-have in this job description (priority 3 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -8653,23 +8674,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                  "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                  "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
+              ],
+              "topics": [
+                "Fundamentals of Git",
+                "Standard tools and software used for it",
+                "Worked examples from your discipline",
+                "Common mistakes and how they are checked"
               ],
               "resources": [
                 {
@@ -8893,7 +8920,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -8901,23 +8928,28 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Stakeholder Management & Communication measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
               ],
               "resources": [],
               "effort": "Medium"
@@ -17489,35 +17521,33 @@
             "category": "design_ux",
             "stage": "core role skills",
             "priority": 8,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Design Systems, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Design Systems from its official documentation or a well-reviewed course."
+                "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Design Systems in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Design Systems, how, and a result you can verify."
+                "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Design Systems Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Design Systems is actually used.",
-                "A resume bullet describing your own use of Design Systems, with a measured result if you have one."
+                "Portfolio case study with before/after and test notes."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Design Systems, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Design Systems, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Design Systems is actually used.",
-              "A resume bullet describing your own use of Design Systems, with a measured result if you have one."
+              "Portfolio case study with before/after and test notes."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -18249,7 +18279,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Design Systems, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -18257,23 +18287,28 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Design Systems from its official documentation or a well-reviewed course."
+                "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Design Systems in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Design Systems, how, and a result you can verify."
+                "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Design Systems, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Design Systems, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Design Systems is actually used.",
-              "A resume bullet describing your own use of Design Systems, with a measured result if you have one."
+              "Portfolio case study with before/after and test notes."
+            ],
+            "topics": [
+              "Core practice of Design Systems",
+              "Research and problem framing",
+              "Iterating from low to high fidelity",
+              "Testing with users and presenting decisions"
             ],
             "resources": [],
             "effort": "Medium"
@@ -18859,7 +18894,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Design Systems, and your resume does not yet show it in your own work.",
+              "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -18867,23 +18902,28 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Design Systems from its official documentation or a well-reviewed course."
+                  "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Design Systems in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Design Systems, how, and a result you can verify."
+                  "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Design Systems, how, and a result you can verify. [e.g. for project \"Distributed KV Store\": what you built with Design Systems, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Design Systems is actually used.",
-                "A resume bullet describing your own use of Design Systems, with a measured result if you have one."
+                "Portfolio case study with before/after and test notes."
+              ],
+              "topics": [
+                "Core practice of Design Systems",
+                "Research and problem framing",
+                "Iterating from low to high fidelity",
+                "Testing with users and presenting decisions"
               ],
               "resources": [],
               "effort": "Medium"
@@ -33296,35 +33336,35 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -33419,35 +33459,35 @@
             "category": "core_engineering",
             "stage": "foundation",
             "priority": 7,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Git Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -33671,35 +33711,33 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 13,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Stakeholder Management & Communication Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -33933,6 +33971,12 @@
               "Public container image published on Docker Hub or GitHub Packages.",
               "Documented local orchestration instructions in project README."
             ],
+            "topics": [
+              "Core concepts of Docker",
+              "Configuration as code",
+              "Where Docker fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
+            ],
             "resources": [
               {
                 "title": "Docker: Get started",
@@ -34054,7 +34098,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -34062,23 +34106,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
+            ],
+            "topics": [
+              "Core concepts of Linux",
+              "Configuration as code",
+              "Where Linux fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
             ],
             "resources": [
               {
@@ -34197,7 +34247,7 @@
             "required": "must",
             "status": "weak",
             "weight": 3,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "orderRationale": "Must-have in this job description (priority 3 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -34205,23 +34255,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
+            ],
+            "topics": [
+              "Fundamentals of Git",
+              "Standard tools and software used for it",
+              "Worked examples from your discipline",
+              "Common mistakes and how they are checked"
             ],
             "resources": [
               {
@@ -34495,7 +34551,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -34503,23 +34559,28 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Stakeholder Management & Communication measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
             ],
             "resources": [],
             "effort": "Medium"
@@ -34564,6 +34625,12 @@
                 "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
                 "Public container image published on Docker Hub or GitHub Packages.",
                 "Documented local orchestration instructions in project README."
+              ],
+              "topics": [
+                "Core concepts of Docker",
+                "Configuration as code",
+                "Where Docker fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -34686,7 +34753,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -34694,23 +34761,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
+              ],
+              "topics": [
+                "Core concepts of Linux",
+                "Configuration as code",
+                "Where Linux fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -34829,7 +34902,7 @@
               "required": "must",
               "status": "weak",
               "weight": 3,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+              "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
               "orderRationale": "Must-have in this job description (priority 3 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -34837,23 +34910,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                  "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                  "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
+              ],
+              "topics": [
+                "Fundamentals of Git",
+                "Standard tools and software used for it",
+                "Worked examples from your discipline",
+                "Common mistakes and how they are checked"
               ],
               "resources": [
                 {
@@ -35129,7 +35208,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -35137,23 +35216,28 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Technical Project\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Stakeholder Management & Communication measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
               ],
               "resources": [],
               "effort": "Medium"
@@ -40118,35 +40202,35 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -40241,35 +40325,35 @@
             "category": "core_engineering",
             "stage": "foundation",
             "priority": 7,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Git Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -40493,35 +40577,33 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 13,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Stakeholder Management & Communication Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -40752,6 +40834,12 @@
               "Public container image published on Docker Hub or GitHub Packages.",
               "Documented local orchestration instructions in project README."
             ],
+            "topics": [
+              "Core concepts of Docker",
+              "Configuration as code",
+              "Where Docker fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
+            ],
             "resources": [
               {
                 "title": "Docker: Get started",
@@ -40873,7 +40961,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -40881,23 +40969,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
+            ],
+            "topics": [
+              "Core concepts of Linux",
+              "Configuration as code",
+              "Where Linux fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
             ],
             "resources": [
               {
@@ -41016,7 +41110,7 @@
             "required": "must",
             "status": "missing",
             "weight": 3,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "orderRationale": "Must-have in this job description (priority 3 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -41024,23 +41118,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
+            ],
+            "topics": [
+              "Fundamentals of Git",
+              "Standard tools and software used for it",
+              "Worked examples from your discipline",
+              "Common mistakes and how they are checked"
             ],
             "resources": [
               {
@@ -41314,7 +41414,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -41322,23 +41422,28 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Stakeholder Management & Communication measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
             ],
             "resources": [],
             "effort": "Medium"
@@ -41383,6 +41488,12 @@
                 "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
                 "Public container image published on Docker Hub or GitHub Packages.",
                 "Documented local orchestration instructions in project README."
+              ],
+              "topics": [
+                "Core concepts of Docker",
+                "Configuration as code",
+                "Where Docker fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -41505,7 +41616,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -41513,23 +41624,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
+              ],
+              "topics": [
+                "Core concepts of Linux",
+                "Configuration as code",
+                "Where Linux fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -41648,7 +41765,7 @@
               "required": "must",
               "status": "missing",
               "weight": 3,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+              "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
               "orderRationale": "Must-have in this job description (priority 3 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -41656,23 +41773,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                  "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                  "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
+              ],
+              "topics": [
+                "Fundamentals of Git",
+                "Standard tools and software used for it",
+                "Worked examples from your discipline",
+                "Common mistakes and how they are checked"
               ],
               "resources": [
                 {
@@ -41948,7 +42071,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -41956,23 +42079,28 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"Library Management System\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Stakeholder Management & Communication measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
               ],
               "resources": [],
               "effort": "Medium"
@@ -41994,8 +42122,7 @@
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Delivered database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
-            "rewriteIfTrue": "Owned database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+            "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
             "issues": [
               "Opens with \"handled\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
@@ -42089,7 +42216,7 @@
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
             "structuredRewrite": "Contributed to team members in testing and bug fixing [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
-            "rewriteIfTrue": "Fixed [the part you did yourself] of team members in testing and bug fixing [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
+            "rewriteIfTrue": "Tested team members in and bug fixing, [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
             "issues": [
               "Opens with \"assisted\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
@@ -49829,35 +49956,35 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -49870,35 +49997,35 @@
             "category": "core_engineering",
             "stage": "foundation",
             "priority": 5,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Git Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -50038,35 +50165,33 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 9,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Stakeholder Management & Communication Verification Project",
               "acceptanceCriteria": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
               ]
             },
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -50299,6 +50424,12 @@
               "Public container image published on Docker Hub or GitHub Packages.",
               "Documented local orchestration instructions in project README."
             ],
+            "topics": [
+              "Core concepts of Docker",
+              "Configuration as code",
+              "Where Docker fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
+            ],
             "resources": [
               {
                 "title": "Docker: Get started",
@@ -50420,7 +50551,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -50428,23 +50559,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Linux is actually used.",
-              "A resume bullet describing your own use of Linux, with a measured result if you have one."
+              "Config files committed in a public repository.",
+              "A green pipeline run or deployment you can show."
+            ],
+            "topics": [
+              "Core concepts of Linux",
+              "Configuration as code",
+              "Where Linux fits in a build and deploy pipeline",
+              "Reading logs and fixing a failed run"
             ],
             "resources": [
               {
@@ -50463,7 +50600,7 @@
             "required": "must",
             "status": "weak",
             "weight": 3,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+            "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
             "orderRationale": "Must-have in this job description (priority 3 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -50471,23 +50608,29 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Git is actually used.",
-              "A resume bullet describing your own use of Git, with a measured result if you have one."
+              "Project report or design files you can share.",
+              "A short explanation of your design decisions."
+            ],
+            "topics": [
+              "Fundamentals of Git",
+              "Standard tools and software used for it",
+              "Worked examples from your discipline",
+              "Common mistakes and how they are checked"
             ],
             "resources": [
               {
@@ -50661,7 +50804,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -50669,23 +50812,28 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
-              "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-              "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Stakeholder Management & Communication measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
             ],
             "resources": [],
             "effort": "Medium"
@@ -50730,6 +50878,12 @@
                 "GitHub repository featuring optimized multi-stage Dockerfile and docker-compose configuration.",
                 "Public container image published on Docker Hub or GitHub Packages.",
                 "Documented local orchestration instructions in project README."
+              ],
+              "topics": [
+                "Core concepts of Docker",
+                "Configuration as code",
+                "Where Docker fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -50852,7 +51006,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Linux, and your resume does not yet show it in your own work.",
+              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -50860,23 +51014,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Linux from its official documentation or a well-reviewed course."
+                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Linux in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Linux, how, and a result you can verify."
+                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Linux, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Linux, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Linux is actually used.",
-                "A resume bullet describing your own use of Linux, with a measured result if you have one."
+                "Config files committed in a public repository.",
+                "A green pipeline run or deployment you can show."
+              ],
+              "topics": [
+                "Core concepts of Linux",
+                "Configuration as code",
+                "Where Linux fits in a build and deploy pipeline",
+                "Reading logs and fixing a failed run"
               ],
               "resources": [
                 {
@@ -50895,7 +51055,7 @@
               "required": "must",
               "status": "weak",
               "weight": 3,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Git, and your resume does not yet show it in your own work.",
+              "whyItMatters": "The posting names Git; interviewers check you can apply it to a real problem and explain your reasoning.",
               "orderRationale": "Must-have in this job description (priority 3 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -50903,23 +51063,29 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Git from its official documentation or a well-reviewed course."
+                  "action": "Learn Git: the fundamentals, the standard tools, and worked examples from your discipline."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Git in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Complete a small project or lab report that uses Git end to end, with your calculations, drawings or simulation files."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Git, how, and a result you can verify."
+                  "action": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Git, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Git, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Applied Git to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Git is actually used.",
-                "A resume bullet describing your own use of Git, with a measured result if you have one."
+                "Project report or design files you can share.",
+                "A short explanation of your design decisions."
+              ],
+              "topics": [
+                "Fundamentals of Git",
+                "Standard tools and software used for it",
+                "Worked examples from your discipline",
+                "Common mistakes and how they are checked"
               ],
               "resources": [
                 {
@@ -51095,7 +51261,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "The REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) posting asks for Stakeholder Management & Communication, and your resume does not yet show it in your own work.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -51103,23 +51269,28 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn the core ideas and everyday workflow of Stakeholder Management & Communication from its official documentation or a well-reviewed course."
+                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Use Stakeholder Management & Communication in a real piece of work (a project, internship task, or contribution) that you can show and explain."
+                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify."
+                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Write a bullet that says what you did with Stakeholder Management & Communication, how, and a result you can verify. [e.g. for project \"High-Throughput Distributed Cache\": what you built with Stakeholder Management & Communication, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].",
+              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
-                "A project, repository, or work sample where Stakeholder Management & Communication is actually used.",
-                "A resume bullet describing your own use of Stakeholder Management & Communication, with a measured result if you have one."
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Stakeholder Management & Communication measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
               ],
               "resources": [],
               "effort": "Medium"

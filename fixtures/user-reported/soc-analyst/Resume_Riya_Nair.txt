@@ -1,0 +1,65 @@
+HIREFLOW TEST DOCUMENT | CANDIDATE RESUME
+
+
+
+
+ RIYA NAIR
+ SECURITY OPERATIONS ANALYST | SOC
+ Hyderabad, India | riya.nair@example.com | +91 90000 12345 | linkedin.com/in/riya-nair-security
+
+
+
+ Professional Summary
+ Security operations analyst with approximately 2 years and 8 months of experience across SOC monitoring and IT
+ security operations. Hands-on with Microsoft Sentinel, KQL, Microsoft Defender for Endpoint, Windows event logs
+ and basic Linux authentication logs. Experienced in alert triage, phishing investigation, incident documentation and
+ escalation to senior responders.
+
+ Professional Experience
+
+ SOC Analyst | Farsight Digital Services, Hyderabad
+ July 2025 - Present
+  - Review an average of 35-45 daily alerts in Microsoft Sentinel, including unusual sign-ins, impossible-travel
+    detections, endpoint malware alerts and suspicious email activity.
+  - Use KQL to correlate identity, endpoint and firewall events; document the query, relevant timestamps,
+    affected account and reason for closing or escalating each case.
+  - Investigate Microsoft Defender for Endpoint detections and collect process, device and user context.
+    Device isolation is performed with approval from the incident lead.
+  - Worked with a senior analyst to tune 8 Sentinel analytic rules; recurring false-positive alerts in the
+    monitored queue fell by approximately 18% over the following two months.
+  - Supported phishing investigations by checking sender domains, message headers, URLs and attachment
+    details, then coordinating suspicious messages with the email administration team.
+
+ Security Operations Associate | Asterline IT Services, Hyderabad
+ May 2024 - June 2025
+  - Monitored security event queues and reviewed Windows Server events, Linux authentication logs, VPN
+    activity and firewall alerts during assigned shifts.
+  - Performed first-level triage of phishing reports, repeated failed logins and suspicious account activity;
+    escalated cases requiring deeper investigation.
+  - Maintained incident timelines, case notes and shift-handover records, including the evidence reviewed
+    and actions still pending.
+  - Coordinated with service desk and infrastructure colleagues to confirm user reports, identify affected
+    devices and follow up on remediation tickets.
+
+ Technical Skills
+ SIEM: Microsoft Sentinel (hands-on); Splunk (guided labs only)
+ Querying and scripting: KQL (practical); SPL (basic lab exposure); Python (basic CSV and log parsing)
+ Endpoint and operating systems: Microsoft Defender for Endpoint; Windows event logs; Linux authentication logs
+ Networking: TCP/IP, DNS, HTTP/HTTPS, common ports, VPN and firewall event review
+ Security operations: Alert triage, phishing investigation, malware alert review, incident escalation, case
+ documentation
+
+ Education
+ Bachelor of Science (B.Sc.) in Computer Science | Osmania University, Hyderabad | 2020 - 2023
+
+ Certification and Learning
+  - Microsoft Security, Compliance, and Identity Fundamentals (SC-900), 2024
+  - Ongoing self-study: security incident investigation labs and KQL query practice
+
+ Additional Information: Open to rotational SOC shifts and hybrid work. References available on request.
+
+
+
+
+Synthetic test material - fictional employer and candidate                                                      Page 1
+
