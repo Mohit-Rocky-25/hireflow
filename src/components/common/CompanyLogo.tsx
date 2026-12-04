@@ -8,6 +8,7 @@
 
 import React from 'react';
 import { EXTENDED_ALIASES, EXTENDED_LOGO_COMPONENTS } from './companyLogosExtended';
+import { BRAND_MARKS, brandLogoComponents } from './companyLogosBrand';
 
 export interface CompanyLogoProps {
   company: { id?: string; name?: string; logo?: string; tier?: string } | string;
@@ -38,12 +39,15 @@ export function CompanyLogo({
   const config = SIZE_MAP[size];
   const normalizedKey = normalizeCompanyKey(companyId, companyName);
   const LogoSvg = LOGO_COMPONENTS[normalizedKey];
+  const lightTile = Boolean(LogoSvg) && logoTileTone(normalizedKey) === 'light';
 
   const containerClasses = [
     config.box,
     config.rounded,
     'flex items-center justify-center flex-shrink-0 select-none overflow-hidden relative transition-all duration-200',
-    showBorder ? 'border border-charcoal bg-[#141416]' : 'bg-transparent',
+    lightTile
+      ? 'border border-neutral-300 bg-white'
+      : showBorder ? 'border border-charcoal bg-[#141416]' : 'bg-transparent',
     interactive ? 'group-hover:border-volt/60 group-hover:scale-105' : '',
     className,
   ].filter(Boolean).join(' ');
@@ -331,7 +335,7 @@ const EXACT_ALIASES: Record<string, string> = {
 
 type SvgComponent = React.FC<{ className?: string }>;
 
-const LOGO_COMPONENTS: Record<string, SvgComponent> = {
+const BASE_LOGO_COMPONENTS: Record<string, SvgComponent> = {
   ...EXTENDED_LOGO_COMPONENTS,
   accenture: ({className }) => (
     <svg viewBox="0 0 24 24" className={className} fill="none">
@@ -1072,7 +1076,23 @@ const LOGO_COMPONENTS: Record<string, SvgComponent> = {
   ),
   slack: ({className }) => (
     <svg viewBox="0 0 24 24" className={className} fill="none">
-      <path fill="#4A154B" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
+      <path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z" />
+      <path fill="#E01E5A" d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" />
+      <path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z" />
+      <path fill="#36C5F0" d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" />
+      <path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z" />
+      <path fill="#2EB67D" d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" />
+      <path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z" />
+      <path fill="#ECB22E" d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
+    </svg>
+  ),
+  twilio: ({className }) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none">
+      <circle cx="12" cy="12" r="10.2" stroke="#F22F46" strokeWidth="3.2" />
+      <circle cx="8.9" cy="8.9" r="2.1" fill="#F22F46" />
+      <circle cx="15.1" cy="8.9" r="2.1" fill="#F22F46" />
+      <circle cx="8.9" cy="15.1" r="2.1" fill="#F22F46" />
+      <circle cx="15.1" cy="15.1" r="2.1" fill="#F22F46" />
     </svg>
   ),
   slice: ({className }) => (
@@ -1356,3 +1376,36 @@ const LOGO_COMPONENTS: Record<string, SvgComponent> = {
     </svg>
   ),
 };
+
+// Real brand marks (Simple Icons, CC0) take precedence over hand-built badges.
+export const LOGO_COMPONENTS: Record<string, SvgComponent> = {
+  ...BASE_LOGO_COMPONENTS,
+  ...brandLogoComponents(),
+};
+
+// Single-colour marks that fall under 3:1 on the #141416 tile, plus small
+// wordmarks under 4.5:1, sit on a white tile instead (tests/ui/companyLogoContrast).
+// Brand marks pick their own tile in BRAND_MARKS.
+export const LIGHT_TILE_KEYS = new Set<string>([
+  'atlassian', 'cognizant', 'hcl', 'hdfc', 'hdfcbank', 'hyundai', 'ibm', 'ibm_india',
+  'icici', 'icicibank', 'ikea', 'paypal_india', 'phonepe', 'qualcomm', 'razorpay_x',
+  'infosys', 'mahindra', 'techmahindra', 'tech_mahindra', 'walmart', 'walmart_global_tech', 'zoho',
+]);
+
+// Base marks that are wordmarks (text at tile size) and need 4.5:1. Infosys and
+// Zomato are wordmarks too, but their brand colours top out near 4.3-4.5:1 on
+// either tile, so they are held to the 3:1 mark rule on the better tile.
+export const WORDMARK_KEYS = new Set<string>([
+  'cognizant', 'mahindra', 'techmahindra', 'tech_mahindra', 'walmart',
+  'walmart_global_tech', 'hcl', 'zoho', 'siemens', 'siemens_india',
+]);
+
+export function logoTileTone(key: string): 'dark' | 'light' {
+  if (BRAND_MARKS[key]) return BRAND_MARKS[key].tone === 'light' ? 'light' : 'dark';
+  return LIGHT_TILE_KEYS.has(key) ? 'light' : 'dark';
+}
+
+/** True when a real mark (not the initials fallback) exists for this company. */
+export function hasCompanyLogo(company: { id?: string; name?: string }): boolean {
+  return Boolean(LOGO_COMPONENTS[normalizeCompanyKey(company.id || '', company.name || '')]);
+}
