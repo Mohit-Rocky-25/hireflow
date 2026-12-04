@@ -1,0 +1,40 @@
+{
+  "_comment": "Candidate public job-board slugs. Wrong guesses simply return 404 and are skipped; the collector records which ones exist. Only official public job-board APIs are used.",
+  "greenhouse": [
+    "razorpaysoftwareprivatelimited", "razorpay", "postman", "browserstack", "freshworks", "druva", "chargebee", "hasura",
+    "groww", "phonepe", "swiggy", "zomato", "meesho", "sharechat", "dream11", "dreamsports", "inmobi", "unacademy",
+    "upgrad", "physicswallah", "zeta", "zetaglobal", "slice", "jupiter", "fampay", "smallcase", "zerodha", "coindcx",
+    "coinswitch", "mpl", "games24x7", "nykaa", "lenskart", "urbancompany", "rapido", "ola", "olaelectric", "atherenergy",
+    "delhivery", "shiprocket", "blinkit", "zepto", "dunzo", "bigbasket", "licious", "cars24", "spinny", "cardekho",
+    "policybazaar", "acko", "digit", "navi", "khatabook", "okcredit", "bharatpe", "pinelabs", "juspay", "cashfree",
+    "setu", "perfios", "signzy", "hyperverge", "observeai", "yellowai", "haptik", "gupshup", "exotel", "leadsquared",
+    "zoho", "darwinbox", "keka", "springworks", "whatfix", "mindtickle", "innovaccer", "healthifyme", "practo", "pharmeasy",
+    "cultfit", "curefit", "vedantu", "byjus", "eruditus", "simplilearn", "scaler", "interviewbit", "classplus", "teachmint",
+    "atlan", "sprinklr", "uniphore", "gojek", "grab", "databricks", "confluent", "elastic", "mongodb", "gitlab",
+    "hashicorp", "cloudflare", "datadog", "twilio", "stripe", "airbnb", "dropbox", "pinterest", "reddit", "coinbase",
+    "doordash", "instacart", "robinhood", "affirm", "brex", "rippling", "deel", "remote", "toast", "samsara",
+    "okta", "zscaler", "crowdstrike", "nutanix", "rubrik", "cohesity", "purestorage", "netapp", "workday", "servicenow",
+    "intuit", "paypal", "visa", "mastercard", "americanexpress", "goldmansachs", "jpmorgan", "morganstanley", "wellsfargo", "deutschebank",
+    "salesforce", "adobe", "oracle", "sap", "vmware", "ciscosystems", "qualcomm", "nvidia", "amd", "intel",
+    "texasinstruments", "nxp", "analogdevices", "infineon", "bosch", "siemens", "honeywell", "abb", "schneiderelectric", "tataelxsi"
+  ],
+  "lever": [
+    "cred", "meesho", "zeta", "jupiter", "slice", "fi", "fimoney", "groww", "upstox", "smallcase", "zerodha",
+    "paytm", "phonepe", "razorpay", "cashfree", "juspay", "setu", "open", "khatabook", "bharatpe", "pinelabs",
+    "swiggy", "zomato", "dunzo", "zepto", "blinkit", "rapido", "urbancompany", "nobroker", "housing", "magicbricks",
+    "unacademy", "vedantu", "upgrad", "scaler", "masaischool", "newtonschool", "codingninjas", "geeksforgeeks", "leapfinance", "leap",
+    "sharechat", "mohalla", "koo", "dailyhunt", "inshorts", "pocketfm", "kukufm", "stage", "glance", "inmobi",
+    "dream11", "mpl", "winzo", "games24x7", "nazara", "loco", "rooter", "hike", "verloop", "freshworks",
+    "chargebee", "postman", "browserstack", "hasura", "appsmith", "tooljet", "rocketlane", "zenduty", "signoz", "posthog",
+    "atlan", "sprinto", "scrut", "leena", "leenaai", "spotdraft", "toplyne", "fyle", "zluri", "multiplier",
+    "plum", "onsurity", "even", "pristyncare", "mfine", "eka", "ekacare", "innovaccer", "qure", "niramai",
+    "ather", "atherenergy", "yulu", "bounce", "euler", "eulermotors", "log9", "exponent", "exponentenergy", "agnikul",
+    "skyroot", "pixxel", "digantara", "ideaforge", "tonbo", "sigtuple", "netradyne", "mistral", "tessolve", "sankalp"
+  ],
+  "ashby": [
+    "zepto", "cred", "razorpay", "groww", "jupiter", "slice", "fi", "smallcase", "atlan", "sarvam", "sarvamai",
+    "krutrim", "observeai", "yellowai", "composio", "lightning", "plivo", "exotel", "rocketlane", "sprinto", "spotdraft",
+    "postman", "hasura", "appsmith", "tooljet", "posthog", "supabase", "vercel", "linear", "notion", "ramp",
+    "retool", "replit", "anyscale", "modal", "perplexity", "cohere", "huggingface", "scaleai", "deepgram", "elevenlabs"
+  ]
+}

@@ -81,3 +81,7 @@ docs/level_normalization_impact.csv
 .agent-progress.md
 scripts/_corpus_run.ts
 scripts/_corpus_diff.ts
+
+# JD corpus: only the encrypted copy lives on the jd-corpus/data branch; never commit plain text
+scripts/jd-corpus/out/
+*.corpus.jsonl

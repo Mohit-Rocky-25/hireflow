@@ -1,0 +1,68 @@
+name: Collect JD Corpus (encrypted)
+
+# Collects India job descriptions from official public job-board APIs (Greenhouse, Lever, Ashby) for
+# HireFlow's private evaluation corpus. The repository is public, so the JD text is encrypted with
+# scripts/jd-corpus/corpus_public.pem before anything is committed; only counts are stored in clear.
+on:
+  push:
+    branches: ['jd-corpus/collect']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-jds
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect public job-board postings
+        env:
+          OUT_DIR: ${{ runner.temp }}/jd-out
+        run: npx --yes tsx scripts/jd-corpus/collect.ts
+
+      - name: Encrypt corpus (hybrid AES-256 + RSA-OAEP)
+        working-directory: ${{ runner.temp }}/jd-out
+        run: |
+          set -euo pipefail
+          gzip -9 corpus.jsonl
+          KEY="$(openssl rand -hex 32)"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in corpus.jsonl.gz -out corpus.jsonl.gz.enc -pass "pass:${KEY}"
+          printf '%s' "${KEY}" | openssl pkeyutl -encrypt -pubin -inkey "${GITHUB_WORKSPACE}/scripts/jd-corpus/corpus_public.pem" \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out key.bin.enc
+          unset KEY
+          rm -f corpus.jsonl.gz
+          ls -la
+
+      - name: Commit encrypted corpus to jd-corpus/data
+        env:
+          OUT: ${{ runner.temp }}/jd-out
+        run: |
+          set -euo pipefail
+          DATA_DIR="${RUNNER_TEMP}/jd-data"
+          git config --global user.name "Mohit-Rocky-25"
+          git config --global user.email "yadavmohit12243@gmail.com"
+          if git ls-remote --exit-code --heads origin jd-corpus/data >/dev/null 2>&1; then
+            git clone --single-branch --branch jd-corpus/data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "${DATA_DIR}"
+          else
+            mkdir -p "${DATA_DIR}" && cd "${DATA_DIR}" && git init -b jd-corpus/data
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          cd "${DATA_DIR}"
+          cp "${OUT}/corpus.jsonl.gz.enc" "${OUT}/key.bin.enc" "${OUT}/stats.json" .
+          printf '%s\n' "Encrypted HireFlow evaluation corpus. Text is encrypted; stats.json holds counts only." > README.md
+          git add corpus.jsonl.gz.enc key.bin.enc stats.json README.md
+          git commit -m "chore(jd-corpus): refresh encrypted evaluation corpus"
+          git push origin jd-corpus/data
