@@ -65,12 +65,14 @@ export interface ResumeState {
   archiveWorkspace: (id: Uuid) => void;
   setActive: (id: Uuid | null) => void;
   getHeadSnapshot: (workspaceId: Uuid) => Promise<TextSnapshot | null>;
+  /** Snapshot of one specific version (not the head). */
+  getVersionSnapshot: (versionId: Uuid) => Promise<TextSnapshot | null>;
 }
 
 function shouldPersistToCloud(): { enabled: boolean; userId: string | null } {
   const auth = useAuthStore.getState();
   const isCloudReady = getCloudGateway().isConfigured();
-  if (auth.status === 'authenticated' && auth.userId && isCloudReady) {
+  if (auth.status === 'authenticated' && !auth.isDemo && auth.userId && isCloudReady) {
     return { enabled: true, userId: auth.userId };
   }
   return { enabled: false, userId: null };
@@ -299,6 +301,16 @@ export const useResumeStore = create<ResumeState>()((set, get) => ({
   },
 
   setActive: (id) => set({ activeWorkspaceId: id }),
+
+  getVersionSnapshot: async (versionId) => {
+    const ver = get().versions[versionId];
+    if (!ver) return null;
+    const auth = useAuthStore.getState();
+    return (
+      getCachedSnapshotInMemory(ver.snapshotHash) ??
+      (await cloudRepository.fetchSnapshot(ver.snapshotHash, auth.userId))
+    );
+  },
 
   getHeadSnapshot: async (workspaceId) => {
     const ws = get().workspaces[workspaceId];

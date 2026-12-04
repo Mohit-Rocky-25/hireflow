@@ -310,7 +310,7 @@ export function PublicNavbar() {
 
                   {/* Actions */}
                   <div className="space-y-1 pt-1 border-t border-[#24241c]">
-                    {isAuthenticated && (
+                    {isAuthenticated && !isDemo && (
                       <button
                         type="button"
                         onClick={handleDeleteCloudData}

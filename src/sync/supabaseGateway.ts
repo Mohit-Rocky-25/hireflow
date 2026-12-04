@@ -180,10 +180,12 @@ class LiveSupabaseGateway implements CloudGateway {
     const supabase = await getSupabase();
     const collected = new Set<string>();
 
-    const [{ data: docRows, error: docErr }, { data: exportRows }] = await Promise.all([
-      supabase.from('user_documents').select('storage_path').eq('user_id', userId),
-      supabase.from('export_artifacts').select('storage_path').eq('user_id', userId),
-    ]);
+    // export_artifacts has no storage_path column (migration 0004); exports are not stored in the bucket.
+    const { data: docRows, error: docErr } = await supabase
+      .from('user_documents')
+      .select('storage_path')
+      .eq('user_id', userId);
+    const exportRows: Array<{ storage_path: string | null }> = [];
     if (docErr) {
       throw new Error(docErr.message || 'Failed to list user document paths');
     }

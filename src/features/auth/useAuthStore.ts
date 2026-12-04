@@ -522,6 +522,9 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     if (get().status !== 'authenticated' || !uid) {
       throw new Error('Authentication required before deleting cloud account records.');
     }
+    if (get().isDemo) {
+      throw new Error('Demo sessions have no cloud data to delete.');
+    }
     const { cloudRepository } = await import('@/lib/cloud/cloudRepository');
     await cloudRepository.eraseAllUserCloudData(uid);
     await get().signOut();

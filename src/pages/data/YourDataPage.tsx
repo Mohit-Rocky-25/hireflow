@@ -50,7 +50,7 @@ function formatBytes(bytes: number): string {
 }
 
 export function YourDataPage() {
-  const { status, userId, displayName, email, provider } = useAuthStore();
+  const { status, userId, displayName, email, provider, isDemo } = useAuthStore();
   const { phase, lastSyncedAt, error: cloudError } = useCloudSyncStore();
   const documents = useCloudDocumentsStore((s) => s.documents);
   const removeDocumentFromStore = useCloudDocumentsStore((s) => s.removeDocument);
@@ -72,7 +72,7 @@ export function YourDataPage() {
   const [isImportingLegacy, setIsImportingLegacy] = useState(false);
   const [legacyImportMessage, setLegacyImportMessage] = useState<string | null>(null);
 
-  const isSignedIn = status === 'authenticated' && Boolean(userId);
+  const isSignedIn = status === 'authenticated' && !isDemo && Boolean(userId);
 
   const refreshLegacyInspection = async () => {
     const preview = await inspectLegacyBrowserData();

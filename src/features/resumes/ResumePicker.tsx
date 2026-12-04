@@ -45,7 +45,8 @@ export const ResumePicker: React.FC<ResumePickerProps> = ({ onSelectResume, clas
     const version = versions[val];
     if (version) {
       const ws = workspaces[version.workspaceId];
-      const snap = await useResumeStore.getState().getHeadSnapshot(version.workspaceId);
+      // Load the version the user picked, not the workspace head (audit C2)
+      const snap = await useResumeStore.getState().getVersionSnapshot(version.id);
       if (snap) {
         onSelectResume(snap.text, {
           workspaceId: version.workspaceId,
