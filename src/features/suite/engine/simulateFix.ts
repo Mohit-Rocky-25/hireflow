@@ -7,6 +7,8 @@ import { computeAtsScore } from '../../ats/engine/scorer';
 import { SkillResult, AtsEngineResult, ParsedSection } from '../../ats/engine/types';
 
 export interface RankedFix {
+  /** Requirement level of the skill; must-haves rank before preferred skills. */
+  required?: 'must' | 'nice';
   skillId: string;
   skillName: string;
   gapClass: 'wording' | 'learn';
@@ -144,6 +146,7 @@ export function rankFixes(facts: SimulationFacts): RankedFix[] {
     ranked.push({
       skillId: skill.skillId,
       skillName: skill.canonical || skill.skillId,
+      required: skill.required,
       gapClass,
       gain,
       weight,
@@ -156,8 +159,12 @@ export function rankFixes(facts: SimulationFacts): RankedFix[] {
   // Filter out any fixes with non-positive gain (C6 Invariant)
   const eligible = ranked.filter((f) => f.gain > 0);
 
-  // Sort by priority desc, then gain desc, then alphabetical
+  // Must-haves come first (missing, then thinly evidenced), then preferred skills; within a tier,
+  // priority desc, then gain desc, then alphabetical. A listed-only must-have is a screening risk that
+  // outranks any preferred gap.
+  const tier = (f: RankedFix) => (f.required === 'must' ? 0 : 2) + (f.gapClass === 'learn' ? 0 : 1);
   eligible.sort((a, b) => {
+    if (tier(a) !== tier(b)) return tier(a) - tier(b);
     if (b.priority !== a.priority) return b.priority - a.priority;
     if (b.gain !== a.gain) return b.gain - a.gain;
     return a.skillId.localeCompare(b.skillId);

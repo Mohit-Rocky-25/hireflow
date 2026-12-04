@@ -3,6 +3,7 @@
 // Uses pillarAdapter -> runScoringEngine(CANONICAL_SCORING_SPEC, { tool: 'roaster' })
 // ============================================================
 
+import { joinWrappedLines } from './textReflow';
 import scoringConfigData from '../knowledge/scoring-config.json';
 import { CANONICAL_SCORING_SPEC } from '../../../scoring/spec/canonicalSpec';
 import { runScoringEngine } from '../../../scoring/core/traceBuilder';
@@ -63,6 +64,14 @@ function crossesBandBoundary(low: number, high: number): boolean {
   return boundaries.some((b) => low < b && high >= b);
 }
 
+const SKILL_LIST_STOPWORDS = new Set(['and', 'the', 'for', 'with', 'basic', 'common', 'using', 'via', 'from']);
+
+/** Crude word stem so "escalation"/"escalated", "logs"/"log", "reviewed"/"review" compare equal. */
+function skillWordStem(w: string): string {
+  const base = w.replace(/(?:ations?|ions?|ings?|ed|es|s)$/, '');
+  return (base.length >= 4 ? base : w).slice(0, 5);
+}
+
 export function computeAtsScore(input: ScorerInput) {
   const {
     wordCount,
@@ -120,14 +129,20 @@ export function computeAtsScore(input: ScorerInput) {
 
   // Extreme keyword stuffing check (D7: extreme pattern only; never penalize normal skills lists)
   const skillsSection = sections.find((s) => s.type === 'skills');
+  // Count the skills the candidate actually listed: re-join wrapped lines ("incident escalation, case" +
+  // "documentation") and drop qualifiers ("Microsoft Sentinel (hands-on)" is the skill "Microsoft Sentinel").
   const resumeSkillsList = skillsSection
-    ? skillsSection.content
+    ? joinWrappedLines(skillsSection.content)
+        .split('\n')
+        .map((line) => line.trim().replace(/^[-*•\s]+/, '').replace(/^[a-z][a-z\s&/+.-]{1,30}:\s*/i, ''))
+        .join('\n')
+        .replace(/\s*\([^)]*\)/g, '')
         .split(/[,;\n|/]+/)
         .map((s) =>
           s
             .trim()
             .replace(/^[-*•\s]+/, '')
-            .replace(/^[a-z][a-z\s&/+.-]{1,30}:\s*/i, '')
+            .replace(/^(?:and|or)\s+/i, '')
             .trim()
         )
         .filter(
@@ -143,13 +158,20 @@ export function computeAtsScore(input: ScorerInput) {
     .flatMap((e) => e.bullets);
   const allBullets = [...expBullets, ...projects.flatMap((p) => p.bullets)];
   const bulletTextLower = allBullets.map((b) => b.rawText.toLowerCase()).join(' ');
+  // A listed skill is evidenced when the bullets use it, even in other word forms: "incident escalation"
+  // is shown by "escalated ... incident", "Windows event logs" by "Windows ... event ... logs".
+  const bulletStems = new Set(
+    bulletTextLower.split(/[^a-z0-9+#]+/).filter((w) => w.length >= 2).map(skillWordStem)
+  );
   const evidencedSkillTokens = resumeSkillsList.filter((sk) => {
     const low = sk.toLowerCase();
     if (low.length <= 2) {
       const escaped = low.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(bulletTextLower);
     }
-    return bulletTextLower.includes(low);
+    if (bulletTextLower.includes(low)) return true;
+    const words = low.split(/[^a-z0-9+#]+/).filter((w) => w.length >= 3 && !SKILL_LIST_STOPWORDS.has(w));
+    return words.length >= 2 && words.every((w) => bulletStems.has(skillWordStem(w)));
   }).length;
   const listedSkillsCount = resumeSkillsList.length;
   const listedOnlyCount = listedSkillsCount - evidencedSkillTokens;

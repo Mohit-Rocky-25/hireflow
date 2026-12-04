@@ -4,6 +4,7 @@
 // StructuredCandidateProfile with fine-grained evidence provenance.
 // ============================================================
 
+import { joinWrappedLines } from './textReflow';
 import {
   CandidateEvidenceRecord,
   CompetencyPolarity,
@@ -567,7 +568,8 @@ export function extractStructuredCandidateProfile(
   for (const skillsSection of skillsSections) {
     const sectionId = skillsSection.sectionId || 'skills';
     let secCursor = Math.max(0, skillsSection.charStart);
-    const lines = skillsSection.content.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    // Re-join PDF-wrapped skills lines so "case" + "documentation" stays one skill and one citation.
+    const lines = joinWrappedLines(skillsSection.content).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     for (const line of lines) {
       const isCourseworkLine = /^(?:coursework|courses|subjects|academic|thesis):/i.test(line);
       // Prose inside a skills block ("Currently learning Rust. No hands-on AWS work yet.") is not
