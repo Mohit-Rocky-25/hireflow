@@ -296,15 +296,15 @@
           "required": "must",
           "status": "verified",
           "matchStatus": "SATISFIED",
-          "claimSupport": "AMBIGUOUS",
-          "citationValidity": "AMBIGUOUS",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
           "provenance": "INTERNSHIP",
           "evidence": [
             {
               "quote": "Reduced preparation time from approximately 3 hours to 2 hours 15 minutes across four reporting cycles by indexing SQL queries.",
               "sourceType": "INTERNSHIP",
               "environmentMaturity": "DEVELOPMENT",
-              "candidateContribution": "UNCLEAR_CONTRIBUTION"
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             },
             {
               "quote": "Built and maintained Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",

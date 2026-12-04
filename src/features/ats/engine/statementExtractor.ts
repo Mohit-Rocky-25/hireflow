@@ -42,6 +42,17 @@ const ARCHITECTURE_VERBS = [
 
 const DIRECT_IMPLEMENTATION_VERBS = [
   'built',
+  // Hands-on outcome verbs: "Reduced p99 latency ... by adding Redis caching", "Cut false positives ..."
+  'reduced',
+  'cut',
+  'added',
+  'rewrote',
+  'rewritten',
+  'cleaned',
+  'consumed',
+  'hand-coded',
+  'raised',
+  'shipped',
   'implemented',
   'developed',
   'engineered',
@@ -192,10 +203,19 @@ export interface AnalyzedStatement {
   clausePolarities?: ClausePolarity[];
 }
 
-function detectVerbContribution(lowerClause: string): {
+// Words that genuinely end in -ise/-ised in US English too ("raised", "devised", "supervised").
+const NOT_BRITISH_IZE = /(?:ra|dev|prom|adv|superv|rev|pra|surpr|exerc|telev|appr|compr|comprom|prem|desp|wh|no|po|ar|cru|prec|conc|exc|franch|advert|disgu|enterpr|merchand|revis)is$/;
+
+function detectVerbContribution(rawLowerClause: string): {
   actionVerb?: string;
   candidateContribution: CandidateContribution;
 } {
+  // British spellings ("containerised", "optimised", "analysed") classify like US ones.
+  const lowerClause = rawLowerClause
+    .replace(/\b([a-z]{3,})is(ed|ing|es)\b/g, (m, stem: string, suf: string) =>
+      NOT_BRITISH_IZE.test(stem + 'is') ? m : `${stem}iz${suf}`
+    )
+    .replace(/\b([a-z]{2,})ys(ed|ing|es)\b/g, '$1yz$2');
   for (const phrase of FAMILIARITY_PHRASES) {
     if (lowerClause.includes(phrase)) {
       return { actionVerb: undefined, candidateContribution: 'FAMILIARITY_ONLY' };

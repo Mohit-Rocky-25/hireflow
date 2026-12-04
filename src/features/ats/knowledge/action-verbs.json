@@ -92,7 +92,14 @@
     "Validated",
     "Verified",
     "Visualized",
-    "Won"
+    "Won",
+    "Cut",
+    "Raised",
+    "Lifted",
+    "Halved",
+    "Doubled",
+    "Tripled",
+    "Rebuilt"
   ],
   "weakPhrases": [
     "responsible for",

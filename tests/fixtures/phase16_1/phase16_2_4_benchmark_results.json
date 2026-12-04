@@ -75,7 +75,7 @@
               "quote": "Reduced preparation time from approximately 3 hours to 2 hours 15 minutes across four reporting cycles by indexing SQL queries.",
               "sourceType": "INTERNSHIP",
               "environmentMaturity": "DEVELOPMENT",
-              "candidateContribution": "UNCLEAR_CONTRIBUTION"
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             },
             {
               "quote": "Built and maintained Java 17/Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",

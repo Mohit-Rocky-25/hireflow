@@ -272,7 +272,7 @@ const COST_NOUN_REGEX =
   /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crash(?:es)?(?:\s+rates?)?|false[\s-]+(?:positives?|negatives?|alarms?|alerts?)(?:\s+(?:[a-z]+\s+)?(?:flags?|alerts?|matches|hits|detections?))?|tickets?|complaints?|escalations?|vulnerabilit(?:y|ies)|toil|rework|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
 
 const GAIN_NOUN_REGEX =
-  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau|nps|csat|compliance|satisfaction|completion(?:\s+rates?)?|ratings?|sign-?ups?|installs?|downloads?|ctr|click[\s-]+through(?:\s+rates?)?)\b/i;
+  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau|nps|csat|compliance|satisfaction|completion(?:\s+rates?)?|ratings?|sign-?ups?|installs?|downloads?|ctr|click[\s-]+through(?:\s+rates?)?|repeat[\s-]+(?:order|purchase|visit)s?(?:\s+rates?)?|order\s+rates?|activation(?:\s+rates?)?|open\s+rates?|response\s+rates?|win\s+rates?|renewal(?:\s+rates?)?)\b/i;
 
 const NEGATIVE_RATE_NOUN_REGEX =
   /\b(?:error|defect|failure|crash|bounce|drop|timeout|rejection)\s+rates?\b|\b(?:packet\s+loss(?:es)?|downtimes?|churn)\b/i;
@@ -743,12 +743,29 @@ const SWAPPED_RANGE_REGEX =
  * Extracts quantified metrics with direction (polarity). Wraps the core extractor and additionally
  * understands swapped-order changes ("brought build time down to 6 minutes from 20 minutes").
  */
+/** Re-reads quoted text from the original string after masking (spans are unchanged). */
+function restoreMetricText(metric: MetricEvidence, original: string): MetricEvidence {
+  const out: any = { ...metric };
+  for (const k of Object.keys(out)) {
+    if (typeof out[k] === 'string' && out[k].includes('#') && !original.includes(out[k])) {
+      const span = out.span || out.location;
+      if (span && typeof span.start === 'number' && typeof span.end === 'number') out[k] = original.slice(span.start, span.end);
+    }
+  }
+  return out as MetricEvidence;
+}
+
 export function extractMetricsFromText(
   text: string,
   context?: MetricExtractionContext
 ): MetricEvidence[] {
-  const base = extractMetricsFromTextCore(text, context);
-  if (!text) return base;
+  if (!text) return extractMetricsFromTextCore(text, context);
+  // Algorithmic notation ("N+1 queries", "O(n^2)") is not a count: mask its digits with a
+  // same-length non-digit so every other metric keeps its exact character span.
+  const masked = text.replace(/\b([A-Za-z])\s?\+\s?(\d+)\b/g, (m, _l: string, d: string) => m.slice(0, m.length - d.length) + '#'.repeat(d.length));
+  const base = extractMetricsFromTextCore(masked, context).map((metric) =>
+    masked === text ? metric : restoreMetricText(metric, text)
+  );
   SWAPPED_RANGE_REGEX.lastIndex = 0;
   const extra: MetricEvidence[] = [];
   let m: RegExpExecArray | null;
