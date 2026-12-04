@@ -1,4 +1,5 @@
 import { fixGapLabel } from '@/features/ats/reportLabels';
+import { SpruceRewrites, SpruceLearningPlan } from './RoasterPlanSections';
 import React, { useState } from 'react';
 import { SpruceShell } from '../../layout/SpruceShell';
 import { PageHeader } from '../../layout/PageHeader';
@@ -734,6 +735,8 @@ export function SpruceResumeCheckerPage() {
                         </div>
                       )}
                     </div>
+                    {engineResult.learningPath && <SpruceRewrites lp={engineResult.learningPath} resumeText={resumeText} />}
+                    {engineResult.learningPath && <SpruceLearningPlan lp={engineResult.learningPath} />}
                   </Card>
                 )}
               </div>
