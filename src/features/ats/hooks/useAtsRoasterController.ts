@@ -70,8 +70,8 @@ export const STAGED_MESSAGES = [
   'Reading resume tokens & structural sections...',
   'Extracting job description requirements...',
   'Validating word boundaries & verifying evidence...',
-  'Calculating 7-category weights & penalty metrics...',
-  'Synthesizing grounded recruiter intelligence...',
+  'Weighting the 5 scoring pillars...',
+  'Preparing your evidence-backed report...',
 ];
 
 export function useAtsRoasterController() {
@@ -83,7 +83,6 @@ export function useAtsRoasterController() {
   const queryCompanyId = searchParams.get('company');
   const queryRoleTitle = searchParams.get('role');
   const queryProgramId = searchParams.get('program');
-  const isFromTalentLens = Boolean(queryCompanyId && (queryRoleTitle || queryProgramId));
 
   const initialStoredResume = useTalentLensStore.getState().resumeText;
   const initialStoredFileName = useTalentLensStore.getState().resumeFileName;
@@ -93,8 +92,8 @@ export function useAtsRoasterController() {
   }, [queryCompanyId, queryRoleTitle, queryProgramId]);
 
   const [resumeText, setResumeTextState] = useState<string>(() => {
+    // Only the user's own stored resume is carried over; never the sample resume (audit C-01).
     if (initialStoredResume) return initialStoredResume;
-    if (isFromTalentLens) return DEMO_TALENTLENS_RESUME.text;
     return '';
   });
   const setResumeText = (val: string) => {
@@ -113,8 +112,7 @@ export function useAtsRoasterController() {
   }, [queryCompanyId, jobText]);
 
   const [resumeFileName, setResumeFileName] = useState<string | null>(() => {
-    if (initialStoredResume) return initialStoredFileName || DEMO_TALENTLENS_RESUME.fileName;
-    if (isFromTalentLens) return DEMO_TALENTLENS_RESUME.fileName;
+    if (initialStoredResume) return initialStoredFileName || 'TalentLens resume';
     return null;
   });
 
@@ -123,13 +121,12 @@ export function useAtsRoasterController() {
   });
 
   const [resumeSource, setResumeSource] = useState<WordLimitSource>(() => {
-    if (initialStoredResume || isFromTalentLens) return 'talentlens';
+    if (initialStoredResume) return 'talentlens';
     return undefined;
   });
 
   const [jobSource, setJobSource] = useState<WordLimitSource>(() => {
     if (initialResolvedJob.text) return 'prefilled';
-    if (isFromTalentLens) return 'prefilled';
     return undefined;
   });
 
@@ -187,15 +184,12 @@ export function useAtsRoasterController() {
     if (compId && (rTitle || pId)) {
       const stored = useTalentLensStore.getState().resumeText;
       const storedFile = useTalentLensStore.getState().resumeFileName;
-      if (!userClearedResumeRef.current && !resumeText) {
-        const textToUse = stored || DEMO_TALENTLENS_RESUME.text;
-        const fileToUse = storedFile || DEMO_TALENTLENS_RESUME.fileName;
-        setResumeText(textToUse);
-        setResumeFileName(fileToUse);
+      // Only the user's own TalentLens resume is carried over. Never substitute the sample resume
+      // silently (audit C-01): with nothing stored, the resume box stays empty for the user to fill.
+      if (!userClearedResumeRef.current && !resumeText && stored) {
+        setResumeText(stored);
+        setResumeFileName(storedFile || null);
         setResumeSource('talentlens');
-        if (!stored) {
-          useTalentLensStore.getState().setResume(textToUse, fileToUse);
-        }
       }
 
       if (!userClearedJobRef.current && !jobText) {
@@ -393,6 +387,7 @@ export function useAtsRoasterController() {
         const normalizedResume = normalizeText(resumeText);
         const normalizedJd = normalizeText(jobText);
         const response = runAtsEngine(normalizedResume, normalizedJd, {
+          today: new Date(),
           tier: mappedTier,
           level: mappedLevel,
           resumeSource,

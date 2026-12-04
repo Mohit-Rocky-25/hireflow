@@ -1,3 +1,4 @@
+import { bandLabel } from '../engine/bandLabel';
 // ============================================================
 // ATS Resume Roaster — Score Header Component (High-Contrast Dark System)
 // Oversized white numerals, range, bordered pillar grid, callouts
@@ -40,7 +41,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
   const displayScore = trace?.compositeDisplay ?? score;
 
   // Honest band label — aligned with authoritative engine band & oneParagraphSummary
-  const baseBandLabel = band ? `${band} match` : (trace?.band ? `${trace.band.label} match` : (score >= 80 ? 'Strong match' : score >= 60 ? 'Partial match' : 'Weak match'));
+  const baseBandLabel = band ? bandLabel(band) : (trace?.band ? bandLabel(trace.band.label) : (score >= 80 ? 'Strong match' : score >= 60 ? 'Partial match' : 'Weak match'));
   const honestBandLabel = trace?.borderline ? `${baseBandLabel} (borderline)` : baseBandLabel;
   const cautionText = 'Score is based on a local rule-based engine that simulates keyword and structure screening. Real ATS systems differ by employer, vendor, and role. This score is a directional signal, not a guarantee.';
 

@@ -1,3 +1,4 @@
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 // ============================================================
 // ATS Resume Roaster — Fix These First Component (Stage 4)
 // High-ROI score gain recommendations, token-driven dark theme
@@ -30,7 +31,8 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
   const navigate = useNavigate();
   if (!items || items.length === 0) return null;
 
-  const handleLaunchTailor = (mode: 'add_gap' | 'upgrade_bullet', title: string) => {
+  const handleLaunchTailor = (mode: 'add_gap' | 'upgrade_bullet', title: string, skillName?: string) => {
+    const focus = skillName || title;
     const ctx = useTailorLaunchStore.getState().registerLaunchContext({
       sourceEntryPoint: 'resume_roaster',
       mode,
@@ -39,7 +41,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
       snapshotHash: auditContext?.snapshotHash ?? null,
       auditId: auditContext?.auditId ?? null,
       talentLensAssessmentId: null,
-      findingIds: [title],
+      findingIds: [focus],
       evidenceIds: [],
       jdIds: [],
       jdSnapshotHash: auditContext?.jdSnapshotHash ?? null,
@@ -47,7 +49,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
       targetKey: auditContext?.targetKey ?? null,
       selectedSection: mode === 'upgrade_bullet' ? 'Experience' : null,
       selectedBullet: mode === 'upgrade_bullet' ? title : null,
-      focusSkill: mode === 'add_gap' ? title : null,
+      focusSkill: mode === 'add_gap' ? focus : null,
     });
     navigate(buildTailorLaunchUrl(ctx));
   };
@@ -57,7 +59,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
       <div className="flex items-center justify-between pb-2 border-b border-charcoal">
         <div className="flex items-center gap-2">
           <h2 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight uppercase">
-            Fix These First (Highest Score ROI)
+            Fix These First (highest priority)
           </h2>
         </div>
         <span className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">
@@ -78,7 +80,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black text-volt font-mono text-xs font-bold border border-volt/60">
                   <TrendingUp className="w-3.5 h-3.5 text-volt stroke-[1.5px]" />
-                  {item.expectedScoreGain > 0 ? `~+${item.expectedScoreGain} pts (sim)` : 'Qualitative Priority'}
+                  {item.type === 'missing_must_have' ? 'Must-have gap' : item.type === 'missing_preferred' ? 'Preferred gap' : 'Quality fix'}
                 </span>
               </div>
 
@@ -104,7 +106,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
                     ? 'Metric & Verbs Depth'
                     : 'Evidence Grounding'}
                 </span>
-                <span className="font-semibold text-white uppercase tracking-[1px] text-[11px]">Direct ATS Gain</span>
+                <span className="font-semibold text-white uppercase tracking-[1px] text-[11px]">Priority</span>
               </div>
 
               <div className="flex flex-wrap gap-2 pt-1">
@@ -112,7 +114,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
                   <>
                     <button
                       type="button"
-                      onClick={() => handleLaunchTailor('add_gap', item.title)}
+                      onClick={() => handleLaunchTailor('add_gap', item.title, item.skillId ? (SKILL_BY_ID.get(item.skillId)?.canonical || item.skillId) : undefined)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold uppercase tracking-[1px] bg-forest text-white border border-[#141414] hover:bg-[#3a3a3a] transition-colors cursor-pointer"
                     >
                       <PenTool className="w-3 h-3 stroke-[1.5px]" />

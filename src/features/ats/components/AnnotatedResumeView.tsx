@@ -221,7 +221,7 @@ export function AnnotatedResumeView({
               {/* Detected Sections Matrix */}
               <div className="p-3.5 rounded-lg bg-slate-950/50 border border-slate-800">
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">
-                  Enterprise ATS Section Mapping (Workday / Taleo standard)
+                  Resume Section Mapping (how HireFlow read your sections)
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
                   {[

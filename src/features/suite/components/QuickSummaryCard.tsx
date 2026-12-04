@@ -48,7 +48,7 @@ export function QuickSummaryCard({
           summary.topFixes
             .map(
               (f, i) =>
-                `  ${i + 1}. ${f.skillName} [${f.gapClass === 'wording' ? 'Wording Fix' : 'Learn Needed'}] (+${f.gain}% expected gain)`
+                `  ${i + 1}. ${f.skillName} [${f.gapClass === 'wording' ? 'Wording Fix' : 'Learn Needed'}]`
             )
             .join('\n')
         : '',
@@ -152,7 +152,7 @@ export function QuickSummaryCard({
             <span className="font-bold text-silver uppercase tracking-[1.4px]">
               Top High-Impact Fixes
             </span>
-            <span className="text-silver text-[11px]">Ranked by expected score gain</span>
+            <span className="text-silver text-[11px]">Ranked by priority</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -176,7 +176,7 @@ export function QuickSummaryCard({
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-silver pt-1 border-t border-charcoal">
-                  <span className="text-volt font-mono font-semibold">+{fix.gain}% simulated gain</span>
+                  <span className="text-volt font-mono font-semibold">{fix.gapClass === 'wording' ? 'Wording fix' : 'Skill to build'}</span>
                   {fix.evidenceSnippet ? (
                     <span className="text-silver italic truncate max-w-[100px]" title={fix.evidenceSnippet}>
                       Has proof

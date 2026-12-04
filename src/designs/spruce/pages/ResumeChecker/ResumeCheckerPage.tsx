@@ -21,8 +21,20 @@ import { useAtsRoasterController, STAGED_MESSAGES } from '../../../../features/a
 import { TargetTier, ExperienceLevel } from '../../../../features/ats/components/AtsInputSection';
 import { ExportDossierButton } from '../../../../features/dossier/ExportDossierButton';
 import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
+import { bandLabel } from '../../../../features/ats/engine/bandLabel';
 import { buildFallbackAuditEntry, buildQuickRoastProjection } from '../../../../pages/tools/ResumeChecker';
 import { Upload, FileText, CheckCircle2, AlertTriangle, ArrowRight, X } from 'lucide-react';
+
+/** V5.1 shadow diagnostics are an internal tool: shown in development, or with ?v51=1 / localStorage hireflow_v51=1. */
+const SHOW_V51_DIAGNOSTICS: boolean = (() => {
+  if (import.meta.env.DEV) return true;
+  try {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('v51') === '1') return true;
+    return typeof localStorage !== 'undefined' && localStorage.getItem('hireflow_v51') === '1';
+  } catch {
+    return false;
+  }
+})();
 
 export function SpruceResumeCheckerPage() {
   const {
@@ -170,7 +182,7 @@ export function SpruceResumeCheckerPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools' }, { label: 'ATS Resume Roaster' }]}
         title="ATS Resume Roaster"
-        subtitle="Simulate enterprise ATS filters with deterministic subscores, verbatim citations, and calibrated placement rubrics."
+        subtitle="Check how clearly your resume shows what a job description asks for, with rule-based subscores and quotes from your own resume."
       />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
@@ -349,7 +361,7 @@ export function SpruceResumeCheckerPage() {
                 </div>
                 <h3 className="sp-h3 text-sp-ink">No Analysis Loaded Yet</h3>
                 <p className="sp-body-sm text-sp-muted max-w-md mt-2">
-                  Paste your resume and target job description on the left, then click &ldquo;Scan &amp; Roast Resume&rdquo; to simulate enterprise recruiter filters.
+                  Paste your resume and target job description on the left, then click &ldquo;Scan &amp; Roast Resume&rdquo; to get HireFlow&rsquo;s rule-based match check.
                 </p>
               </Card>
             ) : (
@@ -375,7 +387,7 @@ export function SpruceResumeCheckerPage() {
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-sp-hairline">
                     <div>
                       <span className="sp-eyebrow text-sp-muted">Calibration Verdict</span>
-                      <h2 className="sp-h2 text-sp-ink mt-0.5">{engineResult.band} Candidate Match</h2>
+                      <h2 className="sp-h2 text-sp-ink mt-0.5">{bandLabel(engineResult.band)}</h2>
                       <p className="sp-caption text-sp-muted mt-1">
                         Calibrated for {targetTier} • {experienceLevel} • Best fit: {engineResult.bestFitTier}
                         {engineResult.applicationGuidance && (
@@ -410,14 +422,16 @@ export function SpruceResumeCheckerPage() {
                           label="Download ATS Roast Report"
                         />
                       )}
-                      <button
-                        type="button"
-                        data-testid="run-shadow-diagnostics-btn"
-                        onClick={() => runShadowDiagnostics()}
-                        className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-purple-500/50 bg-purple-950/20 text-purple-800 dark:text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
-                      >
-                        Shadow Diagnostics (V5.1)
-                      </button>
+                      {SHOW_V51_DIAGNOSTICS && (
+                        <button
+                          type="button"
+                          data-testid="run-shadow-diagnostics-btn"
+                          onClick={() => runShadowDiagnostics()}
+                          className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-purple-500/50 bg-purple-950/20 text-purple-800 dark:text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                        >
+                          Shadow Diagnostics (V5.1)
+                        </button>
+                      )}
                       <StatBlock
                         figure={`${engineResult.trace?.composite ?? engineResult.score}%`}
                         label="Overall ATS Score"
@@ -702,11 +716,7 @@ export function SpruceResumeCheckerPage() {
                               <span className="sp-ui-label text-sp-ink">{idx + 1}. {fix.title}</span>
                               <StatusChip
                                 status={fix.type === 'missing_must_have' ? 'missing' : 'partial'}
-                                label={
-                                  fix.expectedScoreGain > 0
-                                    ? `~+${fix.expectedScoreGain} pts (sim)`
-                                    : 'Qualitative Priority'
-                                }
+                                label={fix.type === 'missing_must_have' ? 'Must-have gap' : 'Evidence gap'}
                               />
                             </div>
                             <p className="sp-body-sm text-sp-muted mt-1.5 leading-relaxed">

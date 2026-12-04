@@ -297,7 +297,7 @@ export const AtsInputSection: React.FC<Props> = ({
             </div>
             
             <p className="text-xs text-silver font-mono tracking-tight font-medium">
-              {stagedMessages[stagedStageIndex] || 'Simulating enterprise recruiter filters...'}
+              {stagedMessages[stagedStageIndex] || 'Checking your resume against the job description...'}
             </p>
           </div>
         ) : (

@@ -271,7 +271,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
                 <div className="flex items-center justify-between text-xs font-bold text-white">
                   <span>{f.title}</span>
                   <span className="font-mono text-volt font-bold">
-                    +{f.expectedScoreGain} pts gain
+                    {f.type === 'missing_must_have' ? 'Must-have gap' : 'Evidence gap'}
                   </span>
                 </div>
                 <p className="text-xs text-silver leading-relaxed">{f.reason}</p>

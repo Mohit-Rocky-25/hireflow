@@ -176,8 +176,11 @@ Preferred Qualifications:
     // Candidate evidence provenance (verbatim resume quote + explanation) & Fix-First recommendation parity
     expect(def.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
     expect(spr.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
-    expect(def.skillsBodyUpper).toContain('DEMONSTRATED THROUGH VERIFIED PRODUCTION EXPERIENCE');
-    expect(spr.skillsBodyUpper).toContain('DEMONSTRATED THROUGH VERIFIED PRODUCTION EXPERIENCE');
+    // Explanation names where the work happened; it no longer claims the experience was "verified".
+    expect(def.skillsBodyUpper).toContain('DEMONSTRATED IN PROFESSIONAL WORK AT');
+    expect(spr.skillsBodyUpper).toContain('DEMONSTRATED IN PROFESSIONAL WORK AT');
+    expect(def.skillsBodyUpper).not.toContain('VERIFIED PRODUCTION EXPERIENCE');
+    expect(spr.skillsBodyUpper).not.toContain('VERIFIED PRODUCTION EXPERIENCE');
   });
 
   test('PARITY-02: Preferred-only JD preserves preferred_only state and never shows Ready to apply', async ({
@@ -249,12 +252,10 @@ Required Qualifications:
       expect(def.skillsBodyUpper).toContain(token);
       expect(spr.skillsBodyUpper).toContain(token);
     }
-    for (const recToken of [
-      'STRENGTHEN WEAK BULLET WORDING',
-      '~+5 PTS (SIM)',
-    ]) {
-      expect(def.recommendationsUpper).toContain(recToken);
-      expect(spr.recommendationsUpper).toContain(recToken);
-    }
+    expect(def.recommendationsUpper).toContain('STRENGTHEN WEAK BULLET WORDING');
+    expect(spr.recommendationsUpper).toContain('STRENGTHEN WEAK BULLET WORDING');
+    // Simulated point gains were removed: recommendations never promise an invented score change.
+    expect(def.recommendationsUpper).not.toContain('PTS (SIM)');
+    expect(spr.recommendationsUpper).not.toContain('PTS (SIM)');
   });
 });

@@ -90,6 +90,17 @@ const STAGED_MESSAGES = [
   'Synthesizing grounded recruiter intelligence...',
 ];
 
+/** V5.1 shadow diagnostics are an internal tool: shown in development, or with ?v51=1 / localStorage hireflow_v51=1. */
+const SHOW_V51_DIAGNOSTICS: boolean = (() => {
+  if (import.meta.env.DEV) return true;
+  try {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('v51') === '1') return true;
+    return typeof localStorage !== 'undefined' && localStorage.getItem('hireflow_v51') === '1';
+  } catch {
+    return false;
+  }
+})();
+
 export function buildQuickRoastProjection(engineResult: AtsEngineResult): QuickRoastProjection {
   if (engineResult.quickRoast) return engineResult.quickRoast;
   const verifiedStrengths = (engineResult.skillResults || [])
@@ -726,14 +737,16 @@ export function ResumeChecker() {
                   label="Download ATS Roast Report"
                 />
 
-                <button
-                  type="button"
-                  data-testid="run-shadow-diagnostics-btn"
-                  onClick={() => runShadowDiagnostics()}
-                  className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
-                >
-                  Shadow Diagnostics (V5.1)
-                </button>
+                {SHOW_V51_DIAGNOSTICS && (
+                  <button
+                    type="button"
+                    data-testid="run-shadow-diagnostics-btn"
+                    onClick={() => runShadowDiagnostics()}
+                    className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                  >
+                    Shadow Diagnostics (V5.1)
+                  </button>
+                )}
 
                 {/* Mode Switcher Toggle */}
                 <div className="inline-flex rounded bg-black p-1 border border-charcoal">
@@ -847,14 +860,16 @@ export function ResumeChecker() {
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
-                        <button
-                          type="button"
-                          data-testid="run-shadow-diagnostics-btn"
-                          onClick={() => runShadowDiagnostics()}
-                          className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
-                        >
-                          Shadow Diagnostics (V5.1)
-                        </button>
+                        {SHOW_V51_DIAGNOSTICS && (
+                          <button
+                            type="button"
+                            data-testid="run-shadow-diagnostics-btn"
+                            onClick={() => runShadowDiagnostics()}
+                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                          >
+                            Shadow Diagnostics (V5.1)
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => setPresentationMode('deep')}
@@ -1019,14 +1034,16 @@ export function ResumeChecker() {
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
-                        <button
-                          type="button"
-                          data-testid="run-shadow-diagnostics-btn"
-                          onClick={() => runShadowDiagnostics()}
-                          className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
-                        >
-                          Shadow Diagnostics (V5.1)
-                        </button>
+                        {SHOW_V51_DIAGNOSTICS && (
+                          <button
+                            type="button"
+                            data-testid="run-shadow-diagnostics-btn"
+                            onClick={() => runShadowDiagnostics()}
+                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                          >
+                            Shadow Diagnostics (V5.1)
+                          </button>
+                        )}
                         <Link
                           to="/my-space/scans"
                           className="px-3 py-1.5 rounded border border-neutral-700 text-neutral-400 hover:text-white transition-colors"

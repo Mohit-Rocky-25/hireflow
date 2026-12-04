@@ -84,7 +84,8 @@ export function buildQuickSummary(
 
   // 4. Must-haves statistics
   const mustSkills = facts.skillResults.filter((s) => s.required === 'must');
-  const mustMet = mustSkills.filter((s) => s.found).length;
+  // Same predicate as the engine headline (reportState): only verified evidence counts as met
+  const mustMet = mustSkills.filter((s) => s.status === 'verified').length;
   const mustTotal = mustSkills.length;
 
   // 5. Verdict thresholds calibrated against single source of truth (Stage 1 / P5):
