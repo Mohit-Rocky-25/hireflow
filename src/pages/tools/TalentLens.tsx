@@ -30,6 +30,7 @@ import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { ReportErrorModal } from '../../components/common/ReportErrorModal';
 import { ExportDossierButton } from '../../features/dossier/ExportDossierButton';
 import type { AuditEntry } from '../../domain/types';
+import { useRevealOnChange } from '../../lib/useRevealOnChange';
 
 // ── Status Components ──
 
@@ -179,6 +180,7 @@ export function TalentLens() {
   const [analyzing, setAnalyzing] = useState(false);
   const [showFullTalentLensReport, setShowFullTalentLensReport] = useState(true);
   const [activeTab, setActiveTab] = useState<'overview' | 'requirements' | 'gaps' | 'interview'>('overview');
+  const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [error, setError] = useState<string | null>(null);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
 
@@ -608,7 +610,7 @@ export function TalentLens() {
           />
 
           {/* Tabs */}
-          <div className="flex items-center gap-1 border-b border-charcoal">
+          <div ref={sectionSwitcherRef} className="flex items-center gap-1 border-b border-charcoal scroll-mt-28">
             {[
               { key: 'overview', label: 'Recruiter Recommendations' },
               { key: 'requirements', label: `All Requirements (${match.requirementAssessments.length})` },

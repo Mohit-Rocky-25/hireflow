@@ -6,11 +6,14 @@ import {
   Card,
   FieldShell,
   TextInput,
-  CompareBadge,
   StatusChip,
 } from '../../ui';
 import { COMPANIES, findCompanyBySlug } from '../../../../pages/demo/talentLensData';
 import { getCompanySlug } from '../../../../pages/demo/talentLensEngine';
+import { CompanyLogo, hasCompanyLogo } from '../../../../components/common/CompanyLogo';
+import { orderByProminence } from '../../../../lib/companyProminence';
+
+const BROWSE_ORDER = orderByProminence(COMPANIES, hasCompanyLogo);
 import { ArrowRight, Search, Building2, Layers } from 'lucide-react';
 
 export function SpruceTalentLensPage() {
@@ -19,7 +22,7 @@ export function SpruceTalentLensPage() {
   const [selectedTier, setSelectedTier] = useState<string>('all');
 
   const filteredCompanies = useMemo(() => {
-    return COMPANIES.filter((c) => {
+    return BROWSE_ORDER.filter((c) => {
       if (selectedTier !== 'all' && c.tier !== selectedTier) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
@@ -84,10 +87,9 @@ export function SpruceTalentLensPage() {
 
         {/* Company Rate Cards Grid per Appendix 5.10 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCompanies.map((company, idx) => {
+          {filteredCompanies.map((company) => {
             const slug = company.id || getCompanySlug(company.name);
             const roleCount = company.roles?.length ?? company.openRoles ?? 0;
-            const monogram = company.logo || company.name.charAt(0).toUpperCase();
 
             return (
               <div
@@ -97,9 +99,7 @@ export function SpruceTalentLensPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-sp-mint-100 text-sp-primary-text font-bold text-base flex items-center justify-center shrink-0 border border-sp-mint-200">
-                      {monogram.slice(0, 3)}
-                    </div>
+                    <CompanyLogo company={company} size="lg" interactive={false} />
                     <div>
                       <h3 className="sp-h3 text-sp-ink font-bold group-hover:text-sp-primary-text transition-colors">
                         {company.name}
@@ -110,9 +110,6 @@ export function SpruceTalentLensPage() {
                     </div>
                   </div>
 
-                  {idx === 0 && (
-                    <CompareBadge>High Volume</CompareBadge>
-                  )}
                 </div>
 
                 <div className="pt-3 border-t border-sp-hairline flex items-center justify-between">

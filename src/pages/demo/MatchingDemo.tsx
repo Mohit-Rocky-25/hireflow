@@ -22,10 +22,12 @@ import { toast } from "../../components/ui/Toast";
 import { parseResumeFile } from "../../features/ats/fileParser";
 import { searchCompanies, deduplicateCompanies, isLiveAtsCompany } from "../../lib/companySearchEngine";
 import { getMarketSummary } from "../../data/market";
-import { CompanyLogo } from "../../components/common/CompanyLogo";
+import { CompanyLogo, hasCompanyLogo } from "../../components/common/CompanyLogo";
+import { orderByProminence } from "../../lib/companyProminence";
 import { DataProvenanceModal } from "../../components/common/DataProvenanceModal";
 import { ResumePreviewModal } from "../../components/common/ResumePreviewModal";
 import { validateResumeAuthenticity } from "../../lib/resumeValidator";
+import { useRevealOnChange } from '../../lib/useRevealOnChange';
 
 setCompaniesResolver(() => COMPANIES);
 
@@ -51,6 +53,7 @@ export function MatchingDemo() {
     setDepthFilter,
     setStep,
   } = useTalentLensStore();
+  const sectionSwitcherRef = useRevealOnChange(step);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = React.useState(false);
@@ -95,7 +98,7 @@ export function MatchingDemo() {
   }, [handleFileUpload]);
 
   // Clean and deduplicate company catalog to merge multi-entry companies and eliminate React key collisions
-  const cleanCompanies = React.useMemo(() => deduplicateCompanies(COMPANIES), []);
+  const cleanCompanies = React.useMemo(() => orderByProminence(deduplicateCompanies(COMPANIES), hasCompanyLogo), []);
   const liveCount = React.useMemo(() => cleanCompanies.filter(isLiveAtsCompany).length, [cleanCompanies]);
   const fullProfilesCount = React.useMemo(() => cleanCompanies.filter(c => c.depth !== 'basic' && !c.isBasicListing).length, [cleanCompanies]);
   const basicCount = cleanCompanies.length - fullProfilesCount;
@@ -136,7 +139,7 @@ export function MatchingDemo() {
         </div>
 
         {/* Step Progress */}
-        <div className="flex items-center justify-center gap-2 mb-10">
+        <div ref={sectionSwitcherRef} className="flex items-center justify-center gap-2 mb-10 scroll-mt-28">
           {[
             { n: 1, label: "Your Resume" },
             { n: 2, label: "Company & Role" },

@@ -46,6 +46,7 @@ import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { copyDiagnosticPayload, generateDiagnosticPayload } from '../../lib/diagnostics/reportWrongResult';
 import { ScoreTrace, PillarTraceItem } from '../../scoring/core/types';
 import { ExperienceLevel } from '../../scoring/spec/types';
+import { useRevealOnChange } from '../../lib/useRevealOnChange';
 
 // Feature-to-Pillar Canonical Mapping Table (Rule A3)
 const SINGLE_COUNTING_MAPPING = [
@@ -144,6 +145,7 @@ export function MethodologyPage() {
   // Try the engine interactive state
   const [selectedFixtureId, setSelectedFixtureId] = useState<string>(SYNTHETIC_FIXTURES[0].id);
   const [activeTab, setActiveTab] = useState<'simulator' | 'pillars' | 'provenance' | 'validation'>('simulator');
+  const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [copiedTrace, setCopiedTrace] = useState(false);
   const [copiedDiagnostic, setCopiedDiagnostic] = useState(false);
   const [showDiagnosticJson, setShowDiagnosticJson] = useState(false);
@@ -290,7 +292,7 @@ export function MethodologyPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-charcoal pb-4">
+        <div ref={sectionSwitcherRef} className="flex flex-wrap items-center gap-2 border-b border-charcoal pb-4 scroll-mt-28">
           <button
             type="button"
             onClick={() => setActiveTab('simulator')}
