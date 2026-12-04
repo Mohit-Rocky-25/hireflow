@@ -213,7 +213,7 @@ export function PrivacyDisclaimer() {
                 <div className="space-y-1">
                   <strong className="block font-bold text-rose-200">Confirm Complete Data Erasure?</strong>
                   <p className="text-[11px] leading-relaxed">
-                    This action will permanently delete all parsed resumes, saved tailor variants, outreach drafts, and preferences from this browser. This cannot be undone.
+                    This action will permanently delete all parsed resumes, scan history and preferences from this browser. This cannot be undone.
                   </p>
                   <div className="flex items-center gap-2 pt-1">
                     <button
