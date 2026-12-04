@@ -78,6 +78,20 @@ export const SKILL_RESOURCES: Record<string, LearningResource[]> = {
   react_native: [{ title: 'React Native docs', url: 'https://reactnative.dev/docs/getting-started' }],
   system_design: [{ title: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer' }],
   dsa: [{ title: 'CSES Problem Set', url: 'https://cses.fi/problemset/' }],
+  siem_soc: [
+    { title: 'Microsoft Learn: Security Operations Analyst career path (free)', url: 'https://learn.microsoft.com/en-us/training/career-paths/security-operations-analyst' },
+    { title: 'Splunk free courses', url: 'https://www.splunk.com/en_us/training/free-courses/overview.html' },
+  ],
+  splunk: [{ title: 'Splunk free courses', url: 'https://www.splunk.com/en_us/training/free-courses/overview.html' }],
+  splunk_spl: [{ title: 'Splunk free courses', url: 'https://www.splunk.com/en_us/training/free-courses/overview.html' }],
+  kql: [
+    { title: 'Microsoft Learn: KQL fundamentals module', url: 'https://learn.microsoft.com/training/modules/explore-fundamentals-kql/' },
+    { title: 'Common tasks with KQL for Microsoft Sentinel', url: 'https://learn.microsoft.com/kusto/query/tutorials/common-tasks-microsoft-sentinel' },
+  ],
+  edr: [{ title: 'Microsoft Learn SC-200: Mitigate threats using Microsoft Defender XDR', url: 'https://learn.microsoft.com/training/paths/sc-200-mitigate-threats-using-microsoft-365-defender/' }],
+  mitre_attack: [{ title: 'MITRE ATT&CK knowledge base', url: 'https://attack.mitre.org/' }],
+  owasp_appsec: [{ title: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' }],
+  application_security: [{ title: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' }],
 };
 
 /** Free fallback resources by category. */
@@ -93,11 +107,95 @@ const CATEGORY_RESOURCES: Record<string, LearningResource[]> = {
   mobile: [{ title: 'roadmap.sh: Android', url: 'https://roadmap.sh/android' }],
   architecture: [{ title: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer' }],
   tools: [{ title: 'Pro Git book', url: 'https://git-scm.com/book/en/v2' }],
+  security: [
+    { title: 'roadmap.sh: Cyber Security', url: 'https://roadmap.sh/cyber-security' },
+    { title: 'Microsoft Learn: Security Operations Analyst career path (free)', url: 'https://learn.microsoft.com/en-us/training/career-paths/security-operations-analyst' },
+  ],
 };
+
+/** Taxonomy categories mapped onto the catalog's template families. */
+const CATEGORY_FAMILY: Record<string, string> = {
+  cloud_devops: 'devops',
+  data_ml: 'data_ml',
+  databases: 'databases',
+  languages: 'languages',
+  frontend: 'frontend',
+  backend: 'backend',
+  mobile: 'mobile',
+  testing: 'testing',
+  architecture: 'architecture',
+  tools: 'tools',
+  devops: 'devops',
+  cloud: 'cloud',
+  security: 'security',
+  embedded: 'embedded',
+  core_engineering: 'core_engineering',
+  product_analytics: 'product_analytics',
+  design_ux: 'design',
+  business_ops: 'business',
+};
+
+export function catalogFamily(category: string): string {
+  return CATEGORY_FAMILY[category] || category;
+}
 
 type Template = (s: string, role: string) => CatalogEntry;
 
 const T: Record<string, Template> = {
+  security: (s, role) => ({
+    whyItMatters: `${role} screening checks that you can investigate real alerts with ${s}, not that the term is on your resume.`,
+    topics: [`What ${s} covers and where it sits in a SOC workflow`, 'Triage: validate the alert, gather context, assess impact', 'Writing and explaining the query or check behind a decision', 'Documenting findings so another analyst can continue', 'Common attacker techniques (MITRE ATT&CK) behind the alerts'],
+    concepts: `Learn ${s}: where it fits in detection and response, how to triage with it, and how to document an investigation.`,
+    proofProject: `Work a free blue-team lab that uses ${s} (Microsoft Learn SC-200 labs, Splunk's free courses, or a public dataset), and write up two investigations: the alert, the queries you ran, what you found, and whether you would close or escalate.`,
+    resumeAction: `Investigated [N] [alert type] using ${s} [how: queries or checks you ran], [result: e.g. closed or escalated [N] cases, or cut triage time by [X%], only if measured]`,
+    evidence: ['Two written investigation reports with the queries you ran.', 'Lab completion records you can show.'],
+    effort: 'Medium',
+  }),
+  embedded: (s) => ({
+    whyItMatters: `Embedded roles check that you have made ${s} work on real hardware, not only in simulation.`,
+    topics: [`Core concepts of ${s}`, 'Reading datasheets and register maps', 'Interrupts, timers and peripherals', 'Debugging with a logic analyser or debugger', 'Power and memory constraints'],
+    concepts: `Learn ${s} on a real board: datasheets, peripherals, interrupts and on-target debugging.`,
+    proofProject: `Build a small device with ${s} on a low-cost board (Arduino, ESP32 or STM32): read a sensor, drive an output, and document the wiring, code and a scope or logic-analyser capture.`,
+    resumeAction: `Built [device] using ${s} on [board] [how: peripherals and protocol], [result: e.g. [N] ms response or [X%] lower power, only if measured]`,
+    evidence: ['Repository with firmware, wiring diagram and a demo video.', 'A debugger or logic-analyser capture in the README.'],
+    effort: 'Large',
+  }),
+  core_engineering: (s) => ({
+    whyItMatters: `The posting names ${s}; interviewers check you can apply it to a real problem and explain your reasoning.`,
+    topics: [`Fundamentals of ${s}`, 'Standard tools and software used for it', 'Worked examples from your discipline', 'Common mistakes and how they are checked'],
+    concepts: `Learn ${s}: the fundamentals, the standard tools, and worked examples from your discipline.`,
+    proofProject: `Complete a small project or lab report that uses ${s} end to end, with your calculations, drawings or simulation files.`,
+    resumeAction: `Applied ${s} to [problem] [how: method or tool], [result: e.g. [X%] improvement or [N] parts, only if measured]`,
+    evidence: ['Project report or design files you can share.', 'A short explanation of your design decisions.'],
+    effort: 'Medium',
+  }),
+  product_analytics: (s, role) => ({
+    whyItMatters: `${role} roles check that you can use ${s} to answer a product question and defend the decision it led to.`,
+    topics: [`What ${s} measures and when to use it`, 'Defining a metric and its guardrails', 'Querying the data (SQL or the tool itself)', 'Turning findings into a recommendation'],
+    concepts: `Learn ${s}: what it measures, how to set up and query it, and how to turn results into a decision.`,
+    proofProject: `Take a public product dataset, frame one product question, answer it with ${s}, and write a one-page recommendation with the numbers behind it.`,
+    resumeAction: `Used ${s} to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]`,
+    evidence: ['One-page analysis with the queries or dashboard behind it.'],
+    effort: 'Medium',
+  }),
+  design: (s) => ({
+    whyItMatters: `Design roles judge ${s} by your portfolio: the problem, your process and the result.`,
+    topics: [`Core practice of ${s}`, 'Research and problem framing', 'Iterating from low to high fidelity', 'Testing with users and presenting decisions'],
+    concepts: `Learn ${s} through a full case study: problem, research, iterations, testing and outcome.`,
+    proofProject: `Redesign one real flow using ${s}, test it with at least three users, and publish it as a portfolio case study.`,
+    resumeAction: `Redesigned [flow] using ${s} [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]`,
+    evidence: ['Portfolio case study with before/after and test notes.'],
+    effort: 'Medium',
+  }),
+  business: (s, role) => ({
+    whyItMatters: `${role} hiring managers look for a concrete example of ${s} with a result attached.`,
+    topics: [`What good ${s} looks like in this role`, 'A repeatable process or framework for it', 'How results are measured', 'Examples you can tell in an interview'],
+    concepts: `Learn ${s}: the process good teams use, how it is measured, and examples you can explain.`,
+    proofProject: `Use ${s} in a real setting (internship, college club, freelance or volunteer work) and keep a short record of what you did and what changed.`,
+    resumeAction: `Used ${s} to [what] [how], [result: e.g. [N] clients or [X%] growth, only if true]`,
+    evidence: ['A short write-up or artefact (plan, report, deck) you can share.'],
+    effort: 'Medium',
+  }),
   frontend: (s, role) => ({
     whyItMatters: `${role} screens look for a working interface you built with ${s}, not the name in a skills list.`,
     topics: [`Core ideas and syntax of ${s}`, 'State and data flow between components', 'Fetching API data with loading and error states', 'Responsive layout and basic accessibility', 'Testing one component'],
@@ -223,7 +321,7 @@ const SKILL_TEMPLATES: Record<string, Template> = {
 
 /** A category-aware playbook for skills without a hand-written one; undefined for unknown categories. */
 export function getCategoryPlaybook(category: string, canonical: string, roleTitle: string): CatalogEntry | undefined {
-  const tpl = T[category];
+  const tpl = T[catalogFamily(category)];
   return tpl ? tpl(canonical, roleTitle) : undefined;
 }
 
@@ -235,7 +333,7 @@ export function getCatalogPlaybook(skillId: string, category: string, canonical:
 }
 
 export function getResources(skillId: string, category: string): LearningResource[] {
-  return SKILL_RESOURCES[skillId] || CATEGORY_RESOURCES[category] || [];
+  return SKILL_RESOURCES[skillId] || CATEGORY_RESOURCES[catalogFamily(category)] || [];
 }
 
 const EFFORT_BY_CATEGORY: Record<string, LearningEffort> = {
@@ -245,5 +343,5 @@ const EFFORT_BY_CATEGORY: Record<string, LearningEffort> = {
 };
 
 export function getEffort(category: string): LearningEffort {
-  return EFFORT_BY_CATEGORY[category] || 'Medium';
+  return EFFORT_BY_CATEGORY[catalogFamily(category)] || 'Medium';
 }
