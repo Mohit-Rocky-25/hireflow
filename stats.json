@@ -1,0 +1,444 @@
+{
+  "collectedAt": "2026-12-04T11:40:20.424Z",
+  "total": 605,
+  "unclassifiedIndiaPostings": 247,
+  "byFamily": {
+    "sde_generalist": 73,
+    "sales_bd": 54,
+    "finance_accounting": 44,
+    "security": 39,
+    "marketing_growth": 31,
+    "backend": 29,
+    "devops_sre": 27,
+    "product_manager": 26,
+    "operations_supply_chain": 25,
+    "cloud_infra": 24,
+    "solutions_engineering": 24,
+    "hr_recruiting": 24,
+    "engineering_manager": 21,
+    "business_analyst": 21,
+    "ml_ai": 17,
+    "customer_success": 15,
+    "program_project_manager": 15,
+    "design_ux": 14,
+    "legal_compliance": 13,
+    "data_analyst": 11,
+    "fullstack": 9,
+    "qa_sdet": 7,
+    "data_science": 7,
+    "data_engineering": 6,
+    "technical_writer": 6,
+    "it_support": 5,
+    "embedded_firmware": 5,
+    "mechanical_manufacturing": 4,
+    "frontend": 4,
+    "network": 3,
+    "mobile_android": 2
+  },
+  "bySource": {
+    "greenhouse": 426,
+    "lever": 126,
+    "ashby": 53
+  },
+  "boardsFound": [
+    {
+      "source": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "postings": 15,
+      "india": 11,
+      "kept": 7
+    },
+    {
+      "source": "greenhouse",
+      "slug": "druva",
+      "postings": 15,
+      "india": 4,
+      "kept": 4
+    },
+    {
+      "source": "greenhouse",
+      "slug": "groww",
+      "postings": 9,
+      "india": 9,
+      "kept": 3
+    },
+    {
+      "source": "greenhouse",
+      "slug": "inmobi",
+      "postings": 64,
+      "india": 36,
+      "kept": 22
+    },
+    {
+      "source": "greenhouse",
+      "slug": "zetaglobal",
+      "postings": 89,
+      "india": 33,
+      "kept": 24
+    },
+    {
+      "source": "greenhouse",
+      "slug": "slice",
+      "postings": 18,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "digit",
+      "postings": 0,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "observeai",
+      "postings": 10,
+      "india": 5,
+      "kept": 4
+    },
+    {
+      "source": "greenhouse",
+      "slug": "databricks",
+      "postings": 858,
+      "india": 62,
+      "kept": 31
+    },
+    {
+      "source": "greenhouse",
+      "slug": "elastic",
+      "postings": 373,
+      "india": 16,
+      "kept": 11
+    },
+    {
+      "source": "greenhouse",
+      "slug": "mongodb",
+      "postings": 428,
+      "india": 75,
+      "kept": 41
+    },
+    {
+      "source": "greenhouse",
+      "slug": "gitlab",
+      "postings": 235,
+      "india": 29,
+      "kept": 27
+    },
+    {
+      "source": "greenhouse",
+      "slug": "cloudflare",
+      "postings": 538,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "datadog",
+      "postings": 386,
+      "india": 5,
+      "kept": 4
+    },
+    {
+      "source": "greenhouse",
+      "slug": "twilio",
+      "postings": 105,
+      "india": 16,
+      "kept": 11
+    },
+    {
+      "source": "greenhouse",
+      "slug": "stripe",
+      "postings": 758,
+      "india": 44,
+      "kept": 31
+    },
+    {
+      "source": "greenhouse",
+      "slug": "airbnb",
+      "postings": 191,
+      "india": 10,
+      "kept": 7
+    },
+    {
+      "source": "greenhouse",
+      "slug": "dropbox",
+      "postings": 73,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "pinterest",
+      "postings": 148,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "reddit",
+      "postings": 163,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "coinbase",
+      "postings": 264,
+      "india": 10,
+      "kept": 8
+    },
+    {
+      "source": "greenhouse",
+      "slug": "instacart",
+      "postings": 101,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "robinhood",
+      "postings": 179,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "affirm",
+      "postings": 214,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "brex",
+      "postings": 267,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "remote",
+      "postings": 2,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "greenhouse",
+      "slug": "toast",
+      "postings": 294,
+      "india": 17,
+      "kept": 12
+    },
+    {
+      "source": "greenhouse",
+      "slug": "samsara",
+      "postings": 298,
+      "india": 5,
+      "kept": 4
+    },
+    {
+      "source": "greenhouse",
+      "slug": "okta",
+      "postings": 365,
+      "india": 105,
+      "kept": 59
+    },
+    {
+      "source": "greenhouse",
+      "slug": "zscaler",
+      "postings": 379,
+      "india": 100,
+      "kept": 53
+    },
+    {
+      "source": "greenhouse",
+      "slug": "rubrik",
+      "postings": 228,
+      "india": 38,
+      "kept": 25
+    },
+    {
+      "source": "greenhouse",
+      "slug": "purestorage",
+      "postings": 436,
+      "india": 74,
+      "kept": 38
+    },
+    {
+      "source": "lever",
+      "slug": "cred",
+      "postings": 11,
+      "india": 10,
+      "kept": 5
+    },
+    {
+      "source": "lever",
+      "slug": "meesho",
+      "postings": 60,
+      "india": 60,
+      "kept": 47
+    },
+    {
+      "source": "lever",
+      "slug": "zeta",
+      "postings": 37,
+      "india": 33,
+      "kept": 19
+    },
+    {
+      "source": "lever",
+      "slug": "fi",
+      "postings": 5,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "lever",
+      "slug": "paytm",
+      "postings": 182,
+      "india": 162,
+      "kept": 54
+    },
+    {
+      "source": "lever",
+      "slug": "pocketfm",
+      "postings": 14,
+      "india": 2,
+      "kept": 1
+    },
+    {
+      "source": "lever",
+      "slug": "freshworks",
+      "postings": 0,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "atlan",
+      "postings": 9,
+      "india": 5,
+      "kept": 3
+    },
+    {
+      "source": "ashby",
+      "slug": "sarvam",
+      "postings": 47,
+      "india": 47,
+      "kept": 33
+    },
+    {
+      "source": "ashby",
+      "slug": "composio",
+      "postings": 31,
+      "india": 4,
+      "kept": 3
+    },
+    {
+      "source": "ashby",
+      "slug": "lightning",
+      "postings": 14,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "spotdraft",
+      "postings": 12,
+      "india": 8,
+      "kept": 6
+    },
+    {
+      "source": "ashby",
+      "slug": "posthog",
+      "postings": 10,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "supabase",
+      "postings": 82,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "vercel",
+      "postings": 0,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "linear",
+      "postings": 31,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "notion",
+      "postings": 177,
+      "india": 2,
+      "kept": 2
+    },
+    {
+      "source": "ashby",
+      "slug": "ramp",
+      "postings": 179,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "replit",
+      "postings": 38,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "anyscale",
+      "postings": 23,
+      "india": 5,
+      "kept": 4
+    },
+    {
+      "source": "ashby",
+      "slug": "modal",
+      "postings": 54,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "perplexity",
+      "postings": 143,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "cohere",
+      "postings": 113,
+      "india": 0,
+      "kept": 0
+    },
+    {
+      "source": "ashby",
+      "slug": "deepgram",
+      "postings": 40,
+      "india": 1,
+      "kept": 1
+    },
+    {
+      "source": "ashby",
+      "slug": "elevenlabs",
+      "postings": 95,
+      "india": 7,
+      "kept": 1
+    }
+  ]
+}
