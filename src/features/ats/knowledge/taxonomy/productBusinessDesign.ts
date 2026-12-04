@@ -11,8 +11,22 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'product_roadmap',
     canonical: 'Product Roadmapping',
     category: 'product_analytics',
-    aliases: ['Product Roadmap', 'Product Roadmapping', 'Roadmap Prioritization', 'PRD', 'Product Requirements Document'],
+    aliases: ['Product Roadmap', 'Product Roadmapping', 'Roadmap Prioritization', 'Roadmap Prioritisation', 'Prioritising a Roadmap', 'Prioritizing a Roadmap', 'PRD', 'PRDs', 'Product Requirements Document', 'Product Requirements Documents', 'Wrote PRDs', 'Writing PRDs'],
     weight: 5,
+  },
+  {
+    id: 'stakeholder_communication',
+    canonical: 'Stakeholder Management & Communication',
+    category: 'product_analytics',
+    aliases: ['Stakeholder Management', 'Stakeholder Communication', 'Cross-functional Collaboration', 'Written and Verbal Communication', 'Communication Skills', 'Excellent Communication', 'Cross-functional Teams', 'With Engineering and Design', 'Weekly Business Reviews', 'Business Reviews', 'Stakeholder Updates'],
+    weight: 3,
+  },
+  {
+    id: 'payments_domain',
+    canonical: 'Payments & Fintech Domain',
+    category: 'product_analytics',
+    aliases: ['Payments Domain', 'Fintech Domain', 'Payments Experience', 'UPI', 'Payment Gateway', 'Payment Gateways', 'Merchant Payments', 'Card Payments', 'Lending Domain', 'Fintech Domain Experience', 'KYC', 'Merchant KYC', 'KYC Onboarding', 'Settlement Failures', 'Settlement-failure', 'Payment Settlements', 'Chargebacks', 'PCI DSS'],
+    weight: 3,
   },
   {
     id: 'a_b_testing',

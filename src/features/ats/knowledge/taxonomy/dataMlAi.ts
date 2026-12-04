@@ -94,7 +94,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     id: 'nlp',
     canonical: 'Natural Language Processing (NLP)',
     category: 'data_ml',
-    aliases: ['NLP', 'Natural Language Processing', 'Text Mining', 'Named Entity Recognition', 'spaCy', 'NLTK'],
+    aliases: ['NLP', 'Natural Language Processing', 'Text Mining', 'Named Entity Recognition', 'spaCy', 'NLTK', 'Intent Classification', 'Text Classification', 'Text Summarization', 'Text Summarisation', 'Summariser', 'Summarizer', 'Sentiment Analysis', 'Machine Translation', 'Question Answering', 'Language Models'],
     implies: ['machine_learning'],
     weight: 5,
   },
