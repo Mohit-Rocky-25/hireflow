@@ -1,0 +1,62 @@
+// ============================================================
+// ATS Resume Roaster — JD text clean-up before requirement extraction
+// Generic, layout-only repairs for text copied or extracted from PDFs and job boards:
+//  1. drop page furniture repeated on every page (running headers/footers, "Page 2 of 3")
+//  2. drop LinkedIn recruiter tags ("#LI-Hybrid", "LI-DR2")
+//  3. re-join sentences that the PDF wrapped onto the next line, so a sentence's
+//     negation ("... are handled by other teams") stays with the skills it negates.
+// Never rewrites words; only removes layout lines or joins line breaks with a space.
+// ============================================================
+
+import { classifyJdHeader } from './jdSpecification';
+
+const BULLET_START = /^(?:[-*•▪●◦‣·]|\d+[.)])\s+/;
+const LINKEDIN_TAG_LINE = /^(?:#?LI-[A-Za-z0-9]+[\s,]*)+$/i;
+const PAGE_NUMBER_LINE = /^(?:page\s+)?\d+\s*(?:of|\/)\s*\d+$|^page\s+\d+$/i;
+/** Words that cannot end a finished sentence: the line must continue on the next one. */
+const DANGLING_END = /(?:,|\b(?:and|or|of|to|the|a|an|with|for|in|on|as|by|from|using|such\s+as|including|e\.g\.|via|at|into|than|that|which|who|are|is|be|were|was))$/i;
+
+function isHeadingLike(line: string): boolean {
+  const words = line.replace(/:$/, '').split(/\s+/);
+  if (/:$/.test(line)) return true;
+  if (words.length > 8 || /[.!?;,]$/.test(line)) return false;
+  const capitalised = words.filter((w) => /^[A-Z&(]/.test(w)).length;
+  return capitalised >= Math.ceil(words.length / 2);
+}
+
+export function preprocessJdText(jdText: string): string {
+  const raw = jdText.replace(/\r\n?/g, '\n').split('\n');
+  const trimmed = raw.map((l) => l.trim());
+
+  // 1. Repeated non-bullet lines (≥ 12 chars, seen 2+ times, page number ignored) are page
+  //    headers/footers. A real section heading that repeats ("Responsibilities") is kept.
+  const pageKey = (l: string) => l.replace(/\s*(?:page\s*)?\d+(?:\s*(?:of|\/)\s*\d+)?\s*$/i, '').replace(/\s+/g, ' ').trim();
+  const counts = new Map<string, number>();
+  for (const l of trimmed) {
+    const k = pageKey(l);
+    if (k.length >= 12 && !BULLET_START.test(l)) counts.set(k, (counts.get(k) || 0) + 1);
+  }
+  const kept: string[] = [];
+  for (const l of trimmed) {
+    if (!l) { kept.push(''); continue; }
+    if ((counts.get(pageKey(l)) || 0) >= 2 && !classifyJdHeader(l)) continue;
+    if (LINKEDIN_TAG_LINE.test(l) || PAGE_NUMBER_LINE.test(l)) continue;
+    kept.push(l);
+  }
+
+  // 2. Re-join wrapped lines: the next line continues this one when it starts in lower case, or
+  //    when this line ends mid-phrase ("... Defender for Endpoint or" + "CrowdStrike.").
+  const out: string[] = [];
+  for (const l of kept) {
+    const prev = out.length > 0 ? out[out.length - 1] : '';
+    const continues =
+      !!prev && !!l &&
+      !BULLET_START.test(l) &&
+      !/[.!?:]$/.test(prev) &&
+      !isHeadingLike(prev) &&
+      (/^[a-z(]/.test(l) || DANGLING_END.test(prev));
+    if (continues && !isHeadingLike(l)) out[out.length - 1] = `${prev} ${l}`;
+    else out.push(l);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}

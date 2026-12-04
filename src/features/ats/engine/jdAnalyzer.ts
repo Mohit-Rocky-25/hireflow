@@ -8,6 +8,7 @@ import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy
 import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
 import { JdAnalysis, JdRequirement, InferredRecommendation } from './types';
+import { preprocessJdText } from './jdPreprocess';
 import {
   LogicalExpression,
   formatLogicalExpression,
@@ -19,6 +20,7 @@ import {
   JdSectionKind,
   classifyJdHeader,
   classifyClauseNegation,
+  scopeNegationStart,
   splitRequirementClauses,
   scanSkillMentions,
   groupMentionsByDisjunction,
@@ -158,10 +160,32 @@ function collectLeafSkills(expr: LogicalExpression): ResolvedLeafSkill[] {
   return unique;
 }
 
+const CERTIFICATION_LINE = /\b(?:certif\w*|comptia|security\+|cissp|cism|ceh|oscp|cysa\+?|sc-\d{3}|az-\d{3}|aws\s+certified|pmp|itil|cpa|cfa|ccna|ccnp)\b/i;
+const SOFT_SKILL_LINE = /\b(?:communicat\w*|collaborat\w*|team\s*(?:player|work)|stakeholders?|ownership|attention\s+to\s+detail|detail[\s-]oriented|methodical|organi[sz]ed|prioriti[sz]\w*|problem[\s-]solv\w*|analytical\s+(?:skills|thinking|mindset)|curio\w*|self[\s-]starter|proactive|adaptab\w*|leadership|mentor\w*|empath\w*|clear\s+language|explain\w*|present\w*|written|verbal|interpersonal|accountab\w*|time\s+management|multi[\s-]?task\w*|fast[\s-]paced|comfortable\s+working|colleagues|cross[\s-]functional|track\s+record|bias\s+for\s+action|growth\s+mindset|customer[\s-]obsess\w*|influenc\w*|negotiat\w*)\b/i;
+
+function classifyUnmappedLine(text: string): 'soft' | 'certification' | 'other' {
+  if (CERTIFICATION_LINE.test(text)) return 'certification';
+  if (SOFT_SKILL_LINE.test(text)) return 'soft';
+  return 'other';
+}
+
+const THREAT_BEFORE = /\b(?:suspicious|malicious|anomalous|unauthori[sz]ed|attacker|adversar\w*|obfuscated)\s+$/i;
+const THREAT_AFTER = /^(?:\s+|-)(?:activity|activities|attacks?|abuse|exploits?|exploitation|payloads?|droppers?|downloaders?|misuse|(?:based\s+)?attacks?)\b/i;
+const THREAT_CONTEXT = /\b(?:suspicious|malicious|attack\w*|compromis\w*|threats?|phishing|malware|brute[\s-]*force|indicators?|intrusion|exploit\w*)\b/i;
+
+function isThreatIndicatorMention(clause: string, start: number, end: number): boolean {
+  const before = clause.slice(Math.max(0, start - 40), start);
+  const after = clause.slice(end, end + 30);
+  if (THREAT_BEFORE.test(before)) return true;
+  return THREAT_AFTER.test(after) && THREAT_CONTEXT.test(clause);
+}
+
 export function analyzeJobDescription(
-  jdText: string,
+  rawJdText: string,
   confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>
 ): JdAnalysis {
+  // Layout repair only (page furniture, recruiter tags, wrapped sentences); never rewrites words.
+  const jdText = preprocessJdText(rawJdText);
   const lowerJd = jdText.toLowerCase();
 
   // 1. Detect target role from title or keywords
@@ -439,7 +463,12 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     let lowerLine = line.toLowerCase();
 
     // Skip JD header title / metadata lines so title qualifiers like "(Java)" don't inject duplicate standalone MUSTs
-    if (/^(?:company|location)\s*:/i.test(line)) {
+    // Job metadata ("Function: Cybersecurity / SOC", "Work model: Hybrid") and column-layout fact rows
+    // at the top of a PDF ("1-3 years    Cybersecurity / SOC    Hybrid") describe the posting, not a
+    // skill requirement: "Cybersecurity / SOC" there must not become an either/or requirement.
+    const isMetadataField = /^(?:company|location|function|department|team|business\s+unit|work\s+(?:model|mode|location|type)|employment\s+type|job\s+(?:type|id|code|location|family|function)|requisition\s+id|shift|salary|ctc|travel|industry|category)\s*:/i.test(line);
+    const isColumnFactRow = currentSection === 'unknown' && /\S\s{3,}\S.*\S\s{3,}\S/.test(lines[lineIdx]) && !/^[-*•▪●]/.test(line);
+    if (isMetadataField || isColumnFactRow) {
       specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
@@ -453,6 +482,14 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       !line.endsWith('.')
     ) {
       specification.push({ text: line, section: 'title', mappedSkillIds: [], excludedSkillIds: [] });
+      continue;
+    }
+
+    // Legal notices ("Notice for New York City Applicants: ... automated decision tools") never ask
+    // for a skill, even when they name one; everything up to the next heading is notice text.
+    if (/^(?:important\s+)?(?:notice|disclaimer|privacy\s+notice)\s+(?:for|to|regarding|about)\b/i.test(line)) {
+      currentSection = 'skip';
+      specification.push({ text: line, section: 'skip', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
 
@@ -521,7 +558,9 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         // Negation: "Java experience is NOT required" excludes; "Java is a plus, not mandatory" softens to nice.
         const negation = classifyClauseNegation(clause);
         if (negation === 'excluded') {
+          const scopeStart = scopeNegationStart(clause);
           for (const m of scanSkillMentions(clause, validateJdAlias)) {
+            if (scopeStart !== null && m.start >= scopeStart) continue;
             lineExcluded.add(m.skill.id);
             if (!excludedRequirements.some((e) => e.skillId === m.skill.id)) {
               excludedRequirements.push({ skillId: m.skill.id, canonical: m.skill.canonical, sourceSentence: line });
@@ -599,7 +638,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         // Examples are illustrations, not requirements: "(FastAPI, TorchServe or similar)",
         // "(e.g. STM32)". Blank them with spaces so every other mention keeps its offsets.
         const clauseForScan = clause.replace(EXAMPLE_PARENTHETICAL, (m) => ' '.repeat(m.length));
-        const mentions = scanSkillMentions(clauseForScan, validateJdAlias);
+        // A tool named as the thing attackers abuse ("suspicious PowerShell activity", "malicious
+        // Python packages", "PowerShell-based attacks") is a threat to detect, not a skill to have.
+        const mentions = scanSkillMentions(clauseForScan, validateJdAlias).filter(
+          (m) => !isThreatIndicatorMention(clauseForScan, m.start, m.end)
+        );
         if (mentions.length === 0) {
           const words = clause.replace(LIST_MARKER_REGEX, '').trim().split(/\s+/).filter(Boolean);
           // Years clauses are carried by the seniority requirement, not left unmapped.
@@ -616,8 +659,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
               (currentSection === 'unknown' && REQUIREMENT_CUE_REGEX.test(clause)))
           ) {
             const text = clause.replace(LIST_MARKER_REGEX, '').trim();
-            if (!unmappedRequirements.some((u) => u.text === text)) {
-              unmappedRequirements.push({ text, required: clauseImportance });
+            // Title-case fragments without a verb ("Experience  Function  Work model") are layout, not requirements.
+            const isLayoutFragment = text.split(/\s+/).length <= 8 && !/[.!?;,]/.test(text) &&
+              text.split(/\s+/).every((w) => /^[A-Z0-9&(/]/.test(w));
+            if (!isLayoutFragment && !unmappedRequirements.some((u) => u.text === text)) {
+              unmappedRequirements.push({ text, required: clauseImportance, kind: classifyUnmappedLine(text) });
             }
           }
           continue;

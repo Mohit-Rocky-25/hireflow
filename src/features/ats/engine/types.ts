@@ -205,7 +205,12 @@ export interface JdAnalysis {
   /** Skills the JD explicitly says are NOT required ("Java experience is NOT required"). Never scored. */
   excludedRequirements?: Array<{ skillId: string; canonical: string; sourceSentence: string }>;
   /** Requirement lines that name no taxonomy skill (e.g. "Team leadership and mentoring"). Shown, never scored. */
-  unmappedRequirements?: Array<{ text: string; required: 'must' | 'nice' }>;
+  unmappedRequirements?: Array<{
+    text: string;
+    required: 'must' | 'nice';
+    /** What kind of line it is, so the report can group it: soft skill, certification or other. */
+    kind?: 'soft' | 'certification' | 'other';
+  }>;
   /** Every JD line with its detected section, so the full specification is preserved. */
   specification?: Array<{
     text: string;

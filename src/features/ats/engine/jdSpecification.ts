@@ -40,6 +40,54 @@ const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
 ];
 
 /**
+ * Headings recognised only when they make up the whole line (after removing a trailing
+ * "(...)", "?" or ":"). Real postings use these short phrases ("Role", "What you bring",
+ * "About MongoDB", "Pay transparency") and they must win over the shape guards below, but as
+ * prefixes they would misfire ("Role-based access control", "About 5 years of experience").
+ */
+const FULL_LINE_HEADERS: Array<{ kind: JdSectionKind; re: RegExp }> = [
+  {
+    kind: 'skip',
+    re: /^(?:pay\s+transparency|(?:our\s+)?commitment\s+to\s+.{3,60}|compliance|what\s+you\s+can\s+expect\s+from\s+us|(?:reasonable\s+)?accommodations?(?:\s+(?:and|&)\s+accessibility)?|how\s+.{2,30}\s+supports\s+.{2,40}|(?:culture\s+(?:and|&)\s+)?total\s+rewards(?:\s+philosophy)?|our\s+total\s+rewards\s+philosophy|inclusion\s+(?:@|at)\s+.{2,30}|notification\s+of\s+employee\s+rights.*|follow\s+us\s+on\s+.{2,40}|see\s+yourself\s+at\s+.{2,30}|how\s+.{2,30}\s+uses\s+ai\b.*|our\s+approach\s+to\s+.{2,40}|(?:annual\s+)?(?:base\s+)?salary\s+range.*|our\s+(?:core\s+)?values|privacy(?:\s+.{2,40})?|the\s+community\s+you\s+will\s+join|get\s+to\s+know\s+.{2,30}|learn\s+more\s+about\s+.{2,30}|more\s+about\s+us|find\s+out\s+more.*|requisition\s+id|(?:a\s+)?note\s+on\s+(?:scope|the\s+role)|out\s+of\s+scope|not\s+in\s+scope|what\s+this\s+role\s+is\s+not|what\s+you\s+won['’]?t\s+(?:be\s+)?do(?:ing)?)$/i,
+  },
+  {
+    kind: 'nice',
+    re: /^(?:what\s+will\s+make\s+you\s+stand\s+out|you['’]?ll\s+stand\s+out\s+if.*|stand\s+out\s+with.*|bonus\s+points?(?:\s+if.*)?|nice\s+to\s+haves?|it['’]?d\s+be\s+great\s+if.*|extra\s+credit)$/i,
+  },
+  {
+    kind: 'requirements',
+    re: /^(?:required|requirements?|experience|education(?:\s+(?:and|&)\s+training)?|experience\s+(?:and|&)\s+(?:qualifications|education)|experience\s+you['’]?ll\s+need|your\s+(?:expertise|profile|background|skills)|about\s+you|technical\s+background|required\s+skills\s+(?:and|&)\s+experience|required\s+knowledge,?\s+skills,?\s+(?:and|&)\s+abilities|what\s+we\s+look\s+for|what\s+(?:we(?:['’]re|\s+are))\s+looking\s+for|what\s+you\s+(?:bring|need)|what\s+you(?:['’]ll|\s+will)\s+(?:bring|need)(?:\s+to\s+(?:the\s+(?:role|team)|succeed))?|how\s+you\s+work|expectations\s*\/\s*requirements|minimum\s+requirements|you\s+might\s+be\s+a\s+(?:good|great)\s+fit\s+if.*|who\s+you\s+are|what\s+is\s+expected\s+of\s+you|what\s+(?:do\s+)?(?:we|you)\s+(?:expect|need)(?:\s+from\s+you)?|we['’]?d\s+love\s+to\s+hear\s+from\s+you\s+if.*|you['’]?ll\s+(?:thrive|succeed|be\s+successful)\s+(?:here\s+)?if.*|(?:the\s+)?ideal\s+candidate(?:\s+(?:will|should)\s+(?:have|be))?|what\s+(?:skills|experience)\s+do\s+you\s+need|what\s+you\s+should\s+have)$/i,
+  },
+  {
+    kind: 'responsibilities',
+    re: /^(?:role|the\s+role|your\s+role|about\s+(?:the|this)\s+(?:role|job|position|opportunity)|what\s+you(?:['’]ll|\s+will)\s+(?:be\s+doing|do|own)|what\s+will\s+you\s+(?:be\s+)?do(?:ing)?|what\s+(?:does|will)\s+(?:the|this)\s+role\s+(?:involve|look\s+like)|a\s+snapshot\s+of\s+(?:projects|what)\s+you\s+(?:may|will)\s+work\s+on|the\s+impact\s+you(?:['’]ll|\s+will)\s+have|position\s+(?:expectations|description)|the\s+opportunity|roles?\s+(?:and|&)\s+responsibilities|what\s+is\s+the\s+role|the\s+difference\s+you(?:['’]ll|\s+will)\s+make|(?:job\s+)?duties\s+(?:and|&)\s+responsibilities|job\s+summary|a\s+typical\s+day|what\s+success\s+looks\s+like|success\s+measures|key\s+result\s+areas|kras)$/i,
+  },
+  {
+    // "About MongoDB" / "About NorthBridge": company blurb, even when the name is also a skill.
+    kind: 'context',
+    re: /^(?:about\s+(?!\d)(?!(?:the|this|your)\s+(?:role|job|position|opportunity)\b)[^\d]{2,40}|company\s+(?:summary|overview|profile|description)|who\s+(?:we\s+are|are\s+we)(?:\s+and\s+what\s+(?:we|do\s+we)\s+do)?|what\s+does\s+the\s+team\s+do|our\s+(?:story|mission|company))$/i,
+  },
+];
+
+function matchFullLineHeader(cleaned: string): JdSectionKind | null {
+  const head = cleaned
+    .replace(/[’]/g, "'")
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .replace(/[\s:?]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!head || head.split(' ').length > 8) return null;
+  for (const { kind, re } of FULL_LINE_HEADERS) {
+    if (re.test(head)) {
+      // "about X" is a company heading only when X is short ("About MongoDB", not a sentence).
+      if (kind === 'context' && /^about\s/i.test(head) && head.split(' ').length > 5) continue;
+      return kind;
+    }
+  }
+  return null;
+}
+
+/**
  * Detects a section header. Returns the kind and any inline content after the header
  * ("Benefits: free lunch" -> { kind: 'skip', inline: 'free lunch' }).
  */
@@ -51,6 +99,14 @@ export function classifyJdHeader(line: string): { kind: JdSectionKind; inline: s
     .replace(/^[-*•▪●]\s+/, '')
     .trim();
   if (!cleaned) return null;
+  // A bullet item is never a heading, even when its words match one.
+  if (!/^[-*•▪●]\s/.test(line.trim())) {
+    const noColon = !/[:\-–—]\s/.test(cleaned) || /^[^:]+:\s*$/.test(cleaned);
+    if (noColon) {
+      const fullKind = matchFullLineHeader(cleaned);
+      if (fullKind) return { kind: fullKind, inline: '' };
+    }
+  }
   const colonIdx = cleaned.search(/[:\-–—]\s|:$/);
   const head = (colonIdx >= 0 ? cleaned.slice(0, colonIdx) : cleaned).trim();
   const inline = colonIdx >= 0 ? cleaned.slice(colonIdx + 1).replace(/^[\s:\-–—]+/, '').trim() : '';
@@ -73,10 +129,24 @@ export function classifyJdHeader(line: string): { kind: JdSectionKind; inline: s
 }
 
 const NEGATION_REGEX =
-  /\b(?:(?:is|are|was)\s+not\s+(?:required|needed|necessary|mandatory|essential|expected|a\s+requirement|a\s+must)|not\s+(?:required|needed|necessary|mandatory|a\s+requirement|essential|expected)|(?:is|are)n['’]?t\s+(?:required|needed|necessary|mandatory|essential)|no\s+need\s+(?:for|of|to)|(?:do|does)\s+not\s+(?:need|require)|(?:don|doesn)['’]?t\s+(?:need|require)|not\s+looking\s+for|(?:migrating|moving|moved|migrated)\s+away\s+from|being\s+(?:phased\s+out|retired|replaced|deprecated)|we\s+(?:don['’]?t|do\s+not)\s+use|no\s+(?:prior\s+)?(?:experience|knowledge)\s+(?:of|in|with)\s+[^,.;]+?\s+(?:is\s+)?(?:required|needed))\b/i;
+  /\b(?:(?:is|are|was)\s+not\s+(?:required|needed|necessary|mandatory|essential|expected|a\s+requirement|a\s+must)|not\s+(?:required|needed|necessary|mandatory|a\s+requirement|essential|expected)|(?:is|are)n['’]?t\s+(?:required|needed|necessary|mandatory|essential)|no\s+need\s+(?:for|of|to)|(?:do|does)\s+not\s+(?:need|require)|(?:don|doesn)['’]?t\s+(?:need|require)|not\s+looking\s+for|(?:migrating|moving|moved|migrated)\s+away\s+from|being\s+(?:phased\s+out|retired|replaced|deprecated)|we\s+(?:don['’]?t|do\s+not)\s+use|no\s+(?:prior\s+)?(?:experience|knowledge)\s+(?:of|in|with)\s+[^,.;]+?\s+(?:is\s+)?(?:required|needed)|(?:is|are)\s+(?:handled|owned|managed|done|covered)\s+by\s+(?:other|another|separate|a\s+separate|different|dedicated|the\s+[a-z\-]+)\s+teams?|(?:is|are)\s+not\s+(?:part\s+of|within|in)\s+(?:the|this|your)\s+(?:day[\s-]+to[\s-]+day|role|scope|responsibilities|position|job)|(?:is|are)\s+(?:outside|beyond)\s+(?:the|this)\s+(?:scope|role)|(?:is|are)\s+out\s+of\s+scope|(?:is\s+)?not\s+a\s+(?:condition|prerequisite)\s+for\s+(?:applying|this\s+role)|you\s+(?:will\s+not|won['’]?t)\s+(?:be\s+)?(?:expected\s+to|required\s+to|working\s+on|work\s+on|responsible\s+for))\b/i;
 const SOFTENER_REGEX = /\b(?:plus|nice[\s-]*to[\s-]*have|bonus|preferred|good[\s-]*to[\s-]*have|advantage|added\s+advantage)\b/i;
 
 export type ClauseNegation = 'none' | 'excluded' | 'softened';
+
+/**
+ * Out-of-scope wording negates what comes BEFORE it: in "Kubernetes and Terraform are handled by
+ * other teams" the subject is excluded, but in "They are not part of the day-to-day work for this
+ * SOC position" the role named after the phrase is not. Returns where that phrase starts, or null
+ * when the clause's negation is of another kind (then every mention in the clause is excluded).
+ */
+const SUBJECT_BEFORE_SCOPE =
+  /\b(?:(?:is|are)\s+(?:handled|owned|managed|done|covered)\s+by\s+(?:other|another|separate|a\s+separate|different|dedicated|the\s+[a-z\-]+)\s+teams?|(?:is|are)\s+not\s+(?:part\s+of|within|in)\s+(?:the|this|your)\s+(?:day[\s-]+to[\s-]+day|role|scope|responsibilities|position|job)|(?:is|are)\s+(?:outside|beyond)\s+(?:the|this)\s+(?:scope|role)|(?:is|are)\s+out\s+of\s+scope|(?:is\s+)?not\s+a\s+(?:condition|prerequisite)\s+for\s+(?:applying|this\s+role))\b/i;
+
+export function scopeNegationStart(clause: string): number | null {
+  const m = SUBJECT_BEFORE_SCOPE.exec(clause);
+  return m ? m.index : null;
+}
 
 /** Classifies a clause: explicit exclusion ("NOT required"), softened ("a plus, not mandatory"), or none. */
 
