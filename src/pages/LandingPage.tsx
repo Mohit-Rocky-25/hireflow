@@ -32,7 +32,7 @@ const FEATURES = [
   {
     code: 'Simulation',
     title: 'Instant ATS Simulation',
-    desc: 'Drop in any Job Description and your Resume. We instantly simulate an enterprise ATS scan to give you a match score.',
+    desc: 'Drop in any Job Description and your Resume. HireFlow checks, rule by rule, how clearly your resume shows what the JD asks for, and quotes your own lines as evidence.',
   },
 ];
 
@@ -43,8 +43,8 @@ const TOOLS = [
     badge: `${TOTAL_COMPANIES}+ Employers | 6-Layer Evaluation`,
     cardHoverStyle: 'hover:border-volt/60 hover:shadow-level-3',
     points: [
-      'Experience our proprietary B2B AI matching engine',
-      'See how recruiters evaluate your profile behind the scenes',
+      'See how your resume lines up with a company role, using fixed and explainable rules',
+      'Find the skills a role asks for that your resume does not yet show',
       'Understand semantic gap analysis & evidence extraction',
     ],
     cta: 'Launch Simulator',
@@ -100,8 +100,8 @@ export function LandingPage() {
 
             {/* Subtitle */}
             <p className="text-[16px] sm:text-[18px] md:text-[20px] text-silver leading-relaxed mb-10 max-w-[680px] mx-auto font-normal">
-              Simulate ATS resume filters, map your career trajectory, and test your resume against{' '}
-              <strong className="text-white font-bold">{TOTAL_COMPANIES}+</strong> verified employers and{' '}
+              Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
+              <strong className="text-white font-bold">{TOTAL_COMPANIES}+</strong> employer profiles from public sources and{' '}
               <strong className="text-white font-bold">{TOTAL_ROLES.toLocaleString()}+</strong> calibrated roles across active recruiters, completely free.
             </p>
 
@@ -157,7 +157,7 @@ export function LandingPage() {
                       Top Employers &amp; Recruiters
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      FAANG, Unicorns, Cybersecurity, GCCs, and Indian Tech Giants verified.
+                      FAANG, unicorns, cybersecurity, GCCs and Indian tech companies, compiled from public sources.
                     </p>
                   </div>
                 </div>
@@ -367,7 +367,7 @@ export function LandingPage() {
                       Critical Must-Have Gap Identified
                     </p>
                     <p className="text-[13px] text-silver leading-relaxed">
-                      The job description highlights Webpack 5 times as a core requirement, but no bundler evidence was found in your resume. Recruiters skimming applications will likely notice this gap immediately.
+                      The job description highlights Webpack 5 times as a core requirement, but no bundler evidence was found in your resume. Add a bullet that shows real bundler work if you have it.
                     </p>
                   </div>
                 </div>
@@ -382,7 +382,7 @@ export function LandingPage() {
                   </div>
                   <div className="bg-near-black rounded-lg p-3 border border-charcoal">
                     <p className="text-[13px] text-silver leading-relaxed">
-                      &ldquo;Responsible for building components&rdquo; is a weak bullet point. Change this to <span className="text-white font-semibold">&ldquo;Built 15+ reusable components, reducing development time by 30%&rdquo;</span>. Give us the data.
+                      &ldquo;Responsible for building components&rdquo; is a weak bullet point. Change this to <span className="text-white font-semibold">&ldquo;Built [N] reusable components, cutting development time by [X]%&rdquo;</span>, using your real numbers.
                     </p>
                   </div>
                 </div>

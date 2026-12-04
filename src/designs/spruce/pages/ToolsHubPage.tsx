@@ -147,17 +147,22 @@ export function ToolsHubPage() {
           tags: ['Deterministic Ranking', 'Shared Gaps', 'Coverage Gain'],
           illustration: <SpruceIllustrations.balance />,
         },
-        {
-          id: 'careers-explorer',
-          pill: 'Directory',
-          title: 'Careers Data Platform Explorer',
-          badge: `${counts.companies}+ Employers`,
-          description: `Browse the full unified dataset of ${counts.companies} top employers, ${counts.roles.toLocaleString()}+ calibrated roles, eligibility cutoffs, and audit ledgers.`,
-          link: '/dev/careers-data',
-          cta: 'Explore Dataset',
-          tags: [`${counts.companies}+ Companies`, `${counts.roles.toLocaleString()}+ Roles`, 'Audit Ledgers'],
-          illustration: <SpruceIllustrations.building />,
-        },
+        // Dev-only data explorer: never linked in production builds
+        ...(import.meta.env.DEV
+          ? [
+            {
+              id: 'careers-explorer',
+              pill: 'Directory',
+              title: 'Careers Data Platform Explorer',
+              badge: `${counts.companies}+ Employers`,
+              description: `Browse the full unified dataset of ${counts.companies} top employers, ${counts.roles.toLocaleString()}+ calibrated roles, eligibility cutoffs, and audit ledgers.`,
+              link: '/dev/careers-data',
+              cta: 'Explore Dataset',
+              tags: [`${counts.companies}+ Companies`, `${counts.roles.toLocaleString()}+ Roles`, 'Audit Ledgers'],
+              illustration: <SpruceIllustrations.building />,
+            },
+            ]
+          : []),
       ],
     },
   ];
@@ -194,7 +199,7 @@ export function ToolsHubPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Tools Hub' }]}
         title="Everything you need to win your next tech role"
-        subtitle="From evaluating target roles to building production proof points and simulating recruiter scans. 100% deterministic intelligence."
+        subtitle="From evaluating target roles to building proof projects and checking your resume against real JDs. Every result comes from fixed, explainable rules (HireFlow's estimates, not any company's ATS)."
       />
 
       {/* ── 2. Search & Category Rail Controls Bar ── */}

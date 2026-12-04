@@ -168,16 +168,21 @@ export function ToolsHubPage() {
           cta: 'Compare JDs',
           tags: ['Deterministic Ranking', 'Shared Gaps', 'Coverage Gain'],
         },
-        {
-          id: 'careers-explorer',
-          pill: 'Directory',
-          title: 'Careers Data Platform Explorer',
-          badge: `${careers.stats.counts().companies}+ Employers`,
-          description: `Browse the full unified dataset of ${careers.stats.counts().companies} top employers and active recruiters, ${careers.stats.counts().roles}+ calibrated roles, eligibility cutoffs, and audit ledgers.`,
-          link: '/dev/careers-data',
-          cta: 'Explore Dataset',
-          tags: [`${careers.stats.counts().companies}+ Companies`, `${careers.stats.counts().roles}+ Roles`, 'Audit Ledgers'],
-        },
+        // Dev-only data explorer: never linked in production builds
+        ...(import.meta.env.DEV
+          ? [
+            {
+              id: 'careers-explorer',
+              pill: 'Directory',
+              title: 'Careers Data Platform Explorer',
+              badge: `${careers.stats.counts().companies}+ Employers`,
+              description: `Browse the full unified dataset of ${careers.stats.counts().companies} top employers and active recruiters, ${careers.stats.counts().roles}+ calibrated roles, eligibility cutoffs, and audit ledgers.`,
+              link: '/dev/careers-data',
+              cta: 'Explore Dataset',
+              tags: [`${careers.stats.counts().companies}+ Companies`, `${careers.stats.counts().roles}+ Roles`, 'Audit Ledgers'],
+            },
+            ]
+          : []),
       ],
     },
   ];
@@ -209,7 +214,7 @@ export function ToolsHubPage() {
             Everything You Need To Win Your Next Tech Role
           </h1>
           <p className="text-[16px] text-silver max-w-2xl mx-auto leading-relaxed">
-            From evaluating target roles to building production proof points and simulating recruiter scans. 100% deterministic intelligence.
+            From evaluating target roles to building proof projects and checking your resume against real JDs. Every result comes from fixed, explainable rules (HireFlow's estimates, not any company's ATS).
           </p>
 
           {/* Search Bar (§4 Derived Input) */}

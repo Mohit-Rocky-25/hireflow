@@ -323,7 +323,7 @@ export default function App() {
             <Route path="/tools/resume-roaster" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/tools/roaster" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/tools/checker" element={<RedirectWithSearch to="/tools/resume-checker" />} />
-            <Route path="/dev/careers-data" element={<CareersDataExplorer />} />
+            {import.meta.env.DEV && <Route path="/dev/careers-data" element={<CareersDataExplorer />} />}
             <Route path="/data" element={<YourDataPage />} />
             <Route path="/settings" element={<RedirectWithSearch to="/data" />} />
             <Route path="/history" element={<ScanHistoryPage />} />
@@ -359,7 +359,7 @@ export default function App() {
         <MySpaceSheet />
         <SignInDialog isOpen={isSignInOpen} onClose={closeSignIn} />
         <ToastContainer />
-        <LocalhostNavigator />
+        {import.meta.env.DEV && <LocalhostNavigator />}
         <PwaUpdateToast />
         <OfflineIndicator />
         </BrowserRouter>

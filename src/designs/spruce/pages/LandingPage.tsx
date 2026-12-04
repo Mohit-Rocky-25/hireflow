@@ -47,7 +47,7 @@ export function LandingPage() {
     {
       code: 'Simulation',
       title: 'Instant ATS simulation',
-      desc: 'Drop in any Job Description and your Resume. We instantly simulate an enterprise ATS scan to give you a match score.',
+      desc: 'Drop in any Job Description and your Resume. HireFlow checks, rule by rule, how clearly your resume shows what the JD asks for, and quotes your own lines as evidence.',
       icon: <SpruceIllustrations.balance size={36} />,
     },
   ];
@@ -74,7 +74,7 @@ export function LandingPage() {
   ];
 
   const marqueeFacts = [
-    `${TOTAL_COMPANIES}+ Verified Employers`,
+    `${TOTAL_COMPANIES}+ Employer Profiles`,
     `${TOTAL_ROLES.toLocaleString()}+ Calibrated Roles`,
     'Zero Egress Client-Side Privacy',
     `${TOTAL_FRESHER_PROGRAMS}+ Campus Pathways`,
@@ -97,8 +97,8 @@ export function LandingPage() {
         }
         lead={
           <>
-            Simulate ATS resume filters, map your career trajectory, and test your resume against{' '}
-            <strong className="text-white font-semibold">{TOTAL_COMPANIES}+</strong> verified employers and{' '}
+            Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
+            <strong className="text-white font-semibold">{TOTAL_COMPANIES}+</strong> employer profiles from public sources and{' '}
             <strong className="text-white font-semibold">{TOTAL_ROLES.toLocaleString()}+</strong> calibrated roles across active recruiters — all completely free.
           </>
         }
@@ -122,7 +122,7 @@ export function LandingPage() {
               <StatusChip status="partial" label="Scan Complete" />
             </div>
             <div className="my-5">
-              <StatBlock figure="42%" label="ATS Baseline Match Score" isScore withArrowMotif />
+              <StatBlock figure="42%" label="Example JD Match (estimate)" isScore withArrowMotif />
             </div>
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs">
@@ -149,7 +149,7 @@ export function LandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               <StatBlock
                 figure={`${TOTAL_COMPANIES}+`}
-                label="Verified Employers"
+                label="Employer Profiles"
                 withArrowMotif
               />
               <StatChip
