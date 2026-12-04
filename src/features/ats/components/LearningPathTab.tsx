@@ -192,13 +192,40 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                       <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-charcoal space-y-4 bg-black rounded-b-lg">
                         {/* Order Rationale */}
                         <div className="p-3 rounded bg-near-black text-xs text-silver border border-charcoal">
-                          <span className="font-bold text-white uppercase tracking-[1px]">Sequence Rationale: </span>
+                          <span className="font-bold text-white uppercase tracking-[1px]">Why this order: </span>
                           {item.orderRationale}
+                          {item.effort && (
+                            <span className="ml-2 inline-block px-2 py-0.5 rounded border border-charcoal text-[10px] uppercase tracking-[1px] text-white">
+                              Effort: {item.effort}
+                            </span>
+                          )}
                         </div>
+
+                        {item.topics && item.topics.length > 0 && (
+                          <div className="space-y-1.5">
+                            <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">What to learn, in order</p>
+                            <ol className="list-decimal pl-5 space-y-0.5 text-xs text-silver">
+                              {item.topics.map((t, i) => (
+                                <li key={i}>{t}</li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+
+                        {item.resources && item.resources.length > 0 && (
+                          <div className="space-y-1 text-xs">
+                            <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">Free resources</p>
+                            {item.resources.map((r, i) => (
+                              <a key={i} href={r.url} target="_blank" rel="noopener noreferrer" className="block text-volt hover:underline">
+                                {r.title}
+                              </a>
+                            ))}
+                          </div>
+                        )}
 
                         {/* 3 Concrete Steps */}
                         <div className="space-y-2">
-                          <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">3-Step Mastery Sequence</p>
+                          <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">Plan</p>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                             {item.steps.map((st) => (
                               <div key={st.stepNumber} className="p-3.5 rounded bg-near-black border border-charcoal text-xs space-y-1">
@@ -213,7 +240,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-white uppercase tracking-[1.4px] flex items-center gap-1.5">
-                              <FileCode className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Resume Bullet Template
+                              <FileCode className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Resume line once it is true
                             </span>
                             <button
                               type="button"
@@ -231,14 +258,14 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                             {item.exampleBullet}
                           </div>
                           <p className="text-[11px] text-silver">
-                            Fill bracketed tokens with your verified production data.
+                            Use this only after you have done the work. Fill every [bracket] with real details.
                           </p>
                         </div>
 
                         {/* Recruiter Evidence of Done */}
                         <div className="space-y-1.5">
                           <span className="text-xs font-bold text-white uppercase tracking-[1.4px] flex items-center gap-1.5">
-                            <ShieldCheck className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Evidence of Done (Recruiter Checklist)
+                            <ShieldCheck className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Done when you can show
                           </span>
                           <ul className="space-y-1 text-xs text-silver pl-1">
                             {item.evidenceOfDone.map((ev, i) => (

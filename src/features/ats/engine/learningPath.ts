@@ -8,6 +8,8 @@ import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
 import { isStrongVerb, isWeakBulletWording } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
+import { buildStructuredRewrite, pickResultPrompt } from './bulletRewriter';
+import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
 import {
   SkillResult,
   BulletAnalysis,
@@ -99,7 +101,6 @@ function startsWithActionVerb(text: string): boolean {
 export function generateLearningPath(params: GenerateLearningPathParams): LearningPathResult {
   const { prereqOf, unlocksMap } = buildPrerequisiteMaps();
   const roleTitle = params.roleTitle || 'Software Engineer';
-  const targetTier = params.targetTier || 'Top Product';
 
   // 1. Filter missing and weak-evidence skills
   const candidates = params.skillResults.filter(
@@ -169,20 +170,23 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
     }
 
     // Load Playbook
-    const playbook = SKILL_PLAYBOOKS[skill.skillId] || getGenericPlaybook(skill.canonical, roleTitle);
+    const catalog = getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
+    const playbook = SKILL_PLAYBOOKS[skill.skillId] || catalog || getGenericPlaybook(skill.canonical, roleTitle);
 
-    let orderRationale = `Core requirement carrying ${skill.weight}/5 priority for target roles.`;
+    let orderRationale = `Must-have in this job description (priority ${skill.weight} of 5).`;
     if (unlocksInRole.length > 0) {
-      orderRationale = `Foundational competency unlocking subsequent skills (${unlocksInRole.join(', ')}).`;
+      orderRationale = `Learn this first: it is a prerequisite for ${unlocksInRole.join(', ')}.`;
     } else if (needed.length > 0) {
-      orderRationale = `Builds upon core prerequisites (${needed.join(', ')}).`;
+      orderRationale = `Builds on ${needed.join(', ')}.`;
     } else if (skill.required === 'nice') {
-      orderRationale = `High-yield differentiator elevating candidate ranking for ${targetTier} positions.`;
+      orderRationale = 'Preferred skill: it strengthens your application but is not required.';
     }
 
     // Point at the candidate's own project, never a fixed "[N] requests / [X%] latency" claim that
     // makes no sense for most skills (A/B testing, Tailwind, Jest...).
-    const exampleBullet = `${playbook.resumeAction.replace(/^.*?:/i, '').trim()} [e.g. for ${projectContext}: what you built with ${skill.canonical}, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].`;
+    const exampleBullet = !SKILL_PLAYBOOKS[skill.skillId] && catalog
+      ? catalog.resumeAction
+      : `${playbook.resumeAction.replace(/^.*?:/i, '').trim()} [e.g. for ${projectContext}: what you built with ${skill.canonical}, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].`;
 
     return {
       skillId: skill.skillId,
@@ -198,12 +202,15 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       prerequisitesNeeded: needed,
       unlocksSkills: unlocksInRole,
       steps: [
-        { stepNumber: 1, title: 'Master Architectural Concepts', action: playbook.concepts },
-        { stepNumber: 2, title: 'Construct Verifiable Proof Project', action: playbook.proofProject },
-        { stepNumber: 3, title: 'Document Measurable Resume Bullet', action: playbook.resumeAction },
+        { stepNumber: 1, title: 'Learn', action: playbook.concepts },
+        { stepNumber: 2, title: 'Build proof', action: playbook.proofProject },
+        { stepNumber: 3, title: 'Add it to your resume', action: playbook.resumeAction },
       ],
       exampleBullet,
       evidenceOfDone: playbook.evidence,
+      topics: catalog?.topics,
+      resources: getResources(skill.skillId, skill.category),
+      effort: catalog?.effort || getEffort(skill.category),
     };
   });
 
@@ -264,7 +271,8 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       }
       const templateRewrite = bullet.hasMetric
         ? `${rewritten} [optional: add scale only if measured, e.g. [N] users or [X%]].`
-        : `${rewritten} [add a result you actually measured, e.g. [X%] or [N] items].`;
+        : `${rewritten}, ${pickResultPrompt(original)}.`;
+      const structured = buildStructuredRewrite(original, { hasMetric: bullet.hasMetric, skillResults: params.skillResults });
 
       return {
         originalBullet: bullet.rawText,
@@ -276,6 +284,11 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
           '[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)',
           '[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)',
         ],
+        structuredRewrite: structured.structuredRewrite,
+        rewriteIfTrue: structured.rewriteIfTrue,
+        issues: structured.issues,
+        keywordSwaps: structured.keywordSwaps,
+        toolHints: structured.toolHints,
       };
     });
 

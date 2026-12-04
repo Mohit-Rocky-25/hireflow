@@ -136,9 +136,9 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         expect(item.whyItMatters.length).toBeGreaterThan(15);
         expect(item.orderRationale.length).toBeGreaterThan(10);
         expect(item.steps).toHaveLength(3);
-        expect(item.steps[0].title).toBe('Master Architectural Concepts');
-        expect(item.steps[1].title).toBe('Construct Verifiable Proof Project');
-        expect(item.steps[2].title).toBe('Document Measurable Resume Bullet');
+        expect(item.steps[0].title).toBe('Learn');
+        expect(item.steps[1].title).toBe('Build proof');
+        expect(item.steps[2].title).toBe('Add it to your resume');
         expect(item.exampleBullet).toContain(item.canonical);
         expect(item.exampleBullet).toMatch(/\[X%\]|\[N\]/);
         expect(item.evidenceOfDone.length).toBeGreaterThanOrEqual(2);
