@@ -94,7 +94,7 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'ansible',
     canonical: 'Ansible',
     category: 'cloud_devops',
-    aliases: ['Ansible', 'Playbooks'],
+    aliases: ['Ansible', 'Ansible Playbooks', 'Ansible Tower', 'AWX'],
     weight: 4,
   },
   {

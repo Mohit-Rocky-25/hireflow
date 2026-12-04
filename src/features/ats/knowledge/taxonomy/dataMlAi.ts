@@ -157,7 +157,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     id: 'time_series',
     canonical: 'Time Series Forecasting',
     category: 'data_ml',
-    aliases: ['Time Series', 'ARIMA', 'Prophet', 'Forecasting'],
+    aliases: ['Time Series', 'Time-Series Forecasting', 'Time Series Forecasting', 'ARIMA', 'Prophet', 'Demand Forecasting Models'],
     implies: [],
     weight: 4,
   },

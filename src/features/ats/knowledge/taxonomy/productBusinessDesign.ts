@@ -91,7 +91,7 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'siem_soc',
     canonical: 'SIEM & Incident Response',
     category: 'security',
-    aliases: ['SIEM', 'Splunk', 'Incident Response', 'SOC', 'Threat Hunting', 'Threat Detection'],
+    aliases: ['SIEM', 'Splunk Enterprise Security', 'Splunk ES', 'Microsoft Sentinel', 'Azure Sentinel', 'Sentinel analytic rules', 'IBM QRadar', 'QRadar', 'ArcSight', 'LogRhythm', 'Elastic SIEM', 'Google Chronicle', 'Chronicle SIEM', 'Sumo Logic', 'Incident Response', 'Incident Handling', 'Incident Triage', 'Alert Triage', 'Security Monitoring', 'Security Event Monitoring', 'SOC Monitoring', 'SOC', 'Security Operations Center', 'Threat Hunting', 'Threat Detection'],
     weight: 5,
   },
   {

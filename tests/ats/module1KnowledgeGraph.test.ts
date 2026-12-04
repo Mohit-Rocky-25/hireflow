@@ -37,7 +37,9 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     expect(diag1.sourcesLoaded.legacySkillPackEntries).toBe(74);
     // 325 + 9 entries added for Android (MVVM, Coroutines, Retrofit, Room, Firebase, Play Store, Espresso)
     // and product roles (stakeholder communication, payments domain).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(334);
+    // 334 + 10 security-operations entries (Splunk, KQL, Splunk SPL, EDR, phishing, malware, log analysis,
+    // MITRE ATT&CK, SOAR, threat intelligence).
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(344);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic
