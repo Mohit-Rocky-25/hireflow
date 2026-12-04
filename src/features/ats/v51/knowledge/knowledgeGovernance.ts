@@ -139,6 +139,7 @@ export class KnowledgeGovernanceRegistry {
     entry: AliasPairIndexEntry;
     aliasLower: string;
     isAscii: boolean;
+    isSingleToken: boolean;
     regex: RegExp;
   }> | null = null;
   private legacyPackEntryCount = 0;
@@ -610,6 +611,8 @@ export class KnowledgeGovernanceRegistry {
         entry,
         aliasLower,
         isAscii: /^[\x00-\x7F]+$/.test(entry.alias),
+        // Single-token aliases ("kafka", "c++", "c#") can be pre-filtered with one token-set lookup.
+        isSingleToken: /^[a-z0-9+#]+$/.test(aliasLower),
         regex: new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i'),
       };
     });
@@ -623,9 +626,16 @@ export class KnowledgeGovernanceRegistry {
   findMatchingAliasPairs(text: string): Array<{ entry: AliasPairIndexEntry; matchedText: string }> {
     const matchers = this.getCompiledAliasMatchers();
     const textLower = text.toLowerCase();
+    // Tokenise once. A boundary-anchored match of a single-token alias is always a whole token here
+    // (the regex rejects letters, digits, "+", "#" and "." before it), so this never drops a real match.
+    const tokens = new Set(textLower.split(/[^a-z0-9+#]+/).filter(Boolean));
     const matches: Array<{ entry: AliasPairIndexEntry; matchedText: string }> = [];
     for (const m of matchers) {
-      if (m.isAscii && !textLower.includes(m.aliasLower)) continue;
+      if (m.isSingleToken) {
+        if (!tokens.has(m.aliasLower)) continue;
+      } else if (m.isAscii && !textLower.includes(m.aliasLower)) {
+        continue;
+      }
       const found = m.regex.exec(text);
       if (found) {
         matches.push({ entry: m.entry, matchedText: found[0] });
