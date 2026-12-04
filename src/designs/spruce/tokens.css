@@ -161,7 +161,7 @@ html[data-design="spruce"] #root {
     .sp-display-xl { font-size: 44px; }
   }
   @media (min-width: 1024px) {
-    .sp-display-xl { font-size: 52px; }
+    .sp-display-xl { font-size: 42px; }
   }
 
   .sp-display-lg {
@@ -174,7 +174,7 @@ html[data-design="spruce"] #root {
     .sp-display-lg { font-size: 34px; }
   }
   @media (min-width: 1024px) {
-    .sp-display-lg { font-size: 40px; }
+    .sp-display-lg { font-size: 32px; }
   }
 
   .sp-h1 {
@@ -187,7 +187,7 @@ html[data-design="spruce"] #root {
     .sp-h1 { font-size: 32px; }
   }
   @media (min-width: 1024px) {
-    .sp-h1 { font-size: 36px; }
+    .sp-h1 { font-size: 28px; }
   }
 
   .sp-h2 {
@@ -200,7 +200,7 @@ html[data-design="spruce"] #root {
     .sp-h2 { font-size: 26px; }
   }
   @media (min-width: 1024px) {
-    .sp-h2 { font-size: 28px; }
+    .sp-h2 { font-size: 22px; }
   }
 
   .sp-h3 {
@@ -297,6 +297,23 @@ html[data-design="spruce"] #root {
     font-size: 14px;
     line-height: 1.5;
     font-weight: 600;
+  }
+
+  /* Desktop density calibration (see src/styles/density.css): roles that
+     had one size for every viewport get a compact desktop size here. */
+  @media (min-width: 1024px) {
+    .sp-h3 { font-size: 17px; }
+    .sp-h4 { font-size: 17px; }
+    .sp-stat { font-size: 20px; }
+    .sp-score { font-size: 52px; }
+    .sp-body-lg { font-size: 15px; }
+    .sp-body { font-size: 14px; }
+    .sp-body-sm { font-size: 13px; }
+    .sp-ui-label { font-size: 13px; }
+    .sp-ui-sm { font-size: 12.5px; }
+    .sp-caption { font-size: 12px; }
+    .sp-eyebrow { font-size: 11.5px; }
+    .sp-mono { font-size: 13px; }
   }
 }
 

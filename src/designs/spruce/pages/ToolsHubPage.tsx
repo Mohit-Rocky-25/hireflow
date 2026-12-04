@@ -181,7 +181,7 @@ export function ToolsHubPage() {
       />
 
       {/* ── 2. Search & Category Rail Controls Bar ── */}
-      <div className="sticky top-[72px] z-30 bg-sp-canvas/95 backdrop-blur-sm border-b border-sp-hairline py-4">
+      <div className="sticky top-[72px] lg:top-[60px] z-30 bg-sp-canvas/95 backdrop-blur-sm border-b border-sp-hairline py-4">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Category Rail */}
           <CategoryRail
