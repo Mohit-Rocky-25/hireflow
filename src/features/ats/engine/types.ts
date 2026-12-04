@@ -403,6 +403,12 @@ export interface LearningPathItem {
   steps: LearningStepPlan[];
   exampleBullet: string;
   evidenceOfDone: string[];
+  /** Concrete topics to learn, in order. */
+  topics?: string[];
+  /** Free resources (official docs or free courses). */
+  resources?: Array<{ title: string; url: string }>;
+  /** Relative effort; no time estimates are given. */
+  effort?: 'Small' | 'Medium' | 'Large';
 }
 
 export interface WeakBulletRewrite {
@@ -412,6 +418,16 @@ export interface WeakBulletRewrite {
   templateRewrite: string;
   suggestedVerb: string;
   placeholders: string[];
+  /** Recommended rewrite: the candidate's own facts restructured as Action + What + How + Result. */
+  structuredRewrite?: string;
+  /** Stronger version that is only honest if the candidate did that part alone. */
+  rewriteIfTrue?: string;
+  /** Specific problems found in the original bullet. */
+  issues?: string[];
+  /** Same-meaning swaps to the job description's wording. */
+  keywordSwaps?: Array<{ from: string; to: string }>;
+  /** Job skills shown elsewhere in the resume that may belong in this bullet, only if used here. */
+  toolHints?: string[];
 }
 
 export interface LearningPathResult {
