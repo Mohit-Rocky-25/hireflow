@@ -49,7 +49,8 @@ import {
 } from '../types';
 import { CredentialsStorage } from '../storage';
 import { getPerformativeEvidence, ResumeFormatItem } from '../engine/resumeEvidenceEngine';
-import { getVerifiedTimeline } from '../engine/timelineEngine';
+import { getVerifiedTimeline, computeOpportunityWindows } from '../engine/timelineEngine';
+import { getEffectiveTrustBadge, isVerified } from '../engine/trustBadge';
 import { FreshnessBadge, OfficialSourceLink, DatesChangeNotice } from './FreshnessBadge';
 import {
   CredentialTruthState,
@@ -643,7 +644,7 @@ export function OpportunityDetailModal({
                 <div
                   onClick={() => setActiveTab('timeline')}
                   className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-surface-2 to-emerald-500/10 border-2 border-amber-500/30 hover:border-amber-500 transition-all cursor-pointer group shadow-xs space-y-3"
-                  title="Click to view full verified timeline, dates & official sources"
+                  title="Click to view timeline, dates & official sources"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -652,7 +653,7 @@ export function OpportunityDetailModal({
                       </div>
                       <div>
                         <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
-                          Verified Annual Schedule & Season Placing
+                          Annual Schedule & Season Placing
                         </span>
                         <h4 className="text-sm font-black text-foreground">
                           {verifiedTimeline.annualCycle}
@@ -671,8 +672,8 @@ export function OpportunityDetailModal({
                       <GraduationCap className="w-3.5 h-3.5 text-text-secondary" aria-hidden="true" />
                       <span>{verifiedTimeline.academicYearFit}</span>
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5" />
+                    <span className="px-2.5 py-1 rounded-lg bg-surface border border-border text-text-secondary font-bold flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{verifiedTimeline.currentStatusText}</span>
                     </span>
                     <span className="px-2.5 py-1 rounded-lg bg-surface border border-border text-text-secondary font-medium inline-flex items-center gap-1">
@@ -711,8 +712,8 @@ export function OpportunityDetailModal({
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-black self-start sm:self-auto shrink-0">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface text-text-secondary border border-border text-xs font-black self-start sm:self-auto shrink-0">
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{verifiedTimeline.currentStatusText}</span>
                   </span>
                 </div>
@@ -755,13 +756,16 @@ export function OpportunityDetailModal({
                   <div className="p-4 rounded-xl bg-surface border border-border space-y-1">
                     <span className="text-[11px] font-bold uppercase text-text-secondary flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>Calendar Verification</span>
+                      <span>Last Checked</span>
                     </span>
-                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                      Audited for 2026 Academic Year
+                    <p className="text-xs font-bold text-foreground">
+                      {verifiedTimeline.verifiedAuditDate
+                        ? `Last checked ${verifiedTimeline.verifiedAuditDate}`
+                        : 'Not yet checked'}
+                      {!isVerified(opportunity) && ' · needs recheck'}
                     </p>
                     <p className="text-[11px] text-text-muted leading-tight">
-                      {verifiedTimeline.recurrenceNote}
+                      {verifiedTimeline.recurrenceNote ?? 'Schedule not confirmed. Check the official site for current dates.'}
                     </p>
                   </div>
                 </div>
@@ -773,7 +777,7 @@ export function OpportunityDetailModal({
                   <div className="flex items-center gap-2">
                     <Layers className="w-5 h-5 text-primary" />
                     <h4 className="text-sm font-black uppercase tracking-wider text-foreground">
-                      Verified Timeline & Milestone Phases (Step-by-Step)
+                      Timeline & Milestone Phases (Step-by-Step)
                     </h4>
                   </div>
                   <span className="text-xs font-bold text-text-secondary">
@@ -783,7 +787,7 @@ export function OpportunityDetailModal({
 
                 <div className="space-y-4 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-border/80 before:z-0">
                   {verifiedTimeline.phases.map((phase, idx) => {
-                    const isActive = phase.status === 'open_now' || phase.status === 'open';
+                    const isActive = phase.status === 'open_now' || phase.status === 'closing_soon';
                     return (
                       <div
                         key={idx}
@@ -831,7 +835,7 @@ export function OpportunityDetailModal({
                                 : 'bg-surface-2 text-text-muted border-border'
                             }`}
                           >
-                            {phase.status.replace('_', ' ')}
+                            {phase.status === 'typical' ? 'typical timing' : phase.status.replace('_', ' ')}
                           </span>
                         </div>
 
@@ -871,13 +875,13 @@ export function OpportunityDetailModal({
                         Official Data Sources & Verification Provenance
                       </h4>
                       <p className="text-xs text-text-secondary">
-                        Extracted directly from official authority circulars and blueprints (Zero-Hallucination Verified)
+                        Sources listed for this record. Confirm dates and fees on the official site.
                       </p>
                     </div>
                   </div>
 
                   <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
-                    Audited: {opportunity.lastVerifiedAt || 'October 2026'}
+                    {opportunity.lastVerified ? `Last checked ${opportunity.lastVerified}` : 'Not yet checked'}
                   </span>
                 </div>
 
@@ -1145,21 +1149,21 @@ export function OpportunityDetailModal({
                     Calendar Windows & Cycle Status
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {opportunity.windows.map((w, idx) => (
+                    {computeOpportunityWindows(opportunity).map((w, idx) => (
                       <div key={idx} className="p-3.5 rounded-xl bg-surface-2 border border-border space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-foreground">{w.label}</span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
-                            w.status === 'open' || w.status === 'open_now'
+                            w.status === 'open_now'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25'
                               : w.status === 'closing_soon'
                               ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25'
                               : 'bg-slate-500/15 text-slate-400 border border-slate-500/25'
                           }`}>
-                            {w.status.replace('_', ' ')}
+                            {w.status === 'typical' ? 'typical timing' : w.status.replace('_', ' ')}
                           </span>
                         </div>
-                        {w.date && <p className="text-[11px] text-text-muted">Date: {w.date}</p>}
+                        <p className="text-[11px] text-text-muted">{w.statusText}</p>
                       </div>
                     ))}
                   </div>
@@ -1762,7 +1766,7 @@ export function OpportunityDetailModal({
               <div className="p-5 rounded-2xl bg-surface-2 border border-border space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                  Verified Citations & Sources (Zero-Hallucination Audit)
+                  Citations & Sources
                 </h4>
                 <div className="space-y-2.5">
                   {(opportunity.richDetails?.sources || [
@@ -1781,7 +1785,7 @@ export function OpportunityDetailModal({
                       <div>
                         <p className="font-bold text-foreground">{src.title}</p>
                         <p className="text-[11px] text-text-muted">
-                          Type: <span className="capitalize">{src.type}</span> · Verified: {src.retrieved}
+                          Type: <span className="capitalize">{src.type}</span> · Retrieved: {src.retrieved || 'not recorded'}
                         </p>
                       </div>
 
@@ -1808,9 +1812,9 @@ export function OpportunityDetailModal({
       <div className="border-t border-border bg-surface-2/60 mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-text-secondary">
           <div className="flex items-center gap-2">
-            <span>Verified: <strong className="text-foreground">{opportunity.lastVerifiedAt}</strong></span>
+            <span>Last checked: <strong className="text-foreground">{opportunity.lastVerified || 'not recorded'}</strong></span>
             <span>·</span>
-            <span className="capitalize font-medium">{opportunity.trust ? opportunity.trust.replace('_', ' ') : 'Multi-Source Verified'}</span>
+            <span className="font-medium">{getEffectiveTrustBadge(opportunity).label}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

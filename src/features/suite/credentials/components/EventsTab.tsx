@@ -30,7 +30,9 @@ import {
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
 import { CredentialsStorage } from '../storage';
-import { getVerifiedTimeline } from '../engine/timelineEngine';
+import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
+import { getEffectiveTrustBadge, isVerified, EFFECTIVE_TRUST_OPTIONS } from '../engine/trustBadge';
+import { TrustBadge } from './TrustBadge';
 import { ModalTab } from './OpportunityDetailModal';
 import { FreshnessBadge, OfficialSourceLink, DatesChangeNotice } from './FreshnessBadge';
 import { CompanyLogo } from '../../../../components/common/CompanyLogo';
@@ -38,6 +40,8 @@ import { CompanyLogo } from '../../../../components/common/CompanyLogo';
 interface EventsTabProps {
   onSelectOpportunity: (opportunity: OpportunityRecord, tab?: ModalTab) => void;
   onPlanUpdated?: () => void;
+  /** Injected for deterministic window status; defaults to the current date. */
+  today?: Date;
 }
 
 const EVENT_TYPE_DEFINITIONS: Array<{
@@ -87,7 +91,9 @@ const EVENT_TYPE_DEFINITIONS: Array<{
 export function EventsTab({
   onSelectOpportunity,
   onPlanUpdated,
+  today: todayProp,
 }: EventsTabProps) {
+  const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('All');
   const [selectedRole, setSelectedRole] = useState<string>('All');
@@ -167,17 +173,16 @@ export function EventsTab({
       }
 
       if (selectedTrust !== 'All') {
-        const trust = event.trust || (event.confidence === 'high' ? 'verified_official' : 'reported_single_source');
+        const trust = getEffectiveTrustBadge(event).level;
         if (trust !== selectedTrust) return false;
       }
 
       if (selectedFlag !== 'All') {
-        const flags = event.flags || [];
-        if (!flags.includes(selectedFlag as OpportunityFlag)) return false;
+        if (!hasEffectiveFlag(event, selectedFlag, today)) return false;
       }
 
       // Hide unverified filter
-      if (hideUnverified && event.verificationStatus === 'unverified') {
+      if (hideUnverified && !isVerified(event)) {
         return false;
       }
 
@@ -194,6 +199,7 @@ export function EventsTab({
     selectedTrust,
     selectedFlag,
     hideUnverified,
+    today,
   ]);
 
   const sortedEvents = useMemo(() => {
@@ -261,40 +267,7 @@ export function EventsTab({
     }
   };
 
-  const renderTrustBadge = (event: OpportunityRecord) => {
-    const trust = event.trust || (event.confidence === 'high' ? 'verified_official' : 'reported_single_source');
-    switch (trust) {
-      case 'verified_official':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-            <Check className="w-3.5 h-3.5" />
-            <span>Verified Official</span>
-          </span>
-        );
-      case 'verified_multi_source':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Multi-Source Verified</span>
-          </span>
-        );
-      case 'reported_single_source':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-            <span>ℹ Single-Source Reported</span>
-          </span>
-        );
-      case 'unverified_recurring':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-slate-500/15 text-slate-400 border border-slate-500/30">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Unverified Recurring</span>
-          </span>
-        );
-      default:
-        return null;
-    }
-  };
+  const renderTrustBadge = (event: OpportunityRecord) => <TrustBadge opportunity={event} />;
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -422,10 +395,9 @@ export function EventsTab({
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Trust Levels</option>
-              <option value="verified_official" className="bg-surface text-foreground font-semibold">Verified Official</option>
-              <option value="verified_multi_source" className="bg-surface text-foreground font-semibold">Multi-Source Verified</option>
-              <option value="reported_single_source" className="bg-surface text-foreground font-semibold">Single-Source Reported</option>
-              <option value="unverified_recurring" className="bg-surface text-foreground font-semibold">Unverified Recurring</option>
+              {EFFECTIVE_TRUST_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value} className="bg-surface text-foreground font-semibold">{o.label}</option>
+              ))}
             </select>
           </div>
 
@@ -619,7 +591,7 @@ export function EventsTab({
             Boolean(event.ppoOffered) ||
             event.rewardDisplay?.headline?.toLowerCase().includes('ppi') ||
             event.rewardDisplay?.headline?.toLowerCase().includes('ppo');
-          const timeline = getVerifiedTimeline(event);
+          const timeline = getVerifiedTimeline(event, today);
 
           return (
             <div
@@ -693,7 +665,7 @@ export function EventsTab({
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Verified Schedule</span>
+                  <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Typical Schedule</span>
                   <span className="font-bold text-white truncate block flex items-center gap-1">
                     <Calendar className="w-3 h-3 text-volt shrink-0" />
                     <span className="truncate">{timeline.seasonLabel}</span>

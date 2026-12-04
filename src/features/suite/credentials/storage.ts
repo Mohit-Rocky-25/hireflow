@@ -1,21 +1,77 @@
 // ============================================================
 // Credential & Opportunity Engine — Local Storage Layer
-// Safe namespaced wrapper for Opportunity Plan items
+// Safe namespaced wrapper for Opportunity Plan items.
+// Persists to this browser's localStorage ("Saved on this device"). If
+// localStorage is unavailable (private mode, quota, SSR/tests) it falls back to
+// an in-memory Map for the current session only.
 // ============================================================
 
 import { OpportunityPlanItem, OpportunityPlanStatus } from './types';
 
 const STORAGE_KEY = 'hireflow.suite.v1.opportunity_plan';
 
+const TRUTH_PREFIX = 'hireflow.suite.v1.truth.';
+
 const memStore = new Map<string, string>();
 
-function safeGet(): string | null {
-  return memStore.get(STORAGE_KEY) ?? null;
+function getLocalStorage(): Storage | null {
+  try {
+    const ls = (globalThis as { localStorage?: Storage }).localStorage;
+    return ls && typeof ls.getItem === 'function' ? ls : null;
+  } catch {
+    return null;
+  }
 }
 
+function readKey(key: string): string | null {
+  const ls = getLocalStorage();
+  if (ls) {
+    try {
+      const v = ls.getItem(key);
+      if (v !== null) return v;
+    } catch {
+      // fall through to memory fallback
+    }
+  }
+  return memStore.get(key) ?? null;
+}
+
+function writeKey(key: string, val: string): boolean {
+  const ls = getLocalStorage();
+  if (ls) {
+    try {
+      ls.setItem(key, val);
+      memStore.delete(key);
+      return true;
+    } catch {
+      // quota / disabled storage — fall back to memory for this session
+    }
+  }
+  memStore.set(key, val);
+  return false;
+}
+
+function safeGet(): string | null {
+  return readKey(STORAGE_KEY);
+}
+
+/** Returns true when the value was persisted to localStorage, false when only held in memory. */
 function safeSet(val: string): boolean {
-  memStore.set(STORAGE_KEY, val);
-  return true;
+  return writeKey(STORAGE_KEY, val);
+}
+
+/** True when plan items can be persisted on this device (localStorage usable). */
+export function isDevicePersistenceAvailable(): boolean {
+  const ls = getLocalStorage();
+  if (!ls) return false;
+  try {
+    const probe = `${STORAGE_KEY}.__probe`;
+    ls.setItem(probe, '1');
+    ls.removeItem(probe);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export const CredentialsStorage = {
@@ -89,7 +145,7 @@ export const CredentialsStorage = {
     expectedDate?: string;
   } {
     try {
-      const raw = memStore.get(`hireflow.suite.v1.truth.${opportunityId}`);
+      const raw = readKey(`${TRUTH_PREFIX}${opportunityId}`);
       if (raw) {
         return JSON.parse(raw);
       }
@@ -111,7 +167,7 @@ export const CredentialsStorage = {
   ): void {
     try {
       const str = JSON.stringify(details);
-      memStore.set(`hireflow.suite.v1.truth.${opportunityId}`, str);
+      writeKey(`${TRUTH_PREFIX}${opportunityId}`, str);
     } catch (err) {
       console.warn('[CredentialsStorage] Failed to save truth details:', err);
     }
@@ -119,5 +175,17 @@ export const CredentialsStorage = {
 
   clearAll(): void {
     memStore.clear();
+    const ls = getLocalStorage();
+    if (!ls) return;
+    try {
+      const toDelete: string[] = [];
+      for (let i = 0; i < ls.length; i++) {
+        const k = ls.key(i);
+        if (k && (k === STORAGE_KEY || k.startsWith(TRUTH_PREFIX))) toDelete.push(k);
+      }
+      toDelete.forEach((k) => ls.removeItem(k));
+    } catch {
+      // ignore
+    }
   },
 };

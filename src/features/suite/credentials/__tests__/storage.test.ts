@@ -109,3 +109,66 @@ describe('Credential & Opportunity Engine — Storage Layer', () => {
     expect(CredentialsStorage.loadPlanItems().length).toBe(0);
   });
 });
+
+describe('Credential & Opportunity Engine — Storage persistence (CE-07)', () => {
+  it('persists plan items to localStorage under the namespaced key when available', () => {
+    const store = new Map<string, string>();
+    const mock = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(),
+      key: (i: number) => Array.from(store.keys())[i] ?? null,
+      get length() {
+        return store.size;
+      },
+    } as Storage;
+    const g = globalThis as { localStorage?: Storage };
+    const prev = g.localStorage;
+    g.localStorage = mock;
+    try {
+      CredentialsStorage.clearPlan();
+      CredentialsStorage.savePlanItem({
+        opportunityId: 'opp-persist',
+        status: 'interested',
+        targetTimeline: '30_day',
+        priority: 'high',
+        reasonForRecommendation: 'r',
+        evidenceCreated: 'e',
+        resumeImprovementSupported: 'x',
+        estimatedEffort: '1h',
+        completionCondition: 'c',
+        addedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+      const raw = store.get('hireflow.suite.v1.opportunity_plan');
+      expect(raw).toBeTruthy();
+      expect(JSON.parse(raw as string)[0].opportunityId).toBe('opp-persist');
+      expect(CredentialsStorage.loadPlanItems()[0].opportunityId).toBe('opp-persist');
+    } finally {
+      CredentialsStorage.clearAll();
+      g.localStorage = prev;
+    }
+  });
+
+  it('falls back to in-memory storage when localStorage throws', () => {
+    const g = globalThis as { localStorage?: Storage };
+    const prev = g.localStorage;
+    g.localStorage = {
+      getItem: () => {
+        throw new Error('denied');
+      },
+      setItem: () => {
+        throw new Error('quota');
+      },
+    } as unknown as Storage;
+    try {
+      CredentialsStorage.clearPlan();
+      CredentialsStorage.savePlanItem({ opportunityId: 'opp-mem', status: 'interested' } as never);
+      expect(CredentialsStorage.loadPlanItems().map((i) => i.opportunityId)).toEqual(['opp-mem']);
+    } finally {
+      g.localStorage = prev;
+      CredentialsStorage.clearAll();
+    }
+  });
+});

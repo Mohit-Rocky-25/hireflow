@@ -37,13 +37,17 @@ import {
   USD_TO_INR_EXCHANGE_RATE,
 } from '../types';
 import { CredentialsStorage } from '../storage';
-import { getVerifiedTimeline } from '../engine/timelineEngine';
+import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
+import { getEffectiveTrustBadge, isVerified, EFFECTIVE_TRUST_OPTIONS } from '../engine/trustBadge';
+import { TrustBadge } from './TrustBadge';
 import { ModalTab } from './OpportunityDetailModal';
 import { FreshnessBadge, OfficialSourceLink, DatesChangeNotice } from './FreshnessBadge';
 
 interface CertificationsTabProps {
   onSelectOpportunity: (opportunity: OpportunityRecord, tab?: ModalTab) => void;
   onPlanUpdated?: () => void;
+  /** Injected for deterministic window status; defaults to the current date. */
+  today?: Date;
   initialSearchQuery?: string;
 }
 
@@ -51,7 +55,9 @@ export function CertificationsTab({
   onSelectOpportunity,
   onPlanUpdated,
   initialSearchQuery = '',
+  today: todayProp,
 }: CertificationsTabProps) {
+  const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
 
   React.useEffect(() => {
@@ -122,7 +128,7 @@ export function CertificationsTab({
 
       // Trust level filter
       if (selectedTrust !== 'All') {
-        const certTrust = cert.trust || (cert.confidence === 'high' ? 'verified_official' : 'reported_single_source');
+        const certTrust = getEffectiveTrustBadge(cert).level;
         if (certTrust !== selectedTrust) {
           return false;
         }
@@ -130,8 +136,7 @@ export function CertificationsTab({
 
       // Flag filter
       if (selectedFlag !== 'All') {
-        const certFlags = cert.flags || [];
-        if (!certFlags.includes(selectedFlag as OpportunityFlag)) {
+        if (!hasEffectiveFlag(cert, selectedFlag, today)) {
           return false;
         }
       }
@@ -206,7 +211,7 @@ export function CertificationsTab({
       }
 
       // Hide unverified filter
-      if (hideUnverified && cert.verificationStatus === 'unverified') {
+      if (hideUnverified && !isVerified(cert)) {
         return false;
       }
 
@@ -225,6 +230,7 @@ export function CertificationsTab({
     selectedTime,
     selectedTier,
     hideUnverified,
+    today,
   ]);
 
   const sortedCerts = useMemo(() => {
@@ -360,40 +366,7 @@ export function CertificationsTab({
     };
   };
 
-  const renderTrustBadge = (cert: OpportunityRecord) => {
-    const trust = cert.trust || (cert.confidence === 'high' ? 'verified_official' : 'reported_single_source');
-    switch (trust) {
-      case 'verified_official':
-        return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-            <Check className="w-3.5 h-3.5" />
-            <span>Verified Official</span>
-          </span>
-        );
-      case 'verified_multi_source':
-        return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-black rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Multi-Source Verified</span>
-          </span>
-        );
-      case 'reported_single_source':
-        return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-black rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-            <span>ℹ Reported · Check Official</span>
-          </span>
-        );
-      case 'unverified_recurring':
-        return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-black rounded-lg bg-slate-500/15 text-slate-400 border border-slate-500/30">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Unverified Recurring</span>
-          </span>
-        );
-      default:
-        return null;
-    }
-  };
+  const renderTrustBadge = (cert: OpportunityRecord) => <TrustBadge opportunity={cert} />;
 
   const getPriceDisplay = (cert: OpportunityRecord) => {
     if (cert.feeDisplay?.inrOfficial != null && cert.feeDisplay.inrOfficial > 0) {
@@ -519,10 +492,9 @@ export function CertificationsTab({
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Trust Levels</option>
-              <option value="verified_official" className="bg-surface text-foreground font-semibold">Verified Official</option>
-              <option value="verified_multi_source" className="bg-surface text-foreground font-semibold">Multi-Source Verified</option>
-              <option value="reported_single_source" className="bg-surface text-foreground font-semibold">Single-Source Reported</option>
-              <option value="unverified_recurring" className="bg-surface text-foreground font-semibold">Unverified Recurring</option>
+              {EFFECTIVE_TRUST_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value} className="bg-surface text-foreground font-semibold">{o.label}</option>
+              ))}
             </select>
           </div>
 
@@ -715,7 +687,7 @@ export function CertificationsTab({
           const theme = getProviderTheme(cert.issuer || cert.organizer);
           const portalUrl = cert.directPortalUrl || cert.officialUrl;
           const priceDisplay = getPriceDisplay(cert);
-          const timeline = getVerifiedTimeline(cert);
+          const timeline = getVerifiedTimeline(cert, today);
 
           return (
             <div
@@ -866,7 +838,7 @@ export function CertificationsTab({
                 onClick={() => setSelectedTrust('All')}
                 className="px-5 py-3 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-sm font-bold text-foreground cursor-pointer transition-all"
               >
-                Clear "Unverified Recurring" Filter (Show Verified)
+                Clear "Unverified" trust filter
               </button>
             )}
           </div>

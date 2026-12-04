@@ -15,6 +15,29 @@ import {
 } from '../../ui';
 import { ALL_OPPORTUNITIES } from '../../../../features/suite/credentials/data/opportunitiesData';
 import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE } from '../../../../features/suite/credentials/types';
+import { getEffectiveTrustBadge, isVerified } from '../../../../features/suite/credentials/engine/trustBadge';
+import { getVerifiedTimeline } from '../../../../features/suite/credentials/engine/timelineEngine';
+
+/** Fee label: never invent "Free"; show what the record has or say it is not on file. */
+function feeLabel(opp: OpportunityRecord): string {
+  if (opp.cost) return opp.cost;
+  if (opp.costInr) {
+    const v = String(opp.costInr);
+    return v.trim().startsWith('₹') ? v : `₹${v}`;
+  }
+  return 'Fee not on file';
+}
+
+/** Spruce chip for the effective trust badge (claimed trust capped by verificationStatus). */
+function TrustChip({ opp }: { opp: OpportunityRecord }) {
+  const badge = getEffectiveTrustBadge(opp);
+  return (
+    <StatusChip
+      status={isVerified(opp) ? 'matched' : badge.tone === 'expired' || badge.tone === 'unverified' ? 'missing' : 'partial'}
+      label={badge.label}
+    />
+  );
+}
 import {
   Award,
   Search,
@@ -37,7 +60,8 @@ const CATEGORIES = [
   'Data and Analytics',
 ];
 
-export function SpruceCredentialEnginePage() {
+export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date } = {}) {
+  const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedKind, setSelectedKind] = useState<'all' | 'certification' | 'event' | 'open_source'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -66,10 +90,10 @@ export function SpruceCredentialEnginePage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Tools', href: '/tools' },
-          { label: 'Credential Engine' },
+          { label: 'Credentials & Opportunities' },
         ]}
-        title="Verifiable Credential & Evidence Engine"
-        subtitle="Calibrated certifications, hackathons, and open-source programs evaluated against enterprise shortlist rubrics."
+        title="Credentials & Opportunities"
+        subtitle="Certifications, contests and open-source programs, with fees and dates as last checked"
       />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
@@ -122,10 +146,10 @@ export function SpruceCredentialEnginePage() {
         {/* Credential Cards Grid per Appendix 5.5 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredOpportunities.map((opp) => {
-            const isVerified = opp.verificationStatus === 'verified' || opp.verificationStatus === 'checked-manually';
             const issuer = opp.organizer || opp.issuer || 'Enterprise';
-            const costLabel = opp.cost || (opp.costInr ? `₹${opp.costInr.toLocaleString()}` : 'Free / Subsidized');
-            const signalLabel = opp.resumeValue ? opp.resumeValue.toUpperCase() : 'HIGH';
+            const costLabel = feeLabel(opp);
+            const signalLabel = opp.resumeValue ? opp.resumeValue.toUpperCase() : 'Not rated';
+            const scheduleText = getVerifiedTimeline(opp, today).currentStatusText;
 
             return (
               <Card
@@ -150,10 +174,7 @@ export function SpruceCredentialEnginePage() {
                       </div>
                     </div>
 
-                    <StatusChip
-                      status={isVerified ? 'matched' : 'partial'}
-                      label={isVerified ? 'Verified' : 'Needs Check'}
-                    />
+                    <TrustChip opp={opp} />
                   </div>
 
                   {/* Title */}
@@ -173,7 +194,7 @@ export function SpruceCredentialEnginePage() {
                         value={opp.level || 'Standard'}
                       />
                       <SpecCell
-                        label="Signal"
+                        label="Signal (editorial)"
                         value={signalLabel}
                       />
                     </SpecGrid>
@@ -194,8 +215,8 @@ export function SpruceCredentialEnginePage() {
 
                 {/* Bottom Action */}
                 <div className="pt-3 border-t border-sp-hairline flex items-center justify-between">
-                  <span className="sp-micro text-sp-muted">
-                    {opp.feeWaiverNote ? 'Fee waiver note available' : 'Official Curriculum'}
+                  <span className="sp-micro text-sp-muted line-clamp-2 pr-2">
+                    {opp.feeWaiverNote ? 'Fee waiver note available' : scheduleText}
                   </span>
                   <Button
                     variant="outline"
@@ -228,15 +249,28 @@ export function SpruceCredentialEnginePage() {
               <span className="sp-caption text-sp-muted">•</span>
               <span className="sp-caption text-sp-muted">{activeOpportunity.category?.[0] || 'Program'}</span>
               <span className="sp-caption text-sp-muted">•</span>
-              <StatusChip
-                status={activeOpportunity.verificationStatus === 'verified' ? 'matched' : 'partial'}
-                label={activeOpportunity.verificationStatus}
-              />
+              <TrustChip opp={activeOpportunity} />
             </div>
 
             <div className="space-y-2">
-              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Shortlist Signal &amp; Value</h4>
-              <p className="sp-body text-sp-body leading-relaxed">{activeOpportunity.eligibilityNotes || activeOpportunity.prerequisites || 'Direct evidence credential with verifiable recruiter shortlist weighting.'}</p>
+              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Eligibility</h4>
+              <p className="sp-body text-sp-body leading-relaxed">
+                {activeOpportunity.eligibilityNotes || activeOpportunity.eligibility || activeOpportunity.prerequisites || 'Eligibility not on file. Check the official page.'}
+              </p>
+            </div>
+
+            <SpecGrid columns={3}>
+              <SpecCell label="Fee" value={feeLabel(activeOpportunity)} />
+              <SpecCell
+                label="Resume value (HireFlow editorial rating)"
+                value={activeOpportunity.resumeValue ? activeOpportunity.resumeValue.toUpperCase() : 'Not rated'}
+              />
+              <SpecCell label="Last checked" value={activeOpportunity.lastVerified || 'Not recorded'} />
+            </SpecGrid>
+
+            <div className="space-y-2">
+              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Dates</h4>
+              <p className="sp-body text-sp-body leading-relaxed">{getVerifiedTimeline(activeOpportunity, today).currentStatusText}</p>
             </div>
 
             <div className="space-y-2">
@@ -254,7 +288,7 @@ export function SpruceCredentialEnginePage() {
             </div>
 
             <div className="p-4 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-1.5">
-              <span className="sp-caption text-sp-body font-bold">Preparation &amp; Fee Details</span>
+              <span className="sp-caption text-sp-body font-bold">Official Page</span>
               <p className="sp-body-sm text-sp-muted leading-relaxed">
                 {activeOpportunity.officialUrl ? (
                   <a
@@ -267,7 +301,7 @@ export function SpruceCredentialEnginePage() {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 ) : (
-                  <span>Verified against official enterprise testing specifications.</span>
+                  <span>No official link on file.</span>
                 )}
               </p>
             </div>

@@ -1,16 +1,18 @@
 // ============================================================
-// Credential & Opportunity Engine — Verified Timeline & Provenance Engine
-// Provides structured, audited annual cycles, student year placing,
+// Credential & Opportunity Engine — Timeline & Provenance Engine
+// Provides structured annual cycles, student year placing,
 // milestone phase roadmaps, and official source citations for all opportunities
 // ============================================================
 
 import { OpportunityRecord, OpportunityWindow } from '../types';
+import { isVerified } from './trustBadge';
 
 export interface TimelinePhase {
   phaseNumber: number;
   label: string;
   timeframe: string;
-  status: 'open' | 'open_now' | 'closing_soon' | 'upcoming' | 'rolling' | 'completed';
+  /** 'typical' = month-name timeframe only; makes no open/closed claim. */
+  status: 'open' | 'open_now' | 'closing_soon' | 'upcoming' | 'rolling' | 'completed' | 'typical';
   description: string;
   officialAction: string;
 }
@@ -32,6 +34,7 @@ export interface VerifiedTimelineDetails {
   academicYearFit: string;
   targetStudentYears: ('1st Year' | '2nd Year' | '3rd Year' | '4th Year' | 'Postgrad')[];
   frequency: string;
+  /** Derived from dated windows vs today; "Schedule not confirmed" when nothing is dated. */
   currentStatusText: string;
   activePhaseIndex: number;
   phases: TimelinePhase[];
@@ -42,8 +45,11 @@ export interface VerifiedTimelineDetails {
     months: string;
     urgency: 'high' | 'medium' | 'normal';
   };
-  recurrenceNote: string;
-  verifiedAuditDate: string;
+  recurrenceNote: string | null;
+  /** Record's lastVerified date; null when it has never been checked. */
+  verifiedAuditDate: string | null;
+  /** Record windows with status computed against `today`. */
+  computedWindows: ComputedWindow[];
 }
 
 // Curated verified database for Flagship competitions, hackathons, and fellowships
@@ -706,47 +712,58 @@ const CURATED_TIMELINES: Record<string, Partial<VerifiedTimelineDetails>> = {
 };
 
 /**
- * Derives comprehensive, audited timeline details for any opportunity record.
- * Handles Certifications, Hackathons, Open-Source Fellowships, and Roadmaps.
+ * Derives timeline details for any opportunity record.
+ * Window/phase status is computed from dated opens/closes against `today`
+ * (injected; defaults to the current date). Month-name-only windows are shown
+ * as "Typically {months}" and never claim to be open or closed.
  */
-export function getVerifiedTimeline(opp: OpportunityRecord): VerifiedTimelineDetails {
+export function getVerifiedTimeline(opp: OpportunityRecord, today: Date | string = new Date()): VerifiedTimelineDetails {
+  const todayIso = toIsoDay(today);
+  const computedWindows = computeOpportunityWindows(opp, todayIso);
+  const verifiedAuditDate = opp.lastVerified ?? null;
+  const hasDatedWindows = computedWindows.some((w) => w.dated);
+
   // 1. Check curated flagship override
   const curated = CURATED_TIMELINES[opp.id];
   if (curated && curated.phases && curated.phases.length > 0) {
+    const calendarBadge = curated.calendarBadge || {
+      season: 'Autumn / Odd Sem' as const,
+      months: opp.typicalWindow || 'Academic Cycle',
+      urgency: 'normal' as const,
+    };
     return {
       annualCycle: curated.annualCycle || 'Annual Academic Cycle',
       seasonLabel: curated.seasonLabel || 'Seasonal Placement Cycle',
       academicYearFit: curated.academicYearFit || 'All Engineering Batches (2nd–4th Year)',
       targetStudentYears: curated.targetStudentYears || ['2nd Year', '3rd Year', '4th Year'],
       frequency: curated.frequency || 'Annual Competitive Event',
-      currentStatusText: curated.currentStatusText || '2026 Calendar Verified',
+      currentStatusText: deriveCurrentStatusText(opp, computedWindows, calendarBadge.months),
       activePhaseIndex: curated.activePhaseIndex ?? 0,
-      phases: curated.phases,
+      // Curated phases carry month-name timeframes only: no open/closed claim.
+      phases: curated.phases.map(neutralizeUndatedPhase),
       preparationLeadTime: curated.preparationLeadTime || '4 to 6 weeks',
       sources: (curated.sources || generateDefaultSources(opp)).map((s) => ({
         ...s,
         name: s.name || s.authority || s.title,
+        verifiedStatus: sourceStatusLabel(opp),
       })),
-      calendarBadge: curated.calendarBadge || {
-        season: 'Autumn / Odd Sem',
-        months: opp.typicalWindow || 'Academic Cycle',
-        urgency: 'high',
-      },
-      recurrenceNote: curated.recurrenceNote || 'Official recurring schedule verified against publisher portals.',
-      verifiedAuditDate: opp.lastVerifiedAt || 'October 2026',
+      calendarBadge,
+      recurrenceNote: curated.recurrenceNote ?? null,
+      verifiedAuditDate,
+      computedWindows,
     };
   }
 
-  // 2. Standardized handling for Certifications (Continuous 24/7 On-Demand via Pearson VUE / Webassessor)
-  if (opp.kind === 'certification') {
+  // 2. On-demand certifications: only when the listing is rolling AND has no dated windows.
+  if (opp.kind === 'certification' && opp.recurrence === 'rolling' && !hasDatedWindows) {
     const isFoundational = opp.level === 'foundation';
     const isProfessional = opp.level === 'professional' || opp.level === 'specialty';
 
     const academicFit = isFoundational
-      ? 'Ideal for 1st & 2nd Year Students (Zero prerequisites, verified cloud & dev fundamentals)'
+      ? 'Suits 1st & 2nd Year Students (foundational level)'
       : isProfessional
-      ? 'Target: 3rd & 4th Year Students (Advanced architecture, systems & enterprise specialization)'
-      : 'Target: 2nd, 3rd & 4th Year Students (Core industry-standard associate credential)';
+      ? 'Target: 3rd & 4th Year Students (professional / specialty level)'
+      : 'Target: 2nd, 3rd & 4th Year Students (associate level)';
 
     const studentYears: ('1st Year' | '2nd Year' | '3rd Year' | '4th Year' | 'Postgrad')[] = isFoundational
       ? ['1st Year', '2nd Year', '3rd Year']
@@ -755,85 +772,78 @@ export function getVerifiedTimeline(opp: OpportunityRecord): VerifiedTimelineDet
       : ['2nd Year', '3rd Year', '4th Year'];
 
     const prepWeeks = opp.estimatedPreparationTime || '4 to 8 weeks';
+    const host = safeHostname(opp.officialUrl);
 
     const phases: TimelinePhase[] = [
       {
         phaseNumber: 1,
-        label: 'Official Blueprint Study & Hands-On Practice Labs',
+        label: 'Official Blueprint Study & Hands-On Practice',
         timeframe: 'Weeks 1–3',
-        status: 'open',
-        description: `Review the official ${opp.issuer || opp.organizer} exam blueprint, practice hands-on sandbox exercises, and review architecture reference documentation.`,
-        officialAction: `Access official free training modules and documentation at ${new URL(opp.officialUrl).hostname}`,
+        status: 'typical',
+        description: `Review the official ${opp.issuer || opp.organizer} exam outline and practise with the official learning material.`,
+        officialAction: host ? `Check training modules and documentation at ${host}` : 'Check the official exam page for training material',
       },
       {
         phaseNumber: 2,
-        label: 'Student Fee Waiver & Academic Discount Claim',
+        label: 'Check Student Discounts or Vouchers',
         timeframe: 'Week 4',
-        status: 'open_now',
-        description: opp.studentAid?.summary || opp.studentDiscountNote || 'Verify eligibility for academic voucher, student discount (up to 50% off), or university bulk exam vouchers.',
-        officialAction: 'Verify student status using college (.edu / college ID) email or request departmental voucher',
+        status: 'typical',
+        description: opp.studentAid?.summary || opp.studentDiscountNote || 'Check whether an academic voucher or student discount is currently offered; availability varies.',
+        officialAction: 'Confirm eligibility on the official site or with your department',
       },
       {
         phaseNumber: 3,
-        label: 'Proctored Exam Slot Booking (Online or Test Center)',
-        timeframe: 'Week 5 (Any day / 24/7)',
-        status: 'upcoming',
-        description: 'Schedule an online proctored exam with Pearson VUE / Kryterion / Webassessor or select an authorized physical testing center.',
-        officialAction: 'Select convenient date and time slot with instant appointment confirmation',
+        label: 'Book a Proctored Exam Slot',
+        timeframe: 'When ready (slot availability varies)',
+        status: 'typical',
+        description: 'Schedule the exam through the delivery provider named on the official exam page (online proctored or test centre, where offered).',
+        officialAction: 'Pick a date and time on the provider booking page',
       },
       {
         phaseNumber: 4,
-        label: 'Live Proctored Examination & Score Report',
-        timeframe: 'Exam Day (90–140 minutes)',
-        status: 'upcoming',
-        description: 'Complete the proctored multiple-choice and scenario-based exam questions under secure webcam proctoring.',
-        officialAction: 'Complete exam and review immediate provisional pass/fail score screen',
+        label: 'Exam & Score Report',
+        timeframe: 'Exam day',
+        status: 'typical',
+        description: 'Sit the exam under the provider’s proctoring rules.',
+        officialAction: 'Review the score report issued by the provider',
       },
       {
         phaseNumber: 5,
-        label: 'Verifiable Digital Badge & Certificate Issuance',
-        timeframe: 'Within 24–48 Hours',
-        status: 'rolling',
-        description: 'Official digital credential dispatched to your email and registered on Credly / Accredible with tamper-proof public verification link.',
-        officialAction: 'Embed verified badge URL into resume header and LinkedIn certification section',
+        label: 'Digital Badge / Certificate',
+        timeframe: 'After passing (timing set by the issuer)',
+        status: 'typical',
+        description: 'The issuer sends the credential and, where offered, a public verification link.',
+        officialAction: 'Add the verification link to your resume and LinkedIn',
       },
     ];
 
     return {
-      annualCycle: 'Year-Round Proctored 24/7 (On-Demand 365 Days a Year)',
-      seasonLabel: 'Continuous On-Demand (Any Month / Any Semester)',
+      annualCycle: 'On-demand / rolling (per listing)',
+      seasonLabel: 'Rolling (any month, per listing)',
       academicYearFit: academicFit,
       targetStudentYears: studentYears,
-      frequency: 'Continuous On-Demand Proctored Exam (No fixed seasonal deadlines)',
-      currentStatusText: 'Slots Open Daily · 24/7 Online Proctoring Active',
-      activePhaseIndex: 1,
+      frequency: 'Rolling exam availability (per listing)',
+      currentStatusText: deriveCurrentStatusText(opp, computedWindows, 'Rolling'),
+      activePhaseIndex: 0,
       phases,
       preparationLeadTime: prepWeeks,
       sources: generateDefaultSources(opp),
       calendarBadge: {
         season: 'Year-Round',
-        months: 'Available 365 Days',
+        months: 'Rolling (per listing)',
         urgency: 'normal',
       },
-      recurrenceNote: 'Exams can be scheduled 24/7 on-demand with instant certificate verification upon passing.',
-      verifiedAuditDate: opp.lastVerifiedAt || 'October 2026',
+      recurrenceNote: 'Listed as on-demand. Confirm slot availability and delivery options on the official site.',
+      verifiedAuditDate,
+      computedWindows,
     };
   }
 
-  // 3. Dynamic synthesis for Events & Open Source
+  // 3. Dynamic synthesis for Events, Open Source and dated certifications
   const rawWindow = opp.typicalWindow || '';
-  const isOddSem =
-    rawWindow.toLowerCase().includes('august') ||
-    rawWindow.toLowerCase().includes('september') ||
-    rawWindow.toLowerCase().includes('october') ||
-    rawWindow.toLowerCase().includes('november') ||
-    rawWindow.toLowerCase().includes('july');
-
-  const isEvenSem =
-    rawWindow.toLowerCase().includes('january') ||
-    rawWindow.toLowerCase().includes('february') ||
-    rawWindow.toLowerCase().includes('march') ||
-    rawWindow.toLowerCase().includes('april');
+  const lw = rawWindow.toLowerCase();
+  const isOddSem = ['august', 'september', 'october', 'november', 'july'].some((m) => lw.includes(m));
+  const isEvenSem = ['january', 'february', 'march', 'april'].some((m) => lw.includes(m));
 
   const seasonLabel = isOddSem
     ? 'Odd Semester (Autumn: July – December)'
@@ -847,70 +857,317 @@ export function getVerifiedTimeline(opp: OpportunityRecord): VerifiedTimelineDet
     ? 'Winter / Spring Sem'
     : 'Year-Round';
 
-  // Build phases from existing opp.windows if present
+  const host = safeHostname(opp.officialUrl);
   let phases: TimelinePhase[] = [];
-  if (opp.windows && opp.windows.length > 0) {
-    phases = opp.windows.map((w, idx) => ({
+  if (computedWindows.length > 0) {
+    phases = computedWindows.map((w, idx) => ({
       phaseNumber: idx + 1,
       label: w.label,
-      timeframe: w.date || w.label,
-      status: (w.status === 'open_now' ? 'open_now' : w.status === 'open' ? 'open' : 'upcoming') as any,
-      description: `${w.label} period. Follow official circular notifications on ${new URL(opp.officialUrl).hostname}.`,
-      officialAction: `Visit ${new URL(opp.officialUrl).hostname} for real-time submission guidelines`,
+      timeframe: w.dateText,
+      status: phaseStatusFromWindow(w.status),
+      description: `${w.label}. ${w.statusText}.`,
+      officialAction: host ? `Confirm current dates on ${host}` : 'Confirm current dates on the official site',
     }));
   } else {
     phases = [
       {
         phaseNumber: 1,
-        label: 'Official Registration & Announcement Window',
-        timeframe: rawWindow || 'Seasonal Window',
-        status: 'open',
-        description: `Official notifications and team registration open on ${opp.organizer} portal.`,
-        officialAction: `Register profile on ${opp.officialUrl}`,
+        label: 'Registration & Announcement Window',
+        timeframe: rawWindow ? `Typically ${rawWindow.replace('Typical window: ', '')}` : 'Schedule not confirmed',
+        status: 'typical',
+        description: `Notifications and registration are published on the ${opp.organizer} portal.`,
+        officialAction: `Check ${opp.officialUrl}`,
       },
       {
         phaseNumber: 2,
-        label: 'Evaluation Rounds & Technical Submissions',
-        timeframe: 'Subsequent 3–4 Weeks',
-        status: 'open_now',
-        description: 'Technical evaluation, prototype submission, or competitive screening rounds.',
-        officialAction: 'Submit project code and design documentation',
+        label: 'Evaluation Rounds & Submissions',
+        timeframe: 'After registration (dates not on file)',
+        status: 'typical',
+        description: 'Technical evaluation, prototype submission, or screening rounds.',
+        officialAction: 'Follow the official round schedule',
       },
       {
         phaseNumber: 3,
-        label: 'Final Rounds, Results & Placement Fast-Tracks',
-        timeframe: 'Grand Finale Period',
-        status: 'upcoming',
-        description: 'Final judging, awards, cash prizes, and recruitment interview opportunities.',
-        officialAction: 'Present live defense and receive official certificate of merit',
+        label: 'Final Rounds & Results',
+        timeframe: 'Dates not on file',
+        status: 'typical',
+        description: 'Final judging, awards and any recruitment follow-ups announced by the organiser.',
+        officialAction: 'Check the official results page',
       },
     ];
   }
 
+  const months = rawWindow.replace('Typical window: ', '') || 'Seasonal';
+  const frequency =
+    opp.recurrence === 'one-time'
+      ? 'One-time listing'
+      : opp.recurrence === 'rolling'
+      ? 'Multiple sessions per year (per listing)'
+      : 'Annual (per listing)';
+
   return {
-    annualCycle: `${seasonLabel} Annually`,
+    annualCycle: opp.recurrence === 'annual' ? `${seasonLabel} Annually` : seasonLabel,
     seasonLabel,
     academicYearFit: '2nd, 3rd & 4th Year B.Tech / BE Students',
     targetStudentYears: ['2nd Year', '3rd Year', '4th Year'],
-    frequency: 'Annual Recurring Academic Competition',
-    currentStatusText: '2026 Season Verified · Official Portal Portal Schedule',
+    frequency,
+    currentStatusText: deriveCurrentStatusText(opp, computedWindows, months),
     activePhaseIndex: 0,
     phases,
     preparationLeadTime: opp.estimatedPreparationTime || '4 to 6 weeks',
     sources: generateDefaultSources(opp),
     calendarBadge: {
       season: calendarSeason,
-      months: rawWindow.replace('Typical window: ', '') || 'Seasonal',
-      urgency: 'high',
+      months,
+      urgency: computedWindows.some((w) => w.status === 'open_now' || w.status === 'closing_soon') ? 'high' : 'normal',
     },
-    recurrenceNote: 'Recurring annual event verified against official portal schedule.',
-    verifiedAuditDate: opp.lastVerifiedAt || 'October 2026',
+    recurrenceNote: null,
+    verifiedAuditDate,
+    computedWindows,
   };
+}
+
+// ── Window status computation (CE-03) ──
+
+export type ComputedWindowStatus =
+  | 'open_now'
+  | 'closing_soon'
+  | 'upcoming'
+  | 'closed'
+  | 'past'
+  | 'typical'
+  | 'rolling';
+
+export interface ComputedWindow {
+  label: string;
+  /** ISO day (YYYY-MM-DD) the window opens, when known. */
+  opens: string | null;
+  /** ISO day (YYYY-MM-DD) the window closes / the dated event ends, when known. */
+  closes: string | null;
+  /** True when the window carries at least one machine-readable date. */
+  dated: boolean;
+  status: ComputedWindowStatus;
+  /** Human label for the status, e.g. "Open now · closes 2026-12-20", "Typically March – April". */
+  statusText: string;
+  /** Human label for the date/timeframe. */
+  dateText: string;
+  /** Status as stored on the record (static, for reference only). */
+  recordedStatus: OpportunityWindow['status'];
+}
+
+/** Days before `closes` during which an open window is shown as closing soon. */
+export const CLOSING_SOON_DAYS = 14;
+
+const ROLLING_TEXT = /\b(rolling|year[- ]round|anytime|any time|self[- ]paced|on[- ]demand|immediate|continuous|always open|every (week|month))\b/i;
+
+/** Normalises a Date or date string to an ISO day string (YYYY-MM-DD, UTC). */
+export function toIsoDay(d: Date | string): string {
+  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const date = typeof d === 'string' ? new Date(d) : d;
+  return date.toISOString().slice(0, 10);
+}
+
+function lastDayOfMonth(ym: string): string {
+  const [y, m] = ym.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${ym}-${String(last).padStart(2, '0')}`;
+}
+
+/** Parses YYYY-MM-DD or YYYY-MM into a [start, end] ISO-day range; null for free text. */
+function parseIsoRange(v: string | null | undefined): [string, string] | null {
+  if (!v) return null;
+  const s = v.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return [s, s];
+  if (/^\d{4}-\d{2}$/.test(s)) return [`${s}-01`, lastDayOfMonth(s)];
+  return null;
+}
+
+function daysBetween(fromIso: string, toIso: string): number {
+  return Math.round((Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000);
+}
+
+/**
+ * Computes a window's status from its dates vs `today`. Never trusts the
+ * stored `status` for open/closed claims:
+ * - opens + closes  -> open_now / closing_soon / upcoming / closed
+ * - single date     -> upcoming (today or later) / past|closed (before today)
+ * - month names / free text -> "typical" (no open/closed claim) or "rolling"
+ */
+export function computeWindowStatus(w: OpportunityWindow, today: Date | string = new Date()): ComputedWindow {
+  const t = toIsoDay(today);
+  const openRange = parseIsoRange(w.opens ?? null);
+  const closeRange = parseIsoRange(w.closes ?? null);
+  const dateRange = parseIsoRange(w.date ?? null);
+  const recordedStatus = w.status;
+  const base = { label: w.label, recordedStatus };
+
+  if (openRange || closeRange) {
+    const opens = openRange ? openRange[0] : null;
+    const closes = closeRange ? closeRange[1] : null;
+    const dateText = [opens ? `Opens ${opens}` : null, closes ? `Closes ${closes}` : null].filter(Boolean).join(' · ');
+    if (closes && closes < t) {
+      return { ...base, opens, closes, dated: true, status: 'closed', statusText: `Closed ${closes}`, dateText };
+    }
+    if (opens && opens > t) {
+      return { ...base, opens, closes, dated: true, status: 'upcoming', statusText: `Opens ${opens}`, dateText };
+    }
+    if (opens && closes) {
+      const soon = daysBetween(t, closes) <= CLOSING_SOON_DAYS;
+      return {
+        ...base,
+        opens,
+        closes,
+        dated: true,
+        status: soon ? 'closing_soon' : 'open_now',
+        statusText: `${soon ? 'Closing soon' : 'Open now'} · closes ${closes}`,
+        dateText,
+      };
+    }
+    // Only one bound known and it does not rule the window out: no open claim.
+    return {
+      ...base,
+      opens,
+      closes,
+      dated: true,
+      status: closes ? 'upcoming' : 'past',
+      statusText: closes ? `Deadline ${closes} · check official site` : `Opened ${opens} · check official site`,
+      dateText,
+    };
+  }
+
+  if (dateRange) {
+    const [start, end] = dateRange;
+    const dateText = w.date as string;
+    if (end < t) {
+      const wasDeadline = recordedStatus === 'closed' || recordedStatus === 'closing_soon';
+      return {
+        ...base,
+        opens: null,
+        closes: end,
+        dated: true,
+        status: wasDeadline ? 'closed' : 'past',
+        statusText: `${wasDeadline ? 'Closed' : 'Past'} (${dateText})`,
+        dateText,
+      };
+    }
+    const isDeadline = recordedStatus === 'closing_soon' || recordedStatus === 'closed';
+    if (isDeadline && daysBetween(t, end) <= CLOSING_SOON_DAYS) {
+      return { ...base, opens: null, closes: end, dated: true, status: 'closing_soon', statusText: `Deadline ${dateText}`, dateText };
+    }
+    return {
+      ...base,
+      opens: start > t ? start : null,
+      closes: end,
+      dated: true,
+      status: 'upcoming',
+      statusText: start <= t ? `This month (${dateText})` : `Scheduled ${dateText}`,
+      dateText,
+    };
+  }
+
+  const text = (w.date || '').trim();
+  if (ROLLING_TEXT.test(text) || ROLLING_TEXT.test(w.label)) {
+    return {
+      ...base,
+      opens: null,
+      closes: null,
+      dated: false,
+      status: 'rolling',
+      statusText: 'Rolling (per listing) · confirm on official site',
+      dateText: text || 'Rolling',
+    };
+  }
+  return {
+    ...base,
+    opens: null,
+    closes: null,
+    dated: false,
+    status: 'typical',
+    statusText: text ? `Typically ${text}` : 'Schedule not confirmed',
+    dateText: text ? `Typically ${text}` : 'Schedule not confirmed',
+  };
+}
+
+export function computeOpportunityWindows(
+  opp: Pick<OpportunityRecord, 'windows'>,
+  today: Date | string = new Date()
+): ComputedWindow[] {
+  return (opp.windows || []).map((w) => computeWindowStatus(w, today));
+}
+
+/** True only when a dated window contains `today`. */
+export function isOpportunityOpenNow(opp: Pick<OpportunityRecord, 'windows'>, today: Date | string = new Date()): boolean {
+  return computeOpportunityWindows(opp, today).some((w) => w.status === 'open_now' || w.status === 'closing_soon');
+}
+
+function deriveCurrentStatusText(
+  opp: OpportunityRecord,
+  windows: ComputedWindow[],
+  typicalMonths: string | undefined
+): string {
+  const open = windows.find((w) => w.status === 'open_now' || w.status === 'closing_soon');
+  if (open) return open.statusText;
+  const next = windows
+    .filter((w) => w.status === 'upcoming' && w.closes)
+    .sort((a, b) => (a.closes as string).localeCompare(b.closes as string))[0];
+  if (next) return `${next.label}: ${next.statusText}`;
+  if (opp.recurrence === 'rolling' && !windows.some((w) => w.dated)) {
+    return 'Rolling (per listing) · confirm on official site';
+  }
+  const typical = windows.find((w) => w.status === 'typical');
+  if (typical && typical.dateText !== 'Schedule not confirmed') return `${typical.dateText} · schedule not confirmed`;
+  if (typicalMonths && !/^(seasonal|academic cycle)$/i.test(typicalMonths)) {
+    return `Typically ${typicalMonths} · schedule not confirmed`;
+  }
+  return 'Schedule not confirmed';
+}
+
+function phaseStatusFromWindow(s: ComputedWindowStatus): TimelinePhase['status'] {
+  switch (s) {
+    case 'open_now':
+      return 'open_now';
+    case 'closing_soon':
+      return 'closing_soon';
+    case 'upcoming':
+      return 'upcoming';
+    case 'closed':
+    case 'past':
+      return 'completed';
+    case 'rolling':
+      return 'rolling';
+    case 'typical':
+    default:
+      return 'typical';
+  }
+}
+
+/** Curated phases only carry month-name timeframes, so they may not claim open/closing state. */
+function neutralizeUndatedPhase(p: TimelinePhase): TimelinePhase {
+  if (p.status === 'open' || p.status === 'open_now' || p.status === 'closing_soon' || p.status === 'upcoming') {
+    return { ...p, status: 'typical' };
+  }
+  return p;
+}
+
+function safeHostname(url: string | undefined): string {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
+  }
+}
+
+function sourceStatusLabel(opp: OpportunityRecord): string {
+  return isVerified(opp) ? 'Checked source' : 'Listed source · needs recheck';
 }
 
 function generateDefaultSources(opp: OpportunityRecord): OfficialProvenanceSource[] {
   const sources: OfficialProvenanceSource[] = [];
   const primaryName = opp.organizer || opp.issuer || 'Official Authority';
+  const host = safeHostname(opp.officialUrl);
+  const statusLabel = sourceStatusLabel(opp);
+  const retrieved = opp.lastVerified || 'Not recorded';
 
   // Official portal
   sources.push({
@@ -919,22 +1176,22 @@ function generateDefaultSources(opp: OpportunityRecord): OfficialProvenanceSourc
     name: primaryName,
     url: opp.directPortalUrl || opp.officialUrl,
     type: opp.kind === 'certification' ? 'exam_blueprint' : 'official_portal',
-    retrieved: opp.lastVerifiedAt || '2026-10-15',
-    basis: `Direct verification against ${new URL(opp.officialUrl).hostname} documentation and 2026 guidelines`,
-    verifiedStatus: 'Verified Official Portal',
+    retrieved,
+    basis: host ? `Official page on ${host}` : 'Official page',
+    verifiedStatus: statusLabel,
   });
 
   // Syllabus / Documentation if distinct
   if (opp.syllabusUrl && opp.syllabusUrl !== opp.officialUrl) {
     sources.push({
       title: `${opp.name} Curriculum & Syllabus Guide`,
-      authority: `${primaryName} Curriculum Board`,
-      name: `${primaryName} Curriculum Board`,
+      authority: `${primaryName}`,
+      name: `${primaryName}`,
       url: opp.syllabusUrl,
       type: 'official_portal',
-      retrieved: opp.lastVerifiedAt || '2026-10-15',
-      basis: 'Official syllabus learning paths and challenge problem rubrics',
-      verifiedStatus: 'Verified Official Documentation',
+      retrieved,
+      basis: 'Official syllabus / learning path',
+      verifiedStatus: statusLabel,
     });
   }
 
@@ -948,13 +1205,30 @@ function generateDefaultSources(opp: OpportunityRecord): OfficialProvenanceSourc
           name: opp.organizer,
           url: s.url,
           type: s.type === 'official' ? 'official_portal' : 'program_archive',
-          retrieved: s.retrieved || '2026-10-15',
+          retrieved: s.retrieved || retrieved,
           basis: `Supports: ${s.supports.join(', ')}`,
-          verifiedStatus: 'Audited External Citation',
+          verifiedStatus: s.type === 'official' ? statusLabel : 'Secondary source',
         });
       }
     }
   }
 
   return sources;
+}
+
+/**
+ * Flag check that never trusts static time-sensitive flags: 'open_now' and
+ * 'deadline_soon' are recomputed from dated windows vs `today`; other flags
+ * are read from the record.
+ */
+export function hasEffectiveFlag(
+  opp: Pick<OpportunityRecord, 'windows' | 'flags'>,
+  flag: string,
+  today: Date | string = new Date()
+): boolean {
+  if (flag === 'open_now') return isOpportunityOpenNow(opp, today);
+  if (flag === 'deadline_soon') {
+    return computeOpportunityWindows(opp, today).some((w) => w.status === 'closing_soon');
+  }
+  return (opp.flags || []).includes(flag as NonNullable<OpportunityRecord['flags']>[number]);
 }

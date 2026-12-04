@@ -42,7 +42,7 @@ import {
 import { CredentialsStorage } from '../storage';
 import { useTalentLensStore } from '../../../../pages/demo/useTalentLensStore';
 import { useProfile } from '../../profile/ProfileContext';
-import { getCandidateTierStatus } from '../../integration/trajectory';
+import { resolveCandidateTierStatus } from '../../integration/trajectory';
 import { getVerifiedTimeline } from '../engine/timelineEngine';
 import { ModalTab } from './OpportunityDetailModal';
 
@@ -83,7 +83,7 @@ export function OpportunityPlanTab({
   }, [selectedRoleOverride, selectedRoleTitle, profile]);
 
   const tierStatus = useMemo(() => {
-    return getCandidateTierStatus(profile);
+    return resolveCandidateTierStatus(profile);
   }, [profile]);
 
   // Generate 30-, 60-, and 90-day plan
@@ -94,7 +94,7 @@ export function OpportunityPlanTab({
           .filter((b) => b.analysis.status === 'absent' || b.analysis.status === 'working')
           .map((b) => b.competency)
       : [];
-    const tierGaps = tierStatus.tierGaps || [];
+    const tierGaps = tierStatus?.tierGaps ?? [];
     const existingCertCount = (profile?.skills || []).filter((s) =>
       s.category?.toLowerCase().includes('cert')
     ).length;
@@ -460,9 +460,9 @@ export function OpportunityPlanTab({
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
                           <span>Target: <strong>{timeline.academicYearFit}</strong></span>
-                          <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3" />
-                            Audited {timeline.verifiedAuditDate}
+                          <span className="text-text-secondary font-bold flex items-center gap-1">
+                            <Calendar className="w-3 h-3" aria-hidden="true" />
+                            {timeline.verifiedAuditDate ? `Last checked ${timeline.verifiedAuditDate}` : 'Not yet checked'}
                           </span>
                         </div>
                       </div>
@@ -591,9 +591,9 @@ export function OpportunityPlanTab({
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
                           <span>Target: <strong>{timeline.academicYearFit}</strong></span>
-                          <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3" />
-                            Audited {timeline.verifiedAuditDate}
+                          <span className="text-text-secondary font-bold flex items-center gap-1">
+                            <Calendar className="w-3 h-3" aria-hidden="true" />
+                            {timeline.verifiedAuditDate ? `Last checked ${timeline.verifiedAuditDate}` : 'Not yet checked'}
                           </span>
                         </div>
                       </div>
@@ -722,9 +722,9 @@ export function OpportunityPlanTab({
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
                           <span>Target: <strong>{timeline.academicYearFit}</strong></span>
-                          <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3" />
-                            Audited {timeline.verifiedAuditDate}
+                          <span className="text-text-secondary font-bold flex items-center gap-1">
+                            <Calendar className="w-3 h-3" aria-hidden="true" />
+                            {timeline.verifiedAuditDate ? `Last checked ${timeline.verifiedAuditDate}` : 'Not yet checked'}
                           </span>
                         </div>
                       </div>

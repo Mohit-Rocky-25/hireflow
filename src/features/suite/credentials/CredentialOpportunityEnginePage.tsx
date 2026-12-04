@@ -26,7 +26,7 @@ import { OpportunityPlanTab } from './components/OpportunityPlanTab';
 import { OpportunityDetailModal, ModalTab } from './components/OpportunityDetailModal';
 import { Top30DirectoryModal } from './components/Top30DirectoryModal';
 import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE } from './types';
-import { CredentialsStorage } from './storage';
+import { CredentialsStorage, isDevicePersistenceAvailable } from './storage';
 import { ALL_OPPORTUNITIES } from './data/opportunitiesData';
 
 export type EngineTab = 'certifications' | 'events' | 'open_source' | 'opportunity_plan';
@@ -39,6 +39,7 @@ export function CredentialOpportunityEnginePage() {
   const [selectedOpportunity, setSelectedOpportunity] = useState<OpportunityRecord | null>(null);
   const [modalInitialTab, setModalInitialTab] = useState<ModalTab>('overview');
   const [isDirectoryOpen, setIsDirectoryOpen] = useState(false);
+  const [devicePersistence] = useState<boolean>(() => isDevicePersistenceAvailable());
   const [savedCount, setSavedCount] = useState<number>(() => {
     return CredentialsStorage.loadPlanItems().length;
   });
@@ -234,6 +235,11 @@ export function CredentialOpportunityEnginePage() {
               </span>
             </button>
           </div>
+          {savedCount > 0 && (
+            <p className="text-[11px] font-mono text-neutral-400 text-center sm:text-right pb-2" data-testid="plan-storage-caption">
+              {devicePersistence ? 'Saved on this device' : 'Saved for this session only (browser storage unavailable)'}
+            </p>
+          )}
         </div>
 
         {/* Tab Content Display */}

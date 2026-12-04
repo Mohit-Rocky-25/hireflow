@@ -31,19 +31,25 @@ import {
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
 import { CredentialsStorage } from '../storage';
-import { getVerifiedTimeline } from '../engine/timelineEngine';
+import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
+import { getEffectiveTrustBadge, isVerified, EFFECTIVE_TRUST_OPTIONS } from '../engine/trustBadge';
+import { TrustBadge } from './TrustBadge';
 import { ModalTab } from './OpportunityDetailModal';
 import { FreshnessBadge, OfficialSourceLink, DatesChangeNotice } from './FreshnessBadge';
 
 interface OpenSourceTabProps {
   onSelectOpportunity: (opportunity: OpportunityRecord, tab?: ModalTab) => void;
   onPlanUpdated?: () => void;
+  /** Injected for deterministic window status; defaults to the current date. */
+  today?: Date;
 }
 
 export function OpenSourceTab({
   onSelectOpportunity,
   onPlanUpdated,
+  today: todayProp,
 }: OpenSourceTabProps) {
+  const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('All');
   const [selectedTrust, setSelectedTrust] = useState<string>('All');
@@ -100,13 +106,12 @@ export function OpenSourceTab({
       }
 
       if (selectedTrust !== 'All') {
-        const trust = opp.trust || (opp.confidence === 'high' ? 'verified_official' : 'reported_single_source');
+        const trust = getEffectiveTrustBadge(opp).level;
         if (trust !== selectedTrust) return false;
       }
 
       if (selectedFlag !== 'All') {
-        const flags = opp.flags || [];
-        if (!flags.includes(selectedFlag as OpportunityFlag)) return false;
+        if (!hasEffectiveFlag(opp, selectedFlag, today)) return false;
       }
 
       if (selectedBranch !== 'All') {
@@ -115,7 +120,7 @@ export function OpenSourceTab({
       }
 
       // Hide unverified filter
-      if (hideUnverified && opp.verificationStatus === 'unverified') {
+      if (hideUnverified && !isVerified(opp)) {
         return false;
       }
 
@@ -131,6 +136,7 @@ export function OpenSourceTab({
     selectedFlag,
     selectedBranch,
     hideUnverified,
+    today,
   ]);
 
   const sortedOpps = useMemo(() => {
@@ -191,55 +197,26 @@ export function OpenSourceTab({
     }
   };
 
-  const renderTrustBadge = (opp: OpportunityRecord) => {
-    const trust = opp.trust || (opp.confidence === 'high' ? 'verified_official' : 'reported_single_source');
-    switch (trust) {
-      case 'verified_official':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-            <Check className="w-3.5 h-3.5" />
-            <span>Verified Official</span>
-          </span>
-        );
-      case 'verified_multi_source':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-teal-500/15 text-teal-600 dark:text-teal-400 border border-teal-500/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Multi-Source Verified</span>
-          </span>
-        );
-      case 'reported_single_source':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-            <span>ℹ Single-Source Reported</span>
-          </span>
-        );
-      case 'unverified_recurring':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-black rounded-lg bg-slate-500/15 text-slate-400 border border-slate-500/30">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Unverified Recurring</span>
-          </span>
-        );
-      default:
-        return null;
-    }
-  };
+  const renderTrustBadge = (opp: OpportunityRecord) => <TrustBadge opportunity={opp} />;
+
+  const openNowCount = useMemo(
+    () => osOpportunities.filter((o) => hasEffectiveFlag(o, 'open_now', today)).length,
+    [osOpportunities, today]
+  );
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Active Season Banner: Hacktoberfest 2026 LIVE NOW + GSoC 2027 Prep */}
+      {/* Season Banner: open-now count is computed from dated windows vs today */}
       <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-primary/10 border border-emerald-500/25 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>ACTIVE SEASON · OCT 2026</span>
-              </span>
-
-              <span className="px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/25 text-primary text-xs font-bold">
-                Hacktoberfest Open · GSoC 2027 Prep
+                <span>
+                  {openNowCount > 0
+                    ? `${openNowCount} with a dated window open today`
+                    : 'No dated application window open today'}
+                </span>
               </span>
             </div>
 
@@ -247,7 +224,7 @@ export function OpenSourceTab({
               Open-Source Fellowships & Mentorship Programs
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              Build checkable public evidence on enterprise repositories. Programs like <strong>Hacktoberfest</strong> are open right now, while <strong>Google Summer of Code (GSoC)</strong>, <strong>LFX Mentorship</strong>, <strong>C4GT India</strong>, and <strong>Outreachy</strong> offer paid mentorships ($750 to $7,000 USD / ₹1,00,000 INR).
+              Build checkable public evidence on enterprise repositories. Programs like <strong>Hacktoberfest</strong>, <strong>Google Summer of Code (GSoC)</strong>, <strong>LFX Mentorship</strong>, <strong>C4GT India</strong>, and <strong>Outreachy</strong> run on yearly cycles; several list paid stipends. Check each program's official site for current dates.
             </p>
           </div>
 
@@ -321,7 +298,7 @@ export function OpenSourceTab({
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Statuses</option>
-              <option value="open_now" className="bg-surface text-foreground font-semibold">Open Now (Active Cohort)</option>
+              <option value="open_now" className="bg-surface text-foreground font-semibold">Open now (dated window includes today)</option>
               <option value="start_now" className="bg-surface text-foreground font-semibold">Preparation Window Open</option>
               <option value="paid_stipend" className="bg-surface text-foreground font-semibold">Paid Stipend</option>
               <option value="hidden_gem" className="bg-surface text-foreground font-semibold">High Signal Opportunity</option>
@@ -357,10 +334,9 @@ export function OpenSourceTab({
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Trust Levels</option>
-              <option value="verified_official" className="bg-surface text-foreground font-semibold">Verified Official</option>
-              <option value="verified_multi_source" className="bg-surface text-foreground font-semibold">Multi-Source Verified</option>
-              <option value="reported_single_source" className="bg-surface text-foreground font-semibold">Single-Source Reported</option>
-              <option value="unverified_recurring" className="bg-surface text-foreground font-semibold">Unverified Recurring</option>
+              {EFFECTIVE_TRUST_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value} className="bg-surface text-foreground font-semibold">{o.label}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -500,13 +476,13 @@ export function OpenSourceTab({
           const isSaved = savedIds.has(opp.id);
           const portalUrl = opp.directPortalUrl || opp.officialUrl;
           const syllabusUrl = opp.syllabusUrl || portalUrl;
-          const isOpenNow = opp.flags?.includes('open_now') || opp.id.includes('hacktoberfest');
+          const isOpenNow = hasEffectiveFlag(opp, 'open_now', today);
           const isStartNow = opp.flags?.includes('start_now') || opp.id.includes('gsoc');
           const hasStipend =
             opp.flags?.includes('paid_stipend') ||
             Boolean(opp.stipendAmount) ||
             opp.stipendDisplay?.headline;
-          const timeline = getVerifiedTimeline(opp);
+          const timeline = getVerifiedTimeline(opp, today);
 
           return (
             <div
