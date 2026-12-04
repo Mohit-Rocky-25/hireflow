@@ -29,7 +29,7 @@ describe('Manual test kit regressions', () => {
     expect(ids).toContain('redis');
     expect(ids).not.toContain('caching_strategies');
     // the remainder of an exclusion line is not an unmapped requirement
-    expect(jd.unmappedRequirements?.some((u) => /platform team runs the clusters/i.test(u.text))).toBe(false);
+    expect((jd.unmappedRequirements ?? []).some((u) => /platform team runs the clusters/i.test(u.text))).toBe(false);
   });
 
   it('JD1 x Resume1: Till Date tenure and all musts evidenced', () => {
@@ -45,7 +45,7 @@ describe('Manual test kit regressions', () => {
     expect(py?.orAlternatives).toEqual(['r']);
     expect(jd.requiredSkills.map((r) => r.skillId)).not.toContain('r');
     expect(jd.requiredSkills.map((r) => r.skillId)).not.toContain('pandas_numpy');
-    expect(jd.unmappedRequirements?.some((u) => /years/i.test(u.text))).toBe(false);
+    expect((jd.unmappedRequirements ?? []).some((u) => /years/i.test(u.text))).toBe(false);
     expect(jd.excludedRequirements?.map((e) => e.skillId)).toEqual(
       expect.arrayContaining(['machine_learning', 'deep_learning'])
     );
@@ -76,8 +76,13 @@ describe('Manual test kit regressions', () => {
     for (const id of ['react', 'typescript', 'html', 'javascript']) {
       expect(skill(r, id)?.status, id).toBe('verified');
     }
-    // "No hands-on AWS work yet." is never evidence of AWS
-    expect(skill(r, 'aws')?.status).toBe('missing');
+    // "No hands-on AWS work yet." is never evidence of AWS. The posting accepts "AWS or Firebase hosting",
+    // and Firebase Hosting work satisfies that group: the evidence must be the Firebase bullet.
+    const aws = skill(r, 'aws');
+    expect(aws?.orAlternatives).toEqual(['firebase']);
+    const awsQuotes = (aws?.evidence || []).map((e) => e.quote || '').join(' | ');
+    expect(awsQuotes).not.toMatch(/No hands-on AWS/i);
+    expect(awsQuotes).toMatch(/Firebase/);
     expect(r.seniorityFit.fitExplanation).toMatch(/internship/i);
   });
 });

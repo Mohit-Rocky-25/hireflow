@@ -1,0 +1,28 @@
+Site Reliability Engineer II
+Company: Nimbusgrid Cloud Services (fictional)
+Location: Pune, India (On-site 3 days a week)
+Experience: 3-5 years
+
+About Nimbusgrid:
+We run managed Postgres and object storage for 1,200 SaaS customers across India. Our product teams write Go and TypeScript; analytics runs on ClickHouse.
+
+What you'll do:
+- Own reliability for the storage control plane: SLOs, error budgets, on-call and incident reviews.
+- Automate infrastructure with Terraform and keep our Kubernetes clusters healthy.
+- Improve observability using Prometheus and Grafana.
+
+Requirements:
+1. 3+ years in an SRE, DevOps or production operations role.
+2. Strong hands-on experience with Kubernetes in production.
+3. Infrastructure as code with Terraform.
+4. Experience with AWS or GCP.
+5. Scripting in Python or Bash.
+6. CI/CD pipelines (Jenkins/GitHub Actions).
+7. Monitoring and alerting with Prometheus and Grafana.
+8. Participated in on-call rotations and led blameless postmortems.
+
+Good to have:
+- Experience with Helm and Argo CD.
+- Linux kernel or networking troubleshooting (TCP/IP).
+
+Note: Azure experience is not needed. Go is nice but not required.

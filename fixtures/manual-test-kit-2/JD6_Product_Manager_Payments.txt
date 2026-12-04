@@ -1,0 +1,24 @@
+Product Manager — Merchant Payments
+Company: Rupeeflow (fictional)
+Location: Mumbai, India
+Experience: 4+ years (at least 2 years in product management)
+
+About Rupeeflow:
+Rupeeflow processes UPI and card payments for 80,000 small merchants. Our engineers build with Java, Kafka and React.
+
+The role:
+You will own the merchant onboarding and settlement experience end to end.
+
+What we're looking for:
+- 2+ years as a Product Manager or Associate Product Manager.
+- Strong product sense: writing PRDs, defining success metrics and prioritising a roadmap.
+- Comfortable with data: SQL and dashboards in Metabase or Looker.
+- Experience running A/B tests or staged rollouts.
+- Experience working with engineering and design teams using Jira.
+- Excellent written and verbal communication.
+
+Bonus:
+- Payments, fintech or lending domain experience.
+- An engineering background.
+
+An MBA is not mandatory.

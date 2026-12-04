@@ -1,0 +1,25 @@
+POOJA IYER
+Chennai, India | pooja.iyer@example.com | github.com/pooja-iyer-example
+
+EDUCATION
+B.E. Electronics and Communication Engineering, Sri Sairam Engineering College, 2022 – 2026, CGPA 8.2/10
+
+INDUSTRIAL TRAINING
+Embedded Systems Trainee, Ampere Drives, Chennai (Dec'25 – Jan'26)
+- Wrote Embedded C drivers for an STM32F4 to read cell voltages over SPI and log faults over UART.
+- Debugged I2C timing issues on the temperature sensor bus with a logic analyzer.
+
+ACADEMIC PROJECTS
+Smart BMS prototype (STM32, FreeRTOS, CAN)
+- Built a 4-task FreeRTOS firmware that balances 6 cells and reports state of charge on a CAN bus.
+- Reduced balancing time by 22% by tuning the PWM duty cycle.
+
+Line-following robot (Arduino, C)
+- Programmed PID control for an Arduino Uno robot.
+
+SKILLS
+C, Embedded C, STM32, ARM Cortex-M4, FreeRTOS, I2C, SPI, UART, CAN, Git, Python (basic), MATLAB
+Familiar with AUTOSAR concepts through coursework.
+
+ACHIEVEMENTS
+- Finalist, national e-Yantra robotics competition 2025.

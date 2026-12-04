@@ -1,0 +1,24 @@
+DIVYA NAIR
+Bengaluru, India · divya.nair@example.com · +91 90000 00005 · linkedin.com/in/divya-nair-example
+
+EXPERIENCE
+Android Developer, Tiffinbox Foods Pvt Ltd, Bengaluru — Apr 2024 to Current
+- Rebuilt the order-tracking screens in Jetpack Compose with MVVM, Kotlin Coroutines and StateFlow.
+- Crash rate dropped from 2.1% to 0.4% after fixing lifecycle leaks found through Firebase Crashlytics.
+- Integrated Retrofit for 22 REST endpoints and cached menus offline with Room.
+- Play Store rating went from 3.9 to 4.6 over two releases.
+
+Android Intern, Appforge Labs, Kochi — Jan 2023 to Jun 2023
+- Helped migrate 8 XML layouts to Jetpack Compose.
+- Wrote JUnit tests for the cart view-model.
+
+PROJECTS
+BusBuddy (Kotlin, Compose, Google Maps SDK) — published on Google Play, 5,000+ installs
+- Live bus tracking for my college using Firebase Realtime Database.
+
+SKILLS
+Kotlin, Java (basic), Jetpack Compose, XML layouts, MVVM, Coroutines, Flow, Retrofit, Room, Firebase, Git, JUnit
+Never worked with Flutter.
+
+EDUCATION
+B.Tech, Computer Science, Amrita Vishwa Vidyapeetham, 2019 – 2023

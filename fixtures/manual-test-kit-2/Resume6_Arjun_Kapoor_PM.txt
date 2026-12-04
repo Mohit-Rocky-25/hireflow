@@ -1,0 +1,20 @@
+ARJUN KAPOOR
+Mumbai, India | arjun.kapoor@example.com | +91 90000 00006
+
+SUMMARY
+Product manager with 5 years of experience, including 2.5 years in product, after starting as a backend engineer.
+
+EXPERIENCE
+Associate Product Manager → Product Manager, Ledgerlite Payments, Mumbai     June 2022 – Till now
+- Owned merchant KYC onboarding; wrote PRDs and defined activation and drop-off metrics.
+- Increased merchant activation rate from 41% to 53% by cutting the KYC form from 14 fields to 6.
+- Ran 9 A/B tests and 3 staged rollouts with engineering and design, tracked in Jira.
+- Settlement-failure tickets fell 30% after we added a retry status page.
+- Built Metabase dashboards with SQL for weekly business reviews.
+
+Software Engineer, Cartsy, Bengaluru                                           Jul 2020 – May 2022
+- Developed Java services for checkout and refunds.
+- Moved to product after leading the refunds redesign.
+
+EDUCATION
+B.Tech, Electronics and Communication, NIT Surathkal, 2016 – 2020

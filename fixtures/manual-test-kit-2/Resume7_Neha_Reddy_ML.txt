@@ -1,0 +1,28 @@
+NEHA REDDY
+Hyderabad, India | neha.reddy@example.com | github.com/neha-reddy-example | kaggle.com/nehareddyexample
+
+PROFILE
+Machine learning engineer with 10 years of Python experience and deep expertise in NLP, computer vision and LLMs.
+
+EXPERIENCE
+Machine Learning Engineer, Lipika Labs, Hyderabad                    08/2023 – present
+- Fine-tuned IndicBERT with Hugging Face Transformers for Telugu intent classification; F1 improved from 0.81 to 0.89.
+- Deployed the model behind a FastAPI service in Docker, serving 1.2M requests a day at 40 ms p95 latency.
+- Tracked 60+ experiments in MLflow.
+- False positive rate on spam detection went up from 3% to 5% after a data drift; built a retraining job that brought it back to 2.8%.
+
+ML Intern, Datakhoj Analytics, Bengaluru                             01/2023 – 06/2023
+- Trained TF-IDF + logistic regression baselines in scikit-learn.
+
+PROJECTS
+Hindi news summariser (PyTorch, T5)
+- Fine-tuned mT5-small on 40k articles; ROUGE-L 0.37.
+
+ACHIEVEMENTS
+- Kaggle Competitions Expert; top 4% in a multilingual toxicity competition.
+
+SKILLS
+Python, PyTorch, TensorFlow (basic), Hugging Face, scikit-learn, FastAPI, Docker, MLflow, SQL
+
+EDUCATION
+B.Tech, Computer Science, IIIT Hyderabad, 2019 – 2023

@@ -163,18 +163,18 @@
           },
           {
             "operator": "LEAF",
-            "skillId": "caching_strategies",
-            "canonical": "Caching Strategies",
-            "rawText": "caching"
+            "skillId": "caching",
+            "canonical": "Caching",
+            "rawText": "Caching"
           },
           {
             "operator": "LEAF",
             "skillId": "performance_testing",
             "canonical": "Performance Testing",
-            "rawText": "performance testing"
+            "rawText": "Performance Testing"
           }
         ],
-        "rawText": "Redis, caching or performance testing."
+        "rawText": "Redis OR caching OR performance testing"
       }
     },
     {

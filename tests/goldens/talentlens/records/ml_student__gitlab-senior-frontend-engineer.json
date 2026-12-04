@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "gitlab-senior-frontend-engineer",
-  "score": 32,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -80,32 +80,32 @@
         "Databases & SQL",
         "Application Security"
       ],
-      "beforeScore": 32,
-      "afterScore": 37,
+      "beforeScore": 33,
+      "afterScore": 38,
       "delta": 5
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 37,
-      "afterScore": 39,
+      "beforeScore": 38,
+      "afterScore": 40,
       "delta": 2
     },
     {
       "skills": [
         "Kubernetes"
       ],
-      "beforeScore": 39,
-      "afterScore": 40,
+      "beforeScore": 40,
+      "afterScore": 41,
       "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 40,
-      "afterScore": 42,
+      "beforeScore": 41,
+      "afterScore": 43,
       "delta": 2
     }
   ],

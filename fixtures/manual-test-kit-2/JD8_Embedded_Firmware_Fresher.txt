@@ -1,0 +1,23 @@
+Embedded Firmware Engineer — Graduate Trainee
+Company: Voltwise Systems (fictional)
+Location: Chennai, India
+Experience: Freshers (2026 batch), 0-1 year
+
+About the Role:
+Develop firmware for battery management systems used in electric two-wheelers.
+
+Eligibility:
+- B.E./B.Tech in ECE, EEE or EIE with 7.0 CGPA or above.
+
+Technical requirements:
+- Strong C programming; Embedded C on microcontrollers (STM32, ARM Cortex-M or similar).
+- Communication protocols: I2C, SPI, UART and CAN.
+- Basics of RTOS (FreeRTOS preferred).
+- Ability to read schematics and datasheets and use an oscilloscope or logic analyzer.
+- Version control with Git.
+
+Preferred:
+- Python scripting for test automation.
+- Exposure to AUTOSAR or ISO 26262.
+
+MATLAB or Simulink is not required for this role.

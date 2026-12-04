@@ -1,0 +1,21 @@
+Machine Learning Engineer — NLP
+Company: Vaanika AI (fictional)
+Location: Hyderabad, India (Remote-friendly)
+Experience: 2-4 years
+
+We build speech and text models for Indian languages.
+
+Required:
+- Strong Python.
+- PyTorch or TensorFlow.
+- Hands-on experience training and fine-tuning transformer models (BERT, T5 or similar) with Hugging Face.
+- Must have deployed at least one model to production (FastAPI, TorchServe or similar).
+- Docker.
+- Solid understanding of evaluation metrics: precision, recall, F1.
+
+Nice to have:
+- Experience with LLMs, RAG or vector databases.
+- MLOps tools such as MLflow or Weights & Biases.
+- Publications or Kaggle competition results.
+
+Not required: computer vision experience.

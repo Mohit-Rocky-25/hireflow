@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "gitlab-staff-site-reliability-engineer-environment-automation",
-  "score": 35,
+  "score": 36,
   "band": "Developing",
   "perSkill": [
     {
@@ -60,16 +60,16 @@
         "Kubernetes",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 35,
-      "afterScore": 46,
+      "beforeScore": 36,
+      "afterScore": 47,
       "delta": 11
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 46,
-      "afterScore": 49,
+      "beforeScore": 47,
+      "afterScore": 50,
       "delta": 3
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 46,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
@@ -78,40 +78,40 @@
         "Databases & SQL",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 46,
-      "afterScore": 48,
+      "beforeScore": 47,
+      "afterScore": 49,
       "delta": 2
     },
     {
       "skills": [
         "Go"
       ],
-      "beforeScore": 48,
-      "afterScore": 49,
+      "beforeScore": 49,
+      "afterScore": 50,
       "delta": 1
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 49,
-      "afterScore": 51,
+      "beforeScore": 50,
+      "afterScore": 52,
       "delta": 2
     },
     {
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 51,
-      "afterScore": 52,
+      "beforeScore": 52,
+      "afterScore": 53,
       "delta": 1
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 52,
-      "afterScore": 54,
+      "beforeScore": 53,
+      "afterScore": 55,
       "delta": 2
     }
   ],

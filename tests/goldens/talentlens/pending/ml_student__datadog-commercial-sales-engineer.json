@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "datadog-commercial-sales-engineer",
-  "score": 33,
+  "score": 34,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -45,16 +45,16 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 33,
-      "afterScore": 41,
+      "beforeScore": 34,
+      "afterScore": 42,
       "delta": 8
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 41,
-      "afterScore": 47,
+      "beforeScore": 42,
+      "afterScore": 48,
       "delta": 6
     }
   ],

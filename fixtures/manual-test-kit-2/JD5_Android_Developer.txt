@@ -1,0 +1,24 @@
+Android Developer (SDE-1)
+Company: Chaiwala Apps (fictional)
+Location: Bengaluru, India
+Experience: 1-3 years
+
+Responsibilities:
+- Build and ship features in our Android app used by 3 million monthly users.
+- Work closely with designers to implement pixel-perfect UI in Jetpack Compose.
+- Improve app performance, crash-free rate and startup time.
+
+Must-have skills:
+- Kotlin (Java is a plus).
+- Jetpack Compose or XML-based Android UI.
+- MVVM architecture with Coroutines and Flow.
+- Consuming REST APIs with Retrofit.
+- Room or SQLite for local storage.
+- Git.
+
+Preferred:
+- Firebase (Crashlytics, Analytics, Remote Config).
+- Unit testing with JUnit and Espresso.
+- Published app on Google Play Store.
+
+iOS or Flutter experience is not required.

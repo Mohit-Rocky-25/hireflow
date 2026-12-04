@@ -1,0 +1,27 @@
+KARTHIK MENON
+Pune, India | karthik.menon@example.com | +91 90000 00004 | github.com/karthik-menon-example
+
+SUMMARY
+DevOps engineer with 4+ years running Kubernetes and AWS infrastructure for fintech and e-commerce platforms.
+
+WORK EXPERIENCE
+DevOps Engineer — Paylane Technologies, Pune                     Sep 2021 – Present
+• Migrated 40 microservices from EC2 to Amazon EKS using Helm charts, cutting deployment time from 45 minutes to 8 minutes.
+• Wrote Terraform modules for VPC, EKS and RDS used by 6 product teams.
+• Set up Prometheus and Grafana dashboards with alerting on SLOs; reduced MTTR from 2 hours to 25 minutes.
+• Cut the monthly AWS bill by 18% by right-sizing node groups and moving batch jobs to spot instances.
+• Ran the on-call rotation for 9 engineers and led 14 blameless postmortems.
+
+Systems Administrator — Brightline IT Services, Kochi              2019 – 2021
+• Administered 120 Linux servers and automated patching with Bash and Ansible.
+• Built Jenkins pipelines for 15 Java applications.
+• Maintained 99.95% uptime for the client billing portal.
+
+SKILLS
+Kubernetes, Amazon EKS, Helm, Terraform, AWS (EC2, S3, RDS, IAM), Docker, Jenkins, GitHub Actions, Prometheus, Grafana, Python, Bash, Ansible, Linux
+
+CERTIFICATIONS
+Certified Kubernetes Administrator (CKA), 2023
+
+EDUCATION
+B.E. Computer Engineering, College of Engineering Trivandrum, 2015 – 2019
