@@ -54,6 +54,7 @@ import { careers, DataBadge } from '../../../careers-core';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { CompensationTrajectoryChart } from './CompensationTrajectoryChart';
 import { PromotionBlockersChecklist } from './PromotionBlockersChecklist';
+import { CAREER_PATH_LABELS } from '../../../config/careerPath';
 
 export function SkillsToClosePanel() {
   const latestMissingSkills = useAtsToolStore((s) => s.latestMissingSkills);
@@ -314,7 +315,7 @@ export function StudentPlacementPathway({
               <div>
                 <div className="flex items-center gap-2.5 mb-1.5">
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black uppercase tracking-wider bg-volt/15 text-volt border border-volt/40">
-                    2026-27 Hiring Season Live
+                    2026-27 Hiring Season
                   </span>
                   <span className="text-xs text-silver font-mono font-bold">
                     {branchPrograms.length} Eligible Programs
@@ -322,10 +323,10 @@ export function StudentPlacementPathway({
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-tight">
                   <Sparkles className="w-5 h-5 text-volt shrink-0" />
-                  Verified Campus Entry Programs for Your Engineering Branch
+                  Campus Entry Programs for Your Engineering Branch
                 </h2>
                 <p className="text-xs sm:text-sm text-silver mt-1 leading-relaxed">
-                  Authentic hiring criteria, first-round screening formats, bond commitments, and promotion steps across India employers.
+                  Hiring criteria, first-round screening formats, bond commitments, and promotion steps across India employers.
                 </p>
               </div>
 
@@ -884,9 +885,18 @@ export function StudentPlacementPathway({
                   Can I get in? (Eligibility &amp; Cutoffs)
                 </h3>
               </div>
-              <span className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-volt/10 text-volt border border-volt/30">
-                {studentResult.probability.percentage}% Target Success Probability
-              </span>
+              <div className="flex flex-col items-end gap-1">
+                <span className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-volt/10 text-volt border border-volt/30">
+                  {studentResult.entryLikelihood
+                    ? `Entry likelihood: ${studentResult.entryLikelihood} (template estimate)`
+                    : 'Entry likelihood: not enough route data'}
+                </span>
+                {studentResult.steps.length > 0 && (
+                  <span className="text-xs font-semibold text-neutral-300">
+                    Promotion pace: median {studentResult.totalTimeFromGraduation.likely} yrs ({CAREER_PATH_LABELS.ladderEstimate})
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Trajectory Scope */}
@@ -1046,7 +1056,7 @@ export function StudentPlacementPathway({
                 What will I earn? (Fresher CTC in INR)
               </h3>
               <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
-                Verified fresher entry package at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}) and multi-year trajectory to target level {studentResult.targetLevel.levelCode}.
+                Estimated fresher entry package (ladder data) at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}) and multi-year trajectory to target level {studentResult.targetLevel.levelCode}.
               </p>
             </div>
 
@@ -1181,7 +1191,7 @@ export function StudentPlacementPathway({
                 First Two Years: Critical Engineering Milestones
               </h3>
               <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
-                Clear operational milestones for your first 24 months at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}), derived from verified promotion criteria.
+                Clear operational milestones for your first 24 months at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}), derived from the ladder's promotion criteria (template).
               </p>
             </div>
 

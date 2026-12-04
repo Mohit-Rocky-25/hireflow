@@ -295,36 +295,7 @@ Hiring & Screening Process:
     }
   }
 
-  // 4. Fallback if company/role was passed but no specific pre-defined role matched
-  if (cleanComp && cleanRole) {
-    const fallbackText = `Job Title: ${cleanRole}
-Company: ${companyName}
-Location: India / Global Engineering Centers
-Employment Type: Full-time
-Experience Level: Target Professional
-
-About the Role:
-${companyName} is hiring for the ${cleanRole} position. As part of the engineering team, you will design, develop, and deploy software features and services at scale. We value rigorous problem solvers who write clean, maintainable code and demonstrate solid engineering foundations.
-
-Key Responsibilities:
-• Architect, implement, and maintain robust, high-performance software modules and APIs.
-• Write clean, well-tested, modular code adhering to industry best practices.
-• Apply fundamental data structures, algorithms, and system design patterns to resolve scaling challenges.
-• Collaborate with cross-functional engineering teams, product managers, and technical architects.
-• Debug and diagnose production issues, ensuring continuous uptime, security, and low latency.
-
-Required Qualifications & Competencies:
-• Degree in Computer Science, Information Technology, or allied engineering field.
-• Strong foundation in Data Structures, Algorithms, Object-Oriented Design, and Database Systems.
-• Hands-on experience with modern programming languages (e.g., Java, Python, C++, TypeScript, or Go).
-• Solid understanding of version control, CI/CD pipelines, and cloud services.
-• Effective communication and collaborative problem-solving skills in agile environments.`;
-
-    return {
-      text: fallbackText,
-      fileName: `${companyName}_${cleanRole.replace(/\s+/g, '_')}_JD.txt`,
-    };
-  }
-
+  // 4. No JD on file for this company/role: return nothing. A synthesized boilerplate JD would be
+  //    scored as if the employer wrote it (audit C-01). The UI asks the user to paste the real JD.
   return { text: '', fileName: null };
 }

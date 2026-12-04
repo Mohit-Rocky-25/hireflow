@@ -37,24 +37,45 @@ const TIER_NAMES: Record<string, string> = {
 };
 
 /**
- * Computes candidate market tier status and next tier promotion requirements
+ * Computes candidate market tier status and next tier promotion requirements.
+ *
+ * Returns `null` when there is no parsed profile: we never invent a tier,
+ * readiness score or gap list for a candidate we know nothing about (P-1).
+ */
+export function resolveCandidateTierStatus(
+  profile: CandidateProfile | null | undefined
+): CandidateTierStatus | null {
+  if (!profile) return null;
+  return computeCandidateTierStatus(profile);
+}
+
+/**
+ * @deprecated Use `resolveCandidateTierStatus`, which returns `null` when no
+ * profile exists. Kept for existing callers that expect a non-null object:
+ * with no profile it now returns an EMPTY status (no invented gaps, briefs
+ * or readiness score) instead of fabricated defaults.
  */
 export function getCandidateTierStatus(profile: CandidateProfile | null): CandidateTierStatus {
-  if (!profile) {
-    return {
-      currentTier: 'Tier C',
-      currentTierDisplayName: TIER_NAMES['Tier C'],
-      nextTier: 'Tier B',
-      nextTierDisplayName: TIER_NAMES['Tier B'],
-      yearsExp: 0,
-      readinessScore: 35,
-      tierGaps: ['Data Structures & Algorithms', 'Unit Testing', 'Relational Databases (PostgreSQL)'],
-      keyStrengths: [],
-      recommendedBriefIds: ['brief-distributed-rate-limiter', 'brief-financial-ledger'],
-      summaryStatement: 'Upload or scan your resume to evaluate market tier positioning and bridge promotion gaps.',
-    };
-  }
+  return resolveCandidateTierStatus(profile) ?? emptyTierStatus();
+}
 
+/** Honest no-profile placeholder: nothing is known, so nothing is claimed. */
+export function emptyTierStatus(): CandidateTierStatus {
+  return {
+    currentTier: 'Tier C',
+    currentTierDisplayName: 'Not assessed — add your resume to see positioning',
+    nextTier: 'Tier B',
+    nextTierDisplayName: 'Not assessed',
+    yearsExp: 0,
+    readinessScore: 0,
+    tierGaps: [],
+    keyStrengths: [],
+    recommendedBriefIds: [],
+    summaryStatement: 'Add your resume to see positioning.',
+  };
+}
+
+function computeCandidateTierStatus(profile: CandidateProfile): CandidateTierStatus {
   const skills = profile.skills || [];
   const yearsExp = profile.yearsExperience || 0;
   const projects = profile.projects || [];

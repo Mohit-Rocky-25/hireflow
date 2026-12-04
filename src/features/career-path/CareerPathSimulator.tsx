@@ -250,7 +250,7 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
               <p className="text-xs text-silver mt-0.5 font-medium">
                 {activeTab === 'simulator'
                   ? 'Plan your path from campus to dream companies: real eligibility, fresher CTC, and clear next steps.'
-                  : 'Real India-office levels, verified CTC bands in INR, and promotion requirements.'}
+                  : 'India-office levels, crowdsourced CTC estimates in INR, and promotion requirements.'}
               </p>
             </div>
 

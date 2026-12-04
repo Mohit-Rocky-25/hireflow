@@ -111,8 +111,14 @@ describe('Career Path Modular Components Unit Tests', () => {
       expect(plan.dreamCompany.name).toBeTruthy();
       expect(plan.entryRoutes.length).toBeGreaterThan(0);
       expect(plan.compTimeline.length).toBeGreaterThan(0);
-      expect(plan.probability.percentage).toBeGreaterThan(0);
-      expect(plan.probability.percentage).toBeLessThanOrEqual(100);
+      // CP-01: the ladder estimate ignores admission, so it is never a "success probability".
+      // With promotion steps it is a post-hire template estimate in (0, 100); entry is qualitative.
+      expect(plan.steps.length).toBeGreaterThan(0);
+      expect(plan.probability.percentage).not.toBeNull();
+      expect(plan.probability.percentage as number).toBeGreaterThan(0);
+      expect(plan.probability.percentage as number).toBeLessThan(100);
+      expect(plan.probability.basis).toBe('template-stall-estimate-unsourced');
+      expect(['High', 'Medium', 'Low']).toContain(plan.entryLikelihood);
 
       // Verify strict INR formatting helper
       expect(formatINR(plan.entryRoutes[0].expectedOfferINR)).toMatch(/^₹/);

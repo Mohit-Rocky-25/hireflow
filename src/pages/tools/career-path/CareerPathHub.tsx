@@ -23,14 +23,14 @@ import {
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { CareerPathBackButton } from '../../../components/career-path/CareerPathBackButton';
 import { useProfile } from '../../../features/suite/profile/ProfileContext';
-import { getCandidateTierStatus } from '../../../features/suite/integration/trajectory';
+import { resolveCandidateTierStatus } from '../../../features/suite/integration/trajectory';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { PLATFORM_DATA_META } from '../../../data/meta';
 
 export function CareerPathHub() {
   const { profile, hasProfile } = useProfile();
-  const tierStatus = getCandidateTierStatus(profile);
+  const tierStatus = resolveCandidateTierStatus(profile);
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
 
@@ -145,69 +145,91 @@ export function CareerPathHub() {
 
       {/* Candidate Market Tier Positioning Card */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
-        <div className="rounded-lg bg-near-black border border-charcoal p-6 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-charcoal">
+        {!tierStatus ? (
+          <div className="rounded-lg bg-near-black border border-charcoal p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded bg-black border border-charcoal flex items-center justify-center text-volt shrink-0">
+              <div className="w-10 h-10 rounded bg-black border border-charcoal flex items-center justify-center text-silver shrink-0">
                 <Target className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white">Your Market Tier Positioning</h3>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-black text-volt border border-charcoal">
-                    {tierStatus.currentTier}
-                  </span>
-                </div>
+                <h3 className="text-sm font-bold text-white">Add your resume to see positioning</h3>
                 <p className="text-xs text-silver mt-0.5">
-                  {tierStatus.summaryStatement}
+                  We only show a market tier once we have skills parsed from your resume. Nothing is estimated without it.
                 </p>
               </div>
             </div>
+            <Link
+              to="/tools/resume-checker"
+              className="px-3.5 py-1.5 rounded bg-black hover:bg-hover-gray text-white hover:text-volt text-xs font-bold border border-charcoal transition-colors self-start md:self-auto"
+            >
+              Add Resume
+            </Link>
+          </div>
+        ) : (
+          <div className="rounded-lg bg-near-black border border-charcoal p-6 space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-charcoal">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded bg-black border border-charcoal flex items-center justify-center text-volt shrink-0">
+                  <Target className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-white">Your Market Tier Positioning</h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-black text-volt border border-charcoal">
+                      {tierStatus.currentTier}
+                    </span>
+                  </div>
+                  <p className="text-xs text-silver mt-0.5">
+                    {tierStatus.summaryStatement}
+                  </p>
+                </div>
+              </div>
 
-            <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
-              <Link
-                to="/tools/build-briefs"
-                className="px-3.5 py-1.5 rounded bg-black hover:bg-hover-gray text-white hover:text-volt text-xs font-bold border border-charcoal transition-colors flex items-center gap-1.5"
-              >
-                Bridge Gaps
-              </Link>
-              <Link
-                to="/tools/resume-checker"
-                className="px-3.5 py-1.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-white text-xs font-bold border border-charcoal transition-colors"
-              >
-                Check Resume
-              </Link>
+              <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
+                <Link
+                  to="/tools/build-briefs"
+                  className="px-3.5 py-1.5 rounded bg-black hover:bg-hover-gray text-white hover:text-volt text-xs font-bold border border-charcoal transition-colors flex items-center gap-1.5"
+                >
+                  Bridge Gaps
+                </Link>
+                <Link
+                  to="/tools/resume-checker"
+                  className="px-3.5 py-1.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-white text-xs font-bold border border-charcoal transition-colors"
+                >
+                  Check Resume
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              <div className="space-y-1">
+                <span className="text-[11px] font-medium text-silver">Target Promotion Bar:</span>
+                <p className="text-xs font-bold text-white">{tierStatus.nextTierDisplayName}</p>
+                <div className="w-full h-1 bg-black rounded-full overflow-hidden border border-charcoal mt-1.5">
+                  <div
+                    className="h-full bg-volt rounded-full"
+                    style={{ width: `${tierStatus.readinessScore}%` }}
+                  />
+                </div>
+                <p className="text-[10px] text-silver text-right">{tierStatus.readinessScore}% ready (heuristic, from skills parsed from your resume)</p>
+              </div>
+
+              <div className="md:col-span-2 space-y-1.5">
+                <span className="text-[11px] font-medium text-silver">Critical Tier Bridge Gaps:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {tierStatus.tierGaps.map((gap, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2 py-0.5 rounded bg-black border border-olive-border text-pale-yellow text-[11px] font-medium flex items-center gap-1"
+                    >
+                      • {gap}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            <div className="space-y-1">
-              <span className="text-[11px] font-medium text-silver">Target Promotion Bar:</span>
-              <p className="text-xs font-bold text-white">{tierStatus.nextTierDisplayName}</p>
-              <div className="w-full h-1 bg-black rounded-full overflow-hidden border border-charcoal mt-1.5">
-                <div
-                  className="h-full bg-volt rounded-full"
-                  style={{ width: `${tierStatus.readinessScore}%` }}
-                />
-              </div>
-              <p className="text-[10px] text-silver text-right">{tierStatus.readinessScore}% ready</p>
-            </div>
-
-            <div className="md:col-span-2 space-y-1.5">
-              <span className="text-[11px] font-medium text-silver">Critical Tier Bridge Gaps:</span>
-              <div className="flex flex-wrap gap-1.5">
-                {tierStatus.tierGaps.map((gap, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-0.5 rounded bg-black border border-olive-border text-pale-yellow text-[11px] font-medium flex items-center gap-1"
-                  >
-                    • {gap}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Tool Showcase Sections */}
@@ -310,7 +332,7 @@ export function CareerPathHub() {
               <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-black text-silver font-bold text-xs border border-charcoal">
                   <Building2 className="w-4 h-4 text-silver" />
-                  <span>Tool 2 • Verified company levels &amp; pay</span>
+                  <span>Tool 2 • Company levels &amp; pay</span>
                 </div>
                 <DataProvenanceModal triggerButtonText="Data Sources & Disclosures" />
               </div>
@@ -323,7 +345,7 @@ export function CareerPathHub() {
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-silver font-normal leading-relaxed">
-                Explore real India-office leveling frameworks, verified INR CTC packages, and authentic promotion expectations across {PLATFORM_DATA_META.companyCounts.fullProfiles}+ tech organizations and 1,700+ calibrated roles.
+                Explore India-office leveling frameworks, crowdsourced INR CTC estimates, and promotion expectations across {PLATFORM_DATA_META.companyCounts.fullProfiles}+ tech organizations and 1,700+ calibrated roles.
               </p>
 
               {/* Preview Chips */}
@@ -333,7 +355,7 @@ export function CareerPathHub() {
                   'Median, P25 & P75 INR CTC',
                   'Fixed Base + Variable + Equity Splits',
                   '6+ Structured Criteria per Level',
-                  'Verified Source Links & Verification Dates',
+                  'Source Links & Last-Checked Dates',
                 ].map((chip) => (
                   <span
                     key={chip}

@@ -34,12 +34,10 @@ describe('resolveTargetJob', () => {
     expect(result.text).toContain('Google');
   });
 
-  it('provides a valid fallback JD with 100+ words when custom role is provided', () => {
+  it('does not synthesize a boilerplate JD for an unknown company/role (audit C-01)', () => {
     const result = resolveTargetJob('acme-corp', 'Lead Systems Architect');
-    expect(result.text).toBeTruthy();
-    expect(result.text.trim().split(/\s+/).length).toBeGreaterThanOrEqual(100);
-    expect(result.text).toContain('Lead Systems Architect');
-    expect(result.fileName).toBe('acme-corp_Lead_Systems_Architect_JD.txt');
+    expect(result.text).toBe('');
+    expect(result.fileName).toBeNull();
   });
 
   it('returns empty when no company and role provided', () => {

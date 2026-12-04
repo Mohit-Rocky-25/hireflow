@@ -4,7 +4,14 @@
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
-import { resolvePath, resolveStudentPath, formatINR, formatINRRange } from '../careerEngine';
+import {
+  resolvePath,
+  resolveStudentPath,
+  formatINR,
+  formatINRRange,
+  formatINRChange,
+  formatPctChange,
+} from '../careerEngine';
 
 describe('Career Engine Path Resolution & Deterministic Modeling (India Market)', () => {
   it('formats currency correctly in Indian LPA and Crores', () => {
@@ -241,5 +248,89 @@ describe('Career Engine Path Resolution & Deterministic Modeling (India Market)'
     expect(plan.eligibilityWindows?.remainingSemesters).toBe(0);
     expect(plan.eligibilityWindows?.currentStatus).toContain('Graduated');
     expect(plan.eligibilityWindows?.campusPlacementWindow).toContain('Off-Campus');
+  });
+
+  // ── Career Path audit 2026-12-04 (CP-01, CP-02, CP-05, CP-08) ──
+  it('CP-08: formats negative amounts and changes sign-aware (never "₹-X" or "+₹-X")', () => {
+    expect(formatINR(-6900000)).toBe('−₹69.0 LPA');
+    expect(formatINR(-12800000)).toBe('−₹1.28 Cr');
+    expect(formatINRChange(-6900000)).toBe('−₹69.0 LPA');
+    expect(formatINRChange(1200000)).toBe('+₹12.0 LPA');
+    expect(formatINRChange(0)).toBe('₹0');
+    expect(formatPctChange(10000000, 3100000)).toBe('−69%');
+    expect(formatPctChange(1000000, 1500000)).toBe('+50%');
+    expect(formatPctChange(0, 1500000)).toBeNull();
+  });
+
+  const studentBase = {
+    degreeAndBranch: 'BTech_CSE_IT',
+    currentYearOfStudy: '4th Year',
+    yearOfStudy: 4,
+    branchFamily: 'software' as const,
+    expectedGraduationYear: 2026,
+    dreamCompanyId: 'google',
+    track: 'SWE' as const,
+  };
+
+  it('CP-01: zero promotion steps never yields a 100% success figure', () => {
+    const plan = resolveStudentPath({
+      ...studentBase,
+      collegeTier: 'Tier 3',
+      cgpaBracket: '7_to_8',
+      internshipStatus: 'none',
+      dreamLevelCode: 'L3',
+    });
+    expect(plan.status).toBe('SUCCESS');
+    expect(plan.steps.length).toBe(0);
+    expect(plan.probability.percentage).toBeNull();
+    expect(plan.probability.basis).toBe('not-applicable');
+    expect(['High', 'Medium', 'Low']).toContain(plan.entryLikelihood);
+  });
+
+  it('CP-05: likelihood reasons carry no guarantees or company-specific claims from templates', () => {
+    const ppo = resolveStudentPath({
+      ...studentBase,
+      collegeTier: 'Tier 1',
+      cgpaBracket: 'above_8',
+      internshipStatus: 'ppo',
+      dreamLevelCode: 'L5',
+    });
+    const low = resolveStudentPath({
+      ...studentBase,
+      collegeTier: 'Tier 2',
+      cgpaBracket: 'below_6',
+      internshipStatus: 'none',
+      dreamLevelCode: 'L5',
+    });
+    const all = [...ppo.entryRoutes, ...low.entryRoutes];
+    for (const r of all) {
+      expect(r.likelihoodReason).not.toMatch(/guarantee/i);
+      expect(r.likelihoodReason).not.toMatch(/Day 1\/Day 2 on-campus hiring drives/);
+      expect(r.likelihoodReason).not.toMatch(/standard [\d.]+ shortlisting cutoff/);
+      expect(r.notes ?? '').not.toMatch(/\d+-\d+% of intern cohorts|guarantees recruiter review/);
+    }
+    const cgpaRoute = low.entryRoutes.find((r) => r.eligibility.cgpaMin > 6.0);
+    expect(cgpaRoute?.likelihoodReason).toMatch(/template, not company-specific/);
+    expect([...ppo.strategicAdvice, ...low.strategicAdvice].join(' ')).not.toMatch(/80%\+ conversion/);
+  });
+
+  it('CP-02: professional estimate has no performance multipliers or floor and flags lateral steps', () => {
+    const meets = resolvePath(
+      { companyId: 'amazon', levelCode: 'L5', track: 'SWE' },
+      { companyId: 'meta', levelCode: 'E6', track: 'SWE' },
+      { performanceBracket: 'MEETS' }
+    );
+    const exceeds = resolvePath(
+      { companyId: 'amazon', levelCode: 'L5', track: 'SWE' },
+      { companyId: 'meta', levelCode: 'E6', track: 'SWE' },
+      { performanceBracket: 'CONSISTENTLY_EXCEEDS' }
+    );
+    expect(meets.probability.basis).toBe('template-stall-estimate-unsourced');
+    expect(meets.probability.hasUnmodelledLateralStep).toBe(true);
+    expect(exceeds.probability.percentage).toBe(meets.probability.percentage);
+    expect(meets.probability.formulaExplanation).not.toMatch(/empirical|historical/i);
+    // Lateral steps are excluded from the stall-rate product.
+    const internalSteps = meets.steps.filter((s) => !s.isCompanySwitch).length;
+    expect(meets.probability.levelStallRates.length).toBe(internalSteps);
   });
 });

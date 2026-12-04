@@ -3,6 +3,11 @@
 // Deterministic path resolution, student hiring pathways, and INR comp modeling
 // ============================================================
 
+import {
+  CAREER_PATH_PROBABILITY_BASIS,
+  ENTRY_LIKELIHOOD_RANK,
+  type CareerPathProbabilityBasis,
+} from '../config/careerPath';
 import type {
   CareerLevel,
   CareerTrack,
@@ -101,11 +106,19 @@ export interface PromotionPlan {
     percentage: number;
   };
   compTimeline: CompDataPoint[];
+  /**
+   * Template heuristic only. `percentage` is ∏(1 − stallRate) over per-level stall
+   * rates that are templated and unsourced; it is NOT an empirical/historical
+   * probability and must not be displayed as one. Cross-company steps are not
+   * modelled at all (see `hasUnmodelledLateralStep`).
+   */
   probability: {
     percentage: number;
     timeframeYears: number;
     formulaExplanation: string;
     levelStallRates: { levelCode: string; companyId: string; stallRate: number }[];
+    basis: CareerPathProbabilityBasis;
+    hasUnmodelledLateralStep: boolean;
   };
   strategicAdvice: string[];
 }
@@ -170,11 +183,22 @@ export interface StudentPromotionPlan {
   };
   compTimeline: CompDataPoint[];
   alternateSteppingStones: SteppingStoneOption[];
+  /**
+   * Qualitative entry likelihood = the best `adjustedLikelihood` across entry
+   * routes (template heuristic by college tier / CGPA). `null` when no route exists.
+   */
+  entryLikelihood: 'High' | 'Medium' | 'Low' | null;
+  /**
+   * Post-hire ladder template estimate only. It ignores admission/hiring entirely,
+   * so it is NOT a success probability. `percentage` is `null` when there are no
+   * promotion steps (we never report 100% for "nothing to model").
+   */
   probability: {
-    percentage: number;
+    percentage: number | null;
     timeframeYears: number;
     formulaExplanation: string;
     levelStallRates: { levelCode: string; companyId: string; stallRate: number }[];
+    basis: CareerPathProbabilityBasis;
   };
   strategicAdvice: string[];
   eligibilityWindows?: EligibilityWindows;
@@ -187,12 +211,35 @@ export interface StudentPromotionPlan {
  */
 export function formatINR(rupees: number): string {
   if (isNaN(rupees) || rupees === 0) return '₹0';
-  if (rupees >= 10000000) {
-    const cr = (rupees / 10000000).toFixed(2);
-    return `₹${cr} Cr`;
+  // Sign-aware: negatives render as "−₹X LPA" (U+2212), never "₹-X".
+  const sign = rupees < 0 ? '−' : '';
+  const abs = Math.abs(rupees);
+  if (abs >= 10000000) {
+    const cr = (abs / 10000000).toFixed(2);
+    return `${sign}₹${cr} Cr`;
   }
-  const lpa = (rupees / 100000).toFixed(1);
-  return `₹${lpa} LPA`;
+  const lpa = (abs / 100000).toFixed(1);
+  return `${sign}₹${lpa} LPA`;
+}
+
+/**
+ * Formats a compensation change with an explicit sign:
+ * "+₹12.0 LPA", "−₹69.0 LPA", or "₹0" for no change.
+ */
+export function formatINRChange(diffRupees: number): string {
+  if (isNaN(diffRupees) || diffRupees === 0) return '₹0';
+  return diffRupees > 0 ? `+${formatINR(diffRupees)}` : formatINR(diffRupees);
+}
+
+/**
+ * Formats a percentage change with an explicit sign ("+12%", "−45%", "0%").
+ * Returns null when the base is unknown/zero so callers can omit it.
+ */
+export function formatPctChange(fromRupees: number, toRupees: number): string | null {
+  if (!isFinite(fromRupees) || !isFinite(toRupees) || fromRupees <= 0) return null;
+  const pct = Math.round(((toRupees - fromRupees) / fromRupees) * 100);
+  if (pct === 0) return '0%';
+  return pct > 0 ? `+${pct}%` : `−${Math.abs(pct)}%`;
 }
 
 /**
@@ -274,6 +321,8 @@ export function resolvePath(
         timeframeYears: 0,
         formulaExplanation: 'Invalid inputs provided.',
         levelStallRates: [],
+        basis: 'not-applicable',
+        hasUnmodelledLateralStep: false,
       },
       strategicAdvice: ['Please verify that the selected company and level exist in our verified ladders.'],
     };
@@ -317,6 +366,8 @@ export function resolvePath(
         timeframeYears: 0,
         formulaExplanation: 'Already at target level.',
         levelStallRates: [],
+        basis: 'not-applicable',
+        hasUnmodelledLateralStep: false,
       },
       strategicAdvice: [
         `You have already achieved this level! Focus on deepening domain impact and establishing cross-team sponsorship for your next promotion cycle.`,
@@ -340,6 +391,8 @@ export function resolvePath(
         timeframeYears: 0,
         formulaExplanation: 'Target level is junior to current level.',
         levelStallRates: [],
+        basis: 'not-applicable',
+        hasUnmodelledLateralStep: false,
       },
       strategicAdvice: ['Select a senior target level to simulate an upward promotion path.'],
     };
@@ -501,25 +554,21 @@ export function resolvePath(
   const totalMax = steps.reduce((sum, s) => sum + s.durationYears.max, 0);
 
   // Compute compound probability based on stall rates
-  const stallRates = steps.map((s) => ({
+  const stallRates = steps.filter((s) => !s.isCompanySwitch).map((s) => ({
     levelCode: s.fromLevel.levelCode,
     companyId: s.fromLevel.companyId,
     stallRate: s.fromLevel.timeInLevel.stallRatePct,
   }));
 
+  // Template heuristic only: ∏(1 − stallRate) over templated, unsourced stall rates.
+  // No performance multipliers and no artificial floor — those were unsourced magic numbers.
   let compoundSuccessProb = 1.0;
   for (const item of stallRates) {
     const advanceRate = (100 - item.stallRate) / 100;
     compoundSuccessProb *= advanceRate;
   }
-
-  if (perf === 'EXCEEDS') {
-    compoundSuccessProb = Math.min(0.95, compoundSuccessProb * 1.15);
-  } else if (perf === 'CONSISTENTLY_EXCEEDS') {
-    compoundSuccessProb = Math.min(0.98, compoundSuccessProb * 1.3);
-  }
-
-  const finalProbPercent = Math.max(5, Math.round(compoundSuccessProb * 100));
+  const finalProbPercent = Math.round(compoundSuccessProb * 100);
+  const hasUnmodelledLateralStep = steps.some((s) => s.isCompanySwitch);
 
   // Build Annual Comp Trajectory in INR
   const compTimeline: CompDataPoint[] = [];
@@ -554,8 +603,9 @@ export function resolvePath(
 
   // Strategic Advice
   if (steps.some((s) => s.isCompanySwitch)) {
+    const pctLabel = formatPctChange(fromComp, toComp);
     advice.push(
-      `Cross-company moves to ${targetLevel.companyId.toUpperCase()} typically yield substantial compensation leaps (+${compJumpPct}%). Prepare system design and concurrency depth 3-4 months prior.`
+      `This plan includes a cross-company move to ${targetLevel.companyId.toUpperCase()}; its external hiring bar is not modelled here. Ladder-median comp change: ${formatINRChange(compDiff)}${pctLabel ? ` (${pctLabel})` : ''} (crowdsourced estimate). Prepare system design and concurrency depth 3-4 months prior.`
     );
   }
   if (sourceLevel.isTerminal) {
@@ -589,8 +639,10 @@ export function resolvePath(
     probability: {
       percentage: finalProbPercent,
       timeframeYears: Number(totalLikely.toFixed(1)),
-      formulaExplanation: `Calculated from empirical stall rates across ${steps.length} ladder step(s): ∏(1 - stallRate_i) adjusted for ${perf} performance rating.`,
+      formulaExplanation: `Template estimate: ∏(1 − stallRate) over ${stallRates.length} internal ladder step(s) using per-level stall rates that are templated and unsourced, not observed promotion data.${hasUnmodelledLateralStep ? ' Cross-company steps are not modelled (external hiring bar unknown).' : ''}`,
       levelStallRates: stallRates,
+      basis: CAREER_PATH_PROBABILITY_BASIS,
+      hasUnmodelledLateralStep,
     },
     strategicAdvice: advice,
   };
@@ -619,11 +671,13 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
       totalTimeFromGraduation: { min: 0, likely: 0, max: 0 },
       compTimeline: [],
       alternateSteppingStones: [],
+      entryLikelihood: null,
       probability: {
-        percentage: 0,
+        percentage: null,
         timeframeYears: 0,
         formulaExplanation: 'Target level does not exist.',
         levelStallRates: [],
+        basis: 'not-applicable',
       },
       strategicAdvice: ['Please select a valid company and target role from our verified ladders.'],
     };
@@ -641,23 +695,23 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
 
     if (profile.collegeTier === 'Tier 1') {
       adjustedLikelihood = route.likelihoodByTier.tier1;
-      likelihoodReason = `${dreamCompany.name} conducts Day 1/Day 2 on-campus hiring drives at Tier 1 colleges (IITs, BITS, top NITs).`;
+      likelihoodReason = `Template estimate for Tier 1 campuses: large employers often recruit on campus at Tier 1 colleges. ${dreamCompany.name}'s actual campus list and slot are not on file.`;
     } else if (profile.collegeTier === 'Tier 2') {
       adjustedLikelihood = route.likelihoodByTier.tier2;
-      likelihoodReason = `${dreamCompany.name} conducts selective on-campus or pooled campus drives at premier private and state universities.`;
+      likelihoodReason = `Template estimate for Tier 2 campuses: on-campus or pooled drives are possible but selective. ${dreamCompany.name}'s actual campus list is not on file.`;
     } else {
       adjustedLikelihood = route.likelihoodByTier.tier3;
-      likelihoodReason = `On-campus visits are rare for ${dreamCompany.name} at Tier 3 campuses. Prime pathways are national hackathons (e.g. Flipkart GRiD, CodeVita) or off-campus qualifier drives.`;
+      likelihoodReason = `Template estimate for Tier 3 campuses: on-campus visits by large employers are less common, so national hackathons (e.g. Flipkart GRiD, CodeVita) or off-campus drives are usually the main routes. ${dreamCompany.name}'s actual campus list is not on file.`;
     }
 
     if (profile.internshipStatus === 'ppo' && route.routeType === 'intern-to-full-time') {
       adjustedLikelihood = 'High';
-      likelihoodReason = 'Holding an active PPO guarantees direct conversion upon project review approval.';
+      likelihoodReason = 'You hold a PPO: conversion to full-time is the most direct route, subject to the offer terms and any final review.';
     }
 
     if (profile.cgpaBracket === 'below_6' && route.eligibility.cgpaMin > 6.0) {
       adjustedLikelihood = 'Low';
-      likelihoodReason = `Current CGPA (<6.0) is below ${dreamCompany.name}'s standard ${route.eligibility.cgpaMin} shortlisting cutoff. Hackathon or referral route recommended to bypass ATS filters.`;
+      likelihoodReason = `Current CGPA (<6.0) is below a typical campus cutoff of ${route.eligibility.cgpaMin} (template, not company-specific; ${dreamCompany.name}'s actual cutoff is not on file). Hackathon or referral routes may not apply a CGPA filter.`;
     }
 
     const offerINR = profile.collegeTier === 'Tier 1'
@@ -748,12 +802,21 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
     stallRate: s.fromLevel.timeInLevel.stallRatePct,
   }));
 
-  let compoundSuccessProb = 1.0;
-  for (const item of stallRates) {
-    const advanceRate = (100 - item.stallRate) / 100;
-    compoundSuccessProb *= advanceRate;
+  // Post-hire ladder template estimate only (ignores admission). With zero steps there is
+  // nothing to model, so we report null rather than 100%. No artificial floor.
+  let finalProbPercent: number | null = null;
+  if (stallRates.length > 0) {
+    let compoundAdvanceProb = 1.0;
+    for (const item of stallRates) {
+      compoundAdvanceProb *= (100 - item.stallRate) / 100;
+    }
+    finalProbPercent = Math.round(compoundAdvanceProb * 100);
   }
-  const finalProbPercent = Math.max(5, Math.round(compoundSuccessProb * 100));
+
+  // Qualitative entry likelihood: best adjustedLikelihood across entry routes.
+  const entryLikelihood: 'High' | 'Medium' | 'Low' | null = entryRoutes.reduce<
+    'High' | 'Medium' | 'Low' | null
+  >((best, r) => (best === null || ENTRY_LIKELIHOOD_RANK[r.adjustedLikelihood] > ENTRY_LIKELIHOOD_RANK[best] ? r.adjustedLikelihood : best), null);
 
   // Build Comp Timeline starting from Graduation Year
   const compTimeline: CompDataPoint[] = [];
@@ -968,7 +1031,7 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
 
   if (effectiveYearOfStudy === progLength - 1) {
     advice.push(
-      `Internship Priority: You are in your prime summer internship recruitment window. Securing a summer internship and converting to PPO has an 80%+ conversion rate at ${dreamCompany.name}.`
+      `Internship Priority: You are in your prime summer internship recruitment window. A summer internship that converts to a PPO is often the most direct entry route; ${dreamCompany.name}'s conversion rate is not on file.`
     );
   }
 
@@ -1003,11 +1066,15 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
     },
     compTimeline,
     alternateSteppingStones,
+    entryLikelihood,
     probability: {
       percentage: finalProbPercent,
       timeframeYears: Number(totalLikely.toFixed(1)),
-      formulaExplanation: `Calculated from empirical stall rates across ${steps.length} promotion milestones post-graduation: ∏(1 - stallRate_i).`,
+      formulaExplanation: steps.length > 0
+        ? `Post-hire ladder template estimate: ∏(1 − stallRate) over ${steps.length} promotion step(s) using templated, unsourced stall rates. Ignores admission/hiring; not a success probability.`
+        : 'No promotion steps between entry and target level; nothing to estimate. Admission is not modelled as a probability.',
       levelStallRates: stallRates,
+      basis: steps.length > 0 ? CAREER_PATH_PROBABILITY_BASIS : 'not-applicable',
     },
     strategicAdvice: advice,
     eligibilityWindows,

@@ -12,7 +12,7 @@ import {
 } from '../../ui';
 import { Compass, Building2, ArrowRight, Zap, Target, TrendingUp } from 'lucide-react';
 import { useProfile } from '../../../../features/suite/profile/ProfileContext';
-import { getCandidateTierStatus } from '../../../../features/suite/integration/trajectory';
+import { resolveCandidateTierStatus } from '../../../../features/suite/integration/trajectory';
 
 const TIER_CALIBRATION_DATA = [
   { tier: 'Tier 1 Product & HFT', companies: 'Google, Uber, Tower Research, Graviton', ctcRange: '₹35 - ₹65 LPA', experience: '0 - 2 Yrs', hiringBar: 'DSA Hard + Concurrency' },
@@ -24,7 +24,7 @@ const TIER_CALIBRATION_DATA = [
 export function SpruceCareerPathHubPage() {
   const navigate = useNavigate();
   const { profile } = useProfile();
-  const tierStatus = getCandidateTierStatus(profile);
+  const tierStatus = resolveCandidateTierStatus(profile);
 
   return (
     <SpruceShell>
@@ -49,7 +49,7 @@ export function SpruceCareerPathHubPage() {
                   Calibrated for {tierStatus.currentTier || 'Campus Entry'}
                 </h3>
                 <p className="sp-body-sm text-sp-muted mt-1">
-                  Based on your verified skills, projects, and educational credentials.
+                  Based on skills parsed from your resume, plus your projects and education. Heuristic tiering, not a hiring prediction.
                 </p>
               </div>
 
@@ -64,6 +64,22 @@ export function SpruceCareerPathHubPage() {
               </div>
             </div>
           </MintPanel>
+        )}
+        {!tierStatus && (
+          <Card className="p-6 bg-sp-surface">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="sp-eyebrow text-sp-muted font-bold">Market Tier Positioning</span>
+                <h3 className="sp-h2 text-sp-ink mt-0.5">Add your resume to see positioning</h3>
+                <p className="sp-body-sm text-sp-muted mt-1">
+                  We only show a tier once we have skills parsed from your resume. Nothing is estimated without it.
+                </p>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => navigate('/tools/resume-checker')}>
+                Add resume
+              </Button>
+            </div>
+          </Card>
         )}
 
         {/* 2 Hub Sub-Pages as Tiles */}
@@ -129,7 +145,7 @@ export function SpruceCareerPathHubPage() {
           <div>
             <h2 className="sp-h1 text-sp-ink">India Tech Market Tier Benchmarks</h2>
             <p className="sp-body-sm text-sp-muted mt-1">
-              Verified starting packages and evaluation criteria across enterprise hiring tiers.
+              HireFlow estimate: indicative starting packages and evaluation focus across hiring tiers. Not sourced offer data.
             </p>
           </div>
 
@@ -147,7 +163,7 @@ export function SpruceCareerPathHubPage() {
                     </span>
                   ),
                 },
-                { key: 'experience', header: 'Typical Tenure' },
+                { key: 'experience', header: 'Experience band' },
                 { key: 'hiringBar', header: 'Interview Focus Bar' },
               ]}
               data={TIER_CALIBRATION_DATA}

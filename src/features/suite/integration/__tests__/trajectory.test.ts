@@ -4,17 +4,23 @@
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
-import { getCandidateTierStatus } from '../trajectory';
+import { getCandidateTierStatus, resolveCandidateTierStatus } from '../trajectory';
 import { CandidateProfile } from '../../profile/types';
 
 describe('Career Trajectory Engine (trajectory.ts)', () => {
-  it('returns appropriate fallback defaults when candidate profile is null', () => {
+  // CP-04 (audit 2026-12-04): with no profile we must not invent a readiness score or gaps.
+  it('returns null when candidate profile is null (no fabricated positioning)', () => {
+    expect(resolveCandidateTierStatus(null)).toBeNull();
+    expect(resolveCandidateTierStatus(undefined)).toBeNull();
+  });
+
+  it('deprecated getCandidateTierStatus(null) returns an empty status with no invented gaps or score', () => {
     const res = getCandidateTierStatus(null);
-    expect(res.currentTier).toBe('Tier C');
-    expect(res.nextTier).toBe('Tier B');
-    expect(res.tierGaps.length).toBeGreaterThan(0);
-    expect(res.recommendedBriefIds.length).toBeGreaterThan(0);
-    expect(res.readinessScore).toBeGreaterThanOrEqual(0);
+    expect(res.readinessScore).toBe(0);
+    expect(res.tierGaps).toEqual([]);
+    expect(res.recommendedBriefIds).toEqual([]);
+    expect(res.keyStrengths).toEqual([]);
+    expect(res.summaryStatement).toMatch(/Add your resume/);
   });
 
   it('classifies high-evidence distributed systems engineer as Tier S', () => {

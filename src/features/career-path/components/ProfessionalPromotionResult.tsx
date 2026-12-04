@@ -11,7 +11,8 @@ import {
   Users,
 } from 'lucide-react';
 import type { PromotionPlan, PerformanceBracket } from '../../../lib/careerEngine';
-import { formatINR, formatINRRange } from '../../../lib/careerEngine';
+import { formatINR, formatINRRange, formatINRChange, formatPctChange } from '../../../lib/careerEngine';
+import { CAREER_PATH_LABELS } from '../../../config/careerPath';
 import { CompensationTrajectoryChart } from './CompensationTrajectoryChart';
 import { PromotionBlockersChecklist } from './PromotionBlockersChecklist';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
@@ -34,6 +35,11 @@ export function ProfessionalPromotionResult({
   headingRef,
 }: ProfessionalPromotionResultProps) {
   const [showFormulaDetails, setShowFormulaDetails] = useState(false);
+
+  const lateralSteps = profResult.steps.filter((s) => s.isCompanySwitch);
+  const compPct = formatPctChange(profResult.compJump.from, profResult.compJump.to);
+  const compDiff = profResult.compJump.diff;
+  const compChangeClass = compDiff > 0 ? 'text-volt' : compDiff < 0 ? 'text-amber-400' : 'text-foreground';
 
   const isSeniorOrAbove =
     profResult.targetLevel &&
@@ -81,8 +87,8 @@ export function ProfessionalPromotionResult({
               Where can I reach? (Target Level &amp; Switch Plan)
             </h3>
           </div>
-          <span className="px-3 py-1 rounded-full text-xs font-mono font-black bg-volt/10 text-volt border border-volt/30">
-            ~{profResult.probability.percentage}% Historical Feasibility
+          <span className="px-3 py-1 rounded-full text-xs font-mono font-black bg-surface-2 text-muted border border-border">
+            Heuristic plan • not a probability
           </span>
         </div>
 
@@ -113,12 +119,14 @@ export function ProfessionalPromotionResult({
           </div>
 
           <div className="bg-surface-2/40 rounded p-4 border border-border">
-            <span className="text-xs font-bold text-muted uppercase font-mono">Statistical Feasibility</span>
-            <span className="text-2xl font-mono font-black text-volt block mt-1">
-              {profResult.probability.percentage}%
+            <span className="text-xs font-bold text-muted uppercase font-mono">Path Composition</span>
+            <span className="text-2xl font-mono font-black text-foreground block mt-1">
+              {profResult.steps.length - lateralSteps.length} internal • {lateralSteps.length} cross-company
             </span>
             <span className="text-xs text-muted mt-1 block">
-              Historical estimate for {profPerformance} rating; not a guarantee
+              {lateralSteps.length > 0
+                ? `${CAREER_PATH_LABELS.externalHiringBarNotModelled}. Timing assumes a ${profPerformance} rating.`
+                : `Internal ladder steps only. Timing assumes a ${profPerformance} rating.`}
             </span>
           </div>
         </div>
@@ -131,19 +139,25 @@ export function ProfessionalPromotionResult({
             className="text-xs font-bold text-volt hover:underline flex items-center gap-1 cursor-pointer font-mono"
           >
             <Info className="w-3.5 h-3.5" />
-            {showFormulaDetails
-              ? 'Hide Feasibility Model Details'
-              : 'View Empirical Stall Rates & Methodology'}
+            {showFormulaDetails ? 'Hide Ladder Template Details' : 'View Ladder Template Details'}
           </button>
 
           {showFormulaDetails && (
             <div className="mt-3 bg-surface-2/40 rounded p-4 border border-border text-xs space-y-2">
               <span className="font-mono font-black text-foreground block uppercase">
-                Empirical Feasibility Methodology
+                Ladder Template Details
               </span>
               <p className="text-secondary leading-relaxed">
-                {profResult.probability.formulaExplanation}
+                Per-level stall rates below are {CAREER_PATH_LABELS.stallRateEstimate}: they come from
+                ladder templates, not from observed promotion data, so we do not combine them into a
+                success percentage.
               </p>
+              {lateralSteps.length > 0 && (
+                <p className="text-secondary leading-relaxed">
+                  {lateralSteps.map((s) => `${s.fromLevel.companyId.toUpperCase()} ${s.fromLevel.levelCode} → ${s.toLevel.companyId.toUpperCase()} ${s.toLevel.levelCode}`).join(', ')}
+                  : {CAREER_PATH_LABELS.externalHiringBarNotModelled}.
+                </p>
+              )}
               <div className="grid sm:grid-cols-3 gap-2 pt-1">
                 {profResult.probability.levelStallRates.map((sr, idx) => (
                   <div key={idx} className="p-2.5 bg-surface rounded border border-border">
@@ -151,7 +165,7 @@ export function ProfessionalPromotionResult({
                       {sr.companyId.toUpperCase()} • {sr.levelCode}
                     </span>
                     <span className="text-muted text-[10px] font-mono">
-                      Historical Stall Rate: {sr.stallRate}%
+                      Stall rate ~{sr.stallRate}% ({CAREER_PATH_LABELS.stallRateEstimate})
                     </span>
                   </div>
                 ))}
@@ -179,11 +193,11 @@ export function ProfessionalPromotionResult({
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="bg-surface-2/40 rounded p-4 border border-border">
             <span className="text-xs font-bold text-muted uppercase font-mono">
-              Projected Annual Comp Jump
+              Comp change (estimate)
             </span>
-            <span className="text-2xl font-mono font-black text-volt block mt-1">
-              +{formatINR(profResult.compJump.diff)} (
-              {profResult.compJump.percentage > 0 ? `+${profResult.compJump.percentage}%` : '0%'})
+            <span className={`text-2xl font-mono font-black block mt-1 ${compChangeClass}`}>
+              {formatINRChange(compDiff)}
+              {compPct ? ` (${compPct})` : ''}
             </span>
             <span className="text-xs text-muted mt-1 block font-mono">
               {formatINR(profResult.compJump.from)} &rarr; {formatINR(profResult.compJump.to)}

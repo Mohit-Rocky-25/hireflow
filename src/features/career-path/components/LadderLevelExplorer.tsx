@@ -1,6 +1,6 @@
 // ============================================================
 // HIREFLOW CAREER PATH — LADDER LEVEL EXPLORER
-// Interactive comparison of verified engineering career ladders
+// Interactive comparison of engineering career ladders (crowdsourced estimates)
 // Level progression (L3–L8, TCS Ninja/Digital/Prime, etc.)
 // ============================================================
 
@@ -10,6 +10,8 @@ import { Dropdown } from '../../../components/career-path/Dropdown';
 import { sanitizeUrl } from '@/lib/security';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
+import { CAREER_PATH_LABELS } from '../../../config/careerPath';
+import { classifyLadderSources } from '../sourceQuality';
 import {
   Clock,
   ShieldCheck,
@@ -92,6 +94,7 @@ export function LadderLevelExplorer({
   const activeDetailLevel: CareerLevel | undefined =
     activeLadderLevels.find((lvl) => lvl.levelCode === selectedLevelCode) ||
     activeLadderLevels[0];
+  const activeSourceQuality = classifyLadderSources(activeDetailLevel?.sources);
 
   const handleSelectLevel = (lvl: CareerLevel) => {
     setSelectedLevelCode(lvl.levelCode);
@@ -109,11 +112,11 @@ export function LadderLevelExplorer({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 flex-wrap">
-              <h2 className="text-xl font-black text-white">Explore Verified India Ladders</h2>
+              <h2 className="text-xl font-black text-white">Explore India Ladders</h2>
               <DataProvenanceModal triggerButtonText="Data Sources & Disclosures" />
             </div>
             <p className="text-xs sm:text-sm text-silver mt-1">
-              Real promotion cadences, committee review criteria, time-in-level statistics, and verified India CTC packages.
+              Promotion cadences, committee review criteria, time-in-level estimates, and crowdsourced India CTC estimates.
             </p>
           </div>
           {/* Track Selector */}
@@ -298,17 +301,17 @@ export function LadderLevelExplorer({
                     <span className="text-xs text-muted font-mono font-bold">
                       {getEquivalenceHumanLabel(activeDetailLevel.equivalenceGroup)}
                     </span>
-                    {activeDetailLevel.confidence === 'verified' ? (
+                    {activeSourceQuality === 'page-sourced' ? (
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-volt/10 text-volt border border-volt/30 flex items-center gap-1">
-                        <ShieldCheck className="w-3 h-3" /> Verified (2+ Sources)
+                        <ShieldCheck className="w-3 h-3" /> {CAREER_PATH_LABELS.pageSourced}
                       </span>
-                    ) : activeDetailLevel.confidence === 'community' ? (
+                    ) : activeSourceQuality === 'crowdsourced-estimate' ? (
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-surface-2 text-muted border border-border">
-                        Community Data
+                        {CAREER_PATH_LABELS.crowdsourcedEstimate}
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                        Estimate (Unverified)
+                        {CAREER_PATH_LABELS.needsRecheck}
                       </span>
                     )}
                   </div>
@@ -483,6 +486,7 @@ export function LadderLevelExplorer({
                       <div className="p-3 bg-surface-2/40 rounded border border-border">
                         <span className="text-[10px] font-bold text-muted block uppercase font-mono">Stall Rate</span>
                         <span className="text-base font-mono font-black text-amber-400">~{activeDetailLevel.timeInLevel.stallRatePct}%</span>
+                        <span className="text-[10px] text-muted block font-mono">{CAREER_PATH_LABELS.stallRateEstimate}</span>
                       </div>
                     </div>
                     <div className="p-2.5 rounded bg-black/60 border border-charcoal text-[11px] text-silver">
@@ -624,7 +628,7 @@ export function LadderLevelExplorer({
                     >
                       <span className="flex items-center gap-2">
                         <Info className="w-3.5 h-3.5 text-volt" />
-                        Where does this data come from? (Verified Sources &amp; Verification Date)
+                        Where does this data come from? (Sources &amp; Last-Checked Date)
                       </span>
                       {isSourcesOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
@@ -632,11 +636,12 @@ export function LadderLevelExplorer({
                     {isSourcesOpen && (
                       <div className="px-4 pb-4 pt-2 border-t border-border space-y-3 text-xs">
                         <div className="flex items-center justify-between text-[11px] text-muted pb-1 border-b border-border/40 font-mono">
-                          <span>Last Verified: <strong className="text-foreground">{activeDetailLevel.lastVerified}</strong></span>
-                          <span>Confidence: <strong className="text-foreground capitalize">{activeDetailLevel.confidence}</strong></span>
+                          <span>Last checked: <strong className="text-foreground">{activeDetailLevel.lastVerified}</strong></span>
+                          <span>Source quality: <strong className="text-foreground">{activeSourceQuality === 'page-sourced' ? CAREER_PATH_LABELS.pageSourced : activeSourceQuality === 'crowdsourced-estimate' ? CAREER_PATH_LABELS.crowdsourcedEstimate : CAREER_PATH_LABELS.needsRecheck}</strong></span>
                         </div>
                         <p className="text-secondary">
-                          All numbers reflect actual India office compensation and verified company promotion frameworks. Sourced from:
+                          Salaries are crowdsourced estimates and may not reflect current offers. Links below that point to a site's
+                          home or index page are general references, not page-level evidence for this level.
                         </p>
                         <div className="space-y-2">
                           {activeDetailLevel.sources.map((s, sIdx) => (

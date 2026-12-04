@@ -1,6 +1,8 @@
 // ============================================================
 // Campus & Fresher Hiring Routes Catalog — India Market
-// Documented hiring routes, college tier offers, and selection rounds
+// Generic route TEMPLATES applied to every company (not company-specific):
+// selection rounds, CGPA minimums and tier likelihoods are template values.
+// Notes must not carry unsourced statistics or guarantees.
 // ============================================================
 
 import type { HiringRoute } from './types';
@@ -43,7 +45,7 @@ export function createHiringRoutes(
         tier2: tier2Likelihood,
         tier3: tier3Likelihood,
       },
-      notes: `Primary hiring channel for ${companyName} in India. Day 1/Day 2 presence at Tier-1 campuses (IITs/BITS/NITs).`,
+      notes: `Template route: on-campus hiring is a common fresher channel for large employers in India. ${companyName}'s actual campus list and slot (Day 1/Day 2) are not on file.`,
     },
     {
       routeType: 'intern-to-full-time',
@@ -71,7 +73,7 @@ export function createHiringRoutes(
         tier2: 'Medium',
         tier3: 'Low',
       },
-      notes: 'Highest conversion rate route into full-time roles. 60-75% of intern cohorts receive PPOs upon successful project delivery.',
+      notes: 'Template route: an internship that converts to a Pre-Placement Offer is often a direct path to a full-time role. Company-specific conversion rates are not on file.',
     },
     {
       routeType: 'hackathon-competition',
@@ -128,7 +130,7 @@ export function createHiringRoutes(
         tier2: 'Low',
         tier3: 'Low',
       },
-      notes: 'High applicant volume channel (100k+ applicants). Requires strong open-source portfolio or high competitive programming rating.',
+      notes: 'Template route: off-campus applications usually face a large applicant pool; a strong project portfolio or competitive programming record helps you stand out.',
     },
     {
       routeType: 'referral',
@@ -157,7 +159,7 @@ export function createHiringRoutes(
         tier2: 'Medium',
         tier3: 'Low',
       },
-      notes: 'Bypasses standard portal queue. A referral from a Staff/Senior engineer guarantees recruiter review within 14 days.',
+      notes: 'Template route: a referral can get your application in front of a recruiter sooner than a cold portal application. Review timelines vary and are not guaranteed.',
     },
   ];
 
