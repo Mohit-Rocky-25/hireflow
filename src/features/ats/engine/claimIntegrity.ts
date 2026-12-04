@@ -42,6 +42,10 @@ interface EvidenceLike {
   isNegated?: boolean;
 }
 
+// "10 years of Python experience": a skill-specific years claim
+const SKILL_YEARS_CLAIM_REGEX =
+  /(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)\s+of\s+(?!(?:hands[\s-]?on|professional|industry|work|relevant|total)\b)([A-Z][\w+#.\/-]*(?:\s+[A-Z][\w+#.\/-]*)?)\s+(?:experience|exp)\b/;
+
 const YEARS_CLAIM_REGEX =
   /(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:(?:hands[\s-]?on|professional|industry|work|relevant|total)\s+)?(?:experience|exp)\b/i;
 const SENIOR_WORD_REGEX = /\b(?:senior|sr\.?|lead|principal|staff|architect|head\s+of)\b/i;
@@ -80,6 +84,22 @@ export function analyzeClaimIntegrity(input: {
         severity: claimedMonths - datedMonths >= 24 ? 'high' : 'medium',
         quote: yearsMatch[0],
         message: `Your summary claims ${yearsMatch[0]}, but your dated professional roles add up to ${formatYears(datedMonths)}. Recruiters check dates; either add the missing roles with dates or change the claim to match.`,
+      });
+    }
+  }
+
+  // 1b. "10 years of Python experience" vs everything dated on the resume (jobs and internships). Softer
+  // than 1: skill years can include study or personal work, so this asks for clarity, not correction.
+  const skillYearsMatch = claimText.match(SKILL_YEARS_CLAIM_REGEX);
+  if (skillYearsMatch && input.employment.length > 0) {
+    const claimedMonths = Math.round(parseFloat(skillYearsMatch[1]) * 12);
+    const datedMonths = Math.max(input.totalWorkMonths, input.professionalMonths, 0);
+    if (claimedMonths - datedMonths >= 24) {
+      findings.push({
+        kind: 'YEARS_CLAIM_EXCEEDS_DATED_ROLES',
+        severity: 'medium',
+        quote: skillYearsMatch[0],
+        message: `Your summary claims ${skillYearsMatch[0]}, but all your dated roles add up to ${formatYears(datedMonths)}. If the extra years are study or personal projects, say so; otherwise a recruiter will read it as an overstatement.`,
       });
     }
   }

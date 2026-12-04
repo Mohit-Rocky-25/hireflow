@@ -28,6 +28,8 @@ function toUsSpelling(word: string): string {
     .replace(/lling$/, 'ling');
 }
 
+const PHRASAL_STRONG_VERBS = new Set(['set up', 'stood up', 'rolled out', 'spun up', 'scaled up', 'built out', 'took over']);
+
 export function isStrongVerb(word: string): boolean {
   return STRONG_VERBS.has(word) || STRONG_VERBS.has(toUsSpelling(word));
 }
@@ -72,7 +74,9 @@ export function analyzeBullet(rawText: string, context?: MetricExtractionContext
 
   // 1. First word strong verb check
   const firstWord = words[0].toLowerCase().replace(/[^a-z-]/g, '');
-  const hasStrongVerb = isStrongVerb(firstWord);
+  const openingPhrase = `${firstWord} ${(words[1] || '').toLowerCase().replace(/[^a-z-]/g, '')}`;
+  // Phrasal verbs ("Set up Prometheus...", "Rolled out ...") are decisive actions too.
+  const hasStrongVerb = isStrongVerb(firstWord) || PHRASAL_STRONG_VERBS.has(openingPhrase);
   let strongVerbMatched: string | undefined = undefined;
 
   if (hasStrongVerb) {

@@ -99,7 +99,13 @@
     "Halved",
     "Doubled",
     "Tripled",
-    "Rebuilt"
+    "Rebuilt",
+    "Owned",
+    "Ran",
+    "Fine-tuned",
+    "Onboarded",
+    "Prioritised",
+    "Prioritized"
   ],
   "weakPhrases": [
     "responsible for",

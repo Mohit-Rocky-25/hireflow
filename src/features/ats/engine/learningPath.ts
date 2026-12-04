@@ -245,11 +245,16 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
         rewritten = `${suggestedVerb} ${stripWeakPrefix(original).replace(/\.$/, '')}`;
         weakness = `Starts with "${bullet.weakPhrase}", which hides what you did. Lead with your own action.`;
       } else if (!startsWithVerb) {
-        // Opens with an outcome or noun: offer a placeholder, never a verb that adds a claim.
-        suggestedVerb = '[Your action verb]';
-        // Keep original casing: the first word may be a project or product name.
-        rewritten = `${suggestedVerb} ${original.replace(/\.$/, '')}`;
-        weakness = 'Opens with the outcome or a noun instead of your action. Lead with what you did (for example "Built ..." or "Analysed ...").';
+        // Opens with an outcome ("Crash rate dropped from 2.1% to 0.4% ..."): keep it, and ask for the
+        // action that caused it in front. Never a verb that adds a claim; keep the original casing.
+        suggestedVerb = '[What you did]';
+        rewritten = `${suggestedVerb} → ${original.replace(/\.$/, '')}`;
+        weakness = 'Opens with the outcome instead of your action. Put what you did first (for example "Fixed …, cutting …").';
+      } else if (isAssisted) {
+        // "Helped migrate ..." keeps the candidate's words and asks for their own part.
+        suggestedVerb = original.split(/\s+/)[0];
+        rewritten = `${original.replace(/\.$/, '')} [say which part you did yourself]`;
+        weakness = `"${suggestedVerb}" hides your own part. Say what you did yourself.`;
       } else {
         // Keep the candidate's own verb; the gap is specificity or a missing result.
         suggestedVerb = original.split(/\s+/)[0];

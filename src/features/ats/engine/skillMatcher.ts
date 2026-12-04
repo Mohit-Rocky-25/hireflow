@@ -59,6 +59,7 @@ function escapeRegex(str: string): string {
 
 import { scanSkillMentions } from './jdSpecification';
 import { isNegatedUsageText } from './statementExtractor';
+import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 
 function buildAliasRegex(alias: string): RegExp {
   const escaped = escapeRegex(alias);
@@ -907,11 +908,18 @@ export function matchRequiredSkills(
     });
   }
 
-  // 3. Pass 2: Check Implication and Substitute graphs for missing single skills
+  // 3. Pass 2: Check Implication and Substitute graphs for missing single skills, and for skills that
+  // appear only in the skills list while a child skill shows real work (Python listed + FastAPI service
+  // deployed -> Python is inferred from that work, not left "weak").
   for (let i = 0; i < skillResults.length; i++) {
     const result = skillResults[i];
     const req = requiredSkills[i];
-    if (result.found) continue;
+    const skillsListOnly =
+      result.found &&
+      result.status === 'weak' &&
+      (result.evidence || []).length > 0 &&
+      (result.evidence || []).every((e) => e.sourceType === 'SKILLS_SECTION');
+    if (result.found && !skillsListOnly) continue;
     if (
       req.unresolved ||
       req.logicalExpression?.operator === 'UNRESOLVED' ||
@@ -930,6 +938,8 @@ export function matchRequiredSkills(
 
     for (const [parentId, impliesList] of IMPLIES_MAP.entries()) {
       if (!impliesList.includes(result.skillId)) continue;
+      // Upgrading a skills-list-only entry needs a child that can only mean this skill.
+      if (skillsListOnly && !SINGLE_PARENT_IMPLICATIONS.has(parentId)) continue;
       const parentSkill = SKILL_BY_ID.get(parentId);
       if (!parentSkill) continue;
       const existing = directlyFoundSkillIds.has(parentId) ? skillResults.find(s => s.skillId === parentId) : undefined;
@@ -960,9 +970,11 @@ export function matchRequiredSkills(
           isSubstitute: true,
           substituteFor: `Implied by ${parentName}`,
         },
+        ...(skillsListOnly ? result.evidence || [] : []),
       ];
       continue;
     }
+    if (skillsListOnly) continue;
 
     // Check substitute graph (e.g. candidate has MySQL, JD prefers PostgreSQL)
     const substitutes = SUBSTITUTE_GRAPH.get(result.skillId);

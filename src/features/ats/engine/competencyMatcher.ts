@@ -30,7 +30,8 @@ import {
   parseLogicalRequirement,
   evaluateLogicalExpression,
 } from './logicalExpression';
-import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { IMPLIES_MAP, SKILL_BY_ID } from '../knowledge/taxonomy';
+import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 import compositeInferenceRules from '../knowledge/compositeInferenceRules.json';
 
 interface CompositeRuleAtom {
@@ -463,6 +464,51 @@ function evaluateOrAlternativesForReq(
  * Evaluates a single target competency requirement against candidate evidence and citations.
  * Implements Decisions A, B, C, and D.
  */
+/**
+ * One-hop implication from demonstrated work: a FastAPI service built in a job shows Python, Embedded C
+ * drivers show C. Only a child skill with real, positive, non-skills-list evidence counts; the result is
+ * reported as inferred (never verified) and cites the child's own bullet.
+ */
+function evaluateImpliedByDemonstratedChild(
+  reqId: string,
+  canonical: string,
+  profile: StructuredCandidateProfile,
+  ledger?: CitationLedger
+): RequirementMatchResult | null {
+  const childIds = new Set<string>();
+  for (const [childId, implied] of IMPLIES_MAP.entries()) {
+    if (implied.includes(reqId) && SINGLE_PARENT_IMPLICATIONS.has(childId)) childIds.add(childId);
+  }
+  if (childIds.size === 0) return null;
+  const records = profile.allEvidenceRecords.filter(
+    (e) =>
+      e.sourceType !== 'SKILLS_SECTION' &&
+      e.competencyIds.some((c) => childIds.has(c)) &&
+      !isNegativePolarity(getEffectivePolarity(e, e.competencyIds.filter((c) => childIds.has(c)))) &&
+      (e.candidateContribution === 'DIRECT_IMPLEMENTATION' ||
+        e.candidateContribution === 'ARCHITECTURE_DESIGN' ||
+        e.candidateContribution === 'OPERATIONAL_RESPONSIBILITY' ||
+        e.candidateContribution === 'OWNERSHIP')
+  );
+  if (records.length === 0) return null;
+  const childId = records[0].competencyIds.find((c) => childIds.has(c)) || '';
+  const childName = resolveCanonicalName(childId, childId);
+  const ids = new Set(records.map((r) => r.id));
+  return {
+    requirementId: reqId,
+    canonical,
+    status: 'PARTIALLY_SATISFIED',
+    matchMethod: 'INFERRED',
+    evidenceIds: records.map((r) => r.id),
+    citationIds: ledger ? ledger.citations.filter((c) => c.evidenceId && ids.has(c.evidenceId) && c.claimSupport !== 'CONTRADICTED').map((c) => c.id) : [],
+    competencyIds: Array.from(new Set([reqId, ...records.flatMap((r) => r.competencyIds)])),
+    evidenceContexts: records.map((r) => `${r.sourceType}::${r.environmentMaturity}`),
+    limitations: [`Inferred from hands-on ${childName} work; "${canonical}" is not named in that bullet.`],
+    explanation: `Implied by demonstrated ${childName} work.`,
+    confidence: 0.7,
+  };
+}
+
 export function evaluateSingleCompetency(
   req: JdRequirement,
   profile: StructuredCandidateProfile,
@@ -661,6 +707,10 @@ export function evaluateSingleCompetency(
     const compositeMatch = evaluateCompositeInferenceRule(reqId, canonical, req, profile, ledger, options);
     if (compositeMatch) {
       return compositeMatch;
+    }
+    const impliedMatch = evaluateImpliedByDemonstratedChild(reqId, canonical, profile, ledger);
+    if (impliedMatch) {
+      return impliedMatch;
     }
 
     // No evidence found anywhere
@@ -1005,6 +1055,10 @@ export function evaluateSingleCompetency(
     const compositeMatch = evaluateCompositeInferenceRule(reqId, canonical, req, profile, ledger, options);
     if (compositeMatch) {
       return compositeMatch;
+    }
+    const impliedMatch = evaluateImpliedByDemonstratedChild(reqId, canonical, profile, ledger);
+    if (impliedMatch) {
+      return impliedMatch;
     }
     matchedEvidence.push(...skillsOnlyRecords);
     status = 'PARTIALLY_SATISFIED';

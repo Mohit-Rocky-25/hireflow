@@ -122,6 +122,17 @@ const UNIT_CANONICAL_MAP: Record<string, string> = {
   clients: 'clients',
   customer: 'customers',
   customers: 'customers',
+  // Product and team scale ("5,000+ installs", "led 9 engineers", "80,000 merchants", "40k articles")
+  install: 'installs',
+  installs: 'installs',
+  merchant: 'merchants',
+  merchants: 'merchants',
+  engineer: 'engineers',
+  engineers: 'engineers',
+  article: 'articles',
+  articles: 'articles',
+  document: 'documents',
+  documents: 'documents',
   incident: 'incidents',
   incidents: 'incidents',
   failure: 'failures',
@@ -216,6 +227,11 @@ const UNIT_DIMENSION_FAMILY: Record<string, string> = {
   mau: 'users',
   clients: 'clients',
   customers: 'customers',
+  installs: 'downloads',
+  merchants: 'customers',
+  engineers: 'team',
+  articles: 'records',
+  documents: 'records',
   incidents: 'incidents',
   failures: 'failures',
   defects: 'defects',
@@ -269,10 +285,10 @@ const COST_NEGATIVE_WHEN_UP_UNITS = new Set([
 ]);
 
 const COST_NOUN_REGEX =
-  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crash(?:es)?(?:\s+rates?)?|false[\s-]+(?:positives?|negatives?|alarms?|alerts?)(?:\s+(?:[a-z]+\s+)?(?:flags?|alerts?|matches|hits|detections?))?|tickets?|complaints?|escalations?|vulnerabilit(?:y|ies)|toil|rework|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
+  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|(?:balancing|boot|startup|start-up|setup|set-up|onboarding|inference|compile|compilation|release|review|resolution|recovery|charging|turnaround|refresh|sync|cold[\s-]+start|launch|report)\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crash(?:es)?(?:\s+rates?)?|false[\s-]+(?:positives?|negatives?|alarms?|alerts?)(?:\s+(?:[a-z]+\s+)?(?:flags?|alerts?|matches|hits|detections?))?|tickets?|complaints?|escalations?|vulnerabilit(?:y|ies)|toil|rework|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|(?:cloud|aws|gcp|azure|infra(?:structure)?|hosting|server|monthly|annual|electricity|vendor)\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
 
 const GAIN_NOUN_REGEX =
-  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau|nps|csat|compliance|satisfaction|completion(?:\s+rates?)?|ratings?|sign-?ups?|installs?|downloads?|ctr|click[\s-]+through(?:\s+rates?)?|repeat[\s-]+(?:order|purchase|visit)s?(?:\s+rates?)?|order\s+rates?|activation(?:\s+rates?)?|open\s+rates?|response\s+rates?|win\s+rates?|renewal(?:\s+rates?)?)\b/i;
+  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau|nps|csat|compliance|satisfaction|completion(?:\s+rates?)?|ratings?|sign-?ups?|installs?|downloads?|ctr|click[\s-]+through(?:\s+rates?)?|repeat[\s-]+(?:order|purchase|visit)s?(?:\s+rates?)?|order\s+rates?|activation(?:\s+rates?)?|open\s+rates?|response\s+rates?|win\s+rates?|renewal(?:\s+rates?)?|f1(?:[\s-]+scores?)?|rouge(?:-[l12])?|bleu|auc|roc[\s-]+auc|map@\d+|ndcg|installs?|downloads?)\b/i;
 
 const NEGATIVE_RATE_NOUN_REGEX =
   /\b(?:error|defect|failure|crash|bounce|drop|timeout|rejection)\s+rates?\b|\b(?:packet\s+loss(?:es)?|downtimes?|churn)\b/i;
@@ -723,7 +739,7 @@ function localizeOffsetInResume(
 }
 
 const KNOWN_WORD_UNITS_ALT =
-  'percent|percentage|milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr|nps|csat|ratings?|points?';
+  'installs?|downloads?|merchants?|engineers?|articles?|documents?|percent|percentage|milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr|nps|csat|ratings?|points?';
 
 const KNOWN_UNIT_ALTERNATION = `%|(?:${KNOWN_WORD_UNITS_ALT})\\b`;
 
@@ -736,6 +752,9 @@ const CURRENCY_PREFIX_PATTERN = '(?:₹|\\$|€|£|\\b(?:inr|usd|eur|gbp|rs\\b\\
  * Deterministically extracts structured MetricEvidence records from resume bullet/block text.
  * Every quote is an exact verbatim substring verified by `text.slice(sourceStart, sourceEnd) === sourceQuote`.
  */
+const SCORE_CHANGE_REGEX =
+  /\b(?:(?:app|play\s+store|store|user|customer|average)\s+)?(?:ratings?|f1(?:[\s-]+scores?)?|precision|recall|accuracy|auc|roc[\s-]+auc|rouge(?:-[l12])?|bleu|ndcg|nps|csat)\b[^.;\d]{0,30}?\bfrom\s+\d+(?:\.\d+)?\s*(?:to|→|->)\s*\d+(?:\.\d+)?(?!\s*(?:%|ms|s\b|seconds?|minutes?|x\b))/gi;
+
 const SWAPPED_RANGE_REGEX =
   /\b(?:down|up|back)\s+to\s+((?:[₹$€£]\s*|rs\.?\s*|inr\s*)?\d[\d,.]*\s*(?:[a-z%]{1,12})?)\s+from\s+((?:[₹$€£]\s*|rs\.?\s*|inr\s*)?\d[\d,.]*\s*(?:[a-z%]{1,12})?)/gi;
 
@@ -798,6 +817,33 @@ export function extractMetricsFromText(
         documentEnd: typeof docStart === 'number' ? docStart + (end - start) : met.documentEnd,
         bulletQuote: met.bulletQuote !== undefined ? text : met.bulletQuote,
       });
+    }
+  }
+  // Unitless score changes ("rating went from 3.9 to 4.6", "F1 improved from 0.81 to 0.89"): read them with a
+  // score unit so the core extractor can judge direction, then restore the candidate's exact words and spans.
+  SCORE_CHANGE_REGEX.lastIndex = 0;
+  while ((m = SCORE_CHANGE_REGEX.exec(text)) !== null) {
+    const start = m.index;
+    const end = start + m[0].length;
+    if ([...base, ...extra].some((b) => typeof b.sourceStart === 'number' && b.sourceStart < end && (b.sourceEnd ?? 0) > start && b.changeType !== 'ABSOLUTE_VALUE')) continue;
+    const phrase = m[0].replace(/(\d(?:[\d.]*\d)?)(?![\d.])/g, '$1 points');
+    const rewritten = text.slice(0, start) + phrase + text.slice(end);
+    for (const met of extractMetricsFromTextCore(rewritten, context)) {
+      if (typeof met.sourceStart !== 'number' || met.sourceStart < start || met.sourceStart >= start + phrase.length) continue;
+      if (met.changeType === 'ABSOLUTE_VALUE') continue;
+      const shiftStart = start - met.sourceStart;
+      const docStart = typeof met.documentStart === 'number' ? met.documentStart + shiftStart : met.documentStart;
+      extra.push({
+        ...met,
+        id: `${met.id}_score`,
+        sourceQuote: text.slice(start, end),
+        sourceStart: start,
+        sourceEnd: end,
+        documentStart: docStart,
+        documentEnd: typeof docStart === 'number' ? docStart + (end - start) : met.documentEnd,
+        bulletQuote: met.bulletQuote !== undefined ? text : met.bulletQuote,
+      });
+      break;
     }
   }
   if (extra.length === 0) return base;
