@@ -1,3 +1,4 @@
+import { fixGapLabel } from '@/features/ats/reportLabels';
 import React, { useState } from 'react';
 import { SpruceShell } from '../../layout/SpruceShell';
 import { PageHeader } from '../../layout/PageHeader';
@@ -716,7 +717,7 @@ export function SpruceResumeCheckerPage() {
                               <span className="sp-ui-label text-sp-ink">{idx + 1}. {fix.title}</span>
                               <StatusChip
                                 status={fix.type === 'missing_must_have' ? 'missing' : 'partial'}
-                                label={fix.type === 'missing_must_have' ? 'Must-have gap' : 'Evidence gap'}
+                                label={fixGapLabel(fix.type)}
                               />
                             </div>
                             <p className="sp-body-sm text-sp-muted mt-1.5 leading-relaxed">

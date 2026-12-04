@@ -143,7 +143,12 @@ export function atsToAuditInput(input: AtsAuditAdapterInput): RecordAuditInput {
 
   if (Array.isArray(result.fixFirst)) {
     for (const item of result.fixFirst) {
-      const category = item.type === 'missing_must_have' ? 'skill' : item.type === 'weak_bullet' ? 'impact' : 'format';
+      const category =
+        item.type === 'missing_must_have' || item.type === 'missing_preferred' || item.type === 'weak_evidence'
+          ? 'skill'
+          : item.type === 'weak_bullet'
+            ? 'impact'
+            : 'format';
       const id = makeGapId(category, item.title);
       if (!seenGapIds.has(id)) {
         seenGapIds.add(id);

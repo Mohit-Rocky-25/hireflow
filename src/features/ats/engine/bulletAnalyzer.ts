@@ -28,7 +28,7 @@ function toUsSpelling(word: string): string {
     .replace(/lling$/, 'ling');
 }
 
-function isStrongVerb(word: string): boolean {
+export function isStrongVerb(word: string): boolean {
   return STRONG_VERBS.has(word) || STRONG_VERBS.has(toUsSpelling(word));
 }
 

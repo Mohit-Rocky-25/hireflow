@@ -3,6 +3,7 @@
 // What ATS parsed counters, contact verification, sections, bottlenecks, weak bullets
 // ============================================================
 
+import { fixGapLabel } from '@/features/ats/reportLabels';
 import React from 'react';
 import {
   FileText,
@@ -271,7 +272,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
                 <div className="flex items-center justify-between text-xs font-bold text-white">
                   <span>{f.title}</span>
                   <span className="font-mono text-volt font-bold">
-                    {f.type === 'missing_must_have' ? 'Must-have gap' : 'Evidence gap'}
+                    {fixGapLabel(f.type)}
                   </span>
                 </div>
                 <p className="text-xs text-silver leading-relaxed">{f.reason}</p>

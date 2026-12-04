@@ -1,4 +1,4 @@
-import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
@@ -133,7 +133,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   const docTitle = isTalentLens
     ? 'HIREFLOW — TALENTLENS™ COMPETENCY INTELLIGENCE REPORT'
     : isAtsRoast
-    ? 'HIREFLOW — ATS RESUME ROASTER™ 4-LAYER DIAGNOSTIC AUDIT'
+    ? 'HIREFLOW — ATS RESUME ROASTER™ DIAGNOSTIC AUDIT'
     : 'HIREFLOW — CANDIDATE CAREER & TECHNICAL AUDIT DOSSIER';
 
   function checkNewPage(neededHeight: number) {
@@ -812,7 +812,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         color: rgb(1, 1, 1),
       });
 
-      const gainStr = `TIMEFRAME: ${plan.timeframe.toUpperCase()}  |  GAIN: ${plan.hypotheticalScoreGain}`;
+      const gainStr = `TIMEFRAME: ${plan.timeframe.toUpperCase()}${plan.hypotheticalScoreGain && plan.hypotheticalScoreGain !== 'Not simulated' ? `  |  ${plan.hypotheticalScoreGain}` : ''}`;
       page.drawText(gainStr, {
         x: margin + 8,
         y: y - 20,
@@ -1505,7 +1505,8 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
           height: 12,
           color: rgb(0.12, 0.55, 0.25),
         });
-        page.drawText(`+${f.expectedScoreGain} PTS GAIN`, {
+        // Qualitative gap type: score gains are never simulated or promised.
+        page.drawText(fixGapLabel(f.type).toUpperCase(), {
           x: margin + 12,
           y: y - 14,
           size: 6.5,
@@ -1577,7 +1578,11 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     for (const [idx, item] of ats.skillsInventory.entries()) {
       const rawQuote = item.evidenceQuotes[0] ? `"${item.evidenceQuotes[0]}"` : '—';
       const quoteLines = wrapText(rawQuote, 46);
-      const rowH = Math.max(14, 6 + quoteLines.length * 8);
+      // Wrap long names ("Statistical Analysis & A/B Testing") instead of cutting them off.
+      const nameLines = wrapText(item.canonical, 24);
+      const categoryLabel = item.category.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+      const categoryLines = wrapText(categoryLabel, 17);
+      const rowH = Math.max(14, 6 + Math.max(quoteLines.length, nameLines.length, categoryLines.length) * 8);
       checkNewPage(rowH + 2);
       page.drawRectangle({
         x: margin,
@@ -1589,8 +1594,12 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         borderWidth: 0.5,
       });
 
-      page.drawText(item.category.slice(0, 15), { x: margin + 6, y: y - 10, size: 6.5, font: fontRegular, color: rgb(0.4, 0.45, 0.5) });
-      page.drawText(item.canonical.slice(0, 24), { x: margin + 88, y: y - 10, size: 7, font: fontBold, color: rgb(0.1, 0.12, 0.16) });
+      for (const [cIdx, cl] of categoryLines.entries()) {
+        page.drawText(cl, { x: margin + 6, y: y - 10 - cIdx * 8, size: 6.5, font: fontRegular, color: rgb(0.4, 0.45, 0.5) });
+      }
+      for (const [nIdx, nl] of nameLines.entries()) {
+        page.drawText(nl, { x: margin + 88, y: y - 10 - nIdx * 8, size: 7, font: fontBold, color: rgb(0.1, 0.12, 0.16) });
+      }
       page.drawText(item.required === 'must' ? 'MUST' : 'PREF', {
         x: margin + 212,
         y: y - 10,
@@ -1740,8 +1749,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
 
         // Line 1: Competency & Status Badges
         page.drawText(`[${cit.competencyId}]`, { x: margin + 8, y: y - 10, size: 7.2, font: fontBold, color: rgb(0.1, 0.15, 0.25) });
-        const presTag = cit.presentationValidationLabel ? ` (${cit.presentationValidationLabel})` : '';
-        page.drawText(`Quote Validity: ${cit.validationStatus}${presTag}`, {
+        page.drawText(`Quote Validity: ${quoteValidityLabel(cit.validationStatus)}`, {
           x: margin + 125,
           y: y - 10,
           size: 6.8,
@@ -1762,7 +1770,8 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         }
 
         // Bottom Line: Evidence Provenance & Environment Maturity
-        const provLine = `Provenance: ${cit.sourceType || 'PROFESSIONAL_EXPERIENCE'} | Maturity: ${cit.environmentMaturity || 'UNKNOWN'} | Section: ${cit.sourceSection || 'experience'}`;
+        // Citation Status keeps the engine's granular verdict; Quote Validity (line 1) is the quote match alone.
+        const provLine = `Citation Status: ${cit.validationStatus} | Provenance: ${cit.sourceType || 'PROFESSIONAL_EXPERIENCE'} | Maturity: ${cit.environmentMaturity || 'UNKNOWN'} | Section: ${cit.sourceSection || 'experience'}`;
         page.drawText(provLine, { x: margin + 8, y: y - boxH + 4, size: 5.8, font: fontRegular, color: rgb(0.4, 0.45, 0.55) });
 
         y -= boxH + 3;

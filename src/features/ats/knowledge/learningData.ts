@@ -221,15 +221,16 @@ export const SKILL_PLAYBOOKS: Record<string, SkillPlaybook> = {
  * Strictly free of any forbidden time words.
  */
 export function getGenericPlaybook(skillCanonical: string, roleTitle: string): SkillPlaybook {
+  // Neutral fallback for skills without a hand-written playbook: it names what to show, not
+  // invented engineering claims (no "architectural patterns" for A/B testing or Tailwind).
   return {
-    whyItMatters: `Proficiency in ${skillCanonical} validates your technical depth for modern ${roleTitle} engineering standards.`,
-    concepts: `Study core ${skillCanonical} architectural patterns, official API documentation, and industry best practices.`,
-    proofProject: `Build a functional proof module integrating ${skillCanonical} into a clean, testable application workflow.`,
-    resumeAction: `Add an impact bullet highlighting ${skillCanonical} implementation and system improvements.`,
+    whyItMatters: `The ${roleTitle} posting asks for ${skillCanonical}, and your resume does not yet show it in your own work.`,
+    concepts: `Learn the core ideas and everyday workflow of ${skillCanonical} from its official documentation or a well-reviewed course.`,
+    proofProject: `Use ${skillCanonical} in a real piece of work (a project, internship task, or contribution) that you can show and explain.`,
+    resumeAction: `Write a bullet that says what you did with ${skillCanonical}, how, and a result you can verify.`,
     evidence: [
-      `Version-controlled repository demonstrating idiomatic ${skillCanonical} implementation.`,
-      `Documented architecture design and setup instructions in the project repository.`,
-      `Automated validation suite verifying correct runtime execution.`,
+      `A project, repository, or work sample where ${skillCanonical} is actually used.`,
+      `A resume bullet describing your own use of ${skillCanonical}, with a measured result if you have one.`,
     ],
   };
 }

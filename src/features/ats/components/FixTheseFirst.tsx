@@ -1,3 +1,4 @@
+import { fixGapLabel } from '@/features/ats/reportLabels';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 // ============================================================
 // ATS Resume Roaster — Fix These First Component (Stage 4)
@@ -80,7 +81,7 @@ export const FixTheseFirst: React.FC<Props> = ({ items, auditContext }) => {
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black text-volt font-mono text-xs font-bold border border-volt/60">
                   <TrendingUp className="w-3.5 h-3.5 text-volt stroke-[1.5px]" />
-                  {item.type === 'missing_must_have' ? 'Must-have gap' : item.type === 'missing_preferred' ? 'Preferred gap' : 'Quality fix'}
+                  {fixGapLabel(item.type)}
                 </span>
               </div>
 

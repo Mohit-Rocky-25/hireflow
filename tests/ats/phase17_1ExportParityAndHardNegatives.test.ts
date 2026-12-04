@@ -112,9 +112,10 @@ describe('Phase 17.1 — Real PDF/DOCX Export Parity & Composite Hard-Negatives'
       const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       for (const sk of ats.skillResults) {
         const expectedStatus = sk.status.toUpperCase();
-        const pdfPrefix = sk.canonical.slice(0, 24);
+        // The PDF wraps long names onto several lines; the extracted text keeps the full name in order.
+        const pdfPrefix = sk.canonical;
         const reqTagPdf = sk.required === 'must' ? 'MUST' : 'PREF';
-        const pdfRowRx = new RegExp(`${escRe(pdfPrefix)}\\s+${reqTagPdf}\\s+${expectedStatus}(?:\\s+\\[SUB\\])?`);
+        const pdfRowRx = new RegExp(`${pdfPrefix.split(/\s+/).map(escRe).join('\\s+')}\\s+${reqTagPdf}\\s+${expectedStatus}(?:\\s+\\[SUB\\])?`);
         expect(pdfLayer3, `${pair.id} PDF L3 row ${sk.canonical}:${expectedStatus}`).toMatch(pdfRowRx);
 
         const reqTagDocx = sk.required === 'must' ? 'MUST' : 'NICE';

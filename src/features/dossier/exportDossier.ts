@@ -1,5 +1,5 @@
 import type { AuditEntry, PlanItem, TextSnapshot } from '@/domain/types';
-import { buildDossierModel, resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { buildDossierModel, fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { generatePdfDossier } from './exportPdf';
 import { generateDocxDossier } from './exportDocx';
@@ -127,7 +127,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(``);
       for (const [idx, plan] of model.learningPath.plans.entries()) {
         const priorityStr = String(plan.priority || 'High').toUpperCase();
-        lines.push(`#### Plan ${idx + 1}: [${priorityStr}] ${plan.title || 'Action'} (${plan.timeframe || 'Immediate'} • Gain: ${plan.hypotheticalScoreGain || '+5 pts'})`);
+        lines.push(`#### Plan ${idx + 1}: [${priorityStr}] ${plan.title || 'Action'} (${plan.timeframe || 'Immediate'}${plan.hypotheticalScoreGain && plan.hypotheticalScoreGain !== 'Not simulated' ? ` • ${plan.hypotheticalScoreGain}` : ''})`);
         lines.push(`- **Strategy & Detail**: ${plan.detail || ''}`);
         if (plan.suggestedAction) {
           lines.push(`- **Suggested Action**: ${plan.suggestedAction}`);
@@ -314,7 +314,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
     if (Array.isArray(ats.fixFirst) && ats.fixFirst.length > 0) {
       lines.push(`### Layer 2: High-Impact Fix These First (Action Items)`);
       for (const f of ats.fixFirst) {
-        lines.push(`- **[+${f.expectedScoreGain || 5} pts Potential Gain] ${f.title}**`);
+        lines.push(`- **[${fixGapLabel(f.type)}] ${f.title}**`);
         lines.push(`  - Reason: ${f.reason || ''}`);
         lines.push(`  - Category: ${String(f.type || 'improvement').replace(/_/g, ' ')}`);
       }
@@ -375,7 +375,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`| Competency | Quote Validity | Claim Support | Verbatim Quote & Provenance |`);
       lines.push(`| :--- | :--- | :--- | :--- |`);
       for (const c of citations) {
-        lines.push(`| **${escapeMarkdownCell(c.competencyId)}** | \`${escapeMarkdownCell(c.validationStatus || 'VERIFIED_EXACT')}\` | \`${escapeMarkdownCell(c.claimSupport || 'DIRECTLY_SUPPORTED')}\` | "${escapeMarkdownCell(c.originalQuotation)}" (${escapeMarkdownCell(c.sourceType)} \\| ${escapeMarkdownCell(c.sourceSection)}) |`);
+        lines.push(`| **${escapeMarkdownCell(c.competencyId)}** | \`${escapeMarkdownCell(quoteValidityLabel(c.validationStatus))}\` (citation status: \`${escapeMarkdownCell(c.validationStatus || 'VERIFIED_EXACT')}\`) | \`${escapeMarkdownCell(c.claimSupport || 'DIRECTLY_SUPPORTED')}\` | "${escapeMarkdownCell(c.originalQuotation)}" (${escapeMarkdownCell(c.sourceType)} \\| ${escapeMarkdownCell(c.sourceSection)}) |`);
       }
       lines.push(``);
     }

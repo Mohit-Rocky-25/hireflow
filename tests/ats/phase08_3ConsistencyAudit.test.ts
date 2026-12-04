@@ -487,7 +487,8 @@ describe('HireFlow ATS Resume Roaster — Phase 08.3 Final Consistency & Provena
 
       // Every single one of the 12 granular statuses and item #23 (beyond old 15-item limit!) must appear
       for (const status of ALL_12_STATUSES) {
-        expect(pdfText).toContain(`Quote Validity: ${status}`);
+        // Granular verdict lives in Citation Status; Quote Validity reports the quote match alone.
+        expect(pdfText).toContain(`Citation Status: ${status}`);
         expect(docxXml).toContain(status);
       }
       expect(pdfText).toContain('Evidence quote #23');

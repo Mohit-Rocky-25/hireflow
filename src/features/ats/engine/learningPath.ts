@@ -6,7 +6,7 @@
 import prerequisitesData from '../knowledge/prerequisites.json';
 import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
-import { isWeakBulletWording } from './bulletAnalyzer';
+import { isStrongVerb, isWeakBulletWording } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
 import {
   SkillResult,
@@ -83,40 +83,14 @@ function stripWeakPrefix(text: string): string {
   return cleaned.charAt(0).toLowerCase() + cleaned.slice(1);
 }
 
-/**
- * Eliminates any time tokens from generated templates.
- */
-function sanitizeTimeWords(text: string): string {
-  return text
-    .replace(/\bdaily\b/gi, 'regular')
-    .replace(/\bday-to-day\b/gi, 'ongoing')
-    .replace(/\bdays\b/gi, 'phases')
-    .replace(/\bday\b/gi, 'phase')
-    .replace(/\bweekly\b/gi, 'iterative')
-    .replace(/\bweeks\b/gi, 'iterations')
-    .replace(/\bweek\b/gi, 'iteration')
-    .replace(/\bmonthly\b/gi, 'periodic')
-    .replace(/\bmonths\b/gi, 'milestones')
-    .replace(/\bmonth\b/gi, 'milestone')
-    .replace(/\bhourly\b/gi, 'continuous')
-    .replace(/\bhours\b/gi, 'cycles')
-    .replace(/\bhour\b/gi, 'cycle')
-    .replace(/\bdeadlines\b/gi, 'milestones')
-    .replace(/\bdeadline\b/gi, 'milestone');
-}
+const ASSISTED_PHRASE = /\b(?:assisted|helped|shadowed|contributed\s+to|participated\s+in|supported)\b/i;
 
-/**
- * Selects an active action verb based on bullet context.
- */
-function selectStrongVerb(bulletText: string): string {
-  const lower = bulletText.toLowerCase();
-  if (lower.includes('fix') || lower.includes('bug') || lower.includes('issue')) return 'Eliminated';
-  if (lower.includes('test') || lower.includes('spec') || lower.includes('qa')) return 'Automated';
-  if (lower.includes('api') || lower.includes('endpoint') || lower.includes('service')) return 'Engineered';
-  if (lower.includes('database') || lower.includes('query') || lower.includes('sql')) return 'Optimized';
-  if (lower.includes('ui') || lower.includes('frontend') || lower.includes('component')) return 'Architected';
-  if (lower.includes('deploy') || lower.includes('docker') || lower.includes('pipeline')) return 'Containerized';
-  return 'Architected and deployed';
+/** True when the bullet opens with a verb (strong, weak, or any regular past tense). */
+function startsWithActionVerb(text: string): boolean {
+  const first = (text.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z-]/g, '');
+  if (!first) return false;
+  if (isStrongVerb(first.toLowerCase())) return true;
+  return /^[A-Za-z-]{3,}ed$/i.test(first) || /^(?:built|led|ran|wrote|made|set|cut|grew|drove|won|took|gave|kept|met|sent|spent|taught|thought|brought|bought|sold|told|held|found|began|became|chose|rose|fell)$/i.test(first);
 }
 
 /**
@@ -206,8 +180,9 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       orderRationale = `High-yield differentiator elevating candidate ranking for ${targetTier} positions.`;
     }
 
-    const rawBullet = `${playbook.resumeAction.replace(/^.*?:/i, '').trim()} [e.g. for ${projectContext}: Integrated ${skill.canonical} to process [N] requests with [X%] latency reduction].`;
-    const exampleBullet = sanitizeTimeWords(rawBullet);
+    // Point at the candidate's own project, never a fixed "[N] requests / [X%] latency" claim that
+    // makes no sense for most skills (A/B testing, Tailwind, Jest...).
+    const exampleBullet = `${playbook.resumeAction.replace(/^.*?:/i, '').trim()} [e.g. for ${projectContext}: what you built with ${skill.canonical}, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].`;
 
     return {
       skillId: skill.skillId,
@@ -254,38 +229,51 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
   realBullets.sort((a, b) => a.score - b.score);
   const underperformingBullets = realBullets.filter((b) => isWeakBulletWording(b));
 
-  const rewrites: WeakBulletRewrite[] = underperformingBullets.map((bullet) => {
-    const isAssisted = /\b(?:assisted|helped|shadowed|contributed\s+to|participated\s+in|supported)\b/i.test(bullet.rawText);
-    const verb = isAssisted ? 'Collaborated on' : selectStrongVerb(bullet.rawText);
-    const cleaned = stripWeakPrefix(bullet.rawText);
+  const rewrites: WeakBulletRewrite[] = underperformingBullets
+    .map((bullet) => {
+      const original = bullet.rawText.trim().replace(/^(?:[*\-•▪●]+\s*)/, '');
+      const isAssisted = ASSISTED_PHRASE.test(original);
+      const startsWithVerb = startsWithActionVerb(original);
 
-    let weakness = 'Lacks quantified metrics and measurable engineering impact.';
-    if (bullet.hasWeakPhrase && !bullet.hasMetric) {
-      weakness = `Starts with passive phrase "${bullet.weakPhrase}" and contains zero quantifiable results.`;
-    } else if (bullet.hasWeakPhrase) {
-      weakness = `Starts with passive phrase "${bullet.weakPhrase}".`;
-    } else if (!bullet.hasStrongVerb) {
-      weakness = 'Missing strong action verb and concrete verification metrics.';
-    }
+      // Never prepend a verb onto a bullet that already opens with one ("Engineered cut ..."), never
+      // pick a verb that adds a claim ("Containerized"), and never rewrite the candidate's words.
+      let suggestedVerb: string;
+      let rewritten = original.replace(/\.$/, '');
+      let weakness: string;
+      if (bullet.hasWeakPhrase) {
+        suggestedVerb = isAssisted ? 'Collaborated on' : 'Delivered';
+        rewritten = `${suggestedVerb} ${stripWeakPrefix(original).replace(/\.$/, '')}`;
+        weakness = `Starts with "${bullet.weakPhrase}", which hides what you did. Lead with your own action.`;
+      } else if (!startsWithVerb) {
+        // Opens with an outcome or noun: offer a placeholder, never a verb that adds a claim.
+        suggestedVerb = '[Your action verb]';
+        // Keep original casing: the first word may be a project or product name.
+        rewritten = `${suggestedVerb} ${original.replace(/\.$/, '')}`;
+        weakness = 'Opens with the outcome or a noun instead of your action. Lead with what you did (for example "Built ..." or "Analysed ...").';
+      } else {
+        // Keep the candidate's own verb; the gap is specificity or a missing result.
+        suggestedVerb = original.split(/\s+/)[0];
+        weakness = bullet.hasMetric
+          ? 'Opening verb is generic; a more specific verb would show your role.'
+          : 'Opening verb is generic and there is no measured result.';
+      }
+      const templateRewrite = bullet.hasMetric
+        ? `${rewritten} [optional: add scale only if measured, e.g. [N] users or [X%]].`
+        : `${rewritten} [add a result you actually measured, e.g. [X%] or [N] items].`;
 
-    const baseClause = `${verb} ${cleaned.replace(/\.$/, '')}`;
-    const rawTemplate = bullet.hasMetric
-      ? `${baseClause}.`
-      : `${baseClause} [add observed outcome or scale if directly measured: e.g., [X%] or [N] items].`;
-    const templateRewrite = sanitizeTimeWords(rawTemplate);
+      return {
+        originalBullet: bullet.rawText,
+        score: bullet.score,
+        weakness,
+        suggestedVerb,
+        templateRewrite,
+        placeholders: [
+          '[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)',
+          '[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)',
+        ],
+      };
+    });
 
-    return {
-      originalBullet: bullet.rawText,
-      score: bullet.score,
-      weakness,
-      suggestedVerb: verb,
-      templateRewrite,
-      placeholders: [
-        '[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)',
-        '[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)',
-      ],
-    };
-  });
 
   const byStage = {
     foundation: items.filter((i) => i.stage === 'Foundation'),

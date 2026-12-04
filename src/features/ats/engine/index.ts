@@ -729,7 +729,8 @@ export function runAtsEngine(
           ? `Preferred requirement: ${rf.skillName}. Add a concrete project or work experience bullet if applicable.`
           : `Missing requirement: ${rf.skillName}. Add a concrete project or work experience bullet.`,
       expectedScoreGain: rf.gain,
-      type: isPreferred ? 'missing_preferred' : 'missing_must_have',
+      // A skill that is present but thinly evidenced is not "missing".
+      type: rf.gapClass === 'wording' ? 'weak_evidence' : isPreferred ? 'missing_preferred' : 'missing_must_have',
       skillId: rf.skillId,
     };
   });

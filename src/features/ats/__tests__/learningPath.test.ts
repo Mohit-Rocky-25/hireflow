@@ -47,9 +47,12 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         }
       }
 
-      // Verify all generated bullet rewrite templates
+      // Verify the text HireFlow adds to each rewrite. The candidate's own words are kept verbatim:
+      // rewriting "monthly reporting" to "periodic reporting" would change their facts.
       for (const rw of lp.rewrites) {
-        expect(rw.templateRewrite.match(forbiddenPattern)).toBeNull();
+        const original = rw.originalBullet.trim().replace(/^(?:[*\-•▪●]+\s*)/, '').replace(/\.$/, '');
+        const added = rw.templateRewrite.replace(original, '');
+        expect(added.match(forbiddenPattern)).toBeNull();
       }
 
       // Also check raw substrings for extra safety

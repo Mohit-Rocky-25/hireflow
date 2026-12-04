@@ -252,6 +252,7 @@ export interface FixFirstItem {
   type:
     | 'missing_must_have'
     | 'missing_preferred'
+    | 'weak_evidence'
     | 'weak_bullet'
     | 'keyword_stuffed'
     | 'missing_section'

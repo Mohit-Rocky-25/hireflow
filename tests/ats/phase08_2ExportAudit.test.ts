@@ -391,7 +391,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.2 Final Acceptance Suite', ()
         // 3. PDF generation and text extraction
         const pdfBytes = await generatePdfDossier(dossierModel);
         const pdfText = await extractTextFromPdfBytes(pdfBytes);
-        expect(pdfText).toContain(`Quote Validity: ${validationStatus}`);
+        expect(pdfText).toContain(`Citation Status: ${validationStatus}`);
         expect(pdfText).toContain(`Claim Support: ${claimSupport}`);
 
         // 4. DOCX generation and XML inspection

@@ -458,7 +458,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.4 Final Scoring & Seniority I
       for (const [idx, cs] of ALL_7_CLAIM_SUPPORT_STATUSES.entries()) {
         const vs = PAIRED_VALIDATION_STATUSES[idx];
         expect(pdfText).toContain(`Claim Support: ${cs}`);
-        expect(pdfText).toContain(`Quote Validity: ${vs}`);
+        expect(pdfText).toContain(`Citation Status: ${vs}`);
         expect(docxXml).toContain(cs);
         expect(docxXml).toContain(vs);
       }

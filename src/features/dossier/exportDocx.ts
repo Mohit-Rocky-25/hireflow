@@ -1,4 +1,4 @@
-import { resolveDossierDimensions, type DossierModel } from './dossierModel';
+import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 
 export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
@@ -11,7 +11,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const docTitle = isTalentLens
     ? 'HIREFLOW — TALENTLENS™ COMPETENCY INTELLIGENCE REPORT'
     : isAtsRoast
-    ? 'HIREFLOW — ATS RESUME ROASTER™ 4-LAYER DIAGNOSTIC AUDIT'
+    ? 'HIREFLOW — ATS RESUME ROASTER™ DIAGNOSTIC AUDIT'
     : 'HIREFLOW — CANDIDATE CAREER & TECHNICAL AUDIT REPORT';
 
   const readiness = (model.headline?.readinessStatus || 'Evaluated').toUpperCase();
@@ -171,7 +171,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
           new Paragraph({
             children: [
               new TextRun({
-                text: `Plan ${idx + 1}: [${String(plan.priority || 'High').toUpperCase()}] ${plan.title || 'Action'} (${plan.timeframe || 'Immediate'} • Gain: ${plan.hypotheticalScoreGain || '+5 pts'})`,
+                text: `Plan ${idx + 1}: [${String(plan.priority || 'High').toUpperCase()}] ${plan.title || 'Action'} (${plan.timeframe || 'Immediate'}${plan.hypotheticalScoreGain && plan.hypotheticalScoreGain !== 'Not simulated' ? ` • ${plan.hypotheticalScoreGain}` : ''})`,
                 bold: true,
               }),
             ],
@@ -372,7 +372,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         ...ats.fixFirst.map((f) =>
           new Paragraph({
             children: [
-              new TextRun({ text: `• [+${f.expectedScoreGain || 5} pts] ${f.title}: `, bold: true }),
+              new TextRun({ text: `• [${fixGapLabel(f.type)}] ${f.title}: `, bold: true }),
               new TextRun(f.reason || ''),
             ],
           })
@@ -499,7 +499,8 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
                     new TableCell({ children: [new Paragraph(c.competencyId || '')] }),
                     new TableCell({
                       children: [
-                        new Paragraph(c.validationStatus || 'VERIFIED_EXACT'),
+                        new Paragraph(quoteValidityLabel(c.validationStatus)),
+                        new Paragraph(`Citation status: ${c.validationStatus || 'VERIFIED_EXACT'}`),
                         ...(c.presentationValidationLabel ? [new Paragraph(`Label: ${c.presentationValidationLabel}`)] : []),
                       ],
                     }),

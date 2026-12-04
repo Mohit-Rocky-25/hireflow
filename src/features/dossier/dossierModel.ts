@@ -474,6 +474,8 @@ export function executiveSummary(
   return out;
 }
 
+export { fixGapLabel, quoteValidityLabel } from '../ats/reportLabels';
+
 export function buildDossierModel(i: DossierInputs): DossierModel {
   const { entry, baseline, resumeText, jdText } = i;
   const d = entry.delta;
@@ -1073,13 +1075,13 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
   } else if (atsDiagnostics.fixFirst.length > 0) {
     for (const f of atsDiagnostics.fixFirst) {
       learningPlans.push({
-        priority: f.expectedScoreGain >= 8 ? 'critical' : f.expectedScoreGain >= 5 ? 'high' : 'medium',
+        priority: f.type === 'missing_must_have' ? 'critical' : f.type === 'weak_evidence' ? 'high' : 'medium',
         title: f.title,
         detail: f.reason,
         timeframe: '3-7 days',
         suggestedAction: `Resolve ${f.type.replace(/_/g, ' ')} gap immediately to maximize interview callback conversion.`,
-        hypotheticalScoreGain: `+${f.expectedScoreGain} points`,
-        bulletTemplate: `Built production subsystem addressing ${f.title}; achieved verified performance outcome.`,
+        hypotheticalScoreGain: 'Not simulated',
+        bulletTemplate: 'Describe real work you did with this skill: what you built, how, and a result you can verify.',
         resources: ['Clean code resume principles', 'STAR method engineering bullet format'],
       });
     }
