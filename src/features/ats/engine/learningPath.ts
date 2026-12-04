@@ -8,7 +8,7 @@ import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
 import { isStrongVerb, isWeakBulletWording } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
-import { buildStructuredRewrite, pickResultPrompt } from './bulletRewriter';
+import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken } from './bulletRewriter';
 import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
 import {
   SkillResult,
@@ -91,7 +91,7 @@ const ASSISTED_PHRASE = /\b(?:assisted|helped|shadowed|contributed\s+to|particip
 function startsWithActionVerb(text: string): boolean {
   const first = (text.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z-]/g, '');
   if (!first) return false;
-  if (isStrongVerb(first.toLowerCase())) return true;
+  if (isStrongVerb(first.toLowerCase()) || isActionVerbToken(first)) return true;
   return /^[A-Za-z-]{3,}ed$/i.test(first) || /^(?:built|led|ran|wrote|made|set|cut|grew|drove|won|took|gave|kept|met|sent|spent|taught|thought|brought|bought|sold|told|held|found|began|became|chose|rose|fell)$/i.test(first);
 }
 
