@@ -104,7 +104,7 @@ export const DATABASES_DATA: TaxonomySkill[] = [
     canonical: 'Oracle Database',
     category: 'databases',
     aliases: ['Oracle Database', 'Oracle DB', 'Oracle RDBMS', 'Oracle 19c'],
-    implies: ['sql', 'plsql'],
+    implies: ['sql'],
     substitutes: [{ id: 'postgresql', similarity: 0.6 }, { id: 'sql_server', similarity: 0.7 }],
     weight: 4,
   },

@@ -253,11 +253,12 @@ export function computeAtsScore(input: ScorerInput) {
     headline = `0% ATS Fit — No evidenced skills or bullets detected`;
   } else if (mustTotalCount > 0) {
     if (mustMetRatio >= 0.75) {
-      headline = `Strong Core Match (${mustHavesMetStr} must-haves met)`;
+      // Scoped to must-haves only, so it never reads as an overall verdict that contradicts the band.
+      headline = `Must-haves covered (${mustHavesMetStr} evidenced) · overall ${band}`;
     } else if (mustMetRatio >= 0.45) {
-      headline = `Partial Core Match (${mustHavesMetStr} must-haves met)`;
+      headline = `Must-haves partly covered (${mustHavesMetStr} evidenced) · overall ${band}`;
     } else {
-      headline = `Low Core Coverage (${mustHavesMetStr} must-haves met)`;
+      headline = `Low must-have coverage (${mustHavesMetStr} evidenced) · overall ${band}`;
     }
   }
 

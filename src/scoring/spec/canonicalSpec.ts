@@ -20,7 +20,7 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       plainDescription:
         'Matches candidate technical skill evidence against target job description requirements with placement-based evidence weighting.',
       computeId: 'compute_requirement_coverage',
-      appliesWhen: ['rule_always_applies'],
+      appliesWhen: ['rule_has_job_requirements'],
       nominalWeights: {
         fresher: 40,
         experienced: 35,
@@ -301,6 +301,11 @@ export const CANONICAL_SCORING_SPEC: ScoringSpec = {
       id: 'rule_always_applies',
       description: 'Pillar evaluates unconditionally on every resume scan.',
       predicateId: 'always_true',
+    },
+    {
+      id: 'rule_has_job_requirements',
+      description: 'Pillar applies only when the job description names at least one checkable requirement (never role baselines).',
+      predicateId: 'has_job_requirements',
     },
     {
       id: 'rule_has_bullets',

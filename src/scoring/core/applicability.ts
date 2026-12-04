@@ -60,6 +60,21 @@ export function evaluateApplicabilityRule(
         applies: context.experienceLevel === '2+ yrs',
       };
 
+    case 'rule_has_job_requirements': {
+      // Requirement coverage is only meaningful against requirements the employer actually wrote.
+      // Without a JD (or with a JD that names no skills) the pillar is not scored and its weight
+      // is redistributed; role baselines are never treated as employer must-haves.
+      if ((context.confirmedRequirements || []).length === 0) {
+        return {
+          applies: false,
+          reason: context.jdPresent
+            ? 'The job description names no skill requirements that could be checked.'
+            : 'No job description provided; resume is scored on evidence quality, readiness, format and experience only.',
+        };
+      }
+      return { applies: true };
+    }
+
     case 'rule_has_projects_or_fresher': {
       if (context.experienceLevel !== '2+ yrs') {
         return { applies: true };

@@ -15,10 +15,22 @@ import {
 } from './logicalExpression';
 import { isNonRequirementYearsLine } from './seniorityMatcher';
 import { KnowledgeGovernanceRegistry } from '../v51/knowledge/knowledgeGovernance';
+import {
+  JdSectionKind,
+  classifyJdHeader,
+  classifyClauseNegation,
+  splitRequirementClauses,
+  scanSkillMentions,
+  groupMentionsByDisjunction,
+  cleanJdRoleTitle,
+} from './jdSpecification';
 
 const GOVERNED_KB_FOR_JD = new KnowledgeGovernanceRegistry();
 
 const ROLES_LIST = rolesData.roles;
+
+/** A list bullet or "1." / "2)" numbering — never a bare number like the 2 in "2+ years". */
+const LIST_MARKER_REGEX = /^\s*(?:[-*•▪●]+|\d+[.)](?!\d))\s*/;
 
 const EDUCATION_REQ_REGEX = /\b(?:bachelor'?s?|master'?s?|phd|doctorate|b\.?s\.?|m\.?s\.?|b\.?tech|m\.?tech|degree)\b(?:\s+(?:in|of)\s+([a-zA-Z\s&/]+))?/i;
 
@@ -318,12 +330,86 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     }
   };
 
+  const excludedRequirements: NonNullable<JdAnalysis['excludedRequirements']> = [];
+  const unmappedRequirements: NonNullable<JdAnalysis['unmappedRequirements']> = [];
+  const specification: NonNullable<JdAnalysis['specification']> = [];
+  let currentSection: JdSectionKind = 'unknown';
+
+  const upsertOrGroup = (
+    rawLeafSkills: ResolvedLeafSkill[],
+    importance: 'must' | 'nice',
+    sourceLine: string,
+    logicalExpression: LogicalExpression
+  ) => {
+    const seenLeafIds = new Set<string>();
+    const leafSkills = rawLeafSkills
+      .map((s) =>
+        s.id === 'caching'
+          ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
+          : s
+      )
+      .filter((s) => {
+        if (seenLeafIds.has(s.id)) return false;
+        seenLeafIds.add(s.id);
+        return true;
+      });
+    if (leafSkills.length === 0) return;
+    if (leafSkills.length === 1) {
+      upsertSingleSkill(leafSkills[0], importance, sourceLine);
+      return;
+    }
+    // Emit ONE logical OR-group requirement unit using primary.id as skillId
+    const primary = leafSkills[0];
+    const sortedIds = leafSkills.map(s => s.id).sort();
+    const groupKey = `or_${sortedIds.join('_or_')}`;
+    const altIds = leafSkills.filter(s => s.id !== primary.id).map(s => s.id);
+    const maxWeight = Math.max(
+      ...leafSkills.map(s =>
+        importance === 'must' ? roleMustWeights.get(s.id) || 4 : roleNiceWeights.get(s.id) || 3
+      )
+    );
+    for (const s of leafSkills) {
+      coveredSkillIds.add(s.id);
+    }
+    const existingGroup = requirementsMap.get(groupKey);
+    if (existingGroup) {
+      if (importance === 'must' && existingGroup.required === 'nice') {
+        existingGroup.required = 'must';
+        existingGroup.weight = Math.max(existingGroup.weight, maxWeight);
+        existingGroup.sourceSentence = sourceLine;
+      }
+    } else {
+      orGroupCounter++;
+      const orGroupId = `or_group_${orGroupCounter}`;
+      requirementsMap.set(groupKey, {
+        skillId: primary.id,
+        canonical: primary.canonical,
+        category: primary.category,
+        required: importance,
+        weight: maxWeight,
+        sourceType: 'explicit',
+        sourceSentence: sourceLine,
+        confidence: 1.0,
+        orGroupId,
+        orAlternatives: altIds,
+        logicalExpression,
+      });
+    }
+  };
+
+  const validateJdAlias = (alias: string, clause: string, skillId: string) =>
+    GOVERNED_KB_FOR_JD.isAliasMatchValidInContext(alias, clause, skillId);
+
+  const REQUIREMENT_CUE_REGEX =
+    /\b(?:experience|proficien\w*|knowledge|skills?|familiar\w*|must|should|required|requirement|looking\s+for|you\s+(?:will|have|bring)|you['’]ll|ability|able\s+to|understanding|expertise|strong|solid|hands[\s-]*on|background|degree|graduate)\b/i;
+
   for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
-    const line = lines[lineIdx];
-    const lowerLine = line.toLowerCase();
+    let line = lines[lineIdx];
+    let lowerLine = line.toLowerCase();
 
     // Skip JD header title / metadata lines so title qualifiers like "(Java)" don't inject duplicate standalone MUSTs
     if (/^(?:company|location)\s*:/i.test(line)) {
+      specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
     if (
@@ -335,11 +421,43 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       line.length <= 120 &&
       !line.endsWith('.')
     ) {
+      specification.push({ text: line, section: 'title', mappedSkillIds: [], excludedSkillIds: [] });
+      continue;
+    }
+
+    // Section awareness: headers switch the active section; Benefits / About / EEO never produce requirements.
+    const header = classifyJdHeader(line);
+    if (header) {
+      currentSection = header.kind;
+      if (header.kind === 'nice') currentImportance = 'nice';
+      else if (header.kind === 'requirements' || header.kind === 'responsibilities') currentImportance = 'must';
+      if (!header.inline || header.kind === 'skip' || header.kind === 'context') {
+        specification.push({ text: line, section: header.kind, mappedSkillIds: [], excludedSkillIds: [] });
+        continue;
+      }
+      line = header.inline;
+      lowerLine = line.toLowerCase();
+    }
+    if (currentSection === 'skip' || currentSection === 'context') {
+      specification.push({ text: line, section: currentSection, mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
 
     // Check for boilerplate sections to ignore
     if (BOILERPLATE_REGEX.test(lowerLine) && !MUST_HEADER_REGEX.test(lowerLine)) {
+      specification.push({ text: line, section: 'skip', mappedSkillIds: [], excludedSkillIds: [] });
+      continue;
+    }
+
+    // Unheaded company prose before any requirement section is context, not a requirement
+    const isBulletLine = /^[-*•▪●]|^\d+[.)]\s/.test(line);
+    if (
+      currentSection === 'unknown' &&
+      !isBulletLine &&
+      line.split(/\s+/).length > 25 &&
+      !REQUIREMENT_CUE_REGEX.test(line)
+    ) {
+      specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
 
@@ -347,7 +465,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
 
     // Update section-level importance if line is a section header or starts with one.
     // Specific preferred/nice-to-have signals take precedence over generic qualification terms.
-    if (segments.length === 1) {
+    if (segments.length === 1 && !header) {
       const hasNiceSignal = NICE_HEADER_REGEX.test(lowerLine);
       const hasMustSignal = MUST_HEADER_REGEX.test(lowerLine) || STANDALONE_REQUIREMENTS_HEADER_REGEX.test(lowerLine);
       if (hasNiceSignal && !hasMustSignal) {
@@ -359,123 +477,131 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       }
     }
 
+    const lineMapped = new Set<string>();
+    const lineExcluded = new Set<string>();
+
     for (const seg of segments) {
-      const clause = seg.text;
-      const clauseImportance = seg.importance;
+      for (const clause of splitRequirementClauses(seg.text)) {
+        let clauseImportance = seg.importance;
 
-      const ast = parseLogicalRequirement(clause);
-
-      // Case 1: Malformed parentheses / unparseable expression -> preserve unresolved state, never fabricate
-      if (ast && (ast.operator === 'UNRESOLVED' || ast.unresolved)) {
-        unresolvedRequirements.push({
-          rawText: clause,
-          reason: ast.parseError || 'Malformed or ambiguous logical requirement expression.',
-          required: clauseImportance,
-          logicalExpression: ast,
-        });
-        continue;
-      }
-
-      // Case 2: Valid compound AST (AND / OR / nested)
-      if (ast) {
-        const conjuncts = extractAndConjuncts(ast);
-
-        for (const conjunct of conjuncts) {
-          if (conjunct.operator === 'LEAF') {
-            const resolved = resolveLeafToSkill(conjunct);
-            if (resolved) {
-              upsertSingleSkill(resolved, clauseImportance, line);
+        // Negation: "Java experience is NOT required" excludes; "Java is a plus, not mandatory" softens to nice.
+        const negation = classifyClauseNegation(clause);
+        if (negation === 'excluded') {
+          for (const m of scanSkillMentions(clause, validateJdAlias)) {
+            lineExcluded.add(m.skill.id);
+            if (!excludedRequirements.some((e) => e.skillId === m.skill.id)) {
+              excludedRequirements.push({ skillId: m.skill.id, canonical: m.skill.canonical, sourceSentence: line });
             }
-            continue;
           }
+          continue;
+        }
+        if (negation === 'softened') clauseImportance = 'nice';
 
-          if (conjunct.operator === 'OR') {
-            const rawLeafSkills = collectLeafSkills(conjunct);
-            const seenLeafIds = new Set<string>();
-            const leafSkills = rawLeafSkills
-              .map((s) =>
-                s.id === 'caching'
-                  ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
-                  : s
-              )
-              .filter((s) => {
-                if (seenLeafIds.has(s.id)) return false;
-                seenLeafIds.add(s.id);
-                return true;
-              });
-            if (leafSkills.length === 0) continue;
+        // A parenthetical qualifier without boolean words ("microcontrollers (ARM Cortex / STM32)")
+        // is detail, not logic: hide it from the logical parser so it cannot make the clause unresolved.
+        const clauseForLogic = clause.replace(/\(([^()]*)\)/g, (m, inner: string) =>
+          /\b(?:AND|OR)\b|&&|\|\|/.test(inner) ? m : ' '
+        );
+        const ast = parseLogicalRequirement(clauseForLogic);
 
-            if (leafSkills.length === 1) {
-              upsertSingleSkill(leafSkills[0], clauseImportance, line);
-              continue;
-            }
+        // Case 1: Malformed parentheses / unparseable expression -> preserve unresolved state, never fabricate
+        if (ast && (ast.operator === 'UNRESOLVED' || ast.unresolved)) {
+          unresolvedRequirements.push({
+            rawText: clause,
+            reason: ast.parseError || 'Malformed or ambiguous logical requirement expression.',
+            required: clauseImportance,
+            logicalExpression: ast,
+          });
+          continue;
+        }
 
-            // Emit ONE logical OR-group requirement unit using primary.id as skillId
-            // (never explode into N sibling requirements; keep canonical as primary.canonical for C1/skillMatcher compatibility)
-            const primary = leafSkills[0];
-            const sortedIds = leafSkills.map(s => s.id).sort();
-            const groupKey = `or_${sortedIds.join('_or_')}`;
-            const altIds = leafSkills.filter(s => s.id !== primary.id).map(s => s.id);
-
-            const maxWeight = Math.max(
-              ...leafSkills.map(s =>
-                clauseImportance === 'must'
-                  ? roleMustWeights.get(s.id) || 4
-                  : roleNiceWeights.get(s.id) || 3
-              )
-            );
-
-            for (const s of leafSkills) {
-              coveredSkillIds.add(s.id);
-            }
-
-            const existingGroup = requirementsMap.get(groupKey);
-            if (existingGroup) {
-              if (clauseImportance === 'must' && existingGroup.required === 'nice') {
-                existingGroup.required = 'must';
-                existingGroup.weight = Math.max(existingGroup.weight, maxWeight);
-                existingGroup.sourceSentence = line;
+        // Case 2: Valid compound AST (AND / OR / nested)
+        if (ast) {
+          const conjuncts = extractAndConjuncts(ast);
+          for (const conjunct of conjuncts) {
+            if (conjunct.operator === 'LEAF') {
+              const resolved = resolveLeafToSkill(conjunct);
+              if (resolved) {
+                upsertSingleSkill(resolved, clauseImportance, line);
+                lineMapped.add(resolved.id);
               }
-            } else {
-              orGroupCounter++;
-              const orGroupId = `or_group_${orGroupCounter}`;
-              requirementsMap.set(groupKey, {
-                skillId: primary.id,
-                canonical: primary.canonical,
-                category: primary.category,
-                required: clauseImportance,
-                weight: maxWeight,
-                sourceType: 'explicit',
-                sourceSentence: line,
-                confidence: 1.0,
-                orGroupId,
-                orAlternatives: altIds,
-                logicalExpression: conjunct,
-              });
-            }
-          }
-        }
-        continue;
-      }
-
-      // Case 3: Simple non-compound requirement line -> match explicit taxonomy skills individually
-      for (const skill of ALL_TAXONOMY_SKILLS) {
-        const aliases = skill.aliases.length > 0 ? skill.aliases : [skill.canonical];
-        for (const alias of aliases) {
-          const pattern = new RegExp(`(?<![A-Za-z0-9+#.])${escapeRegex(alias)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
-          if (pattern.test(clause)) {
-            if (!verifyAmbiguityGuard(skill, clause) || !GOVERNED_KB_FOR_JD.isAliasMatchValidInContext(alias, clause, skill.id)) {
               continue;
             }
-            upsertSingleSkill(
-              { id: skill.id, canonical: skill.canonical, category: skill.category },
-              clauseImportance,
-              line
-            );
-            break;
+            if (conjunct.operator === 'OR') {
+              // Each operand is one alternative. In "PyTorch or TensorFlow for deep learning" the
+              // parser yields OR(PyTorch, AND(TensorFlow, Deep Learning)): the alternative is
+              // TensorFlow, and Deep Learning is required either way, never an alternative.
+              const altLeaves: ResolvedLeafSkill[] = [];
+              const sharedLeaves: ResolvedLeafSkill[] = [];
+              for (const operand of conjunct.operands || []) {
+                const opLeaves = collectLeafSkills(operand);
+                if (opLeaves.length === 0) continue;
+                altLeaves.push(opLeaves[0]);
+                if (operand.operator === 'AND') sharedLeaves.push(...opLeaves.slice(1));
+                else if (opLeaves.length > 1) altLeaves.push(...opLeaves.slice(1));
+              }
+              [...altLeaves, ...sharedLeaves].forEach((l) => lineMapped.add(l.id));
+              upsertOrGroup(altLeaves, clauseImportance, line, conjunct);
+              for (const shared of sharedLeaves) {
+                if (!altLeaves.some((a) => a.id === shared.id)) upsertSingleSkill(shared, clauseImportance, line);
+              }
+            }
+          }
+          continue;
+        }
+
+        // Case 3: Natural-language requirement -> containment-safe mention scan + "X or Y" grouping
+        const mentions = scanSkillMentions(clause, validateJdAlias);
+        if (mentions.length === 0) {
+          const words = clause.replace(LIST_MARKER_REGEX, '').trim().split(/\s+/).filter(Boolean);
+          // Years clauses are carried by the seniority requirement, not left unmapped.
+          const isYearsOrEduOnly =
+            /\b\d+(?:\.\d+)?\s*\+?\s*(?:(?:-|–|to)\s*\d+\s*)?(?:years?|yrs?)\b/i.test(clause) ||
+            EDUCATION_REQ_REGEX.test(clause) && words.length <= 10;
+          if (
+            words.length >= 3 &&
+            !isYearsOrEduOnly &&
+            lineExcluded.size === 0 &&
+            (currentSection === 'requirements' || currentSection === 'nice' ||
+              (currentSection === 'unknown' && REQUIREMENT_CUE_REGEX.test(clause)))
+          ) {
+            const text = clause.replace(LIST_MARKER_REGEX, '').trim();
+            if (!unmappedRequirements.some((u) => u.text === text)) {
+              unmappedRequirements.push({ text, required: clauseImportance });
+            }
+          }
+          continue;
+        }
+        for (const group of groupMentionsByDisjunction(clause, mentions)) {
+          const leaves = group.map((m) => ({ id: m.skill.id, canonical: m.skill.canonical, category: m.skill.category }));
+          leaves.forEach((l) => lineMapped.add(l.id));
+          if (leaves.length === 1) {
+            upsertSingleSkill(leaves[0], clauseImportance, line);
+          } else {
+            upsertOrGroup(leaves, clauseImportance, line, {
+              operator: 'OR',
+              operands: leaves.map((l) => ({ operator: 'LEAF', skillId: l.id, canonical: l.canonical, rawText: l.canonical })),
+              rawText: group.map((m) => clause.slice(m.start, m.end)).join(' OR '),
+            } as LogicalExpression);
           }
         }
       }
+    }
+
+    specification.push({
+      text: line,
+      section: currentSection === 'unknown' ? 'requirements' : currentSection,
+      mappedSkillIds: Array.from(lineMapped),
+      excludedSkillIds: Array.from(lineExcluded),
+    });
+  }
+
+  // A skill the JD explicitly excludes is never an active requirement, even if mentioned elsewhere.
+  for (const ex of excludedRequirements) {
+    const req = requirementsMap.get(ex.skillId);
+    // Keep it when another line asks for it positively (e.g. listed under Preferred)
+    if (req && !req.orGroupId && req.sourceSentence === ex.sourceSentence) {
+      requirementsMap.delete(ex.skillId);
     }
   }
 
@@ -495,6 +621,24 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
           reason: `Commonly expected for ${detectedRole.titleAliases[0] || detectedRole.id} roles, but not explicitly stated in this posting.`,
         });
       }
+    }
+  }
+
+  // A standalone mention of a skill that the posting also accepts as one of several alternatives
+  // ("tune PostgreSQL queries" + "PostgreSQL or MySQL") is the same requirement counted twice; the
+  // either/or group is the authoritative form, so the standalone copy is dropped when it is no stronger.
+  const orLeafImportance = new Map<string, 'must' | 'nice'>();
+  for (const r of requirementsMap.values()) {
+    if (!r.orGroupId) continue;
+    for (const id of [r.skillId, ...(r.orAlternatives || [])]) {
+      if (r.required === 'must' || !orLeafImportance.has(id)) orLeafImportance.set(id, r.required);
+    }
+  }
+  for (const [key, r] of Array.from(requirementsMap.entries())) {
+    if (r.orGroupId) continue;
+    const groupImportance = orLeafImportance.get(r.skillId);
+    if (groupImportance && (groupImportance === 'must' || r.required === 'nice')) {
+      requirementsMap.delete(key);
     }
   }
 
@@ -612,6 +756,10 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     }
   }
 
+  if (employerProvidedTitle) {
+    const cleanedTitle = cleanJdRoleTitle(employerProvidedTitle);
+    if (cleanedTitle) employerProvidedTitle = cleanedTitle;
+  }
   const roleTitle = employerProvidedTitle || detectedRole.titleAliases[0] || 'Software Engineer';
   const internalClassification = detectedRole.titleAliases[0] || 'Software Engineer';
 
@@ -629,5 +777,8 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     rawText: jdText,
     requiredEducation,
     requiredCerts,
+    excludedRequirements: excludedRequirements.length > 0 ? excludedRequirements : undefined,
+    unmappedRequirements: unmappedRequirements.length > 0 ? unmappedRequirements : undefined,
+    specification,
   };
 }

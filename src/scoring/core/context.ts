@@ -59,16 +59,9 @@ export function buildScoringContext(options: ContextBuilderOptions): ScoringCont
     jdLevel = parsed.jdLevel;
     requiredYears = options.requiredYearsExperience ?? parsed.yearsRequired;
   } else {
-    // Rule 2.2: Switch to role baseline mode using spec's roleSignalLibraries
-    const roleLib = spec.roleSignalLibraries[roleFamily] || spec.roleSignalLibraries.General;
-    confirmedRequirements = (roleLib.baselineRequirements || []).map((reqName, idx) => ({
-      id: `baseline_req_${idx + 1}_${reqName.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
-      text: reqName,
-      category: 'must',
-      confidence: 1.0, // Authoritative role baseline
-      sourceSentence: `Role baseline requirement for ${roleFamily} track (editorial standard).`,
-      inTaxonomy: true,
-    }));
+    // No JD: role baselines are NOT employer requirements. The requirement pillar becomes
+    // non-applicable (rule_has_job_requirements) and its weight is redistributed.
+    confirmedRequirements = [];
     jdLevel = 'entry';
     requiredYears = options.requiredYearsExperience ?? 0;
   }

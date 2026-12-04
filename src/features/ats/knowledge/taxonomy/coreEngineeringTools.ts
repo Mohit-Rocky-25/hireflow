@@ -75,7 +75,7 @@ export const CORE_ENGINEERING_TOOLS: TaxonomySkill[] = [
     canonical: 'SCADA & HMI Systems',
     category: 'core_engineering',
     aliases: ['SCADA', 'HMI', 'Supervisory Control and Data Acquisition', 'Wonderware', 'Ignition SCADA'],
-    implies: ['plc_programming'],
+    implies: [],
     weight: 4,
   },
   {

@@ -37,6 +37,9 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'additional experience': 'experience',
   'other experience': 'experience',
   'internships': 'experience',
+  'internship': 'experience',
+  'internship experience & training': 'experience',
+  'industrial training': 'experience',
   'internship experience': 'experience',
   'work & internships': 'experience',
 

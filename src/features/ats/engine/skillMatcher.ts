@@ -57,6 +57,9 @@ function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+import { scanSkillMentions } from './jdSpecification';
+import { isNegatedUsageText } from './statementExtractor';
+
 function buildAliasRegex(alias: string): RegExp {
   const escaped = escapeRegex(alias);
   // Allow trailing sentence punctuation (e.g. "Kotlin.", "C++.", "Node.js.") while
@@ -121,7 +124,10 @@ function isAliasNegatedInLine(line: string, matchedAlias: string): boolean {
     if (aliasReg.test(removedPart)) return true;
   }
 
-  return NEGATION_REGEX.test(line);
+  if (NEGATION_REGEX.test(line)) return true;
+  // Sentence-level negated usage ("No hands-on AWS work yet") — only the sentence naming the alias.
+  const aliasSentence = line.split(/(?<=[.;!?])\s+/).find((s) => buildAliasRegex(matchedAlias).test(s));
+  return aliasSentence ? isNegatedUsageText(aliasSentence) : false;
 }
 
 interface SingleSkillMatch {
@@ -187,7 +193,12 @@ function matchSingleSkillInSections(
       for (const alias of aliases) {
         const regex = buildAliasRegex(alias);
         if (regex.test(trimmedLine)) {
-          if (taxonomyEntry && !verifyAmbiguityGuard(taxonomyEntry, trimmedLine)) {
+          if (
+            taxonomyEntry &&
+            !verifyAmbiguityGuard(taxonomyEntry, trimmedLine) &&
+            !(isSkillsSection && regex.test(trimmedLine) && /^[A-Z]/.test(alias)) &&
+            !scanSkillMentions(trimmedLine).some((m) => m.skill.id === taxonomyEntry.id)
+          ) {
             continue;
           }
           matchedAlias = alias;
@@ -210,7 +221,7 @@ function matchSingleSkillInSections(
       const hasWeakPhrase = WEAK_PHRASE_REGEX.test(trimmedLine);
       const hasAssistedPhrase = !hasWeakPhrase && ASSISTED_PHRASE_REGEX.test(trimmedLine);
       const hasSpecificEngineeringVerb =
-        /\b(?:built|implemented|designed|developed|architected|engineered|created|migrated|optimized|configured|deployed|wrote|tested|automated|refactored|integrated|containerized|instrumented)\b|\b(?:used|utilized|utilised|leveraged|applied)\b[^.!?;]{1,45}\bto\s+(?:build|write|create|run|deploy|configure|test|validate|automate|implement|design|optimize|orchestrate|containerize|provision|monitor|debug)\b/i.test(
+        /\b(?:built|implemented|designed|developed|architected|engineered|created|migrated|optimi[sz]ed|configured|deployed|wrote|tested|automated|refactored|integrated|containeri[sz]ed|instrumented|modell?ed|analy[sz]ed|shipped|launched|rewrote)\b|\b(?:used|utilized|utilised|leveraged|applied)\b[^.!?;]{1,45}\bto\s+(?:build|write|create|run|deploy|configure|test|validate|automate|implement|design|optimize|orchestrate|containerize|provision|monitor|debug)\b/i.test(
           trimmedLine
         );
       const hasGenericAssertion =
@@ -911,73 +922,45 @@ export function matchRequiredSkills(
       continue;
     }
 
-    // Check if implied by any parent skill present in the resume (e.g. Next.js implies React)
+    // Check if implied by a parent skill the candidate positively DEMONSTRATES (e.g. Next.js implies React).
+    // Invariants: one hop only (never transitive), the parent must have real, non-negated, non-learning
+    // evidence outside the skills list, and the quote shown is the parent's real resume text.
     let impliedByParent: string | undefined = undefined;
     let parentEvidenceQuote: EvidenceQuote | undefined = undefined;
 
     for (const [parentId, impliesList] of IMPLIES_MAP.entries()) {
-      if (impliesList.includes(result.skillId)) {
-        if (directlyFoundSkillIds.has(parentId)) {
-          impliedByParent = parentId;
-          const parentResult = skillResults.find(s => s.skillId === parentId);
-          parentEvidenceQuote = parentResult?.evidence[0];
-          break;
-        } else {
-          const parentSkill = SKILL_BY_ID.get(parentId);
-          if (parentSkill) {
-            for (const alias of parentSkill.aliases) {
-              const regex = buildAliasRegex(alias);
-              if (regex.test(resumeText)) {
-                if (verifyAmbiguityGuard(parentSkill, resumeText)) {
-                  impliedByParent = parentId;
-                  parentEvidenceQuote = {
-                    quote: `Demonstrated via parent framework ${parentSkill.canonical}`,
-                    section: 'Technical Competencies',
-                    charStart: 0,
-                    charEnd: 0,
-                    hasMetric: false,
-                    evidenceTier: 0.6,
-                  };
-                  break;
-                }
-              }
-            }
-            if (impliedByParent) break;
-          }
-        }
+      if (!impliesList.includes(result.skillId)) continue;
+      const parentSkill = SKILL_BY_ID.get(parentId);
+      if (!parentSkill) continue;
+      const existing = directlyFoundSkillIds.has(parentId) ? skillResults.find(s => s.skillId === parentId) : undefined;
+      const parentMatch = existing && existing.found
+        ? { found: true, status: existing.status, evidence: existing.evidence }
+        : matchSingleSkillInSections(parentId, parentSkill.canonical, resumeText, sections);
+      const realEvidence = (parentMatch.evidence || []).find(
+        e => e.charEnd > e.charStart && e.sourceType !== 'SKILLS_SECTION' && !e.isSubstitute
+      );
+      if (parentMatch.found && realEvidence && (parentMatch.status === 'verified' || parentMatch.status === 'weak')) {
+        impliedByParent = parentId;
+        parentEvidenceQuote = realEvidence;
+        break;
       }
     }
 
-    if (impliedByParent) {
+    if (impliedByParent && parentEvidenceQuote) {
       const parentSkill = SKILL_BY_ID.get(impliedByParent);
       const parentName = parentSkill ? parentSkill.canonical : impliedByParent;
       result.found = true;
-      result.status = 'verified';
+      result.status = 'inferred';
       result.proficiency = 2;
       result.evidenceScore = 0.6;
-      if (parentEvidenceQuote) {
-        result.evidence = [
-          {
-            ...parentEvidenceQuote,
-            evidenceTier: 0.6,
-            isSubstitute: true,
-            substituteFor: `Implied by ${parentName}`,
-          },
-        ];
-      } else {
-        result.evidence = [
-          {
-            quote: `Demonstrated via parent framework ${parentName}`,
-            section: 'Technical Competencies',
-            charStart: 0,
-            charEnd: 0,
-            hasMetric: false,
-            evidenceTier: 0.6,
-            isSubstitute: true,
-            substituteFor: `Implied by ${parentName}`,
-          },
-        ];
-      }
+      result.evidence = [
+        {
+          ...parentEvidenceQuote,
+          evidenceTier: 0.6,
+          isSubstitute: true,
+          substituteFor: `Implied by ${parentName}`,
+        },
+      ];
       continue;
     }
 

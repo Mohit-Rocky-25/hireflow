@@ -63,7 +63,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     canonical: 'Large Language Models (LLMs)',
     category: 'data_ml',
     aliases: ['LLMs', 'Large Language Models', 'Generative AI', 'GenAI', 'GPT-4', 'Claude'],
-    implies: ['deep_learning'],
+    implies: [],
     weight: 5,
   },
   {
@@ -87,7 +87,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     canonical: 'Vector Databases',
     category: 'data_ml',
     aliases: ['Pinecone', 'Milvus', 'Weaviate', 'Qdrant', 'ChromaDB', 'FAISS', 'pgvector'],
-    implies: ['rag'],
+    implies: [],
     weight: 4,
   },
   {
@@ -103,7 +103,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     canonical: 'Computer Vision',
     category: 'data_ml',
     aliases: ['Computer Vision', 'CV', 'OpenCV', 'YOLO', 'Image Segmentation', 'Object Detection'],
-    implies: ['deep_learning'],
+    implies: [],
     weight: 5,
   },
   {
@@ -158,7 +158,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     canonical: 'Time Series Forecasting',
     category: 'data_ml',
     aliases: ['Time Series', 'ARIMA', 'Prophet', 'Forecasting'],
-    implies: ['machine_learning'],
+    implies: [],
     weight: 4,
   },
   {

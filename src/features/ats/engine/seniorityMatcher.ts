@@ -527,6 +527,7 @@ export function evaluateSeniorityFit(
   let isAmbiguous = false;
   let ambiguityReason = '';
 
+  let roleBoundedEstimate: { months: number; occurrences: number; roles: string[] } | undefined = undefined;
   const evaluateCompetencyRequirement = (compId: string, strictProductionOnly: boolean) => {
     competencyResult = calculateCompetencyTenure(compId, employmentEntries, {
       ...options,
@@ -542,6 +543,25 @@ export function evaluateSeniorityFit(
       maxQualifyingTouched = competencyResult.maxPossibleMonths;
       minQualifyingCompleted = minQualifyingTouched;
       maxQualifyingCompleted = maxQualifyingTouched;
+    } else if (
+      competencyResult.durationStatus === 'ROLE_BOUNDED_UNCERTAIN' &&
+      !competencyResult.isCombinedPlacementAmbiguous &&
+      (competencyResult.substantiveOccurrenceCount ?? 0) >= 2 &&
+      competencyResult.maxPossibleMonths > 0
+    ) {
+      // Sustained use: the skill appears in 2+ statements of the role(s). The resume does not state an
+      // exact duration, so count the role span as an ESTIMATE (labelled as such), never as 0 months.
+      roleBoundedEstimate = {
+        months: competencyResult.maxPossibleMonths,
+        occurrences: competencyResult.substantiveOccurrenceCount ?? 0,
+        roles: competencyResult.contributingRoles,
+      };
+      demonstratedMonths = competencyResult.maxPossibleMonths;
+      completedMonths = competencyResult.maxPossibleMonths;
+      minQualifyingTouched = competencyResult.maxPossibleMonths;
+      maxQualifyingTouched = competencyResult.maxPossibleMonths;
+      minQualifyingCompleted = competencyResult.maxPossibleMonths;
+      maxQualifyingCompleted = competencyResult.maxPossibleMonths;
     } else if (competencyResult.durationStatus === 'ROLE_BOUNDED_UNCERTAIN') {
       const minComp = competencyResult.minPossibleMonths ?? 0;
       if (reqMonths > 0 && minComp < reqMonths && reqMonths <= competencyResult.maxPossibleMonths) {
@@ -764,6 +784,12 @@ export function evaluateSeniorityFit(
   // Acknowledge internships separately under PROFESSIONAL scope
   if (scope === 'PROFESSIONAL' && tenureBreakdown.internshipMonths > 0) {
     explanation += ` (${formatMonthDuration(tenureBreakdown.internshipMonths)} internship tenure noted as supporting context, excluded from professional eligibility).`;
+  }
+
+  if (roleBoundedEstimate && !isAmbiguous) {
+    const rbe = roleBoundedEstimate as { months: number; occurrences: number; roles: string[] };
+    const roleList = rbe.roles.filter(Boolean).join(', ');
+    explanation += ` Duration is estimated from ${roleList ? `the role(s) at ${roleList}` : 'the dated role(s)'} where this skill appears in ${rbe.occurrences} statements; the resume does not state exactly how long it was used.`;
   }
 
   return {

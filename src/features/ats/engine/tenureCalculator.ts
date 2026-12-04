@@ -132,6 +132,8 @@ export interface CompetencyTenureResult {
   maxPossibleDurationMonths: number;
   isDurationUncertain: boolean;
   evidenceOccurrences: number;
+  /** Mentions showing real use (not familiarity, learning or negation). */
+  substantiveOccurrenceCount?: number;
   contributingRoles: string[];
   formattedDuration: string;
   explanation: string;
@@ -432,7 +434,7 @@ export function extractIntervalFromEntry(
   const rawDate = entry.originalDateText || entry.dateRangeStr || '';
   const isCurrent = Boolean(
     entry.isCurrent ||
-    /present|current|now|ongoing/i.test(rawDate)
+    /present|current|now|ongoing|till\s+date|onwards?|to\s+date/i.test(rawDate)
   );
 
   let startYear = entry.startYear;
@@ -876,6 +878,10 @@ export function buildCompetencyAliases(competencyId: string): { resolvedId: stri
   return { resolvedId, matchTerms: Array.from(terms) };
 }
 
+/** Mentions that do not show real use: familiarity, learning, negation ("Never used Java in production"). */
+const NON_SUBSTANTIVE_USAGE_REGEX =
+  /\b(?:familiar(?:ity)?|basic\s+(?:knowledge|understanding|familiarity)|exposure\s+to|learning|currently\s+studying|never|not\s+used|did\s+not|without|no\s+(?:hands[\s-]?on|prior|production|professional)|aware(?:ness)?\s+of|planning\s+to)\b/i;
+
 export function calculateCompetencyTenure(
   competencyId: string,
   structuredEmployment: Array<{
@@ -926,6 +932,7 @@ export function calculateCompetencyTenure(
     roleMonths: number;
   }> = [];
   let totalOccurrences = 0;
+  let substantiveOccurrences = 0;
 
   for (const emp of structuredEmployment) {
     const interval = extractIntervalFromEntry(emp, asOfDate);
@@ -971,6 +978,9 @@ export function calculateCompetencyTenure(
         if (b.isNegated) continue;
         if (termRegexes.some(re => re.test(b.rawText))) {
           occurrencesInRole += 1;
+          if (!NON_SUBSTANTIVE_USAGE_REGEX.test(b.rawText)) {
+            substantiveOccurrences += 1;
+          }
           const durationMatches = b.rawText.matchAll(
             /\b(?:for|over|spanning|across)?\s*(\d+(?:\.\d+)?)\s*[-–—]?\s*(months?|mos?|yrs?|years?)\b/gi
           );
@@ -1110,6 +1120,7 @@ export function calculateCompetencyTenure(
         maxPossibleDurationMonths: maxCombined,
         isDurationUncertain: false,
         evidenceOccurrences: totalOccurrences,
+        substantiveOccurrenceCount: substantiveOccurrences,
         contributingRoles: Array.from(new Set(contributingRoles)),
         formattedDuration: formatMonthDuration(minCombined),
         explanation: `Explicitly proven duration: ${formatMonthDuration(minCombined)} of ${competencyId} verified across disjoint roles (${contributingRoles.join(', ')}).`,
@@ -1137,6 +1148,7 @@ export function calculateCompetencyTenure(
         maxPossibleDurationMonths: maxCombined,
         isDurationUncertain: true,
         evidenceOccurrences: totalOccurrences,
+        substantiveOccurrenceCount: substantiveOccurrences,
         contributingRoles: Array.from(new Set(contributingRoles)),
         formattedDuration: `Ambiguous bounds (${minCombined}m - ${maxCombined}m)`,
         explanation: `Explicit usage durations across overlapping roles (${explicitRoles.map(r => r.employer).join(', ')}) have unknown calendar placement. Combined distinct duration is bounded between ${minCombined}m (if concurrent during overlap) and ${maxCombined}m (if disjoint).`,
@@ -1168,6 +1180,7 @@ export function calculateCompetencyTenure(
     maxPossibleDurationMonths: maxPossibleMonths,
     isDurationUncertain: true,
     evidenceOccurrences: totalOccurrences,
+    substantiveOccurrenceCount: substantiveOccurrences,
     contributingRoles: Array.from(new Set(contributingRoles)),
     formattedDuration: `Bounded (unstated - ${formatMonthDuration(maxPossibleMonths)})`,
     explanation: `Competency demonstrated across ${contributingRoles.join(', ')} (${totalOccurrences} evidence statements). Total containing role tenure is ${formatMonthDuration(roleDurationMonths)}, but technology-specific elapsed time is unstated (bounded above by ${formatMonthDuration(roleDurationMonths)}; lower bound is unestablished without explicit duration).`,

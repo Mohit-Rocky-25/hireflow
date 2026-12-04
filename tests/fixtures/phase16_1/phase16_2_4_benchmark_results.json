@@ -101,21 +101,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "verified",
-          "satisfiedBySkillId": "dns",
-          "provenance": "INTERNSHIP",
-          "evidence": [
-            {
-              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
-              "sourceType": "INTERNSHIP",
-              "environmentMaturity": "STAGING",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "verified",
@@ -135,6 +120,21 @@
           "required": "must",
           "status": "verified",
           "satisfiedBySkillId": "tcp_ip",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
           "provenance": "INTERNSHIP",
           "evidence": [
             {
@@ -361,27 +361,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "verified",
-          "satisfiedBySkillId": "dns",
-          "provenance": "PERSONAL_PROJECT",
-          "evidence": [
-            {
-              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
-              "sourceType": "PERSONAL_PROJECT",
-              "environmentMaturity": "PROTOTYPE",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            },
-            {
-              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
-              "sourceType": "PERSONAL_PROJECT",
-              "environmentMaturity": "PROTOTYPE",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "verified",
@@ -408,6 +387,27 @@
               "sourceType": "SKILLS_SECTION",
               "environmentMaturity": "UNKNOWN",
               "candidateContribution": "FAMILIARITY_ONLY"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ]
         },
@@ -638,21 +638,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "weak",
-          "satisfiedBySkillId": "dns",
-          "provenance": "UNKNOWN",
-          "evidence": [
-            {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "weak",
@@ -678,6 +663,21 @@
           "required": "must",
           "status": "weak",
           "satisfiedBySkillId": "tcp_ip",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "dns",
           "provenance": "UNKNOWN",
           "evidence": [
             {

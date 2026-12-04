@@ -105,13 +105,9 @@
             "canonical": "MySQL",
             "rawText": "MySQL"
           }
-        ]
+        ],
+        "rawText": "PostgreSQL OR MySQL"
       }
-    },
-    {
-      "skillId": "dns",
-      "canonical": "DNS",
-      "required": "must"
     },
     {
       "skillId": "linux",
@@ -121,6 +117,11 @@
     {
       "skillId": "tcp_ip",
       "canonical": "TCP/IP & Networking Fundamentals",
+      "required": "must"
+    },
+    {
+      "skillId": "dns",
+      "canonical": "DNS",
       "required": "must"
     },
     {
@@ -251,13 +252,6 @@
           "provenance": "INTERNSHIP"
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "verified",
-          "satisfiedBySkillId": "dns",
-          "provenance": "INTERNSHIP"
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "verified",
@@ -269,6 +263,13 @@
           "required": "must",
           "status": "verified",
           "satisfiedBySkillId": "tcp_ip",
+          "provenance": "INTERNSHIP"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
           "provenance": "INTERNSHIP"
         },
         {
@@ -384,13 +385,6 @@
           "provenance": "ACADEMIC_PROJECT"
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "verified",
-          "satisfiedBySkillId": "dns",
-          "provenance": "PERSONAL_PROJECT"
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "verified",
@@ -403,6 +397,13 @@
           "status": "weak",
           "satisfiedBySkillId": "tcp_ip",
           "provenance": "SKILLS_SECTION"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "verified",
+          "satisfiedBySkillId": "dns",
+          "provenance": "PERSONAL_PROJECT"
         },
         {
           "skillId": "git",
@@ -516,13 +517,6 @@
           "provenance": "PERSONAL_PROJECT"
         },
         {
-          "skillId": "dns",
-          "required": "must",
-          "status": "weak",
-          "satisfiedBySkillId": "dns",
-          "provenance": "UNKNOWN"
-        },
-        {
           "skillId": "linux",
           "required": "must",
           "status": "weak",
@@ -534,6 +528,13 @@
           "required": "must",
           "status": "weak",
           "satisfiedBySkillId": "tcp_ip",
+          "provenance": "UNKNOWN"
+        },
+        {
+          "skillId": "dns",
+          "required": "must",
+          "status": "weak",
+          "satisfiedBySkillId": "dns",
           "provenance": "UNKNOWN"
         },
         {

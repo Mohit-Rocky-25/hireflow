@@ -18,7 +18,7 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'a_b_testing',
     canonical: 'A/B Testing',
     category: 'product_analytics',
-    aliases: ['A/B Testing', 'AB Testing', 'Experimentation Platform', 'Product Experimentation', 'Split Testing', 'Multivariate Testing'],
+    aliases: ['A/B Testing', 'AB Testing', 'Experimentation Platform', 'Product Experimentation', 'Split Testing', 'Multivariate Testing', 'A/B Tests', 'A/B Test', 'A/B Experiments', 'AB Tests', 'Split Tests'],
     weight: 4,
   },
   {

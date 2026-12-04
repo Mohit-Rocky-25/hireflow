@@ -1,3 +1,4 @@
+import { CANONICAL_SCORING_SPEC } from '../../../scoring/spec/canonicalSpec';
 // ============================================================
 // ATS Resume Roaster — Scan Identity & Isolation Model (P0.1)
 // Enforces complete isolation between evaluation scans.
@@ -39,6 +40,8 @@ export function createScanIdentity(params: {
   jdText: string;
   engineVersion?: string;
   explicitScanId?: string;
+  /** ISO timestamp supplied by the caller (engines never read the clock). */
+  timestamp?: string;
 }): ScanIdentity {
   const {
     candidateName,
@@ -46,8 +49,9 @@ export function createScanIdentity(params: {
     jobTitle,
     resumeText,
     jdText,
-    engineVersion = '4.0.0',
+    engineVersion = CANONICAL_SCORING_SPEC.engineVersion,
     explicitScanId,
+    timestamp = '1970-01-01T00:00:00.000Z',
   } = params;
 
   const cleanCandidate = candidateName?.trim() || null;
@@ -69,7 +73,7 @@ export function createScanIdentity(params: {
     jobTitle: cleanTitle,
     resumeContentHash,
     jdContentHash,
-    timestamp: '2026-01-01T00:00:00.000Z',
+    timestamp,
     engineVersion,
   };
 }

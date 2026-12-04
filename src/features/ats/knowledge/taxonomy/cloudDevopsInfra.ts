@@ -178,7 +178,7 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'linux_sysadmin',
     canonical: 'Linux Administration',
     category: 'cloud_devops',
-    aliases: ['Linux', 'Ubuntu', 'Debian', 'RHEL', 'CentOS', 'Linux Kernel', 'System Administration'],
+    aliases: ['Linux', 'Ubuntu', 'Debian', 'RHEL', 'CentOS', 'Linux Kernel', 'System Administration', 'Systems Administration', 'Linux System Administration', 'Linux Systems Administration', 'Linux Administration'],
     ambiguous: true,
     contextHints: [
       'admin',

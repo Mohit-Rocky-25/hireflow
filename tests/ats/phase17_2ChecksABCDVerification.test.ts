@@ -260,10 +260,13 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(r03.result.seniorityMode?.detectedLevel).toBe('mid');
     expect(r03.result.subscores.experience_fit).toBe(14.3);
 
-    // p61: 0y FTE + 6m internship vs 1y mid JD -> D21 credits 3m (0.25 * 15 = 3.75), D20 f=0.64 -> 2.4, NOT 15/15
+    // p61: 0y FTE + 6m internship vs 1y mid JD -> D21 credits 3m, still far below 15/15.
+    // 2.4 -> 2.6 once "iOS SDK" stopped being counted as two requirements (ios_development + ios_dev);
+    // the shortfall assertion below is unchanged.
     expect(r61.result.jobAnalysis?.detectedLevel).toBe('mid');
     expect(r61.result.seniorityMode?.detectedLevel).toBe('entry');
-    expect(r61.result.subscores.experience_fit).toBe(2.4);
+    expect(r61.result.subscores.experience_fit).toBe(2.6);
+    expect(r61.result.seniorityFit.shortfallMonths).toBe(12);
   });
 
   it('STEP 2: split-evidence adjacent window infers Distributed Systems on shared head noun phrase and rejects 15+ hard negatives', () => {

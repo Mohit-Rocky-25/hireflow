@@ -290,51 +290,9 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
   const roleLibForBaseline =
     spec.roleSignalLibraries[roleFamilyForBaseline] || spec.roleSignalLibraries.General;
 
-  let effectiveResolvedRequirements = resolvedRequirements;
-  if (!jdPresentBaseline && effectiveResolvedRequirements.length === 0) {
-    const expTextLower = experience
-      .filter((e) => !isTrainingRole({ title: e.title, company: e.company }))
-      .flatMap((e) => e.bullets)
-      .map((b) => b.rawText.toLowerCase())
-      .join('\n');
-    const projTextLower = projects
-      .flatMap((p) => p.bullets)
-      .map((b) => b.rawText.toLowerCase())
-      .join('\n');
-    const skillsTextLower = sections
-      .filter((s) => s.type === 'skills')
-      .map((s) => s.content.toLowerCase())
-      .join('\n');
-
-    effectiveResolvedRequirements = (roleLibForBaseline.baselineRequirements || []).map((reqName, idx) => {
-      const low = reqName.toLowerCase();
-      let bestContext: MentionContext = 'none';
-      let status: 'verified' | 'weak' | 'missing' = 'missing';
-      if (expTextLower.includes(low)) {
-        bestContext = 'experience';
-        status = 'verified';
-      } else if (projTextLower.includes(low)) {
-        bestContext = hasGithubOrDemoLink ? 'projectWithLink' : 'academicProject';
-        status = 'verified';
-      } else if (skillsTextLower.includes(low)) {
-        bestContext = 'skillsBlockOnly';
-        status = 'weak';
-      }
-      return {
-        id: `baseline_req_${idx + 1}_${low.replace(/[^a-z0-9]/g, '_')}`,
-        canonical: reqName,
-        class: 'must' as const,
-        bestContext,
-        status,
-        creditModifier:
-          status === 'missing'
-            ? { multiplier: 0 }
-            : status === 'weak'
-              ? { cap: spec.roasterParameters.partialCreditCap }
-              : undefined,
-      };
-    });
-  }
+  // No JD -> no requirements. Role baselines are never seeded as employer must-haves (audit H1);
+  // the requirement pillar is non-applicable and its weight is redistributed by the spec.
+  const effectiveResolvedRequirements = resolvedRequirements;
 
   const confirmedRequirements: ConfirmedRequirement[] = effectiveResolvedRequirements.map((r) => ({
     id: r.id,

@@ -41,9 +41,11 @@ describe('Stage 7.5: Spec-Drift & Dynamic Spec Parity Tests', () => {
     detectedWordCount: 150,
   };
 
+  // A real JD keeps all five pillars applicable, so weight drift is measured against nominal weights.
   const context = buildScoringContext({
     experienceLevel: 'Student',
     roleFamily: 'Backend',
+    rawJdText: 'Backend Engineer\nRequirements:\n- Go\n- PostgreSQL\n- Docker',
   });
 
   // ------------------------------------------------------------

@@ -22,10 +22,16 @@ import {
   buildTokenRegex,
   ClausePolarity,
   resolvePolarityForOffset,
+  isNegatedUsageText,
 } from './statementExtractor';
+
+const SKILLS_LEARNING_ONLY_REGEX =
+  // A learning statement, not a skill name: "Machine Learning" / "Deep Learning" must never match.
+  /^\s*(?:i\s+am\s+|i'm\s+)?(?:currently\s+|now\s+|presently\s+)?(?:learning|studying)\s+(?!\s*,)|\b(?:currently|now|presently)\s+(?:learning|studying)\b|\b(?:planning|looking)\s+to\s+learn\b|\bbeginner\s+in\b/i;
 import { resolveCompetency, ONTOLOGY_BY_ID } from '../knowledge/ontology';
-import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { SKILL_BY_ID, IMPLIES_MAP } from '../knowledge/taxonomy';
 import { isTrainingRole } from './trainingRoleUtils';
+import { scanSkillMentions } from './jdSpecification';
 
 interface ExtractionOptions {
   documentId?: string;
@@ -84,6 +90,45 @@ function identifyCompetenciesWithSpans(text: string): {
       if (recordAllMatches(entry.id, term, reg)) {
         break;
       }
+    }
+  }
+
+  // 3. Ambiguity + containment hygiene.
+  //    - Everyday words that double as skills (go, rust, swift, spring...) need a technical context
+  //      ("helped the team go live" is not Go).
+  //    - A term found only inside a longer skill term (SQL inside PL/SQL, React inside React Native) is dropped.
+  const governed = new Set(scanSkillMentions(text).map((m) => m.skill.id));
+  const termLen = new Map<string, number>();
+  const termText = new Map<string, string>();
+  matchedTerms.forEach((t, i) => {
+    termLen.set(Array.from(foundIds)[i], t.length);
+    termText.set(Array.from(foundIds)[i], t);
+  });
+  for (const id of Array.from(foundIds)) {
+    const tax = SKILL_BY_ID.get(id);
+    const offsets = matchOffsets.get(id) || [];
+    const len = termLen.get(id) || 0;
+    const containedEverywhere =
+      offsets.length > 0 &&
+      offsets.every((o) =>
+        Array.from(foundIds).some((other) => {
+          if (other === id) return false;
+          const oLen = termLen.get(other) || 0;
+          if (oLen <= len) return false;
+          // Keep the shorter skill when the longer one is part of it ("AWS Lambda" is AWS, "React Native" uses React)
+          if ((IMPLIES_MAP.get(other) || []).includes(id)) return false;
+          const otherTerm = (termText.get(other) || '').toLowerCase();
+          const idTerm = (termText.get(id) || '').toLowerCase();
+          if (idTerm && otherTerm.startsWith(`${idTerm} `)) return false;
+          return (matchOffsets.get(other) || []).some((oo) => oo <= o && oo + oLen >= o + len);
+        })
+      );
+    const ambiguousRejected = Boolean(tax?.ambiguous) && !governed.has(id);
+    if (containedEverywhere || ambiguousRejected) {
+      const idx = Array.from(foundIds).indexOf(id);
+      foundIds.delete(id);
+      if (idx >= 0) matchedTerms.splice(idx, 1);
+      matchOffsets.delete(id);
     }
   }
 
@@ -399,6 +444,46 @@ export function extractStructuredCandidateProfile(
     );
     let projCursor = Math.max(0, proj.charStart);
 
+    // A project header that names its stack ("StudySync (React, TypeScript, Firebase)") states the
+    // technologies the project was built with. Credit them as project evidence (moderate, not strong)
+    // only when the project also has at least one bullet describing the work.
+    const headerStack = (proj.title || '').match(/[(\[]([^)\]]{2,120})[)\]]\s*$|\|\s*([^|]{2,120})$/);
+    if (headerStack && proj.bullets.length > 0) {
+      const stackText = (headerStack[1] || headerStack[2] || '').trim();
+      const { competencyIds, matchedTerms } = identifyCompetenciesWithSpans(stackText);
+      if (competencyIds.length > 0) {
+        recordCounter++;
+        const statementId = `stmt_projhdr_${recordCounter}`;
+        const locator = createLocatorForSubstring(proj.title, projCursor, projSectionId, proj.id, statementId);
+        matchedTerms.forEach((t) => knownTerms.add(t.toLowerCase()));
+        const headerRecord: CandidateEvidenceRecord = {
+          id: `ev_${recordCounter}`,
+          documentId: options?.documentId,
+          originalText: proj.title,
+          sourceSection: 'projects',
+          sourceType: projSourceType,
+          sectionId: projSectionId,
+          entryId: proj.id,
+          statementId,
+          locator,
+          competencyIds,
+          matchedTerminology: matchedTerms,
+          candidateContribution: 'DIRECT_IMPLEMENTATION',
+          environmentMaturity: proj.environmentMaturity || 'PROTOTYPE',
+          verificationStatus: 'RESUME_SUPPORTED',
+          negationSentiment: 'POSITIVE_USAGE',
+          isNegated: false,
+          metricsReferences: [],
+          hasMetric: false,
+          evidenceStrength: 'moderate',
+          extractionConfidence: 0.8,
+        };
+        proj.evidenceRecords.push(headerRecord);
+        allEvidenceRecords.push(headerRecord);
+        proj.technologies = Array.from(new Set([...proj.technologies, ...matchedTerms]));
+      }
+    }
+
     for (const bullet of proj.bullets) {
       recordCounter++;
       const statementId = `stmt_proj_${recordCounter}`;
@@ -485,7 +570,13 @@ export function extractStructuredCandidateProfile(
     const lines = skillsSection.content.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     for (const line of lines) {
       const isCourseworkLine = /^(?:coursework|courses|subjects|academic|thesis):/i.test(line);
-      const { competencyIds, matchedTerms } = identifyCompetenciesInText(line);
+      // Prose inside a skills block ("Currently learning Rust. No hands-on AWS work yet.") is not
+      // a claim of use: drop negated and learning-only sentences before identifying competencies.
+      const claimText = line
+        .split(/(?<=[.;!?])\s+/)
+        .filter((sentence) => !isNegatedUsageText(sentence) && !SKILLS_LEARNING_ONLY_REGEX.test(sentence))
+        .join(' ');
+      const { competencyIds, matchedTerms } = identifyCompetenciesInText(claimText);
       matchedTerms.forEach(t => {
         knownTerms.add(t.toLowerCase());
         if (isCourseworkLine) {

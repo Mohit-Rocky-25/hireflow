@@ -202,6 +202,17 @@ export interface JdAnalysis {
   rawText: string;
   requiredEducation?: string;
   requiredCerts?: string[];
+  /** Skills the JD explicitly says are NOT required ("Java experience is NOT required"). Never scored. */
+  excludedRequirements?: Array<{ skillId: string; canonical: string; sourceSentence: string }>;
+  /** Requirement lines that name no taxonomy skill (e.g. "Team leadership and mentoring"). Shown, never scored. */
+  unmappedRequirements?: Array<{ text: string; required: 'must' | 'nice' }>;
+  /** Every JD line with its detected section, so the full specification is preserved. */
+  specification?: Array<{
+    text: string;
+    section: 'title' | 'context' | 'responsibilities' | 'requirements' | 'nice' | 'skip' | 'unknown';
+    mappedSkillIds: string[];
+    excludedSkillIds: string[];
+  }>;
 }
 
 export interface Subscores {
@@ -353,6 +364,8 @@ export interface AtsEngineResult {
   targetRoleTitle?: string | null;
   jobAnalysis?: JdAnalysis;
   evidenceRecords?: import('./evidenceModel').CandidateEvidenceRecord[];
+  /** Advisory claim-integrity findings (never change the score). */
+  claimIntegrity?: import('./claimIntegrity').ClaimIntegrityReport;
   structuredProfile?: import('./evidenceModel').StructuredCandidateProfile;
   citationLedger?: import('./citationModel').CitationLedger;
   requirementMatches?: RequirementMatchResult[];
@@ -412,4 +425,5 @@ export interface LearningPathResult {
   niceToHaveCount: number;
   rewrites: WeakBulletRewrite[];
 }
+
 

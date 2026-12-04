@@ -36,6 +36,11 @@ const ATOMIC_SLASH_TERMS = new Set([
   'pro/engineer',
   'gitlab ci/cd',
   'mobile ci/cd',
+  // Conjunctive pairs: "HTML/CSS" means both, never either/or.
+  'html/css',
+  'css/html',
+  'html5/css3',
+  'html/css3',
 ]);
 
 const PROSE_ONLY_TOKENS = new Set([

@@ -59,6 +59,12 @@ const KNOWN_MULTIPLIERS: Record<string, number> = {
 };
 
 const UNIT_CANONICAL_MAP: Record<string, string> = {
+  nps: 'score',
+  points: 'score',
+  point: 'score',
+  csat: 'score',
+  rating: 'score',
+  ratings: 'score',
   '%': '%',
   percent: '%',
   percentage: '%',
@@ -263,10 +269,10 @@ const COST_NEGATIVE_WHEN_UP_UNITS = new Set([
 ]);
 
 const COST_NOUN_REGEX =
-  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crashes?|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
+  /\b(?:latenc(?:y|ies)|runtimes?|processing\s+times?|preparation\s+times?|turnaround\s+times?|cycle\s+times?|lead\s+times?|response\s+times?|execution\s+times?|query\s+times?|build\s+times?|load\s+times?|wait\s+times?|render\s+times?|page\s+loads?|page\s+weights?|bundle\s+sizes?|payload\s+sizes?|mttr|mean\s+time\s+to\s+(?:recovery|resolve|resolution|detect|detection)|lcp|fcp|cls|inp|ttfb|largest\s+contentful\s+paint|first\s+contentful\s+paint|time\s+to\s+(?:first\s+byte|interactive)|round[- ]trips?|stale\s+(?:cache\s+)?reads?|cache\s+misses?|incidents?|failures?|defects?|bugs?|errors?|error\s+rates?|outages?|alerts?|downtimes?|packet\s+loss(?:es)?|crash(?:es)?(?:\s+rates?)?|false\s+(?:positives?|negatives?|alarms?|alerts?)|tickets?|complaints?|escalations?|vulnerabilit(?:y|ies)|toil|rework|timeouts?|churn(?:\s+rates?)?|bounce\s+rates?|drop\s+rates?|rejection\s+rates?|costs?(?!\s+savings)|spends?|spending|expenses?|cloud\s+bills?|read\s+loads?|database\s+loads?|cpu|memory|overheads?|queue\s+(?:depth|length|time|latency)|bottlenecks?|retry\s+(?:rate|count|storms?)|manual\s+efforts?)\b/i;
 
 const GAIN_NOUN_REGEX =
-  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau)\b/i;
+  /\b(?:coverages?|branch\s+coverages?|test\s+coverages?|code\s+coverages?|throughputs?|rps|qps|tps|uptimes?|availabilit(?:y|ies)|slas?|slos?|accurac(?:y|ies)|precision|recall|cache\s+hits?(?:\s+rates?)?|hit\s+rates?|pass\s+rates?|success\s+rates?|(?:notification|delivery|request|job|build|task)\s+success(?:es)?|\bsuccess\b|conversions?|retentions?|revenues?|arr|mrr|gmv|bookings|billings|savings|cost\s+savings|adoptions?|efficienc(?:y|ies)|speeds?|performances?|capacit(?:y|ies)|engagements?|profits?|margins?|sales|orders|transactions|records|requests|users|customers|clients|dau|mau|nps|csat|compliance|satisfaction|completion(?:\s+rates?)?|ratings?|sign-?ups?|installs?|downloads?|ctr|click[\s-]+through(?:\s+rates?)?)\b/i;
 
 const NEGATIVE_RATE_NOUN_REGEX =
   /\b(?:error|defect|failure|crash|bounce|drop|timeout|rejection)\s+rates?\b|\b(?:packet\s+loss(?:es)?|downtimes?|churn)\b/i;
@@ -339,6 +345,25 @@ function classifyDomainDirection(
   if (targetHasCost && !targetHasGain) return { isCost: true, isGain: false };
   if (targetHasGain && !targetHasCost) return { isCost: false, isGain: true };
   if (targetHasCost && targetHasGain) {
+    // English compound nouns put the measured thing LAST ("response time SLA compliance" is about compliance).
+    // Inside the head noun phrase (before the first preposition), the rightmost noun decides direction.
+    const prepIdx = localClause.search(/\s(?:by|from|to|across|for|per|during|after|while|of|in|on|at|with|over)\s/i);
+    const headZone = prepIdx > 0 ? localClause.slice(0, prepIdx) : localClause;
+    const lastIndexOf = (re: RegExp, text: string): number => {
+      const g = new RegExp(re.source, 'gi');
+      let last = -1;
+      let mm: RegExpExecArray | null;
+      while ((mm = g.exec(text)) !== null) {
+        last = mm.index;
+        if (mm[0].length === 0) g.lastIndex++;
+      }
+      return last;
+    };
+    const lastCost = lastIndexOf(COST_NOUN_REGEX, headZone);
+    const lastGain = lastIndexOf(GAIN_NOUN_REGEX, headZone);
+    if (lastCost >= 0 && lastGain >= 0) {
+      return lastGain > lastCost ? { isCost: false, isGain: true } : { isCost: true, isGain: false };
+    }
     // Prefer whichever noun appears earlier as the direct object of the verb (e.g. "error rate across 10k requests")
     const costMatch = COST_NOUN_REGEX.exec(localClause);
     const gainMatch = GAIN_NOUN_REGEX.exec(localClause);
@@ -698,7 +723,7 @@ function localizeOffsetInResume(
 }
 
 const KNOWN_WORD_UNITS_ALT =
-  'percent|percentage|milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr';
+  'percent|percentage|milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|x|rps|qps|tps|ops\\/s|ops\\/sec|req\\/s|requests\\/sec|requests\\/s|dags?|tables?|records?|events?|messages?|requests?|transactions?|txns|queries?|users?|dau|mau|clients?|customers?|orders?|tasks?|workers?|pods?|sessions?|incidents?|failures?|defects?|bugs?|errors?|outages?|alerts?|pipelines?|microservices?|services?|endpoints?|nodes?|rows?|deployments?|test\\s+cases?|test\\s+suite|tests?|downloads?|stars?|views?|kb|mb|gb|tb|pb|usd|inr|eur|gbp|lpa|arr|nps|csat|ratings?|points?';
 
 const KNOWN_UNIT_ALTERNATION = `%|(?:${KNOWN_WORD_UNITS_ALT})\\b`;
 
@@ -711,7 +736,66 @@ const CURRENCY_PREFIX_PATTERN = '(?:₹|\\$|€|£|\\b(?:inr|usd|eur|gbp|rs\\b\\
  * Deterministically extracts structured MetricEvidence records from resume bullet/block text.
  * Every quote is an exact verbatim substring verified by `text.slice(sourceStart, sourceEnd) === sourceQuote`.
  */
+const SWAPPED_RANGE_REGEX =
+  /\b(?:down|up|back)\s+to\s+((?:[₹$€£]\s*|rs\.?\s*|inr\s*)?\d[\d,.]*\s*(?:[a-z%]{1,12})?)\s+from\s+((?:[₹$€£]\s*|rs\.?\s*|inr\s*)?\d[\d,.]*\s*(?:[a-z%]{1,12})?)/gi;
+
+/**
+ * Extracts quantified metrics with direction (polarity). Wraps the core extractor and additionally
+ * understands swapped-order changes ("brought build time down to 6 minutes from 20 minutes").
+ */
 export function extractMetricsFromText(
+  text: string,
+  context?: MetricExtractionContext
+): MetricEvidence[] {
+  const base = extractMetricsFromTextCore(text, context);
+  if (!text) return base;
+  SWAPPED_RANGE_REGEX.lastIndex = 0;
+  const extra: MetricEvidence[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = SWAPPED_RANGE_REGEX.exec(text)) !== null) {
+    const start = m.index;
+    const end = start + m[0].length;
+    const covered = base.some(
+      (b) =>
+        typeof b.sourceStart === 'number' &&
+        b.sourceStart < end &&
+        (b.sourceEnd ?? 0) > start &&
+        b.changeType !== 'ABSOLUTE_VALUE'
+    );
+    if (covered) continue;
+    const rewrittenPhrase = `from ${m[2].trim()} to ${m[1].trim()}`;
+    const rewritten = text.slice(0, start) + rewrittenPhrase + text.slice(end);
+    const rStart = start;
+    const rEnd = start + rewrittenPhrase.length;
+    for (const met of extractMetricsFromTextCore(rewritten, context)) {
+      if (typeof met.sourceStart !== 'number' || met.sourceStart < rStart || met.sourceStart >= rEnd) continue;
+      const shiftStart = start - met.sourceStart;
+      const docStart = typeof met.documentStart === 'number' ? met.documentStart + shiftStart : met.documentStart;
+      extra.push({
+        ...met,
+        id: `${met.id}_swapped`,
+        sourceQuote: text.slice(start, end),
+        sourceStart: start,
+        sourceEnd: end,
+        documentStart: docStart,
+        documentEnd: typeof docStart === 'number' ? docStart + (end - start) : met.documentEnd,
+        bulletQuote: met.bulletQuote !== undefined ? text : met.bulletQuote,
+      });
+    }
+  }
+  if (extra.length === 0) return base;
+  // Drop the standalone absolute readings that the swapped change now explains
+  const kept = base.filter(
+    (b) =>
+      !(
+        b.changeType === 'ABSOLUTE_VALUE' &&
+        extra.some((e) => typeof b.sourceStart === 'number' && b.sourceStart >= (e.sourceStart ?? 0) && (b.sourceEnd ?? 0) <= (e.sourceEnd ?? 0))
+      )
+  );
+  return [...kept, ...extra];
+}
+
+function extractMetricsFromTextCore(
   text: string,
   context?: MetricExtractionContext
 ): MetricEvidence[] {
@@ -1040,7 +1124,7 @@ export function extractMetricsFromText(
   // ------------------------------------------------------------------
   const DELTA_REGEX = new RegExp(
     `\\b(reduced|reducing|reduce|decreased|decreasing|decrease|cut|cutting|lowered|lowering|lower|dropped|dropping|drop|saved|saving|save|shrunk|shrank|shrinking|eliminated|eliminating|eliminate|minimized|minimizing|minimize|trimmed|trimming|trim|slashed|slashing|slash|halved|halving|halve|curbed|curbing|declined|declining|fell|dipped|improved|improving|improve|increased|increasing|increase|boosted|boosting|boost|raised|raising|raise|lifted|lifting|lift|elevated|elevating|elevate|grew|growing|grow|expanded|expanding|expand|accelerated|accelerating|accelerate|scaled|scaling|doubled|doubling|double|tripled|tripling|triple|quadrupled|rose|jumped|jumping|climbed|climbing|worsened|degraded|regressed|spiked)\\b` +
-      `(?:\\s+(?!by\\b|to\\b|inr\\b|usd\\b|eur\\b|gbp\\b|rs\\b\\.?)[a-zA-Z0-9_-]{1,20}){0,5}?` +
+      `(?:\\s+(?!(?:by|to)\\s+(?:[₹$€£]|rs\\b|inr\\b|usd\\b|\\d)|(?:by|to)\\s*$|inr\\b|usd\\b|eur\\b|gbp\\b|rs\\b\\.?)[a-zA-Z0-9_-]{1,20}){0,6}?` +
       `(?:\\s+(?:by|to))?\\s+` +
       `((?:${CURRENCY_PREFIX_PATTERN})?${NUMBER_PATTERN})` +
       `\\s*(?:(${MULTIPLIER_WORD_ALT})(?![a-zA-Z]))?` +

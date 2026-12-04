@@ -77,10 +77,10 @@ export function runScoringEngine(
   const warnings: string[] = [];
   const advisories: string[] = [];
 
-  // If JD is absent, evaluate role baseline mode per Rule 2.2
+  // No JD: requirement coverage is not scored (rule_has_job_requirements); its weight is redistributed.
   let effectiveContext = { ...context };
   if (!context.jdPresent) {
-    warnings.push('Scored in role baseline mode (no target job description provided).');
+    warnings.push('No target job description provided: requirement coverage is not scored and its weight is redistributed across the other pillars.');
   }
 
   // 1. Evaluate applicability and calculate raw scores for each pillar

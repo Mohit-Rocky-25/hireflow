@@ -134,14 +134,9 @@
                 "canonical": "MySQL",
                 "rawText": "MySQL"
               }
-            ]
+            ],
+            "rawText": "PostgreSQL OR MySQL"
           }
-        },
-        {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
         {
           "skillId": "linux",
@@ -152,6 +147,12 @@
         {
           "skillId": "tcp_ip",
           "canonical": "TCP/IP & Networking Fundamentals",
+          "required": "must",
+          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
           "required": "must",
           "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
@@ -332,24 +333,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "status": "verified",
-          "matchStatus": "SATISFIED",
-          "claimSupport": "DIRECTLY_SUPPORTED",
-          "citationValidity": "VERIFIED_EXACT",
-          "provenance": "INTERNSHIP",
-          "evidence": [
-            {
-              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
-              "sourceType": "INTERNSHIP",
-              "environmentMaturity": "STAGING",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "canonical": "Linux",
           "required": "must",
@@ -370,6 +353,24 @@
         {
           "skillId": "tcp_ip",
           "canonical": "TCP/IP & Networking Fundamentals",
+          "required": "must",
+          "status": "verified",
+          "matchStatus": "SATISFIED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
+          "provenance": "INTERNSHIP",
+          "evidence": [
+            {
+              "quote": "Configured Linux TCP/IP and DNS resolver settings in staging and wrote 12 JUnit tests for service logic and edge cases.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
           "required": "must",
           "status": "verified",
           "matchStatus": "SATISFIED",
@@ -685,14 +686,9 @@
                 "canonical": "MySQL",
                 "rawText": "MySQL"
               }
-            ]
+            ],
+            "rawText": "PostgreSQL OR MySQL"
           }
-        },
-        {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
         {
           "skillId": "linux",
@@ -703,6 +699,12 @@
         {
           "skillId": "tcp_ip",
           "canonical": "TCP/IP & Networking Fundamentals",
+          "required": "must",
+          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
           "required": "must",
           "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
@@ -889,30 +891,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "status": "verified",
-          "matchStatus": "SATISFIED",
-          "claimSupport": "DIRECTLY_SUPPORTED",
-          "citationValidity": "VERIFIED_EXACT",
-          "provenance": "PERSONAL_PROJECT",
-          "evidence": [
-            {
-              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
-              "sourceType": "PERSONAL_PROJECT",
-              "environmentMaturity": "PROTOTYPE",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            },
-            {
-              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
-              "sourceType": "PERSONAL_PROJECT",
-              "environmentMaturity": "PROTOTYPE",
-              "candidateContribution": "DIRECT_IMPLEMENTATION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "canonical": "Linux",
           "required": "must",
@@ -945,6 +923,30 @@
               "sourceType": "SKILLS_SECTION",
               "environmentMaturity": "UNKNOWN",
               "candidateContribution": "FAMILIARITY_ONLY"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
+          "required": "must",
+          "status": "verified",
+          "matchStatus": "SATISFIED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
+          "provenance": "PERSONAL_PROJECT",
+          "evidence": [
+            {
+              "quote": "Investigated DNS resolution failures and fixed the resolver configuration on a local Linux VM.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
+            },
+            {
+              "quote": "Implemented Redis caching for repeated DNS lookups, cutting lookup latency by 42%.",
+              "sourceType": "PERSONAL_PROJECT",
+              "environmentMaturity": "PROTOTYPE",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ]
         },
@@ -1263,14 +1265,9 @@
                 "canonical": "MySQL",
                 "rawText": "MySQL"
               }
-            ]
+            ],
+            "rawText": "PostgreSQL OR MySQL"
           }
-        },
-        {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
         {
           "skillId": "linux",
@@ -1281,6 +1278,12 @@
         {
           "skillId": "tcp_ip",
           "canonical": "TCP/IP & Networking Fundamentals",
+          "required": "must",
+          "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
           "required": "must",
           "sourceSentence": "- Linux and basic networking, including TCP/IP and DNS."
         },
@@ -1479,24 +1482,6 @@
           ]
         },
         {
-          "skillId": "dns",
-          "canonical": "DNS",
-          "required": "must",
-          "status": "weak",
-          "matchStatus": "PARTIALLY_SATISFIED",
-          "claimSupport": "DIRECTLY_SUPPORTED",
-          "citationValidity": "VERIFIED_EXACT",
-          "provenance": "UNKNOWN",
-          "evidence": [
-            {
-              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
-              "sourceType": "UNKNOWN",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "GENERIC_ASSERTION"
-            }
-          ]
-        },
-        {
           "skillId": "linux",
           "canonical": "Linux",
           "required": "must",
@@ -1523,6 +1508,24 @@
         {
           "skillId": "tcp_ip",
           "canonical": "TCP/IP & Networking Fundamentals",
+          "required": "must",
+          "status": "weak",
+          "matchStatus": "PARTIALLY_SATISFIED",
+          "claimSupport": "DIRECTLY_SUPPORTED",
+          "citationValidity": "VERIFIED_EXACT",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            {
+              "quote": "Used Docker, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Redis, and CI/CD across tasks.",
+              "sourceType": "UNKNOWN",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "GENERIC_ASSERTION"
+            }
+          ]
+        },
+        {
+          "skillId": "dns",
+          "canonical": "DNS",
           "required": "must",
           "status": "weak",
           "matchStatus": "PARTIALLY_SATISFIED",

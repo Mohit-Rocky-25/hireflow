@@ -124,7 +124,7 @@ describe('Dynamic Scoring Context & Profile Switching (Tasks 2.1 - 2.4)', () => 
     expect(frontendProject.rawInputs.roleFamily).toBe('Frontend');
   });
 
-  it('switches to role baseline mode when JD is absent', () => {
+  it('without a JD, invents no requirements and redistributes the requirement pillar (audit H1)', () => {
     const noJdContext = buildScoringContext({
       experienceLevel: 'Student',
       roleFamily: 'Backend',
@@ -132,12 +132,13 @@ describe('Dynamic Scoring Context & Profile Switching (Tasks 2.1 - 2.4)', () => 
     });
 
     expect(noJdContext.jdPresent).toBe(false);
-    expect(noJdContext.confirmedRequirements.length).toBeGreaterThan(0);
-    // Baseline requirements derived from spec roleSignalLibraries.Backend
-    expect(noJdContext.confirmedRequirements.some((r) => r.text === 'Go')).toBe(true);
+    // Role baselines are never treated as employer must-haves
+    expect(noJdContext.confirmedRequirements.length).toBe(0);
 
     const trace = runScoringEngine(noJdContext, sampleResume);
-    expect(trace.warnings.some((w) => w.includes('role baseline mode'))).toBe(true);
+    const reqPillar = trace.pillars.find((p) => p.id === 'requirement_coverage')!;
+    expect(reqPillar.applicable).toBe(false);
+    expect(trace.warnings.some((w) => w.includes('requirement coverage is not scored'))).toBe(true);
   });
 
   it('makes Experience Fit not applicable when JD is entry-level and candidate is fresher, renormalizing weights', () => {

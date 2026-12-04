@@ -308,6 +308,9 @@ function evaluateCompositeInferenceRule(
 /**
  * Contextual configuration options for requirement matching.
  */
+const PRODUCTION_SIGNAL_REGEX =
+  /\b(?:production|prod\b|live\s+(?:traffic|users|customers)|in\s+prod|deployed|launched|shipped|customers?|users?|merchants?|requests?\s+(?:per|\/)|rps|qps|tps|uptime|on-?call|incidents?|sla)\b/i;
+
 export interface CompetencyMatchOptions {
   scanId?: string;
   documentId?: string;
@@ -527,6 +530,8 @@ export function evaluateSingleCompetency(
   for (const ev of profile.allEvidenceRecords) {
     for (const compId of ev.competencyIds) {
       if (allowedAltSet.has(compId)) continue;
+      // A negated / learning-only mention ("No Kubernetes work") never "demonstrates" the related technology
+      if (isNegativePolarity(getEffectivePolarity(ev, [compId]))) continue;
       if (areNonEquivalent(compId, reqId) || (targetNode && areNonEquivalent(compId, targetNode.id))) {
         // Candidate demonstrates a non-equivalent technology
         // Check if candidate ALSO demonstrates the actual required technology positively
@@ -630,6 +635,7 @@ export function evaluateSingleCompetency(
     // Check if candidate demonstrated a technology that triggers a non-equivalence guard against target
     for (const ev of profile.allEvidenceRecords) {
       for (const compId of ev.competencyIds) {
+        if (isNegativePolarity(getEffectivePolarity(ev, [compId]))) continue;
         if (areNonEquivalent(compId, reqId) || (targetNode && areNonEquivalent(compId, targetNode.id))) {
           const compNode = ONTOLOGY_BY_ID.get(compId);
           const compName = compNode ? compNode.canonical : compId;
@@ -882,9 +888,23 @@ export function evaluateSingleCompetency(
     confidence = 0.95;
     matchedEvidence.push(...prodRecords);
     const hasMetrics = prodRecords.some(e => e.hasMetric);
-    explanation = `Demonstrated through verified production experience at ${prodRecords.map(r => r.sourceSection).join(', ')}${
-      hasMetrics ? ' with quantified engineering impact' : ''
+    const employers = Array.from(
+      new Set(
+        prodRecords
+          .map(r => {
+            const role = r.entryId ? (profile.employment || []).find((e: { id?: string }) => e.id === r.entryId) : undefined;
+            return role ? (role as { company?: string; employerName?: string }).employerName || (role as { company?: string }).company : undefined;
+          })
+          .filter((e): e is string => Boolean(e && e.trim()))
+      )
+    );
+    const productionStated = prodRecords.some(r => PRODUCTION_SIGNAL_REGEX.test(r.originalText));
+    explanation = `Demonstrated in professional work${employers.length > 0 ? ` at ${employers.join(', ')}` : ''}${
+      hasMetrics ? ' with a quantified result' : ''
     }.`;
+    if (requiresProduction && !productionStated) {
+      limitations.push('The JD asks for production use; the resume does not state that this work ran in production.');
+    }
   } else if (internRecords.length > 0) {
     matchedEvidence.push(...internRecords);
     if (isSeniorRequirement) {

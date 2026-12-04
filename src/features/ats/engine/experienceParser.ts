@@ -20,8 +20,50 @@ const MONTH_NAMES = [
   'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec',
 ];
 
-const DATE_RANGE_REGEX =
-  /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s*(?:\d{4}|\d{2})|\b\d{1,2}\/\d{2,4}|\b(?:19|20)\d{2})\s*[-–—to]+\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s*(?:\d{4}|\d{2})|\b\d{1,2}\/\d{2,4}|\b(?:19|20)\d{2}|Present|Current|Now|Ongoing)/i;
+// Date tokens seen on Indian and international resumes:
+//   "Jul 2022", "July 2022", "Jul'22", "Jul 22", "07/2022", "07/22", "2022-07", "2022"
+// End tokens add: Present, Current, Now, Ongoing, Till Date, Till Now, To Date, Today, Date
+const MONTH_TOKEN = String.raw`(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?`;
+const DATE_TOKEN = String.raw`(?:${MONTH_TOKEN}\s*['’]?\s*(?:\d{4}|\d{2})(?!\d)|\b(?:19|20)\d{2}[-/.](?:0?[1-9]|1[0-2])(?!\d)|\b\d{1,2}[/.](?:\d{4}|\d{2})(?!\d)|\b(?:19|20)\d{2}(?!\d))`;
+const END_TOKEN = String.raw`(?:${DATE_TOKEN}|Present|Current|Now|Ongoing|Till\s+(?:Date|Now)|To\s+Date|Today|Date)`;
+const RANGE_SEPARATOR = String.raw`\s*(?:[-–—]+|\bto\b|\btill\b|\buntil\b)\s*`;
+const DATE_RANGE_REGEX = new RegExp(
+  String.raw`${DATE_TOKEN}${RANGE_SEPARATOR}${END_TOKEN}|${DATE_TOKEN}\s+(?:onwards|onward|till\s+date)\b`,
+  'i'
+);
+
+const MONTH_INDEX: Record<string, string> = {
+  jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr', may: 'May', jun: 'Jun',
+  jul: 'Jul', aug: 'Aug', sep: 'Sep', oct: 'Oct', nov: 'Nov', dec: 'Dec',
+};
+const MONTH_BY_NUMBER = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function expandTwoDigitYear(yy: string): string {
+  const n = parseInt(yy, 10);
+  return String(n <= 69 ? 2000 + n : 1900 + n);
+}
+
+/**
+ * Normalizes a raw date range into "Mon YYYY - Mon YYYY" / "Mon YYYY - Present" / "YYYY - YYYY".
+ * Handles apostrophe and two-digit years, numeric months, ISO year-month, "Till Date" and "onwards".
+ */
+export function normalizeDateRangeText(raw: string): string {
+  let t = raw.trim();
+  // End words -> Present
+  t = t.replace(/\b(?:till\s+(?:date|now)|to\s+date|current(?:ly)?|now|ongoing|today|onwards?|continuing)\b/gi, 'Present');
+  t = t.replace(/\b(\d{4})\s+Present\b/i, '$1 - Present').replace(/([A-Za-z]{3,}\.?\s*['’]?\s*\d{2,4})\s+Present\b/i, '$1 - Present');
+  // "date" alone as an end token ("Jul 2022 - Date")
+  t = t.replace(/([-–—]|\bto\b|\btill\b|\buntil\b)\s*date\b/gi, '$1 Present');
+  // ISO year-month "2022-07" -> "Jul 2022"
+  t = t.replace(/\b((?:19|20)\d{2})[-/.](0?[1-9]|1[0-2])(?!\d)/g, (_m, y, mo) => `${MONTH_BY_NUMBER[parseInt(mo, 10) - 1]} ${y}`);
+  // Numeric month "07/2022" or "07/22" -> "Jul 2022"
+  t = t.replace(/\b(0?[1-9]|1[0-2])[/.]((?:19|20)\d{2}|\d{2})(?!\d)/g, (_m, mo, y) => `${MONTH_BY_NUMBER[parseInt(mo, 10) - 1]} ${y.length === 2 ? expandTwoDigitYear(y) : y}`);
+  // "Jul'22" / "Jul 22" -> "Jul 2022"
+  t = t.replace(new RegExp(String.raw`(${MONTH_TOKEN})\s*['’]?\s*(\d{2})(?!\d)`, 'gi'), (_m, mon, yy) => `${mon} ${expandTwoDigitYear(yy)}`);
+  // Separators -> " - "
+  t = t.replace(/\s*(?:[-–—]+|\bto\b|\btill\b|\buntil\b)\s*/gi, ' - ');
+  return t.replace(/\s+/g, ' ').trim();
+}
 
 const YEAR_REGEX = /\b(20\d{2}|19\d{2})\b/g;
 const MONTH_REGEX = new RegExp(`\\b(${MONTH_NAMES.join('|')})\\b`, 'i');
@@ -74,32 +116,59 @@ export function detectEmploymentType(title: string, contextLine: string = ''): E
 /**
  * Parses date range text to extract start and end years/months.
  */
-export function parseDateDetails(dateStr: string): {
+export function parseDateDetails(dateStr: string, asOf?: Date): {
   startYear?: number;
   startMonth?: string;
   endYear?: number;
   endMonth?: string;
   isCurrent: boolean;
 } {
-  const isCurrent = /present|current|now|ongoing/i.test(dateStr);
-  const years = Array.from(dateStr.matchAll(YEAR_REGEX)).map(m => parseInt(m[1], 10));
+  const normalized = normalizeDateRangeText(dateStr);
+  const isCurrent = /\bpresent\b/i.test(normalized);
+  const years = Array.from(normalized.matchAll(YEAR_REGEX)).map(m => parseInt(m[1], 10));
   const startYear = years[0];
-  const endYear = years.length > 1 ? years[1] : (isCurrent ? new Date().getFullYear() : undefined);
+  const endYear = years.length > 1 ? years[1] : (isCurrent && asOf ? asOf.getFullYear() : undefined);
 
-  const parts = dateStr.split(/[-–—to]+/i);
+  const parts = normalized.split(/\s+-\s+/);
   let startMonth: string | undefined;
   let endMonth: string | undefined;
 
   if (parts[0]) {
     const m = parts[0].match(MONTH_REGEX);
-    if (m) startMonth = m[1];
+    if (m) startMonth = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()] || m[1];
   }
   if (parts[1] && !isCurrent) {
     const m = parts[1].match(MONTH_REGEX);
-    if (m) endMonth = m[1];
+    if (m) endMonth = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()] || m[1];
   }
 
   return { startYear, startMonth, endYear, endMonth, isCurrent };
+}
+
+const TITLE_WORD_REGEX =
+  /\b(?:engineer|developer|intern|internship|analyst|manager|consultant|lead|architect|scientist|designer|associate|trainee|sde|programmer|administrator|specialist|tester|qa|officer|executive|founder|co-founder|head|director|researcher|fellow|apprentice|technician|coordinator|member\s+of\s+technical\s+staff|mts)\b/i;
+
+/**
+ * Splits a "Title, Company" / "Title at Company" / "Company, Title" header into parts.
+ * Returns null when the text has no recognisable separator.
+ */
+export function splitTitleCompany(text: string): { title: string; company: string; location?: string } | null {
+  const atMatch = text.match(/^(.+?)\s+(?:at|@)\s+(.+)$/i);
+  if (atMatch && TITLE_WORD_REGEX.test(atMatch[1])) {
+    const [company, location] = atMatch[2].split(/\s*,\s*/);
+    return { title: atMatch[1].trim(), company: company.trim(), location: location?.trim() };
+  }
+  const pieces = text.split(/\s*,\s*/).map((p) => p.trim()).filter(Boolean);
+  if (pieces.length < 2) return null;
+  const leftIsTitle = TITLE_WORD_REGEX.test(pieces[0]);
+  const rightIsTitle = TITLE_WORD_REGEX.test(pieces[1]);
+  if (leftIsTitle && !rightIsTitle) {
+    return { title: pieces[0], company: pieces[1], location: pieces[2] };
+  }
+  if (rightIsTitle && !leftIsTitle) {
+    return { title: pieces[1], company: pieces[0], location: pieces[2] };
+  }
+  return null;
 }
 
 function stripDateFromLine(line: string, matchedDate: string): string {
@@ -158,7 +227,7 @@ function buildIndexedLines(section: ParsedSection, resumeText?: string): Indexed
  */
 export function parseExperienceSection(
   experienceSection?: ParsedSection | ParsedSection[],
-  options?: { documentId?: string; resumeText?: string }
+  options?: { documentId?: string; resumeText?: string; asOfDate?: Date }
 ): ParsedRoleEntry[] {
   if (!experienceSection) return [];
   const sectionList = Array.isArray(experienceSection) ? experienceSection : [experienceSection];
@@ -188,7 +257,7 @@ export function parseExperienceSection(
       if (currentTitle || currentBullets.length > 0) {
         entryCount++;
         const entryId = `exp_entry_${entryCount}`;
-        const dateDetails = parseDateDetails(currentDateRange);
+        const dateDetails = parseDateDetails(currentDateRange, options?.asOfDate);
         const employmentType = detectEmploymentType(currentTitle, `${currentCompany} ${currentDateRange}`);
         const isInternship = employmentType === 'INTERNSHIP';
         const isTraining = isTrainingRole({
@@ -237,7 +306,7 @@ export function parseExperienceSection(
         };
 
         const entry: ParsedRoleEntry = {
-          company: currentCompany || 'Engineering Organization',
+          company: currentCompany || '',
           title: currentTitle || 'Software Engineer',
           dateRangeStr: currentDateRange || 'Date Range Not Specified',
           startYear: dateDetails.startYear,
@@ -248,7 +317,7 @@ export function parseExperienceSection(
           charEnd: safeEnd,
 
           id: entryId,
-          employerName: currentCompany || 'Engineering Organization',
+          employerName: currentCompany || '',
           jobTitle: currentTitle || 'Software Engineer',
           location: currentLocation || undefined,
           startMonth: dateDetails.startMonth,
@@ -303,12 +372,32 @@ export function parseExperienceSection(
           currentCompany = parts[1];
           currentLocation = parts[2];
         } else if (parts.length === 2) {
-          currentTitle = parts[0];
-          currentCompany = parts[1];
+          const leftSplit = splitTitleCompany(parts[0]);
+          if (leftSplit && !TITLE_WORD_REGEX.test(parts[1])) {
+            // "Title, Company | Location"
+            currentTitle = leftSplit.title;
+            currentCompany = leftSplit.company;
+            currentLocation = parts[1];
+          } else if (!TITLE_WORD_REGEX.test(parts[0]) && TITLE_WORD_REGEX.test(parts[1])) {
+            // "Company | Title"
+            currentTitle = parts[1];
+            currentCompany = parts[0];
+          } else {
+            currentTitle = parts[0];
+            currentCompany = parts[1];
+          }
         } else if (parts.length === 1) {
+          const split = splitTitleCompany(parts[0]);
           if (hadPendingCompany && currentTitle && currentCompany) {
             // Line above already provided Title | Company; this line has Date | Location
             currentLocation = parts[0];
+          } else if (split) {
+            currentTitle = split.title;
+            currentCompany = split.company;
+            if (split.location) currentLocation = split.location;
+          } else if (hadPendingCompany && currentCompany) {
+            // "Company" line above, "Title  Date" on this line
+            currentTitle = parts[0];
           } else {
             currentTitle = parts[0];
             currentCompany = prevCompany;

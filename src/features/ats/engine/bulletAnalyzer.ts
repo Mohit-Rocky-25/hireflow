@@ -19,6 +19,19 @@ const STRONG_VERBS = new Set([
   'write',
   'wrote',
 ]);
+/** British spellings are standard on Indian resumes: "Optimised", "Containerised", "Analysed", "Modelled". */
+function toUsSpelling(word: string): string {
+  return word
+    .replace(/is(ed|ing|e|es|ation)$/, 'iz$1')
+    .replace(/ys(ed|ing|e|es)$/, 'yz$1')
+    .replace(/lled$/, 'led')
+    .replace(/lling$/, 'ling');
+}
+
+function isStrongVerb(word: string): boolean {
+  return STRONG_VERBS.has(word) || STRONG_VERBS.has(toUsSpelling(word));
+}
+
 const WEAK_PHRASES = (actionVerbsData.weakPhrases as string[]).map(p => p.toLowerCase());
 const WEAK_PHRASE_REGEXES = WEAK_PHRASES.map(
   (p) => ({ phrase: p, regex: new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i') })
@@ -59,7 +72,7 @@ export function analyzeBullet(rawText: string, context?: MetricExtractionContext
 
   // 1. First word strong verb check
   const firstWord = words[0].toLowerCase().replace(/[^a-z-]/g, '');
-  const hasStrongVerb = STRONG_VERBS.has(firstWord);
+  const hasStrongVerb = isStrongVerb(firstWord);
   let strongVerbMatched: string | undefined = undefined;
 
   if (hasStrongVerb) {
@@ -67,7 +80,7 @@ export function analyzeBullet(rawText: string, context?: MetricExtractionContext
   } else {
     // Check if a strong verb appears in the first 2 words
     const secondWord = words[1]?.toLowerCase().replace(/[^a-z-]/g, '');
-    if (secondWord && STRONG_VERBS.has(secondWord)) {
+    if (secondWord && isStrongVerb(secondWord)) {
       strongVerbMatched = words[1];
     } else {
       issues.push(`Lacks decisive engineering action verb at opening (starts with "${words[0]}")`);

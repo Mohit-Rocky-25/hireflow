@@ -32,6 +32,9 @@ import type { MetricEvidence } from './metricModel';
 import type { SeniorityMatchResult } from './seniorityMatcher';
 import { extractEmployerFromJd } from './companyExtractor';
 import { createScanIdentity } from './scanIdentity';
+import { analyzeClaimIntegrity } from './claimIntegrity';
+import { bandLabel } from './bandLabel';
+import { CANONICAL_SCORING_SPEC } from '../../../scoring/spec/canonicalSpec';
 import { getMinWords, WordLimitSource } from '../../../lib/config/limits';
 import { extractStructuredCandidateProfile } from './evidenceExtractor';
 import { validateCitationLedger } from './citationValidator';
@@ -243,7 +246,7 @@ function buildPresentationProjections(input: {
   } else if (applicationGuidance === 'Insufficient evidence to evaluate') {
     oneLineVerdict = `Insufficient parseable resume evidence for ${roleTitle}; add structured experience or project bullets.`;
   } else if (isMandatorySeniorityGateActive && !isSeniorityEligible && seniorityMatchResult) {
-    oneLineVerdict = `${band} match (${finalScore}%, ${mustHavesMet} must-haves met) for ${roleTitle}, but below required ${seniorityMatchResult.requiredYears} YOE (${seniorityMatchResult.shortfallMonths}m shortfall).`;
+    oneLineVerdict = `${bandLabel(band)} (${finalScore}%, ${mustHavesMet} must-haves met) for ${roleTitle}, but below required ${seniorityMatchResult.requiredYears} YOE (${seniorityMatchResult.shortfallMonths}m shortfall).`;
   } else if (band === 'Strong') {
     oneLineVerdict = `Strong match (${finalScore}%) for ${roleTitle} with ${mustHavesMet} must-have requirements verified.`;
   } else if (band === 'Competitive') {
@@ -552,7 +555,7 @@ export function runAtsEngine(
 
   // 3. Extract Details & Evidence Profile
   const contactInfo = extractContactInfo(resumeText);
-  const experienceEntries = parseExperienceSection(expSections, { documentId: options?.scanId, resumeText });
+  const experienceEntries = parseExperienceSection(expSections, { documentId: options?.scanId, resumeText, asOfDate: options?.today || DEFAULT_ANCHOR_DATE });
   const projectEntries = parseProjectSection(projSections, { documentId: options?.scanId, resumeText });
   const structuredProfile = extractStructuredCandidateProfile(
     resumeText,
@@ -590,8 +593,9 @@ export function runAtsEngine(
     jobTitle: jdAnalysis.roleTitle,
     resumeText,
     jdText,
-    engineVersion: '4.0.0',
+    engineVersion: CANONICAL_SCORING_SPEC.engineVersion,
     explicitScanId: options?.scanId,
+    timestamp: (options?.today || DEFAULT_ANCHOR_DATE).toISOString(),
   });
 
   // 6. Validate citation ledger against source document and required skills
@@ -810,6 +814,14 @@ export function runAtsEngine(
     domainCapability,
   });
 
+  const claimIntegrity = analyzeClaimIntegrity({
+    sections,
+    employment: structuredProfile.employment || [],
+    professionalMonths: seniorityMatchResult.tenureBreakdown?.totalProfessionalMonths ?? 0,
+    totalWorkMonths: seniorityMatchResult.tenureBreakdown?.totalWorkMonths ?? 0,
+    evidenceRecords: structuredProfile.allEvidenceRecords || [],
+  });
+
   const result: AtsEngineResult = {
     score: finalScore,
     band: scoring.band,
@@ -826,6 +838,7 @@ export function runAtsEngine(
     contradictionDetected,
     scanIdentity,
     evidenceRecords: structuredProfile.allEvidenceRecords,
+    claimIntegrity,
     structuredProfile,
     citationLedger,
     requirementMatches,

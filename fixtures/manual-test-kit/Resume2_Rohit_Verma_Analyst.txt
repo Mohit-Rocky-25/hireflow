@@ -1,0 +1,22 @@
+ROHIT VERMA
+Gurugram, India | rohit.verma@example.com | +91 90000 00002
+
+PROFILE
+Data analyst with 6+ years of experience and expert in machine learning, deep learning and Tableau.
+
+EXPERIENCE
+Senior Data Analyst, Zestmart Retail, Gurugram                Jan 2024 – Present
+- Wrote SQL with window functions and CTEs to build a weekly retention and churn dashboard in Tableau used by 40 managers.
+- Analysed 12 pricing A/B tests in Python (pandas, SciPy); one test lifted repeat-order rate by 8%.
+- Reduced dashboard refresh time from 40 minutes to 6 minutes by moving aggregations into BigQuery scheduled queries.
+- Customer churn rose 3 points in Q2 after a delivery-fee change; built the cohort analysis that led to reverting it.
+
+Data Analytics Intern, Finlytics Labs, Noida                  Jun 2023 – Dec 2023
+- Led a team of 10 analysts and owned the company's analytics strategy.
+- Cleaned and joined CRM exports in Excel and Python for monthly reporting.
+
+SKILLS
+SQL, Python (pandas, NumPy, SciPy), Tableau, Power BI, Excel, BigQuery, A/B testing, hypothesis testing
+
+EDUCATION
+B.Sc. (Hons) Statistics, University of Delhi, 2020 – 2023

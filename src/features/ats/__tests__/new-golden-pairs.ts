@@ -308,7 +308,8 @@ Requirements:
 - Strong problem solving and programming skills in Go or TypeScript
 - Web application fundamentals (React / WebSockets)
 - Docker familiarity is preferred`,
-    expectedPresent: ['go', 'typescript', 'react', 'docker'],
+    // "Go or TypeScript" is ONE either/or requirement since the Dec 2026 engine audit; it is satisfied by Go.
+    expectedPresent: ['go', 'react', 'docker'],
     expectedMissing: ['kubernetes'],
   },
 
@@ -443,7 +444,8 @@ Requirements:
 - Advanced SQL querying
 - Power BI or Tableau dashboarding
 - Snowflake experience preferred`,
-    expectedPresent: ['sql', 'bi_visualization'],
+    // "Power BI or Tableau" is ONE either/or requirement, satisfied by Power BI.
+    expectedPresent: ['sql', 'power_bi'],
     expectedMissing: ['snowflake'],
   },
 ];
