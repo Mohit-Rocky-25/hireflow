@@ -196,22 +196,16 @@ export function QuickSummaryCard({
         <span className="text-silver text-[11px] font-semibold uppercase tracking-[1.4px]">Recommended Next Action:</span>
         <div className="flex items-center gap-2">
           <Link
-            to="/tools/tailor"
+            to="/tools/resume-checker"
             className="px-2.5 py-1 rounded bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-[11px] font-semibold uppercase tracking-[1px] text-white flex items-center gap-1 transition-colors"
           >
-            Tailor Resume
+            ATS Scan
           </Link>
           <Link
             to="/tools/build-briefs"
             className="px-2.5 py-1 rounded bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-[11px] font-semibold uppercase tracking-[1px] text-white flex items-center gap-1 transition-colors"
           >
             Build Projects
-          </Link>
-          <Link
-            to="/tools/reach-out"
-            className="px-2.5 py-1 rounded bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-[11px] font-semibold uppercase tracking-[1px] text-white flex items-center gap-1 transition-colors"
-          >
-            Reach Out
           </Link>
         </div>
       </div>

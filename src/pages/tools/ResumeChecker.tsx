@@ -66,10 +66,6 @@ import { useResumeStore } from '../../features/resumes/useResumeStore';
 import { useAuditStore } from '../../features/journal/useAuditStore';
 import { useMySpaceStore } from '../../features/my-space/useMySpaceStore';
 import { useHandoffStore } from '../../features/handoff/useHandoffStore';
-import {
-  useTailorLaunchStore,
-  buildTailorLaunchUrl,
-} from '../../lib/tailor/launchContext';
 import { atsToAuditInput, detectTargetRoleTitle } from '../../features/ats/journalAdapter';
 import {
   createAuthoritativeReportSnapshot,
@@ -313,7 +309,7 @@ export function ResumeChecker() {
   const [lastTargetAudit, setLastTargetAudit] = useState<AuditEntry | null>(null);
   const [dismissTargetBanner, setDismissTargetBanner] = useState(false);
 
-  // Consume handoff from other tools (Tailor, Matrix, Watchlist)
+  // Consume handoff from other tools (Matrix, Watchlist)
   useEffect(() => {
     const handoff = useHandoffStore.getState().consume('/tools/resume-checker');
     const activeUserId = useAuthStore.getState().userId;
@@ -997,36 +993,6 @@ export function ResumeChecker() {
                         >
                           Save to Watchlist
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const ctx = useTailorLaunchStore.getState().registerLaunchContext({
-                              sourceEntryPoint: 'resume_roaster',
-                              mode: 'full_tailor',
-                              workspaceId: latestAuditEntry.resume.workspaceId,
-                              versionId: latestAuditEntry.resume.versionId,
-                              snapshotHash: latestAuditEntry.resume.snapshotHash,
-                              resumeLabel: latestAuditEntry.resume.label,
-                              auditId: latestAuditEntry.id,
-                              talentLensAssessmentId: null,
-                              findingIds: latestAuditEntry.gaps.map((g) => g.id),
-                              evidenceIds: latestAuditEntry.evidence.map((ev) => ev.findingId),
-                              jdIds: [],
-                              jdSnapshotHash: latestAuditEntry.jd.snapshotHash,
-                              jdTitle: detectedRoleTitle || undefined,
-                              jdCompany: detectedTargetCompany || undefined,
-                              dualJdComparisonId: null,
-                              targetKey: latestAuditEntry.targetKey,
-                              selectedSection: null,
-                              selectedBullet: null,
-                              focusSkill: latestAuditEntry.gaps[0]?.label ?? null,
-                            });
-                            navigate(buildTailorLaunchUrl(ctx));
-                          }}
-                          className="px-3 py-1.5 rounded font-semibold bg-[#faff69] text-[#090907] hover:bg-[#faff69]/90 transition-colors cursor-pointer"
-                        >
-                          Tailor this resume
-                        </button>
                         <ExportDossierButton
                           audit={effectiveAudit}
                           resumeText={resumeText}
@@ -1072,18 +1038,6 @@ export function ResumeChecker() {
                 {/* Layout Section B: Fix These First */}
                 <FixTheseFirst
                   items={engineResult.fixFirst}
-                  auditContext={
-                    latestAuditEntry
-                      ? {
-                          workspaceId: latestAuditEntry.resume.workspaceId,
-                          versionId: latestAuditEntry.resume.versionId,
-                          snapshotHash: latestAuditEntry.resume.snapshotHash,
-                          auditId: latestAuditEntry.id,
-                          jdSnapshotHash: latestAuditEntry.jd.snapshotHash,
-                          targetKey: latestAuditEntry.targetKey,
-                        }
-                      : undefined
-                  }
                 />
 
                 {/* Target Role Skills & Project Brief Bridge */}

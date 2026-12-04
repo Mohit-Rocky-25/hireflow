@@ -38,12 +38,4 @@ describe('C12: Mobile & Tablet Responsiveness Audit (C12.1 - C12.5)', () => {
     expect(historyCode).toContain('overflow-x-auto');
   });
 
-  it('verifies Tailor My Resume includes mobile tab switcher (Editor vs Paper Canvas)', () => {
-    const tailorPagePath = path.join(rootDir, 'src/features/suite/tailor/TailorResumePage.tsx');
-    const tailorCode = fs.readFileSync(tailorPagePath, 'utf8');
-
-    expect(tailorCode).toContain('mobileTab');
-    expect(tailorCode).toContain('lg:hidden');
-    expect(tailorCode).toContain('Paper Canvas');
-  });
 });

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
-import { useTailorLaunchStore } from '@/lib/tailor/launchContext';
 import { buildWatchlistRows, type WatchlistRow } from './mySpaceSelectors';
 import { formatDelta } from '@/features/journal/deltaEngine';
 import { toast } from '@/components/ui/Toast';
@@ -96,34 +95,6 @@ export const TargetsSection: React.FC<TargetsSectionProps> = ({
       params.set('role', row.target.roleTitle);
     }
     navigate(`/tools/resume-checker?${params.toString()}`);
-  };
-
-  const handleTailorTarget = (row: WatchlistRow) => {
-    const workspaces = Object.values(useResumeStore.getState().workspaces).filter((w) => !w.archivedAt);
-    const primaryWs = workspaces.find((w) => w.isPrimary) ?? workspaces[0];
-    const headVer = primaryWs?.headVersionId
-      ? useResumeStore.getState().versions[primaryWs.headVersionId]
-      : undefined;
-    const launch = useTailorLaunchStore.getState().registerLaunchContext({
-      sourceEntryPoint: 'my_space',
-      mode: 'full_tailor',
-      workspaceId: primaryWs?.id ?? null,
-      versionId: headVer?.id ?? null,
-      snapshotHash: headVer?.snapshotHash ?? null,
-      resumeLabel: primaryWs?.name,
-      auditId: row.lastAuditId,
-      talentLensAssessmentId: null,
-      jdIds: [],
-      jdSnapshotHash: null,
-      jdTitle: row.target.roleTitle || row.target.companyName,
-      jdCompany: row.target.companyName,
-      dualJdComparisonId: null,
-      targetKey: row.target.targetKey,
-      selectedSection: null,
-      selectedBullet: null,
-      focusSkill: null,
-    });
-    navigate(`/tools/tailor?ctx=${launch.launchId}`);
   };
 
   return (
@@ -299,14 +270,6 @@ export const TargetsSection: React.FC<TargetsSectionProps> = ({
                       Scan against this role
                     </button>
                   )}
-
-                  <button
-                    type="button"
-                    onClick={() => handleTailorTarget(row)}
-                    className="px-3 py-1.5 rounded-full border border-[#24241c] text-xs font-semibold text-[#f1f1e8] hover:border-[#faff69]/40 cursor-pointer"
-                  >
-                    Tailor
-                  </button>
 
                   <button
                     type="button"

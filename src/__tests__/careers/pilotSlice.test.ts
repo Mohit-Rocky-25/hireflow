@@ -62,7 +62,7 @@ describe('Careers Platform — Stage 4 Pilot Slice Across 4 Consumers', () => {
     expect(flipkartKeywords).toContain('microservices');
   });
 
-  it('Consumer 4 (Tailor Quick Load): loads program profile and requirements basis', () => {
+  it('Consumer 4 (Program Quick Load): loads program profile and requirements basis', () => {
     const getProg = careers.programs.get('tatamotors-get');
     expect(getProg).toBeDefined();
     expect(getProg!.roleFamily).toBe('core-mechanical');

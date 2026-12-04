@@ -377,13 +377,10 @@ export function SpruceCompanyRolesPage() {
                     </p>
                     <ol className="list-decimal list-inside space-y-2 sp-body-sm text-sp-body">
                       <li>
-                        <strong>Add Quantified Scale:</strong> Edit your resume in the Resume Tailor to highlight latency reduction and throughput metrics.
+                        <strong>Add Quantified Scale:</strong> Edit your resume, then re-run the ATS Resume Roaster, to highlight latency reduction and throughput metrics.
                       </li>
                       <li>
                         <strong>Close Skill Gaps:</strong> Review Project Build Briefs to implement missing architectural patterns (Kafka, Go, or Distributed Caching).
-                      </li>
-                      <li>
-                        <strong>Cold Outreach:</strong> Use the Reach Out tool to contact verified engineering managers with targeted project proofs.
                       </li>
                     </ol>
                   </div>

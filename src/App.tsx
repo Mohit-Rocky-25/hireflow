@@ -12,7 +12,6 @@ import {
   SpruceLandingPage,
   SpruceToolsHubPage,
   SpruceResumeCheckerPage,
-  SpruceReachOutPage,
   SpruceBuildBriefsPage,
   SpruceCredentialEnginePage,
   SpruceCareerPathHubPage,
@@ -35,8 +34,6 @@ const CompanyLevelsPage = React.lazy(() => import('./pages/tools/career-path/Com
 const TalentLens = React.lazy(() => import('./pages/tools/TalentLens').then((m) => ({ default: m.TalentLens })));
 const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then((m) => ({ default: m.ToolsHubPage })));
 const CompareJDsPage = React.lazy(() => import('./features/suite/compare/CompareJDsPage').then((m) => ({ default: m.CompareJDsPage })));
-const TailorWorkspacePage = React.lazy(() => import('./features/tailor/TailorWorkspacePage').then((m) => ({ default: m.TailorWorkspacePage })));
-const ReachOutPage = React.lazy(() => import('./features/suite/outreach/ReachOutPage').then((m) => ({ default: m.ReachOutPage })));
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
 const CredentialOpportunityEnginePage = React.lazy(() => import('./features/suite/credentials/CredentialOpportunityEnginePage').then((m) => ({ default: m.CredentialOpportunityEnginePage })));
 const CareersDataExplorer = React.lazy(() => import('./careers-core/dev/CareersDataExplorer').then((m) => ({ default: m.CareersDataExplorer })));
@@ -82,8 +79,6 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools': 'Central Tools Hub | HireFlow',
   '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
   '/tools/jd-compare': 'Compare JDs — Head-to-Head Evaluation | HireFlow',
-  '/tools/tailor': 'Tailor My Resume — Grounded Adaptation Studio | HireFlow',
-  '/tools/reach-out': 'Reach Out — Channel-Calibrated Networking Studio | HireFlow',
   '/tools/build-briefs': 'Project Briefs — Production Portfolio Engine | HireFlow',
   '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',
   '/tools/career-path/dream-job-roadmap': 'Dream Job Roadmap | HireFlow',
@@ -289,8 +284,6 @@ export default function App() {
               <Route path="/tools" element={<DesignGate spruce={SpruceToolsHubPage} default={ToolsHubPage} />} />
               <Route path="/tools/resume-checker" element={<DesignGate spruce={SpruceResumeCheckerPage} default={ResumeChecker} />} />
               <Route path="/tools/jd-compare" element={<DesignGate spruce={SpruceCompareJDsPage} default={CompareJDsPage} />} />
-              <Route path="/tools/tailor" element={<TailorWorkspacePage />} />
-              <Route path="/tools/reach-out" element={<DesignGate spruce={SpruceReachOutPage} default={ReachOutPage} />} />
               <Route path="/tools/build-briefs" element={<DesignGate spruce={SpruceBuildBriefsPage} default={BuildBriefsPage} />} />
               <Route path="/tools/career-path" element={<DesignGate spruce={SpruceCareerPathHubPage} default={CareerPathHub} />} />
             <Route path="/tools/career-path/dream-job-roadmap" element={<DreamJobRoadmapPage />} />
@@ -303,18 +296,14 @@ export default function App() {
             <Route path="/talent-lens" element={<Navigate to="/demo" replace />} />
             <Route path="/demo/talentlens" element={<Navigate to="/demo" replace />} />
             <Route path="/roaster" element={<RedirectWithSearch to="/tools/resume-checker" />} />
-            <Route path="/tailor" element={<RedirectWithSearch to="/tools/tailor" />} />
             <Route path="/briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
             <Route path="/compare" element={<RedirectWithSearch to="/tools/jd-compare" />} />
             <Route path="/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
-            <Route path="/reach-out" element={<RedirectWithSearch to="/tools/reach-out" />} />
             <Route path="/pathways" element={<RedirectWithSearch to="/tools/pathways" />} />
             <Route path="/tools/talent-lens" element={<TalentLens />} />
             <Route path="/tools/credential-engine" element={<DesignGate spruce={SpruceCredentialEnginePage} default={CredentialOpportunityEnginePage} />} />
             <Route path="/tools/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/tools/opportunity-engine" element={<RedirectWithSearch to="/tools/credential-engine" />} />
-            <Route path="/tools/resume-tailor" element={<RedirectWithSearch to="/tools/tailor" />} />
-            <Route path="/tools/tailor-draft" element={<RedirectWithSearch to="/tools/tailor" />} />
             <Route path="/tools/project-briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
             <Route path="/tools/briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
             <Route path="/tools/tracker" element={<RedirectWithSearch to="/history" />} />

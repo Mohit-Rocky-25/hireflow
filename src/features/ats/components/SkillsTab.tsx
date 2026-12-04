@@ -12,7 +12,6 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
-  PenTool,
   FolderGit2,
   GraduationCap,
 } from 'lucide-react';
@@ -352,17 +351,9 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) 
                           </span>
                           <div className="flex flex-wrap gap-1.5 pt-0.5">
                             <Link
-                              to={`/tools/tailor?skill=${encodeURIComponent(skill.canonical)}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[1px] px-2.5 py-1 rounded bg-forest text-white border border-[#141414] hover:bg-[#3a3a3a] transition-colors"
-                              title="Draft bullet in Tailor Studio"
-                            >
-                              <PenTool className="w-3 h-3 stroke-[1.5px]" />
-                              Tailor Bullet
-                            </Link>
-                            <Link
                               to={`/tools/build-briefs?query=${encodeURIComponent(skill.canonical)}`}
                               className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[1px] px-2.5 py-1 rounded bg-black text-silver hover:text-white border border-charcoal hover:border-silver transition-colors"
-                              title="Generate 3-day project scaffold"
+                              title="Open a proof-project brief for this skill"
                             >
                               <FolderGit2 className="w-3 h-3 stroke-[1.5px]" />
                               Project Brief

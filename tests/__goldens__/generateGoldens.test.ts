@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../src/features/ats/engine';
 import { computeScore, deepAnalyzeCompetency } from '../../src/pages/demo/talentLensEngine';
-import { evaluateTruthGate } from '../../src/engine/tailor/truthGate';
 import { compareJDsAndCandidate } from '../../src/engine/compare/compareEngine';
 import { SkillEvidence } from '../../src/engine/matching/types';
 import { ResumeFactLedger } from '../../src/engine/ledger/types';
@@ -25,7 +24,7 @@ describe('Capture and verify engine goldens', () => {
     expect(normalizeGoldenNewlines(crlf)).toBe(lf);
     expect(normalizeGoldenNewlines(cr)).toBe(lf);
   });
-  it('captures 10 golden fixtures across 4 engines', async () => {
+  it('captures 8 golden fixtures across 3 engines', async () => {
     const jdBackend = readFixture('golden_jd_01_backend_sde.txt');
     const jdFrontend = readFixture('golden_jd_02_frontend_react.txt');
     const resumeSingle = readFixture('golden_resume_01_single_column.txt');
@@ -65,30 +64,7 @@ describe('Capture and verify engine goldens', () => {
       analyses: analysesWeak.map(a => ({ status: a.status }))
     };
 
-    // 3. Tailor evaluateTruthGate
-    const dummyLedger: any = {
-      schemaVersion: '2.0.0',
-      provenance: { source: 'Test', sourceUrl: null, lastVerified: '2026-10-18', confidence: 'high', status: 'verified' },
-      education: [{ degree: 'B.Tech', branch: 'CS', institute: 'NIT', startYear: 2021, endYear: 2025, cgpa: { value: 8.4, scale: 10 } }],
-      tenth: { percentage: 88, board: 'CBSE', year: 2019 },
-      twelfth: { percentage: 92, board: 'CBSE', year: 2021 },
-      skills: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
-      projects: [{ name: 'Chat App', domain: 'Networking', techStack: ['Java', 'WebSocket'], role: 'Developer', bullets: ['Handled 1000 concurrent users'] }],
-      experience: [],
-      certifications: []
-    };
-    goldens['tailor_truth_valid'] = evaluateTruthGate({
-      candidateLedger: dummyLedger,
-      originalBullet: 'Built a Chat App in Java.',
-      proposedBullet: 'Built a high-concurrency Chat App in Java handling 1000 users.'
-    });
-    goldens['tailor_truth_unclaimed_skill'] = evaluateTruthGate({
-      candidateLedger: dummyLedger,
-      originalBullet: 'Built a Chat App in Java.',
-      proposedBullet: 'Expert in Kubernetes, Rust and Solana smart contracts.'
-    });
-
-    // 4. Compare JDs
+    // 3. Compare JDs
     const dummyEvidence: SkillEvidence[] = [
       { skillId: 'react', canonical: 'React', level: 2, section: 'Work Experience', phrase: 'Developed React UI', spanStart: 0, spanEnd: 20, strength: 'strong', confidence: 'high', hasMetric: false },
       { skillId: 'python', canonical: 'Python', level: 2, section: 'Work Experience', phrase: 'Engineered Python backend', spanStart: 0, spanEnd: 20, strength: 'strong', confidence: 'high', hasMetric: false }
@@ -107,7 +83,7 @@ describe('Capture and verify engine goldens', () => {
     }
 
     const saved = JSON.parse(fs.readFileSync(targetFile, 'utf-8'));
-    expect(Object.keys(saved).length).toBe(10);
+    expect(Object.keys(saved).length).toBe(8);
     for (const k of Object.keys(goldens)) {
       if (saved[k]?.result?.canonicalResult) {
         delete saved[k].result.canonicalResult.timestamp;

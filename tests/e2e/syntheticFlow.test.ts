@@ -3,8 +3,6 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { ingestRawText } from '../../src/engine/ingestion/index';
 import { analyzeDeterministic } from '../../src/lib/ats/analyzeDeterministic';
-import { evaluateTruthGate } from '../../src/engine/tailor/truthGate';
-import { generateOutreach } from '../../src/features/suite/outreach/generateOutreach';
 import { bundleBriefsForGaps } from '../../src/features/suite/briefs/bundleBriefs';
 
 describe('HireFlow v4: End-to-End Synthetic Pipeline & Candidate Flow', () => {
@@ -52,38 +50,14 @@ describe('HireFlow v4: End-to-End Synthetic Pipeline & Candidate Flow', () => {
     expect(result2.scoreBreakdown.uncertaintyInterval).toEqual(result1.scoreBreakdown.uncertaintyInterval);
     expect(result2.skillMatches).toEqual(result1.skillMatches);
 
-    // 4. Tailor Truth Gate validation
-    const truthGate = evaluateTruthGate({
-      candidateLedger: {
-        projects: [{ name: 'Portfolio API', techStack: ['PostgreSQL', 'Node.js'], bullets: ['Built REST APIs with 500k users'] }],
-        skills: ['PostgreSQL', 'Node.js', 'React']
-      } as any,
-      originalBullet: 'Built REST APIs with 500k users using PostgreSQL',
-      proposedBullet: 'Engineered scalable REST APIs serving 500k users using PostgreSQL'
-    });
-    expect(truthGate.passed).toBe(true);
-    expect(truthGate.violations).toHaveLength(0);
-
-    // 5. Outreach Generator
-    const outreach = generateOutreach({
-      candidateName: 'Test Candidate',
-      targetCompany: 'Razorpay',
-      targetRole: 'Software Engineer - Fresher',
-      recipientRole: 'Campus Hiring Lead',
-      topSkills: ['React', 'Node.js', 'PostgreSQL'],
-      factsUsed: ['B.Tech CSE 2026', 'Built Scalable Portfolio API', 'GitHub: testcand']
-    }, 'linkedin', 'project-first');
-    expect(outreach.body).toContain('Razorpay');
-    expect(outreach.body.length).toBeGreaterThan(50);
-
-    // 6. Gaps & Briefs Bundler
+    // 4. Gaps & Briefs Bundler
     const missingSkills = result1.skillMatches
       .filter((m) => m.status === 'missing')
       .map((m) => m.skill);
     const bundle = bundleBriefsForGaps(missingSkills.length > 0 ? missingSkills : ['react', 'docker']);
     expect(bundle.totalEstimatedHours).toBeGreaterThanOrEqual(0);
 
-    // 7. Network Egress assertion
+    // 5. Network Egress assertion
     expect(networkCallCount).toBe(0);
   });
 });

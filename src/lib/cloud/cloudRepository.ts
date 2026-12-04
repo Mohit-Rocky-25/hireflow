@@ -20,8 +20,6 @@ import {
   rowToTarget,
   planItemToRow,
   rowToPlanItem,
-  outreachToRow,
-  rowToOutreach,
   gapStatusToRow,
   rowToGapStatus,
   profileToRow,
@@ -31,11 +29,6 @@ import {
   rowToUserDocument,
   feedbackToRow,
   rowToFeedback,
-  tailoringSessionToRow,
-  rowToTailoringSession,
-  tailoringChangeToRow,
-  exportArtifactToRow,
-  rowToExportArtifact,
   type AuditRow,
   type TextSnapshotRow,
   type ResumeWorkspaceRow,
@@ -43,7 +36,6 @@ import {
   type JournalEventRow,
   type WatchlistTargetRow,
   type PlanItemRow,
-  type OutreachDraftRow,
   type GapStatusRow,
   type UserProfileRow,
   type SavedJdRow,
@@ -51,9 +43,6 @@ import {
   type FeedbackItemRow,
   type GapStatusRecord,
   type UserDocumentRecord,
-  type TailoringSessionRow,
-  type TailoringChangeRow,
-  type ExportArtifactRow,
 } from '@/sync/mappers';
 import type {
   AuditEntry,
@@ -63,13 +52,10 @@ import type {
   JournalEvent,
   WatchlistTarget,
   PlanItem,
-  OutreachDraft,
   GapOverlayEntry,
   CandidateProfile,
   UserSettings,
 } from '@/domain/types';
-import type { ExportArtifactContract } from '@/domain/sharedAssetContracts';
-import type { TailorWorkspaceSession } from '@/features/tailor/model/tailorWorkspaceTypes';
 import type { SavedJD, FeedbackItem } from '@/types/schemas-v4';
 import {
   CloudAuthRequiredError,
@@ -87,15 +73,12 @@ export interface HydratedCloudDataset {
   events: Record<string, JournalEvent>;
   watchlist: Record<string, WatchlistTarget>;
   planItems: Record<string, PlanItem>;
-  outreachDrafts: Record<string, OutreachDraft>;
   gapStatus: Record<string, GapOverlayEntry>;
   profileRecord: { profile: CandidateProfile; settings: UserSettings; updatedAt: string } | null;
   savedJds: SavedJD[];
   feedbackItems: FeedbackItem[];
   documents: UserDocumentRecord[];
   importReceipts: LegacyImportReceiptRow[];
-  tailoringSessions: Record<string, TailorWorkspaceSession>;
-  exportArtifacts: Record<string, ExportArtifactContract[]>;
 }
 
 // Pure in-memory session snapshot lookup cache (cleared unconditionally on sign-out / account switch).
@@ -181,15 +164,11 @@ export const cloudRepository = {
         eventRows,
         targetRows,
         planRows,
-        outreachRows,
         gapRows,
         savedJdRows,
         feedbackRows,
         documentRows,
         receiptRows,
-        tailoringSessionRows,
-        tailoringChangeRows,
-        exportArtifactRows,
       ] = await Promise.all([
         gateway.selectRows<UserProfileRow>('user_profiles', { limit: 1 }),
         gateway.selectRows<TextSnapshotRow>('text_snapshots', { orderBy: 'created_at', ascending: false, limit: 250 }),
@@ -199,15 +178,11 @@ export const cloudRepository = {
         gateway.selectRows<JournalEventRow>('journal_events', { orderBy: 'created_at', ascending: false, limit: 500 }),
         gateway.selectRows<WatchlistTargetRow>('watchlist_targets', { orderBy: 'updated_at', ascending: false, limit: 200 }),
         gateway.selectRows<PlanItemRow>('plan_items', { orderBy: 'updated_at', ascending: false, limit: 250 }),
-        gateway.selectRows<OutreachDraftRow>('outreach_drafts', { orderBy: 'updated_at', ascending: false, limit: 250 }),
         gateway.selectRows<GapStatusRow>('gap_status', { orderBy: 'updated_at', ascending: false, limit: 1000 }),
         gateway.selectRows<SavedJdRow>('saved_jds', { orderBy: 'updated_at', ascending: false, limit: 100 }),
         gateway.selectRows<FeedbackItemRow>('feedback_items', { orderBy: 'updated_at', ascending: false, limit: 500 }),
         gateway.selectRows<UserDocumentRow>('user_documents', { orderBy: 'created_at', ascending: false, limit: 200 }),
         gateway.selectRows<LegacyImportReceiptRow>('legacy_import_receipts', { orderBy: 'imported_at', ascending: false, limit: 50 }),
-        gateway.selectRows<TailoringSessionRow>('tailoring_sessions', { orderBy: 'updated_at', ascending: false, limit: 100 }),
-        gateway.selectRows<TailoringChangeRow>('tailoring_changes', { orderBy: 'created_at', ascending: true, limit: 1000 }),
-        gateway.selectRows<ExportArtifactRow>('export_artifacts', { orderBy: 'created_at', ascending: false, limit: 200 }),
       ]);
 
       const snapshots: Record<string, TextSnapshot> = {};
@@ -253,12 +228,6 @@ export const cloudRepository = {
         planItems[p.id] = p;
       }
 
-      const outreachDrafts: Record<string, OutreachDraft> = {};
-      for (const r of outreachRows) {
-        const d = rowToOutreach(r);
-        outreachDrafts[d.id] = d;
-      }
-
       const gapStatus: Record<string, GapOverlayEntry> = {};
       for (const r of gapRows) {
         const g = rowToGapStatus(r);
@@ -268,28 +237,6 @@ export const cloudRepository = {
           stillDetected: g.stillDetected,
           updatedAt: g.updatedAt,
         };
-      }
-
-      const changesBySession = new Map<string, TailoringChangeRow[]>();
-      for (const ch of tailoringChangeRows) {
-        const list = changesBySession.get(ch.session_id) ?? [];
-        list.push(ch);
-        changesBySession.set(ch.session_id, list);
-      }
-
-      const tailoringSessions: Record<string, TailorWorkspaceSession> = {};
-      for (const sr of tailoringSessionRows) {
-        const jdText = sr.jd_snapshot_hash ? snapshots[sr.jd_snapshot_hash]?.text ?? '' : '';
-        const sessionObj = rowToTailoringSession(sr, jdText, changesBySession.get(sr.id) ?? []);
-        tailoringSessions[sessionObj.sessionId] = sessionObj;
-      }
-
-      const exportArtifacts: Record<string, ExportArtifactContract[]> = {};
-      for (const er of exportArtifactRows) {
-        if (!er.session_id) continue;
-        const list = exportArtifacts[er.session_id] ?? [];
-        list.push(rowToExportArtifact(er));
-        exportArtifacts[er.session_id] = list;
       }
 
       useCloudSyncStore.getState().setHydrated(userId);
@@ -302,15 +249,12 @@ export const cloudRepository = {
         events,
         watchlist,
         planItems,
-        outreachDrafts,
         gapStatus,
         profileRecord: profileRows[0] ? rowToProfile(profileRows[0]) : null,
         savedJds: savedJdRows.map(rowToSavedJd),
         feedbackItems: feedbackRows.map(rowToFeedback),
         documents: documentRows.map(rowToUserDocument),
         importReceipts: receiptRows,
-        tailoringSessions,
-        exportArtifacts,
       };
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unable to load cloud records.';
@@ -536,24 +480,6 @@ export const cloudRepository = {
     });
   },
 
-  async saveOutreachDraft(userId: string, draft: OutreachDraft): Promise<void> {
-    await executeCloudWrite('outreach draft', async () => {
-      await assertSessionOwnership(userId);
-      await getCloudGateway().upsertRows(
-        'outreach_drafts',
-        [outreachToRow(draft) as unknown as Record<string, unknown>],
-        { onConflict: 'user_id,id' }
-      );
-    });
-  },
-
-  async deleteOutreachDraft(userId: string, id: string): Promise<void> {
-    await executeCloudWrite('remove outreach draft', async () => {
-      await assertSessionOwnership(userId);
-      await getCloudGateway().deleteRows('outreach_drafts', { user_id: userId, id });
-    });
-  },
-
   async saveFeedbackItem(userId: string, item: FeedbackItem): Promise<void> {
     await executeCloudWrite('feedback verdict', async () => {
       await assertSessionOwnership(userId);
@@ -569,99 +495,6 @@ export const cloudRepository = {
     await executeCloudWrite('remove feedback item', async () => {
       await assertSessionOwnership(userId);
       await getCloudGateway().deleteRows('feedback_items', { user_id: userId, id });
-    });
-  },
-
-  async saveTailoringSession(
-    userId: string,
-    session: TailorWorkspaceSession,
-    snapshotsToEnsure: TextSnapshot[] = []
-  ): Promise<void> {
-    await executeCloudWrite(`tailoring session "${session.title}"`, async () => {
-      await assertSessionOwnership(userId);
-      const gateway = getCloudGateway();
-
-      if (snapshotsToEnsure.length > 0) {
-        const unique = Array.from(new Map(snapshotsToEnsure.map((s) => [s.hash, s])).values());
-        await gateway.upsertRows(
-          'text_snapshots',
-          unique.map((s) => snapshotToRow(s) as unknown as Record<string, unknown>),
-          { onConflict: 'user_id,hash', ignoreDuplicates: true }
-        );
-      }
-
-      await gateway.upsertRows(
-        'tailoring_sessions',
-        [tailoringSessionToRow(session) as unknown as Record<string, unknown>],
-        { onConflict: 'user_id,id' }
-      );
-
-      if (session.suggestions.length > 0) {
-        const nowIso = session.updatedAt || new Date().toISOString();
-        const changeRows = session.suggestions
-          .filter((s) => s.status !== 'pending' || s.truthGatePassed)
-          .slice(0, 100)
-          .map((s) => tailoringChangeToRow(session.sessionId, s, nowIso) as unknown as Record<string, unknown>);
-        if (changeRows.length > 0) {
-          await gateway.upsertRows('tailoring_changes', changeRows, { onConflict: 'user_id,id' });
-        }
-      }
-    });
-  },
-
-  async loadTailoringSession(userId: string, sessionId: string): Promise<TailorWorkspaceSession | null> {
-    await assertSessionOwnership(userId);
-    const gateway = getCloudGateway();
-    const rows = await gateway.selectRows<TailoringSessionRow>('tailoring_sessions', {
-      eq: { id: sessionId },
-      limit: 1,
-    });
-    if (!rows[0]) return null;
-    const changeRows = await gateway.selectRows<TailoringChangeRow>('tailoring_changes', {
-      eq: { session_id: sessionId },
-      orderBy: 'created_at',
-      ascending: true,
-      limit: 200,
-    });
-    const jdSnap = rows[0].jd_snapshot_hash
-      ? await this.fetchSnapshot(rows[0].jd_snapshot_hash, userId)
-      : null;
-    return rowToTailoringSession(rows[0], jdSnap?.text ?? '', changeRows);
-  },
-
-  async listTailoringSessions(userId: string): Promise<TailorWorkspaceSession[]> {
-    await assertSessionOwnership(userId);
-    const gateway = getCloudGateway();
-    const rows = await gateway.selectRows<TailoringSessionRow>('tailoring_sessions', {
-      orderBy: 'updated_at',
-      ascending: false,
-      limit: 100,
-    });
-    return rows.map((r) => {
-      const cachedJd = r.jd_snapshot_hash ? getCachedSnapshotInMemory(r.jd_snapshot_hash)?.text ?? '' : '';
-      return rowToTailoringSession(r, cachedJd, []);
-    });
-  },
-
-  async deleteTailoringSession(userId: string, sessionId: string): Promise<void> {
-    await executeCloudWrite('delete tailoring session', async () => {
-      await assertSessionOwnership(userId);
-      await getCloudGateway().deleteRows('tailoring_sessions', { user_id: userId, id: sessionId });
-    });
-  },
-
-  async saveExportArtifact(
-    userId: string,
-    artifact: ExportArtifactContract,
-    sessionId: string | null
-  ): Promise<void> {
-    await executeCloudWrite(`export artifact "${artifact.fileName}"`, async () => {
-      await assertSessionOwnership(userId);
-      await getCloudGateway().upsertRows(
-        'export_artifacts',
-        [exportArtifactToRow(artifact, sessionId) as unknown as Record<string, unknown>],
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
-      );
     });
   },
 

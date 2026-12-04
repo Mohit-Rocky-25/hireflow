@@ -17,8 +17,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     { label: 'Tools Hub', href: '/tools' },
     { label: 'TalentLens Demo', href: '/demo' },
     { label: 'ATS Resume Roaster', href: '/tools/resume-checker' },
-    { label: 'Resume Tailor', href: '/tools/tailor' },
-    { label: 'Reach Out Generator', href: '/tools/reach-out' },
     { label: 'Project Build Briefs', href: '/tools/build-briefs' },
     { label: 'Career Path & Levels', href: '/tools/career-path' },
     { label: 'Credential Engine', href: '/tools/credential-engine' },

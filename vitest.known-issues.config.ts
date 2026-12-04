@@ -12,7 +12,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    include: ['tests/tailor/known-issues.spec.ts'],
+    include: ['tests/ats/known-issues.spec.ts'],
   },
 });
 

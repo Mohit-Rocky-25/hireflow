@@ -6,11 +6,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import {
-  useTailorLaunchStore,
-  buildTailorLaunchUrl,
-  createDualJdLaunchPair,
-} from '../../../lib/tailor/launchContext';
 import { useResumeStore } from '../../resumes/useResumeStore';
 import { sha256Hex } from '../../../lib/crypto/sha256';
 import { cacheSnapshotInMemory, getCachedSnapshotInMemory } from '../../../lib/cloud/cloudRepository';
@@ -444,10 +439,10 @@ export function CompareJDsPage() {
               </div>
               <p className="text-xs text-neutral-300 mt-0.5">
                 {activePersonaId === 'matrix' && primaryMatrixWorkspace
-                  ? `Using Resume Matrix: ${primaryMatrixWorkspace.name} (matches Tailor launch)`
+                  ? `Using Resume Matrix: ${primaryMatrixWorkspace.name}`
                   : activePersonaId === 'profile'
                   ? 'Using your active Master Resume from profile'
-                  : `Sample Demo Persona (${SAMPLE_CANDIDATES.find((c) => c.id === activePersonaId)?.name || 'Custom'}) — launches identical candidate into Tailor`}
+                  : `Sample Demo Persona (${SAMPLE_CANDIDATES.find((c) => c.id === activePersonaId)?.name || 'Custom'})`}
               </p>
             </div>
           </div>
@@ -871,99 +866,6 @@ export function CompareJDsPage() {
                 </button>
               </div>
             </div>
-
-            {result.rankedJDs.length >= 2 && (
-              <div className="p-3.5 rounded-xl border border-charcoal bg-surface-elevated flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span className="text-neutral-300">
-                  Launch two <strong className="text-white">independent</strong> target-specific Tailor drafts (jobs remain separate):
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {result.rankedJDs.slice(0, 2).map((jdItem, idx) => (
-                    <button
-                      key={jdItem.id}
-                      type="button"
-                      onClick={async () => {
-                        const rState = useResumeStore.getState();
-                        const usingMatrix = activePersonaId === 'matrix' && primaryMatrixWorkspace;
-                        const activeWs = usingMatrix ? primaryMatrixWorkspace : null;
-                        const headVer = activeWs?.headVersionId ? rState.versions[activeWs.headVersionId] : null;
-                        const evaluatedResumeText = (resumeText.trim() || profile?.masterResumeText || '').trim();
-                        let resumeSnapshotHash = headVer?.snapshotHash ?? null;
-                        const nowIso = new Date().toISOString();
-
-                        if (!usingMatrix && evaluatedResumeText) {
-                          resumeSnapshotHash = await sha256Hex(evaluatedResumeText);
-                          cacheSnapshotInMemory({
-                            hash: resumeSnapshotHash,
-                            text: evaluatedResumeText,
-                            charCount: evaluatedResumeText.length,
-                            wordCount: evaluatedResumeText.split(/\s+/).filter(Boolean).length,
-                            createdAt: nowIso,
-                          });
-                        }
-
-                        const [first, second] = result.rankedJDs;
-                        const jdTextA = jds.find((j) => j.id === first.id)?.text || '';
-                        const jdTextB = jds.find((j) => j.id === second.id)?.text || '';
-                        const hashA = jdTextA.trim() ? await sha256Hex(jdTextA.trim()) : null;
-                        const hashB = jdTextB.trim() ? await sha256Hex(jdTextB.trim()) : null;
-                        if (hashA && jdTextA.trim()) {
-                          cacheSnapshotInMemory({
-                            hash: hashA,
-                            text: jdTextA.trim(),
-                            charCount: jdTextA.trim().length,
-                            wordCount: jdTextA.trim().split(/\s+/).filter(Boolean).length,
-                            createdAt: nowIso,
-                          });
-                        }
-                        if (hashB && jdTextB.trim()) {
-                          cacheSnapshotInMemory({
-                            hash: hashB,
-                            text: jdTextB.trim(),
-                            charCount: jdTextB.trim().length,
-                            wordCount: jdTextB.trim().split(/\s+/).filter(Boolean).length,
-                            createdAt: nowIso,
-                          });
-                        }
-                        const pair = createDualJdLaunchPair({
-                          comparisonId: comparisonSessionId,
-                          workspaceId: activeWs?.id ?? null,
-                          versionId: headVer?.id ?? null,
-                          snapshotHash: resumeSnapshotHash,
-                          jdA: {
-                            id: first.id,
-                            title: first.roleTitle || first.label,
-                            company: first.company || 'Target A',
-                            targetKey: `dual:${first.id}`,
-                            snapshotHash: hashA,
-                            missingSkills: first.missingMustHaves,
-                          },
-                          jdB: {
-                            id: second.id,
-                            title: second.roleTitle || second.label,
-                            company: second.company || 'Target B',
-                            targetKey: `dual:${second.id}`,
-                            snapshotHash: hashB,
-                            missingSkills: second.missingMustHaves,
-                          },
-                        });
-                        const targetCtx = idx === 0 ? pair.ctxA : pair.ctxB;
-                        const candName = usingMatrix
-                          ? activeWs?.name
-                          : SAMPLE_CANDIDATES.find((c) => c.id === activePersonaId)?.name;
-                        if (candName) {
-                          targetCtx.resumeLabel = candName;
-                        }
-                        navigate(buildTailorLaunchUrl(targetCtx));
-                      }}
-                      className="px-3 py-1.5 rounded border border-volt/40 bg-volt/10 text-volt font-mono font-semibold hover:bg-volt/20 transition-colors cursor-pointer"
-                    >
-                      Tailor JD #{idx + 1}: {jdItem.company || jdItem.roleTitle || jdItem.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* TAB 1: HEAD-TO-HEAD COMPARISON (Primary View) */}
             {activeTab === 'headtohead' && result.headToHead && (

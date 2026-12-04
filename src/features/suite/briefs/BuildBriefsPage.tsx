@@ -180,10 +180,10 @@ export function BuildBriefsPage() {
             Compare JDs <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            to="/tools/tailor"
+            to="/tools/resume-checker"
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded border border-charcoal bg-near-black hover:bg-hover-gray text-white hover:text-volt transition-colors"
           >
-            Tailor Resume <ArrowRight className="w-3.5 h-3.5" />
+            ATS Resume Scan <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>

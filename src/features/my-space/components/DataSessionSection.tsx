@@ -7,35 +7,26 @@ import { WorkspaceStatusPill } from './WorkspaceStatusPill';
 interface DataSessionSectionProps {
   workspacesCount: number;
   versionsCount: number;
-  tailoringDraftsCount: number;
-  exportArtifactsCount: number;
   auditsCount: number;
   savedJdsCount: number;
   planItemsCount: number;
-  outreachDraftsCount: number;
 }
 
 export const DataSessionSection: React.FC<DataSessionSectionProps> = ({
   workspacesCount,
   versionsCount,
-  tailoringDraftsCount,
-  exportArtifactsCount,
   auditsCount,
   savedJdsCount,
   planItemsCount,
-  outreachDraftsCount,
 }) => {
   const { isDemo, status } = useAuthStore();
 
   const metrics = [
     { label: 'Resume Workspaces', value: workspacesCount, to: '/my-space/resumes' },
     { label: 'Resume Versions', value: versionsCount, to: '/my-space/resumes' },
-    { label: 'Tailoring Drafts', value: tailoringDraftsCount, to: '/my-space/resumes' },
-    { label: 'Export Artifacts', value: exportArtifactsCount, to: '/my-space/resumes' },
     { label: 'ATS & TL Audits', value: auditsCount, to: '/my-space/scans' },
     { label: 'Saved JDs', value: savedJdsCount, to: '/my-space/jds' },
     { label: 'Plan Items', value: planItemsCount, to: '/my-space/plan' },
-    { label: 'Outreach Drafts', value: outreachDraftsCount, to: '/my-space/outreach' },
   ];
 
   return (
@@ -65,7 +56,7 @@ export const DataSessionSection: React.FC<DataSessionSectionProps> = ({
         <Shield className="w-4 h-4 text-[#faff69] shrink-0 mt-0.5" />
         <p>
           {isDemo || status !== 'authenticated'
-            ? 'Resume text, audits, and tailoring drafts remain strictly in transient in-memory session stores during Demo/Guest usage and are not synced permanently to external storage.'
+            ? 'Resume text and audits remain strictly in transient in-memory session stores during Demo/Guest usage and are not synced permanently to external storage.'
             : 'Authenticated workspace assets sync via explicit CloudRepository boundaries without writing resume PII into browser localStorage or IndexedDB.'}
         </p>
       </div>

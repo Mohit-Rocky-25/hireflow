@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { OverviewSection } from '@/features/my-space/OverviewSection';
 import { TargetsSection } from '@/features/my-space/TargetsSection';
 import { PlanSection } from '@/features/my-space/PlanSection';
-import { OutreachSection } from '@/features/my-space/OutreachSection';
 import { ScansSection } from '@/features/my-space/ScansSection';
 import { MySpaceSheet } from '@/features/my-space/MySpaceSheet';
 import { useAuthStore } from '@/features/auth/useAuthStore';
@@ -19,7 +18,6 @@ describe('My Space UI Components', () => {
   let auditsMap: Record<string, any>;
   let targetsMap: Record<string, any>;
   let planItemsMap: Record<string, any>;
-  let draftsMap: Record<string, any>;
 
   beforeEach(async () => {
     dataset = await buildDemoDataset();
@@ -29,8 +27,6 @@ describe('My Space UI Components', () => {
     for (const t of dataset.targets) targetsMap[t.id] = t;
     planItemsMap = {};
     for (const p of dataset.planItems) planItemsMap[p.id] = p;
-    draftsMap = {};
-    for (const d of dataset.drafts) draftsMap[d.id] = d;
 
     useAuthStore.setState({
       status: 'authenticated',
@@ -97,21 +93,6 @@ describe('My Space UI Components', () => {
     });
   });
 
-  describe('OutreachSection', () => {
-    it('renders humanized channels and draft content', () => {
-      const html = renderToString(
-        <MemoryRouter>
-          <OutreachSection outreachDrafts={draftsMap} />
-        </MemoryRouter>
-      );
-
-      expect(html).toContain('Outreach');
-      expect(html).toContain('LinkedIn connect');
-      expect(html).toContain('Cold email');
-      expect(html).toContain('Copy message');
-      expect(html).toContain('Open in Reach Out');
-    });
-  });
 
   describe('ScansSection', () => {
     it('renders distinct subsections for ATS scans and TalentLens scans', () => {
@@ -142,7 +123,7 @@ describe('My Space UI Components', () => {
   });
 
   describe('MySpaceSheet', () => {
-    it('renders modal dialog with 7 navigation items when open', () => {
+    it('renders modal dialog with 6 navigation items when open', () => {
       const html = renderToString(
         <MemoryRouter initialEntries={['/?my=overview']}>
           <MySpaceSheet />
@@ -155,7 +136,7 @@ describe('My Space UI Components', () => {
       expect(html).toContain('Scans');
       expect(html).toContain('Targets');
       expect(html).toContain('Plan');
-      expect(html).toContain('Outreach');
+      expect(html).not.toContain('Outreach');
       expect(html).toContain('Resumes');
       expect(html).toContain('Profile');
     });

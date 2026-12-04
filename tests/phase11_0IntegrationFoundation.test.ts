@@ -8,11 +8,6 @@ import {
   getAuthoritativeProfileIdentity,
   syncProfileIdentity,
 } from '@/features/profile/profileOwnershipContract';
-import {
-  useTailorLaunchStore,
-  buildTailorLaunchUrl,
-  createDualJdLaunchPair,
-} from '@/lib/tailor/launchContext';
 
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>();
@@ -77,110 +72,12 @@ describe('Phase 11.0: Shared User Asset & Context Integration Foundation', () =>
     expect(getAuthoritativeProfileIdentity().displayName).toBe('Vikram Nair');
   });
 
-  it('5 & 6. creates typed ATS Tailoring Launch Context without leaking document text into URLs', () => {
-    const ctx = useTailorLaunchStore.getState().registerLaunchContext({
-      sourceEntryPoint: 'resume_roaster',
-      mode: 'add_gap',
-      workspaceId: 'ws-1',
-      versionId: 'ver-1',
-      snapshotHash: 'a'.repeat(64),
-      auditId: 'audit-1',
-      talentLensAssessmentId: null,
-      findingIds: ['gap-kafka'],
-      evidenceIds: ['ev-1'],
-      jdIds: ['b'.repeat(64)],
-      jdSnapshotHash: 'b'.repeat(64),
-      dualJdComparisonId: null,
-      targetKey: 'razorpay:sde2',
-      selectedSection: null,
-      selectedBullet: null,
-      focusSkill: 'Kafka',
-    });
-
-    const url = buildTailorLaunchUrl(ctx);
-    expect(url).toBe(`/tools/tailor?ctx=${encodeURIComponent(ctx.launchId)}`);
-    expect(url).not.toContain('Experience');
-    expect(useTailorLaunchStore.getState().getLaunchContext(ctx.launchId)?.auditId).toBe('audit-1');
-  });
-
-  it('7. keeps TalentLens demonstrated candidate evidence distinct from missing qualifications', () => {
-    const ctx = useTailorLaunchStore.getState().registerLaunchContext({
-      sourceEntryPoint: 'talentlens',
-      mode: 'full_tailor',
-      workspaceId: 'ws-1',
-      versionId: 'ver-1',
-      snapshotHash: 'c'.repeat(64),
-      auditId: 'tl-audit-1',
-      talentLensAssessmentId: 'tl-audit-1',
-      jdIds: ['d'.repeat(64)],
-      dualJdComparisonId: null,
-      targetKey: 'google:swe2',
-      selectedSection: null,
-      selectedBullet: null,
-      focusSkill: 'Raft Consensus',
-      demonstratedEvidenceLabels: ['Built Go microservices', 'PostgreSQL indexing'],
-      missingQualificationLabels: ['Raft Consensus', 'Spanner internals'],
-    });
-
-    const loaded = useTailorLaunchStore.getState().getLaunchContext(ctx.launchId)!;
-    expect(loaded.demonstratedEvidenceLabels).toEqual(['Built Go microservices', 'PostgreSQL indexing']);
-    expect(loaded.missingQualificationLabels).toEqual(['Raft Consensus', 'Spanner internals']);
-  });
-
-  it('8. spawns two independent Dual-JD tailoring contexts without merging jobs', () => {
-    const pair = createDualJdLaunchPair({
-      workspaceId: 'ws-1',
-      versionId: 'ver-1',
-      snapshotHash: 'e'.repeat(64),
-      jdA: { id: 'jd-a', title: 'SDE-2 Backend', company: 'Razorpay', targetKey: 'dual:jd-a', missingSkills: ['Kafka'] },
-      jdB: { id: 'jd-b', title: 'SWE Systems', company: 'Uber', targetKey: 'dual:jd-b', missingSkills: ['Kubernetes'] },
-    });
-
-    expect(pair.ctxA.launchId).not.toBe(pair.ctxB.launchId);
-    expect(pair.ctxA.dualJdComparisonId).toBe(pair.comparisonId);
-    expect(pair.ctxB.dualJdComparisonId).toBe(pair.comparisonId);
-    expect(pair.ctxA.jdIds).toEqual(['jd-a']);
-    expect(pair.ctxB.jdIds).toEqual(['jd-b']);
-    expect(pair.ctxA.targetKey).toBe('dual:jd-a');
-    expect(pair.ctxB.targetKey).toBe('dual:jd-b');
-  });
-
-  it('9. persists ReachOut drafts directly into useMySpaceStore Outreach Vault', () => {
-    const saved = useMySpaceStore.getState().saveOutreachDraft({
-      templateId: 'recruiter-direct-note',
-      channel: 'linkedin_connect',
-      status: 'draft',
-      slots: { person: 'Priya Sharma', company: 'Razorpay' },
-      renderedText: 'Hi Priya, sharing my Go transactional outbox benchmark.',
-    });
-
-    const vault = useMySpaceStore.getState().outreachDrafts;
-    expect(vault[saved.id]).toBeDefined();
-    expect(vault[saved.id]!.slots.person).toBe('Priya Sharma');
-    expect(vault[saved.id]!.slots.company).toBe('Razorpay');
-  });
-
-  it('11. isolates two demo users and clears launch contexts + stores cleanly on signOut', async () => {
+  it('11. isolates two demo users and clears stores cleanly on signOut', async () => {
     await useAuthStore.getState().registerDemoSession('User One', 'one@example.com', { seedSampleWorkspace: true });
-    useTailorLaunchStore.getState().registerLaunchContext({
-      sourceEntryPoint: 'my_space',
-      mode: 'full_tailor',
-      workspaceId: null,
-      versionId: null,
-      snapshotHash: null,
-      auditId: null,
-      talentLensAssessmentId: null,
-      dualJdComparisonId: null,
-      targetKey: 'target:one',
-      selectedSection: null,
-      selectedBullet: null,
-      focusSkill: null,
-    });
 
     await useAuthStore.getState().signOut();
-    expect(Object.keys(useTailorLaunchStore.getState().contexts)).toHaveLength(0);
     expect(Object.keys(useAuditStore.getState().entries)).toHaveLength(0);
-    expect(Object.keys(useMySpaceStore.getState().outreachDrafts)).toHaveLength(0);
+    expect(Object.keys(useMySpaceStore.getState().planItems)).toHaveLength(0);
 
     await useAuthStore.getState().registerDemoSession('User Two', 'two@example.com', { seedSampleWorkspace: false });
     expect(useAuthStore.getState().displayName).toBe('User Two');

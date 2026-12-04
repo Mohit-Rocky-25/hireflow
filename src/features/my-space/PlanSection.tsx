@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useBriefProgressStore } from '@/store/briefProgressStore';
-import { useTailorWorkspaceStore } from '@/features/tailor/store/useTailorWorkspaceStore';
 import { humanizeEnum } from '@/lib/ui/copy';
 import { toast } from '@/components/ui/Toast';
 import { Plus, Trash2, Search, FolderGit2, ArrowUpRight } from 'lucide-react';
@@ -23,7 +22,6 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
   const restorePlanItem = useMySpaceStore((s) => s.restorePlanItem);
   const markGapAddressed = useAuditStore((s) => s.markGapAddressed);
   const briefProgress = useBriefProgressStore((s) => s.progress);
-  const tailorSessions = useTailorWorkspaceStore((s) => s.sessions);
 
   const [isAdding, setIsAdding] = useState(false);
   const [title, setTitle] = useState('');
@@ -42,18 +40,6 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
         .filter(([, p]) => p.status === 'building' || p.status === 'done')
         .map(([briefId, p]) => ({ briefId, ...p })),
     [briefProgress]
-  );
-
-  const ownedProjects = useMemo(
-    () =>
-      Object.values(tailorSessions).flatMap((s) =>
-        (s.ownedProjects ?? []).map((proj) => ({
-          ...proj,
-          sessionId: s.sessionId,
-          sessionTitle: s.title,
-        }))
-      ),
-    [tailorSessions]
   );
 
   const handleStatusChange = (item: PlanItem, newStatus: PlanStatus) => {
@@ -284,7 +270,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
       )}
 
       {/* Tracked Projects & Verified Deliverables */}
-      {(trackedBriefs.length > 0 || ownedProjects.length > 0) && (
+      {trackedBriefs.length > 0 && (
         <section className="border border-[#24241c] rounded-xl bg-[#10100d] p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-[#24241c] pb-3">
             <h3 className="text-base font-bold text-[#f1f1e8] inline-flex items-center gap-2">
@@ -300,22 +286,6 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
             </Link>
           </div>
           <div className="divide-y divide-[#1b1b15]">
-            {ownedProjects.map((p) => (
-              <div key={p.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#f1f1e8]">{p.title}</div>
-                  <div className="text-xs text-[#9b9b8c]">
-                    User-attested ({p.completionStatus.replace(/_/g, ' ')}) &middot; {p.technologiesUsed.join(', ') || 'No stack listed'}
-                  </div>
-                </div>
-                <Link
-                  to={`/tools/tailor?draft=${encodeURIComponent(p.sessionId)}`}
-                  className="text-xs font-semibold text-[#faff69] hover:underline shrink-0"
-                >
-                  Open in Tailor
-                </Link>
-              </div>
-            ))}
             {trackedBriefs.map((b) => (
               <div key={b.briefId} className="py-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">

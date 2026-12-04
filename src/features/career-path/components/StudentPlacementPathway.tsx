@@ -70,7 +70,7 @@ export function SkillsToClosePanel() {
         </div>
         <div className="bg-black/80 border border-charcoal rounded-lg p-5 text-xs space-y-3">
           <p className="text-silver text-sm leading-relaxed">
-            No recent resume scan found. Run a scan in ATS Resume Roaster or Tailor My Resume to detect skill gaps for your target path and see your targeted skills to close.
+            No recent resume scan found. Run a scan in ATS Resume Roaster to detect skill gaps for your target path and see your targeted skills to close.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
@@ -79,13 +79,6 @@ export function SkillsToClosePanel() {
             >
               <Sparkles className="w-3.5 h-3.5" />
               Run ATS Resume Scan
-            </Link>
-            <Link
-              to="/tools/tailor"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-near-black border border-charcoal text-white hover:text-volt hover:border-volt/60 text-xs font-mono font-bold transition-colors cursor-pointer select-none"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Open Tailor My Resume
             </Link>
           </div>
         </div>

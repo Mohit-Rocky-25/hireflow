@@ -17,11 +17,11 @@ const KNOWN_KEY_DESCRIPTIONS: Record<string, string> = {
   'hireflow_tool_cover_letter_v3': 'Cover Letter Generator Saved Drafts',
   'hireflow_tool_interview_v3': 'Mock Interview Question History',
   'hireflow_tool_job_tracker_v3': 'Job Applications Tracking Ledger',
-  'hireflow_tool_outreach_v3': 'Cold Outreach Generator Saved Drafts',
+  'hireflow_tool_outreach_v3': 'Legacy key from the removed Reach Out tool (safe to clear)',
   'hireflow_tool_portfolio_v3': 'Project Brief Portfolio Selections',
   'hireflow_tool_salary_v3': 'Salary & Compensation Calculator State',
   'hireflow-credentials-v1': 'Credential Engine State & Earned Status',
-  'hireflow-tailor-ledger-v2': '7-Stage Resume Tailor Fact Ledger Variants',
+  'hireflow-tailor-ledger-v2': 'Legacy key from the removed Tailor tool (safe to clear)',
 };
 
 export function PrivacyDisclaimer() {

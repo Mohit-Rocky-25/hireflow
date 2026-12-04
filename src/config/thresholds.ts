@@ -101,7 +101,7 @@ export const CLAIM_STRENGTH_LADDER: Record<string, number> = {
   founded: 5,
 };
 
-/** Tailor My Resume keyword mirroring and readiness limits */
+/** Keyword mirroring cap and the must-have coverage threshold used by Compare JDs readiness */
 export const TAILOR_MIRRORING_LIMITS = {
   /** Maximum times a specific target keyword may appear across all tailored bullets to prevent stuffing */
   maxKeywordMentionsPerTerm: 2,

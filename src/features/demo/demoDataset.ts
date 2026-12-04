@@ -1,5 +1,5 @@
 import type {
-  AuditEntry, CandidateProfile, Gap, GapOverlay, JournalEvent, OutreachDraft, PlanItem, ResumeVersion, ResumeWorkspace,
+  AuditEntry, CandidateProfile, Gap, GapOverlay, JournalEvent, PlanItem, ResumeVersion, ResumeWorkspace,
   TextSnapshot, WatchlistTarget,
 } from '@/domain/types';
 import { makeGapId } from '@/domain/ids';
@@ -14,7 +14,6 @@ export interface DemoDataset {
   audits: AuditEntry[];
   targets: WatchlistTarget[];
   planItems: PlanItem[];
-  drafts: OutreachDraft[];
   events: JournalEvent[];
   gapOverlay: GapOverlay;
 }
@@ -121,12 +120,12 @@ export async function buildDemoDataset(startIso = '2026-11-02T09:00:00.000Z'): P
 
   // Day 7: second version and scan; the two addressed gaps are no longer reported, so they become resolved
   tick(0, 3);
-  const v2 = await mkVersion(wsBackend, v1.id, 'Version 2', v2Text, 'tailor');
+  const v2 = await mkVersion(wsBackend, v1.id, 'Version 2', v2Text, 'manual_edit');
   await record(mkInput(v2, 'Backend & Distributed Systems, version 2', v2Text, 64, [66, 60, 70], [G.kafka, G.locking, G.aws, G.redis], ['transactional outbox', 'change data capture', 'Raft consensus'], ['Redis']));
 
   // Day 11: third version, Kafka gap closed
   tick(4);
-  const v3 = await mkVersion(wsBackend, v2.id, 'Version 3', v3Text, 'tailor');
+  const v3 = await mkVersion(wsBackend, v2.id, 'Version 3', v3Text, 'manual_edit');
   await record(mkInput(v3, 'Backend & Distributed Systems, version 3', v3Text, 71, [74, 66, 76], [G.locking, G.aws, G.redis], ['transactional outbox', 'Kafka', 'Kubernetes'], ['Redis']));
 
   // Google target scanned once through TalentLens
@@ -150,13 +149,6 @@ export async function buildDemoDataset(startIso = '2026-11-02T09:00:00.000Z'): P
   ];
   for (const tg of targets) events.push({ id: uuid(), type: 'watchlist_added', createdAt: tg.addedAt, targetKey: tg.targetKey, refId: tg.id, summary: `Tracking ${tg.companyName}, ${tg.roleTitle ?? ''}`.trim() });
 
-  const drafts: OutreachDraft[] = [
-    { id: uuid(), templateId: 'linkedin_connect', channel: 'linkedin_connect', status: 'draft', slots: { person: 'Arjun Rao', company: 'Razorpay' }, targetKey: rzTarget, createdAt: deps.now(), updatedAt: deps.now(),
-      renderedText: 'Hi Arjun, I came across your team\'s work on payment infrastructure at Razorpay. I recently built a distributed transactional outbox worker handling 5k messages per second in Go and would love to connect.' },
-    { id: uuid(), templateId: 'cold_email', channel: 'cold_email', status: 'sent', slots: { person: 'Priya Sharma', company: 'Google' }, targetKey: gTarget, createdAt: deps.now(), updatedAt: deps.now(),
-      renderedText: 'Hi Priya, I have been following the Google Cloud Spanner engineering blogs and recently implemented Raft consensus in Go. I would love to share my project architecture and learn about upcoming open roles on your team.' },
-  ];
-  for (const d of drafts) events.push({ id: uuid(), type: 'outreach_saved', createdAt: d.createdAt, targetKey: d.targetKey as string, refId: d.id, summary: `Saved a ${d.channel === 'cold_email' ? 'cold email' : 'LinkedIn connect'} draft` });
 
   const workspaces: ResumeWorkspace[] = [
     { id: wsBackend, name: 'Backend & Distributed Systems', roleTrack: 'Backend Engineering', isPrimary: true, headVersionId: v3.id, createdAt: v1.createdAt, updatedAt: v3.createdAt, archivedAt: null },
@@ -168,7 +160,7 @@ export async function buildDemoDataset(startIso = '2026-11-02T09:00:00.000Z'): P
   };
 
   return {
-    profile, workspaces, versions, snapshots: [...snapshots.values()], audits, targets, planItems, drafts,
+    profile, workspaces, versions, snapshots: [...snapshots.values()], audits, targets, planItems,
     events: events.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)), gapOverlay: overlay,
   };
 }

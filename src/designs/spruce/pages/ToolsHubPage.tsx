@@ -46,8 +46,8 @@ export function ToolsHubPage() {
   const decisionGroups: DecisionGroup[] = [
     {
       id: 'group-a',
-      title: 'Application & Outreach',
-      description: 'Audit your resume, tailor your bullets, and generate high-converting outreach messages.',
+      title: 'Resume Audit',
+      description: 'Audit your resume against any job description and see exactly what to fix.',
       icon: <SpruceIllustrations.resumeSheet size={24} />,
       tools: [
         {
@@ -62,28 +62,6 @@ export function ToolsHubPage() {
           illustration: <SpruceIllustrations.resumeSheet />,
           isPrimary: true,
           award: 'Start here',
-        },
-        {
-          id: 'tailor',
-          pill: 'Editor',
-          title: 'Tailor My Resume',
-          badge: 'Truth-Checked Suggestions',
-          description: 'Reorder, rephrase, and context-enhance resume bullets with strictly verified skills and required metric placeholders.',
-          link: '/tools/tailor',
-          cta: 'Tailor Bullets',
-          tags: ['Truth Check', 'Diff Editor', 'Version History'],
-          illustration: <SpruceIllustrations.envelope />,
-        },
-        {
-          id: 'reach-out',
-          pill: 'Outreach',
-          title: 'Reach Out',
-          badge: 'Targeted Communication',
-          description: 'Generate professional, context-aware messages across channels with strict LinkedIn 300-char limits and verifiable proof points.',
-          link: '/tools/reach-out',
-          cta: 'Generate Outreach',
-          tags: ['LinkedIn 300 Char', 'Cold Email', 'Referrals'],
-          illustration: <SpruceIllustrations.envelope />,
         },
       ],
     },

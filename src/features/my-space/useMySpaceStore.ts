@@ -2,10 +2,8 @@ import { create } from 'zustand';
 import type {
   WatchlistTarget,
   PlanItem,
-  OutreachDraft,
   Uuid,
   PlanStatus,
-  OutreachStatus,
 } from '@/domain/types';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { getCloudGateway } from '@/sync/supabaseGateway';
@@ -56,7 +54,6 @@ function shouldPersistToCloud(): { enabled: boolean; userId: string | null } {
 export interface MySpaceStoreState {
   watchlist: Record<Uuid, WatchlistTarget>;
   planItems: Record<Uuid, PlanItem>;
-  outreachDrafts: Record<Uuid, OutreachDraft>;
 
   addWatchlistTarget: (t: Omit<WatchlistTarget, 'id' | 'addedAt' | 'archivedAt'>) => WatchlistTarget;
   removeWatchlistTarget: (id: Uuid) => void;
@@ -67,25 +64,12 @@ export interface MySpaceStoreState {
   removePlanItem: (id: Uuid) => void;
   restorePlanItem: (item: PlanItem) => void;
 
-  saveOutreachDraft: (
-    d: Omit<OutreachDraft, 'id' | 'createdAt' | 'updatedAt'> & { id?: Uuid }
-  ) => OutreachDraft;
-  updateOutreachDraft: (
-    id: Uuid,
-    patch: Partial<Omit<OutreachDraft, 'id' | 'createdAt'>>
-  ) => OutreachDraft | undefined;
-  markOutreachSent: (id: Uuid) => OutreachDraft | undefined;
-  updateOutreachStatus: (id: Uuid, status: OutreachStatus) => void;
-  removeOutreachDraft: (id: Uuid) => void;
-  restoreOutreachDraft: (draft: OutreachDraft) => void;
-
   resetAll: () => void;
 }
 
 export const useMySpaceStore = create<MySpaceStoreState>()((set, get) => ({
   watchlist: {},
   planItems: {},
-  outreachDrafts: {},
 
   addWatchlistTarget: (t) => {
     const id = makeId();
@@ -291,187 +275,7 @@ export const useMySpaceStore = create<MySpaceStoreState>()((set, get) => ({
     }
   },
 
-  saveOutreachDraft: (d) => {
-    const existing = d.id ? get().outreachDrafts[d.id] : undefined;
-    const id = existing?.id || d.id || makeId();
-    const now = new Date().toISOString();
-    const isSent = d.status === 'sent';
-    const sentAt = isSent ? (d.sentAt || existing?.sentAt || now) : (d.sentAt ?? existing?.sentAt ?? null);
-    const followUpDueAt = isSent
-      ? (d.followUpDueAt || existing?.followUpDueAt || addCalendarDaysIso(sentAt || now, 5))
-      : (d.followUpDueAt ?? existing?.followUpDueAt ?? null);
-    const draft: OutreachDraft = {
-      ...existing,
-      ...d,
-      id,
-      person: d.person || d.slots?.person || existing?.person,
-      company: d.company || d.slots?.company || existing?.company,
-      sentAt,
-      followUpDueAt,
-      createdAt: existing?.createdAt || now,
-      updatedAt: now,
-    };
-
-    set((state) => ({
-      outreachDrafts: { ...state.outreachDrafts, [id]: draft },
-    }));
-
-    const cloud = shouldPersistToCloud();
-    if (cloud.enabled && cloud.userId) {
-      void cloudRepository.saveOutreachDraft(cloud.userId, draft).catch((err) => {
-        set((state) => {
-          const next = { ...state.outreachDrafts };
-          if (existing) next[id] = existing;
-          else delete next[id];
-          return { outreachDrafts: next };
-        });
-        useCloudSyncStore.getState().setError(
-          'save outreach draft',
-          err instanceof Error ? err.message : 'Cloud write failed.',
-          async () => {
-            await cloudRepository.saveOutreachDraft(cloud.userId!, draft);
-            set((state) => ({ outreachDrafts: { ...state.outreachDrafts, [id]: draft } }));
-          }
-        );
-      });
-    }
-
-    return draft;
-  },
-
-  updateOutreachDraft: (id, patch) => {
-    const draft = get().outreachDrafts[id];
-    if (!draft) return undefined;
-    const now = new Date().toISOString();
-    const updated: OutreachDraft = {
-      ...draft,
-      ...patch,
-      id,
-      updatedAt: now,
-    };
-    set((state) => ({
-      outreachDrafts: { ...state.outreachDrafts, [id]: updated },
-    }));
-    const cloud = shouldPersistToCloud();
-    if (cloud.enabled && cloud.userId) {
-      void cloudRepository.saveOutreachDraft(cloud.userId, updated).catch((err) => {
-        set((state) => ({
-          outreachDrafts: { ...state.outreachDrafts, [id]: draft },
-        }));
-        useCloudSyncStore.getState().setError(
-          'update outreach draft',
-          err instanceof Error ? err.message : 'Cloud update failed.',
-          async () => {
-            get().updateOutreachDraft(id, patch);
-          }
-        );
-      });
-    }
-    return updated;
-  },
-
-  markOutreachSent: (id) => {
-    const draft = get().outreachDrafts[id];
-    if (!draft) return undefined;
-    const now = new Date().toISOString();
-    const sentAt = draft.sentAt || now;
-    const followUpDueAt = draft.followUpDueAt || addCalendarDaysIso(sentAt, 5);
-    return get().updateOutreachDraft(id, {
-      status: 'sent',
-      sentAt,
-      followUpDueAt,
-    });
-  },
-
-  updateOutreachStatus: (id, status) => {
-    const draft = get().outreachDrafts[id];
-    if (!draft) return;
-
-    const now = new Date().toISOString();
-    const sentAt = status === 'sent' ? (draft.sentAt || now) : draft.sentAt;
-    const followUpDueAt =
-      status === 'sent'
-        ? (draft.followUpDueAt || addCalendarDaysIso(sentAt || now, 5))
-        : draft.followUpDueAt;
-    const updated: OutreachDraft = {
-      ...draft,
-      status,
-      sentAt,
-      followUpDueAt,
-      updatedAt: now,
-    };
-
-    set((state) => ({
-      outreachDrafts: { ...state.outreachDrafts, [id]: updated },
-    }));
-
-    const cloud = shouldPersistToCloud();
-    if (cloud.enabled && cloud.userId) {
-      void cloudRepository.saveOutreachDraft(cloud.userId, updated).catch((err) => {
-        set((state) => ({
-          outreachDrafts: { ...state.outreachDrafts, [id]: draft },
-        }));
-        useCloudSyncStore.getState().setError(
-          'update outreach draft',
-          err instanceof Error ? err.message : 'Cloud update failed.',
-          async () => {
-            get().updateOutreachStatus(id, status);
-          }
-        );
-      });
-    }
-  },
-
-  removeOutreachDraft: (id) => {
-    const prev = get().outreachDrafts[id];
-    set((state) => {
-      const next = { ...state.outreachDrafts };
-      delete next[id];
-      return { outreachDrafts: next };
-    });
-
-    const cloud = shouldPersistToCloud();
-    if (cloud.enabled && cloud.userId) {
-      void cloudRepository.deleteOutreachDraft(cloud.userId, id).catch((err) => {
-        if (prev) {
-          set((state) => ({ outreachDrafts: { ...state.outreachDrafts, [id]: prev } }));
-        }
-        useCloudSyncStore.getState().setError(
-          'remove outreach draft',
-          err instanceof Error ? err.message : 'Cloud delete failed.',
-          async () => {
-            get().removeOutreachDraft(id);
-          }
-        );
-      });
-    }
-  },
-
-  restoreOutreachDraft: (draft) => {
-    set((state) => ({
-      outreachDrafts: { ...state.outreachDrafts, [draft.id]: draft },
-    }));
-
-    const cloud = shouldPersistToCloud();
-    if (cloud.enabled && cloud.userId) {
-      void cloudRepository.saveOutreachDraft(cloud.userId, draft).catch((err) => {
-        set((state) => {
-          const next = { ...state.outreachDrafts };
-          delete next[draft.id];
-          return { outreachDrafts: next };
-        });
-        useCloudSyncStore.getState().setError(
-          'restore outreach draft',
-          err instanceof Error ? err.message : 'Cloud write failed.',
-          async () => {
-            get().restoreOutreachDraft(draft);
-          }
-        );
-      });
-    }
-  },
-
   resetAll: () => {
-    set({ watchlist: {}, planItems: {}, outreachDrafts: {} });
+    set({ watchlist: {}, planItems: {} });
   },
 }));

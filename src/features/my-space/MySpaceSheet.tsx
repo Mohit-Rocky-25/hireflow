@@ -8,7 +8,6 @@ import { OverviewSection } from './OverviewSection';
 import { ScansSection } from './ScansSection';
 import { TargetsSection } from './TargetsSection';
 import { PlanSection } from './PlanSection';
-import { OutreachSection } from './OutreachSection';
 import { ResumesSection } from './ResumesSection';
 import { ProfileSection } from './ProfileSection';
 import {
@@ -27,7 +26,6 @@ export type MySpaceSection =
   | 'scans'
   | 'targets'
   | 'plan'
-  | 'outreach'
   | 'resumes'
   | 'profile';
 
@@ -40,7 +38,6 @@ export const MySpaceSheet: React.FC = () => {
   const entries = useAuditStore((s) => s.entries);
   const watchlist = useMySpaceStore((s) => s.watchlist);
   const planItems = useMySpaceStore((s) => s.planItems);
-  const outreachDrafts = useMySpaceStore((s) => s.outreachDrafts);
   const workspaces = useResumeStore((s) => s.workspaces);
 
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -49,7 +46,7 @@ export const MySpaceSheet: React.FC = () => {
 
   const isOpen = Boolean(myParam);
   const activeSection: MySpaceSection = (
-    myParam && ['overview', 'scans', 'targets', 'plan', 'outreach', 'resumes', 'profile'].includes(myParam)
+    myParam && ['overview', 'scans', 'targets', 'plan', 'resumes', 'profile'].includes(myParam)
       ? myParam
       : 'overview'
   ) as MySpaceSection;
@@ -113,7 +110,6 @@ export const MySpaceSheet: React.FC = () => {
   const scansCount = Object.keys(entries).length;
   const targetsCount = Object.values(watchlist).filter((t) => !t.archivedAt).length;
   const planCount = Object.keys(planItems).length;
-  const outreachCount = Object.keys(outreachDrafts).length;
   const resumesCount = Object.values(workspaces).filter((w) => !w.archivedAt).length;
 
   const navItems: Array<{
@@ -126,7 +122,6 @@ export const MySpaceSheet: React.FC = () => {
     { id: 'scans', label: 'Scans', icon: FileSearch, count: scansCount },
     { id: 'targets', label: 'Targets', icon: Target, count: targetsCount },
     { id: 'plan', label: 'Plan', icon: ListTodo, count: planCount },
-    { id: 'outreach', label: 'Outreach', icon: Send, count: outreachCount },
     { id: 'resumes', label: 'Resumes', icon: Layers, count: resumesCount },
     { id: 'profile', label: 'Profile', icon: User },
   ];
@@ -270,7 +265,6 @@ export const MySpaceSheet: React.FC = () => {
 
           {activeSection === 'plan' && <PlanSection />}
 
-          {activeSection === 'outreach' && <OutreachSection />}
 
           {activeSection === 'resumes' && <ResumesSection />}
 

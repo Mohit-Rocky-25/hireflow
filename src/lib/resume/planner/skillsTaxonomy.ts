@@ -4,7 +4,9 @@
 // Contains 500+ skills across software, cloud, security, data & AI
 // ============================================================
 
-import { SkillCategory } from '../types';
+export type SkillCategory =
+  | 'frontend' | 'backend' | 'devops_cloud' | 'database' | 'security' | 'data_ai'
+  | 'mobile' | 'languages' | 'methodology' | 'management' | 'soft_skill' | 'domain_specific';
 
 export interface CanonicalSkill {
   id: string;

@@ -12,14 +12,6 @@ export const SpruceResumeCheckerPage = React.lazy(() =>
   import('./pages/ResumeChecker/ResumeCheckerPage').then((m) => ({ default: m.SpruceResumeCheckerPage }))
 );
 
-export const SpruceTailorPage = React.lazy(() =>
-  import('./pages/Tailor/TailorPage').then((m) => ({ default: m.SpruceTailorPage }))
-);
-
-export const SpruceReachOutPage = React.lazy(() =>
-  import('./pages/ReachOut/ReachOutPage').then((m) => ({ default: m.SpruceReachOutPage }))
-);
-
 export const SpruceBuildBriefsPage = React.lazy(() =>
   import('./pages/BuildBriefs/BuildBriefsPage').then((m) => ({ default: m.SpruceBuildBriefsPage }))
 );

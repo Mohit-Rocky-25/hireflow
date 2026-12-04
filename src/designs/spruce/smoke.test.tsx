@@ -6,8 +6,6 @@ import { ProfileProvider } from '../../features/suite/profile/ProfileContext';
 import { LandingPage } from './pages/LandingPage';
 import { ToolsHubPage } from './pages/ToolsHubPage';
 import { SpruceResumeCheckerPage } from './pages/ResumeChecker/ResumeCheckerPage';
-import { SpruceTailorPage } from './pages/Tailor/TailorPage';
-import { SpruceReachOutPage } from './pages/ReachOut/ReachOutPage';
 import { SpruceBuildBriefsPage } from './pages/BuildBriefs/BuildBriefsPage';
 import { SpruceCredentialEnginePage } from './pages/Credentials/CredentialEnginePage';
 import { SpruceCareerPathHubPage } from './pages/CareerPath/CareerPathHubPage';
@@ -19,8 +17,6 @@ describe('Spruce Stage 9: Accessibility & Smoke Test Matrix', () => {
     { name: 'LandingPage', Component: LandingPage },
     { name: 'ToolsHubPage', Component: ToolsHubPage },
     { name: 'ResumeCheckerPage', Component: SpruceResumeCheckerPage },
-    { name: 'TailorPage', Component: SpruceTailorPage },
-    { name: 'ReachOutPage', Component: SpruceReachOutPage },
     { name: 'BuildBriefsPage', Component: SpruceBuildBriefsPage },
     { name: 'CredentialEnginePage', Component: SpruceCredentialEnginePage },
     { name: 'CareerPathHubPage', Component: SpruceCareerPathHubPage },

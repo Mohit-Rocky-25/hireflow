@@ -44,13 +44,10 @@ export async function importDataset(ds: DemoDataset, _unusedSyncFlag = false): P
   for (const t of ds.targets) targetsMap[t.id] = t;
   const planItemsMap: Record<string, typeof ds.planItems[0]> = {};
   for (const p of ds.planItems) planItemsMap[p.id] = p;
-  const draftsMap: Record<string, typeof ds.drafts[0]> = {};
-  for (const d of ds.drafts) draftsMap[d.id] = d;
 
   useMySpaceStore.setState({
     watchlist: targetsMap,
     planItems: planItemsMap,
-    outreachDrafts: draftsMap,
   });
 
   useProfileStore.setState({

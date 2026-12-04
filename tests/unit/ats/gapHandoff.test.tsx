@@ -29,12 +29,11 @@ describe('Interactive 1-Click Gap Handoff (P3)', () => {
       </MemoryRouter>
     );
 
-    // Verify Tailor Studio launch action and Project Briefs link are rendered in HTML
-    expect(html).toContain('Add to Tailor Draft');
-    expect(html).toContain('<button');
+    // Tailor was removed: gaps link to a proof-project brief, weak bullets point to the in-report rewrites.
+    expect(html).not.toMatch(/\/tools\/tailor|Tailor/);
     expect(html).toContain('Build Proof Project');
     expect(html).toContain('/tools/build-briefs?query=Kubernetes');
-    expect(html).toContain('Rewrite in Tailor Studio');
+    expect(html).toContain('Bullet Rewrites');
   });
 
   it('renders 1-click gap handoff links in SkillsTab for missing skills', () => {
@@ -58,8 +57,7 @@ describe('Interactive 1-Click Gap Handoff (P3)', () => {
     );
 
     expect(html).toContain('No text evidence found in resume');
-    expect(html).toContain('Tailor Bullet');
-    expect(html).toContain('/tools/tailor?skill=Docker');
+    expect(html).not.toMatch(/\/tools\/tailor|Tailor/);
     expect(html).toContain('Project Brief');
     expect(html).toContain('/tools/build-briefs?query=Docker');
     expect(html).toContain('Certify');

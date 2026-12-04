@@ -89,7 +89,7 @@ export function ProfileResumeChip({
       <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 my-4">
         <EmptyState
           title="No Resume Added Yet"
-          message="Add your engineering resume once to use it across ATS Roaster, JD Compare, Tailor, and Career Trajectory."
+          message="Add your engineering resume once to use it across ATS Roaster, JD Compare, and Career Trajectory."
           actionLabel="Add Your Resume"
           onAction={() => setDrawerOpen(true)}
         />

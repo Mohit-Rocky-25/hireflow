@@ -61,7 +61,6 @@ export function YourDataPage() {
   const savedJds = useSavedJdStore((s) => s.jds);
   const watchlist = useMySpaceStore((s) => s.watchlist);
   const planItems = useMySpaceStore((s) => s.planItems);
-  const outreachDrafts = useMySpaceStore((s) => s.outreachDrafts);
   const feedbackItems = useFeedbackStore((s) => s.items);
   const profile = useProfileStore((s) => s.profile);
 
@@ -110,7 +109,6 @@ export function YourDataPage() {
       savedJds,
       watchlist: Object.values(watchlist),
       planItems: Object.values(planItems),
-      outreachDrafts: Object.values(outreachDrafts),
       feedbackItems,
       documents,
     };

@@ -4,7 +4,6 @@ import { ArrowUpRight, Search, Trash2, Compass } from 'lucide-react';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
-import { useTailorLaunchStore } from '@/lib/tailor/launchContext';
 
 export const SavedJdsSection: React.FC = () => {
   const navigate = useNavigate();
@@ -31,35 +30,6 @@ export const SavedJdsSection: React.FC = () => {
     return list;
   }, [savedJds, query, sortBy]);
 
-  const handleLaunchTailorForJd = (jd: (typeof savedJds)[number]) => {
-    const primaryWs =
-      Object.values(useResumeStore.getState().workspaces).find((w) => !w.archivedAt && w.isPrimary) ??
-      Object.values(useResumeStore.getState().workspaces).find((w) => !w.archivedAt);
-    const headVer = primaryWs?.headVersionId
-      ? useResumeStore.getState().versions[primaryWs.headVersionId]
-      : undefined;
-    const launch = useTailorLaunchStore.getState().registerLaunchContext({
-      sourceEntryPoint: 'my_space',
-      mode: 'full_tailor',
-      workspaceId: primaryWs?.id ?? null,
-      versionId: headVer?.id ?? null,
-      snapshotHash: headVer?.snapshotHash ?? null,
-      resumeLabel: primaryWs?.name,
-      auditId: null,
-      talentLensAssessmentId: null,
-      jdIds: [jd.id],
-      jdSnapshotHash: jd.textHash,
-      jdTitle: jd.title,
-      jdCompany: jd.company ?? undefined,
-      dualJdComparisonId: null,
-      targetKey: null,
-      selectedSection: null,
-      selectedBullet: null,
-      focusSkill: null,
-    });
-    navigate(`/tools/tailor?ctx=${launch.launchId}`);
-  };
-
   return (
     <div className="max-w-[960px] space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -69,7 +39,7 @@ export const SavedJdsSection: React.FC = () => {
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-[#f1f1e8]">Saved JDs</h1>
           <p className="text-sm text-[#9b9b8c] mt-1">
-            Job descriptions saved for Tailor My Resume, ATS compatibility, and head-to-head comparison.
+            Job descriptions saved for ATS scans and head-to-head comparison.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -141,13 +111,6 @@ export const SavedJdsSection: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleLaunchTailorForJd(jd)}
-                  className="px-3.5 py-1.5 rounded-full bg-[#faff69]/10 border border-[#faff69]/30 text-xs font-semibold text-[#faff69] hover:bg-[#faff69] hover:text-[#0a0a08] transition-colors cursor-pointer"
-                >
-                  Tailor
-                </button>
                 <Link
                   to="/tools/resume-checker"
                   className="px-3.5 py-1.5 rounded-full border border-[#24241c] text-xs font-semibold text-[#f1f1e8] hover:border-[#faff69]/40"

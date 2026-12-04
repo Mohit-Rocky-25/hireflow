@@ -4,7 +4,6 @@ import type {
   GapOverlay,
   IsoDate,
   JournalEvent,
-  OutreachDraft,
   PlanItem,
   ToolKind,
   Uuid,
@@ -266,10 +265,7 @@ export function buildSummarySentence(
 export interface WorkspaceAssetSummary {
   resumeWorkspacesCount: number;
   resumeVersionsCount: number;
-  tailoringDraftsCount: number;
-  exportArtifactsCount: number;
   projectsAndPlanCount: number;
-  ownedProjectsCount: number;
   activePlanCount: number;
   buildBriefsTrackedCount: number;
   savedOpportunitiesCount: number;
@@ -277,12 +273,11 @@ export interface WorkspaceAssetSummary {
   savedJdsCount: number;
   savedRolesCount: number;
   auditsCount: number;
-  outreachDraftsCount: number;
 }
 
 export interface ContinueWorkItem {
   id: string;
-  kind: 'tailor_draft' | 'build_brief' | 'plan_item' | 'unscanned_target' | 'outreach_followup';
+  kind: 'build_brief' | 'plan_item' | 'unscanned_target';
   title: string;
   subtitle: string;
   actionLabel: string;
@@ -304,28 +299,15 @@ export interface ActivityFeedItem {
 export function buildWorkspaceAssetSummary(input: {
   workspaces: Record<string, { archivedAt: string | null }>;
   versions: Record<string, unknown>;
-  tailorSessions: Record<string, { ownedProjects?: unknown[] }>;
-  exportHistory: Record<string, unknown[]>;
   planItems: Record<string, { status: string }>;
   briefProgress: Record<string, { status: string }>;
   watchlist: Record<string, { archivedAt: string | null }>;
   savedJdsCount: number;
   savedRolesCount: number;
   auditsCount: number;
-  outreachDraftsCount: number;
 }): WorkspaceAssetSummary {
   const resumeWorkspacesCount = Object.values(input.workspaces).filter((w) => !w.archivedAt).length;
   const resumeVersionsCount = Object.keys(input.versions).length;
-  const sessions = Object.values(input.tailorSessions);
-  const tailoringDraftsCount = sessions.length;
-  const exportArtifactsCount = Object.values(input.exportHistory).reduce(
-    (sum, list) => sum + (list?.length ?? 0),
-    0
-  );
-  const ownedProjectsCount = sessions.reduce(
-    (sum, s) => sum + (s.ownedProjects?.length ?? 0),
-    0
-  );
   const planList = Object.values(input.planItems);
   const activePlanCount = planList.filter((p) => p.status !== 'done').length;
   const buildBriefsTrackedCount = Object.values(input.briefProgress).filter(
@@ -336,10 +318,7 @@ export function buildWorkspaceAssetSummary(input: {
   return {
     resumeWorkspacesCount,
     resumeVersionsCount,
-    tailoringDraftsCount,
-    exportArtifactsCount,
-    projectsAndPlanCount: ownedProjectsCount + planList.length + buildBriefsTrackedCount,
-    ownedProjectsCount,
+    projectsAndPlanCount: planList.length + buildBriefsTrackedCount,
     activePlanCount,
     buildBriefsTrackedCount,
     savedOpportunitiesCount: watchlistTargetsCount + input.savedJdsCount + input.savedRolesCount,
@@ -347,86 +326,17 @@ export function buildWorkspaceAssetSummary(input: {
     savedJdsCount: input.savedJdsCount,
     savedRolesCount: input.savedRolesCount,
     auditsCount: input.auditsCount,
-    outreachDraftsCount: input.outreachDraftsCount,
   };
 }
 
-export function buildFollowUpReminderItems(
-  outreachDrafts: OutreachDraft[],
-  nowIso: string = new Date().toISOString()
-): ContinueWorkItem[] {
-  const draftsWithChildFollowUp = new Set(
-    outreachDrafts.map((d) => d.parentDraftId).filter((pid): pid is string => Boolean(pid))
-  );
-  const nowDay = nowIso.slice(0, 10);
-  const items: ContinueWorkItem[] = [];
-
-  for (const draft of outreachDrafts) {
-    if (draft.status !== 'sent') continue;
-    if (!draft.followUpDueAt) continue;
-    if (draftsWithChildFollowUp.has(draft.id)) continue;
-
-    const dueDay = draft.followUpDueAt.slice(0, 10);
-    if (dueDay > nowDay) continue;
-
-    const person = draft.person || draft.slots?.person || 'Contact';
-    const company = draft.company || draft.slots?.company || '';
-    const isOverdue = dueDay < nowDay;
-
-    items.push({
-      id: `continue_followup_${draft.id}`,
-      kind: 'outreach_followup',
-      title: company ? `Follow up with ${person} (${company})` : `Follow up with ${person}`,
-      subtitle: `Outreach due ${dueDay} · Follow-Up`,
-      actionLabel: 'Draft Follow-Up',
-      to: `/my-space/outreach?highlight=${encodeURIComponent(draft.id)}`,
-      updatedAt: draft.followUpDueAt,
-      statusLabel: isOverdue ? 'overdue' : 'due today',
-    });
-  }
-
-  return items;
-}
-
 export function buildContinueWorkItems(input: {
-  tailorSessions: Array<{
-    sessionId: string;
-    title: string;
-    mode: string;
-    draftStatus: string;
-    jdTitle?: string;
-    jdCompany?: string;
-    updatedAt: string;
-  }>;
   planItems: PlanItem[];
   briefProgress: Record<string, { status: string; updatedAt: string }>;
   briefTitlesById?: Record<string, string>;
   targets: WatchlistTarget[];
   audits: AuditEntry[];
-  outreachDrafts?: OutreachDraft[];
-  nowIso?: string;
 }): ContinueWorkItem[] {
   const items: ContinueWorkItem[] = [];
-
-  if (input.outreachDrafts?.length) {
-    items.push(...buildFollowUpReminderItems(input.outreachDrafts, input.nowIso));
-  }
-
-  for (const s of input.tailorSessions) {
-    if (s.draftStatus === 'exported' || s.draftStatus === 'archived') continue;
-    items.push({
-      id: `continue_tailor_${s.sessionId}`,
-      kind: 'tailor_draft',
-      title: s.title,
-      subtitle: [s.jdCompany || s.jdTitle || `${s.mode.toUpperCase()} mode`, 'Tailor draft']
-        .filter(Boolean)
-        .join(' · '),
-      actionLabel: 'Resume Draft',
-      to: `/tools/tailor?draft=${encodeURIComponent(s.sessionId)}`,
-      updatedAt: s.updatedAt,
-      statusLabel: s.draftStatus.replace(/_/g, ' '),
-    });
-  }
 
   for (const [briefId, prog] of Object.entries(input.briefProgress)) {
     if (prog.status !== 'building') continue;
@@ -479,16 +389,6 @@ export function buildContinueWorkItems(input: {
 export function buildUnifiedActivityFeed(input: {
   audits: AuditEntry[];
   events: JournalEvent[];
-  tailorSessions: Array<{
-    sessionId: string;
-    title: string;
-    createdAt: string;
-    updatedAt: string;
-  }>;
-  exportHistory: Record<
-    string,
-    Array<{ artifactId?: string; id?: string; format: string; fileName: string; createdAt: string }>
-  >;
   workspaces: Array<{ id: string; name: string; createdAt: string; updatedAt: string }>;
   planItems: PlanItem[];
   savedJds: Array<{
@@ -511,31 +411,6 @@ export function buildUnifiedActivityFeed(input: {
       timestamp: a.createdAt,
       auditId: a.id,
     });
-  }
-
-  for (const s of input.tailorSessions) {
-    const isEdited = s.updatedAt !== s.createdAt;
-    feed.push({
-      id: `act_tailor_${s.sessionId}`,
-      actionType: isEdited ? 'Edited' : 'Created',
-      title: s.title,
-      detail: 'Tailor My Resume draft',
-      timestamp: s.updatedAt || s.createdAt,
-      to: `/tools/tailor?draft=${encodeURIComponent(s.sessionId)}`,
-    });
-  }
-
-  for (const [sid, exportsList] of Object.entries(input.exportHistory)) {
-    for (const ex of exportsList || []) {
-      feed.push({
-        id: `act_export_${ex.artifactId || ex.id || ex.fileName}`,
-        actionType: 'Exported',
-        title: ex.fileName,
-        detail: `${ex.format.toUpperCase()} export`,
-        timestamp: ex.createdAt,
-        to: `/tools/tailor?draft=${encodeURIComponent(sid)}`,
-      });
-    }
   }
 
   for (const ws of input.workspaces) {

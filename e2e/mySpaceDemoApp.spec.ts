@@ -49,8 +49,7 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     await page.getByRole('button', { name: /Skill & Build Plan/i }).click();
     await expect(page.getByRole('heading', { name: 'Plan', exact: true })).toBeVisible();
 
-    await page.getByRole('button', { name: /Outreach Vault/i }).click();
-    await expect(page.getByRole('heading', { name: 'Outreach', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Outreach Vault/i })).toHaveCount(0);
 
     await page.getByRole('button', { name: /Saved JDs/i }).click();
     await expect(page.getByRole('heading', { name: 'Saved JDs', exact: true })).toBeVisible();
@@ -68,8 +67,11 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     await page.goto('/tools/jd-compare');
     await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 15_000 });
 
-    await page.goto('/tools/tailor');
-    await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 15_000 });
+    // Tailor and Reach Out were removed: their old routes fall through to the not-found page.
+    for (const removed of ['/tools/tailor', '/tools/reach-out']) {
+      await page.goto(removed);
+      await expect(page.getByText(/Page not found/i).first()).toBeVisible({ timeout: 15_000 });
+    }
 
     // 6. Return to My Space & refresh -> verify demo session restores & mobile drawer works
     await page.goto('/my-space');

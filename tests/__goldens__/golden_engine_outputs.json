@@ -51805,36 +51805,6 @@
       }
     ]
   },
-  "tailor_truth_valid": {
-    "passed": false,
-    "violations": [
-      {
-        "id": "invented_metric_0",
-        "type": "invented_metric",
-        "severity": "fatal",
-        "message": "Invented metric or number \"1000 users\" is not supported by resume facts or user context.",
-        "offendingSpan": "1000 users"
-      }
-    ],
-    "finalBullet": "Built a Chat App in Java.",
-    "usedOriginalFallback": true,
-    "qualityFloorPreserved": true
-  },
-  "tailor_truth_unclaimed_skill": {
-    "passed": false,
-    "violations": [
-      {
-        "id": "invented_tool_0",
-        "type": "invented_tool",
-        "severity": "fatal",
-        "message": "Unsupported skill or tool \"Kubernetes\" was introduced without candidate proof.",
-        "offendingSpan": "Kubernetes"
-      }
-    ],
-    "finalBullet": "Built a Chat App in Java.",
-    "usedOriginalFallback": true,
-    "qualityFloorPreserved": true
-  },
   "compare_jds": {
     "roleA": {
       "fitScore": 0,

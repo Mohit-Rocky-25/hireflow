@@ -3,7 +3,6 @@ import { useSalaryToolStore } from '../../src/store/tools/salaryStore';
 import { useInterviewToolStore } from '../../src/store/tools/interviewStore';
 import { useJobTrackerToolStore } from '../../src/store/tools/jobTrackerStore';
 import { useCoverLetterToolStore } from '../../src/store/tools/coverLetterStore';
-import { useOutreachToolStore } from '../../src/store/tools/outreachStore';
 
 describe('HireFlow v3 Candidate Tool Stores', () => {
   beforeEach(() => {
@@ -11,7 +10,6 @@ describe('HireFlow v3 Candidate Tool Stores', () => {
     useInterviewToolStore.getState().resetInterviewTool();
     useJobTrackerToolStore.getState().resetJobTrackerTool();
     useCoverLetterToolStore.getState().resetCoverLetterTool();
-    useOutreachToolStore.getState().resetOutreachTool();
   });
 
   describe('SalaryToolStore', () => {
@@ -124,20 +122,4 @@ describe('HireFlow v3 Candidate Tool Stores', () => {
     });
   });
 
-  describe('OutreachToolStore', () => {
-    it('saves generated reachout messages', () => {
-      useOutreachToolStore.getState().saveMessage({
-        recipientType: 'ALUMNI',
-        platform: 'LINKEDIN',
-        recipientName: 'Rahul Sharma',
-        targetCompany: 'Microsoft',
-        content: 'Hi Rahul, loved your article on distributed systems...',
-      });
-
-      const msgs = useOutreachToolStore.getState().savedMessages;
-      expect(msgs).toHaveLength(1);
-      expect(msgs[0].recipientType).toBe('ALUMNI');
-      expect(msgs[0].platform).toBe('LINKEDIN');
-    });
-  });
 });

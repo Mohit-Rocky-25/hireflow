@@ -16,7 +16,7 @@ import {
 import { AppendOnlyFactLedger } from '../ledger';
 import { evaluateResumeTruthGate, GateIssue, GateResult } from '../gate';
 import { evaluateSectionSequence } from './sequence';
-import { extractSkillsFromText } from '../../tailor/knowledge/skillsTaxonomy';
+import { extractSkillsFromText } from './skillsTaxonomy';
 
 export interface WorkspaceReadouts {
   jdCoveragePercent: number;

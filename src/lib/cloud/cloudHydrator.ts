@@ -31,13 +31,9 @@ import { useJobTrackerToolStore } from '@/store/tools/jobTrackerStore';
 import { usePortfolioToolStore } from '@/store/tools/portfolioStore';
 import { usePathwaysProfileStore } from '@/pathways/profile/profileStore';
 import { useStore } from '@/store/useStore';
-import { useTailorStore } from '@/lib/tailor/store/tailorStore';
-import { useTailorLaunchStore } from '@/lib/tailor/launchContext';
-import { useTailorWorkspaceStore } from '@/features/tailor/store/useTailorWorkspaceStore';
 import { SuiteStorage } from '@/features/suite/profile/storage';
 import { CredentialsStorage } from '@/features/suite/credentials/storage';
 import { useCoverLetterToolStore } from '@/store/tools/coverLetterStore';
-import { useOutreachToolStore } from '@/store/tools/outreachStore';
 import { useSalaryToolStore } from '@/store/tools/salaryStore';
 
 export interface CloudIdentityMeta {
@@ -164,13 +160,9 @@ export function resetAllUserMemoryStores(): void {
   usePortfolioToolStore.getState().resetPortfolioTool();
   usePathwaysProfileStore.getState().resetProfile();
   useStore.getState().clearAllUserData();
-  useTailorStore.getState().wipeAllData();
-  useTailorLaunchStore.getState().clearAll();
-  useTailorWorkspaceStore.getState().resetAll();
   SuiteStorage.clearAll();
   CredentialsStorage.clearAll();
   useCoverLetterToolStore.getState().resetCoverLetterTool();
-  useOutreachToolStore.getState().resetOutreachTool();
   useSalaryToolStore.getState().resetSalaryTool();
 }
 
@@ -231,7 +223,6 @@ export function applyHydratedDataset(
   useMySpaceStore.setState({
     watchlist: data.watchlist,
     planItems: data.planItems,
-    outreachDrafts: data.outreachDrafts,
   });
 
   useSavedJdStore.setState({
@@ -270,13 +261,6 @@ export function applyHydratedDataset(
     email: mergedProfile.email || '',
     targetRole: mergedProfile.targetRoles[0] || 'Software Engineer',
   });
-
-  if (data.tailoringSessions && Object.keys(data.tailoringSessions).length > 0) {
-    useTailorWorkspaceStore.getState().hydrateFromCloudSessions(
-      data.tailoringSessions,
-      data.exportArtifacts ?? {}
-    );
-  }
 }
 
 /**

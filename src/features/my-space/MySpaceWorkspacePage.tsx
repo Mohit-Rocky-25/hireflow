@@ -42,14 +42,11 @@ import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useSavedJdStore } from '@/store/savedJdStore';
-import { useTailorWorkspaceStore } from '@/features/tailor/store/useTailorWorkspaceStore';
-import { useTailorLaunchStore } from '@/lib/tailor/launchContext';
 import { loadDemoIntoStores } from '@/features/demo/demoImporter';
 import { OverviewSection } from './OverviewSection';
 import { ScansSection } from './ScansSection';
 import { TargetsSection } from './TargetsSection';
 import { PlanSection } from './PlanSection';
-import { OutreachSection } from './OutreachSection';
 import { ResumesSection } from './ResumesSection';
 import { ProfileSection } from './ProfileSection';
 import { WorkspaceStatusPill } from './components/WorkspaceStatusPill';
@@ -66,7 +63,6 @@ export type WorkspaceSectionId =
   | 'targets'
   | 'jds'
   | 'plan'
-  | 'outreach'
   | 'profile'
   | 'data';
 
@@ -87,12 +83,10 @@ interface ToolEntry {
 
 const HIREFLOW_TOOLS: ToolEntry[] = [
   { label: 'ATS Resume Roaster', to: '/tools/resume-checker', description: '7D audit & gap scoring', icon: FileSearch },
-  { label: 'Tailor My Resume', to: '/tools/tailor', description: 'Rewrite bullets & export', icon: FileEdit },
   { label: 'TalentLens', to: '/demo', description: 'Company & role benchmarks', icon: Compass },
   { label: 'Dual-JD Compare', to: '/tools/jd-compare', description: 'Head-to-head JD analysis', icon: GitCompare },
   { label: 'Build Briefs', to: '/tools/build-briefs', description: 'Verification projects', icon: Hammer },
   { label: 'Opportunities', to: '/tools/credential-engine', description: 'Credentials & fellowships', icon: Award },
-  { label: 'Reach Out', to: '/tools/reach-out', description: 'Outreach message studio', icon: MessageSquare },
   { label: 'Career Trajectory', to: '/tools/career-path', description: 'Level ladders & roadmaps', icon: MapIcon },
   { label: 'Tools Hub', to: '/tools', description: 'All HireFlow tools', icon: LayoutGrid },
 ];
@@ -107,12 +101,9 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const entries = useAuditStore((s) => s.entries);
   const watchlist = useMySpaceStore((s) => s.watchlist);
   const planItems = useMySpaceStore((s) => s.planItems);
-  const outreachDrafts = useMySpaceStore((s) => s.outreachDrafts);
   const workspaces = useResumeStore((s) => s.workspaces);
   const versions = useResumeStore((s) => s.versions);
   const savedJds = useSavedJdStore((s) => s.jds);
-  const tailorSessions = useTailorWorkspaceStore((s) => s.sessions);
-  const exportHistory = useTailorWorkspaceStore((s) => s.exportHistory);
 
   const [navSearch, setNavSearch] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -126,7 +117,6 @@ export const MySpaceWorkspacePage: React.FC = () => {
     'targets',
     'jds',
     'plan',
-    'outreach',
     'profile',
     'data',
   ];
@@ -146,7 +136,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
         label: 'Resume Matrix',
         group: 'Resumes & Targets',
         icon: Layers,
-        count: Object.values(workspaces).filter((w) => !w.archivedAt).length + Object.keys(tailorSessions).length,
+        count: Object.values(workspaces).filter((w) => !w.archivedAt).length,
       },
       {
         id: 'targets',
@@ -156,12 +146,11 @@ export const MySpaceWorkspacePage: React.FC = () => {
         count: Object.values(watchlist).filter((t) => !t.archivedAt).length,
       },
       { id: 'jds', label: 'Saved JDs', group: 'Resumes & Targets', icon: Bookmark, count: savedJds.length },
-      { id: 'plan', label: 'Skill & Build Plan', group: 'Action & Outreach', icon: ListTodo, count: Object.keys(planItems).length },
-      { id: 'outreach', label: 'Outreach Vault', group: 'Action & Outreach', icon: Send, count: Object.keys(outreachDrafts).length },
+      { id: 'plan', label: 'Skill & Build Plan', group: 'Action Plan', icon: ListTodo, count: Object.keys(planItems).length },
       { id: 'profile', label: 'Profile & Identity', group: 'Account & Data', icon: User },
       { id: 'data', label: 'Data & Session', group: 'Account & Data', icon: Database },
     ],
-    [entries, workspaces, tailorSessions, watchlist, savedJds.length, planItems, outreachDrafts]
+    [entries, workspaces, watchlist, savedJds.length, planItems]
   );
 
   const filteredNav = useMemo(() => {
@@ -187,11 +176,6 @@ export const MySpaceWorkspacePage: React.FC = () => {
   }, [filteredNav]);
 
   const activeMeta = navEntries.find((n) => n.id === activeSection) || navEntries[0];
-
-  const exportArtifactsCount = useMemo(
-    () => Object.values(exportHistory).reduce((sum, list) => sum + (list?.length ?? 0), 0),
-    [exportHistory]
-  );
 
   const handleSelectSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -224,39 +208,10 @@ export const MySpaceWorkspacePage: React.FC = () => {
     toast('info', 'Signed out. Protected workspace cleared.');
   };
 
-  const handleLaunchTailorFromWorkspace = () => {
-    const activeWorkspaces = Object.values(workspaces).filter((w) => !w.archivedAt);
-    const primaryWs = activeWorkspaces.find((w) => w.isPrimary) ?? activeWorkspaces[0];
-    const headVer = primaryWs?.headVersionId ? versions[primaryWs.headVersionId] : undefined;
-    if (primaryWs) {
-      const launch = useTailorLaunchStore.getState().registerLaunchContext({
-        sourceEntryPoint: 'my_space',
-        mode: 'full_tailor',
-        workspaceId: primaryWs.id,
-        versionId: headVer?.id ?? null,
-        snapshotHash: headVer?.snapshotHash ?? null,
-        resumeLabel: primaryWs.name,
-        auditId: null,
-        talentLensAssessmentId: null,
-        jdIds: [],
-        jdSnapshotHash: null,
-        dualJdComparisonId: null,
-        targetKey: null,
-        selectedSection: null,
-        selectedBullet: null,
-        focusSkill: null,
-      });
-      navigate(`/tools/tailor?ctx=${launch.launchId}`);
-      return;
-    }
-    navigate('/tools/tailor');
-  };
-
   const hasAnyAssets =
     Object.keys(entries).length > 0 ||
     Object.keys(workspaces).length > 0 ||
-    Object.keys(watchlist).length > 0 ||
-    Object.keys(tailorSessions).length > 0;
+    Object.keys(watchlist).length > 0;
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#10100d] border-r border-[#1b1b15]">
@@ -523,23 +478,6 @@ export const MySpaceWorkspacePage: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {HIREFLOW_TOOLS.slice(0, 8).map((tool) => {
                     const Icon = tool.icon;
-                    if (tool.to === '/tools/tailor') {
-                      return (
-                        <button
-                          key={tool.to}
-                          type="button"
-                          onClick={handleLaunchTailorFromWorkspace}
-                          className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none flex flex-col gap-1.5 cursor-pointer"
-                        >
-                          <div className="flex items-center justify-between w-full">
-                            <Icon className="w-4 h-4 text-[#faff69]" />
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#9b9b8c]" />
-                          </div>
-                          <div className="text-sm font-semibold text-[#f1f1e8]">{tool.label}</div>
-                          <div className="text-xs text-[#9b9b8c]">{tool.description}</div>
-                        </button>
-                      );
-                    }
                     return (
                       <Link
                         key={tool.to}
@@ -575,7 +513,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
             <div className="space-y-5">
               <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] flex flex-wrap items-center justify-between gap-3 text-xs">
                 <span className="text-[#9b9b8c]">
-                  Manage snapshot-locked Resume Matrix versions, saved Tailor drafts, and PDF/DOCX/Markdown exports:
+                  Manage snapshot-locked Resume Matrix versions:
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
@@ -584,15 +522,8 @@ export const MySpaceWorkspacePage: React.FC = () => {
                   >
                     Open ATS Roaster
                   </Link>
-                  <Link
-                    to="/tools/tailor"
-                    className="px-3.5 py-1.5 rounded-full bg-[#faff69]/10 border border-[#faff69]/30 text-[#faff69] hover:bg-[#faff69] hover:text-[#090907] font-semibold transition-colors"
-                  >
-                    Open Tailor Studio
-                  </Link>
                 </div>
               </div>
-              <SavedTailorDraftsPanel />
               <ResumesSection />
             </div>
           )}
@@ -628,31 +559,15 @@ export const MySpaceWorkspacePage: React.FC = () => {
             </div>
           )}
 
-          {activeSection === 'outreach' && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] text-xs text-[#9b9b8c]">
-                <strong className="text-[#f1f1e8]">Outreach Vault:</strong> Drafts saved from{' '}
-                <Link to="/tools/reach-out" className="text-[#faff69] underline">
-                  /tools/reach-out
-                </Link>{' '}
-                appear here automatically with status tracking and copy actions.
-              </div>
-              <OutreachSection />
-            </div>
-          )}
-
           {activeSection === 'profile' && <ProfileSection />}
 
           {activeSection === 'data' && (
             <DataSessionSection
               workspacesCount={Object.keys(workspaces).length}
               versionsCount={Object.keys(versions).length}
-              tailoringDraftsCount={Object.keys(tailorSessions).length}
-              exportArtifactsCount={exportArtifactsCount}
               auditsCount={Object.keys(entries).length}
               savedJdsCount={savedJds.length}
               planItemsCount={Object.keys(planItems).length}
-              outreachDraftsCount={Object.keys(outreachDrafts).length}
             />
           )}
         </main>
@@ -660,132 +575,3 @@ export const MySpaceWorkspacePage: React.FC = () => {
     </div>
   );
 };
-
-function SavedTailorDraftsPanel() {
-  const navigate = useNavigate();
-  const sessionsMap = useTailorWorkspaceStore((s) => s.sessions);
-  const exportHistory = useTailorWorkspaceStore((s) => s.exportHistory);
-  const deleteDraft = useTailorWorkspaceStore((s) => s.deleteDraft);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-
-  const drafts = useMemo(
-    () => Object.values(sessionsMap).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
-    [sessionsMap]
-  );
-
-  const recentExports = useMemo(
-    () =>
-      Object.entries(exportHistory)
-        .flatMap(([sid, items]) => items.map((item) => ({ ...item, sessionId: sid })))
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .slice(0, 6),
-    [exportHistory]
-  );
-
-  if (drafts.length === 0 && recentExports.length === 0) return null;
-
-  return (
-    <div className="space-y-4">
-      {drafts.length > 0 && (
-        <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#faff69]">
-              Saved Tailoring Drafts ({drafts.length})
-            </div>
-            <span className="text-[11px] text-[#9b9b8c]">
-              Working drafts stay separate from immutable Resume Versions until committed
-            </span>
-          </div>
-          <div className="divide-y divide-[#1b1b15]">
-            {drafts.map((d) => (
-              <div key={d.sessionId} className="py-2.5 flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#f1f1e8] truncate">{d.title}</div>
-                  <div className="text-xs text-[#9b9b8c] mt-0.5 flex flex-wrap items-center gap-2">
-                    <span>Mode: {d.mode.toUpperCase()}</span>
-                    <span>&middot;</span>
-                    <span>Status: {d.draftStatus.replace(/_/g, ' ')}</span>
-                    {d.reanalysisScore != null && (
-                      <>
-                        <span>&middot;</span>
-                        <span className="text-[#faff69] font-mono">ATS {d.reanalysisScore}/100</span>
-                      </>
-                    )}
-                    {d.cloudSyncStatus === 'error' && (
-                      <span className="text-rose-300 font-mono">Save error</span>
-                    )}
-                  </div>
-                  {confirmDeleteId === d.sessionId && (
-                    <div role="status" className="text-[11px] text-[#ffb4a2] mt-1">
-                      Click trash again to confirm deleting draft
-                    </div>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/tools/tailor?draft=${d.sessionId}`)}
-                    className="px-3.5 py-1.5 rounded-full bg-[#faff69] text-[#090907] text-xs font-bold hover:bg-[#ebf059] cursor-pointer"
-                  >
-                    Resume Draft
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (confirmDeleteId === d.sessionId) {
-                        void deleteDraft(d.sessionId);
-                        setConfirmDeleteId(null);
-                      } else {
-                        setConfirmDeleteId(d.sessionId);
-                      }
-                    }}
-                    aria-label={
-                      confirmDeleteId === d.sessionId
-                        ? `Confirm delete draft ${d.title}`
-                        : `Delete draft ${d.title}`
-                    }
-                    className={`p-1.5 rounded-full cursor-pointer ${
-                      confirmDeleteId === d.sessionId
-                        ? 'text-[#ff6b4a] font-bold'
-                        : 'text-[#9b9b8c] hover:text-[#ff8a70]'
-                    }`}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {recentExports.length > 0 && (
-        <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] space-y-2.5">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#f1f1e8] flex items-center gap-2">
-            <FileDown className="w-3.5 h-3.5 text-[#faff69]" />
-            <span>Export History ({recentExports.length})</span>
-          </div>
-          <div className="divide-y divide-[#1b1b15]">
-            {recentExports.map((ex) => (
-              <div key={ex.artifactId} className="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="min-w-0">
-                  <span className="font-semibold text-[#f1f1e8] truncate">{ex.fileName}</span>
-                  <span className="text-[#9b9b8c] ml-2 font-mono uppercase">
-                    {ex.format} &middot; {Math.max(1, Math.round(ex.byteSize / 1024))} KB &middot;{' '}
-                    {new Date(ex.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-                <Link
-                  to={`/tools/tailor?draft=${encodeURIComponent(ex.sessionId)}`}
-                  className="text-[#faff69] hover:underline font-semibold shrink-0"
-                >
-                  Open Source Draft
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}

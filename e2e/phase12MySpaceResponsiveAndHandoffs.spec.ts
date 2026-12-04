@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation & Handoffs', () => {
   test.setTimeout(90_000);
 
-  test('verifies 1440px/1280px/768px/390px overflow-free layouts, real data continuation, filters, and Tailor handoff', async ({
+  test('verifies 1440px/1280px/768px/390px overflow-free layouts, real data continuation, filters, and ATS handoff', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -65,11 +65,11 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
     await expect(page.getByText(/Demo Mode active \(session memory only\)/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Delete my cloud data/i })).not.toBeVisible();
 
-    // Verify Tailor handoff from My Space Overview
+    // Verify the ATS handoff from My Space Overview (Tailor was removed)
     await page.goto('/my-space');
-    await page.getByRole('button', { name: /Tailor My Resume/i }).first().click();
-    await page.waitForURL('**/tools/tailor**');
-    await expect(page.getByRole('button', { name: /Export PDF/i })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Tailor My Resume/i })).toHaveCount(0);
+    await page.getByRole('link', { name: /Check ATS/i }).first().click();
+    await page.waitForURL('**/tools/resume-checker**');
 
     expect(pageErrors).toEqual([]);
   });

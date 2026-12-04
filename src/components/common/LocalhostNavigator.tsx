@@ -82,29 +82,12 @@ export function LocalhostNavigator() {
       icon: FileSearch,
     },
     {
-      id: 'tailor',
-      name: 'Resume Tailor Engine',
-      path: '/tools/tailor',
-      category: 'Career Decision Suite',
-      badge: 'Core Tool',
-      description: 'Truth-checked resume bullet tailoring and context-enhanced alignment',
-      icon: FileEdit,
-    },
-    {
       id: 'jd-compare',
       name: 'Compare Job Descriptions',
       path: '/tools/jd-compare',
       category: 'Career Decision Suite',
       description: 'Side-by-side JD skill extraction, compensation, and gap analysis',
       icon: GitCompare,
-    },
-    {
-      id: 'reach-out',
-      name: 'Executive Outreach Generator',
-      path: '/tools/reach-out',
-      category: 'Career Decision Suite',
-      description: 'Targeted recruiter, peer, and hiring manager outreach copy',
-      icon: Mail,
     },
     {
       id: 'build-briefs',
@@ -344,7 +327,7 @@ export function LocalhostNavigator() {
                 <Search className="w-4 h-4 text-silver absolute left-3 top-1/2 -translate-y-1/2 stroke-[1.5px]" />
                 <input
                   type="text"
-                  placeholder="Search routes by name, path, or description... (e.g. credentials, tailor, resume)"
+                  placeholder="Search routes by name, path, or description... (e.g. credentials, resume, compare)"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   autoFocus

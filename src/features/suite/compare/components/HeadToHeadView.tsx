@@ -193,12 +193,12 @@ export function HeadToHeadView({ h2h }: { h2h: HeadToHeadComparison }) {
           </div>
 
           <div className="pt-4 border-t border-border/80 flex items-center justify-between">
-            <span className="text-xs text-text-muted">Need custom tuning?</span>
+            <span className="text-xs text-text-muted">Check your resume against this role</span>
             <Link
-              to="/tools/tailor"
+              to="/tools/resume-checker"
               className="px-3.5 py-1.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs font-bold text-text inline-flex items-center gap-1 transition-colors"
             >
-              Tailor for Role A <ArrowRight className="w-3.5 h-3.5 text-primary" />
+              Scan for Role A <ArrowRight className="w-3.5 h-3.5 text-primary" />
             </Link>
           </div>
         </div>
@@ -345,12 +345,12 @@ export function HeadToHeadView({ h2h }: { h2h: HeadToHeadComparison }) {
           </div>
 
           <div className="pt-4 border-t border-border/80 flex items-center justify-between">
-            <span className="text-xs text-text-muted">Need custom tuning?</span>
+            <span className="text-xs text-text-muted">Check your resume against this role</span>
             <Link
-              to="/tools/tailor"
+              to="/tools/resume-checker"
               className="px-3.5 py-1.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs font-bold text-text inline-flex items-center gap-1 transition-colors"
             >
-              Tailor for Role B <ArrowRight className="w-3.5 h-3.5 text-primary" />
+              Scan for Role B <ArrowRight className="w-3.5 h-3.5 text-primary" />
             </Link>
           </div>
         </div>
@@ -537,10 +537,10 @@ export function HeadToHeadView({ h2h }: { h2h: HeadToHeadComparison }) {
 
         <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
           <Link
-            to="/tools/tailor"
+            to="/tools/resume-checker"
             className="px-4 py-2 rounded-xl bg-primary text-black text-xs font-bold hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5"
           >
-            Launch Resume Tailor <ArrowRight className="w-3.5 h-3.5" />
+            Run ATS Resume Scan <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             to="/tools/build-briefs"

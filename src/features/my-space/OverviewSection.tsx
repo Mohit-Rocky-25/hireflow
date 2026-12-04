@@ -16,8 +16,6 @@ import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { useBriefProgressStore } from '@/store/briefProgressStore';
-import { useTailorWorkspaceStore } from '@/features/tailor/store/useTailorWorkspaceStore';
-import { useTailorLaunchStore } from '@/lib/tailor/launchContext';
 import {
   buildSummarySentence,
   getNextBestAction,
@@ -39,7 +37,6 @@ interface OverviewSectionProps {
   planItems?: Record<string, PlanItem>;
   gapOverlay?: GapOverlay;
   authOverride?: { displayName?: string | null; isDemo?: boolean; status?: string };
-  tailorSessionsOverride?: ReturnType<typeof useTailorWorkspaceStore.getState>['sessions'];
   briefProgressOverride?: ReturnType<typeof useBriefProgressStore.getState>['progress'];
 }
 
@@ -51,7 +48,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   planItems: propPlanItems,
   gapOverlay: propGapOverlay,
   authOverride,
-  tailorSessionsOverride,
   briefProgressOverride,
 }) => {
   const navigate = useNavigate();
@@ -62,17 +58,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const storeGapOverlay = useAuditStore((s) => s.gapStatus);
   const storeWatchlist = useMySpaceStore((s) => s.watchlist);
   const storePlanItems = useMySpaceStore((s) => s.planItems);
-  const outreachDrafts = useMySpaceStore((s) => s.outreachDrafts);
   const workspaces = useResumeStore((s) => s.workspaces);
   const versions = useResumeStore((s) => s.versions);
   const savedJds = useSavedJdStore((s) => s.jds);
   const savedRoles = useSavedRoleStore((s) => s.roles);
   const storeBriefProgress = useBriefProgressStore((s) => s.progress);
-  const storeTailorSessions = useTailorWorkspaceStore((s) => s.sessions);
-  const exportHistory = useTailorWorkspaceStore((s) => s.exportHistory);
 
   const briefProgress = briefProgressOverride ?? storeBriefProgress;
-  const tailorSessions = tailorSessionsOverride ?? storeTailorSessions;
 
   const entries = propAudits ?? storeEntries;
   const gapOverlay = propGapOverlay ?? storeGapOverlay;
@@ -95,42 +87,34 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       buildWorkspaceAssetSummary({
         workspaces,
         versions,
-        tailorSessions,
-        exportHistory,
         planItems,
         briefProgress,
         watchlist,
         savedJdsCount: savedJds.length,
         savedRolesCount: savedRoles.length,
         auditsCount: auditsList.length,
-        outreachDraftsCount: Object.keys(outreachDrafts).length,
       }),
     [
       workspaces,
       versions,
-      tailorSessions,
-      exportHistory,
       planItems,
       briefProgress,
       watchlist,
       savedJds.length,
       savedRoles.length,
       auditsList.length,
-      outreachDrafts,
     ]
   );
 
   const continueItems = useMemo(
     () =>
       buildContinueWorkItems({
-        tailorSessions: Object.values(tailorSessions),
         planItems: planList,
         briefProgress,
         targets: targetsList,
         audits: auditsList,
-        outreachDrafts: Object.values(outreachDrafts),
       }).slice(0, 4),
-    [tailorSessions, planList, briefProgress, targetsList, auditsList, outreachDrafts]
+    [planList, briefProgress, targetsList, auditsList]
   );
 
   const activityFeed = useMemo(
@@ -138,13 +122,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       buildUnifiedActivityFeed({
         audits: auditsList,
         events: Object.values(storeEvents),
-        tailorSessions: Object.values(tailorSessions),
-        exportHistory,
         workspaces: Object.values(workspaces),
         planItems: planList,
         savedJds,
       }).slice(0, 5),
-    [auditsList, storeEvents, tailorSessions, exportHistory, workspaces, planList, savedJds]
+    [auditsList, storeEvents, workspaces, planList, savedJds]
   );
 
   const recentScans = auditsList.slice(0, 3);
@@ -173,34 +155,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           .join(' ')
       : '';
 
-  const handleLaunchTailor = () => {
-    const activeWorkspaces = Object.values(workspaces).filter((w) => !w.archivedAt);
-    const primaryWs = activeWorkspaces.find((w) => w.isPrimary) ?? activeWorkspaces[0];
-    const headVer = primaryWs?.headVersionId ? versions[primaryWs.headVersionId] : undefined;
-    if (primaryWs) {
-      const launch = useTailorLaunchStore.getState().registerLaunchContext({
-        sourceEntryPoint: 'my_space',
-        mode: 'full_tailor',
-        workspaceId: primaryWs.id,
-        versionId: headVer?.id ?? null,
-        snapshotHash: headVer?.snapshotHash ?? null,
-        resumeLabel: primaryWs.name,
-        auditId: null,
-        talentLensAssessmentId: null,
-        jdIds: [],
-        jdSnapshotHash: null,
-        dualJdComparisonId: null,
-        targetKey: null,
-        selectedSection: null,
-        selectedBullet: null,
-        focusSkill: null,
-      });
-      navigate(`/tools/tailor?ctx=${launch.launchId}`);
-      return;
-    }
-    navigate('/tools/tailor');
-  };
-
   return (
     <div className="grid grid-cols-1 min-[1100px]:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-12">
       {/* Left Main Column */}
@@ -218,14 +172,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleLaunchTailor}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#faff69]/35 bg-[#faff69]/10 text-[#faff69] text-xs font-semibold hover:bg-[#faff69] hover:text-[#090907] transition-colors motion-reduce:transition-none cursor-pointer"
-              >
-                <FileEdit className="w-3.5 h-3.5" />
-                <span>Tailor My Resume</span>
-              </button>
               <Link
                 to="/tools/resume-checker"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#24241c] bg-[#10100d] text-xs font-semibold text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none"
@@ -258,10 +204,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               <Layers className="w-3.5 h-3.5 text-[#faff69]" />
             </div>
             <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
-              {assetSummary.resumeWorkspacesCount + assetSummary.tailoringDraftsCount}
+              {assetSummary.resumeWorkspacesCount}
             </div>
             <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.resumeVersionsCount} versions &middot; {assetSummary.tailoringDraftsCount} drafts
+              {assetSummary.resumeVersionsCount} versions
             </div>
           </button>
 
@@ -278,7 +224,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               {assetSummary.projectsAndPlanCount}
             </div>
             <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.activePlanCount} active &middot; {assetSummary.ownedProjectsCount} confirmed
+              {assetSummary.activePlanCount} active &middot; {assetSummary.buildBriefsTrackedCount} briefs
             </div>
           </button>
 
@@ -305,14 +251,14 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none cursor-pointer"
           >
             <div className="flex items-center justify-between text-[#9b9b8c] text-xs font-mono">
-              <span>Audits &amp; Exports</span>
+              <span>Audits</span>
               <FileSearch className="w-3.5 h-3.5 text-[#faff69]" />
             </div>
             <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
               {assetSummary.auditsCount}
             </div>
             <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.exportArtifactsCount} exports &middot; {assetSummary.outreachDraftsCount} outreach
+              ATS and TalentLens scans
             </div>
           </button>
         </section>
@@ -351,20 +297,19 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               onClick={() => onNavigateSection('resumes')}
               className="text-[13px] text-[#9b9b8c] hover:text-[#faff69] transition-colors cursor-pointer"
             >
-              View drafts &amp; resumes
+              View resumes
             </button>
           </header>
 
           {continueItems.length === 0 ? (
             <div className="py-5 text-sm text-[#9b9b8c] flex flex-wrap items-center justify-between gap-3">
-              <span>No unfinished tailoring drafts, active build briefs, or unscanned targets.</span>
-              <button
-                type="button"
-                onClick={handleLaunchTailor}
+              <span>No active build briefs, open plan items, or unscanned targets.</span>
+              <Link
+                to="/tools/resume-checker"
                 className="text-xs font-semibold text-[#faff69] hover:underline cursor-pointer"
               >
-                Start a tailored draft &rarr;
-              </button>
+                Run an ATS scan &rarr;
+              </Link>
             </div>
           ) : (
             <div className="divide-y divide-[#1b1b15]">

@@ -39,13 +39,11 @@ export function ToolsHubPage() {
   const isAuthenticated = authStatus === 'authenticated';
   const audits = useAuditStore((s) => s.entries);
   const planItems = useMySpaceStore((s) => s.planItems);
-  const outreachDrafts = useMySpaceStore((s) => s.outreachDrafts);
   const watchlist = useMySpaceStore((s) => s.watchlist);
 
   const auditsList = Object.values(audits).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const latestAudit = auditsList[0];
   const planCount = Object.keys(planItems).length;
-  const draftsCount = Object.keys(outreachDrafts).length;
   const targetsCount = Object.values(watchlist).filter((t) => !t.archivedAt).length;
 
   const getCardStatus = (toolId: string) => {
@@ -55,9 +53,6 @@ export function ToolsHubPage() {
     }
     if ((toolId === 'credential-engine' || toolId === 'build-briefs') && planCount > 0) {
       return `${planCount} in your plan`;
-    }
-    if (toolId === 'reach-out' && draftsCount > 0) {
-      return `${draftsCount} ${draftsCount === 1 ? 'draft' : 'drafts'}`;
     }
     if ((toolId === 'careers-explorer' || toolId === 'career-path') && targetsCount > 0) {
       return `${targetsCount} ${targetsCount === 1 ? 'target' : 'targets'}`;
@@ -69,8 +64,8 @@ export function ToolsHubPage() {
     {
       id: 'group-a',
       groupLetter: 'A',
-      title: 'Application & Outreach',
-      description: 'Audit your resume, tailor your bullets, and generate high-converting outreach.',
+      title: 'Resume Audit',
+      description: 'Audit your resume against any job description and see exactly what to fix.',
       tools: [
         {
           id: 'resume-checker',
@@ -81,26 +76,6 @@ export function ToolsHubPage() {
           link: '/tools/resume-checker',
           cta: 'Roast My Resume',
           tags: ['Invariant Engine', 'Verbatim Citations', 'Zero Fabrication'],
-        },
-        {
-          id: 'tailor',
-          pill: 'Editor',
-          title: 'Tailor My Resume',
-          badge: 'Truth-Checked Suggestions',
-          description: 'Reorder, rephrase, and context-enhance resume bullets with strictly verified skills and required metric placeholders.',
-          link: '/tools/tailor',
-          cta: 'Tailor Bullets',
-          tags: ['Truth Check', 'Diff Editor', 'Version History'],
-        },
-        {
-          id: 'reach-out',
-          pill: 'Outreach',
-          title: 'Reach Out',
-          badge: 'Targeted Communication',
-          description: 'Generate professional, context-aware messages across channels with strict LinkedIn 300-char limits and verifiable proof points.',
-          link: '/tools/reach-out',
-          cta: 'Generate Outreach',
-          tags: ['LinkedIn 300 Char', 'Cold Email', 'Referrals'],
         },
       ],
     },
