@@ -1,3 +1,6 @@
+import { generateAtsRoasterReport } from './exportAtsReport';
+import { runAtsEngine } from '@/features/ats/engine';
+import type { AtsEngineResult } from '@/features/ats/engine/types';
 import type { AuditEntry, PlanItem, TextSnapshot } from '@/domain/types';
 import { buildDossierModel, fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
@@ -427,7 +430,9 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`### Layer 7: Grounded Resume Bullet Rewrites (${lp.rewrites.length} Upgrades)`);
       for (const rw of lp.rewrites) {
         lines.push(`- **Before (Score ${rw.score})**: ${rw.originalBullet}`);
-        lines.push(`  - **After (${rw.weakness})**: ${rw.templateRewrite}`);
+        lines.push(`  - **After (${rw.weakness})**: ${rw.structuredRewrite || rw.templateRewrite}`);
+        if (rw.rewriteIfTrue) lines.push(`  - **Stronger, only if you did this yourself**: ${rw.rewriteIfTrue}`);
+        for (const iss of rw.issues || []) lines.push(`    - ${iss}`);
       }
       lines.push(``);
     }
@@ -606,6 +611,22 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
     const jsonStr = JSON.stringify(model, null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     triggerDownload(blob, `${baseName}.json`);
+    return;
+  }
+
+  if (format === 'pdf' && model.meta.kind === 'ats_roast') {
+    // Resume Roaster gets the market-standard report built from the exact engine result the user saw.
+    let engineResult: AtsEngineResult | null = rawFindings.engineResult || (rawFindings.subscores ? (rawFindings as AtsEngineResult) : null);
+    if (!engineResult && resumeText && jdText && jdText.trim().length > 30) {
+      try {
+        const resp = runAtsEngine(resumeText, jdText, { today: new Date() });
+        if (resp.success) engineResult = resp.result;
+      } catch {
+        /* fall back to the dossier-only report */
+      }
+    }
+    const pdfBytes = await generateAtsRoasterReport(model, engineResult);
+    triggerDownload(new Blob([pdfBytes as BlobPart], { type: 'application/pdf' }), `${baseName}.pdf`);
     return;
   }
 

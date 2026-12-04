@@ -622,7 +622,9 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         }),
         ...lp.rewrites.flatMap((rw) => [
           new Paragraph({ text: `• Before (Score ${rw.score}): ${rw.originalBullet}` }),
-          new Paragraph({ text: `  After (${rw.weakness}): ${rw.templateRewrite}` }),
+          new Paragraph({ text: `  After (${rw.weakness}): ${rw.structuredRewrite || rw.templateRewrite}` }),
+          ...(rw.rewriteIfTrue ? [new Paragraph({ text: `  Stronger, only if you did this yourself: ${rw.rewriteIfTrue}` })] : []),
+          ...(rw.issues || []).map((iss) => new Paragraph({ text: `    - ${iss}` })),
         ]),
         new Paragraph({ text: '' })
       );

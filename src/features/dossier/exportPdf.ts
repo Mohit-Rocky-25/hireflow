@@ -1901,7 +1901,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       );
       for (const rw of lp.rewrites) {
         const beforeLines = wrapText(`Before (Score ${rw.score}): ${rw.originalBullet}`, 96);
-        const afterLines = wrapText(`After (${rw.weakness}): ${rw.templateRewrite}`, 96);
+        const afterLines = wrapText(`After (${rw.weakness}): ${rw.structuredRewrite || rw.templateRewrite}`, 96);
         const cardH = 8 + (beforeLines.length + afterLines.length) * 7.5;
         checkNewPage(cardH + 3);
         page.drawRectangle({
