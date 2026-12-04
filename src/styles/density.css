@@ -1,0 +1,107 @@
+/* ============================================================
+   HireFlow — Desktop density calibration
+   ------------------------------------------------------------
+   The UI was built around large defaults (16px body, small text
+   lifted to 14-15.5px by the readability rules in index.css), so on
+   laptops and desktops it read like a 130-140% zoom. These tokens set
+   the desktop (>=1024px) scale: type ~0.78x, spacing 0.75x, with a
+   readability floor. Phones and tablets keep the original sizes and
+   touch targets. Everything flows from the variables below, so the
+   whole calibration is reversible by deleting this file's import.
+   ============================================================ */
+
+:root {
+  /* Multiplier for headings and arbitrary px font sizes. */
+  --hf-type-scale: 1;
+  /* Text never shrinks below this (or its own size, if smaller). */
+  --hf-type-floor: 12px;
+
+  /* Small-text tiers used by the readability rules in index.css. */
+  --hf-fs-micro: 13px;    /* 8-9px micro labels */
+  --hf-fs-10: 13.5px;     /* 10px labels */
+  --hf-fs-11: 14px;       /* 11px labels */
+  --hf-fs-12: 14.5px;     /* 12px labels */
+  --hf-fs-xs: 14px;       /* text-xs */
+  --hf-fs-sm: 15.5px;     /* text-sm */
+  --hf-fs-body: 16px;     /* body copy */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hf-type-scale: 0.78;
+
+    --hf-fs-micro: 11px;
+    --hf-fs-10: 11px;
+    --hf-fs-11: 11.5px;
+    --hf-fs-12: 12px;
+    --hf-fs-xs: 12px;
+    --hf-fs-sm: 13px;
+    --hf-fs-body: 14px;
+
+    /* Tailwind type scale (text-base ... text-9xl). */
+    --text-base: 0.875rem;
+    --text-lg: 1rem;
+    --text-xl: 1.125rem;
+    --text-2xl: 1.375rem;
+    --text-3xl: 1.625rem;
+    --text-4xl: 2rem;
+    --text-5xl: 2.5rem;
+    --text-6xl: 3rem;
+    --text-7xl: 3.5rem;
+    --text-8xl: 4.5rem;
+    --text-9xl: 6rem;
+
+    /* Tailwind spacing: every p-/m-/gap-/w-/h- step is 0.75x. The named
+       steps from tokens.css follow the same base so the scale stays
+       monotonic (p-4 < p-5 < p-6). */
+    --spacing: 0.1875rem;
+    --spacing-1: calc(var(--spacing) * 1);
+    --spacing-2: calc(var(--spacing) * 2);
+    --spacing-3: calc(var(--spacing) * 3);
+    --spacing-4: calc(var(--spacing) * 4);
+    --spacing-6: calc(var(--spacing) * 6);
+    --spacing-8: calc(var(--spacing) * 8);
+    --spacing-12: calc(var(--spacing) * 12);
+    --spacing-16: calc(var(--spacing) * 16);
+    --spacing-24: calc(var(--spacing) * 24);
+  }
+}
+
+/* Arbitrary px font sizes used in components (18px, 44px ... set in components)
+   follow the same scale. Listed base -> sm -> md -> lg to keep Tailwind's
+   responsive order. Sizes under 13px are covered by the tiers above. */
+  .text-\[13px\] { font-size: max(calc(13px * var(--hf-type-scale)), min(13px, var(--hf-type-floor))); }
+  .text-\[13\.5px\] { font-size: max(calc(13.5px * var(--hf-type-scale)), min(13.5px, var(--hf-type-floor))); }
+  .text-\[14px\] { font-size: max(calc(14px * var(--hf-type-scale)), min(14px, var(--hf-type-floor))); }
+  .text-\[14\.5px\] { font-size: max(calc(14.5px * var(--hf-type-scale)), min(14.5px, var(--hf-type-floor))); }
+  .text-\[15px\] { font-size: max(calc(15px * var(--hf-type-scale)), min(15px, var(--hf-type-floor))); }
+  .text-\[16px\] { font-size: max(calc(16px * var(--hf-type-scale)), min(16px, var(--hf-type-floor))); }
+  .text-\[17px\] { font-size: max(calc(17px * var(--hf-type-scale)), min(17px, var(--hf-type-floor))); }
+  .text-\[18px\] { font-size: max(calc(18px * var(--hf-type-scale)), min(18px, var(--hf-type-floor))); }
+  .text-\[20px\] { font-size: max(calc(20px * var(--hf-type-scale)), min(20px, var(--hf-type-floor))); }
+  .text-\[22px\] { font-size: max(calc(22px * var(--hf-type-scale)), min(22px, var(--hf-type-floor))); }
+  .text-\[24px\] { font-size: max(calc(24px * var(--hf-type-scale)), min(24px, var(--hf-type-floor))); }
+  .text-\[32px\] { font-size: max(calc(32px * var(--hf-type-scale)), min(32px, var(--hf-type-floor))); }
+  .text-\[36px\] { font-size: max(calc(36px * var(--hf-type-scale)), min(36px, var(--hf-type-floor))); }
+  .text-\[40px\] { font-size: max(calc(40px * var(--hf-type-scale)), min(40px, var(--hf-type-floor))); }
+  .text-\[52px\] { font-size: max(calc(52px * var(--hf-type-scale)), min(52px, var(--hf-type-floor))); }
+  .text-\[72px\] { font-size: max(calc(72px * var(--hf-type-scale)), min(72px, var(--hf-type-floor))); }
+  .sm\:text-\[14px\] { font-size: max(calc(14px * var(--hf-type-scale)), min(14px, var(--hf-type-floor))); }
+  .sm\:text-\[15px\] { font-size: max(calc(15px * var(--hf-type-scale)), min(15px, var(--hf-type-floor))); }
+  .sm\:text-\[16px\] { font-size: max(calc(16px * var(--hf-type-scale)), min(16px, var(--hf-type-floor))); }
+  .sm\:text-\[17px\] { font-size: max(calc(17px * var(--hf-type-scale)), min(17px, var(--hf-type-floor))); }
+  .sm\:text-\[18px\] { font-size: max(calc(18px * var(--hf-type-scale)), min(18px, var(--hf-type-floor))); }
+  .sm\:text-\[20px\] { font-size: max(calc(20px * var(--hf-type-scale)), min(20px, var(--hf-type-floor))); }
+  .sm\:text-\[22px\] { font-size: max(calc(22px * var(--hf-type-scale)), min(22px, var(--hf-type-floor))); }
+  .sm\:text-\[28px\] { font-size: max(calc(28px * var(--hf-type-scale)), min(28px, var(--hf-type-floor))); }
+  .sm\:text-\[42px\] { font-size: max(calc(42px * var(--hf-type-scale)), min(42px, var(--hf-type-floor))); }
+  .sm\:text-\[44px\] { font-size: max(calc(44px * var(--hf-type-scale)), min(44px, var(--hf-type-floor))); }
+  .sm\:text-\[46px\] { font-size: max(calc(46px * var(--hf-type-scale)), min(46px, var(--hf-type-floor))); }
+  .sm\:text-\[48px\] { font-size: max(calc(48px * var(--hf-type-scale)), min(48px, var(--hf-type-floor))); }
+  .sm\:text-\[56px\] { font-size: max(calc(56px * var(--hf-type-scale)), min(56px, var(--hf-type-floor))); }
+  .sm\:text-\[60px\] { font-size: max(calc(60px * var(--hf-type-scale)), min(60px, var(--hf-type-floor))); }
+  .sm\:text-\[64px\] { font-size: max(calc(64px * var(--hf-type-scale)), min(64px, var(--hf-type-floor))); }
+  .md\:text-\[20px\] { font-size: max(calc(20px * var(--hf-type-scale)), min(20px, var(--hf-type-floor))); }
+  .md\:text-\[50px\] { font-size: max(calc(50px * var(--hf-type-scale)), min(50px, var(--hf-type-floor))); }
+  .md\:text-\[80px\] { font-size: max(calc(80px * var(--hf-type-scale)), min(80px, var(--hf-type-floor))); }
+  .lg\:text-\[96px\] { font-size: max(calc(96px * var(--hf-type-scale)), min(96px, var(--hf-type-floor))); }

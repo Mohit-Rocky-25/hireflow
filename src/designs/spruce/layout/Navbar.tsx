@@ -22,7 +22,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 h-[72px] bg-sp-canvas border-b border-sp-hairline transition-colors">
+    <header className="sticky top-0 z-40 h-[72px] lg:h-[60px] bg-sp-canvas border-b border-sp-hairline transition-colors">
       <div className="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
         {/* Left: Logo & Quick Home/Back */}
         <div className="flex items-center gap-4 sm:gap-6">
@@ -32,7 +32,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
         </div>
 
         {/* Centre Links (>= 1024px) */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main Navigation">
           {navLinks.map((link) => {
             const isActive =
               link.href === '/'
@@ -43,7 +43,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`sp-ui-label normal-case transition-colors duration-150 relative py-2 ${
+                className={`sp-ui-label normal-case whitespace-nowrap transition-colors duration-150 relative py-2 ${
                   isActive
                     ? 'text-sp-primary-text font-bold'
                     : 'text-sp-ink hover:text-sp-primary-text font-medium'
@@ -92,7 +92,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
           </button>
 
           {/* Quick Action CTAs */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5 [&_button]:whitespace-nowrap">
             <Button
               variant="outline"
               size="sm"
