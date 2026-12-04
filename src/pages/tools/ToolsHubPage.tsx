@@ -200,7 +200,7 @@ export function ToolsHubPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools by capability (e.g. cold email, resume, career)..."
+                placeholder="Search tools by capability (e.g. resume, projects, career)..."
                 className="w-full pl-10 pr-4 py-3 rounded bg-near-black border border-charcoal text-[14px] text-white placeholder:text-silver/50 focus:outline-none focus:border-volt focus:ring-1 focus:ring-volt transition-colors"
               />
             </div>
