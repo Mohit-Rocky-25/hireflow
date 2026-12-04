@@ -399,13 +399,13 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     const stats = [
       {
         label: 'HIRES 2024',
-        val: model.companyContext.hires2024 || '1,420+',
+        val: model.companyContext.hires2024 || 'Not published',
         sub: model.companyContext.trend ? `${model.companyContext.trend.toUpperCase()} TREND` : 'ACTIVE INTAKE',
         color: rgb(0.08, 0.55, 0.25),
       },
       {
         label: 'OPEN ROLES',
-        val: model.companyContext.openRoles || '12+ ROLES',
+        val: model.companyContext.openRoles || 'Not published',
         sub: model.target.industry || 'TECHNOLOGY',
         color: rgb(0.1, 0.2, 0.4),
       },

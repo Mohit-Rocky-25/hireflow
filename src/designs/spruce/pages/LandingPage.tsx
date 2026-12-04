@@ -19,16 +19,16 @@ import {
 } from '../ui';
 import { SpruceIllustrations } from '../illustrations';
 import { careers } from '../../../careers-core';
-import { PLATFORM_DATA_META } from '../../../data/meta';
+import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
+import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
 import { Check, ArrowRight } from 'lucide-react';
 
 export function LandingPage() {
   const navigate = useNavigate();
 
-  const platformStats = careers.stats.counts();
-  const TOTAL_COMPANIES = platformStats.companies;
-  const TOTAL_ROLES = platformStats.roles;
-  const TOTAL_FRESHER_PROGRAMS = platformStats.fresherPrograms;
+  const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
+  const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
+  const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
   const TOP_COMPANIES = careers.companies.list().slice(0, 24);
 
   const features = [
@@ -74,10 +74,10 @@ export function LandingPage() {
   ];
 
   const marqueeFacts = [
-    `${TOTAL_COMPANIES}+ Employer Profiles`,
-    `${TOTAL_ROLES.toLocaleString()}+ Calibrated Roles`,
+    `${TOTAL_COMPANIES} Employer Profiles`,
+    `${TOTAL_ROLES} Calibrated Roles`,
     'Zero Egress Client-Side Privacy',
-    `${TOTAL_FRESHER_PROGRAMS}+ Campus Pathways`,
+    `${TOTAL_CAMPUS_PROGRAMS} Verified Campus Programs`,
     '100% Deterministic Rule-Based Scoring',
   ];
 
@@ -98,8 +98,8 @@ export function LandingPage() {
         lead={
           <>
             Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
-            <strong className="text-white font-semibold">{TOTAL_COMPANIES}+</strong> employer profiles from public sources and{' '}
-            <strong className="text-white font-semibold">{TOTAL_ROLES.toLocaleString()}+</strong> calibrated roles across active recruiters — all completely free.
+            <strong className="text-white font-semibold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
+            <strong className="text-white font-semibold">{TOTAL_ROLES}</strong> calibrated roles across active recruiters — all completely free.
           </>
         }
         actions={
@@ -148,12 +148,12 @@ export function LandingPage() {
           <MintPanel>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               <StatBlock
-                figure={`${TOTAL_COMPANIES}+`}
+                figure={`${TOTAL_COMPANIES}`}
                 label="Employer Profiles"
                 withArrowMotif
               />
               <StatChip
-                figure={`${TOTAL_ROLES.toLocaleString()}+`}
+                figure={TOTAL_ROLES}
                 label="Calibrated Roles"
               />
               <StatChip
@@ -161,7 +161,7 @@ export function LandingPage() {
                 label="Deep ATS Audit"
               />
               <StatChip
-                figure={`${TOTAL_FRESHER_PROGRAMS}+`}
+                figure={`${TOTAL_CAMPUS_PROGRAMS}`}
                 label="Campus Programs"
               />
             </div>
