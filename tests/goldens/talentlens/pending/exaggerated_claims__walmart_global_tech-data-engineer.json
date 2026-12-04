@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 27,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,17 +61,17 @@
         "Databases & SQL",
         "System Design"
       ],
-      "beforeScore": 27,
-      "afterScore": 59,
-      "delta": 32
+      "beforeScore": 23,
+      "afterScore": 54,
+      "delta": 31
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 59,
-      "afterScore": 71,
-      "delta": 12
+      "beforeScore": 54,
+      "afterScore": 65,
+      "delta": 11
     }
   ],
   "first3Rewrites": [

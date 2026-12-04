@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 26,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,24 +58,24 @@
         "Python",
         "Machine Learning"
       ],
-      "beforeScore": 26,
-      "afterScore": 40,
-      "delta": 14
+      "beforeScore": 17,
+      "afterScore": 34,
+      "delta": 17
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 40,
-      "afterScore": 50,
-      "delta": 10
+      "beforeScore": 34,
+      "afterScore": 39,
+      "delta": 5
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 50,
-      "afterScore": 55,
+      "beforeScore": 39,
+      "afterScore": 44,
       "delta": 5
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 14,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 14,
-      "afterScore": 28,
-      "delta": 14
+      "beforeScore": 19,
+      "afterScore": 35,
+      "delta": 16
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 28,
-      "afterScore": 41,
+      "beforeScore": 35,
+      "afterScore": 48,
       "delta": 13
     }
   ],

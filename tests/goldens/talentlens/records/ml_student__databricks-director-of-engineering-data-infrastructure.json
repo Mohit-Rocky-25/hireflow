@@ -1,8 +1,8 @@
 {
   "resumeId": "ml_student",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 25,
-  "band": "Not Ready",
+  "score": 37,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "react",
@@ -51,24 +51,24 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 25,
-      "afterScore": 29,
+      "beforeScore": 37,
+      "afterScore": 41,
       "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 29,
-      "afterScore": 33,
+      "beforeScore": 41,
+      "afterScore": 45,
       "delta": 4
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 33,
-      "afterScore": 37,
+      "beforeScore": 45,
+      "afterScore": 49,
       "delta": 4
     }
   ],

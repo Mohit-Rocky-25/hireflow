@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 20,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,24 +51,24 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 20,
-      "afterScore": 24,
+      "beforeScore": 22,
+      "afterScore": 26,
       "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 24,
-      "afterScore": 28,
-      "delta": 4
+      "beforeScore": 26,
+      "afterScore": 32,
+      "delta": 6
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 28,
-      "afterScore": 32,
+      "beforeScore": 32,
+      "afterScore": 36,
       "delta": 4
     }
   ],

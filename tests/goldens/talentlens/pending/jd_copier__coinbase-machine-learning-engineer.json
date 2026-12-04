@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 34,
+  "score": 26,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,25 +60,25 @@
         "Python",
         "Machine Learning"
       ],
-      "beforeScore": 34,
-      "afterScore": 50,
-      "delta": 16
+      "beforeScore": 26,
+      "afterScore": 44,
+      "delta": 18
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 50,
-      "afterScore": 58,
+      "beforeScore": 44,
+      "afterScore": 52,
       "delta": 8
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 58,
-      "afterScore": 65,
-      "delta": 7
+      "beforeScore": 52,
+      "afterScore": 60,
+      "delta": 8
     }
   ],
   "first3Rewrites": [

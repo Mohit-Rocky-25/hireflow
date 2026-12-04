@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 68,
+  "score": 53,
   "band": "Moderate",
   "perSkill": [
     {
@@ -55,8 +55,8 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 68,
-      "afterScore": 68,
+      "beforeScore": 53,
+      "afterScore": 53,
       "delta": 0
     }
   ],

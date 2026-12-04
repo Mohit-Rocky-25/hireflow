@@ -43,14 +43,7 @@
         "Java",
         "Databases & SQL"
       ],
-      "relevance": 0.6
-    },
-    {
-      "id": "brief-search-engine",
-      "closes": [
-        "DSA"
-      ],
-      "relevance": 0.25
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
@@ -62,14 +55,6 @@
       "beforeScore": 36,
       "afterScore": 44,
       "delta": 8
-    },
-    {
-      "skills": [
-        "DSA"
-      ],
-      "beforeScore": 44,
-      "afterScore": 45,
-      "delta": 1
     }
   ],
   "first3Rewrites": [

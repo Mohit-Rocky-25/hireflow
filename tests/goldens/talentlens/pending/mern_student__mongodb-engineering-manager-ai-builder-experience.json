@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 39,
+  "score": 37,
   "band": "Developing",
   "perSkill": [
     {
@@ -80,16 +80,16 @@
         "Python",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 39,
-      "afterScore": 42,
+      "beforeScore": 37,
+      "afterScore": 40,
       "delta": 3
     },
     {
       "skills": [
         "Go"
       ],
-      "beforeScore": 42,
-      "afterScore": 44,
+      "beforeScore": 40,
+      "afterScore": 42,
       "delta": 2
     }
   ],

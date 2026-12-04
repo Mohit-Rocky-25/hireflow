@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 43,
+  "score": 38,
   "band": "Developing",
   "perSkill": [
     {
@@ -58,24 +58,24 @@
         "Python",
         "Machine Learning"
       ],
+      "beforeScore": 38,
+      "afterScore": 43,
+      "delta": 5
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
       "beforeScore": 43,
       "afterScore": 45,
       "delta": 2
     },
     {
       "skills": [
-        "AWS"
-      ],
-      "beforeScore": 45,
-      "afterScore": 47,
-      "delta": 2
-    },
-    {
-      "skills": [
         "Application Security"
       ],
-      "beforeScore": 47,
-      "afterScore": 50,
+      "beforeScore": 45,
+      "afterScore": 48,
       "delta": 3
     }
   ],

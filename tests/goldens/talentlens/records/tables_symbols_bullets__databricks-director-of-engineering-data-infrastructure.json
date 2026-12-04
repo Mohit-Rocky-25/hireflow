@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 35,
+  "score": 39,
   "band": "Developing",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 35,
-      "afterScore": 41,
+      "beforeScore": 39,
+      "afterScore": 45,
       "delta": 6
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 41,
-      "afterScore": 43,
+      "beforeScore": 45,
+      "afterScore": 47,
       "delta": 2
     }
   ],

@@ -1,8 +1,8 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 36,
-  "band": "Developing",
+  "score": 30,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "react",
@@ -53,17 +53,17 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 36,
-      "afterScore": 40,
+      "beforeScore": 30,
+      "afterScore": 34,
       "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 40,
-      "afterScore": 44,
-      "delta": 4
+      "beforeScore": 34,
+      "afterScore": 40,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

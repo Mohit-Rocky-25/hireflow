@@ -79,15 +79,15 @@
         "DevOps & CI/CD"
       ],
       "beforeScore": 19,
-      "afterScore": 43,
-      "delta": 24
+      "afterScore": 45,
+      "delta": 26
     },
     {
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 43,
-      "afterScore": 47,
+      "beforeScore": 45,
+      "afterScore": 49,
       "delta": 4
     }
   ],

@@ -1,8 +1,8 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 44,
-  "band": "Developing",
+  "score": 50,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "python",
@@ -80,16 +80,16 @@
         "Go",
         "System Design"
       ],
-      "beforeScore": 44,
-      "afterScore": 48,
+      "beforeScore": 50,
+      "afterScore": 54,
       "delta": 4
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 48,
-      "afterScore": 49,
+      "beforeScore": 54,
+      "afterScore": 55,
       "delta": 1
     }
   ],

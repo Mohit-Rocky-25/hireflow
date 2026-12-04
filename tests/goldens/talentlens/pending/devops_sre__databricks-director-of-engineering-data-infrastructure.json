@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 23,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 23,
-      "afterScore": 23,
-      "delta": 0
+      "beforeScore": 25,
+      "afterScore": 27,
+      "delta": 2
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 23,
-      "afterScore": 27,
+      "beforeScore": 27,
+      "afterScore": 31,
       "delta": 4
     }
   ],

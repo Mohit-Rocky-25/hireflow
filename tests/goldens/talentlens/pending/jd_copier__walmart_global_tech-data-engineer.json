@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 34,
+  "score": 26,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,16 +61,16 @@
         "Python",
         "Databases & SQL"
       ],
-      "beforeScore": 34,
-      "afterScore": 56,
+      "beforeScore": 26,
+      "afterScore": 48,
       "delta": 22
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 56,
-      "afterScore": 67,
+      "beforeScore": 48,
+      "afterScore": 59,
       "delta": 11
     }
   ],

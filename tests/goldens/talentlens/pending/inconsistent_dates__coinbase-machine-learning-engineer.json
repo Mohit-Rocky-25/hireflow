@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 20,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,24 +60,24 @@
         "Python",
         "Machine Learning"
       ],
-      "beforeScore": 20,
+      "beforeScore": 17,
       "afterScore": 25,
-      "delta": 5
+      "delta": 8
     },
     {
       "skills": [
         "AWS"
       ],
       "beforeScore": 25,
-      "afterScore": 35,
-      "delta": 10
+      "afterScore": 31,
+      "delta": 6
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 35,
-      "afterScore": 37,
+      "beforeScore": 31,
+      "afterScore": 33,
       "delta": 2
     }
   ],

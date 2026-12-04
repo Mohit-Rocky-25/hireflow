@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 20,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 20,
-      "afterScore": 29,
-      "delta": 9
+      "beforeScore": 17,
+      "afterScore": 24,
+      "delta": 7
     }
   ],
   "first3Rewrites": [

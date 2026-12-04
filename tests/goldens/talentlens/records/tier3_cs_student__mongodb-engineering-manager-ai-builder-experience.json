@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 40,
+  "score": 42,
   "band": "Developing",
   "perSkill": [
     {
@@ -79,21 +79,13 @@
         "Python",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 40,
-      "afterScore": 41,
+      "beforeScore": 42,
+      "afterScore": 43,
       "delta": 1
     },
     {
       "skills": [
         "Go"
-      ],
-      "beforeScore": 41,
-      "afterScore": 43,
-      "delta": 2
-    },
-    {
-      "skills": [
-        "TypeScript"
       ],
       "beforeScore": 43,
       "afterScore": 45,
@@ -101,10 +93,18 @@
     },
     {
       "skills": [
-        "AWS"
+        "TypeScript"
       ],
       "beforeScore": 45,
-      "afterScore": 46,
+      "afterScore": 47,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 47,
+      "afterScore": 48,
       "delta": 1
     }
   ],

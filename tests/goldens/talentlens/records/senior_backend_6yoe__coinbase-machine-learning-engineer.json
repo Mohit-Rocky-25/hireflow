@@ -1,8 +1,8 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 60,
-  "band": "Moderate",
+  "score": 47,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -67,16 +67,16 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 60,
-      "afterScore": 62,
-      "delta": 2
+      "beforeScore": 47,
+      "afterScore": 51,
+      "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 62,
-      "afterScore": 62,
+      "beforeScore": 51,
+      "afterScore": 51,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 41,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
@@ -47,8 +47,8 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 41,
-      "afterScore": 45,
+      "beforeScore": 47,
+      "afterScore": 51,
       "delta": 4
     }
   ],

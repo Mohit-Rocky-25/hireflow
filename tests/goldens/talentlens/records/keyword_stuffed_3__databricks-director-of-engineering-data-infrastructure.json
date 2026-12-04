@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 31,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,17 +51,17 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 31,
-      "afterScore": 34,
+      "beforeScore": 33,
+      "afterScore": 36,
       "delta": 3
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 34,
-      "afterScore": 44,
-      "delta": 10
+      "beforeScore": 36,
+      "afterScore": 48,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

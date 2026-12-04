@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 47,
+  "score": 49,
   "band": "Developing",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 47,
-      "afterScore": 47,
-      "delta": 0
+      "beforeScore": 49,
+      "afterScore": 51,
+      "delta": 2
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 47,
-      "afterScore": 51,
+      "beforeScore": 51,
+      "afterScore": 55,
       "delta": 4
     }
   ],

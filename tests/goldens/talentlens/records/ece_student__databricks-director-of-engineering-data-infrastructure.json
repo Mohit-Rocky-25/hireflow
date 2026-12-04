@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 19,
+  "score": 21,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,24 +51,24 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 19,
-      "afterScore": 23,
+      "beforeScore": 21,
+      "afterScore": 25,
       "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 23,
-      "afterScore": 27,
+      "beforeScore": 25,
+      "afterScore": 29,
       "delta": 4
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 27,
-      "afterScore": 31,
+      "beforeScore": 29,
+      "afterScore": 33,
       "delta": 4
     }
   ],

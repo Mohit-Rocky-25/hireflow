@@ -30,14 +30,7 @@
       "closes": [
         "System Design"
       ],
-      "relevance": 0.42
-    },
-    {
-      "id": "brief-search-engine",
-      "closes": [
-        "DSA"
-      ],
-      "relevance": 0.42
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
@@ -48,14 +41,6 @@
       "beforeScore": 44,
       "afterScore": 57,
       "delta": 13
-    },
-    {
-      "skills": [
-        "DSA"
-      ],
-      "beforeScore": 57,
-      "afterScore": 58,
-      "delta": 1
     }
   ],
   "first3Rewrites": [

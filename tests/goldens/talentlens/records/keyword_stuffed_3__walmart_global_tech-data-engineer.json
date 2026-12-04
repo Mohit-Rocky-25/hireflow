@@ -1,8 +1,8 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 36,
-  "band": "Developing",
+  "score": 34,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -57,17 +57,17 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 36,
-      "afterScore": 37,
+      "beforeScore": 34,
+      "afterScore": 35,
       "delta": 1
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 37,
-      "afterScore": 50,
-      "delta": 13
+      "beforeScore": 35,
+      "afterScore": 46,
+      "delta": 11
     }
   ],
   "first3Rewrites": [

@@ -79,20 +79,12 @@
         "React"
       ],
       "beforeScore": 30,
-      "afterScore": 33,
-      "delta": 3
+      "afterScore": 35,
+      "delta": 5
     },
     {
       "skills": [
         "Go"
-      ],
-      "beforeScore": 33,
-      "afterScore": 35,
-      "delta": 2
-    },
-    {
-      "skills": [
-        "TypeScript"
       ],
       "beforeScore": 35,
       "afterScore": 37,
@@ -100,18 +92,26 @@
     },
     {
       "skills": [
-        "AWS"
+        "TypeScript"
       ],
       "beforeScore": 37,
-      "afterScore": 38,
+      "afterScore": 39,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 39,
+      "afterScore": 40,
       "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 38,
-      "afterScore": 40,
+      "beforeScore": 40,
+      "afterScore": 42,
       "delta": 2
     }
   ],

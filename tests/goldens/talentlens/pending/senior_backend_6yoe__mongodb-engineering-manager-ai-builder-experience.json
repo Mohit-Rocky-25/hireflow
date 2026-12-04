@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 45,
+  "score": 49,
   "band": "Developing",
   "perSkill": [
     {
@@ -87,16 +87,16 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 49,
+      "afterScore": 49,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 49,
+      "afterScore": 49,
       "delta": 0
     }
   ],

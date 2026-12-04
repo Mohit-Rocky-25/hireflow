@@ -54,15 +54,15 @@
         "AWS"
       ],
       "beforeScore": 25,
-      "afterScore": 35,
-      "delta": 10
+      "afterScore": 37,
+      "delta": 12
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 35,
-      "afterScore": 44,
+      "beforeScore": 37,
+      "afterScore": 46,
       "delta": 9
     }
   ],

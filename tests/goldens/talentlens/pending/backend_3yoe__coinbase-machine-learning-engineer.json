@@ -1,7 +1,7 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 63,
+  "score": 52,
   "band": "Moderate",
   "perSkill": [
     {
@@ -60,9 +60,9 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 63,
-      "afterScore": 66,
-      "delta": 3
+      "beforeScore": 52,
+      "afterScore": 57,
+      "delta": 5
     }
   ],
   "first3Rewrites": [

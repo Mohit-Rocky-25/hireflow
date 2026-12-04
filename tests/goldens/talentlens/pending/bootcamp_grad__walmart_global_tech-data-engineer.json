@@ -1,8 +1,8 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 36,
-  "band": "Developing",
+  "score": 32,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -61,17 +61,17 @@
         "Databases & SQL",
         "System Design"
       ],
-      "beforeScore": 36,
-      "afterScore": 44,
+      "beforeScore": 32,
+      "afterScore": 40,
       "delta": 8
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 44,
-      "afterScore": 49,
-      "delta": 5
+      "beforeScore": 40,
+      "afterScore": 43,
+      "delta": 3
     }
   ],
   "first3Rewrites": [

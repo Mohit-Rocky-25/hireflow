@@ -1,8 +1,8 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 35,
-  "band": "Developing",
+  "score": 33,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -48,24 +48,24 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 35,
-      "afterScore": 41,
-      "delta": 6
+      "beforeScore": 33,
+      "afterScore": 37,
+      "delta": 4
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 41,
-      "afterScore": 43,
+      "beforeScore": 37,
+      "afterScore": 39,
       "delta": 2
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 43,
-      "afterScore": 52,
+      "beforeScore": 39,
+      "afterScore": 48,
       "delta": 9
     }
   ],

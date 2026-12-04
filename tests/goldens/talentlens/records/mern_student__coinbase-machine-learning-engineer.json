@@ -1,8 +1,8 @@
 {
   "resumeId": "mern_student",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 36,
-  "band": "Developing",
+  "score": 34,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -60,17 +60,17 @@
         "Python",
         "Machine Learning"
       ],
-      "beforeScore": 36,
-      "afterScore": 40,
-      "delta": 4
+      "beforeScore": 34,
+      "afterScore": 41,
+      "delta": 7
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 40,
-      "afterScore": 45,
-      "delta": 5
+      "beforeScore": 41,
+      "afterScore": 43,
+      "delta": 2
     }
   ],
   "first3Rewrites": [

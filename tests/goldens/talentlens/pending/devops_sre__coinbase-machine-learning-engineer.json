@@ -1,8 +1,8 @@
 {
   "resumeId": "devops_sre",
   "roleId": "coinbase-machine-learning-engineer",
-  "score": 54,
-  "band": "Moderate",
+  "score": 48,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -67,24 +67,24 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 54,
-      "afterScore": 56,
-      "delta": 2
+      "beforeScore": 48,
+      "afterScore": 52,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 56,
-      "afterScore": 56,
-      "delta": 0
+      "beforeScore": 52,
+      "afterScore": 54,
+      "delta": 2
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 56,
-      "afterScore": 56,
+      "beforeScore": 54,
+      "afterScore": 54,
       "delta": 0
     }
   ],

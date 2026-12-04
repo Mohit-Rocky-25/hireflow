@@ -4,7 +4,7 @@ Generated programmatically by `scripts/verifyTalentLens.ts` during Stage 7 verif
 
 ## Catalog Overview
 - Total Companies in Dataset: 246
-- Total Roles in Dataset: 2061
+- Total Roles in Dataset: 2064
 - Total Project Briefs in Catalog: 164
 
 ## Priority Domains & Spec Outlines

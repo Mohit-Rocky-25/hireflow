@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "mongodb-engineering-manager-ai-builder-experience",
-  "score": 30,
+  "score": 32,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -78,40 +78,40 @@
         "Databases & SQL",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 30,
-      "afterScore": 33,
+      "beforeScore": 32,
+      "afterScore": 35,
       "delta": 3
     },
     {
       "skills": [
         "Go"
       ],
-      "beforeScore": 33,
-      "afterScore": 34,
+      "beforeScore": 35,
+      "afterScore": 36,
       "delta": 1
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 34,
-      "afterScore": 36,
+      "beforeScore": 36,
+      "afterScore": 38,
       "delta": 2
     },
     {
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 36,
-      "afterScore": 37,
+      "beforeScore": 38,
+      "afterScore": 39,
       "delta": 1
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 37,
-      "afterScore": 39,
+      "beforeScore": 39,
+      "afterScore": 41,
       "delta": 2
     }
   ],

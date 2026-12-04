@@ -1,7 +1,7 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "databricks-director-of-engineering-data-infrastructure",
-  "score": 35,
+  "score": 39,
   "band": "Developing",
   "perSkill": [
     {
@@ -47,8 +47,8 @@
       "skills": [
         "React"
       ],
-      "beforeScore": 35,
-      "afterScore": 40,
+      "beforeScore": 39,
+      "afterScore": 44,
       "delta": 5
     }
   ],
