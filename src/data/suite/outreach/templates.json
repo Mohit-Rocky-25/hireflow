@@ -204,7 +204,7 @@
       ],
       "proof": [
         "I develop in {{primary_skill}}. In my recent work, I {{proof_point}}, which closely reflects the core responsibilities outlined in the listing. Code: {{portfolio}}.",
-        "Focusing on {{primary_skill}}, I recently {{proof_point}}. You can review the benchmark implementation here: {{portfolio}}."
+        "Focusing on {{primary_skill}}, I recently {{proof_point}}. You can see the project here: {{portfolio}}."
       ],
       "ask": [
         "Could you let me know if this role is still actively accepting candidates and what the initial screening stage looks like?",
@@ -362,7 +362,7 @@
         "Hi {{recipient_name}},\n\nI have been studying {{company}}'s architecture, specifically how your team approached {{admired_project}}."
       ],
       "proof": [
-        "As someone working extensively with {{primary_skill}}, I recently {{proof_point}}. The implementation and benchmarks are open here: {{portfolio}}.",
+        "As someone working extensively with {{primary_skill}}, I recently {{proof_point}}. The project is here: {{portfolio}}.",
         "Building primarily in {{primary_skill}}, I recently {{proof_point}} (source: {{portfolio}})."
       ],
       "ask": [
@@ -829,7 +829,7 @@
         "Hi {{recipient_name}},\n\nReaching out as I am actively preparing an application for the {{role}} opening at {{company}}."
       ],
       "proof": [
-        "I have been developing with {{primary_skill}}, and recently {{proof_point}} (verified project: {{portfolio}}).",
+        "I have been developing with {{primary_skill}}, and recently {{proof_point}} (project: {{portfolio}}).",
         "My current engineering focus is {{primary_skill}}, where I recently {{proof_point}}."
       ],
       "ask": [
@@ -1056,7 +1056,7 @@
     "blocks": {
       "hook": [
         "Hi {{recipient_name}},\n\nFollowing up on my previous note regarding {{company}}'s {{role}} engineering.",
-        "Hi {{recipient_name}},\n\nReaching back out with a short progress update on the prototype discussed last week."
+        "Hi {{recipient_name}},\n\nReaching back out with a short progress update on my project."
       ],
       "proof": [
         "Since last week, I shipped an update: {{followUpNewInfo}} (source: {{portfolio}}).",
@@ -1280,7 +1280,7 @@
       ],
       "proof": [
         "Building with {{primary_skill}}, I recently {{proofShort}}.",
-        "Specializing in {{primary_skill}}, I focus on high-throughput backend services."
+        "Specializing in {{primary_skill}}, I am early in my career and curious how stacks like yours are chosen."
       ],
       "ask": [
         "Open to connecting to follow your technical posts?",
@@ -1812,7 +1812,7 @@
         "Hi {{recipient_name}}, fellow {{college}} student following your work at {{company}}."
       ],
       "proof": [
-        "I have been focusing my preparation on core backend systems.",
+        "I have been preparing for the drive.",
         "Working diligently on technical preparation for upcoming rounds."
       ],
       "ask": [
@@ -1840,7 +1840,7 @@
       "Alumni may take time to respond during peak season."
     ],
     "whyItWorks": "Grounds the request in shared alma mater and respects character caps.",
-    "exampleFilled": "Hi Rahul, fellow NIT Warangal student preparing for Finlo's drive. I have been focusing my preparation on core backend systems. Would value connecting to learn about your path. Best, Aarav",
+    "exampleFilled": "Hi Rahul, fellow NIT Warangal student preparing for Finlo's drive. I have been preparing for the drive. Would value connecting to learn about your path. Best, Aarav",
     "followUpTemplateIds": [
       "gentle-follow-up"
     ],
@@ -3142,7 +3142,7 @@
       ],
       "proof": [
         "I have accepted another offer that closely matches my immediate location and project constraints.",
-        "I have finalized a commitment that aligns with my family and geographic priorities."
+        "I have decided to pursue another opportunity."
       ],
       "ask": [
         "I wanted to let you know immediately so your team can focus on other candidates.",
@@ -3216,7 +3216,7 @@
         "Hi {{recipient_name}},\n\nI have been following your technical engineering work on {{company}}'s {{admired_project}} with great interest."
       ],
       "proof": [
-        "I build in {{primary_skill}}, and recently ran into scaling challenges similar to those your team solved (code: {{portfolio}}).",
+        "I build in {{primary_skill}}, and recently have been reading about how teams like yours approach similar problems (code: {{portfolio}}).",
         "Developing with {{primary_skill}}, I am trying to master the system trade-offs your team documented."
       ],
       "ask": [
@@ -3244,7 +3244,7 @@
       "Senior engineers receive many inquiries; question must be specific."
     ],
     "whyItWorks": "Flattering, focused, asks for wisdom rather than favors.",
-    "exampleFilled": "Hi Rohan,\n\nI saw your contributions to Swiggy's live tracking canvas and wanted to ask for your advice as an aspiring Frontend Engineer.\n\nI build in React & TypeScript, and ran into scaling challenges similar to those your team solved (code: neha.dev).\n\nCould I ask: what is the single biggest architectural mistake early engineers make in this stack?\n\nBest regards,\nNeha",
+    "exampleFilled": "Hi Rohan,\n\nI saw your contributions to Swiggy's live tracking canvas and wanted to ask for your advice as an aspiring Frontend Engineer.\n\nI build in React & TypeScript, and have been reading about how teams like yours approach similar problems (code: neha.dev).\n\nCould I ask: what is the single biggest architectural mistake early engineers make in this stack?\n\nBest regards,\nNeha",
     "followUpTemplateIds": [],
     "lastReviewed": "2026-10-30",
     "notes": "Sharp advice ask.",
@@ -3502,7 +3502,7 @@
     ],
     "blocks": {
       "hook": [
-        "Hi {{recipient_name}},\n\nI previously interviewed for the {{role}} opening at {{company}} last year, and wanted to reach out now that the 6-month cooling period has concluded.",
+        "Hi {{recipient_name}},\n\nI applied for the {{role}} opening at {{company}} before, and I am reaching out again because I have built new skills since then.",
         "Hi {{recipient_name}},\n\nReaching back out following my interview cycle for {{company}}'s {{role}} team six months ago."
       ],
       "proof": [
@@ -3534,7 +3534,7 @@
       "Must show significant delta in technical skill."
     ],
     "whyItWorks": "Shows extraordinary resilience, receptiveness to feedback, and real quantifiable improvement.",
-    "exampleFilled": "Hi Rahul,\n\nI previously interviewed for the backend intern opening at Finlo last year, and wanted to reach out now that the 6-month cooling period has concluded.\n\nI took feedback seriously and focused on demonstrable growth in Go: built Go job queue (6.5k jobs/s) and published benchmark methodology (github.com/aarav-demo).\n\nCould my updated profile be reconsidered for upcoming requisitions?\n\nBest regards,\nAarav",
+    "exampleFilled": "Hi Rahul,\n\nI applied for the backend intern opening at Finlo before, and I am reaching out again because I have built new skills since then.\n\nI took feedback seriously and focused on demonstrable growth in Go: built Go job queue (6.5k jobs/s) and published benchmark methodology (github.com/aarav-demo).\n\nCould my updated profile be reconsidered for upcoming requisitions?\n\nBest regards,\nAarav",
     "followUpTemplateIds": [
       "gentle-follow-up"
     ],
@@ -3870,7 +3870,7 @@
         "Hi {{recipient_name}}, tracking {{company}}'s engineering developments in {{primary_skill}}."
       ],
       "proof": [
-        "I recently {{proof_point}} with reproducible benchmarks.",
+        "I recently {{proof_point}}.",
         "Focused on this stack, I recently {{proof_point}}."
       ],
       "ask": [
@@ -3898,7 +3898,7 @@
       "Engineers may check LinkedIn infrequently."
     ],
     "whyItWorks": "Respects engineer peer dynamics by focusing on shared tech stack rather than asking for favors.",
-    "exampleFilled": "Hi Rahul, saw your technical work at Finlo around Go. I recently built Go job queue (6.5k jobs/s) with reproducible benchmarks. Would value connecting with fellow developers in this domain. Cheers, Aarav",
+    "exampleFilled": "Hi Rahul, saw your technical work at Finlo around Go. I recently built Go job queue (6.5k jobs/s). Would value connecting with fellow developers in this domain. Cheers, Aarav",
     "followUpTemplateIds": [
       "gentle-follow-up"
     ],
@@ -4084,7 +4084,7 @@
         "Hi {{recipient_name}}, following {{company}}'s backend engineering work on {{primary_skill}}."
       ],
       "proof": [
-        "I recently {{proof_point}} with source on GitHub.",
+        "I recently {{proof_point}}.",
         "Building in this stack, I recently {{proof_point}}."
       ],
       "ask": [
@@ -4112,7 +4112,7 @@
       "Hiring managers prioritize delivery milestones over connection requests."
     ],
     "whyItWorks": "Leads with verifiable technical work and a low-friction question on engineering practices.",
-    "exampleFilled": "Hi Rahul, saw your team's technical focus on Go at Finlo. I recently built Go job queue (6.5k jobs/s) with source on GitHub. Would value connecting to learn how your team tackles architectural scale. Best, Aarav",
+    "exampleFilled": "Hi Rahul, saw your team's technical focus on Go at Finlo. I recently built Go job queue (6.5k jobs/s). Would value connecting to learn how your team tackles architectural scale. Best, Aarav",
     "followUpTemplateIds": [
       "gentle-follow-up"
     ],
@@ -4632,7 +4632,7 @@
         "Hi {{recipient_name}},\n\nNoticed your listing for {{role}} at {{company}} and wanted to inquire about candidate review timelines."
       ],
       "proof": [
-        "The posting highlights {{primary_skill}}. Recently, I {{proof_point}} (code and test coverage at {{portfolio}}).",
+        "The posting highlights {{primary_skill}}. Recently, I {{proof_point}} ({{portfolio}}).",
         "My project background matches the required {{primary_skill}} requirements; recently I {{proof_point}}."
       ],
       "ask": [
@@ -4660,7 +4660,7 @@
       "Recruiters receive heavy volume immediately following a new listing."
     ],
     "whyItWorks": "Confirms portal application has been made and points directly to relevant project code.",
-    "exampleFilled": "Hi Rahul,\n\nI saw Finlo's recent opening for the Backend Intern position and wanted to share my background directly.\n\nThe posting highlights Go. Recently, I built Go job queue (6.5k jobs/s) (code and test coverage at github.com/aarav-demo).\n\nCould you confirm if applications through the job portal are actively being reviewed for this batch?\n\nI have submitted my application on the portal and would be glad to provide any additional project details.\n\nBest regards,\nAarav",
+    "exampleFilled": "Hi Rahul,\n\nI saw Finlo's recent opening for the Backend Intern position and wanted to share my background directly.\n\nThe posting highlights Go. Recently, I built Go job queue (6.5k jobs/s) (github.com/aarav-demo).\n\nCould you confirm if applications through the job portal are actively being reviewed for this batch?\n\nI have submitted my application on the portal and would be glad to provide any additional project details.\n\nBest regards,\nAarav",
     "followUpTemplateIds": [
       "gentle-follow-up"
     ],
@@ -4790,7 +4790,7 @@
       ],
       "proof": [
         "I recently {{proof_point}} (published at {{portfolio}}) and am refining the concurrency design.",
-        "Working with {{primary_skill}}, I recently {{proof_point}} and wrote up the benchmark findings."
+        "Working with {{primary_skill}}, I recently {{proof_point}}."
       ],
       "ask": [
         "If you have a spare moment, would you have any feedback on how I structured the service boundaries?",

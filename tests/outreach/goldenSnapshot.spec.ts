@@ -127,7 +127,8 @@ describe('Stage 6: Golden Snapshot Regression Suite', () => {
     const hash = crypto.createHash('sha256').update(serialized, 'utf8').digest('hex');
 
     // Expected golden SHA-256 hash for deterministic corpus regression (updated for Phase 13.1 targeted template quality fixes)
-    const EXPECTED_GOLDEN_HASH = '42a8963ddedb183729fcf9598fe01ae9e6527aed51ba2f812f465f680f38e05c';
+    // Updated Dec 2026: removed claims templates invented about the candidate (benchmarks, test coverage, prior interviews, family reasons) — audit C-03; follow-up and target_role slots now render — audit C-04.
+    const EXPECTED_GOLDEN_HASH = '090451aefa439f7854b1ab8998d5626714975ddcaa70708d12dcb9334d9ea8a5';
 
     expect(hash).toBe(EXPECTED_GOLDEN_HASH);
   });

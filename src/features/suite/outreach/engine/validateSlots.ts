@@ -181,6 +181,7 @@ export function validateSlots(
     company: slots.targetCompany,
     targetRole: slots.targetRole,
     role: slots.targetRole,
+    target_role: slots.targetRole,
     recipientName: slots.recipientName,
     recipient_name: slots.recipientName,
     primarySkill: slots.primarySkill,
@@ -190,6 +191,8 @@ export function validateSlots(
     admiredProject: slots.admiredProject,
     admired_project: slots.admiredProject,
     followUpNewInfo: slots.followUpNewInfo,
+    follow_up_new_info: slots.followUpNewInfo,
+    what_changed: slots.followUpNewInfo,
   };
 
   for (const req of requiredSlots) {

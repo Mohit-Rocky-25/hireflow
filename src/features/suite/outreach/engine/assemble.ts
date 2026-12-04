@@ -83,6 +83,7 @@ export function interpolateSlots(rawText: string, slots: OutreachSlotsV2): strin
     // Role
     targetRole: norm.targetRole || '[Role]',
     role: norm.targetRole || '[Role]',
+    target_role: norm.targetRole || '[Role]',
     a_an_role: roleWithArticle,
     article_role: roleArticle,
     // Skill
@@ -105,6 +106,7 @@ export function interpolateSlots(rawText: string, slots: OutreachSlotsV2): strin
     // Follow-up
     followUpNewInfo: norm.followUpNewInfo || '[New Project Update]',
     what_changed: norm.followUpNewInfo || '[New Project Update]',
+    follow_up_new_info: norm.followUpNewInfo || '[New Project Update]',
     daysSince: String(norm.daysSince || 7),
     days_since_last_contact: String(norm.daysSince || 7),
     // Candidate
