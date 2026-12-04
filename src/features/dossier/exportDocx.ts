@@ -122,7 +122,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         new Paragraph({ text: `• Hires 2024: ${model.companyContext.hires2024 || 'Active'} ${trendStr}`.trim() }),
         new Paragraph({ text: `• Open Roles: ${model.companyContext.openRoles || 'Multiple'}` }),
         new Paragraph({ text: `• Avg Package: ${model.companyContext.avgPackage || 'Market Competitive'}` }),
-        new Paragraph({ text: `• Glassdoor Rating: ${model.companyContext.glassdoor || '4.2 / 5'}` }),
+        new Paragraph({ text: `• Glassdoor Rating: ${model.companyContext.glassdoor || 'Not available'}` }),
         new Paragraph({ text: '' })
       );
     }

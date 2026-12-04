@@ -153,7 +153,7 @@ export function TargetRoleActionPanel({
                     onClick={onLoadSampleResume}
                     className="w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-volt rounded-lg text-volt text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    Load Verified Sample Resume
+                    Load Sample Resume
                   </button>
                 </div>
               );

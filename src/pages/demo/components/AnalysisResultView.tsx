@@ -143,7 +143,7 @@ export function AnalysisResultView({
     breakdown: (result.breakdown || []).map((b) => ({
       key: b.competency.toLowerCase().replace(/[^a-z0-9]/g, '_'),
       label: formatCompetencyName(b.competency),
-      score: Math.round((b.analysis?.confidence ?? 0) * 100),
+      score: Math.round(Math.min(100, Math.max(0, b.analysis?.confidence ?? 0))),
       weight: 1,
       status: b.analysis?.status,
       reqLevel: b.reqLevel,
@@ -754,7 +754,7 @@ export function AnalysisResultView({
             },
             {
               label: 'Glassdoor',
-              value: company.glassdoor ? `${company.glassdoor} / 5` : '4.2 / 5',
+              value: company.glassdoor ? `${company.glassdoor} / 5` : 'Not available',
               sub: 'Public aggregate rating (unverified)',
               subColor: 'text-neutral-400',
             },

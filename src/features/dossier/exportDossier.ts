@@ -84,7 +84,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`- **Hires 2024**: ${model.companyContext.hires2024 || 'Active'} ${trendStr}`.trim());
       lines.push(`- **Open Roles**: ${model.companyContext.openRoles || 'Multiple'}`);
       lines.push(`- **Avg Package**: ${model.companyContext.avgPackage || 'Market Competitive'}`);
-      lines.push(`- **Glassdoor Rating**: ${model.companyContext.glassdoor || '4.2 / 5'}`);
+      lines.push(`- **Glassdoor Rating**: ${model.companyContext.glassdoor || 'Not available'}`);
       lines.push(``);
     }
 

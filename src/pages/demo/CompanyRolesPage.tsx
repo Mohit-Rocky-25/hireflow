@@ -580,7 +580,7 @@ export function CompanyRolesPage() {
                         No General Fresher / Campus Intake for {company.name}
                       </h4>
                       <p className="text-xs text-silver max-w-md mx-auto leading-relaxed">
-                        {company.name} engineering hires strictly lateral senior roles in India. There is no open campus graduate intake program.
+                        HireFlow has no verified campus program on file for {company.name}. Check {company.name}&rsquo;s official careers page for current fresher and campus openings.
                       </p>
                       <button
                         type="button"

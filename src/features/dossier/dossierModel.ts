@@ -613,9 +613,11 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
   const snapshot = rawFindings.authoritativeSnapshot;
 
   // Ensure ATS Diagnostics are 100% computed without re-running engine when an authoritativeSnapshot exists
-  if (!atsResult && !snapshot && resumeText && (jdText || roleTitle !== 'Unspecified Role')) {
+  // Only re-derive diagnostics from the REAL job description. Never score against a synthetic
+  // "<role> at <company>" string: exported numbers must equal what the user saw (audit H6).
+  if (!atsResult && !snapshot && resumeText && jdText && jdText.trim().length > 30) {
     try {
-      const resp = runAtsEngine(resumeText, jdText || (companyName ? `${roleTitle} at ${companyName}` : roleTitle));
+      const resp = runAtsEngine(resumeText, jdText, { today: new Date() });
       if (resp.success) {
         atsResult = resp.result;
       }

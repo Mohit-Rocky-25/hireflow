@@ -15,7 +15,7 @@ import {
   MintPanel,
 } from '../../ui';
 import { findCompanyBySlug, type Role } from '../../../../pages/demo/talentLensData';
-import { analyzeRoleMatch, AnalysisResult } from '../../../../pages/demo/talentLensEngine';
+import { analyzeRoleMatch, AnalysisResult, requiredYearsForRole, detectProgressionSignals } from '../../../../pages/demo/talentLensEngine';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../../pages/demo/useTalentLensStore';
 import { ArrowLeft, Play, Sparkles, CheckCircle2, ShieldCheck, ChevronRight } from 'lucide-react';
 
@@ -71,7 +71,7 @@ export function SpruceCompanyRolesPage() {
   const roleTableData = company.roles.map((role) => ({
     title: role.title,
     level: role.level,
-    compensation: role.compensation || company.avgPackage || 'Market Competitive',
+    compensation: role.compensation || 'Not available for this role',
     competencies: role.competencies?.join(', ') || 'Core Engineering',
   }));
 
@@ -204,16 +204,23 @@ export function SpruceCompanyRolesPage() {
               </div>
             </div>
 
-            {/* Six Evaluation Dimensions as Tabs per Appendix 5.10 */}
+            {!resumeText?.trim() && (
+              <div className="p-3 rounded-sp-xs border border-sp-hairline bg-sp-info-bg text-sp-info-text sp-body-sm" role="status">
+                These results use HireFlow&rsquo;s built-in sample resume because you have not added yours yet.
+                Go back to TalentLens and paste or upload your resume to see your own fit.
+              </div>
+            )}
+
+            {/* Six evaluation views, all computed from the analysis result */}
             <div className="space-y-6">
               <Tabs
                 items={[
                   { id: 'skills', label: '1. Hard Skills Alignment' },
                   { id: 'experience', label: '2. Experience & Title' },
-                  { id: 'domain', label: '3. Domain & Scale' },
+                  { id: 'domain', label: '3. Gaps to Close' },
                   { id: 'education', label: '4. Education & Certs' },
                   { id: 'redflags', label: '5. Red Flags & Gaps' },
-                  { id: 'decision', label: '6. Recruiter Decision' },
+                  { id: 'decision', label: '6. Readiness Summary' },
                 ]}
                 activeId={activeAnalysisTab}
                 onChange={(id) => setActiveAnalysisTab(id)}
@@ -225,7 +232,8 @@ export function SpruceCompanyRolesPage() {
                   <h4 className="sp-h3 text-sp-ink">Core Technical Competency Breakdown</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {analysisResult.breakdown.map((item, idx) => {
-                      const compScore = Math.round(item.analysis.confidence * 100);
+                      const rawConf = item.analysis.confidence;
+                      const compScore = Math.round(Math.min(100, Math.max(0, rawConf <= 1 ? rawConf * 100 : rawConf)));
                       const compSummary =
                         item.analysis.gaps.length > 0
                           ? item.analysis.gaps[0]
@@ -251,68 +259,106 @@ export function SpruceCompanyRolesPage() {
                 </div>
               )}
 
-              {/* Tab 2: Experience & Title */}
-              {activeAnalysisTab === 'experience' && (
-                <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
-                  <h4 className="sp-h3 text-sp-ink">Experience &amp; Seniority Level Match</h4>
-                  <p className="sp-body text-sp-body leading-relaxed">
-                    Evaluated against {company.name}&rsquo;s canonical {selectedRole?.level} promotion requirements. 
-                    Candidate evidence exhibits demonstrated competency across core day-to-day responsibilities.
-                  </p>
-                  <div className="flex items-center gap-3 pt-2">
-                    <StatusChip status="matched" label="Seniority Aligned" />
-                    <span className="sp-caption text-sp-muted">0-2 Years Entry Band</span>
+              {/* Tab 2: Experience & Title (from the scoring trace, never canned text) */}
+              {activeAnalysisTab === 'experience' && (() => {
+                const expPillar = analysisResult.trace?.pillars?.find((p) => p.id === 'experience_fit');
+                const requiredYears = requiredYearsForRole(selectedRole);
+                const datedYears = detectProgressionSignals(activeResumeText, new Date()).yearsOfExperience;
+                const meets = datedYears >= requiredYears;
+                return (
+                  <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
+                    <h4 className="sp-h3 text-sp-ink">Experience &amp; Seniority Level Match</h4>
+                    <p className="sp-body text-sp-body leading-relaxed">
+                      This role ({selectedRole?.level}{selectedRole?.experienceLevel ? `, ${selectedRole.experienceLevel}` : ''}) asks for
+                      about {requiredYears} year{requiredYears === 1 ? '' : 's'} of experience. Your dated roles add up to {datedYears} year{datedYears === 1 ? '' : 's'}.
+                    </p>
+                    <div className="flex items-center gap-3 pt-2 flex-wrap">
+                      <StatusChip status={meets ? 'matched' : 'partial'} label={meets ? 'Experience meets the role' : 'Below the role\u2019s experience ask'} />
+                      {expPillar && expPillar.applicable && (
+                        <span className="sp-caption text-sp-muted">Experience fit score: {Math.round(expPillar.rawScore)}/100</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
-              {/* Tab 3: Domain & Scale */}
-              {activeAnalysisTab === 'domain' && (
-                <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
-                  <h4 className="sp-h3 text-sp-ink">Domain Relevance &amp; Traffic Volume</h4>
-                  <p className="sp-body text-sp-body leading-relaxed">
-                    Production systems at {company.name} require proven handling of concurrency, distributed storage, and failover latency.
-                  </p>
-                  <div className="flex items-center gap-3 pt-2">
-                    <StatusChip status="partial" label="Scale Targets Pending" />
-                    <span className="sp-caption text-sp-muted">Recommend building High-Throughput Queue project</span>
+              {/* Tab 3: Gaps to close (from the competency breakdown) */}
+              {activeAnalysisTab === 'domain' && (() => {
+                const gaps = analysisResult.breakdown.filter((b) => b.analysis.status === 'absent' || b.analysis.status === 'working');
+                return (
+                  <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
+                    <h4 className="sp-h3 text-sp-ink">Gaps to Close for This Role</h4>
+                    {gaps.length === 0 ? (
+                      <p className="sp-body text-sp-body leading-relaxed">
+                        Every competency this role lists has at least strong evidence in your resume.
+                      </p>
+                    ) : (
+                      <ul className="space-y-2">
+                        {gaps.map((g) => (
+                          <li key={g.competency} className="sp-body-sm text-sp-body">
+                            <span className="font-bold text-sp-ink">{g.competency}</span>{' '}
+                            <span className="text-sp-muted">({g.analysis.status === 'absent' ? 'no evidence found' : 'only working-level evidence'})</span>
+                            {g.analysis.gaps[0] ? <span className="block sp-caption text-sp-muted">{g.analysis.gaps[0]}</span> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
-              {/* Tab 4: Education & Certs */}
+              {/* Tab 4: Education & Certs (only what was actually evaluated) */}
               {activeAnalysisTab === 'education' && (
                 <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
-                  <h4 className="sp-h3 text-sp-ink">Education &amp; Credential Validation</h4>
-                  <p className="sp-body text-sp-body leading-relaxed">
-                    Candidate degrees and accredited coursework meet the baseline campus qualification criteria for {company.name}.
-                  </p>
-                  <div className="flex items-center gap-3 pt-2">
-                    <StatusChip status="matched" label="Eligibility Gate Cleared" />
-                  </div>
+                  <h4 className="sp-h3 text-sp-ink">Education &amp; Eligibility</h4>
+                  {analysisResult.eligibilityStatus ? (
+                    <>
+                      <p className="sp-body text-sp-body leading-relaxed">{analysisResult.eligibilityStatus.reason}</p>
+                      <div className="flex items-center gap-3 pt-2 flex-wrap">
+                        <StatusChip
+                          status={analysisResult.eligibilityStatus.status === 'pass' ? 'matched' : 'partial'}
+                          label={analysisResult.eligibilityStatus.label}
+                        />
+                        <span className="sp-caption text-sp-muted">
+                          Source: {analysisResult.eligibilityStatus.sourceName}
+                          {analysisResult.eligibilityStatus.lastReviewed ? ` (reviewed ${analysisResult.eligibilityStatus.lastReviewed})` : ''}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="sp-body text-sp-body leading-relaxed">
+                      Not evaluated. TalentLens only checks education cut-offs when you enter your degree, CGPA and batch year.
+                    </p>
+                  )}
                 </div>
               )}
 
-              {/* Tab 5: Red Flags & Gaps */}
-              {activeAnalysisTab === 'redflags' && (
-                <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
-                  <h4 className="sp-h3 text-sp-ink">Red Flags &amp; Keyword Stuffing Scan</h4>
-                  <p className="sp-body text-sp-body leading-relaxed">
-                    Zero keyword stuffing detected. Natural density verified across experience bullets.
-                  </p>
-                  <div className="flex items-center gap-3 pt-2">
-                    <StatusChip status="matched" label="Clean Parser Score" />
+              {/* Tab 5: Red Flags & Gaps (real anti-gaming signals) */}
+              {activeAnalysisTab === 'redflags' && (() => {
+                const flagged = analysisResult.breakdown.filter((b) => b.analysis.antiGamingFlag);
+                return (
+                  <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
+                    <h4 className="sp-h3 text-sp-ink">Red Flags &amp; Keyword Stuffing Scan</h4>
+                    <p className="sp-body text-sp-body leading-relaxed">
+                      {flagged.length === 0
+                        ? 'No competency was flagged for keyword stuffing: every keyword found also appears in a working sentence.'
+                        : `Keyword stuffing suspected for: ${flagged.map((f) => f.competency).join(', ')}. These skills appear in lists without a sentence showing the work.`}
+                    </p>
+                    <div className="flex items-center gap-3 pt-2">
+                      <StatusChip status={flagged.length === 0 ? 'matched' : 'partial'} label={flagged.length === 0 ? 'No stuffing detected' : `${flagged.length} flagged`} />
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
-              {/* Tab 6: Recruiter Decision */}
+              {/* Tab 6: Readiness summary (HireFlow's estimate, not a recruiter decision) */}
               {activeAnalysisTab === 'decision' && (
                 <MintPanel className="p-6 space-y-3">
-                  <span className="sp-eyebrow text-sp-primary-text font-bold">Recruiter Screening Verdict</span>
-                  <h4 className="sp-h2 text-sp-ink">Shortlist Recommended</h4>
+                  <span className="sp-eyebrow text-sp-primary-text font-bold">HireFlow Readiness Estimate</span>
+                  <h4 className="sp-h2 text-sp-ink">{analysisResult.readinessLabel}</h4>
                   <p className="sp-body text-sp-body leading-relaxed">
-                    The candidate meets the core technical threshold for an interview loop. Focus preparation on DSA and architecture trade-offs.
+                    {analysisResult.score}/100 against {company.name}&rsquo;s {selectedRole?.title} competency list. This is HireFlow&rsquo;s
+                    own estimate from your resume text; it does not predict what {company.name}&rsquo;s recruiters or systems will decide.
                   </p>
                 </MintPanel>
               )}

@@ -698,10 +698,9 @@ export function groundConventionalRole(role: Role, company: Company): Role {
   const companyKey = company.id.toLowerCase();
   const portalInfo = BIG_TECH_PORTALS_REGISTRY[companyKey];
 
-  const portalUrl = portalInfo?.portalUrl || `https://${companyKey.replace(/[^a-z0-9]/g, '')}.com/careers`;
-  const rubricName =
-    portalInfo?.rubricName ||
-    `Official ${company.name} Engineering Competency Ladder (${company.tier || 'Enterprise'} Standard)`;
+  // Provenance is never upgraded: only a registered portal counts as a source (audit TL-01/TL-02).
+  const portalUrl: string | null = portalInfo?.portalUrl ?? role.sourceUrl ?? null;
+  const rubricName = portalInfo?.rubricName || role.source || `HireFlow representative role profile for ${company.name} (not an official job posting)`;
 
   // Preserve exact role.level for fixture matching invariants
   const companyLevelCode = portalInfo?.levelMapping && portalInfo.levelMapping[role.level]
@@ -716,15 +715,18 @@ export function groundConventionalRole(role: Role, company: Company): Role {
     ...role,
     companyLevelCode,
     selectionProcess: role.selectionProcess && role.selectionProcess.length > 0 ? role.selectionProcess : selectionProcess,
+    // Senior roles must not inherit the company-wide pay band (audit TL-09)
+    compensation:
+      role.compensation && role.compensation === company.avgPackage && !/^(?:entry|intern|fresher|new\s*grad|graduate|sde[\s-]?1|l3|associate)/i.test(role.level || '')
+        ? undefined
+        : role.compensation,
     source: rubricName,
     sourceUrl: portalUrl,
-    lastVerified: '2025-01-15',
-    confidence: 'high',
-    status: 'verified',
-    dataStatus: 'curated_benchmark',
+    lastVerified: role.lastVerified ?? null,
+    confidence: portalInfo ? (role.confidence ?? 'medium') : (role.confidence ?? 'low'),
+    status: role.status ?? 'unverified',
+    dataStatus: role.dataStatus || 'curated_benchmark',
     profileKind: 'representative',
-    verificationSource: 'Official Corporate Engineering Competency Ladder & Public Career Architecture',
-    verifiedAt: '2025-01-15T00:00:00Z',
   };
 }
 
@@ -735,12 +737,11 @@ export function enrichCompanyWithBigTechGrounding(company: Company): Company {
   const companyKey = company.id.toLowerCase();
   const portalInfo = BIG_TECH_PORTALS_REGISTRY[companyKey];
 
-  const companySourceUrl =
-    company.sourceUrl || portalInfo?.portalUrl || `https://${companyKey.replace(/[^a-z0-9]/g, '')}.com/careers`;
+  const companySourceUrl = company.sourceUrl || portalInfo?.portalUrl || null;
   const companySource =
     company.source && company.source !== 'HireFlow Curated Dataset 2024-25'
       ? company.source
-      : portalInfo?.rubricName || `Official ${company.name} Corporate Engineering Standards`;
+      : portalInfo?.rubricName || `HireFlow curated company profile for ${company.name}`;
 
   const updatedRoles = (company.roles || []).map((r) => groundConventionalRole(r, company));
 
@@ -748,9 +749,9 @@ export function enrichCompanyWithBigTechGrounding(company: Company): Company {
     ...company,
     source: companySource,
     sourceUrl: companySourceUrl,
-    lastVerified: company.lastVerified || '2025-01-15',
-    confidence: company.confidence === 'low' ? 'high' : company.confidence || 'high',
-    status: company.status === 'unverified' ? 'verified' : company.status || 'verified',
+    lastVerified: company.lastVerified ?? null,
+    confidence: company.confidence ?? 'low',
+    status: company.status ?? 'unverified',
     dataStatus: company.dataStatus || 'curated_benchmark',
     roles: updatedRoles,
   };

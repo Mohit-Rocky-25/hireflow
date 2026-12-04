@@ -19,6 +19,9 @@ import {
   EligibilityCandidateInput,
 } from '../../scoring/core';
 import { CANONICAL_SCORING_SPEC } from '../../scoring/spec';
+import { splitResumeSections } from '../../features/ats/engine/sectionSplitter';
+import { parseExperienceSection } from '../../features/ats/engine/experienceParser';
+import { calculateTenure, DEFAULT_ANCHOR_DATE } from '../../features/ats/engine/tenureCalculator';
 import { MARKET_ENTRIES, MarketEntry } from '../../data/market';
 import { CURRICULUM_DOMAINS } from '../../data/curriculum/curriculumData';
 import { PRACTICE_TRACKS } from '../../data/practiceTracks';
@@ -229,11 +232,12 @@ export function verifyKeywordInContext(text: string, keyword: string): { inConte
     'built', 'developed', 'designed', 'implemented', 'used', 'worked', 'deployed',
     'architected', 'migrated', 'maintained', 'optimized', 'integrated', 'scaled', 'led',
     'created', 'shipped', 'managed', 'contributed', 'reduced', 'improved', 'automated',
-    'engineered', 'packaged', 'tested', 'monitored',
+    'engineered', 'packaged', 'tested', 'monitored', 'solved', 'ranked', 'achieved', 'qualified', 'rated',
+    'optimised', 'containerised', 'analysed', 'won',
   ];
   const contextSentences = sentences.filter((s) => {
     const sl = s.toLowerCase();
-    const hasKw = matchesTokenSafely(s, keyword).found || matchesTokenSafely(sl, keyword).found;
+    const hasKw = matchesTokenSafely(s, keyword).found;
     return hasKw && experienceMarkers.some((m) => sl.includes(m));
   });
   return { inContext: contextSentences.length > 0, contextSentences: contextSentences.slice(0, 2) };
@@ -293,26 +297,64 @@ export function parseImpactMetrics(text: string): {
   return { hasScale: scaleDetails.length > 0, hasMetrics: metricDetails.length > 0, hasTeamSize, hasProduction, scaleDetails, metricDetails };
 }
 
-export function detectProgressionSignals(text: string): {
+/**
+ * Minimum years a role asks for: the role's own experienceLevel ("2-5 years" -> 2), else its level.
+ * Never derived from the candidate (audit TL-10).
+ */
+export function requiredYearsForRole(role?: { experienceLevel?: string; level?: string } | null): number {
+  const m = role?.experienceLevel?.match(/(\d+(?:\.\d+)?)/);
+  if (m) return parseFloat(m[1]);
+  switch (normalizeLevel(role?.level)) {
+    case 'lead':
+      return 8;
+    case 'senior':
+      return 5;
+    case 'mid':
+      return 2;
+    default:
+      return 0;
+  }
+}
+
+/**
+ * Dated professional experience from the resume's own role dates, using the same section splitter,
+ * date parser and tenure calculator as the ATS Roaster. A "5+ years" sentence is a claim, not evidence.
+ */
+export function computeDatedProfessionalYears(text: string, asOf: Date = DEFAULT_ANCHOR_DATE): number {
+  try {
+    const sections = splitResumeSections(text);
+    const expSections = sections.filter((s) => s.type === 'experience');
+    if (expSections.length === 0) return 0;
+    const entries = parseExperienceSection(expSections, { resumeText: text, asOfDate: asOf });
+    if (entries.length === 0) return 0;
+    const tenure = calculateTenure(entries, { asOfDate: asOf });
+    return Math.round((tenure.totalProfessionalMonths / 12) * 10) / 10;
+  } catch {
+    return 0;
+  }
+}
+
+export function detectProgressionSignals(text: string, asOf: Date = DEFAULT_ANCHOR_DATE): {
   hasProgression: boolean;
   yearsOfExperience: number;
+  claimedYearsOfExperience?: number;
   hasPremiumEdu: boolean;
   hasOpenSource: boolean;
   details: string[];
 } {
   const tl = text.toLowerCase();
-  let yearsOfExperience = 0;
   const yrMatch = /(\d+)\+?\s*(years?|yrs?)\s*(of\s*)?(experience|exp|working|in\s+)/i.exec(tl);
-  if (yrMatch) yearsOfExperience = parseInt(yrMatch[1], 10);
+  const claimedYearsOfExperience = yrMatch ? parseInt(yrMatch[1], 10) : undefined;
+  const yearsOfExperience = computeDatedProfessionalYears(text, asOf);
   const hasPremiumEdu = /\b(iit|nit|bits\s+pilani|iiit|iisc|iim|mit\b|stanford|berkeley|cmu|carnegie\s+mellon|waterloo|oxford|cambridge)\b/i.test(tl);
   const hasOpenSource = /github\.com\/([\w-]+\/[\w-]+)|open[- ]?source\s+contributor|maintainer\s+of|published\s+(npm|pypi)|(\d+)\s*stars?\s+on\s+github/i.test(tl);
   const hasProgression = /promoted|senior\s+engineer|lead\s+engineer|principal|staff\s+engineer|architect|engineering\s+manager|founded|co-?founded/i.test(tl);
   const details: string[] = [];
-  if (yearsOfExperience > 0) details.push(`${yearsOfExperience}+ years experience`);
+  if (yearsOfExperience > 0) details.push(`${yearsOfExperience} years of dated professional experience`);
   if (hasPremiumEdu) details.push('Recognized institution reference');
   if (hasOpenSource) details.push('Open source / public repository presence');
   if (hasProgression) details.push('Career growth signals');
-  return { hasProgression, yearsOfExperience, hasPremiumEdu, hasOpenSource, details };
+  return { hasProgression, yearsOfExperience, claimedYearsOfExperience, hasPremiumEdu, hasOpenSource, details };
 }
 
 /**
@@ -345,7 +387,7 @@ export function deepAnalyzeCompetency(
 
   // Layer 1: Keyword discovery using boundary-safe token matching
   const kwMatches = signals.keywords.filter(
-    (kw) => matchesTokenSafely(resumeText, kw).found || matchesTokenSafely(text, kw).found
+    (kw) => matchesTokenSafely(resumeText, kw).found
   );
   const l1Score = Math.min(100, kwMatches.length * 20);
 
@@ -522,7 +564,9 @@ export function computeScore(
   const compNames = Object.keys(reqLevels).join(' ').toLowerCase();
   const title = (role?.title || '').toLowerCase();
   let roleFamily: ScoringContext['roleFamily'] = 'General';
-  if (/frontend|react|ui|web/i.test(title) || /react|typescript/i.test(compNames)) {
+  if (/\b(?:data|ml|machine\s+learning|ai|scientist|analytics)\b/i.test(title)) {
+    roleFamily = 'Data/ML';
+  } else if (/\b(?:frontend|front-end|react|ui|web)\b/i.test(title) || /react|typescript/i.test(compNames)) {
     roleFamily = 'Frontend';
   } else if (/backend|api|server|cloud/i.test(title) || /java|golang|python|spring/i.test(compNames)) {
     roleFamily = 'Backend';
@@ -577,7 +621,7 @@ export function computeScore(
     jdLevel: mapLevelToJdSeniority(normalizeLevel(role?.level)),
     archetype,
     candidateYearsExperience: progression.yearsOfExperience,
-    requiredYearsExperience: experienceLevel === '2+ yrs' ? 2 : 0,
+    requiredYearsExperience: requiredYearsForRole(role),
   };
 
   const trace = runScoringEngine(context, effectiveResumeData, {
@@ -993,7 +1037,9 @@ export function generateImprovementPlan(
   const compNames = Object.keys(reqLevels).join(' ').toLowerCase();
   const title = (role?.title || '').toLowerCase();
   let roleFamily: ScoringContext['roleFamily'] = 'General';
-  if (/frontend|react|ui|web/i.test(title) || /react|typescript/i.test(compNames)) {
+  if (/\b(?:data|ml|machine\s+learning|ai|scientist|analytics)\b/i.test(title)) {
+    roleFamily = 'Data/ML';
+  } else if (/\b(?:frontend|front-end|react|ui|web)\b/i.test(title) || /react|typescript/i.test(compNames)) {
     roleFamily = 'Frontend';
   } else if (/backend|api|server|cloud/i.test(title) || /java|golang|python|spring/i.test(compNames)) {
     roleFamily = 'Backend';
@@ -1045,7 +1091,7 @@ export function generateImprovementPlan(
       jdLevel,
       archetype,
       candidateYearsExperience: nextProgression.yearsOfExperience,
-      requiredYearsExperience: nextExpLevel === '2+ yrs' ? 2 : 0,
+      requiredYearsExperience: requiredYearsForRole(role),
     };
     const rescoreTrace = runScoringEngine(nextContext, nextEffectiveResumeData, {
       tool: 'talentlens',
@@ -1438,7 +1484,9 @@ export function calculateCalibratedReadinessScore(
   const compNames = role.competencies.join(' ').toLowerCase();
   const title = (role.title || '').toLowerCase();
   let roleFamily: ScoringContext['roleFamily'] = 'General';
-  if (/frontend|react|ui|web/i.test(title) || /react|typescript/i.test(compNames)) {
+  if (/\b(?:data|ml|machine\s+learning|ai|scientist|analytics)\b/i.test(title)) {
+    roleFamily = 'Data/ML';
+  } else if (/\b(?:frontend|front-end|react|ui|web)\b/i.test(title) || /react|typescript/i.test(compNames)) {
     roleFamily = 'Frontend';
   } else if (/backend|api|server|cloud/i.test(title) || /java|golang|python|spring/i.test(compNames)) {
     roleFamily = 'Backend';
@@ -1494,7 +1542,7 @@ export function calculateCalibratedReadinessScore(
     jdLevel: mapLevelToJdSeniority(normalizeLevel(role?.level)),
     archetype,
     candidateYearsExperience: progression.yearsOfExperience,
-    requiredYearsExperience: experienceLevel === '2+ yrs' ? 2 : 0,
+    requiredYearsExperience: requiredYearsForRole(role),
     candidateCgpa: intake?.cgpa,
     candidateBatchYear: intake?.batchYear,
   };
@@ -1629,7 +1677,9 @@ export function analyzeRoleMatch(
   const compNames = role.competencies.join(' ').toLowerCase();
   const title = (role.title || '').toLowerCase();
   let roleFamily: ScoringContext['roleFamily'] = 'General';
-  if (/frontend|react|ui|web/i.test(title) || /react|typescript/i.test(compNames)) {
+  if (/\b(?:data|ml|machine\s+learning|ai|scientist|analytics)\b/i.test(title)) {
+    roleFamily = 'Data/ML';
+  } else if (/\b(?:frontend|front-end|react|ui|web)\b/i.test(title) || /react|typescript/i.test(compNames)) {
     roleFamily = 'Frontend';
   } else if (/backend|api|server|cloud/i.test(title) || /java|golang|python|spring/i.test(compNames)) {
     roleFamily = 'Backend';
@@ -1685,7 +1735,7 @@ export function analyzeRoleMatch(
     jdLevel: mapLevelToJdSeniority(normalizeLevel(role?.level)),
     archetype,
     candidateYearsExperience: progression.yearsOfExperience,
-    requiredYearsExperience: experienceLevel === '2+ yrs' ? 2 : 0,
+    requiredYearsExperience: requiredYearsForRole(role),
     candidateCgpa: intake?.cgpa,
     candidateBatchYear: intake?.batchYear,
   };

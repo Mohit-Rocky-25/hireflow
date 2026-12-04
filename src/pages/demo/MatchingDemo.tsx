@@ -349,7 +349,7 @@ Include:
                         onClick={() => setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName)}
                         className="px-3 py-1 rounded bg-volt !text-black font-bold text-xs font-mono uppercase tracking-wider hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-colors cursor-pointer"
                       >
-                        Load Verified Sample Resume
+                        Load Sample Resume
                       </button>
                     </div>
                   </div>
@@ -599,7 +599,7 @@ Include:
                         </div>
                         <div className="bg-black rounded p-2 text-center border border-charcoal">
                           <div className="text-xs font-bold text-white font-mono flex items-center justify-center gap-1">
-                            <span>{company.glassdoor || '4.2'}</span>
+                            <span>{company.glassdoor || '—'}</span>
                           </div>
                           <div className="text-[10px] text-silver uppercase tracking-[0.5px]">Rating</div>
                         </div>

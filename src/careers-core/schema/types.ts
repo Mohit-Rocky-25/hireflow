@@ -9,7 +9,7 @@ export interface ProvenanceSource {
   url: string;
   title: string;
   publisher: string;
-  type: 'official' | 'news' | 'placement-report' | 'aggregator' | 'interview-pattern';
+  type: 'official' | 'news' | 'placement-report' | 'aggregator' | 'interview-pattern' | 'search';
   accessed: string;
 }
 

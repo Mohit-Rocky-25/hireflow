@@ -417,7 +417,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       },
       {
         label: 'GLASSDOOR',
-        val: model.companyContext.glassdoor || '4.2 / 5',
+        val: model.companyContext.glassdoor || 'Not available',
         sub: 'VERIFIED RATING',
         color: rgb(0.1, 0.2, 0.4),
       },

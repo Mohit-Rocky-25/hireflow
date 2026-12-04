@@ -31,11 +31,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Google%20India%20careers%20India",
           "title": "Google India Official Careers & Engineering Ladder",
           "publisher": "Google India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -66,11 +66,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Microsoft%20India%20careers%20India",
           "title": "Microsoft India Official Careers & Engineering Ladder",
           "publisher": "Microsoft India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -102,11 +102,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Amazon%20India%20careers%20India",
           "title": "Amazon India Official Careers & Engineering Ladder",
           "publisher": "Amazon India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -137,11 +137,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Meta%20India%20careers%20India",
           "title": "Meta India Official Careers & Engineering Ladder",
           "publisher": "Meta India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -169,11 +169,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Apple%20India%20careers%20India",
           "title": "Apple India Official Careers & Engineering Ladder",
           "publisher": "Apple India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -201,11 +201,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Uber%20India%20careers%20India",
           "title": "Uber India Official Careers & Engineering Ladder",
           "publisher": "Uber India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -232,11 +232,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Atlassian%20India%20careers%20India",
           "title": "Atlassian India Official Careers & Engineering Ladder",
           "publisher": "Atlassian India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -264,11 +264,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Adobe%20India%20careers%20India",
           "title": "Adobe India Official Careers & Engineering Ladder",
           "publisher": "Adobe India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -296,11 +296,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Salesforce%20India%20careers%20India",
           "title": "Salesforce India Official Careers & Engineering Ladder",
           "publisher": "Salesforce India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -329,11 +329,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Oracle%20India%20(OCI)%20careers%20India",
           "title": "Oracle India (OCI) Official Careers & Engineering Ladder",
           "publisher": "Oracle India (OCI)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -362,11 +362,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Intel%20India%20careers%20India",
           "title": "Intel India Official Careers & Engineering Ladder",
           "publisher": "Intel India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -396,11 +396,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=NVIDIA%20India%20careers%20India",
           "title": "NVIDIA India Official Careers & Engineering Ladder",
           "publisher": "NVIDIA India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -431,11 +431,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Qualcomm%20India%20careers%20India",
           "title": "Qualcomm India Official Careers & Engineering Ladder",
           "publisher": "Qualcomm India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -462,11 +462,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Cisco%20Systems%20India%20careers%20India",
           "title": "Cisco Systems India Official Careers & Engineering Ladder",
           "publisher": "Cisco Systems India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -493,11 +493,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=LinkedIn%20India%20careers%20India",
           "title": "LinkedIn India Official Careers & Engineering Ladder",
           "publisher": "LinkedIn India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -525,11 +525,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Netflix%20India%20careers%20India",
           "title": "Netflix India Official Careers & Engineering Ladder",
           "publisher": "Netflix India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -556,11 +556,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Flipkart%20careers%20India",
           "title": "Flipkart Official Careers & Engineering Ladder",
           "publisher": "Flipkart",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -587,11 +587,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Swiggy%20careers%20India",
           "title": "Swiggy Official Careers & Engineering Ladder",
           "publisher": "Swiggy",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -618,11 +618,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Zomato%20careers%20India",
           "title": "Zomato Official Careers & Engineering Ladder",
           "publisher": "Zomato",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -649,11 +649,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Razorpay%20careers%20India",
           "title": "Razorpay Official Careers & Engineering Ladder",
           "publisher": "Razorpay",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -681,11 +681,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Zoho%20careers%20India",
           "title": "Zoho Official Careers & Engineering Ladder",
           "publisher": "Zoho",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -713,11 +713,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=PhonePe%20careers%20India",
           "title": "PhonePe Official Careers & Engineering Ladder",
           "publisher": "PhonePe",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -745,11 +745,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Paytm%20(One97)%20careers%20India",
           "title": "Paytm (One97) Official Careers & Engineering Ladder",
           "publisher": "Paytm (One97)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -776,11 +776,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=CRED%20careers%20India",
           "title": "CRED Official Careers & Engineering Ladder",
           "publisher": "CRED",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -807,11 +807,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Meesho%20careers%20India",
           "title": "Meesho Official Careers & Engineering Ladder",
           "publisher": "Meesho",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -839,11 +839,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Zepto%20careers%20India",
           "title": "Zepto Official Careers & Engineering Ladder",
           "publisher": "Zepto",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -870,11 +870,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Ola%20careers%20India",
           "title": "Ola Official Careers & Engineering Ladder",
           "publisher": "Ola",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -902,11 +902,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Freshworks%20careers%20India",
           "title": "Freshworks Official Careers & Engineering Ladder",
           "publisher": "Freshworks",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -933,11 +933,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Groww%20careers%20India",
           "title": "Groww Official Careers & Engineering Ladder",
           "publisher": "Groww",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -964,11 +964,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Dream11%20(Sporta%20Tech)%20careers%20India",
           "title": "Dream11 (Sporta Tech) Official Careers & Engineering Ladder",
           "publisher": "Dream11 (Sporta Tech)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -995,11 +995,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Myntra%20careers%20India",
           "title": "Myntra Official Careers & Engineering Ladder",
           "publisher": "Myntra",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1027,11 +1027,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Nykaa%20careers%20India",
           "title": "Nykaa Official Careers & Engineering Ladder",
           "publisher": "Nykaa",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1058,11 +1058,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=InMobi%20careers%20India",
           "title": "InMobi Official Careers & Engineering Ladder",
           "publisher": "InMobi",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1089,11 +1089,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=ShareChat%20(Mohalla%20Tech)%20careers%20India",
           "title": "ShareChat (Mohalla Tech) Official Careers & Engineering Ladder",
           "publisher": "ShareChat (Mohalla Tech)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1121,11 +1121,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Goldman%20Sachs%20India%20careers%20India",
           "title": "Goldman Sachs India Official Careers & Engineering Ladder",
           "publisher": "Goldman Sachs India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1153,11 +1153,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Walmart%20Global%20Tech%20India%20careers%20India",
           "title": "Walmart Global Tech India Official Careers & Engineering Ladder",
           "publisher": "Walmart Global Tech India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1185,11 +1185,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Morgan%20Stanley%20India%20careers%20India",
           "title": "Morgan Stanley India Official Careers & Engineering Ladder",
           "publisher": "Morgan Stanley India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1218,11 +1218,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=JPMorgan%20Chase%20India%20careers%20India",
           "title": "JPMorgan Chase India Official Careers & Engineering Ladder",
           "publisher": "JPMorgan Chase India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1250,11 +1250,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=American%20Express%20India%20careers%20India",
           "title": "American Express India Official Careers & Engineering Ladder",
           "publisher": "American Express India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1281,11 +1281,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Target%20India%20careers%20India",
           "title": "Target India Official Careers & Engineering Ladder",
           "publisher": "Target India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1312,11 +1312,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Visa%20India%20careers%20India",
           "title": "Visa India Official Careers & Engineering Ladder",
           "publisher": "Visa India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1343,11 +1343,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Mastercard%20India%20careers%20India",
           "title": "Mastercard India Official Careers & Engineering Ladder",
           "publisher": "Mastercard India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1374,11 +1374,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=PayPal%20India%20careers%20India",
           "title": "PayPal India Official Careers & Engineering Ladder",
           "publisher": "PayPal India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1411,11 +1411,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Tata%20Consultancy%20Services%20(TCS)%20careers%20India",
           "title": "Tata Consultancy Services (TCS) Official Careers & Engineering Ladder",
           "publisher": "Tata Consultancy Services (TCS)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1447,11 +1447,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Infosys%20careers%20India",
           "title": "Infosys Official Careers & Engineering Ladder",
           "publisher": "Infosys",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1482,11 +1482,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Wipro%20careers%20India",
           "title": "Wipro Official Careers & Engineering Ladder",
           "publisher": "Wipro",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1517,11 +1517,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=HCLTech%20careers%20India",
           "title": "HCLTech Official Careers & Engineering Ladder",
           "publisher": "HCLTech",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1553,11 +1553,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Cognizant%20(CTS)%20careers%20India",
           "title": "Cognizant (CTS) Official Careers & Engineering Ladder",
           "publisher": "Cognizant (CTS)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1589,11 +1589,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Accenture%20India%20careers%20India",
           "title": "Accenture India Official Careers & Engineering Ladder",
           "publisher": "Accenture India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1620,11 +1620,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Capgemini%20India%20careers%20India",
           "title": "Capgemini India Official Careers & Engineering Ladder",
           "publisher": "Capgemini India",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1655,11 +1655,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Tech%20Mahindra%20careers%20India",
           "title": "Tech Mahindra Official Careers & Engineering Ladder",
           "publisher": "Tech Mahindra",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1689,11 +1689,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=LTIMindtree%20careers%20India",
           "title": "LTIMindtree Official Careers & Engineering Ladder",
           "publisher": "LTIMindtree",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1723,11 +1723,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Tata%20Motors%20careers%20India",
           "title": "Tata Motors Official Careers & Engineering Ladder",
           "publisher": "Tata Motors",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1758,11 +1758,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Larsen%20%26%20Toubro%20(L%26T)%20careers%20India",
           "title": "Larsen & Toubro (L&T) Official Careers & Engineering Ladder",
           "publisher": "Larsen & Toubro (L&T)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1792,11 +1792,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Bosch%20India%20(BGSW)%20careers%20India",
           "title": "Bosch India (BGSW) Official Careers & Engineering Ladder",
           "publisher": "Bosch India (BGSW)",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
@@ -1826,11 +1826,11 @@ export const PLATFORM_COMPANIES: PlatformCompany[] = [
           "url": "https://www.google.com/search?q=Mahindra%20%26%20Mahindra%20careers%20India",
           "title": "Mahindra & Mahindra Official Careers & Engineering Ladder",
           "publisher": "Mahindra & Mahindra",
-          "type": "official",
+          "type": "search",
           "accessed": "2026-10-10"
         }
       ],
-      "confidence": "high",
+      "confidence": "low",
       "lastVerified": "2026-10-10",
       "dataYear": "2026"
     }
