@@ -38,6 +38,7 @@ import {
   Clock,
   CheckCircle2,
 } from 'lucide-react';
+import { useRevealOnChange } from '../../../../lib/useRevealOnChange';
 
 const TRACK_OPTIONS = [
   { id: 'fullstack', title: 'Full-Stack & Cloud', desc: 'React, Node.js, Go, Distributed APIs & PostgreSQL' },
@@ -49,6 +50,7 @@ export function SpruceBuildBriefsPage() {
   const { profile } = useProfile();
 
   const [activeTab, setActiveTab] = useState<'bundle' | 'library'>('bundle');
+  const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [selectedTrack, setSelectedTrack] = useState<string>('fullstack');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedDomain, setSelectedDomain] = useState<string>('all');
@@ -173,6 +175,7 @@ export function SpruceBuildBriefsPage() {
 
         {/* Tab Switcher: Bundler vs Library */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-sp-hairline">
+          <div ref={sectionSwitcherRef} className="scroll-mt-28">
           <Tabs
             items={[
               { id: 'bundle', label: `Suggested Bundle (${bundleResult.recommendedBriefs.length})` },
@@ -181,6 +184,7 @@ export function SpruceBuildBriefsPage() {
             activeId={activeTab}
             onChange={(id) => setActiveTab(id as any)}
           />
+          </div>
 
           {activeTab === 'library' && (
             <div className="flex items-center gap-3 flex-wrap">

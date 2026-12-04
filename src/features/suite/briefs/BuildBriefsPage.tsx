@@ -52,6 +52,7 @@ import { DataProvenanceModal } from '../../../components/common/DataProvenanceMo
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './components/briefHelpers';
 import { BriefDetailModal } from './components/BriefDetailModal';
 import { BriefCard } from './components/BriefCard';
+import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 
 // ── Main Page ─────────────────────────────────────────────
 export function BuildBriefsPage() {
@@ -66,6 +67,7 @@ export function BuildBriefsPage() {
   const [sortBy,          setSortBy]          = useState<'default' | 'title' | 'difficulty' | 'hours'>('default');
   const [searchQuery,     setSearchQuery]     = useState(incomingQuery);
   const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(incomingQuery ? 'library' : 'bundle');
+  const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [activeBrief,     setActiveBrief]     = useState<ProjectBrief | null>(null);
   const [savedBriefIds,   setSavedBriefIds]   = useState<string[]>([]);
   const [copyStatus,      setCopyStatus]      = useState<Record<string, boolean>>({});
@@ -320,7 +322,7 @@ export function BuildBriefsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-charcoal space-x-2">
+      <div ref={sectionSwitcherRef} className="flex border-b border-charcoal space-x-2 scroll-mt-28">
         <button
           id="tab-bundle"
           onClick={() => setActiveTab('bundle')}

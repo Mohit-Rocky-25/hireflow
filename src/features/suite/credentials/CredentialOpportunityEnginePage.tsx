@@ -28,6 +28,7 @@ import { Top30DirectoryModal } from './components/Top30DirectoryModal';
 import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE } from './types';
 import { CredentialsStorage, isDevicePersistenceAvailable } from './storage';
 import { ALL_OPPORTUNITIES } from './data/opportunitiesData';
+import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 
 export type EngineTab = 'certifications' | 'events' | 'open_source' | 'opportunity_plan';
 
@@ -36,6 +37,7 @@ export function CredentialOpportunityEnginePage() {
   const searchParam = searchParams.get('q') || searchParams.get('search') || '';
 
   const [activeTab, setActiveTab] = useState<EngineTab>('certifications');
+  const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [selectedOpportunity, setSelectedOpportunity] = useState<OpportunityRecord | null>(null);
   const [modalInitialTab, setModalInitialTab] = useState<ModalTab>('overview');
   const [isDirectoryOpen, setIsDirectoryOpen] = useState(false);
@@ -145,7 +147,7 @@ export function CredentialOpportunityEnginePage() {
         </div>
 
         {/* 4 Primary Navigation Tabs with Dynamic Counter Badges */}
-        <div className="border-b border-charcoal">
+        <div ref={sectionSwitcherRef} className="border-b border-charcoal scroll-mt-28">
           <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto pb-3 scrollbar-none">
             {/* Tab 1: Certifications */}
             <button

@@ -95,9 +95,20 @@ const ROUTE_TITLES: Record<string, string> = {
 
 function RouteChangeHandler() {
   const location = useLocation();
+  const lastRoute = React.useRef({ pathname: location.pathname, search: location.search });
+
+  // Every new page opens at the top. Clicking the link of the page you are
+  // already on (same path and query) also returns to the top. A query-only
+  // change (in-page filters) or a #anchor link keeps its own position.
+  useEffect(() => {
+    const prev = lastRoute.current;
+    lastRoute.current = { pathname: location.pathname, search: location.search };
+    const queryOnlyChange = prev.pathname === location.pathname && prev.search !== location.search;
+    if (location.hash || queryOnlyChange) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.key, location.pathname, location.search, location.hash]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     const exact = ROUTE_TITLES[location.pathname];
     if (exact) {
