@@ -31,7 +31,7 @@ const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
   },
   {
     kind: 'requirements',
-    re: /^(?:requirements?|qualifications?|(?:basic|minimum|required|key)\s+(?:qualifications?|requirements?|skills?)|skills?(?:\s+(?:required|needed|&\s*experience))?|must[\s-]*have(?:s)?|mandatory(?:\s+skills?)?|what\s+(?:we(?:'|’)?re|we\s+are)\s+looking\s+for|who\s+you\s+are|you\s+(?:have|bring|should\s+have)|what\s+you(?:'|’)?ll\s+(?:need|bring)|eligibility(?:\s+criteria)?|technical\s+skills?|desired\s+profile|candidate\s+profile)\b/i,
+    re: /^(?:requirements?|qualifications?|(?:basic|minimum|required|key)\s+(?:qualifications?|requirements?|skills?)|skills?(?:\s+(?:required|needed|&\s*experience))?|must[\s-]*have(?:s)?|mandatory(?:\s+skills?)?|what\s+(?:we(?:'|’)?re|we\s+are)\s+looking\s+for|who\s+you\s+are|you\s+(?:have|bring|should\s+have)|what\s+you(?:'|’)?ll\s+(?:need|bring)|eligibility(?:\s+criteria)?|technical\s+(?:skills?|requirements?|qualifications?)|must[\s-]*have\s+skills?|skills?\s*(?:&|and)\s*qualifications?|desired\s+profile|candidate\s+profile)\b/i,
   },
   {
     kind: 'responsibilities',
@@ -79,12 +79,12 @@ const SOFTENER_REGEX = /\b(?:plus|nice[\s-]*to[\s-]*have|bonus|preferred|good[\s
 export type ClauseNegation = 'none' | 'excluded' | 'softened';
 
 /** Classifies a clause: explicit exclusion ("NOT required"), softened ("a plus, not mandatory"), or none. */
-const OPTIONAL_NOT_EXCLUDED_REGEX = /\bnot\s+(?:mandatory|a\s+must|essential|compulsory)\b|\b(?:is|are)n['’]?t\s+(?:mandatory|essential)\b/i;
 
 export function classifyClauseNegation(clause: string): ClauseNegation {
   if (!NEGATION_REGEX.test(clause)) return 'none';
-  // "not mandatory" means optional (a nice-to-have), not "do not want"
-  if (SOFTENER_REGEX.test(clause) || OPTIONAL_NOT_EXCLUDED_REGEX.test(clause)) return 'softened';
+  // "Java is a plus, not mandatory" softens to a nice-to-have. A bare "An MBA is not mandatory" asks
+  // for nothing: it is excluded (shown as not required), never listed as a preferred requirement.
+  if (SOFTENER_REGEX.test(clause)) return 'softened';
   return 'excluded';
 }
 

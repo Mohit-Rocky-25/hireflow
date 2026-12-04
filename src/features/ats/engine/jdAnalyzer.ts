@@ -28,6 +28,13 @@ import {
 const GOVERNED_KB_FOR_JD = new KnowledgeGovernanceRegistry();
 
 const ROLES_LIST = rolesData.roles;
+const ROLE_TENURE_CLAUSE =
+  /\b\d+(?:\.\d+)?\s*\+?\s*(?:(?:-|–|to)\s*\d+\s*)?(?:years?|yrs?)\b[^.;]*?\b(?:in|as)\s+(?:an?\s+)?[^.;]*?\b(?:role|roles|position|positions|capacity|function)\b/i;
+const EXAMPLE_PARENTHETICAL =
+  /\(([^()]*\b(?:or\s+similar|or\s+equivalent|or\s+comparable|etc\.?|e\.g\.?|such\s+as|for\s+example|or\s+other\s+\w+)[^()]*)\)/gi;
+/** Titles outside the software-engineering role catalog: classified as generic, never by body keywords. */
+const NON_SOFTWARE_ROLE_TITLE =
+  /\b(?:product\s+(?:manager|owner|lead)|program\s+manager|project\s+manager|business\s+analyst|embedded|firmware|hardware|vlsi|electronics|electrical|mechanical|civil|sales|marketing|designer|recruiter|consultant|accountant)\b/;
 
 /** A list bullet or "1." / "2)" numbering — never a bare number like the 2 in "2+ years". */
 const LIST_MARKER_REGEX = /^\s*(?:[-*•▪●]+|\d+[.)](?!\d))\s*/;
@@ -58,6 +65,17 @@ function splitInlineImportanceClauses(
   line: string,
   defaultImportance: 'must' | 'nice'
 ): ClauseSegment[] {
+  // Pattern 0: "<must part> (<nice part> is a plus / is preferred / is a bonus)" -> "Kotlin (Java is a plus)"
+  const parenPlusMatch = line.match(
+    /^(.+?)\s*\(\s*([^)]+?)\s+(?:is|are|would\s+be)\s+(?:a\s+)?(?:plus|bonus|preferred|nice[\s-]*to[\s-]*have|good[\s-]*to[\s-]*have|an?\s+advantage)\s*\)\s*[.;]?$/i
+  );
+  if (parenPlusMatch && parenPlusMatch[1].trim() && parenPlusMatch[2].trim()) {
+    return [
+      { text: parenPlusMatch[1].trim(), importance: defaultImportance },
+      { text: parenPlusMatch[2].trim(), importance: 'nice' },
+    ];
+  }
+
   // Pattern 1: Parenthesized trailing nice/preferred block: "<must part> (preferred: <nice part>)"
   const parenNiceMatch = line.match(
     /^(.+?)\s*\(\s*(?:nice[\s-]*to[\s-]*have|preferred|bonus|plus|optional|desired|preferably)\s*[:\-]?\s*([^)]+)\)\s*[.;]?$/i
@@ -150,10 +168,23 @@ export function analyzeJobDescription(
   let detectedRole = ROLES_LIST.find(r => r.id === 'software_engineer_generic') || ROLES_LIST[0];
   let highestRoleScore = 0;
 
+  // The job title decides first: body keywords (an "About us" stack line, a tool list) must not turn a
+  // Product Manager or Embedded Firmware posting into "Backend Engineer".
+  const titleLine = (jdText.split(/\r?\n/).map((l) => l.trim()).find((l) => l.length > 0) || '').toLowerCase();
+  const titleHasRoleAlias = ROLES_LIST.some((r) =>
+    r.titleAliases.some((a: string) => new RegExp(`\\b${a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(titleLine))
+  );
+  const nonSoftwareTitle = !titleHasRoleAlias && NON_SOFTWARE_ROLE_TITLE.test(titleLine);
+
   for (const role of ROLES_LIST) {
+    if (nonSoftwareTitle) break;
     let score = 0;
     for (const alias of role.titleAliases) {
-      if (lowerJd.includes(alias.toLowerCase())) {
+      const aliasLower = alias.toLowerCase();
+      if (new RegExp(`\\b${aliasLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(titleLine)) {
+        // Longer title matches win ties ("Android Developer (SDE-1)" is Android, not generic SDE).
+        score += 100 + aliasLower.length;
+      } else if (lowerJd.includes(aliasLower)) {
         score += 10;
       }
     }
@@ -468,11 +499,14 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     if (segments.length === 1 && !header) {
       const hasNiceSignal = NICE_HEADER_REGEX.test(lowerLine);
       const hasMustSignal = MUST_HEADER_REGEX.test(lowerLine) || STANDALONE_REQUIREMENTS_HEADER_REGEX.test(lowerLine);
+      // A bullet's own "is a plus" or "must" applies to that bullet only; only header-like lines
+      // switch the importance of the lines that follow.
+      const switchesSection = !isBulletLine && (line.trim().endsWith(':') || line.split(/\s+/).length <= 4);
       if (hasNiceSignal && !hasMustSignal) {
-        currentImportance = 'nice';
+        if (switchesSection) currentImportance = 'nice';
         segments[0].importance = 'nice';
       } else if (hasMustSignal && !hasNiceSignal) {
-        currentImportance = 'must';
+        if (switchesSection) currentImportance = 'must';
         segments[0].importance = 'must';
       }
     }
@@ -502,7 +536,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         const clauseForLogic = clause.replace(/\(([^()]*)\)/g, (m, inner: string) =>
           /\b(?:AND|OR)\b|&&|\|\|/.test(inner) ? m : ' '
         );
-        const ast = parseLogicalRequirement(clauseForLogic);
+        // Only explicit logic ("Java AND (Spring OR Micronaut)", "&&", "||") goes to the boolean parser.
+        // Prose "or" is read by the natural-language grouping below, which knows that in
+        // "SQL and dashboards in Metabase or Looker" the alternatives are Metabase and Looker, not SQL.
+        const hasExplicitLogic =
+          /\b(?:AND|OR)\b|&&|\|\|/.test(clauseForLogic) ||
+          /\b(?:such\s+as|at\s+least\s+one|one\s+of|any\s+of|either)\b/i.test(clauseForLogic);
+        const ast = hasExplicitLogic ? parseLogicalRequirement(clauseForLogic) : null;
 
         // Case 1: Malformed parentheses / unparseable expression -> preserve unresolved state, never fabricate
         if (ast && (ast.operator === 'UNRESOLVED' || ast.unresolved)) {
@@ -551,13 +591,23 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         }
 
         // Case 3: Natural-language requirement -> containment-safe mention scan + "X or Y" grouping
-        const mentions = scanSkillMentions(clause, validateJdAlias);
+        // "3+ years in an SRE, DevOps or production operations role" is a tenure requirement (the seniority
+        // check carries it); the role names in it are not skills to evidence.
+        if (ROLE_TENURE_CLAUSE.test(clause)) {
+          continue;
+        }
+        // Examples are illustrations, not requirements: "(FastAPI, TorchServe or similar)",
+        // "(e.g. STM32)". Blank them with spaces so every other mention keeps its offsets.
+        const clauseForScan = clause.replace(EXAMPLE_PARENTHETICAL, (m) => ' '.repeat(m.length));
+        const mentions = scanSkillMentions(clauseForScan, validateJdAlias);
         if (mentions.length === 0) {
           const words = clause.replace(LIST_MARKER_REGEX, '').trim().split(/\s+/).filter(Boolean);
           // Years clauses are carried by the seniority requirement, not left unmapped.
           const isYearsOrEduOnly =
             /\b\d+(?:\.\d+)?\s*\+?\s*(?:(?:-|–|to)\s*\d+\s*)?(?:years?|yrs?)\b/i.test(clause) ||
-            EDUCATION_REQ_REGEX.test(clause) && words.length <= 10;
+            (EDUCATION_REQ_REGEX.test(clause) && words.length <= 10) ||
+            // Degree / CGPA eligibility lines are handled by the eligibility check, not skill matching.
+            (/\b(?:cgpa|gpa|percentage|marks)\b/i.test(clause) && /\b(?:b\.?\s?e|b\.?\s?tech|m\.?\s?tech|degree|graduat\w*|bachelor'?s?|master'?s?)\b/i.test(clause));
           if (
             words.length >= 3 &&
             !isYearsOrEduOnly &&
@@ -572,7 +622,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
           }
           continue;
         }
-        for (const group of groupMentionsByDisjunction(clause, mentions)) {
+        for (const group of groupMentionsByDisjunction(clauseForScan, mentions)) {
           const leaves = group.map((m) => ({ id: m.skill.id, canonical: m.skill.canonical, category: m.skill.category }));
           leaves.forEach((l) => lineMapped.add(l.id));
           if (leaves.length === 1) {

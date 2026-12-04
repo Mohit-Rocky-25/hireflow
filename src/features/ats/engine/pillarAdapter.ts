@@ -199,6 +199,16 @@ export function resolveRoleFamily(input: PillarAdapterInput): RoleFamily {
 
   const fromTitle = classifyText(titleSource, false);
   if (fromTitle) return fromTitle;
+  // A non-software title (Product Manager, Embedded Firmware...) is scored with the neutral library,
+  // never inferred from stack words elsewhere in the posting.
+  if (
+    hasJd &&
+    /\b(?:product\s+(?:manager|owner|lead)|program\s+manager|project\s+manager|business\s+analyst|embedded|firmware|hardware|vlsi|electronics|electrical|mechanical)\b/.test(
+      (input.jobAnalysis?.employerProvidedTitle || input.jobAnalysis?.roleTitle || '').toLowerCase()
+    )
+  ) {
+    return 'General';
+  }
 
   const combinedSource = hasJd
     ? `${titleSource} ${jdText.slice(0, 600).toLowerCase()}`

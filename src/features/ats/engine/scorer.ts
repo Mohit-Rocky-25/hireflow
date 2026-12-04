@@ -240,9 +240,10 @@ export function computeAtsScore(input: ScorerInput) {
       ? confidenceFactors.join('; ')
       : 'Clean linear parse and direct skill evidence.';
 
-  // Must-haves summary (Phase 10.3 contract: numerator counts only verified/inferred, excluding weak/skills-list-only)
+  // Must-haves summary: one predicate everywhere (report state, quick summary, headline). Only verified
+  // evidence counts as met; inferred and skills-list-only must-haves are shown, but not counted as met.
   const mustSkills = skillResults.filter((s) => s.required === 'must');
-  const mustMetCount = mustSkills.filter((s) => s.status === 'verified' || s.status === 'inferred').length;
+  const mustMetCount = mustSkills.filter((s) => s.status === 'verified').length;
   const mustTotalCount = mustSkills.length;
   const mustMetRatio = mustTotalCount > 0 ? mustMetCount / mustTotalCount : 1;
   const mustHavesMetStr = `${mustMetCount}/${mustTotalCount}`;
