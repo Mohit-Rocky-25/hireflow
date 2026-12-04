@@ -5,7 +5,7 @@
 // ============================================================
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   useTailorLaunchStore,
   buildTailorLaunchUrl,
@@ -96,10 +96,24 @@ export function CompareJDsPage() {
       ? crypto.randomUUID()
       : `dual-${Date.now()}`
   );
-  const [jds, setJds] = useState<JDInput[]>([
-    COMPARISON_PRESETS[0].jdA,
-    COMPARISON_PRESETS[0].jdB,
-  ]);
+  const location = useLocation();
+  const [jds, setJds] = useState<JDInput[]>(() => {
+    // JDs sent from the Saved JD Library ("Compare") take precedence over the sample pair
+    const prefill = (location.state as { comparePrefill?: Array<{ title: string; text: string }> } | null)?.comparePrefill;
+    if (prefill && prefill.length >= 2) {
+      return prefill.slice(0, 5).map((p, i) => ({
+        id: `jd-${String.fromCharCode(97 + i)}`,
+        label: p.title || `Saved JD ${i + 1}`,
+        text: p.text,
+        company: '',
+        roleTitle: p.title || `Role ${i + 1}`,
+        experienceLevel: '',
+        location: '',
+        salaryRange: '',
+      }));
+    }
+    return [COMPARISON_PRESETS[0].jdA, COMPARISON_PRESETS[0].jdB];
+  });
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [result, setResult] = useState<CompareJDsResult | null>(null);
@@ -178,9 +192,9 @@ export function CompareJDsPage() {
         text: '',
         company: '',
         roleTitle: `Role ${jds.length + 1}`,
-        experienceLevel: '2+ Years',
-        location: 'Remote / Hybrid',
-        salaryRange: 'Competitive',
+        experienceLevel: '',
+        location: '',
+        salaryRange: '',
       },
     ]);
   };
@@ -233,9 +247,9 @@ export function CompareJDsPage() {
                 company: comp.name,
                 roleTitle: role.title,
                 label: `${comp.name} - ${role.title}`,
-                experienceLevel: role.experienceLevel || role.level || '2+ Years',
-                location: role.location || 'Bengaluru / Hybrid',
-                salaryRange: comp.avgPackage || 'Market Competitive',
+                experienceLevel: role.experienceLevel || role.level || '',
+                location: role.location || '',
+                salaryRange: '',
                 text: jdBody,
               }
             : j
@@ -370,10 +384,10 @@ export function CompareJDsPage() {
         <div className="bg-surface border border-charcoal rounded p-4 sm:p-5 shadow-xs space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-mono font-bold text-white uppercase tracking-wider">
-              <span>Instant Real-World Benchmarks</span>
+              <span>Illustrative Sample JDs</span>
             </div>
             <span className="text-xs text-neutral-300 font-medium">
-              Calibrated production JDs with realistic engineering stacks
+              Sample job descriptions written by HireFlow for practice. They are not real postings, and their pay ranges are not verified.
             </span>
           </div>
 

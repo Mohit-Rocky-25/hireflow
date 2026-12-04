@@ -43,7 +43,7 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
       roleTitle: 'Software Engineer L3 (Distributed Systems)',
       experienceLevel: '1–3 Years Experience (Early Career)',
       location: 'Bangalore / Hyderabad, India (Hybrid)',
-      salaryRange: '₹32,00,000 – ₹42,00,000 CTC + Stocks',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier S (Global Tech)',
       text: `About the Role:
 Google is seeking a Software Engineer L3 to join our Core Infrastructure & Distributed Services group. In this role, you will design, implement, and maintain high-throughput distributed systems that power global infrastructure used by billions of daily active users.
@@ -72,7 +72,7 @@ Preferred Qualifications:
       roleTitle: 'Software Engineer II (Cloud & Web Platforms)',
       experienceLevel: '2–4 Years Experience (Mid-Level SDE)',
       location: 'Bangalore / Noida, India (Hybrid)',
-      salaryRange: '₹28,00,000 – ₹38,00,000 CTC + Benefits',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier S (Global Tech)',
       text: `About the Role:
 Microsoft Azure & Modern Web experiences is hiring a Software Engineer II to architect customer-facing enterprise services, high-availability microservices, and reactive web interfaces. You will work on software products that empower millions of commercial enterprises globally.
@@ -110,7 +110,7 @@ Preferred Qualifications:
       roleTitle: 'Software Development Engineer (Payments Core)',
       experienceLevel: '2–4 Years Experience',
       location: 'Bangalore, India (Onsite / Hybrid)',
-      salaryRange: '₹24,00,000 – ₹34,00,000 CTC',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier 1 (Fintech Unicorn)',
       text: `About the Role:
 Razorpay is India's premier payments and financial infrastructure platform. As a Backend SDE in the Payments Core team, you will engineer ultra-low-latency transaction pipelines processing over 10,000 payments per second with five-nines (99.999%) availability.
@@ -138,7 +138,7 @@ Preferred:
       roleTitle: 'Software Development Engineer II (Full Stack)',
       experienceLevel: '2–4 Years Experience',
       location: 'Bangalore, India (Hybrid)',
-      salaryRange: '₹26,00,000 – ₹36,00,000 CTC + ESOPs',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier 1 (E-Commerce Leader)',
       text: `About the Role:
 Flipkart is looking for an SDE II to build scalable consumer checkout journeys, catalog browsing, and real-time inventory systems handling millions of peak requests during Big Billion Days.
@@ -175,7 +175,7 @@ Preferred:
       roleTitle: 'Machine Learning Engineer (Discovery & Ranking)',
       experienceLevel: '2–4 Years Experience',
       location: 'Bangalore, India (Hybrid)',
-      salaryRange: '₹28,00,000 – ₹38,00,000 CTC',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier 1 (Consumer Tech)',
       text: `About the Role:
 Swiggy's Consumer Intelligence team is seeking a Machine Learning Engineer to build recommendation systems, search relevance models, and personalized restaurant ranking algorithms driving hundreds of millions in order value.
@@ -203,7 +203,7 @@ Preferred:
       roleTitle: 'Data Platform Engineer (Streaming & Telemetry)',
       experienceLevel: '2–5 Years Experience',
       location: 'Hyderabad / Bangalore, India (Hybrid)',
-      salaryRange: '₹34,00,000 – ₹46,00,000 CTC + RSU Grants',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier S (Global Tech)',
       text: `About the Role:
 Uber is hiring a Data Platform Engineer to design, scale, and maintain our global streaming data bus and analytics infrastructure that ingests petabytes of vehicle telemetry, trip events, and marketplace metrics daily.
@@ -240,7 +240,7 @@ Preferred:
       roleTitle: 'Frontend Engineer (Design Systems & Web)',
       experienceLevel: '2–4 Years Experience',
       location: 'Bangalore, India (Onsite)',
-      salaryRange: '₹26,00,000 – ₹36,00,000 CTC',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'Tier 1 (Fintech / Design-Led)',
       text: `About the Role:
 CRED is looking for a craft-obsessed Frontend Engineer who bridges the gap between state-of-the-art visual design and high-performance client engineering. You will create buttery-smooth web and webview experiences for India's top creditworthy community.
@@ -268,7 +268,7 @@ Preferred:
       roleTitle: 'Software Engineer (Quick Commerce Growth & Delivery)',
       experienceLevel: '1–3 Years Experience',
       location: 'Mumbai / Bangalore, India (Onsite)',
-      salaryRange: '₹22,00,000 – ₹32,00,000 CTC + High ESOPs',
+      salaryRange: '', // unsourced pay ranges removed (P-1)
       marketTier: 'High-Growth Unicorn',
       text: `About the Role:
 Zepto is India's fastest-growing quick-commerce unicorn delivering groceries in 10 minutes. As a Product Engineer, you will build and scale the software that powers dark-store picking, rider routing, and real-time inventory management.

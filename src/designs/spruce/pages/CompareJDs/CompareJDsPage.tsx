@@ -10,11 +10,11 @@ import {
   StatusChip,
   Tabs,
 } from '../../ui';
-import { compareJDs, JDInput, CompareJDsResult } from '../../../../features/suite/compare/compareJDs';
-import { useProfile } from '../../../../features/suite/profile/ProfileContext';
+import { analyzeJobDescription } from '../../../../features/ats/engine/jdAnalyzer';
+import { SKILL_BY_ID } from '../../../../features/ats/knowledge/taxonomy';
 import { Check, Minus, Divide, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 
-const SAMPLE_JD_A = `Company: Swiggy
+const SAMPLE_JD_A = `Company: Sample Food-Delivery Company (illustrative)
 Role: Backend Software Engineer
 Requirements:
 - Strong experience in Go, Java, or Python
@@ -24,7 +24,7 @@ Requirements:
 - Docker, Kubernetes, and CI/CD pipelines
 - Minimum 1-3 years of production experience`;
 
-const SAMPLE_JD_B = `Company: Razorpay
+const SAMPLE_JD_B = `Company: Sample Payments Company (illustrative)
 Role: Platform Engineer
 Requirements:
 - Production expertise in Go, Kubernetes, and Linux internals
@@ -35,69 +35,42 @@ Requirements:
 - Minimum 2+ years experience in fintech/payments infra`;
 
 export function SpruceCompareJDsPage() {
-  const { profile } = useProfile();
-
   const [jdAText, setJdAText] = useState<string>(SAMPLE_JD_A);
   const [jdBText, setJdBText] = useState<string>(SAMPLE_JD_B);
-  const [jdALabel, setJdALabel] = useState<string>('Swiggy (Backend)');
-  const [jdBLabel, setJdBLabel] = useState<string>('Razorpay (Platform)');
-  const [comparisonResult, setComparisonResult] = useState<CompareJDsResult | null>(null);
-
-  const candidateResume = useMemo(() => {
-    if (profile?.skills && profile.skills.length > 0) {
-      return `Skills: ${profile.skills.map((s) => s.displayName).join(', ')}`;
-    }
-    return `Experienced in Go, Python, PostgreSQL, Docker, Redis, Git, Linux, REST APIs, Microservices.`;
-  }, [profile]);
-
+  const [jdALabel, setJdALabel] = useState<string>('Sample Role A (Backend)');
+  const [jdBLabel, setJdBLabel] = useState<string>('Sample Role B (Platform)');
+  // Debounce typing so analysis does not re-run on every keystroke
+  const [debounced, setDebounced] = useState({ a: SAMPLE_JD_A, b: SAMPLE_JD_B });
   useEffect(() => {
-    let active = true;
-    const inputs: JDInput[] = [
-      { id: 'jd-a', label: jdALabel, text: jdAText, company: 'Company A' },
-      { id: 'jd-b', label: jdBLabel, text: jdBText, company: 'Company B' },
-    ];
-    compareJDs(candidateResume, inputs)
-      .then((res) => {
-        if (active) setComparisonResult(res);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [candidateResume, jdALabel, jdAText, jdBLabel, jdBText]);
+    const t = setTimeout(() => setDebounced({ a: jdAText, b: jdBText }), 400);
+    return () => clearTimeout(t);
+  }, [jdAText, jdBText]);
 
-  // Derive overlap sets
+  // Overlap is computed from each JD's own extracted requirements (same analyzer as the Resume Roaster),
+  // in Role A / Role B order. No resume is needed and nothing is filled in when a JD names no skills.
   const { sharedSkills, jdASpecificSkills, jdBSpecificSkills } = useMemo(() => {
-    if (!comparisonResult || comparisonResult.rankedJDs.length < 2) {
-      return { sharedSkills: ['Go', 'PostgreSQL', 'Redis', 'Kafka', 'Docker'], jdASpecificSkills: ['Python / Java', 'CI/CD Pipelines'], jdBSpecificSkills: ['Linux Internals', 'gRPC', 'Prometheus & Grafana'] };
-    }
-    const aSkills = new Set<string>(comparisonResult.rankedJDs[0].matchedSkills.concat(comparisonResult.rankedJDs[0].missingMustHaves));
-    const bSkills = new Set<string>(comparisonResult.rankedJDs[1].matchedSkills.concat(comparisonResult.rankedJDs[1].missingMustHaves));
-
-    const shared: string[] = [];
-    const aOnly: string[] = [];
-    const bOnly: string[] = [];
-
-    aSkills.forEach((s) => {
-      if (bSkills.has(s)) {
-        shared.push(s);
-      } else {
-        aOnly.push(s);
-      }
-    });
-
-    bSkills.forEach((s) => {
-      if (!aSkills.has(s)) {
-        bOnly.push(s);
-      }
-    });
-
-    return {
-      sharedSkills: shared.length > 0 ? shared : ['Go', 'PostgreSQL', 'Redis', 'Kafka', 'Docker'],
-      jdASpecificSkills: aOnly.length > 0 ? aOnly : ['Python / Java', 'CI/CD Pipelines'],
-      jdBSpecificSkills: bOnly.length > 0 ? bOnly : ['Linux Internals', 'gRPC', 'Prometheus & Grafana'],
+    const names = (text: string): string[] => {
+      if (text.trim().length < 20) return [];
+      const analysis = analyzeJobDescription(text);
+      return analysis.requiredSkills.map((r) =>
+        r.orAlternatives && r.orAlternatives.length > 0
+          ? [r.skillId, ...r.orAlternatives]
+              .filter((id, i, arr) => arr.indexOf(id) === i && !id.startsWith('or_'))
+              .map((id) => SKILL_BY_ID.get(id)?.canonical || id)
+              .join(' or ')
+          : r.canonical
+      );
     };
-  }, [comparisonResult]);
+    const aList = names(debounced.a);
+    const bList = names(debounced.b);
+    const bSet = new Set(bList.map((x) => x.toLowerCase()));
+    const aSet = new Set(aList.map((x) => x.toLowerCase()));
+    return {
+      sharedSkills: aList.filter((x) => bSet.has(x.toLowerCase())),
+      jdASpecificSkills: aList.filter((x) => !bSet.has(x.toLowerCase())),
+      jdBSpecificSkills: bList.filter((x) => !aSet.has(x.toLowerCase())),
+    };
+  }, [debounced]);
 
   return (
     <SpruceShell>
@@ -191,6 +164,7 @@ export function SpruceCompareJDsPage() {
               </p>
 
               <div className="flex flex-wrap gap-1.5 pt-2">
+                {sharedSkills.length === 0 && <span className="sp-caption text-sp-muted">None found</span>}
                 {sharedSkills.map((s) => (
                   <span
                     key={s}
@@ -219,6 +193,7 @@ export function SpruceCompareJDsPage() {
               </p>
 
               <div className="flex flex-wrap gap-1.5 pt-2">
+                {jdASpecificSkills.length === 0 && <span className="sp-caption text-sp-muted">None found</span>}
                 {jdASpecificSkills.map((s) => (
                   <span
                     key={s}
@@ -247,6 +222,7 @@ export function SpruceCompareJDsPage() {
               </p>
 
               <div className="flex flex-wrap gap-1.5 pt-2">
+                {jdBSpecificSkills.length === 0 && <span className="sp-caption text-sp-muted">None found</span>}
                 {jdBSpecificSkills.map((s) => (
                   <span
                     key={s}

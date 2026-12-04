@@ -400,7 +400,7 @@ export async function compareJDs(
       continue;
     }
 
-    const response = runAtsEngine(resumeText, jd.text);
+    const response = runAtsEngine(resumeText, jd.text, { today: new Date() });
     if (!response.success) {
       unparseableJDsCount++;
       jdResults.push({

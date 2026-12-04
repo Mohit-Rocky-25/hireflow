@@ -118,11 +118,11 @@ export function HeadToHeadView({ h2h }: { h2h: HeadToHeadComparison }) {
             <div className="p-3.5 rounded-xl bg-surface-2/60 border border-border/60 text-xs space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-text-muted">Experience Level:</span>
-                <strong className="text-text">{jdA.experienceLevel || '2–4 Years'}</strong>
+                <strong className="text-text">{jdA.experienceLevel || 'Not stated in JD'}</strong>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-text-muted">Location / CTC:</span>
-                <strong className="text-text">{jdA.location || 'Bangalore / Market'}</strong>
+                <span className="text-text-muted">Location:</span>
+                <strong className="text-text">{jdA.location || 'Not stated in JD'}</strong>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-text-muted">Verdict Analysis:</span>
@@ -270,11 +270,11 @@ export function HeadToHeadView({ h2h }: { h2h: HeadToHeadComparison }) {
             <div className="p-3.5 rounded-xl bg-surface-2/60 border border-border/60 text-xs space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-text-muted">Experience Level:</span>
-                <strong className="text-text">{jdB.experienceLevel || '2–4 Years'}</strong>
+                <strong className="text-text">{jdB.experienceLevel || 'Not stated in JD'}</strong>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-text-muted">Location / CTC:</span>
-                <strong className="text-text">{jdB.location || 'Bangalore / Market'}</strong>
+                <span className="text-text-muted">Location:</span>
+                <strong className="text-text">{jdB.location || 'Not stated in JD'}</strong>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-text-muted">Verdict Analysis:</span>

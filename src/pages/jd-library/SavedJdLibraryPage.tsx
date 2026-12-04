@@ -98,12 +98,11 @@ export function SavedJdLibraryPage() {
 
     const selectedJdObjects = jds.filter((j) => selectedForCompare.includes(j.id));
     toast('success', `Sent ${selectedForCompare.length} JDs to JD Compare.`);
-    navigate('/tools/compare', {
+    navigate('/tools/jd-compare', {
       state: {
         comparePrefill: selectedJdObjects.map((j) => ({ title: j.title, text: j.text })),
       },
     });
-    navigate('/tools/jd-compare');
   };
 
   return (
