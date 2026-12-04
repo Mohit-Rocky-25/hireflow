@@ -8,12 +8,18 @@ export const ATS_CATALOG_SNAPSHOT_DATE = 'October 2026';
 
 export const PLATFORM_DATA_META = {
   atsCatalogSnapshotDate: ATS_CATALOG_SNAPSHOT_DATE,
+  // Counts of the TalentLens employer catalogue (src/pages/demo/talentLensData.ts),
+  // the one list users browse. Every count shown in the UI comes from here.
+  // tests/unit/catalogCounts.test.ts recomputes them from the data and fails if
+  // they drift, so update these numbers whenever companies or roles change.
   companyCounts: {
-    totalPlatformListings: 244,
-    fullProfiles: 235, // Profiles with level ladders, roles, and compensation estimate bands
-    sourcedProfiles: 107, // Profiles audited against direct public sources
-    legacyProfiles: 128, // Representative profiles pending detailed manual audit
-    basicListings: 9, // Basic directory records (name, sector, external links only)
+    totalPlatformListings: 231, // every employer in the catalogue
+    fullProfiles: 226, // employers with a full profile page (not a directory-only listing)
+    basicListings: 5, // directory records only (name, sector, careers link)
+    sourcedProfiles: 150, // checked against public sources (sourced, live-verified, campus-verified)
+    legacyProfiles: 81, // legacy profiles still waiting for a manual source check
+    employersWithRoles: 218, // employers that list at least one role
+    totalRoles: 2045, // role listings across all employers
   },
   definitions: {
     fullProfile:
@@ -28,6 +34,11 @@ export const PLATFORM_DATA_META = {
 } as const;
 
 export const ATS_LABEL_TEXT = `ATS used by employer (from static catalogue, as of ${ATS_CATALOG_SNAPSHOT_DATE})`;
+
+/** "2,077" style formatting for counts shown in the UI. */
+export function formatCount(n: number): string {
+  return n.toLocaleString('en-IN');
+}
 
 export function getCompanyCountsSummary(): string {
   const { fullProfiles, basicListings } = PLATFORM_DATA_META.companyCounts;

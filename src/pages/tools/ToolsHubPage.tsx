@@ -3,10 +3,10 @@
 // Strictly adhering to DESIGN.md and Stage 4 specs
 // Linear-style telemetry badges (No vibe-coded icon squircles)
 // ============================================================
+import { PLATFORM_DATA_META } from '../../data/meta';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
-import { careers } from '../../careers-core';
 import { useAuthStore } from '../../features/auth/useAuthStore';
 import { useAuditStore } from '../../features/journal/useAuditStore';
 import { useMySpaceStore } from '../../features/my-space/useMySpaceStore';
@@ -117,7 +117,7 @@ export function ToolsHubPage() {
           id: 'talentlens',
           pill: 'Placement',
           title: 'TalentLens Fit Simulator',
-          badge: '100+ Employers | 6-Layer Evaluation',
+          badge: `${PLATFORM_DATA_META.companyCounts.totalPlatformListings} Employers | 6-Layer Evaluation`,
           description: 'Calibrate your candidate placement readiness against real engineering hiring rubrics and enterprise roles.',
           link: '/demo',
           cta: 'Launch Simulator',
@@ -150,11 +150,11 @@ export function ToolsHubPage() {
               id: 'careers-explorer',
               pill: 'Directory',
               title: 'Careers Data Platform Explorer',
-              badge: `${careers.stats.counts().companies}+ Employers`,
-              description: `Browse the full unified dataset of ${careers.stats.counts().companies} top employers and active recruiters, ${careers.stats.counts().roles}+ calibrated roles, eligibility cutoffs, and audit ledgers.`,
+              badge: 'Developer view',
+              description: 'Developer view of the career-ladder data behind Career Path & Levels: level ladders, eligibility cutoffs and audit ledgers.',
               link: '/dev/careers-data',
               cta: 'Explore Dataset',
-              tags: [`${careers.stats.counts().companies}+ Companies`, `${careers.stats.counts().roles}+ Roles`, 'Audit Ledgers'],
+              tags: ['Dev only', 'Level Ladders', 'Audit Ledgers'],
             },
             ]
           : []),

@@ -123,7 +123,9 @@ describe('Level Calibration Impact Audit', () => {
 
     const canonicalTotalRoles = COMPANIES.reduce((sum, c) => sum + (c.roles?.length || 0), 0);
     expect(totalRoles).toBe(canonicalTotalRoles);
-    expect(totalRoles).toBeGreaterThanOrEqual(2050);
+    // 2,045 after folding duplicate employer records (src/data/employerMerges.ts),
+    // which removed role listings that appeared under both names.
+    expect(totalRoles).toBeGreaterThanOrEqual(2045);
     expect(fs.existsSync(csvPath)).toBe(true);
   });
 });

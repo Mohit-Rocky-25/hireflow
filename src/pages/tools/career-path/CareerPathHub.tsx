@@ -26,7 +26,6 @@ import { useProfile } from '../../../features/suite/profile/ProfileContext';
 import { resolveCandidateTierStatus } from '../../../features/suite/integration/trajectory';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
-import { PLATFORM_DATA_META } from '../../../data/meta';
 
 export function CareerPathHub() {
   const { profile, hasProfile } = useProfile();
@@ -345,13 +344,13 @@ export function CareerPathHub() {
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-silver font-normal leading-relaxed">
-                Explore India-office leveling frameworks, crowdsourced INR CTC estimates, and promotion expectations across {PLATFORM_DATA_META.companyCounts.fullProfiles}+ tech organizations and 1,700+ calibrated roles.
+                Explore India-office leveling frameworks, crowdsourced INR CTC estimates, and promotion expectations for the employers in the HireFlow catalogue.
               </p>
 
               {/* Preview Chips */}
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {[
-                  `${PLATFORM_DATA_META.companyCounts.fullProfiles}+ India Tech Companies`,
+                  'India Tech Companies',
                   'Median, P25 & P75 INR CTC',
                   'Fixed Base + Variable + Equity Splits',
                   '6+ Structured Criteria per Level',

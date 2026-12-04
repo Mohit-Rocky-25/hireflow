@@ -1828,6 +1828,12 @@ export const findCompanyBySlug = (slug: string, companyCatalog: Company[] = []):
   });
   if (exact) return exact;
 
+  // Pass 1b: an id that was folded into another employer (EMPLOYER_NAME_MERGES)
+  const merged = companyCatalog.find((c) =>
+    (c.aliasIds || []).some((a: string) => a.toLowerCase() === normalized || a.toLowerCase().replace(/[^a-z0-9]/g, '') === cleaned),
+  );
+  if (merged) return merged;
+
   // Pass 2: Whole-word or slug prefix match (guards against false positives like 'intel' matching 'Course5 Intelligence')
   return companyCatalog.find((c) => {
     const cleanName = c.name.toLowerCase().replace(/[^a-z0-9]/g, '');

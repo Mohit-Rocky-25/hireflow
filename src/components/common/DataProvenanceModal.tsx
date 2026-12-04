@@ -1,7 +1,7 @@
 import { PLATFORM_DATA_META, ATS_LABEL_TEXT } from '../../data/meta';
 // ============================================================
 // HireFlow — In-Product Data Provenance & Legal Disclosures Modal
-// Provides transparent public sourcing proof for 244+ companies,
+// Provides transparent public sourcing proof for the employer catalogue,
 // deterministic engine logic explanation, and Nominative Fair Use legal shields.
 // ============================================================
 
@@ -176,7 +176,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                     <ul className="text-[11px] text-silver/80 space-y-1 list-disc pl-4">
                       <li><strong>TCS NextStep & Infosys</strong>: Published 60% aggregate criteria & NQT/Specialist Programmer tracks.</li>
                       <li><strong>Big Tech & Unicorns</strong>: Google, Microsoft, Amazon, Swiggy, Flipkart University Graduate specs.</li>
-                      <li><strong>Enterprise GCCs & Tech Hubs</strong>: Sourced from live career portals across Barclays, Western Digital, BNY Mellon, State Street, Standard Chartered, Qualcomm, Persistent Systems, D.E. Shaw, and 200+ employers.</li>
+                      <li><strong>Enterprise GCCs & Tech Hubs</strong>: Sourced from live career portals across Barclays, Western Digital, BNY Mellon, State Street, Standard Chartered, Qualcomm, Persistent Systems, D.E. Shaw and other employers.</li>
                     </ul>
                   </div>
 

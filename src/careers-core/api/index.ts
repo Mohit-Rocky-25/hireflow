@@ -54,7 +54,7 @@ function synthesizePlatformCompany(c: Company): PlatformCompany {
   return {
     id: c.id.toLowerCase(),
     name: c.name,
-    aliases: [c.name.toLowerCase(), c.id.toLowerCase()],
+    aliases: [c.name.toLowerCase(), c.id.toLowerCase(), ...(c.aliasIds ?? []).map((a) => a.toLowerCase())],
     marketSegment: segment,
     marketTier: tier,
     headquarters: c.hq || null,
@@ -77,12 +77,42 @@ function synthesizePlatformCompany(c: Company): PlatformCompany {
   };
 }
 
+/**
+ * Curated career-ladder companies whose employer also sits in the TalentLens
+ * catalogue under another id. They are one employer: the curated record stays
+ * and takes the catalogue ids as aliases, so every count shows it once.
+ */
+const CURATED_CATALOGUE_IDS: Readonly<Record<string, readonly string[]>> = {
+  salesforce: ['salesforce_india'],
+  nvidia: ['nvidia_india'],
+  'goldman-sachs': ['goldman'],
+  walmart: ['walmart_global_tech'],
+  'morgan-stanley': ['morgan'],
+  paypal: ['paypal_india'],
+  'tech-mahindra': ['techmahindra'],
+  'tata-motors': ['tatamotors'],
+  'bosch-india': ['bosch_india'],
+  dream11: ['dreamgames'],
+};
+
 export function getUnifiedPlatformCompanies(): PlatformCompany[] {
+  const catalogueById = new Map(COMPANIES.map((c) => [c.id.toLowerCase(), c]));
+  const folded = new Set<string>();
+  const list = PLATFORM_COMPANIES.map((p) => {
+    const extra: string[] = [];
+    for (const id of CURATED_CATALOGUE_IDS[p.id] ?? []) {
+      const c = catalogueById.get(id);
+      if (!c) continue;
+      folded.add(id);
+      extra.push(id, c.name.toLowerCase(), ...(c.aliasIds ?? []).map((a) => a.toLowerCase()));
+    }
+    return extra.length ? { ...p, aliases: [...new Set([...p.aliases, ...extra])] } : p;
+  });
   const existingIds = new Set(PLATFORM_COMPANIES.map((c) => c.id.toLowerCase()));
-  const list = [...PLATFORM_COMPANIES];
   for (const c of COMPANIES) {
-    if (!existingIds.has(c.id.toLowerCase())) {
-      existingIds.add(c.id.toLowerCase());
+    const id = c.id.toLowerCase();
+    if (!existingIds.has(id) && !folded.has(id)) {
+      existingIds.add(id);
       list.push(synthesizePlatformCompany(c));
     }
   }

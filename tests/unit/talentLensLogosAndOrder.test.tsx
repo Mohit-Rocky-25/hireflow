@@ -71,7 +71,6 @@ describe('TalentLens company logos', () => {
 
 describe('TalentLens default browse order', () => {
   const ordered = orderByProminence(deduplicateCompanies(COMPANIES), hasCompanyLogo);
-  const rank = (name: string) => ordered.findIndex((c) => c.name === name);
 
   it('keeps every company and is deterministic', () => {
     expect(ordered).toHaveLength(deduplicateCompanies(COMPANIES).length);
@@ -93,7 +92,9 @@ describe('TalentLens default browse order', () => {
     expect(ordered.slice(firstEmpty).every((c) => c.roles.length === 0)).toBe(true);
   });
 
-  it('does not stack two listings of the same brand next to each other at the top', () => {
-    expect(rank('Amazon India') - rank('Amazon')).toBeGreaterThan(5);
+  it('does not put two listings of the same brand next to each other at the top', () => {
+    const stem = (n: string) => (n.toLowerCase().match(/[a-z0-9]+/) ?? [''])[0];
+    const top = ordered.slice(0, 40).map((c) => stem(c.name));
+    expect(top.some((s, i) => i > 0 && s === top[i - 1])).toBe(false);
   });
 });
