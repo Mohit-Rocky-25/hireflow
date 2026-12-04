@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
+// CI runs in UTC; pin local runs to UTC too so date-derived outputs (goldens, scan stamps) match.
+process.env.TZ = 'UTC';
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
