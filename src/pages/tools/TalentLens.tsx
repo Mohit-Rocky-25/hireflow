@@ -384,7 +384,7 @@ export function TalentLens() {
               to="/demo"
               className="inline-flex items-center gap-2 px-4 py-2 rounded bg-volt/10 hover:bg-volt/20 text-volt border border-volt/30 text-xs font-mono font-bold uppercase tracking-wider transition-colors"
             >
-              <span>Browse All {PLATFORM_DATA_META.companyCounts.fullProfiles}+ Full Profiles ({PLATFORM_DATA_META.companyCounts.totalPlatformListings} Employers) in TalentLens Catalog</span>
+              <span>Browse all {PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers ({PLATFORM_DATA_META.companyCounts.fullProfiles} full profiles) in the TalentLens catalogue</span>
             </Link>
           </div>
         </div>

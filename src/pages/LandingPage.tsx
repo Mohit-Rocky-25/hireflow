@@ -8,14 +8,14 @@ import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { PublicNavbar } from '../components/common/PublicNavbar';
 import { careers } from '../careers-core';
-import { PLATFORM_DATA_META, getCompanyCountsSummary } from '../data/meta';
+import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
 import { CompanyLogo } from '../components/common/CompanyLogo';
+import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 
-const platformStats = careers.stats.counts();
-const TOTAL_COMPANIES = platformStats.companies;
-const TOTAL_ROLES = platformStats.roles;
-const TOTAL_FRESHER_PROGRAMS = platformStats.fresherPrograms;
+const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
+const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
+const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 const TOP_COMPANIES = careers.companies.list().slice(0, 24);
 
 const FEATURES = [
@@ -40,7 +40,7 @@ const TOOLS = [
   {
     code: 'Simulation',
     title: 'TalentLens Simulator',
-    badge: `${TOTAL_COMPANIES}+ Employers | 6-Layer Evaluation`,
+    badge: `${TOTAL_COMPANIES} Employers | 6-Layer Evaluation`,
     cardHoverStyle: 'hover:border-volt/60 hover:shadow-level-3',
     points: [
       'See how your resume lines up with a company role, using fixed and explainable rules',
@@ -101,8 +101,8 @@ export function LandingPage() {
             {/* Subtitle */}
             <p className="text-[16px] sm:text-[18px] md:text-[20px] text-silver leading-relaxed mb-10 max-w-[680px] mx-auto font-normal">
               Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
-              <strong className="text-white font-bold">{TOTAL_COMPANIES}+</strong> employer profiles from public sources and{' '}
-              <strong className="text-white font-bold">{TOTAL_ROLES.toLocaleString()}+</strong> calibrated roles across active recruiters, completely free.
+              <strong className="text-white font-bold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
+              <strong className="text-white font-bold">{TOTAL_ROLES}</strong> calibrated roles across active recruiters, completely free.
             </p>
 
             {/* Hero CTAs */}
@@ -151,7 +151,7 @@ export function LandingPage() {
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
-                      {TOTAL_COMPANIES}<span className="text-volt">+</span>
+                      {TOTAL_COMPANIES}
                     </div>
                     <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
                       Top Employers &amp; Recruiters
@@ -176,7 +176,7 @@ export function LandingPage() {
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
-                      {TOTAL_ROLES.toLocaleString()}<span className="text-volt">+</span>
+                      {TOTAL_ROLES}
                     </div>
                     <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
                       Calibrated Roles
@@ -232,7 +232,7 @@ export function LandingPage() {
                       Campus Intelligence
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      {TOTAL_FRESHER_PROGRAMS}+ fresher intake guides, estimated CTC ranges & eligibility criteria.
+                      {TOTAL_CAMPUS_PROGRAMS} verified campus programs with estimated CTC ranges & eligibility criteria.
                     </p>
                   </div>
                 </div>

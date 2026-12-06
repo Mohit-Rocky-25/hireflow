@@ -3,6 +3,7 @@ import { COMPANIES } from '../../src/pages/demo/talentLensData.ts';
 
 const lightCompanies = COMPANIES.map((c) => ({
   id: c.id,
+  ...(c.aliasIds?.length ? { aliasIds: c.aliasIds } : {}),
   name: c.name,
   tier: c.tier || 'Standard',
   industry: c.industry || 'Technology',
@@ -53,6 +54,8 @@ export interface CatalogRoleSummary {
 
 export interface CatalogCompany {
   id: string;
+  /** Ids of duplicate records folded into this employer (see src/data/employerMerges.ts). */
+  aliasIds?: string[];
   name: string;
   tier: string;
   industry: string;

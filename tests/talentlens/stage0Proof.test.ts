@@ -140,7 +140,8 @@ describe('Stage 0 Proofs and Audits', () => {
     const zeroRoleCompanies = COMPANIES.filter(c => !c.roles || c.roles.length === 0);
     console.log(`[STAGE 0 g] Companies with 0 predefined roles (${zeroRoleCompanies.length}):`);
     console.log(zeroRoleCompanies.map(c => `  - ${c.name} (id: ${c.id}, tier: ${c.tier}, industry: ${c.industry})`).join('\n'));
-    expect(zeroRoleCompanies.length).toBe(14);
+    // 13: Persistent Systems Limited (0 roles) was folded into Persistent.
+    expect(zeroRoleCompanies.length).toBe(13);
 
     // Dropped concept tags tally
     const droppedCountsBySkill: Record<string, number> = {};

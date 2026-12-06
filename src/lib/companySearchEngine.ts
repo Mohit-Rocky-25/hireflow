@@ -1,3 +1,4 @@
+import { employerKey } from '../data/employerMerges';
 // ============================================================
 // HireFlow — Intelligent Typo-Tolerant Company Search Engine
 // Features:
@@ -608,38 +609,53 @@ export function searchCompanies<T extends SearchableCompany>(
 // and guarantees 100% unique React keys.
 // ────────────────────────────────────────────────────────────
 export function deduplicateCompanies<T extends SearchableCompany>(companies: T[]): T[] {
+  // Keyed by employer, not by record: the same employer listed under two names
+  // (see EMPLOYER_NAME_MERGES) becomes one entry whose roles are the union of both.
   const map = new Map<string, T>();
 
+  const mergeInto = (target: T, source: T) => {
+    const titles = new Set((target.roles || []).map(r => normalizeText(r.title)));
+    (source.roles || []).forEach(r => {
+      const titleNorm = normalizeText(r.title);
+      if (!titles.has(titleNorm)) {
+        target.roles.push(r);
+        titles.add(titleNorm);
+      }
+    });
+    // Keep maximum values for metrics
+    if (typeof source.openRoles === 'number' && typeof target.openRoles === 'number') {
+      target.openRoles = Math.max(target.openRoles, source.openRoles);
+    }
+    if (typeof source.hiring2024 === 'number' && typeof target.hiring2024 === 'number') {
+      target.hiring2024 = Math.max(target.hiring2024, source.hiring2024);
+    }
+    const aliasIds = new Set<string>([...(target.aliasIds || []), ...(source.aliasIds || [])]);
+    if (source.id && source.id !== target.id) aliasIds.add(source.id);
+    if (aliasIds.size) (target as any).aliasIds = [...aliasIds];
+  };
+
   companies.forEach(company => {
-    const key = company.name
+    const ownKey = company.name
       ? company.name.toLowerCase().replace(/[^a-z0-9]/g, '')
       : (company.id || '').toLowerCase().trim();
-    if (!key) return;
+    if (!ownKey) return;
+    const key = company.name ? employerKey(company.name) : ownKey;
+    const copy = { ...company, roles: [...(company.roles || [])] };
 
-    if (!map.has(key)) {
-      map.set(key, {
-        ...company,
-        roles: [...(company.roles || [])],
-      });
+    const existing = map.get(key);
+    if (!existing) {
+      map.set(key, copy);
+      return;
+    }
+    // The record whose own name is the canonical one stays as the employer.
+    const existingIsCanonical = existing.name
+      ? existing.name.toLowerCase().replace(/[^a-z0-9]/g, '') === key
+      : true;
+    if (!existingIsCanonical && ownKey === key) {
+      mergeInto(copy, existing);
+      map.set(key, copy);
     } else {
-      const existing = map.get(key)!;
-      const existingTitles = new Set((existing.roles || []).map(r => normalizeText(r.title)));
-
-      (company.roles || []).forEach(r => {
-        const titleNorm = normalizeText(r.title);
-        if (!existingTitles.has(titleNorm)) {
-          existing.roles.push(r);
-          existingTitles.add(titleNorm);
-        }
-      });
-
-      // Keep maximum values for metrics
-      if (typeof company.openRoles === 'number' && typeof existing.openRoles === 'number') {
-        existing.openRoles = Math.max(existing.openRoles, company.openRoles);
-      }
-      if (typeof company.hiring2024 === 'number' && typeof existing.hiring2024 === 'number') {
-        existing.hiring2024 = Math.max(existing.hiring2024, company.hiring2024);
-      }
+      mergeInto(existing, copy);
     }
   });
 

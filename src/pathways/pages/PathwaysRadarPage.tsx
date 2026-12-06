@@ -7,6 +7,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, Check, X, AlertTriangle } from 'lucide-react';
 import { PATHWAYS_PROGRAMS } from '../facts/programs.generated';
+import { PATHWAYS_MANIFEST } from '../facts/manifest.generated';
 import { evaluateEligibility, calculateCgpaGap } from '../engine/eligibility';
 import { usePathwaysProfileStore } from '../profile/profileStore';
 import { ProfileBudgetBar } from '../components/ProfileBudgetBar';
@@ -75,7 +76,7 @@ export const PathwaysRadarPage: React.FC = () => {
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
                 Fresher Campus Intelligence
               </span>
-              <span className="text-zinc-500 text-xs font-mono">20 Verified Programs</span>
+              <span className="text-zinc-500 text-xs font-mono">{PATHWAYS_MANIFEST.totalPrograms} Verified Programs</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
               Pathways Eligibility Radar

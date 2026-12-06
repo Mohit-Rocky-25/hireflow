@@ -611,7 +611,7 @@ export function CompareJDsPage() {
                             Quick Load Verified Role
                           </span>
                           <span className="text-[10px] text-neutral-400 font-mono">
-                            {COMPANIES.length}+ Tech Employers
+                            {COMPANIES.length} Tech Employers
                           </span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -627,7 +627,7 @@ export function CompareJDsPage() {
                             className="bg-black border border-charcoal rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-volt font-mono w-full"
                             defaultValue=""
                           >
-                            <option value="" disabled>Choose Company ({COMPANIES.length}+)...</option>
+                            <option value="" disabled>Choose Company ({COMPANIES.length})...</option>
                             {sortedCompanies.map((c) => (
                               <option key={c.id} value={c.id} className="bg-black text-white">
                                 {c.name} ({c.roles.length} roles)
