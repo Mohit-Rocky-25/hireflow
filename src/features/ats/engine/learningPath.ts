@@ -8,7 +8,7 @@ import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
 import { isStrongVerb } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
-import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken, bulletHidesAction } from './bulletRewriter';
+import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken, bulletNeedsRewrite } from './bulletRewriter';
 import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
 import { getKindPlaybook } from '../knowledge/learningKinds';
 import {
@@ -270,7 +270,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
   // A bullet needs a rewrite when its opener hides the action, it has no action verb, or it has no
   // measured result. A specific past-tense verb ("Reworked", "Added", "Containerized") is not "generic".
   const openerOf = (t: string) => (t.trim().replace(/^(?:[*\-•▪●]+\s*)/, '').split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, '');
-  const underperformingBullets = realBullets.filter((b) => Boolean(b.hasWeakPhrase) || bulletHidesAction(b.rawText) || !b.hasMetric);
+  const underperformingBullets = realBullets.filter((b) => bulletNeedsRewrite(b));
 
   const rewrites: WeakBulletRewrite[] = underperformingBullets
     .map((bullet): WeakBulletRewrite | null => {

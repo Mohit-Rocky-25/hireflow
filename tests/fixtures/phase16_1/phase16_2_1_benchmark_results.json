@@ -240,17 +240,17 @@
           "skillId": "java",
           "canonical": "Java",
           "required": "must",
-          "status": "weak",
+          "status": "inferred",
           "matchStatus": "PARTIALLY_SATISFIED",
-          "claimSupport": "RELATED_ONLY",
+          "claimSupport": "DIRECTLY_SUPPORTED",
           "citationValidity": "VERIFIED_EXACT",
-          "provenance": "SKILLS_SECTION",
+          "provenance": "INTERNSHIP",
           "evidence": [
             {
-              "quote": "Java, Spring Boot, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, JUnit, Docker, Docker Compose, Redis, REST APIs",
-              "sourceType": "SKILLS_SECTION",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "FAMILIARITY_ONLY"
+              "quote": "Built and maintained Spring Boot REST API endpoints with request validation and PostgreSQL persistence in a staging environment.",
+              "sourceType": "INTERNSHIP",
+              "environmentMaturity": "STAGING",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ]
         },
@@ -792,17 +792,17 @@
           "skillId": "java",
           "canonical": "Java",
           "required": "must",
-          "status": "weak",
+          "status": "inferred",
           "matchStatus": "PARTIALLY_SATISFIED",
-          "claimSupport": "RELATED_ONLY",
+          "claimSupport": "DIRECTLY_SUPPORTED",
           "citationValidity": "VERIFIED_EXACT",
-          "provenance": "SKILLS_SECTION",
+          "provenance": "ACADEMIC_PROJECT",
           "evidence": [
             {
-              "quote": "Java, Spring Boot, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, JUnit, Docker, Docker Compose, Redis, REST APIs, CI/CD",
-              "sourceType": "SKILLS_SECTION",
-              "environmentMaturity": "UNKNOWN",
-              "candidateContribution": "FAMILIARITY_ONLY"
+              "quote": "Implemented a Spring Boot REST API with request validation, error handling, and PostgreSQL schema migrations.",
+              "sourceType": "ACADEMIC_PROJECT",
+              "environmentMaturity": "COURSEWORK_ENVIRONMENT",
+              "candidateContribution": "DIRECT_IMPLEMENTATION"
             }
           ]
         },

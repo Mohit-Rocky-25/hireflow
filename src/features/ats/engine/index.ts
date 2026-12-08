@@ -376,7 +376,7 @@ function buildPresentationProjections(input: {
       : missingMusts.length > 0
       ? `Missing evidence for core mandatory skill: ${missingMusts[0].canonical}`
       : weakBulletsCount > 0
-      ? `Lack of quantifiable scale metrics in ${weakBulletsCount} bullet point(s)`
+      ? `${weakBulletsCount} bullet point(s) hide your action or show no measured result`
       : `Minor alignment refinements for ${roleTitle}`;
 
   const talentLensReadiness: NonNullable<CanonicalAnalysis['talentLensReadiness']> = {
@@ -788,7 +788,16 @@ export function runAtsEngine(
     parentScanId: options?.parentScanId,
   });
 
-  const effectiveFixFirst = fixFirstItems.length > 0 ? fixFirstItems : scoring.fixFirst;
+  // The weak-bullet item quotes the number of bullets that actually got a rewrite, so the
+  // headline count and the rewrite list always agree.
+  const rewriteCount = learningPath.rewrites.length;
+  const effectiveFixFirst = (fixFirstItems.length > 0 ? fixFirstItems : scoring.fixFirst)
+    .filter((f) => f.type !== 'weak_bullet' || rewriteCount > 0)
+    .map((f) =>
+      f.type === 'weak_bullet'
+        ? { ...f, reason: `${rewriteCount} bullet(s) hide your own action or show no measured result.` }
+        : f,
+    );
   const finalScore = unifiedTrace.composite ?? scoring.score;
 
   const { jdState, domainCapability, contradictionDetected } = classifyJdStateAndDomain(
@@ -805,7 +814,7 @@ export function runAtsEngine(
     mustHavesMetRatio: scoring.mustHavesMetRatio,
     parseQuality: scoring.parseQuality,
     bulletsCount: allBullets.length,
-    weakBulletsCount: scoring.weakBulletsCount,
+    weakBulletsCount: learningPath.rewrites.length,
     skillResults,
     metricEvidences: scoring.metricEvidences,
     seniorityMatchResult,
@@ -878,7 +887,7 @@ export function runAtsEngine(
       contactInfo,
       sectionsFound: sections.map(s => s.type),
       missingStandardSections: scoring.missingStandardSections,
-      weakBulletsCount: scoring.weakBulletsCount,
+      weakBulletsCount: learningPath.rewrites.length,
       metricsRatio: scoring.metricsRatio,
       stuffedSkills: scoring.stuffedSkills.map((s: any) => typeof s === 'string' ? s : s.canonical || s.skillId),
     },

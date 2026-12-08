@@ -11,7 +11,6 @@ import {
   getPreset,
   getRegion,
 } from '../../../lib/config/atsConfig';
-import { isWeakBulletWording } from './bulletAnalyzer';
 import scoringConfigData from '../knowledge/scoring-config.json';
 
 export type SkillProficiencyLevel = 0 | 1 | 2 | 3 | 4 | 5;
@@ -796,11 +795,9 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
 
   // 7. Bullets
   const bullets: ReportBullet[] = params.bullets.map((b, idx) => {
-    const isWeak =
-      b.hasStrongVerb !== undefined || b.hasWeakPhrase !== undefined || b.hasClichéVerb !== undefined
-        ? isWeakBulletWording(b)
-        : b.score < 60;
     const rewrite = params.rewrites.find((rw) => rw.originalBullet === b.rawText);
+    // Same rule as the rewrite list: a bullet is underperforming exactly when it has a rewrite.
+    const isWeak = Boolean(rewrite);
     return {
       id: `bullet_${idx + 1}`,
       originalText: b.rawText,

@@ -433,6 +433,19 @@ const GENERIC_OPENER_WORDS = new Set(['used', 'worked', 'did', 'handled', 'helpe
  * verb ("Reworked", "Added", "Containerized") is not weak. Shared by the report's weak-bullet count and
  * the rewrite selection, so both always agree.
  */
+/** Bullets scoring at or above this are not called underperforming and never get a rewrite. */
+export const UNDERPERFORMING_BULLET_SCORE = 60;
+
+/**
+ * The single rule for "this bullet is underperforming and gets a rewrite". The weak-bullet count,
+ * the report's bullet flags and the rewrite list all use it, so they can never disagree.
+ */
+export function bulletNeedsRewrite(b: { rawText: string; score: number; hasWeakPhrase?: boolean; hasMetric?: boolean }): boolean {
+  if (!b.rawText || b.rawText.trim().length <= 15) return false;
+  if (!(b.score < UNDERPERFORMING_BULLET_SCORE)) return false;
+  return Boolean(b.hasWeakPhrase) || bulletHidesAction(b.rawText) || !b.hasMetric;
+}
+
 export function bulletHidesAction(rawText: string): boolean {
   const text = (rawText || '').trim().replace(/^(?:[*\-•▪●]+\s*)/, '');
   const lower = text.toLowerCase();

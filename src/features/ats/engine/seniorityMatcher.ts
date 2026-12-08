@@ -773,9 +773,13 @@ export function evaluateSeniorityFit(
   if (status === 'AMBIGUOUS') {
     explanation = `Seniority evaluation ambiguous: ${ambiguityReason} Exact duration and unconditional eligibility cannot be verified without month-level dates.`;
   } else if (status === 'EXCEEDS_REQUIREMENT') {
-    explanation = `Exceeds experience requirement (${scope}): candidate demonstrates ${formattedDem} against ${formattedReq} required (${formattedSurplus} surplus).`;
+    explanation = statedRangeMatch
+      ? `Exceeds experience requirement (${scope}): candidate demonstrates ${formattedDem}, above the ${statedRangeMatch[1]}-${statedRangeMatch[2]} years the job asks for.`
+      : `Exceeds experience requirement (${scope}): candidate demonstrates ${formattedDem} against ${formattedReq} required (${formattedSurplus} surplus).`;
   } else if (status === 'MEETS_REQUIREMENT') {
-    explanation = `Meets experience requirement (${scope}): candidate demonstrates ${formattedDem} qualifying tenure against ${formattedReq} required.`;
+    explanation = statedRangeMatch
+      ? `Meets experience requirement (${scope}): candidate demonstrates ${formattedDem} qualifying tenure, within the ${statedRangeMatch[1]}-${statedRangeMatch[2]} years the job asks for.`
+      : `Meets experience requirement (${scope}): candidate demonstrates ${formattedDem} qualifying tenure against ${formattedReq} required.`;
   } else if (status === 'PARTIALLY_MEETS_REQUIREMENT') {
     if (reachesRequirementOnlyViaActiveMonth) {
       explanation = `Near-requirement boundary (${scope}): candidate has completed ${formatMonthDuration(completedMonths)}, reaching the ${formattedReq} requirement only by counting the in-progress active month.`;

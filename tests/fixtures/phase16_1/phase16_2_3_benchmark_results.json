@@ -201,10 +201,10 @@
   "candidates": {
     "A": {
       "name": "AARAV MEHTA",
-      "score": 76,
+      "score": 77,
       "mustHavesMet": "9/10",
       "subscores": {
-        "requirement_coverage": 32.4,
+        "requirement_coverage": 33.2,
         "evidence_quality": 16.3,
         "project_readiness": 12,
         "parser_friendliness": 15,
@@ -219,9 +219,9 @@
         {
           "skillId": "java",
           "required": "must",
-          "status": "weak",
+          "status": "inferred",
           "satisfiedBySkillId": "java",
-          "provenance": "SKILLS_SECTION"
+          "provenance": "INTERNSHIP"
         },
         {
           "skillId": "spring_boot",
@@ -336,7 +336,7 @@
       "score": 64,
       "mustHavesMet": "8/10",
       "subscores": {
-        "requirement_coverage": 26,
+        "requirement_coverage": 26.4,
         "evidence_quality": 12.3,
         "project_readiness": 12.6,
         "parser_friendliness": 12.8,
@@ -352,9 +352,9 @@
         {
           "skillId": "java",
           "required": "must",
-          "status": "weak",
+          "status": "inferred",
           "satisfiedBySkillId": "java",
-          "provenance": "SKILLS_SECTION"
+          "provenance": "ACADEMIC_PROJECT"
         },
         {
           "skillId": "spring_boot",
