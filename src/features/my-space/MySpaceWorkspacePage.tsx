@@ -1,93 +1,77 @@
 // ============================================================
-// HireFlow — Phase 12 Reconstructed My Space Workspace
-// Central authenticated/demo workspace unifying career assets,
-// continuation workflows, activity feed, nested inspector,
-// history, saved JDs, data management, and tool handoffs.
+// HireFlow — My Space
+// Five places instead of nine: Home, Scans, Library, Plan, Account.
+// A top bar links every HireFlow tool; each section links back out to the tool that acts on it.
+// Colours come from the workspace tokens (--ms-*), so the page follows Classic, Spruce Light and
+// Spruce Dark.
 // ============================================================
 
-import React, { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  FileSearch,
-  TrendingUp,
-  Layers,
-  Target,
-  Bookmark,
-  ListTodo,
-  Send,
-  User,
-  Database,
-  Search,
-  Menu,
-  X,
-  LogOut,
-  FlaskConical,
-  Sparkles,
   ArrowUpRight,
-  Compass,
-  FileEdit,
-  Hammer,
   Award,
-  MessageSquare,
+  Compass,
+  FileSearch,
+  FlaskConical,
+  Hammer,
+  Home,
+  Layers,
+  ListTodo,
+  LogOut,
   Map as MapIcon,
-  LayoutGrid,
-  ChevronRight,
-  Trash2,
-  FileDown,
+  Menu,
+  Moon,
+  Sparkles,
+  Sun,
+  User,
+  X,
 } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useSavedJdStore } from '@/store/savedJdStore';
+import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { loadDemoIntoStores } from '@/features/demo/demoImporter';
+import { useTheme, DESIGN_REGISTRY } from '@/lib/theme/useTheme';
 import { OverviewSection } from './OverviewSection';
 import { ScansSection } from './ScansSection';
-import { TargetsSection } from './TargetsSection';
 import { PlanSection } from './PlanSection';
-import { ResumesSection } from './ResumesSection';
 import { ProfileSection } from './ProfileSection';
-import { WorkspaceStatusPill } from './components/WorkspaceStatusPill';
-import { HistorySection } from './components/HistorySection';
-import { SavedJdsSection } from './components/SavedJdsSection';
+import { LibrarySection, type LibraryTab } from './LibrarySection';
 import { DataSessionSection } from './components/DataSessionSection';
 import { toast } from '@/components/ui/Toast';
 
-export type WorkspaceSectionId =
-  | 'overview'
-  | 'scans'
-  | 'history'
-  | 'resumes'
-  | 'targets'
-  | 'jds'
-  | 'plan'
-  | 'profile'
-  | 'data';
+export type WorkspaceSectionId = 'overview' | 'scans' | 'library' | 'plan' | 'account';
 
-interface NavEntry {
-  id: WorkspaceSectionId;
-  label: string;
-  group: string;
-  icon: React.ComponentType<{ className?: string }>;
-  count?: number;
-}
+/** Old section URLs keep working: they open the section that now holds that content. */
+const LEGACY_SECTIONS: Record<string, { section: WorkspaceSectionId; tab?: LibraryTab }> = {
+  history: { section: 'scans' },
+  resumes: { section: 'library', tab: 'resumes' },
+  jds: { section: 'library', tab: 'jds' },
+  targets: { section: 'library', tab: 'targets' },
+  profile: { section: 'account' },
+  data: { section: 'account' },
+};
 
-interface ToolEntry {
-  label: string;
-  to: string;
-  description: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const HIREFLOW_TOOLS: ToolEntry[] = [
-  { label: 'ATS Resume Roaster', to: '/tools/resume-checker', description: '7D audit & gap scoring', icon: FileSearch },
-  { label: 'TalentLens', to: '/demo', description: 'Company & role benchmarks', icon: Compass },
-  { label: 'Build Briefs', to: '/tools/build-briefs', description: 'Verification projects', icon: Hammer },
-  { label: 'Opportunities', to: '/tools/credential-engine', description: 'Credentials & fellowships', icon: Award },
-  { label: 'Career Trajectory', to: '/tools/career-path', description: 'Level ladders & roadmaps', icon: MapIcon },
-  { label: 'Tools Hub', to: '/tools', description: 'All HireFlow tools', icon: LayoutGrid },
+const SECTIONS: { id: WorkspaceSectionId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'overview', label: 'Home', icon: Home },
+  { id: 'scans', label: 'Scans', icon: FileSearch },
+  { id: 'library', label: 'Library', icon: Layers },
+  { id: 'plan', label: 'Plan', icon: ListTodo },
+  { id: 'account', label: 'Account', icon: User },
 ];
+
+const TOOLS = [
+  { label: 'ATS Roaster', to: '/tools/resume-checker', icon: FileSearch },
+  { label: 'TalentLens', to: '/demo', icon: Compass },
+  { label: 'Build Briefs', to: '/tools/build-briefs', icon: Hammer },
+  { label: 'Opportunities', to: '/tools/credential-engine', icon: Award },
+  { label: 'Career Path', to: '/tools/career-path', icon: MapIcon },
+];
+
+const sectionPath = (id: WorkspaceSectionId) => (id === 'overview' ? '/my-space' : `/my-space/${id}`);
 
 export const MySpaceWorkspacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -102,82 +86,55 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const workspaces = useResumeStore((s) => s.workspaces);
   const versions = useResumeStore((s) => s.versions);
   const savedJds = useSavedJdStore((s) => s.jds);
+  const savedRoles = useSavedRoleStore((s) => s.roles);
+  const { design, resolvedTheme, setMode, setDesign, supportsThemeToggle } = useTheme();
 
-  const [navSearch, setNavSearch] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoadingSample, setIsLoadingSample] = useState(false);
 
-  const validSections: WorkspaceSectionId[] = [
-    'overview',
-    'scans',
-    'history',
-    'resumes',
-    'targets',
-    'jds',
-    'plan',
-    'profile',
-    'data',
-  ];
+  // Redirect old section URLs (/my-space/history, /my-space/jds, ...) to their new home.
+  const legacy = routeSection ? LEGACY_SECTIONS[routeSection] : undefined;
+  useEffect(() => {
+    if (!legacy) return;
+    const next = new URLSearchParams(searchParams);
+    if (legacy.tab) next.set('tab', legacy.tab);
+    const qs = next.toString();
+    navigate(`${sectionPath(legacy.section)}${qs ? `?${qs}` : ''}`, { replace: true });
+  }, [legacy, navigate, searchParams]);
 
-  const activeSection: WorkspaceSectionId =
-    routeSection && validSections.includes(routeSection as WorkspaceSectionId)
+  const activeSection: WorkspaceSectionId = legacy
+    ? legacy.section
+    : SECTIONS.some((s) => s.id === routeSection)
       ? (routeSection as WorkspaceSectionId)
       : 'overview';
 
-  const navEntries: NavEntry[] = useMemo(
-    () => [
-      { id: 'overview', label: 'Overview', group: 'Workspace', icon: LayoutDashboard },
-      { id: 'scans', label: 'Scans & Audits', group: 'Evaluations', icon: FileSearch, count: Object.keys(entries).length },
-      { id: 'history', label: 'Score Progression', group: 'Evaluations', icon: TrendingUp, count: Object.keys(entries).length },
-      {
-        id: 'resumes',
-        label: 'Resume Matrix',
-        group: 'Resumes & Targets',
-        icon: Layers,
-        count: Object.values(workspaces).filter((w) => !w.archivedAt).length,
-      },
-      {
-        id: 'targets',
-        label: 'Target Watchlist',
-        group: 'Resumes & Targets',
-        icon: Target,
-        count: Object.values(watchlist).filter((t) => !t.archivedAt).length,
-      },
-      { id: 'jds', label: 'Saved JDs', group: 'Resumes & Targets', icon: Bookmark, count: savedJds.length },
-      { id: 'plan', label: 'Skill & Build Plan', group: 'Action Plan', icon: ListTodo, count: Object.keys(planItems).length },
-      { id: 'profile', label: 'Profile & Identity', group: 'Account & Data', icon: User },
-      { id: 'data', label: 'Data & Session', group: 'Account & Data', icon: Database },
-    ],
-    [entries, workspaces, watchlist, savedJds.length, planItems]
-  );
+  const libraryTabParam = (legacy?.tab || searchParams.get('tab')) as LibraryTab | null;
+  const libraryTab: LibraryTab =
+    libraryTabParam && ['resumes', 'jds', 'targets'].includes(libraryTabParam) ? libraryTabParam : 'resumes';
 
-  const filteredNav = useMemo(() => {
-    const q = navSearch.trim().toLowerCase();
-    if (!q) return navEntries;
-    return navEntries.filter((n) => n.label.toLowerCase().includes(q) || n.group.toLowerCase().includes(q));
-  }, [navEntries, navSearch]);
+  const counts = useMemo(() => {
+    const activeResumes = Object.values(workspaces).filter((w) => !w.archivedAt).length;
+    const activeTargets = Object.values(watchlist).filter((t) => !t.archivedAt).length;
+    return {
+      scans: Object.keys(entries).length,
+      library: activeResumes + savedJds.length + savedRoles.length + activeTargets,
+      plan: Object.values(planItems).filter((p) => p.status !== 'done').length,
+      libraryTabs: { resumes: activeResumes, jds: savedJds.length + savedRoles.length, targets: activeTargets },
+    };
+  }, [entries, workspaces, watchlist, savedJds.length, savedRoles.length, planItems]);
 
-  const filteredTools = useMemo(() => {
-    const q = navSearch.trim().toLowerCase();
-    if (!q) return HIREFLOW_TOOLS;
-    return HIREFLOW_TOOLS.filter((t) => t.label.toLowerCase().includes(q) || t.description.toLowerCase().includes(q));
-  }, [navSearch]);
-
-  const groupedNav = useMemo(() => {
-    const map = new Map<string, NavEntry[]>();
-    for (const item of filteredNav) {
-      const list = map.get(item.group) || [];
-      list.push(item);
-      map.set(item.group, list);
-    }
-    return Array.from(map.entries());
-  }, [filteredNav]);
-
-  const activeMeta = navEntries.find((n) => n.id === activeSection) || navEntries[0];
+  const countFor = (id: WorkspaceSectionId): number | undefined =>
+    id === 'scans' ? counts.scans : id === 'library' ? counts.library : id === 'plan' ? counts.plan : undefined;
 
   const handleSelectSection = (id: string) => {
     setMobileMenuOpen(false);
-    navigate(`/my-space/${id === 'overview' ? '' : id}`);
+    const mapped = LEGACY_SECTIONS[id];
+    if (mapped) {
+      navigate(`${sectionPath(mapped.section)}${mapped.tab ? `?tab=${mapped.tab}` : ''}`);
+      return;
+    }
+    const target = SECTIONS.find((s) => s.id === id)?.id ?? 'overview';
+    navigate(sectionPath(target));
   };
 
   const handleSelectAudit = (id: string | null) => {
@@ -190,376 +147,305 @@ export const MySpaceWorkspacePage: React.FC = () => {
     }
   };
 
+  const handleLibraryTab = (tab: LibraryTab) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', tab);
+    setSearchParams(next);
+  };
+
   const handleLoadSample = async () => {
     setIsLoadingSample(true);
     try {
       await loadDemoIntoStores(displayName || undefined);
-      toast('success', 'Loaded Demo / Sample workspace assets into session memory.');
+      toast('success', 'Loaded a sample workspace into this session.');
     } finally {
       setIsLoadingSample(false);
     }
   };
 
   const handleSignOut = async () => {
+    setMobileMenuOpen(false);
     navigate('/', { replace: true });
     await signOut();
     toast('info', 'Signed out. Protected workspace cleared.');
   };
 
   const hasAnyAssets =
-    Object.keys(entries).length > 0 ||
-    Object.keys(workspaces).length > 0 ||
-    Object.keys(watchlist).length > 0;
+    Object.keys(entries).length > 0 || Object.keys(workspaces).length > 0 || Object.keys(watchlist).length > 0;
 
-  const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#10100d] border-r border-[#1b1b15]">
-      <div className="p-4 border-b border-[#1b1b15] flex items-center justify-between gap-2">
-        <Link to="/" className="flex items-center gap-2.5 min-w-0">
-          <span className="w-8 h-8 rounded-lg border border-[#24241c] bg-[#16160f] flex items-center justify-center font-black text-[#faff69] text-sm shrink-0">
-            H
-          </span>
-          <div className="min-w-0">
-            <div className="text-sm font-extrabold tracking-wider text-[#f1f1e8] truncate">HIREFLOW</div>
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#9b9b8c]">
-              My Space
-            </div>
-          </div>
-        </Link>
-        {isDemo && (
-          <span className="px-2 py-0.5 rounded-full bg-[#faff69]/10 border border-[#faff69]/30 text-[#faff69] font-mono text-[9px] font-bold uppercase tracking-wider shrink-0">
-            Demo
-          </span>
-        )}
-      </div>
+  const initial = (displayName || 'C').charAt(0).toUpperCase();
 
-      {/* Search / Filter */}
-      <div className="p-3 border-b border-[#1b1b15]">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#9b9b8c]" />
-          <input
-            type="text"
-            value={navSearch}
-            onChange={(e) => setNavSearch(e.target.value)}
-            placeholder="Filter sections or tools..."
-            aria-label="Filter My Space sections or tools"
-            className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#090907] border border-[#24241c] text-xs text-[#f1f1e8] placeholder-[#9b9b8c]/70 focus:outline-none focus:border-[#faff69]"
-          />
-          {navSearch && (
-            <button
-              type="button"
-              onClick={() => setNavSearch('')}
-              aria-label="Clear filter"
-              className="absolute right-2 top-2 text-[#9b9b8c] hover:text-[#f1f1e8] cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Grouped Navigation */}
-      <nav className="flex-1 overflow-y-auto p-3 space-y-5" aria-label="My Space navigation">
-        {groupedNav.map(([groupName, items]) => (
-          <div key={groupName}>
-            <div className="px-2.5 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9b8c]">
-              {groupName}
-            </div>
-            <div className="space-y-0.5">
-              {items.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectSection(item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors motion-reduce:transition-none cursor-pointer ${
-                      isActive
-                        ? 'bg-[#16160f] text-[#f1f1e8] border border-[#24241c]'
-                        : 'text-[#b6b6a8] hover:text-[#f1f1e8] hover:bg-[#16160f]/50 border border-transparent'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#faff69]' : 'text-[#9b9b8c]'}`} />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    {item.count !== undefined && (
-                      <span className="font-mono text-[11px] tabular-nums text-[#9b9b8c]">
-                        {item.count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+  const designControls = (
+    <div className="flex items-center gap-2">
+      <select
+        aria-label="Select design version"
+        value={design}
+        onChange={(e) => setDesign(e.target.value as (typeof DESIGN_REGISTRY)[number]['id'])}
+        className="h-9 px-2 rounded-lg bg-[var(--ms-surface)] border border-[var(--ms-border)] text-[12px] font-medium text-[var(--ms-ink)] cursor-pointer"
+      >
+        {DESIGN_REGISTRY.map((d) => (
+          <option key={d.id} value={d.id}>
+            {d.label}
+          </option>
         ))}
-
-        {/* HireFlow Tools */}
-        {filteredTools.length > 0 && (
-          <div>
-            <div className="px-2.5 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9b8c]">
-              HireFlow Tools
-            </div>
-            <div className="space-y-0.5">
-              {filteredTools.map((tool) => {
-                const Icon = tool.icon;
-                return (
-                  <Link
-                    key={tool.to}
-                    to={tool.to}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[#b6b6a8] hover:text-[#faff69] hover:bg-[#16160f]/50 transition-colors motion-reduce:transition-none"
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className="w-3.5 h-3.5 shrink-0 text-[#9b9b8c]" />
-                      <span className="truncate">{tool.label}</span>
-                    </span>
-                    <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70" />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {groupedNav.length === 0 && filteredTools.length === 0 && (
-          <div className="px-2.5 py-4 text-xs text-[#9b9b8c]">
-            No sections or tools match &ldquo;{navSearch}&rdquo;.
-          </div>
-        )}
-      </nav>
-
-      {/* Account Footer */}
-      <div className="p-3 border-t border-[#1b1b15] space-y-2.5">
-        <div className="flex items-center gap-2.5 px-1">
-          <div className="w-8 h-8 rounded-full bg-[#faff69]/15 border border-[#faff69]/30 text-[#faff69] flex items-center justify-center font-bold text-xs shrink-0">
-            {(displayName || 'C').charAt(0).toUpperCase()}
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-[#f1f1e8] truncate">
-              {displayName || 'Candidate'}
-            </div>
-            <div className="text-[11px] font-mono text-[#9b9b8c] truncate">
-              {email || 'In-session workspace'}
-            </div>
-          </div>
-        </div>
+      </select>
+      {supportsThemeToggle() && (
         <button
           type="button"
-          onClick={handleSignOut}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[#24241c] bg-[#090907] text-xs font-semibold text-[#b6b6a8] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors cursor-pointer"
+          aria-label="Toggle light or dark theme"
+          onClick={() => setMode(resolvedTheme === 'dark' ? 'light' : 'dark')}
+          className="w-9 h-9 rounded-lg border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] flex items-center justify-center hover:text-[var(--ms-accent-text)] cursor-pointer"
         >
-          <LogOut className="w-3.5 h-3.5" />
-          <span>Sign out</span>
+          {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-      </div>
+      )}
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#090907] text-[#f1f1e8] flex overflow-x-hidden selection:bg-[#faff69] selection:text-[#090907]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[268px] shrink-0 sticky top-0 h-screen">
-        {sidebarContent}
-      </aside>
+    <div className="min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-[var(--ms-accent)] selection:text-[var(--ms-on-accent)]">
+      {/* ── Top bar: brand, every HireFlow tool, account ─────────── */}
+      <header className="sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/95 backdrop-blur-md">
+        <div className="max-w-[1240px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open workspace navigation"
+            className="lg:hidden p-2 -ml-1 rounded-lg border border-[var(--ms-border)] text-[var(--ms-ink)]"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Workspace navigation drawer">
-          <div
-            className="fixed inset-0 bg-black/75"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="relative z-10 w-[280px] max-w-[85vw] h-full">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="absolute top-3 right-3 z-20 p-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8]"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            {sidebarContent}
-          </div>
-        </div>
-      )}
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="HireFlow home">
+            <span className="w-8 h-8 rounded-lg bg-[var(--ms-accent)] text-[var(--ms-on-accent)] flex items-center justify-center font-black text-sm">
+              H
+            </span>
+            <span className="hidden sm:inline text-[15px] font-bold tracking-tight text-[var(--ms-ink)]">HireFlow</span>
+          </Link>
 
-      {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Workspace Bar + Breadcrumbs */}
-        <header className="sticky top-0 z-30 h-14 px-4 sm:px-8 border-b border-[#1b1b15] bg-[#090907]/95 backdrop-blur-md flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open workspace navigation"
-              className="lg:hidden p-2 rounded-lg border border-[#24241c] bg-[#10100d] text-[#f1f1e8]"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-[#9b9b8c] truncate">
-              <button
-                type="button"
-                onClick={() => handleSelectSection('overview')}
-                className="hover:text-[#f1f1e8] cursor-pointer"
+          <nav aria-label="HireFlow tools" className="hidden lg:flex items-center gap-1 ml-4">
+            {TOOLS.map((t) => (
+              <Link
+                key={t.to}
+                to={t.to}
+                className="px-3 py-1.5 rounded-lg text-[13px] font-medium text-[var(--ms-body)] hover:text-[var(--ms-ink)] hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none"
               >
-                My Space
-              </button>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[#f1f1e8] font-semibold truncate">{activeMeta.label}</span>
-            </nav>
-          </div>
+                {t.label}
+              </Link>
+            ))}
+          </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="hidden md:block">
-              <WorkspaceStatusPill />
-            </div>
+          <div className="ml-auto flex items-center gap-2.5">
+            <div className="hidden xl:block">{designControls}</div>
             {!hasAnyAssets && (
               <button
                 type="button"
                 onClick={handleLoadSample}
                 disabled={isLoadingSample}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] text-xs font-semibold hover:bg-[#faff69]/20 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[var(--ms-border)] text-[12.5px] font-semibold text-[var(--ms-body)] hover:text-[var(--ms-ink)] cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{isLoadingSample ? 'Loading...' : 'Load Sample Workspace'}</span>
+                {isLoadingSample ? 'Loading…' : 'Load Sample Workspace'}
               </button>
             )}
             <Link
               to="/tools/resume-checker"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#faff69] text-[#090907] font-bold text-xs hover:bg-[#ebf059] transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-semibold text-[13px] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none"
             >
-              <span>Run ATS Scan</span>
+              Run ATS Scan
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
+            <div className="hidden lg:flex items-center gap-2 pl-2 ml-1 border-l border-[var(--ms-hairline)]">
+              <span
+                title={email || displayName || 'Candidate'}
+                className="w-9 h-9 rounded-full bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] flex items-center justify-center font-semibold text-[13px]"
+              >
+                {initial}
+              </span>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                aria-label="Sign out"
+                title="Sign out"
+                className="w-9 h-9 rounded-full text-[var(--ms-muted)] hover:text-[var(--ms-ink)] flex items-center justify-center cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </header>
+        </div>
 
-        {/* Honest Demo Mode Banner */}
-        {isDemo && (
-          <div className="px-4 sm:px-8 py-2.5 bg-[#10100d] border-b border-[#1b1b15] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-[#b6b6a8]">
-              <FlaskConical className="w-4 h-4 text-[#faff69] shrink-0" />
+        {/* Section tabs */}
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="My Space navigation" className="flex gap-1 overflow-x-auto -mb-px [scrollbar-width:none]">
+            {SECTIONS.map((s) => {
+              const Icon = s.icon;
+              const active = s.id === activeSection;
+              const count = countFor(s.id);
+              return (
+                <NavLink
+                  key={s.id}
+                  to={sectionPath(s.id)}
+                  end
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex items-center gap-2 px-3.5 py-3 text-[13.5px] font-medium border-b-2 whitespace-nowrap transition-colors motion-reduce:transition-none ${
+                    active
+                      ? 'border-[var(--ms-accent)] text-[var(--ms-ink)]'
+                      : 'border-transparent text-[var(--ms-muted)] hover:text-[var(--ms-ink)]'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-[var(--ms-accent-text)]' : ''}`} />
+                  {s.label}
+                  {count !== undefined && count > 0 && (
+                    <span className="text-[11px] tabular-nums px-1.5 py-px rounded-full bg-[var(--ms-surface-2)] text-[var(--ms-muted)]">
+                      {count}
+                    </span>
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* ── Mobile drawer ─────────────────────────────────────── */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Workspace navigation drawer">
+          <div className="fixed inset-0 bg-black/60" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
+          <div className="relative z-10 w-[300px] max-w-[85vw] h-full bg-[var(--ms-surface)] border-r border-[var(--ms-border)] flex flex-col">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-[var(--ms-hairline)]">
+              <span className="font-bold text-[var(--ms-ink)]">My Space</span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="p-2 rounded-lg border border-[var(--ms-border)] text-[var(--ms-ink)]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-3 space-y-6">
+              <div className="space-y-0.5">
+                {SECTIONS.map((s) => {
+                  const Icon = s.icon;
+                  const active = s.id === activeSection;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => handleSelectSection(s.id)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer ${
+                        active ? 'bg-[var(--ms-surface-2)] text-[var(--ms-ink)]' : 'text-[var(--ms-body)]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      {s.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div>
+                <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ms-muted)]">Tools</div>
+                {TOOLS.map((t) => {
+                  const Icon = t.icon;
+                  return (
+                    <Link
+                      key={t.to}
+                      to={t.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[var(--ms-body)] hover:text-[var(--ms-ink)]"
+                    >
+                      <Icon className="w-4 h-4" />
+                      {t.label}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="px-3">{designControls}</div>
+            </div>
+            <div className="p-3 border-t border-[var(--ms-hairline)] space-y-2">
+              <div className="px-1 text-xs text-[var(--ms-muted)] truncate">
+                {displayName || 'Candidate'} · {email || 'In-session workspace'}
+              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="w-full flex items-center justify-center gap-2 h-10 rounded-lg border border-[var(--ms-border)] text-sm font-semibold text-[var(--ms-body)] cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Demo notice ───────────────────────────────────────── */}
+      {isDemo && (
+        <div className="border-b border-[var(--ms-hairline)] bg-[var(--ms-surface)]">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+            <div className="flex items-center gap-2 text-[var(--ms-body)]">
+              <FlaskConical className="w-4 h-4 text-[var(--ms-accent-text)] shrink-0" />
               <span>
-                <strong className="text-[#f1f1e8]">Demo Mode Active:</strong> Signed in as{' '}
-                <span className="text-[#f1f1e8]">{displayName}</span> ({email}). Workspace state runs in session memory and any preloaded records are labelled <strong className="text-[#faff69]">Sample / Demo</strong>.
+                <strong className="text-[var(--ms-ink)]">Demo Mode Active:</strong> signed in as {displayName}
+                {email ? ` (${email})` : ''}. Everything here lives in this browser session only, and sample records are labelled Sample / Demo.
               </span>
             </div>
-            <Link to="/register" className="font-mono text-[11px] text-[#faff69] hover:underline">
-              Switch Demo Profile
+            <Link to="/register" className="font-semibold text-[var(--ms-accent-text)] hover:underline">
+              Switch demo profile
             </Link>
+          </div>
+        </div>
+      )}
+
+      {/* ── Section body ──────────────────────────────────────── */}
+      <main id="main-content" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
+        {activeSection === 'overview' && (
+          <OverviewSection onNavigateSection={handleSelectSection} onSelectAudit={handleSelectAudit} />
+        )}
+
+        {activeSection === 'scans' && (
+          <ScansSection selectedAuditId={auditId} onSelectAudit={handleSelectAudit} />
+        )}
+
+        {activeSection === 'library' && (
+          <LibrarySection
+            tab={libraryTab}
+            counts={counts.libraryTabs}
+            onTabChange={handleLibraryTab}
+            onSelectAudit={handleSelectAudit}
+          />
+        )}
+
+        {activeSection === 'plan' && (
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)] p-5 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[14px] text-[var(--ms-body)] max-w-[60ch]">
+                Turn each gap into proof: a project from Build Briefs, or a course or program from Opportunities. Mark it done, then re-scan to confirm.
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/tools/build-briefs"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-[var(--ms-border)] text-[13px] font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/50"
+                >
+                  <Hammer className="w-3.5 h-3.5" /> Open Build Briefs
+                </Link>
+                <Link
+                  to="/tools/credential-engine"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-[var(--ms-border)] text-[13px] font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/50"
+                >
+                  <Award className="w-3.5 h-3.5" /> Open Opportunities
+                </Link>
+              </div>
+            </div>
+            <PlanSection />
           </div>
         )}
 
-        {/* Active Section Body */}
-        <main id="main-content" className="flex-1 p-5 sm:p-8 lg:p-10 max-w-[1280px] w-full min-w-0">
-          {activeSection === 'overview' && (
-            <div className="space-y-8">
-              <OverviewSection
-                onNavigateSection={handleSelectSection}
-                onSelectAudit={handleSelectAudit}
-              />
-
-              {/* Connected HireFlow Ecosystem Strip */}
-              <section className="pt-6 border-t border-[#1b1b15]" aria-label="Connected HireFlow Tools">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9b9b8c] uppercase">
-                    Connected HireFlow Tools
-                  </div>
-                  <Link to="/tools" className="text-xs text-[#faff69] hover:underline">
-                    Open Tools Hub &rarr;
-                  </Link>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {HIREFLOW_TOOLS.slice(0, 8).map((tool) => {
-                    const Icon = tool.icon;
-                    return (
-                      <Link
-                        key={tool.to}
-                        to={tool.to}
-                        className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none flex flex-col gap-1.5"
-                      >
-                        <div className="flex items-center justify-between">
-                          <Icon className="w-4 h-4 text-[#faff69]" />
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#9b9b8c]" />
-                        </div>
-                        <div className="text-sm font-semibold text-[#f1f1e8]">{tool.label}</div>
-                        <div className="text-xs text-[#9b9b8c]">{tool.description}</div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {activeSection === 'scans' && (
-            <ScansSection
-              selectedAuditId={auditId}
-              onSelectAudit={handleSelectAudit}
-            />
-          )}
-
-          {activeSection === 'history' && (
-            <HistorySection onSelectAudit={(id) => handleSelectAudit(id)} />
-          )}
-
-          {activeSection === 'resumes' && (
-            <div className="space-y-5">
-              <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span className="text-[#9b9b8c]">
-                  Manage snapshot-locked Resume Matrix versions:
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    to="/tools/resume-checker"
-                    className="px-3.5 py-1.5 rounded-full border border-[#24241c] text-[#f1f1e8] hover:border-[#faff69]/40 font-semibold"
-                  >
-                    Open ATS Roaster
-                  </Link>
-                </div>
-              </div>
-              <ResumesSection />
-            </div>
-          )}
-
-          {activeSection === 'targets' && (
-            <TargetsSection onSelectAudit={handleSelectAudit} />
-          )}
-
-          {activeSection === 'jds' && <SavedJdsSection />}
-
-          {activeSection === 'plan' && (
-            <div className="space-y-6">
-              <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span className="text-[#9b9b8c]">
-                  Bridge skill gaps into verified deliverables and portfolio evidence:
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    to="/tools/build-briefs"
-                    className="px-3.5 py-1.5 rounded-full border border-[#24241c] text-[#f1f1e8] hover:border-[#faff69]/40 font-semibold"
-                  >
-                    Open Build Briefs
-                  </Link>
-                  <Link
-                    to="/tools/credential-engine"
-                    className="px-3.5 py-1.5 rounded-full border border-[#24241c] text-[#f1f1e8] hover:border-[#faff69]/40 font-semibold"
-                  >
-                    Open Opportunities
-                  </Link>
-                </div>
-              </div>
-              <PlanSection />
-            </div>
-          )}
-
-          {activeSection === 'profile' && <ProfileSection />}
-
-          {activeSection === 'data' && (
+        {activeSection === 'account' && (
+          <div className="space-y-14">
+            <ProfileSection />
             <DataSessionSection
               workspacesCount={Object.keys(workspaces).length}
               versionsCount={Object.keys(versions).length}
@@ -567,9 +453,9 @@ export const MySpaceWorkspacePage: React.FC = () => {
               savedJdsCount={savedJds.length}
               planItemsCount={Object.keys(planItems).length}
             />
-          )}
-        </main>
-      </div>
+          </div>
+        )}
+      </main>
     </div>
   );
 };

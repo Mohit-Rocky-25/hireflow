@@ -491,8 +491,9 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   },
 
   signOut: async () => {
-    const { resetAllUserMemoryStores } = await import('@/lib/cloud/cloudHydrator');
+    // Drop the demo session before any await, so a reload during sign-out never restores it.
     DemoAuthProvider.clearSession();
+    const { resetAllUserMemoryStores } = await import('@/lib/cloud/cloudHydrator');
     resetAllUserMemoryStores();
     purgeLegacyBrowserUserData();
     await clearServiceWorkerUserCaches();

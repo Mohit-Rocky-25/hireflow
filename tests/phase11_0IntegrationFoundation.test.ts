@@ -35,7 +35,7 @@ describe('Phase 11.0: Shared User Asset & Context Integration Foundation', () =>
 
   it('1. preserves legacy /portal deep links by redirecting to canonical /my-space routes', () => {
     expect(getRedirectTarget('/portal')).toBe('/my-space');
-    expect(getRedirectTarget('/portal/resumes')).toBe('/my-space/resumes');
+    expect(getRedirectTarget('/portal/resumes')).toBe('/my-space/library?tab=resumes');
     expect(getRedirectTarget('/portal/audits/audit-99')).toBe('/my-space/scans?audit=audit-99');
   });
 

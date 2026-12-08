@@ -36,26 +36,32 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     await expect(page.getByText(/Demo Mode Active:/i)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Ananya' })).toBeVisible();
 
-    // 4. Explore discovered My Space subsections
-    await page.getByRole('button', { name: /Scans & Audits/i }).click();
-    await expect(page.getByText(/ATS Roast|TalentLens/i).first()).toBeVisible();
+    // 4. Explore the five My Space sections (Home, Scans, Library, Plan, Account)
+    const sections = page.getByRole('navigation', { name: 'My Space navigation' });
+    await sections.getByRole('link', { name: /Scans/ }).click();
+    await expect(page.getByRole('heading', { name: /Scans & Audits/i })).toBeVisible();
 
-    await page.getByRole('button', { name: /Resume Matrix/i }).click();
+    await sections.getByRole('link', { name: /Library/ }).click();
     await expect(page.getByText(/Role-Tailored Resumes & Version Tree/i)).toBeVisible();
 
-    await page.getByRole('button', { name: /Target Watchlist/i }).click();
+    await page.getByRole('tab', { name: /Target companies/i }).click();
     await expect(page.getByRole('heading', { name: 'Targets', exact: true })).toBeVisible();
 
-    await page.getByRole('button', { name: /Skill & Build Plan/i }).click();
+    await page.getByRole('tab', { name: /Job descriptions/i }).click();
+    await expect(page.getByRole('heading', { name: 'Saved JDs', exact: true })).toBeVisible();
+
+    await sections.getByRole('link', { name: /Plan/ }).click();
     await expect(page.getByRole('heading', { name: 'Plan', exact: true })).toBeVisible();
 
     await expect(page.getByRole('button', { name: /Outreach Vault/i })).toHaveCount(0);
 
-    await page.getByRole('button', { name: /Saved JDs/i }).click();
-    await expect(page.getByRole('heading', { name: 'Saved JDs', exact: true })).toBeVisible();
-
-    await page.getByRole('button', { name: /Profile & Identity/i }).click();
+    await sections.getByRole('link', { name: /Account/ }).click();
     await expect(page.getByRole('heading', { name: 'Profile', exact: true })).toBeVisible();
+
+    // Old section URLs land on their new home.
+    await page.goto('/my-space/jds');
+    await expect(page).toHaveURL(/\/my-space\/library\?tab=jds/);
+    await expect(page.getByRole('heading', { name: 'Saved JDs', exact: true })).toBeVisible();
 
     // 5. Open existing tools & verify routes load cleanly
     await page.goto('/tools/resume-checker');

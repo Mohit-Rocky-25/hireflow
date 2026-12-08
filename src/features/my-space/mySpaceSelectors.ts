@@ -1,3 +1,4 @@
+import { actionsForGap, gapSkillName, rescanUrlForAudit, scanUrlForTarget } from './mySpaceLinks';
 import type {
   AuditEntry,
   CandidateProfile,
@@ -171,7 +172,7 @@ export function getNextBestAction(
       title: `Re-scan ${targetName}`,
       description: `You finished ${briefTitle}. A new scan confirms whether it closed those gaps.`,
       buttonText: 'Re-scan now',
-      actionUrl: `/tools/resume-checker?targetKey=${encodeURIComponent(targetKey || '')}`,
+      actionUrl: rescanUrlForAudit(audits.find((a) => a.targetKey === targetKey) || audits[0]),
     };
   }
 
@@ -182,11 +183,12 @@ export function getNextBestAction(
       for (const g of a.gaps) {
         if (!plannedGapIds.has(g.id)) {
           const targetName = a.jd.company || 'your target';
+          const first = actionsForGap(g, a)[0];
           return {
-            title: `Add ${g.label} to your plan`,
-            description: `Closing this gap is the highest-impact step toward ${targetName}.`,
-            buttonText: 'Add to plan',
-            actionUrl: `/?my=plan&addGap=${encodeURIComponent(g.id)}`,
+            title: `Close your ${gapSkillName(g)} gap`,
+            description: `Closing this gap is the highest-impact step toward ${targetName}. ${first.hint}.`,
+            buttonText: first.label,
+            actionUrl: first.to,
           };
         }
       }
@@ -201,7 +203,7 @@ export function getNextBestAction(
       title: `Scan against ${unscanned.companyName}`,
       description: `Compare your active resume against ${unscanned.roleTitle || unscanned.companyName} to see your match score and gaps.`,
       buttonText: 'Scan now',
-      actionUrl: `/tools/resume-checker?targetKey=${encodeURIComponent(unscanned.targetKey)}`,
+      actionUrl: scanUrlForTarget(unscanned),
     };
   }
 
@@ -221,7 +223,7 @@ export function getNextBestAction(
     title: `Re-scan ${topAudit.jd.company || 'your target'}`,
     description: 'Keep your evaluation up to date as you update your resume or complete learning milestones.',
     buttonText: 'Re-scan now',
-    actionUrl: `/tools/resume-checker?targetKey=${encodeURIComponent(topAudit.targetKey)}`,
+    actionUrl: rescanUrlForAudit(topAudit),
   };
 }
 
@@ -343,7 +345,7 @@ export function buildContinueWorkItems(input: {
     items.push({
       id: `continue_brief_${briefId}`,
       kind: 'build_brief',
-      title: input.briefTitlesById?.[briefId] || briefId,
+      title: input.briefTitlesById?.[briefId] || briefId.replace(/^brief[-_]/, '').replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase()),
       subtitle: 'Build Brief · Verification project in progress',
       actionLabel: 'Continue Brief',
       to: `/tools/build-briefs?brief=${encodeURIComponent(briefId)}`,
@@ -358,7 +360,7 @@ export function buildContinueWorkItems(input: {
       id: `continue_plan_${item.id}`,
       kind: 'plan_item',
       title: item.title,
-      subtitle: `${item.kind.replace(/_/g, ' ')} · Skill & Build Plan`,
+      subtitle: `${item.kind === 'credential' ? 'Credential' : 'Build brief'} · in your plan`,
       actionLabel: 'Open Plan',
       to: '/my-space/plan',
       updatedAt: item.updatedAt,
@@ -369,15 +371,13 @@ export function buildContinueWorkItems(input: {
   const scannedKeys = new Set(input.audits.map((a) => a.targetKey));
   for (const target of input.targets) {
     if (target.archivedAt !== null || scannedKeys.has(target.targetKey)) continue;
-    const params = new URLSearchParams({ company: target.companyName });
-    if (target.roleTitle) params.set('role', target.roleTitle);
     items.push({
       id: `continue_target_${target.id}`,
       kind: 'unscanned_target',
       title: [target.companyName, target.roleTitle].filter(Boolean).join(' — '),
       subtitle: 'Watchlist target · Awaiting initial scan',
       actionLabel: 'Scan Target',
-      to: `/tools/resume-checker?${params.toString()}`,
+      to: scanUrlForTarget(target),
       updatedAt: target.addedAt,
       statusLabel: 'unscanned',
     });
@@ -420,7 +420,7 @@ export function buildUnifiedActivityFeed(input: {
       title: ws.name,
       detail: 'Resume Matrix workspace',
       timestamp: ws.updatedAt || ws.createdAt,
-      to: '/my-space/resumes',
+      to: '/my-space/library?tab=resumes',
     });
   }
 
@@ -433,7 +433,7 @@ export function buildUnifiedActivityFeed(input: {
       title: jd.title,
       detail: jd.company ? `Saved JD · ${jd.company}` : 'Saved JD',
       timestamp: ts,
-      to: '/my-space/jds',
+      to: '/my-space/library?tab=jds',
     });
   }
 

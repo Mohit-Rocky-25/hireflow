@@ -1,31 +1,38 @@
+// ============================================================
+// My Space — Home. One screen that answers three questions:
+//   1. What should I do next?        (next step)
+//   2. Where do I stand?             (latest score, change, trend)
+//   3. What is holding me back?      (top open gaps, each linked to the tool that closes it)
+// Everything shown is computed from the user's own scans, plan and saved items; nothing is invented.
+// ============================================================
+
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  ArrowRight,
   ArrowUpRight,
-  Clock,
-  FileEdit,
+  Award,
+  Compass,
   FileSearch,
-  FolderGit2,
-  Layers,
-  Target,
+  Hammer,
+  Map as MapIcon,
+  TrendingDown,
+  TrendingUp,
 } from 'lucide-react';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useSavedJdStore } from '@/store/savedJdStore';
-import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { useBriefProgressStore } from '@/store/briefProgressStore';
 import {
   buildSummarySentence,
   getNextBestAction,
-  buildWatchlistRows,
-  buildWorkspaceAssetSummary,
   buildContinueWorkItems,
   buildUnifiedActivityFeed,
 } from './mySpaceSelectors';
+import { actionsForGap, gapSkillName, rescanUrlForAudit } from './mySpaceLinks';
 import { humanizeEnum } from '@/lib/ui/copy';
-import { formatDelta } from '@/features/journal/deltaEngine';
 import { WorkspaceStatusPill } from './components/WorkspaceStatusPill';
 import type { AuditEntry, GapOverlay, PlanItem, WatchlistTarget } from '@/domain/types';
 
@@ -40,6 +47,61 @@ interface OverviewSectionProps {
   briefProgressOverride?: ReturnType<typeof useBriefProgressStore.getState>['progress'];
 }
 
+const card = 'rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)]';
+const eyebrow = 'text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ms-muted)]';
+const linkBtn =
+  'inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--ms-accent-text)] hover:underline underline-offset-4 cursor-pointer';
+
+const SEVERITY_LABEL: Record<number, string> = { 3: 'High impact', 2: 'Medium impact', 1: 'Low impact' };
+
+function fmtPts(pts: number): string {
+  return `${pts > 0 ? '+' : pts < 0 ? '−' : ''}${Math.abs(pts)} pts`;
+}
+
+const TOOL_LABEL: Record<string, string> = { ats_roast: 'ATS Roaster', talentlens: 'TalentLens', tailor: 'Tailor' };
+const toolLabel = (kind: string) => TOOL_LABEL[kind] || humanizeEnum(kind);
+/** Activity details sometimes carry an internal event code ("watchlist_added"): show it as words. */
+const readable = (text: string) => (/^[a-z]+(?:_[a-z]+)+$/.test(text) ? humanizeEnum(text) : text);
+
+function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
+
+function SectionHeading({ title, action }: { title: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 mb-3">
+      <h2 className="text-[15px] font-semibold text-[var(--ms-ink)]">{title}</h2>
+      {action}
+    </div>
+  );
+}
+
+function Sparkline({ scores }: { scores: number[] }) {
+  if (scores.length < 2) return null;
+  const w = 220;
+  const h = 56;
+  // Scale to the scores' own range (padded), so a 64 → 71 move is visible rather than a flat line.
+  const lo = Math.max(0, Math.min(...scores) - 10);
+  const hi = Math.min(100, Math.max(...scores) + 10);
+  const span = Math.max(1, hi - lo);
+  const pts = scores.map((s, i) => [4 + (i / (scores.length - 1)) * (w - 8), h - 6 - ((s - lo) / span) * (h - 12)]);
+  const last = pts[pts.length - 1];
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-14" role="img" aria-label={`Score trend: ${scores.join(', ')}`}>
+      <line x1="0" y1={h - 4} x2={w} y2={h - 4} stroke="var(--ms-hairline)" />
+      <polyline
+        points={pts.map((p) => p.join(',')).join(' ')}
+        fill="none"
+        stroke="var(--ms-accent)"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <circle cx={last[0]} cy={last[1]} r="3.5" fill="var(--ms-accent)" />
+    </svg>
+  );
+}
+
 export const OverviewSection: React.FC<OverviewSectionProps> = ({
   onNavigateSection = () => {},
   onSelectAudit = () => {},
@@ -51,7 +113,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   briefProgressOverride,
 }) => {
   const navigate = useNavigate();
-  const { displayName: storeDisplayName } = useAuthStore();
+  const storeDisplayName = useAuthStore((s) => s.displayName);
   const displayName = authOverride?.displayName ?? storeDisplayName;
   const storeEntries = useAuditStore((s) => s.entries);
   const storeEvents = useAuditStore((s) => s.events);
@@ -59,13 +121,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const storeWatchlist = useMySpaceStore((s) => s.watchlist);
   const storePlanItems = useMySpaceStore((s) => s.planItems);
   const workspaces = useResumeStore((s) => s.workspaces);
-  const versions = useResumeStore((s) => s.versions);
   const savedJds = useSavedJdStore((s) => s.jds);
-  const savedRoles = useSavedRoleStore((s) => s.roles);
   const storeBriefProgress = useBriefProgressStore((s) => s.progress);
 
   const briefProgress = briefProgressOverride ?? storeBriefProgress;
-
   const entries = propAudits ?? storeEntries;
   const gapOverlay = propGapOverlay ?? storeGapOverlay;
   const watchlist = propTargets ?? storeWatchlist;
@@ -80,40 +139,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
   const firstName = (displayName || 'Candidate').split(' ')[0];
   const summarySentence = buildSummarySentence(auditsList, gapOverlay);
-  const nextAction = getNextBestAction(auditsList, targetsList, planList, gapOverlay);
-
-  const assetSummary = useMemo(
-    () =>
-      buildWorkspaceAssetSummary({
-        workspaces,
-        versions,
-        planItems,
-        briefProgress,
-        watchlist,
-        savedJdsCount: savedJds.length,
-        savedRolesCount: savedRoles.length,
-        auditsCount: auditsList.length,
-      }),
-    [
-      workspaces,
-      versions,
-      planItems,
-      briefProgress,
-      watchlist,
-      savedJds.length,
-      savedRoles.length,
-      auditsList.length,
-    ]
-  );
 
   const continueItems = useMemo(
-    () =>
-      buildContinueWorkItems({
-        planItems: planList,
-        briefProgress,
-        targets: targetsList,
-        audits: auditsList,
-      }).slice(0, 4),
+    () => buildContinueWorkItems({ planItems: planList, briefProgress, targets: targetsList, audits: auditsList }).slice(0, 4),
     [planList, briefProgress, targetsList, auditsList]
   );
 
@@ -129,483 +157,400 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     [auditsList, storeEvents, workspaces, planList, savedJds]
   );
 
-  const recentScans = auditsList.slice(0, 3);
-  const recentPlanItems = [...planList]
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 3);
-
-  const watchlistRows = buildWatchlistRows(targetsList, auditsList);
-  const bestTargetRow = watchlistRows.find((r) => r.latestScore !== null) || watchlistRows[0];
-  const bestAudit = bestTargetRow?.lastAuditId ? entries[bestTargetRow.lastAuditId] : auditsList[0];
-
-  const openGaps = bestAudit
-    ? bestAudit.gaps.filter((g) => gapOverlay[g.id]?.status !== 'resolved')
+  // The scan to focus on is the same one the summary sentence names: the job you fit best, at its
+  // latest scan. The next step, the score card and the gap list all talk about that one job.
+  const bestAudit = [...auditsList].sort((a, b) => b.overallScore - a.overallScore)[0];
+  const focusAudit: AuditEntry | undefined = bestAudit
+    ? auditsList.find((a) => a.targetKey === bestAudit.targetKey) || bestAudit
+    : undefined;
+  const nextAction = getNextBestAction(
+    focusAudit ? [focusAudit, ...auditsList.filter((a) => a.id !== focusAudit.id)] : auditsList,
+    targetsList,
+    planList,
+    gapOverlay
+  );
+  const focusHistory = focusAudit
+    ? auditsList
+        .filter((a) => a.targetKey === focusAudit.targetKey)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+        .slice(-8)
+        .map((a) => a.overallScore)
     : [];
-  const plannedGapIds = new Set(planList.flatMap((p) => p.linkedGapIds));
 
-  const trendScores = bestTargetRow?.sparkline || [];
-  const sparkPoints =
-    trendScores.length >= 2
-      ? trendScores
-          .map((score, index) => {
-            const x = 6 + (index / (trendScores.length - 1)) * 258;
-            const y = 64 - (score / 100) * 54;
-            return `${x.toFixed(1)},${y.toFixed(1)}`;
-          })
-          .join(' ')
-      : '';
+  const plannedGapIds = new Set(planList.flatMap((p) => p.linkedGapIds));
+  const openGaps = focusAudit
+    ? focusAudit.gaps
+        .filter((g) => gapOverlay[g.id]?.status !== 'resolved')
+        .sort((a, b) => b.severity - a.severity)
+    : [];
+  const isSkillGap = (g: { category: string }) => g.category === 'skill' || g.category === 'keyword';
+  const topSkillGap = openGaps.find((g) => isSkillGap(g) && !plannedGapIds.has(g.id)) || openGaps.find(isSkillGap);
+
+  const recentScans = auditsList.slice(0, 3);
+  const recentPlanItems = [...planList].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 3);
+  const buildingBriefs = Object.values(briefProgress).filter((p) => p.status === 'building').length;
+
+  const goToAction = (url: string) => {
+    const m = url.match(/^\/my-space\/?([a-z-]*)/);
+    if (m) onNavigateSection(m[1] || 'overview');
+    else navigate(url);
+  };
+
+  const deltaPts = focusAudit?.delta?.overallDeltaPts ?? null;
+  const focusTitle = focusAudit ? [focusAudit.jd.company, focusAudit.jd.roleTitle].filter(Boolean).join(' · ') || 'General scan' : '';
+
+  // Tools, each with a line about where the user stands in it.
+  const tools = [
+    {
+      label: 'ATS Roaster',
+      icon: FileSearch,
+      to: focusAudit ? rescanUrlForAudit(focusAudit) : '/tools/resume-checker',
+      line: focusAudit ? `Last scan ${fmtDate(focusAudit.createdAt)} · ${focusAudit.overallScore}/100` : 'Score your resume against a job',
+    },
+    {
+      label: 'Build Briefs',
+      icon: Hammer,
+      to: topSkillGap ? `/tools/build-briefs?q=${encodeURIComponent(gapSkillName(topSkillGap))}` : '/tools/build-briefs',
+      line: buildingBriefs > 0
+        ? `${buildingBriefs} in progress`
+        : topSkillGap ? `Projects that prove ${gapSkillName(topSkillGap)}` : 'Projects that prove a skill',
+    },
+    {
+      label: 'Opportunities',
+      icon: Award,
+      to: topSkillGap ? `/tools/credential-engine?q=${encodeURIComponent(gapSkillName(topSkillGap))}` : '/tools/credential-engine',
+      line: topSkillGap ? `Courses and programs for ${gapSkillName(topSkillGap)}` : 'Courses, programs and fellowships',
+    },
+    {
+      label: 'TalentLens',
+      icon: Compass,
+      to: '/demo',
+      line: 'See how you match roles at real companies',
+    },
+    {
+      label: 'Career Path',
+      icon: MapIcon,
+      to: '/tools/career-path',
+      line: 'Levels, ladders and a roadmap to your target role',
+    },
+  ];
 
   return (
-    <div className="grid grid-cols-1 min-[1100px]:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-12">
-      {/* Left Main Column */}
-      <div className="min-w-0 space-y-8">
-        {/* Dashboard Header */}
-        <header className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9b9b8c] uppercase">
-                My Space
-              </span>
-              <WorkspaceStatusPill
-                isDemoOverride={authOverride?.isDemo}
-                statusOverride={authOverride?.status}
-              />
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                to="/tools/resume-checker"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#24241c] bg-[#10100d] text-xs font-semibold text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none"
-              >
-                <FileSearch className="w-3.5 h-3.5 text-[#faff69]" />
-                <span>Check ATS</span>
-              </Link>
-            </div>
+    <div className="space-y-10">
+      {/* ── Greeting ─────────────────────────────────────────── */}
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className={eyebrow}>My Space</span>
+            <WorkspaceStatusPill isDemoOverride={authOverride?.isDemo} statusOverride={authOverride?.status} />
           </div>
-
-          <div>
-            <h1 className="text-[36px] sm:text-[42px] leading-[1.08] tracking-[-0.02em] font-bold text-[#f1f1e8]">
-              {firstName}
-            </h1>
-            <p className="text-[16px] sm:text-[18px] leading-[1.55] text-[#d9d9cd] max-w-[62ch] mt-2">
-              {summarySentence}
-            </p>
-          </div>
-        </header>
-
-        {/* Real-Data Asset Summary Strip */}
-        <section aria-label="Workspace asset summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button
-            type="button"
-            onClick={() => onNavigateSection('resumes')}
-            className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none cursor-pointer"
-          >
-            <div className="flex items-center justify-between text-[#9b9b8c] text-xs font-mono">
-              <span>Resumes</span>
-              <Layers className="w-3.5 h-3.5 text-[#faff69]" />
-            </div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
-              {assetSummary.resumeWorkspacesCount}
-            </div>
-            <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.resumeVersionsCount} versions
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigateSection('plan')}
-            className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none cursor-pointer"
-          >
-            <div className="flex items-center justify-between text-[#9b9b8c] text-xs font-mono">
-              <span>Projects &amp; Plan</span>
-              <FolderGit2 className="w-3.5 h-3.5 text-[#faff69]" />
-            </div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
-              {assetSummary.projectsAndPlanCount}
-            </div>
-            <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.activePlanCount} active &middot; {assetSummary.buildBriefsTrackedCount} briefs
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigateSection(assetSummary.savedJdsCount > 0 ? 'jds' : 'targets')}
-            className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none cursor-pointer"
-          >
-            <div className="flex items-center justify-between text-[#9b9b8c] text-xs font-mono">
-              <span>Opportunities</span>
-              <Target className="w-3.5 h-3.5 text-[#faff69]" />
-            </div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
-              {assetSummary.savedOpportunitiesCount}
-            </div>
-            <div className="text-[11px] text-[#9b9b8c] mt-1">
-              {assetSummary.watchlistTargetsCount} targets &middot; {assetSummary.savedJdsCount} JDs
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigateSection('scans')}
-            className="text-left p-4 rounded-xl border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 transition-colors motion-reduce:transition-none cursor-pointer"
-          >
-            <div className="flex items-center justify-between text-[#9b9b8c] text-xs font-mono">
-              <span>Audits</span>
-              <FileSearch className="w-3.5 h-3.5 text-[#faff69]" />
-            </div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#f1f1e8] mt-1">
-              {assetSummary.auditsCount}
-            </div>
-            <div className="text-[11px] text-[#9b9b8c] mt-1">
-              ATS and TalentLens scans
-            </div>
-          </button>
-        </section>
-
-        {/* Next Best Action Card */}
-        <div className="flex max-sm:flex-col items-center max-sm:items-stretch gap-4 sm:gap-5 p-5 rounded-xl border border-[#24241c] bg-[#10100d]">
-          <div className="flex-1 text-[#9b9b8c] text-[14.5px]">
-            <b className="block text-[#f1f1e8] text-base font-semibold mb-0.5">
-              {nextAction.title}
-            </b>
-            {nextAction.description}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              if (nextAction.actionUrl.startsWith('/?my=')) {
-                const section =
-                  new URLSearchParams(nextAction.actionUrl.replace('/?', '')).get('my') || 'plan';
-                onNavigateSection(section);
-              } else {
-                navigate(nextAction.actionUrl);
-              }
-            }}
-            className="h-[42px] px-5 rounded-full font-bold text-sm bg-[#faff69] text-[#090907] hover:bg-[#ebf059] transition-colors motion-reduce:transition-none whitespace-nowrap cursor-pointer shrink-0"
-          >
-            {nextAction.buttonText}
-          </button>
+          <h1 className="text-[34px] sm:text-[40px] leading-[1.1] tracking-[-0.02em] font-bold text-[var(--ms-ink)]">
+            {firstName}
+          </h1>
+          <p className="text-[16px] leading-[1.6] text-[var(--ms-body)] max-w-[64ch] mt-2">{summarySentence}</p>
         </div>
+      </header>
 
-        {/* Continue Where You Left Off */}
-        <section aria-label="Continue where you left off">
-          <header className="flex justify-between items-baseline pb-2.5 border-b border-[#24241c]">
-            <h2 className="text-[15px] font-semibold text-[#f1f1e8]">Continue where you left off</h2>
+      {/* ── Next step + where you stand ──────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-4">
+        <section aria-label="Your next step" className={`${card} p-6 sm:p-7 flex flex-col justify-between gap-6 border-[var(--ms-accent)]/35`}>
+          <div>
+            <div className={`${eyebrow} text-[var(--ms-accent-text)]`}>Your next step</div>
+            <h2 className="mt-2 text-[22px] leading-snug font-bold text-[var(--ms-ink)]">{nextAction.title}</h2>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--ms-body)] max-w-[56ch]">{nextAction.description}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => onNavigateSection('resumes')}
-              className="text-[13px] text-[#9b9b8c] hover:text-[#faff69] transition-colors cursor-pointer"
+              onClick={() => goToAction(nextAction.actionUrl)}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-full font-semibold text-sm bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none cursor-pointer"
             >
-              View resumes
+              {nextAction.buttonText}
+              <ArrowRight className="w-4 h-4" />
             </button>
-          </header>
-
-          {continueItems.length === 0 ? (
-            <div className="py-5 text-sm text-[#9b9b8c] flex flex-wrap items-center justify-between gap-3">
-              <span>No active build briefs, open plan items, or unscanned targets.</span>
-              <Link
-                to="/tools/resume-checker"
-                className="text-xs font-semibold text-[#faff69] hover:underline cursor-pointer"
-              >
-                Run an ATS scan &rarr;
-              </Link>
-            </div>
-          ) : (
-            <div className="divide-y divide-[#1b1b15]">
-              {continueItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="py-3.5 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="font-medium text-[#f1f1e8] text-[14px] truncate">{item.title}</div>
-                    <div className="text-[#9b9b8c] text-[12.5px] mt-0.5 flex flex-wrap items-center gap-2">
-                      <span>{item.subtitle}</span>
-                      <span className="px-1.5 py-0.5 rounded bg-[#16160f] border border-[#24241c] text-[10px] font-mono uppercase text-[#faff69]">
-                        {item.statusLabel}
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    to={item.to}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-[#24241c] bg-[#16160f] text-xs font-semibold text-[#faff69] hover:border-[#faff69]/50 transition-colors shrink-0"
-                  >
-                    <span>{item.actionLabel}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
+            {auditsList.length > 0 && (
+              <button type="button" onClick={() => onNavigateSection('plan')} className={linkBtn}>
+                Open my plan
+              </button>
+            )}
+          </div>
         </section>
 
-        {/* Recent Scans */}
-        <section>
-          <header className="flex justify-between items-baseline pb-2.5 border-b border-[#24241c]">
-            <h3 className="text-[15px] font-semibold text-[#f1f1e8]">Recent scans</h3>
-            <button
-              type="button"
-              onClick={() => onNavigateSection('scans')}
-              className="text-[13px] text-[#9b9b8c] hover:text-[#faff69] transition-colors cursor-pointer"
-            >
-              See all scans
-            </button>
-          </header>
-
-          {recentScans.length === 0 ? (
-            <div className="py-6 text-sm text-[#9b9b8c]">No scans recorded yet.</div>
-          ) : (
-            <div className="divide-y divide-[#1b1b15]">
-              {recentScans.map((audit) => {
-                const deltaPts = audit.delta?.overallDeltaPts ?? null;
-                const dateLabel = new Date(audit.createdAt).toLocaleDateString(undefined, {
-                  day: 'numeric',
-                  month: 'short',
-                });
-                return (
-                  <button
-                    key={audit.id}
-                    type="button"
-                    onClick={() => onSelectAudit(audit.id)}
-                    className="w-full text-left py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#10100d]/60 px-2 -mx-2 rounded transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-medium text-[#f1f1e8] text-[14px] truncate">
-                        {[audit.jd.company, audit.jd.roleTitle].filter(Boolean).join(', ')}
-                      </div>
-                      <div className="text-[#9b9b8c] text-[12.5px]">
-                        {humanizeEnum(audit.kind)} &middot; {audit.resume.label} &middot; {dateLabel}
-                      </div>
-                    </div>
-                    <div className="text-right font-mono tabular-nums whitespace-nowrap flex items-center gap-2 shrink-0">
-                      <span className="font-semibold text-[#f1f1e8] text-[15px]">
-                        {audit.overallScore} <small className="text-[#9b9b8c] font-normal">of 100</small>
-                      </span>
-                      {deltaPts !== null && (
-                        <span
-                          className={`text-[12.5px] font-semibold px-2 py-0.5 rounded-full ${
-                            deltaPts >= 0
-                              ? 'text-[#faff69] bg-[#faff69]/10'
-                              : 'text-[#ff8a70] bg-[#ff8a70]/10'
-                          }`}
-                        >
-                          {formatDelta(deltaPts)}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        {/* Unified Recent Activity Feed */}
-        <section aria-label="Recent activity">
-          <header className="flex justify-between items-baseline pb-2.5 border-b border-[#24241c]">
-            <h3 className="text-[15px] font-semibold text-[#f1f1e8] inline-flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#9b9b8c]" />
-              <span>Recent activity</span>
-            </h3>
-            <button
-              type="button"
-              onClick={() => onNavigateSection('history')}
-              className="text-[13px] text-[#9b9b8c] hover:text-[#faff69] transition-colors cursor-pointer"
-            >
-              Score progression
-            </button>
-          </header>
-
-          {activityFeed.length === 0 ? (
-            <div className="py-6 text-sm text-[#9b9b8c]">
-              No activity recorded yet. Created resumes, scans, saved JDs, and exports appear here with timestamps.
-            </div>
-          ) : (
-            <div className="divide-y divide-[#1b1b15]">
-              {activityFeed.map((act) => {
-                const when = new Date(act.timestamp).toLocaleDateString(undefined, {
-                  month: 'short',
-                  day: 'numeric',
-                });
-                return (
-                  <div key={act.id} className="py-3 flex items-center justify-between gap-3">
-                    <div className="min-w-0 flex items-center gap-2.5">
-                      <span className="px-2 py-0.5 rounded bg-[#16160f] border border-[#24241c] font-mono text-[10px] font-semibold uppercase text-[#faff69] shrink-0">
-                        {act.actionType}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium text-[#f1f1e8] truncate">{act.title}</div>
-                        <div className="text-xs text-[#9b9b8c] truncate">{act.detail}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="text-xs font-mono text-[#9b9b8c] tabular-nums">{when}</span>
-                      {act.auditId ? (
-                        <button
-                          type="button"
-                          onClick={() => onSelectAudit(act.auditId!)}
-                          className="text-xs font-semibold text-[#faff69] hover:underline cursor-pointer"
-                        >
-                          Inspect
-                        </button>
-                      ) : act.to ? (
-                        <Link to={act.to} className="text-xs font-semibold text-[#faff69] hover:underline">
-                          Open
-                        </Link>
-                      ) : null}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        {/* In Your Plan */}
-        <section>
-          <header className="flex justify-between items-baseline pb-2.5 border-b border-[#24241c]">
-            <h3 className="text-[15px] font-semibold text-[#f1f1e8]">In your plan</h3>
-            <button
-              type="button"
-              onClick={() => onNavigateSection('plan')}
-              className="text-[13px] text-[#9b9b8c] hover:text-[#faff69] transition-colors cursor-pointer"
-            >
-              See plan
-            </button>
-          </header>
-
-          {recentPlanItems.length === 0 ? (
-            <div className="py-6 text-sm text-[#9b9b8c]">No items in your plan yet.</div>
-          ) : (
-            <div className="divide-y divide-[#1b1b15]">
-              {recentPlanItems.map((item) => (
-                <div key={item.id} className="py-3.5 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-medium text-[#f1f1e8] text-[14px]">{item.title}</div>
-                    <div className="text-[#9b9b8c] text-[12.5px]">
-                      {humanizeEnum(item.kind)}
-                      {item.linkedGapIds?.length
-                        ? `, addresses ${item.linkedGapIds.length} ${
-                            item.linkedGapIds.length === 1 ? 'gap' : 'gaps'
-                          }`
-                        : ''}
-                    </div>
-                  </div>
+        <section aria-label="Where you stand" className={`${card} p-6`}>
+          <div className={eyebrow}>Where you stand</div>
+          {focusAudit ? (
+            <>
+              <div className="mt-1.5 text-[13px] text-[var(--ms-muted)] truncate" title={focusTitle}>{focusTitle}</div>
+              <div className="mt-3 flex items-end gap-3">
+                <div className="text-[52px] leading-none font-bold tabular-nums text-[var(--ms-ink)]">{focusAudit.overallScore}</div>
+                <div className="pb-1.5 text-sm text-[var(--ms-muted)]">of 100</div>
+                {deltaPts !== null && deltaPts !== 0 && (
                   <span
-                    className={`inline-flex items-center gap-2 text-[13px] ${
-                      item.status === 'done' || item.status === 'in_progress'
-                        ? 'text-[#faff69]'
-                        : 'text-[#9b9b8c]'
+                    className={`mb-1.5 ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                      deltaPts > 0
+                        ? 'text-[var(--ms-success)] bg-[var(--ms-success)]/10'
+                        : 'text-[var(--ms-danger)] bg-[var(--ms-danger)]/10'
                     }`}
+                    title="Change since your previous scan for this job"
                   >
-                    <i
-                      className={`w-2 h-2 rounded-full border ${
-                        item.status === 'done'
-                          ? 'bg-[#faff69] border-[#faff69]'
-                          : item.status === 'in_progress'
-                          ? 'border-[#faff69] bg-gradient-to-r from-[#faff69] to-transparent'
-                          : 'border-[#9b9b8c]'
-                      }`}
-                    />
-                    <span>{humanizeEnum(item.status)}</span>
+                    {deltaPts > 0 ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+                    {fmtPts(deltaPts)}
                   </span>
-                </div>
-              ))}
+                )}
+              </div>
+              <div className="mt-3">
+                <Sparkline scores={focusHistory} />
+                {focusHistory.length < 2 && (
+                  <p className="text-xs text-[var(--ms-muted)]">Scan this job again after you update your resume to see your trend.</p>
+                )}
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className={linkBtn}>
+                  Open report
+                </button>
+                <Link to={rescanUrlForAudit(focusAudit)} className={linkBtn}>
+                  Re-scan <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </>
+          ) : (
+            <div className="mt-3 space-y-3">
+              <p className="text-[14px] leading-relaxed text-[var(--ms-body)]">
+                No scans yet. Your first scan gives you a score out of 100, the skills a job asks for that your resume does not show, and rewrites for weak lines.
+              </p>
+              <ol className="space-y-1.5 text-[13px] text-[var(--ms-muted)] list-decimal list-inside">
+                <li>Scan your resume against a job</li>
+                <li>Close the gaps with projects and courses</li>
+                <li>Re-scan and watch the score move</li>
+              </ol>
             </div>
           )}
         </section>
       </div>
 
-      {/* Right Aside Column */}
-      {bestTargetRow && (
-        <aside className="sticky top-20 self-start p-5 rounded-xl border border-[#24241c] bg-[#10100d] max-[1100px]:static">
-          <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9b9b8c] uppercase">
-            {bestTargetRow.target.companyName} trend
-          </div>
-
-          <div className="flex items-baseline gap-2 mt-3">
-            <span className="text-[72px] max-sm:text-[56px] leading-[0.95] font-bold tracking-[-0.04em] font-mono tabular-nums text-[#f1f1e8]">
-              {bestTargetRow.latestScore ?? 0}
-            </span>
-            <small className="text-[#9b9b8c] text-sm">of 100</small>
-          </div>
-
-          <p className="mt-2 mb-5 text-[#9b9b8c] text-[13px]">
-            {trendScores.length} {trendScores.length === 1 ? 'scan' : 'scans'} recorded
-          </p>
-
-          {trendScores.length >= 2 && (
-            <>
-              <svg
-                className="w-full h-[74px] mb-2"
-                viewBox="0 0 270 74"
-                preserveAspectRatio="none"
-                aria-label={`Score trend: ${trendScores.join(', ')}`}
-              >
-                <line x1="0" y1="73" x2="270" y2="73" stroke="#24241c" />
-                <polyline
-                  points={sparkPoints}
-                  fill="none"
-                  stroke="#faff69"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-                {trendScores.map((score, index) => {
-                  const x = 6 + (index / (trendScores.length - 1)) * 258;
-                  const y = 64 - (score / 100) * 54;
-                  const isLast = index === trendScores.length - 1;
-                  return (
-                    <circle
-                      key={index}
-                      cx={x}
-                      cy={y}
-                      r={isLast ? 5 : 4}
-                      fill={isLast ? '#faff69' : '#090907'}
-                      stroke={isLast ? '#faff69' : '#9b9b8c'}
-                      strokeWidth="2"
-                    />
-                  );
-                })}
-              </svg>
-              <div className="flex justify-between text-[#9b9b8c] text-xs font-mono tabular-nums">
-                {trendScores.map((s, i) => (
-                  <span key={i}>{s}</span>
-                ))}
-              </div>
-            </>
-          )}
-
-          <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9b9b8c] uppercase mt-6 mb-2">
-            Still open for {bestTargetRow.target.companyName}
-          </div>
-
-          <div className="divide-y divide-[#1b1b15]">
-            {openGaps.length === 0 ? (
-              <div className="py-2 text-xs text-[#9b9b8c]">Zero open gaps.</div>
-            ) : (
-              openGaps.map((g) => {
-                const inPlan = plannedGapIds.has(g.id);
+      {/* ── Gaps to close ────────────────────────────────────── */}
+      {focusAudit && (
+        <section aria-label="Gaps to close">
+          <SectionHeading
+            title={openGaps.length > 0 ? `Gaps to close (${openGaps.length})` : 'Gaps to close'}
+            action={
+              <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+                Full report
+              </button>
+            }
+          />
+          {openGaps.length === 0 ? (
+            <div className={`${card} p-5 text-sm text-[var(--ms-body)]`}>
+              No open gaps on your latest scan for this job. Re-scan another job, or check a different role in TalentLens.
+            </div>
+          ) : (
+            <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
+              {openGaps.slice(0, 5).map((gap) => {
+                const inPlan = plannedGapIds.has(gap.id);
+                const pending = gapOverlay[gap.id]?.status === 'addressed_pending_rescan';
                 return (
-                  <div key={g.id} className="py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-medium text-[#f1f1e8]">{g.label}</span>
-                    <span
-                      className={`text-[11px] px-2 py-0.5 rounded-full border whitespace-nowrap ${
-                        inPlan
-                          ? 'border-[#faff69]/40 text-[#faff69] bg-[#faff69]/10'
-                          : 'border-[#24241c] text-[#9b9b8c]'
-                      }`}
-                    >
-                      {inPlan ? 'In your plan' : 'Not planned'}
-                    </span>
-                  </div>
+                  <li key={gap.id} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className={`w-2 h-2 rounded-full ${gap.severity === 3 ? 'bg-[var(--ms-danger)]' : gap.severity === 2 ? 'bg-[var(--ms-warning)]' : 'bg-[var(--ms-muted)]'}`}
+                        />
+                        <span className="font-semibold text-[14.5px] text-[var(--ms-ink)]">{gapSkillName(gap)}</span>
+                        <span className="text-[11.5px] text-[var(--ms-muted)]">
+                          {humanizeEnum(gap.category)} · {SEVERITY_LABEL[gap.severity]}
+                        </span>
+                        {(inPlan || pending) && (
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ms-accent)]/10 text-[var(--ms-accent-text)]">
+                            {pending ? 'Done, re-scan to confirm' : 'In your plan'}
+                          </span>
+                        )}
+                      </div>
+                      {gap.detail && <p className="mt-1 text-[13px] text-[var(--ms-muted)] line-clamp-2">{gap.detail}</p>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
+                      {actionsForGap(gap, focusAudit).map((a) => (
+                        <Link key={a.label} to={a.to} title={a.hint} className={linkBtn}>
+                          {a.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </li>
                 );
-              })
-            )}
-          </div>
-        </aside>
+              })}
+            </ul>
+          )}
+        </section>
       )}
+
+      {/* ── Continue + plan ──────────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section aria-label="Continue where you left off">
+          <SectionHeading title="Continue where you left off" />
+          {continueItems.length === 0 ? (
+            <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>
+              No active build briefs, open plan items, or unscanned targets.{' '}
+              <Link to="/tools/build-briefs" className={linkBtn}>Browse Build Briefs</Link>
+            </div>
+          ) : (
+            <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
+              {continueItems.map((item) => (
+                <li key={item.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">{item.title}</div>
+                    <div className="text-[12.5px] text-[var(--ms-muted)] truncate">
+                      {item.subtitle} · <span className="capitalize">{item.statusLabel}</span>
+                    </div>
+                  </div>
+                  <Link to={item.to} className={`${linkBtn} shrink-0`}>
+                    {item.actionLabel}
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section aria-label="In your plan">
+          <SectionHeading
+            title="In your plan"
+            action={
+              <button type="button" onClick={() => onNavigateSection('plan')} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+                Open plan
+              </button>
+            }
+          />
+          {recentPlanItems.length === 0 ? (
+            <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>
+              No items in your plan yet. Add a Build Brief or a course for a gap above.
+            </div>
+          ) : (
+            <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
+              {recentPlanItems.map((p) => (
+                <li key={p.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">{p.title}</div>
+                    <div className="text-[12.5px] text-[var(--ms-muted)]">
+                      {humanizeEnum(p.kind)}
+                      {p.linkedGapIds.length > 0 ? ` · closes ${p.linkedGapIds.length} ${p.linkedGapIds.length === 1 ? 'gap' : 'gaps'}` : ''}
+                    </div>
+                  </div>
+                  <span className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                    p.status === 'done'
+                      ? 'bg-[var(--ms-success)]/10 text-[var(--ms-success)]'
+                      : 'bg-[var(--ms-surface-2)] text-[var(--ms-body)]'
+                  }`}>
+                    {humanizeEnum(p.status)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      {/* ── Recent scans + activity ──────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section aria-label="Recent scans">
+          <SectionHeading
+            title="Recent scans"
+            action={
+              <button type="button" onClick={() => onNavigateSection('scans')} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+                All scans
+              </button>
+            }
+          />
+          {recentScans.length === 0 ? (
+            <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>No scans recorded yet.</div>
+          ) : (
+            <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
+              {recentScans.map((audit) => {
+                const d = audit.delta?.overallDeltaPts ?? null;
+                return (
+                  <li key={audit.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectAudit(audit.id)}
+                      className="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none cursor-pointer first:rounded-t-2xl last:rounded-b-2xl"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">
+                          {[audit.jd.company, audit.jd.roleTitle].filter(Boolean).join(', ') || 'General scan'}
+                        </div>
+                        <div className="text-[12.5px] text-[var(--ms-muted)] truncate">
+                          {toolLabel(audit.kind)} · {audit.resume.label} · {fmtDate(audit.createdAt)}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                        <span className="text-[15px] font-semibold text-[var(--ms-ink)]">
+                          {audit.overallScore}
+                          <span className="text-[12px] font-normal text-[var(--ms-muted)]"> / 100</span>
+                        </span>
+                        {d !== null && d !== 0 && (
+                          <span className={`text-[12px] font-semibold ${d > 0 ? 'text-[var(--ms-success)]' : 'text-[var(--ms-danger)]'}`}>
+                            {fmtPts(d)}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        <section aria-label="Recent activity">
+          <SectionHeading title="Recent activity" />
+          {activityFeed.length === 0 ? (
+            <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>
+              No activity recorded yet. Resumes, scans, saved JDs and exports appear here.
+            </div>
+          ) : (
+            <ol className="relative border-l border-[var(--ms-border)] ml-1.5 space-y-4">
+              {activityFeed.map((a) => (
+                <li key={a.id} className="pl-5 relative">
+                  <span aria-hidden="true" className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--ms-border-strong)]" />
+                  <div className="text-[13.5px] text-[var(--ms-ink)]">
+                    <span className="text-[var(--ms-muted)]">{a.actionType}</span> {a.title}
+                  </div>
+                  <div className="text-[12px] text-[var(--ms-muted)]">
+                    {readable(a.detail)} · {fmtDate(a.timestamp)}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
+
+      {/* ── Tools, with context ──────────────────────────────── */}
+      <section aria-label="Connected HireFlow Tools">
+        <SectionHeading
+          title="Your HireFlow tools"
+          action={<Link to="/tools" className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]">All tools</Link>}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {tools.map((t) => {
+            const Icon = t.icon;
+            return (
+              <Link
+                key={t.label}
+                to={t.to}
+                className={`${card} p-4 flex flex-col gap-2 hover:border-[var(--ms-accent)]/45 transition-colors motion-reduce:transition-none group`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="w-[18px] h-[18px] text-[var(--ms-accent-text)]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ms-muted)] group-hover:text-[var(--ms-accent-text)]" />
+                </div>
+                <div className="text-[14px] font-semibold text-[var(--ms-ink)]">{t.label}</div>
+                <div className="text-[12.5px] leading-snug text-[var(--ms-muted)]">{t.line}</div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 };

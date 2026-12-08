@@ -55,9 +55,9 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
   ];
 
   return (
-    <div className="w-full lg:w-[480px] bg-[#10100d] border border-neutral-800 rounded flex flex-col min-h-[500px]">
+    <div className="w-full lg:w-[480px] bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded flex flex-col min-h-[500px]">
       {/* Tabs */}
-      <div className="p-2 border-b border-neutral-800 flex items-center gap-1 font-mono text-xs overflow-x-auto">
+      <div className="p-2 border-b border-[var(--ms-border)] flex items-center gap-1 font-mono text-xs overflow-x-auto">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -65,13 +65,13 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
             onClick={() => onTabChange(tab.id)}
             className={`px-3 py-1.5 rounded transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 ${
               activeTab === tab.id
-                ? 'bg-[#141410] text-[#faff69] border border-[#faff69]/30 font-semibold'
-                : 'text-neutral-400 hover:text-neutral-200'
+                ? 'bg-[var(--ms-surface)] text-[var(--ms-accent-text)] border border-[var(--ms-accent)]/30 font-semibold'
+                : 'text-[var(--ms-muted)] hover:text-[var(--ms-ink)]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.count !== undefined && (
-              <span className="text-[10px] text-neutral-500">({tab.count})</span>
+              <span className="text-[10px] text-[var(--ms-muted)]">({tab.count})</span>
             )}
           </button>
         ))}
@@ -82,23 +82,23 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {/* 1. Breakdown */}
         {activeTab === 'breakdown' && (
           <div className="space-y-4">
-            <div className="text-[11px] text-neutral-400 uppercase tracking-wider mb-2">
+            <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-2">
               Dimensional Subscores
             </div>
             {audit.breakdown.length === 0 ? (
-              <div className="text-neutral-500 py-6 text-center">No dimension breakdown available</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">No dimension breakdown available</div>
             ) : (
               audit.breakdown.map((item) => {
                 const pct = Math.min(100, Math.max(0, item.score));
                 return (
                   <div key={item.key} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-neutral-300">
+                    <div className="flex items-center justify-between text-[var(--ms-body)]">
                       <span>{item.label}</span>
-                      <span className="font-bold text-neutral-100">{item.score}/100</span>
+                      <span className="font-bold text-[var(--ms-ink)]">{item.score}/100</span>
                     </div>
-                    <div className="w-full h-2 bg-[#090907] border border-neutral-800 rounded overflow-hidden">
+                    <div className="w-full h-2 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded overflow-hidden">
                       <div
-                        className="h-full bg-[#faff69] transition-all"
+                        className="h-full bg-[var(--ms-accent)] transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -113,7 +113,7 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {activeTab === 'gaps' && (
           <div className="space-y-3">
             {audit.gaps.length === 0 ? (
-              <div className="text-neutral-500 py-6 text-center">No critical gaps detected</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">No critical gaps detected</div>
             ) : (
               audit.gaps.map((gap) => {
                 const isSelected = selectedFindingId === gap.id;
@@ -125,8 +125,8 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                     onClick={() => onSelectFinding(gap.id)}
                     className={`p-3 rounded border transition-colors cursor-pointer space-y-2 ${
                       isSelected
-                        ? 'border-[#faff69] bg-[#141410]'
-                        : 'border-neutral-800 bg-[#0c0c0a] hover:border-neutral-700'
+                        ? 'border-[var(--ms-accent)] bg-[var(--ms-surface)]'
+                        : 'border-[var(--ms-border)] bg-[var(--ms-canvas)] hover:border-[var(--ms-border-strong)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -134,15 +134,15 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                         <span
                           className={`px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
                             gap.severity === 3
-                              ? 'bg-rose-950 text-rose-300 border border-rose-800'
+                              ? 'bg-[var(--ms-danger)]/10 text-[var(--ms-danger)] border border-[var(--ms-danger)]/40'
                               : gap.severity === 2
-                              ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                              : 'bg-neutral-900 text-neutral-400 border border-neutral-800'
+                              ? 'bg-[var(--ms-warning)]/10 text-[var(--ms-warning)] border border-[var(--ms-warning)]/40'
+                              : 'bg-[var(--ms-surface-2)] text-[var(--ms-muted)] border border-[var(--ms-border)]'
                           }`}
                         >
                           {gap.severity === 3 ? 'High' : gap.severity === 2 ? 'Medium' : 'Low'}
                         </span>
-                        <span className="font-semibold text-neutral-200 truncate">
+                        <span className="font-semibold text-[var(--ms-ink)] truncate">
                           {gap.label}
                         </span>
                       </div>
@@ -156,13 +156,13 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                         disabled={isAdded}
                         className={`px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0 ${
                           isAdded
-                            ? 'bg-neutral-800 text-neutral-400 border border-neutral-700'
-                            : 'bg-[#141410] text-[#faff69] hover:bg-neutral-800 border border-[#faff69]/30'
+                            ? 'bg-[var(--ms-surface-2)] text-[var(--ms-muted)] border border-[var(--ms-border-strong)]'
+                            : 'bg-[var(--ms-surface)] text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] border border-[var(--ms-accent)]/30'
                         }`}
                       >
                         {isAdded ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3 h-3 text-[var(--ms-success)]" />
                             <span>In Plan</span>
                           </>
                         ) : (
@@ -175,7 +175,7 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                     </div>
 
                     {gap.detail && (
-                      <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      <p className="text-[11px] text-[var(--ms-muted)] leading-relaxed">
                         {gap.detail}
                       </p>
                     )}
@@ -190,15 +190,15 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {activeTab === 'strengths' && (
           <div className="space-y-2">
             {audit.strengths.length === 0 ? (
-              <div className="text-neutral-500 py-6 text-center">No explicit strengths listed</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">No explicit strengths listed</div>
             ) : (
               audit.strengths.map((str, i) => (
                 <div
                   key={i}
-                  className="p-2.5 rounded border border-neutral-800 bg-[#0c0c0a] flex items-start gap-2.5"
+                  className="p-2.5 rounded border border-[var(--ms-border)] bg-[var(--ms-canvas)] flex items-start gap-2.5"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span className="text-neutral-300 text-[11px] leading-relaxed">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--ms-success)] shrink-0 mt-0.5" />
+                  <span className="text-[var(--ms-body)] text-[11px] leading-relaxed">
                     {str}
                   </span>
                 </div>
@@ -210,15 +210,15 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {/* 4. Job Description */}
         {activeTab === 'jd' && (
           <div className="space-y-3">
-            <div className="text-[11px] text-neutral-400 uppercase tracking-wider mb-1">
+            <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-1">
               Exact Frozen Target JD
             </div>
             {jdText ? (
-              <div className="p-3 bg-[#090907] border border-neutral-800 rounded text-neutral-300 text-[11px] whitespace-pre-wrap leading-relaxed max-h-[600px] overflow-y-auto custom-scrollbar">
+              <div className="p-3 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded text-[var(--ms-body)] text-[11px] whitespace-pre-wrap leading-relaxed max-h-[600px] overflow-y-auto custom-scrollbar">
                 {jdText}
               </div>
             ) : (
-              <div className="text-neutral-500 py-6 text-center">Job description snapshot unavailable</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">Job description snapshot unavailable</div>
             )}
           </div>
         )}
@@ -226,10 +226,10 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {/* 5. Raw Audit JSON */}
         {activeTab === 'raw' && (
           <div className="space-y-2">
-            <div className="text-[11px] text-neutral-400 uppercase tracking-wider mb-1">
+            <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-1">
               Raw Audit Payload
             </div>
-            <pre className="p-3 bg-[#090907] border border-neutral-800 rounded text-neutral-400 text-[10px] overflow-x-auto max-h-[600px] custom-scrollbar font-mono">
+            <pre className="p-3 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded text-[var(--ms-muted)] text-[10px] overflow-x-auto max-h-[600px] custom-scrollbar font-mono">
               {JSON.stringify(audit.findingsJson, null, 2)}
             </pre>
           </div>
