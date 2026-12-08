@@ -11,7 +11,13 @@
       "Numerical integration and accuracy testing",
       "REST API design with FastAPI",
       "Transactional writes in SQLite",
-      "Statistical test design and calibration"
+      "Statistical test design and calibration",
+      "Python",
+      "NumPy",
+      "SciPy",
+      "FastAPI",
+      "SQLite",
+      "Docker"
     ],
     "summary": "Build a small FastAPI service that records exposures and conversions for A/B experiments, updates Beta posteriors, and recommends continue, ship or stop using probability-to-beat and expected loss. You then measure, by simulation, how often your stopping rule picks a winner when there is no real difference.",
     "whoItsFor": "Students aiming for data science, ML engineering or product analytics roles who want a project that combines statistics with a working backend.",
@@ -190,7 +196,12 @@
       "Analytical SQL: funnels, retention, time buckets",
       "Multi-tenant data isolation",
       "Load testing and benchmarking",
-      "Docker Compose environments"
+      "Docker Compose environments",
+      "ClickHouse",
+      "TypeScript",
+      "Node.js",
+      "Docker",
+      "Kafka"
     ],
     "summary": "Build an event analytics pipeline where an ingestion API buffers product events through Kafka into ClickHouse and an API serves funnel and retention queries per tenant. You learn why columnar storage and batched inserts matter for analytical workloads.",
     "whoItsFor": "Students targeting data engineering or backend roles who want hands-on experience with streaming ingestion and a columnar database.",
@@ -298,7 +309,8 @@
       "Apache Kafka (KRaft mode)",
       "ClickHouse",
       "Docker Compose",
-      "Vitest"
+      "Vitest",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a multi-tenant analytics pipeline (Node.js, Kafka, ClickHouse) ingesting [X] events/s with batched inserts and serving funnel queries over [N] million events at [P95] ms p95.",
     "milestones": [
@@ -369,7 +381,9 @@
       "Middleware/plugin design",
       "Load balancing and active health checking",
       "Rate limiting (token bucket)",
-      "Metrics with Prometheus and load testing"
+      "Metrics with Prometheus and load testing",
+      "Go",
+      "Docker"
     ],
     "summary": "Build a reverse-proxy API gateway in Go using only the standard library: routing, a middleware chain (auth, rate limiting, header rewriting), load balancing, active health checks and route changes without restart. You then measure the latency it adds and how it behaves when upstreams fail.",
     "whoItsFor": "Students aiming for backend, platform or SRE roles who want to understand what tools like NGINX, Envoy or Kong do internally.",
@@ -480,7 +494,9 @@
       "net/http and httputil",
       "Prometheus client_golang",
       "Docker Compose",
-      "k6 or hey for load testing"
+      "k6 or hey for load testing",
+      "Docker",
+      "Prometheus"
     ],
     "portfolioBulletFormula": "Built an API gateway in Go with pluggable auth/rate-limit middleware, active health checks and atomic hot reload; added [X] ms p99 overhead at [N] req/s and dropped 0 requests during reloads.",
     "milestones": [
@@ -551,7 +567,9 @@
       "Designing an ergonomic client API",
       "Retry with exponential backoff and jitter",
       "Packaging dual ESM/CommonJS libraries",
-      "Testing HTTP clients with mocks"
+      "Testing HTTP clients with mocks",
+      "TypeScript",
+      "Node.js"
     ],
     "summary": "Build a CLI that reads an OpenAPI 3 specification and generates a typed TypeScript client, plus a small runtime with auth headers, retries with backoff and a mock mode for tests. The output is an npm package that works with both import and require.",
     "whoItsFor": "Students interested in frontend, full-stack or developer-tools roles who want to understand code generation and package publishing.",
@@ -904,7 +922,12 @@
       "Traffic splitting with an ingress controller",
       "PromQL queries for error rate and latency",
       "End-to-end testing with fault injection",
-      "Status reporting and Kubernetes events"
+      "Status reporting and Kubernetes events",
+      "Go",
+      "Kubernetes",
+      "Prometheus",
+      "Docker",
+      "Helm"
     ],
     "summary": "Build a Kubernetes controller in Go that manages a CanaryRollout custom resource: it shifts traffic to a new version in steps, checks error rate and latency in Prometheus at each step, and rolls back automatically when they get worse. You test it end to end on a local kind cluster with deliberate fault injection.",
     "whoItsFor": "Students aiming for DevOps, SRE or platform engineering roles who want to write a real Kubernetes controller.",
@@ -1010,7 +1033,9 @@
       "kind",
       "NGINX Ingress Controller (canary annotations)",
       "Prometheus",
-      "Helm 3"
+      "Helm 3",
+      "Kubernetes",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Kubernetes canary controller in Go (controller-runtime) that shifts traffic in [N] steps and rolls back on Prometheus error-rate breaches within [X] s, verified by end-to-end tests on kind.",
     "milestones": [
@@ -1081,7 +1106,13 @@
       "Idempotent consumers and at-least-once delivery",
       "Search index modelling in Elasticsearch",
       "End-to-end latency measurement",
-      "Failure and restart testing"
+      "Failure and restart testing",
+      "Debezium",
+      "Kafka",
+      "PostgreSQL",
+      "Python",
+      "Docker",
+      "Elasticsearch"
     ],
     "summary": "Build a pipeline that streams every insert, update and delete from PostgreSQL through Debezium and Kafka into an Elasticsearch index using idempotent upserts. You measure end-to-end delay and show the index stays consistent through restarts and duplicate deliveries.",
     "whoItsFor": "Students targeting data engineering or backend roles who want to learn event streaming and keeping multiple data stores in sync.",
@@ -1192,7 +1223,9 @@
       "Apache Kafka",
       "Python 3.12 with confluent-kafka",
       "Elasticsearch 8",
-      "Docker Compose"
+      "Docker Compose",
+      "Python",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a CDC pipeline (PostgreSQL, Debezium, Kafka, Elasticsearch) with idempotent upserts that kept [N] rows in sync at [P95] s p95 delay and passed replay and restart consistency tests.",
     "milestones": [
@@ -1263,7 +1296,11 @@
       "Container lifecycle management",
       "Streaming logs with backpressure",
       "Persistence of job state",
-      "Cancellation and failure handling"
+      "Cancellation and failure handling",
+      "Go",
+      "Docker",
+      "SQLite",
+      "WebSockets"
     ],
     "summary": "Build a small CI system with a Go server that parses YAML pipelines into a dependency graph and worker agents that run each step in a Docker container, streaming logs live over WebSockets. It shows the scheduling, isolation and reliability problems behind tools like GitHub Actions and Jenkins.",
     "whoItsFor": "Students aiming for platform, DevOps or backend roles who want a substantial Go project involving scheduling, containers and streaming.",
@@ -1373,7 +1410,9 @@
       "Docker Engine API (Go SDK)",
       "SQLite",
       "WebSockets (e.g. coder/websocket)",
-      "YAML"
+      "YAML",
+      "Docker",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a CI system in Go that schedules YAML pipeline DAGs across Docker-based workers with live WebSocket logs; ran [N] test pipelines with correct ordering and 0 leaked containers after cancellation.",
     "milestones": [
@@ -1444,7 +1483,8 @@
       "AST design",
       "Environments, scoping and closures",
       "Bytecode compilation and stack VMs",
-      "Benchmarking and profiling with pprof"
+      "Benchmarking and profiling with pprof",
+      "Go"
     ],
     "summary": "Design a small dynamically typed language and implement it twice: first as a tree-walking interpreter, then as a bytecode compiler and stack-based virtual machine. You compare the two on the same test programs and benchmarks.",
     "whoItsFor": "Students who enjoy core computer science and want a strong project for systems, compilers or general software engineering interviews.",
@@ -1621,7 +1661,11 @@
       "Post-processing: non-maximum suppression and coordinate mapping",
       "Async request batching",
       "Evaluating detection accuracy (mAP)",
-      "Load testing and latency profiling"
+      "Load testing and latency profiling",
+      "Python",
+      "FastAPI",
+      "Docker",
+      "Pillow"
     ],
     "summary": "Serve a pretrained object detection model and an OCR model behind a FastAPI service using ONNX Runtime, with image validation, preprocessing, non-maximum suppression and request batching. You measure accuracy on a labelled set and latency/throughput on CPU.",
     "whoItsFor": "Students aiming for ML engineering or MLOps roles who want to show they can turn a model into a reliable service.",
@@ -1733,7 +1777,8 @@
       "NumPy",
       "Pillow or OpenCV",
       "Tesseract or an ONNX OCR model",
-      "Docker"
+      "Docker",
+      "Pillow"
     ],
     "portfolioBulletFormula": "Built a FastAPI object detection and OCR service on ONNX Runtime with dynamic batching, reaching [X] images/s on CPU (up from [Y]) at [P95] ms p95 and [MAP] mAP@0.5 on a [N]-image validation set.",
     "milestones": [
@@ -1804,7 +1849,10 @@
       "pivot_root and mounting /proc, /dev and /sys",
       "Process re-exec and parent-child synchronisation",
       "Virtual Ethernet pairs and basic container networking",
-      "Testing isolation properties"
+      "Testing isolation properties",
+      "Go",
+      "Linux",
+      "cgroups"
     ],
     "summary": "Build a small command-line container runtime in Go that starts a process in new PID, mount, UTS and network namespaces, switches it into its own root filesystem with pivot_root and limits its memory, CPU and process count with cgroups v2. You then test each isolation feature and document what it does not protect against.",
     "whoItsFor": "Students interested in systems programming, Linux internals, platform engineering or container security.",
@@ -1913,7 +1961,9 @@
       "Go 1.23",
       "golang.org/x/sys/unix",
       "Linux with cgroups v2",
-      "Alpine or BusyBox root filesystem tarball"
+      "Alpine or BusyBox root filesystem tarball",
+      "Linux",
+      "cgroups"
     ],
     "portfolioBulletFormula": "Built a container runtime in Go using PID/mount/UTS/network namespaces, pivot_root and cgroups v2 limits; verified isolation with [N] integration tests and started containers in [X] ms on average.",
     "milestones": [
@@ -1985,7 +2035,11 @@
       "Probability calibration and Brier score",
       "Model explainability with SHAP",
       "Fairness checks across groups",
-      "Model serving with FastAPI"
+      "Model serving with FastAPI",
+      "Python",
+      "XGBoost",
+      "SHAP",
+      "FastAPI"
     ],
     "summary": "Train a gradient-boosted model on a public loan dataset to predict probability of default, calibrate it, add monotonic constraints and SHAP-based reason codes, and serve it through a FastAPI endpoint. You also check how the model behaves across groups and document its limitations.",
     "whoItsFor": "Students interested in ML, data science or fintech roles who want a project dealing with imbalanced data, calibration and explainability.",
@@ -2093,7 +2147,8 @@
       "XGBoost or LightGBM",
       "SHAP",
       "FastAPI",
-      "MLflow (optional)"
+      "MLflow (optional)",
+      "XGBoost"
     ],
     "portfolioBulletFormula": "Built a credit default model on [DATASET] ([N] loans) with monotonic XGBoost and isotonic calibration, reaching [AUC] ROC-AUC and [BRIER] Brier score, served via FastAPI with SHAP reason codes at [P95] ms p95.",
     "milestones": [
@@ -2164,7 +2219,11 @@
       "Distribution drift metrics (PSI, KS test, Wasserstein distance)",
       "CLI design with clear exit codes",
       "Test fixtures with injected defects",
-      "Reporting failing rows"
+      "Reporting failing rows",
+      "Python",
+      "DuckDB",
+      "Pandas",
+      "Docker"
     ],
     "summary": "Build a Python CLI that validates CSV or Parquet datasets against YAML data contracts (types, nulls, uniqueness, ranges, custom SQL) using DuckDB, compares distributions with a baseline, and fails a pipeline step when critical checks fail. You test it with deliberately corrupted datasets.",
     "whoItsFor": "Students targeting data engineering or analytics engineering roles who want to show they care about data correctness.",
@@ -2270,7 +2329,9 @@
       "PyYAML",
       "Pydantic",
       "pytest",
-      "SciPy (for distribution metrics)"
+      "SciPy (for distribution metrics)",
+      "Pandas",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a DuckDB-based data quality CLI that validates [N]-rule YAML contracts on [M] million rows in [T] s and caught all [K] injected defects with 0 false failures on clean data.",
     "milestones": [
@@ -2342,7 +2403,8 @@
       "Write-ahead logging and the WAL rule",
       "Crash recovery (redo and undo)",
       "Iterator (Volcano) query execution",
-      "Testing with sanitizers and crash injection"
+      "Testing with sanitizers and crash injection",
+      "C++"
     ],
     "summary": "Build a single-file embedded storage engine in C++ with slotted pages, a buffer pool, a B+tree index, simple iterator-based query execution and a write-ahead log with crash recovery. You prove durability by killing the process mid-workload and checking that committed data survives.",
     "whoItsFor": "Students who want a deep systems project for database, storage or core backend roles.",
@@ -2528,7 +2590,8 @@
       "SBOM generation",
       "Keyless image signing with OIDC",
       "Kubernetes admission policies",
-      "Writing actionable security reports"
+      "Writing actionable security reports",
+      "Docker"
     ],
     "summary": "Build a GitHub Actions pipeline for a small web service that runs static analysis, secret scanning, dependency and container image scanning, generates an SBOM, signs the image with Cosign, and blocks unsigned images from running in a local Kubernetes cluster. You prove each gate works with deliberately planted test issues.",
     "whoItsFor": "Students interested in DevSecOps, cloud security or platform engineering roles.",
@@ -2639,7 +2702,8 @@
       "Trivy",
       "Syft (SBOM)",
       "Cosign (Sigstore)",
-      "kind with Kyverno or Sigstore policy-controller"
+      "kind with Kyverno or Sigstore policy-controller",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a GitHub Actions security pipeline with Semgrep, Gitleaks, Trivy, SBOMs and Cosign keyless signing plus Kyverno admission; caught all [N] planted issues with a [T]-minute median PR run.",
     "milestones": [
@@ -2711,7 +2775,8 @@
       "Eviction policies (LRU, TinyLFU with a count-min sketch)",
       "Consistent hashing with virtual nodes",
       "Request coalescing (singleflight)",
-      "Benchmarking and profiling"
+      "Benchmarking and profiling",
+      "Rust"
     ],
     "summary": "Build a multi-node in-memory cache server in Rust with Tokio that speaks a subset of the Redis protocol, shards data internally, evicts with an LRU or TinyLFU-style policy, routes keys across nodes with consistent hashing and coalesces concurrent misses so the backing store is hit only once. You benchmark it with standard tools.",
     "whoItsFor": "Students aiming for systems, backend infrastructure or performance engineering roles who want a serious Rust project.",
@@ -2900,7 +2965,10 @@
       "gRPC service design",
       "Failure handling: fail-open, fail-closed and local fallback",
       "Concurrency testing across multiple instances",
-      "Metrics and load testing"
+      "Metrics and load testing",
+      "Go",
+      "gRPC",
+      "Protocol Buffers"
     ],
     "summary": "Build a gRPC service that answers 'may this request proceed?' for API gateways and services, using sliding-window and token-bucket algorithms implemented atomically in Redis Lua scripts, with per-tenant tiers and a local fallback if Redis is unavailable. You verify correctness under heavy concurrency across several service instances.",
     "whoItsFor": "Students preparing for backend and distributed systems roles; rate limiters are a common system design interview topic.",
@@ -3012,7 +3080,10 @@
       "Lua (Redis scripting)",
       "Prometheus",
       "Docker Compose",
-      "ghz (gRPC load testing)"
+      "ghz (gRPC load testing)",
+      "gRPC",
+      "Protocol Buffers",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a gRPC rate limiting service in Go with atomic Redis Lua sliding-window and token-bucket algorithms; enforced exact limits across [N] instances at [X] calls/s with [P99] ms p99 and no 5xx errors during Redis outages.",
     "milestones": [
@@ -3083,7 +3154,10 @@
       "Vector database indexing and filtering",
       "Hybrid retrieval with reciprocal rank fusion",
       "Retrieval evaluation (Recall@k, MRR)",
-      "Incremental re-indexing"
+      "Incremental re-indexing",
+      "Python",
+      "Qdrant",
+      "FastAPI"
     ],
     "summary": "Build a code search engine that splits repositories into functions and classes with Tree-sitter, embeds them with an open-source code embedding model, stores them in Qdrant and answers natural-language queries using both vector and BM25 keyword search. You measure retrieval quality on a labelled query set you create.",
     "whoItsFor": "Students interested in GenAI, search or developer-tools roles who want to understand retrieval beyond calling an API.",
@@ -3266,7 +3340,9 @@
       "Background workers in .NET",
       "Webhook delivery with HMAC signatures, retries and dead-lettering",
       "Per-tenant rate limiting",
-      "Integration testing with Testcontainers"
+      "Integration testing with Testcontainers",
+      "C#",
+      ".NET"
     ],
     "summary": "Build an ASP.NET Core backend for a multi-tenant B2B product where PostgreSQL row-level security enforces tenant isolation, a transactional outbox publishes events to Kafka reliably, and a worker delivers signed webhooks with retries. You try hard to break isolation and delivery with automated tests.",
     "whoItsFor": "Students targeting backend roles in .NET or SaaS companies who want to show production patterns for isolation and reliable messaging.",
@@ -3378,7 +3454,9 @@
       "PostgreSQL 16",
       "Apache Kafka",
       "Redis",
-      "xUnit and Testcontainers"
+      "xUnit and Testcontainers",
+      "C#",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a multi-tenant ASP.NET Core backend with PostgreSQL RLS, a transactional outbox to Kafka and signed webhook delivery; passed [N] cross-tenant isolation tests and published events with [X] ms median latency.",
     "milestones": [
@@ -3450,7 +3528,12 @@
       "Matching algorithms with tolerances",
       "File ingestion and parsing",
       "Transaction isolation and locking",
-      "Testing with seeded discrepancies"
+      "Testing with seeded discrepancies",
+      "Java",
+      "Spring Boot",
+      "Maven",
+      "Kafka",
+      "PostgreSQL"
     ],
     "summary": "Build a Spring Boot service that records payment events from Kafka in a double-entry ledger, imports daily settlement files from a simulated bank, and matches gateway events, ledger entries and settlement lines to find and classify breaks. You test it against a generator that plants known discrepancies.",
     "whoItsFor": "Students aiming for backend or fintech engineering roles, especially in payments, banking or lending companies.",
@@ -3562,7 +3645,9 @@
       "PostgreSQL 16",
       "Apache Kafka",
       "Flyway",
-      "JUnit 5 and Testcontainers"
+      "JUnit 5 and Testcontainers",
+      "Maven",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Spring Boot reconciliation engine with an append-only double-entry ledger and idempotent Kafka ingestion; reconciled [N] transactions in [T] s and correctly classified all [K] planted breaks.",
     "milestones": [
@@ -3634,7 +3719,11 @@
       "Snapshots",
       "Projections and read models",
       "Idempotent, checkpointed event processing",
-      "Temporal (point-in-time) queries"
+      "Temporal (point-in-time) queries",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Kafka"
     ],
     "summary": "Build a small event sourcing and CQRS framework in TypeScript: an append-only PostgreSQL event store with optimistic concurrency, aggregates rebuilt from events and snapshots, projections that build read models, and point-in-time queries. A sample banking or inventory domain shows it working end to end.",
     "whoItsFor": "Students aiming for backend roles who want to understand event-driven architecture and concurrency control in depth.",
@@ -3745,7 +3834,8 @@
       "PostgreSQL 16",
       "node-postgres (pg)",
       "Vitest",
-      "Kafka (optional, for publishing events to other services)"
+      "Kafka (optional, for publishing events to other services)",
+      "Apache Kafka"
     ],
     "portfolioBulletFormula": "Built an event sourcing/CQRS library in TypeScript on PostgreSQL with optimistic concurrency, snapshots and checkpointed projections; rejected all [N-1] conflicting writes in concurrency tests and loaded [K]-event aggregates in [X] ms.",
     "milestones": [
@@ -3816,7 +3906,11 @@
       "Local evaluation SDK design",
       "Real-time updates with Server-Sent Events",
       "Audit logging",
-      "React admin UI development"
+      "React admin UI development",
+      "Go",
+      "React",
+      "PostgreSQL",
+      "Redis"
     ],
     "summary": "Build a feature flag platform with a Go API, PostgreSQL storage and audit log, a Go client SDK that evaluates flags locally, live updates pushed over Server-Sent Events, and a React admin dashboard. Users are assigned to rollout percentages deterministically by hashing.",
     "whoItsFor": "Full-stack and backend students who want a practical project covering both a usable UI and a well-tested evaluation engine.",
@@ -3925,7 +4019,8 @@
       "PostgreSQL 16",
       "Redis (pub/sub, optional with multiple API instances)",
       "React 19 with TypeScript and Vite",
-      "Server-Sent Events"
+      "Server-Sent Events",
+      "React"
     ],
     "portfolioBulletFormula": "Built a feature flag platform (Go, PostgreSQL, React) with MurmurHash3 percentage rollouts, local SDK evaluation in [X] ns and SSE propagation to [N] clients at [P95] ms p95, with full audit history.",
     "milestones": [
@@ -3997,7 +4092,14 @@
       "Cost-based threshold selection",
       "Model explainability",
       "Low-latency model serving",
-      "Experiment tracking"
+      "Experiment tracking",
+      "Python",
+      "FastAPI",
+      "LightGBM",
+      "Kafka",
+      "Redis",
+      "MLflow",
+      "Docker"
     ],
     "summary": "Build a fraud scoring system where transactions stream through Kafka, velocity features (counts and amounts over the last 10 minutes and 24 hours) are kept in Redis, and a LightGBM model scores each transaction through a FastAPI endpoint with SHAP reason codes. You choose the decision threshold from an explicit cost trade-off.",
     "whoItsFor": "Students interested in ML engineering, fintech or risk roles who want a project combining real-time systems with imbalanced classification.",
@@ -4111,7 +4213,8 @@
       "Redis",
       "Apache Kafka",
       "MLflow",
-      "Docker Compose"
+      "Docker Compose",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a real-time fraud scoring system (Kafka, Redis, LightGBM, FastAPI) with streaming velocity features and cost-based thresholds; reached [PR_AUC] PR-AUC on a time-split test set and [P99] ms p99 at [N] tx/s.",
     "milestones": [
@@ -4183,7 +4286,12 @@
       "Payment integration with webhooks",
       "Idempotency",
       "Caching and revalidation of server-rendered pages",
-      "End-to-end testing"
+      "End-to-end testing",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Prisma",
+      "Stripe"
     ],
     "summary": "Build an online store with a Next.js frontend, PostgreSQL via Prisma, an optimistic cart UI, inventory reservation that cannot oversell under concurrent checkouts, and Stripe Checkout in test mode with idempotent webhook handling. You prove the no-oversell property with a concurrent stress test.",
     "whoItsFor": "Full-stack students who want a portfolio project that goes beyond CRUD into concurrency and payment integration.",
@@ -4295,7 +4403,8 @@
       "PostgreSQL 16",
       "Prisma",
       "Stripe Checkout (test mode)",
-      "Playwright"
+      "Playwright",
+      "Stripe"
     ],
     "portfolioBulletFormula": "Built a Next.js + Prisma store with optimistic cart updates, oversell-proof stock reservation (0 oversells across [N] concurrent checkouts) and idempotent Stripe test-mode webhooks, covered by [K] Playwright tests.",
     "milestones": [
@@ -4366,7 +4475,11 @@
       "Prompt-injection threat modelling and mitigation",
       "LLM evaluation (precision, recall, false positives)",
       "GitHub App webhooks and permissions",
-      "SARIF reporting"
+      "SARIF reporting",
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Docker"
     ],
     "summary": "Build a GitHub App that reviews pull requests with an LLM: it extracts changed functions with Tree-sitter, asks the model for findings in a strict JSON schema, validates them, and posts inline comments. You evaluate it on a set of diffs with planted bugs and on adversarial diffs that try to manipulate the reviewer.",
     "whoItsFor": "Students interested in GenAI engineering, developer tools or application security.",
@@ -4477,7 +4590,8 @@
       "Pydantic 2",
       "py-tree-sitter",
       "GitHub App with PyGithub or httpx",
-      "An LLM API or Ollama (local model)"
+      "An LLM API or Ollama (local model)",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an LLM pull request reviewer (FastAPI, Tree-sitter, GitHub App) with schema-validated findings; reached [P]% precision and [R]% recall on [N] labelled diffs and cut prompt-injection success from [A]% to [B]%.",
     "milestones": [
@@ -4548,7 +4662,9 @@
       "Writing a parser and AST for a small language",
       "Glob matching semantics",
       "Designing diagnostics, completion and hover features",
-      "Conformance testing against a reference implementation"
+      "Conformance testing against a reference implementation",
+      "TypeScript",
+      "Node.js"
     ],
     "summary": "Build a Language Server Protocol server for .gitignore files from the protocol up: JSON-RPC message framing over stdio, document sync, a parser for gitignore patterns, diagnostics for invalid or ineffective rules, path completion and hover explanations. You check your pattern semantics against git itself.",
     "whoItsFor": "Students interested in developer tools, compilers or editor tooling who want a protocol-heavy TypeScript project.",
@@ -4729,7 +4845,11 @@
       "Work queues with rate-limited retries",
       "Drift detection",
       "Garbage collection of removed resources (pruning)",
-      "Ephemeral environments with TTLs"
+      "Ephemeral environments with TTLs",
+      "Go",
+      "Kubernetes",
+      "Docker",
+      "Helm"
     ],
     "summary": "Build a small GitOps controller in Go that watches a Git repository of Kubernetes manifests and Helm charts, applies them with server-side apply, detects and reverts manual changes, and creates short-lived preview namespaces for pull requests. It is a minimal version of what Argo CD and Flux do.",
     "whoItsFor": "Students aiming for platform engineering, DevOps or SRE roles who want to go beyond writing YAML.",
@@ -4840,7 +4960,10 @@
       "go-git",
       "Helm 3 Go SDK",
       "kind",
-      "Prometheus client_golang"
+      "Prometheus client_golang",
+      "Kubernetes",
+      "Docker",
+      "Helm"
     ],
     "portfolioBulletFormula": "Built a GitOps controller in Go using client-go server-side apply, informers and Helm rendering; reverted manual drift in [X] s and managed [N] resources across sync, prune and per-PR preview namespaces.",
     "milestones": [
@@ -4911,7 +5034,12 @@
       "ONNX export and INT8 quantisation on CPU",
       "Padding and length-bucketing strategies",
       "GPU memory management",
-      "Benchmarking latency, throughput and accuracy"
+      "Benchmarking latency, throughput and accuracy",
+      "Python",
+      "PyTorch",
+      "CUDA",
+      "FastAPI",
+      "Docker"
     ],
     "summary": "Build an inference server for a transformer text model (e.g. a sentence-embedding or classification model) with FastAPI, a dynamic batching scheduler, FP16 on GPU, INT8 quantisation on CPU via ONNX Runtime and automatic fallback when no GPU is present. You measure throughput, latency and accuracy for every configuration.",
     "whoItsFor": "Students aiming for ML engineering, MLOps or ML infrastructure roles.",
@@ -5023,7 +5151,8 @@
       "Hugging Face Transformers",
       "ONNX Runtime",
       "FastAPI",
-      "Docker (with NVIDIA Container Toolkit for GPU)"
+      "Docker (with NVIDIA Container Toolkit for GPU)",
+      "CUDA"
     ],
     "portfolioBulletFormula": "Built a FastAPI inference server with dynamic batching, CUDA FP16 and ONNX INT8 CPU fallback; raised throughput [X]x over unbatched serving at [C] concurrent clients with [D] points accuracy change.",
     "milestones": [
@@ -5094,7 +5223,12 @@
       "Vectorised computation with NumPy/SciPy",
       "Community detection and modularity",
       "Benchmarking memory and time",
-      "Differential testing against a reference library"
+      "Differential testing against a reference library",
+      "Python",
+      "NetworkX",
+      "DuckDB",
+      "FastAPI",
+      "Docker"
     ],
     "summary": "Build a graph analytics service in Python that loads million-edge graphs from public datasets into a compressed sparse row (CSR) structure, runs PageRank, connected components and Louvain community detection, and answers neighbourhood queries through FastAPI. You validate results against NetworkX on small graphs and benchmark on large ones.",
     "whoItsFor": "Students interested in data engineering, data science or algorithms who want to work with large graphs efficiently.",
@@ -5206,7 +5340,8 @@
       "SciPy (sparse matrices)",
       "DuckDB",
       "NetworkX (reference implementation for tests)",
-      "FastAPI"
+      "FastAPI",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a CSR-based graph analytics engine in Python (NumPy, SciPy, DuckDB) running PageRank on [E] million edges in [T] s using [M] MB, validated against NetworkX to 1e-6, with community detection and a FastAPI query layer.",
     "milestones": [
@@ -5277,7 +5412,13 @@
       "Entity resolution across services",
       "Batching with DataLoader",
       "Query plan caching",
-      "Partial failure handling in GraphQL responses"
+      "Partial failure handling in GraphQL responses",
+      "TypeScript",
+      "Node.js",
+      "GraphQL",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build a GraphQL gateway in TypeScript that combines several subgraph services into one schema, plans each query across them, runs independent steps in parallel and batches entity lookups to avoid N+1 requests. You compare your gateway's behaviour and overhead with direct subgraph calls.",
     "whoItsFor": "Full-stack and backend students who use GraphQL and want to understand how federation gateways work inside.",
@@ -5389,7 +5530,10 @@
       "DataLoader",
       "PostgreSQL (for subgraph data)",
       "Vitest",
-      "autocannon or k6"
+      "autocannon or k6",
+      "GraphQL",
+      "Redis",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a GraphQL federation gateway in TypeScript with schema composition, query planning and batched entity fetching; cut subgraph requests for nested queries from [A] to [B] and added [X] ms p95 overhead.",
     "milestones": [
@@ -5460,7 +5604,11 @@
       "Parameterised queries and identifier allow-listing",
       "Per-parent pagination",
       "Query cost analysis",
-      "Benchmarking against a baseline"
+      "Benchmarking against a baseline",
+      "TypeScript",
+      "Node.js",
+      "GraphQL",
+      "PostgreSQL"
     ],
     "summary": "Build a compiler in TypeScript that turns a nested GraphQL query into one parameterised PostgreSQL statement using LATERAL subqueries and JSON aggregation, with per-level filtering, ordering and pagination plus a query cost limit. You compare it with a naive resolver-per-field implementation.",
     "whoItsFor": "Backend students interested in compilers, databases and API performance; similar ideas power tools like Hasura and PostGraphile.",
@@ -5571,7 +5719,8 @@
       "graphql-js",
       "PostgreSQL 16",
       "node-postgres (pg)",
-      "Vitest"
+      "Vitest",
+      "GraphQL"
     ],
     "portfolioBulletFormula": "Built a GraphQL-to-SQL compiler in TypeScript that turns nested queries into a single parameterised PostgreSQL statement using LATERAL joins, cutting queries per request from [A] to 1 and latency by [X]% versus resolvers.",
     "milestones": [
@@ -5642,7 +5791,11 @@
       "Sliding-window rate calculation",
       "Batching and retries with exponential backoff",
       "Profiling CPU and allocations",
-      "Load testing and memory measurement"
+      "Load testing and memory measurement",
+      "Go",
+      "Redis",
+      "Docker",
+      "Elasticsearch"
     ],
     "summary": "Build a Go agent that reads logs from files, stdin or a Unix socket, parses them into structured events, raises alerts when error rates spike over a sliding window and ships batches to Elasticsearch with bounded memory and backpressure. You measure throughput and memory under load and during an Elasticsearch outage.",
     "whoItsFor": "Students interested in platform, SRE or observability roles who want a focused Go performance project.",
@@ -5753,7 +5906,9 @@
       "Elasticsearch 8 (bulk API)",
       "Prometheus client_golang",
       "Docker Compose",
-      "pprof"
+      "pprof",
+      "Redis",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go log agent with bounded buffers, sliding-window alerting and Elasticsearch bulk shipping; sustained [X] lines/s at [M] MB RSS and accounted for every line during a [T]-second Elasticsearch outage.",
     "milestones": [
@@ -5824,7 +5979,10 @@
       "Noise budget (BFV) and scale/level management (CKKS)",
       "Ciphertext packing (SIMD slots) for batch operations",
       "Client/server key separation",
-      "Threat modelling and leakage analysis"
+      "Threat modelling and leakage analysis",
+      "Python",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "Build a prototype where a client encrypts numeric columns (such as salaries) with homomorphic encryption, stores the ciphertexts in PostgreSQL, and a server computes SUM, COUNT and AVG over selected rows without ever holding the secret key. You measure correctness, performance and exactly what information the server can still see.",
     "whoItsFor": "Students interested in applied cryptography, privacy engineering or security research who are comfortable with some mathematics.",
@@ -5934,7 +6092,8 @@
       "OpenFHE (openfhe-python) or TenSEAL",
       "PostgreSQL 16 (bytea storage)",
       "FastAPI",
-      "psycopg 3"
+      "psycopg 3",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a homomorphic-encryption aggregate query prototype (OpenFHE, PostgreSQL, FastAPI) computing exact encrypted sums over [N] records in [T] ms with packing, with secret keys kept client-side and a documented leakage analysis.",
     "milestones": [
@@ -6005,7 +6164,13 @@
       "Voice activity detection and turn-taking",
       "Rubric-based LLM evaluation with structured output",
       "Evaluation against human labels (WER, correlation)",
-      "Async session state management"
+      "Async session state management",
+      "Python",
+      "FastAPI",
+      "Whisper",
+      "LangChain",
+      "React",
+      "WebSockets"
     ],
     "summary": "Build a practice tool where a student answers interview questions by voice in the browser, the audio is streamed and transcribed with faster-whisper, and an LLM scores the answer against an explicit rubric with evidence quotes. You measure transcription accuracy, latency and how well the scores agree with human ratings.",
     "whoItsFor": "Students interested in GenAI, speech or full-stack roles; also useful for anyone preparing for placements.",
@@ -6117,7 +6282,12 @@
       "Silero VAD or WebRTC VAD",
       "An LLM API or Ollama",
       "Pydantic 2",
-      "React 19 with TypeScript"
+      "React 19 with TypeScript",
+      "FastAPI",
+      "Whisper",
+      "LangChain",
+      "React",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a voice mock-interview app (React, FastAPI WebSockets, faster-whisper, LLM rubric scoring) with [W]% WER, [L] s end-of-speech-to-feedback latency and [R] correlation with human ratings on [N] answers.",
     "milestones": [
@@ -6188,7 +6358,9 @@
       "Entity linking to ontology identifiers",
       "Graph data modelling and Cypher",
       "Evaluation with precision, recall and F1",
-      "Batch loading into a graph database"
+      "Batch loading into a graph database",
+      "Python",
+      "Neo4j"
     ],
     "summary": "Build a pipeline that extracts chemicals, diseases and their relations from biomedical abstracts, links entities to standard identifiers, loads the result into Neo4j and supports multi-hop queries with a small visual explorer. You evaluate extraction and linking on a labelled public dataset.",
     "whoItsFor": "Students interested in NLP, ML engineering or data engineering who want to work with graphs and evaluation on real labelled data.",
@@ -6299,7 +6471,8 @@
       "Hugging Face Transformers (a biomedical BERT-style model)",
       "Neo4j 5 with the Python driver",
       "FastAPI",
-      "D3.js or Cytoscape.js for visualisation"
+      "D3.js or Cytoscape.js for visualisation",
+      "Neo4j"
     ],
     "portfolioBulletFormula": "Built a biomedical knowledge graph pipeline (scispaCy, transformers, Neo4j) reaching [F1] relation F1 on BC5CDR (vs [B] baseline) and loading [N] linked entities and [E] relations with sentence-level provenance.",
     "milestones": [
@@ -6370,7 +6543,11 @@
       "Leader tracking and fencing during failover",
       "Backups to object storage",
       "Rolling updates for stateful sets",
-      "envtest and end-to-end testing with fault injection"
+      "envtest and end-to-end testing with fault injection",
+      "Go",
+      "Kubernetes",
+      "Docker",
+      "Helm"
     ],
     "summary": "Build an operator with Kubebuilder that manages a PostgresCluster custom resource: it creates a primary and streaming replicas, promotes a replica when the primary fails, takes scheduled backups to S3-compatible storage and performs rolling minor-version updates. You test failover repeatedly on a local kind cluster.",
     "whoItsFor": "Students aiming for platform engineering, SRE or infrastructure roles who want to build a stateful Kubernetes controller.",
@@ -6481,7 +6658,9 @@
       "kind",
       "PostgreSQL 16 container images",
       "MinIO (S3-compatible storage)",
-      "Helm 3"
+      "Helm 3",
+      "Kubernetes",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Kubernetes operator in Go (Kubebuilder) for replicated PostgreSQL with automatic failover, MinIO backups and rolling updates; completed [N] scripted failovers with one primary each time and [X] s mean failover.",
     "milestones": [
@@ -6553,7 +6732,13 @@
       "State checkpointing and resumption",
       "Error handling and fallback tools",
       "Agent evaluation with task benchmarks",
-      "Tracing and observability"
+      "Tracing and observability",
+      "Python",
+      "LangChain",
+      "FastAPI",
+      "Pydantic",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build an agent runtime in Python that runs a reason-act-observe loop with an LLM, validates every tool call against a Pydantic schema, enforces step, time and cost budgets, checkpoints state in Redis so runs can pause and resume, and recovers from failing tools. You measure it on a benchmark of multi-step tasks with deliberately broken tools.",
     "whoItsFor": "Students interested in GenAI engineering who want to understand agent frameworks by building the core loop themselves.",
@@ -6665,7 +6850,9 @@
       "An LLM API with native tool calling, or Ollama",
       "Redis",
       "FastAPI",
-      "pytest"
+      "pytest",
+      "LangChain",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an LLM agent runtime in Python with Pydantic-validated tool calls, budgets, loop detection and Redis checkpoints; reached [S]% success on a [N]-task benchmark and recovered from [R]% of injected tool failures.",
     "milestones": [
@@ -6737,7 +6924,10 @@
       "Human agreement measurement",
       "Red-team test design for prompt injection and jailbreaks",
       "Regression detection with statistical noise in mind",
-      "CI integration"
+      "CI integration",
+      "Python",
+      "LangChain",
+      "FastAPI"
     ],
     "summary": "Build a Python evaluation harness that runs an LLM application against golden test sets, scores outputs with reference-based metrics, an LLM judge and RAG faithfulness checks, runs a prompt-injection and jailbreak test suite, and flags regressions in CI. You check how well the judge agrees with your own ratings.",
     "whoItsFor": "Students interested in GenAI engineering or AI safety who want to show they can measure LLM quality, not just build demos.",
@@ -6850,7 +7040,9 @@
       "bert-score",
       "Ragas (optional, for RAG metrics)",
       "Streamlit",
-      "GitHub Actions"
+      "GitHub Actions",
+      "LangChain",
+      "FastAPI"
     ],
     "portfolioBulletFormula": "Built an LLM evaluation harness with golden sets, a calibrated LLM judge ([RHO] Spearman with human labels) and a [N]-attack red-team suite; CI caught [K] regressions and cut prompt-injection success from [A]% to [B]%.",
     "milestones": [
@@ -6921,7 +7113,11 @@
       "Sequence packing with correct attention masking",
       "Memory optimisation (gradient checkpointing, batch size, sequence length)",
       "Experiment tracking",
-      "Task-specific and general-ability evaluation"
+      "Task-specific and general-ability evaluation",
+      "Python",
+      "PyTorch",
+      "HuggingFace",
+      "CUDA"
     ],
     "summary": "Build a reproducible pipeline that fine-tunes a small open-weight LLM (around 1-8B parameters) with QLoRA on a public task dataset, using sequence packing and gradient checkpointing on a single GPU, then evaluates it against the base model on held-out data and checks for loss of general ability.",
     "whoItsFor": "Students aiming for ML or GenAI engineering roles who want hands-on experience training models, not just prompting them.",
@@ -7032,7 +7228,8 @@
       "Hugging Face Transformers, Datasets and PEFT",
       "bitsandbytes",
       "TRL (SFTTrainer)",
-      "Weights & Biases or MLflow"
+      "Weights & Biases or MLflow",
+      "HuggingFace"
     ],
     "portfolioBulletFormula": "Fine-tuned [MODEL] with QLoRA on [TASK], improving test [METRIC] from [A] (few-shot base) to [B] on a single [GPU] with [V] GB peak memory; ran [N] ablations with tracked, reproducible configs.",
     "milestones": [
@@ -7103,7 +7300,10 @@
       "Direct Preference Optimization and the role of beta",
       "Measuring KL divergence from a reference model",
       "Length bias and reward hacking analysis",
-      "Pairwise evaluation with LLM judges and position-bias control"
+      "Pairwise evaluation with LLM judges and position-bias control",
+      "Python",
+      "PyTorch",
+      "HuggingFace"
     ],
     "summary": "Build a pipeline that trains a pairwise (Bradley-Terry) reward model on a public preference dataset and, separately, aligns a small supervised model with Direct Preference Optimization (DPO). You use the reward model and a bias-controlled LLM judge to evaluate whether the aligned model is actually preferred over the starting model.",
     "whoItsFor": "Students interested in LLM training, alignment or ML research engineering roles.",
@@ -7213,7 +7413,8 @@
       "PyTorch 2",
       "Hugging Face Transformers, Datasets and PEFT",
       "TRL (RewardTrainer, DPOTrainer)",
-      "Weights & Biases or MLflow"
+      "Weights & Biases or MLflow",
+      "HuggingFace"
     ],
     "portfolioBulletFormula": "Built a preference alignment pipeline (TRL, LoRA) training a Bradley-Terry reward model ([ACC]% held-out accuracy vs [L]% length baseline) and a DPO policy with a [W]% win rate over SFT on [N] prompts.",
     "milestones": [
@@ -7285,7 +7486,11 @@
       "Circuit breakers and failover",
       "Token-based rate limiting with Redis",
       "Usage metering and cost tracking",
-      "Testing with fault-injecting mocks"
+      "Testing with fault-injecting mocks",
+      "Python",
+      "FastAPI",
+      "Redis",
+      "LangChain"
     ],
     "summary": "Build a FastAPI gateway that exposes one chat-completion API in front of several LLM providers and a local model, with streaming, exact and optional semantic caching, failover when a provider fails, per-tenant token rate limits in Redis and per-request cost tracking. You test it against mock providers that you can make slow or fail on demand.",
     "whoItsFor": "Students interested in GenAI platform or backend roles who want a project about running LLM applications reliably and cheaply.",
@@ -7398,7 +7603,8 @@
       "Redis (with vector search for semantic cache, optional)",
       "Official provider SDKs or raw HTTP",
       "Ollama (local fallback model)",
-      "Prometheus"
+      "Prometheus",
+      "LangChain"
     ],
     "portfolioBulletFormula": "Built a multi-provider LLM gateway in FastAPI with streaming normalisation, circuit-breaker failover, Redis token quotas and caching; added [X] ms p95 overhead, served cache hits in [Y] ms and failed over in [Z] s against fault-injecting mocks.",
     "milestones": [
@@ -7470,7 +7676,11 @@
       "Health checking and failure detection",
       "Graceful shutdown and draining",
       "Prometheus metrics",
-      "Load testing"
+      "Load testing",
+      "Go",
+      "Docker",
+      "Prometheus",
+      "Linux"
     ],
     "summary": "Build a Layer 7 reverse proxy in Go that spreads traffic across backends with four balancing strategies, removes unhealthy backends automatically and drains them gracefully. It teaches what managed load balancers do for you and where they fail.",
     "whoItsFor": "Students aiming for backend, SRE or platform roles who want a concurrency-heavy Go project.",
@@ -7587,7 +7797,9 @@
       "net/http and net/http/httputil",
       "Docker Compose",
       "Prometheus client_golang",
-      "k6 or vegeta"
+      "k6 or vegeta",
+      "Docker",
+      "Prometheus"
     ],
     "portfolioBulletFormula": "Built an HTTP load balancer in Go with [N] balancing strategies and active health checks; added [X] ms p95 overhead at [Y] req/s and removed failed backends within [Z] s.",
     "milestones": [
@@ -7660,7 +7872,8 @@
       "Consumer group coordination",
       "Delivery semantics",
       "Go concurrency",
-      "Benchmarking"
+      "Benchmarking",
+      "Go"
     ],
     "summary": "Build a single-node message broker in Go that stores messages in segmented append-only log files, tracks consumer-group offsets and redelivers unacknowledged messages. It shows how systems like Kafka trade durability against throughput.",
     "whoItsFor": "Students targeting backend or distributed-systems roles who want to understand storage engines and delivery semantics.",
@@ -7844,7 +8057,11 @@
       "Error boundaries",
       "Cross-app communication",
       "Bundle analysis",
-      "End-to-end testing"
+      "End-to-end testing",
+      "React",
+      "TypeScript",
+      "Webpack",
+      "Tailwind CSS"
     ],
     "summary": "Build a React host application that loads independently deployed micro-frontends at runtime with Module Federation, shares one copy of React, and survives a remote that fails to load. It shows how large frontends are split between teams.",
     "whoItsFor": "Frontend-focused students who want to show architecture skills beyond a single-page app.",
@@ -7952,7 +8169,9 @@
       "Webpack 5 with ModuleFederationPlugin",
       "Tailwind CSS (with prefixes) or CSS Modules",
       "npm workspaces",
-      "Playwright"
+      "Playwright",
+      "Webpack",
+      "Tailwind CSS"
     ],
     "portfolioBulletFormula": "Built a Module Federation host shell loading [N] independently deployed React apps from a runtime manifest; kept host entry at [X] KB gzipped and handled [K] failure scenarios without page crashes.",
     "milestones": [
@@ -8024,7 +8243,11 @@
       "Data drift detection",
       "CI/CD for ML",
       "Reproducibility",
-      "Docker"
+      "Docker",
+      "Python",
+      "MLflow",
+      "FastAPI",
+      "PostgreSQL"
     ],
     "summary": "Build a pipeline that trains a tabular model reproducibly, records runs in MLflow, promotes models through the registry only when they beat the current one, serves them with FastAPI in Docker and monitors input drift. It covers the work between a notebook and a maintained model.",
     "whoItsFor": "Students aiming for ML engineer or MLOps roles who already know basic model training.",
@@ -8138,7 +8361,8 @@
       "PostgreSQL (MLflow backend store)",
       "FastAPI",
       "Docker Compose",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an MLOps pipeline with MLflow tracking and an automated promotion gate; served models at [X] ms p95 and detected [Y]% of simulated drift batches with [Z]% false alarms.",
     "milestones": [
@@ -8210,7 +8434,9 @@
       "Local databases",
       "Testing in Flutter",
       "Mobile CI/CD",
-      "Performance profiling"
+      "Performance profiling",
+      "BLoC",
+      "Firebase"
     ],
     "summary": "Build a Flutter app (for example a field inspection log) that uses BLoC for state, works offline with a local SQLite queue, syncs with a REST backend and ships Android builds through Fastlane in CI. It covers the parts of mobile work that tutorials usually skip.",
     "whoItsFor": "Students targeting mobile developer roles who want a Flutter project that goes beyond UI screens.",
@@ -8330,7 +8556,9 @@
       "connectivity_plus",
       "A small REST backend (e.g. FastAPI or Node)",
       "Fastlane",
-      "GitHub Actions"
+      "GitHub Actions",
+      "BLoC",
+      "Firebase"
     ],
     "portfolioBulletFormula": "Built an offline-first Flutter app with BLoC and a SQLite mutation queue; synced [N] offline edits with zero duplicates in tests and automated signed Android releases with Fastlane in [X] min CI runs.",
     "milestones": [
@@ -8403,7 +8631,12 @@
       "Model quantisation",
       "Inference optimisation",
       "Evaluation design",
-      "API design"
+      "API design",
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "Whisper",
+      "Docker"
     ],
     "summary": "Build a FastAPI service that takes an image and a spoken question, transcribes the audio with Whisper, answers with a local vision-language model and returns a grounded answer, with CLIP used for image retrieval. It teaches how to chain and evaluate several models under real latency and memory limits.",
     "whoItsFor": "Students interested in applied GenAI, computer vision or ML systems roles who have access to a GPU.",
@@ -8512,7 +8745,9 @@
       "A vision-language model such as LLaVA or Qwen-VL (4-bit quantised)",
       "CLIP or SigLIP via open_clip / transformers",
       "FastAPI",
-      "Docker with NVIDIA runtime"
+      "Docker with NVIDIA runtime",
+      "Whisper",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a voice-and-image Q&A service combining Whisper, CLIP retrieval and a quantised VLM; reached [X]% accuracy on a [N]-item eval set ([Y] points above text-only) at [Z] s p95 on a [GPU].",
     "milestones": [
@@ -8584,7 +8819,13 @@
       "Retry and fallback design",
       "PostgreSQL schema design",
       "API design",
-      "Integration testing"
+      "Integration testing",
+      "Node.js",
+      "TypeScript",
+      "RabbitMQ",
+      "Redis",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "Build a Node.js and TypeScript service that accepts notification requests, removes duplicates, respects user preferences and rate limits, and delivers through email, SMS or push mock providers with fallback. It shows how to make unreliable third-party delivery predictable.",
     "whoItsFor": "Students aiming for backend roles who want a project about queues, idempotency and failure handling.",
@@ -8698,7 +8939,8 @@
       "Redis 7",
       "PostgreSQL 16",
       "Docker Compose",
-      "Vitest or Jest"
+      "Vitest or Jest",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a notification service in TypeScript with RabbitMQ priority queues and Redis idempotency; handled [X] requests/s, suppressed [N]/[N] duplicate requests and delivered via fallback in [Y] ms during provider outages.",
     "milestones": [
@@ -8769,7 +9011,10 @@
       "Low-allocation Go",
       "Batching and back-pressure",
       "Protocol Buffers and gRPC",
-      "Benchmarking and profiling"
+      "Benchmarking and profiling",
+      "Go",
+      "OpenTelemetry",
+      "gRPC"
     ],
     "summary": "Build a small Go library that adds tracing and metrics to HTTP and gRPC services, propagates W3C Trace Context and exports batches over OTLP to an OpenTelemetry Collector. You learn what instrumentation costs and how to keep it from hurting the service it observes.",
     "whoItsFor": "Students interested in platform, SRE or Go backend roles who like performance work.",
@@ -8882,7 +9127,9 @@
       "gRPC-Go",
       "OpenTelemetry Collector",
       "Jaeger or Grafana Tempo",
-      "Docker Compose"
+      "Docker Compose",
+      "OpenTelemetry",
+      "gRPC"
     ],
     "portfolioBulletFormula": "Built a tracing and metrics SDK in Go with W3C propagation and OTLP export; kept middleware overhead to [X] ns and [N] allocs per request and held memory under [Y] MB during collector outages.",
     "milestones": [
@@ -8954,7 +9201,11 @@
       "WebSocket protocols",
       "Property-based testing",
       "Distributed consistency",
-      "Reconnection handling"
+      "Reconnection handling",
+      "TypeScript",
+      "WebSockets",
+      "Node.js",
+      "PostgreSQL"
     ],
     "summary": "Build a sync layer for a TypeScript web app that stores data in IndexedDB, keeps working offline and merges concurrent edits from several devices using CRDTs over WebSockets. It shows how apps like note-taking tools stay consistent without locking.",
     "whoItsFor": "Students aiming for frontend or full-stack roles who want a technically deep project on data consistency.",
@@ -9135,7 +9386,11 @@
       "Batch ingestion",
       "Query design",
       "Grafana dashboards",
-      "Load testing"
+      "Load testing",
+      "Go",
+      "ClickHouse",
+      "Grafana",
+      "Docker"
     ],
     "summary": "Build a tracing backend that receives OpenTelemetry spans over OTLP, keeps all error and slow traces with tail-based sampling, stores spans in ClickHouse and serves trace and latency queries to Grafana. It shows how observability backends handle high write volumes.",
     "whoItsFor": "Students interested in platform, SRE or data-intensive backend roles.",
@@ -9247,7 +9502,10 @@
       "ClickHouse",
       "Grafana with the ClickHouse data source",
       "OpenTelemetry demo app or instrumented sample services",
-      "Docker Compose"
+      "Docker Compose",
+      "OpenTelemetry",
+      "Grafana",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a tracing backend in Go with tail-based sampling and ClickHouse storage; ingested [X] spans/s, retained [N]/[N] error traces and served trace lookups in [Y] ms over [M] million spans.",
     "milestones": [
@@ -9319,7 +9577,13 @@
       "Rate limiting",
       "Data modelling",
       "Change detection",
-      "Webhooks"
+      "Webhooks",
+      "Python",
+      "Playwright",
+      "PostgreSQL",
+      "FastAPI",
+      "Celery",
+      "Redis"
     ],
     "summary": "Build a crawler that renders JavaScript-heavy pages with Playwright, extracts structured fields, stores snapshots in PostgreSQL and sends a webhook when a tracked page changes in a meaningful way. It covers scheduling, politeness, deduplication and change detection.",
     "whoItsFor": "Students interested in data engineering or backend roles who want a project with real-world messy data.",
@@ -9432,7 +9696,8 @@
       "Redis 7",
       "PostgreSQL 16",
       "FastAPI",
-      "Docker Compose"
+      "Docker Compose",
+      "Playwright"
     ],
     "portfolioBulletFormula": "Built a change-monitoring crawler with Playwright and Celery; crawled [X] pages/min under per-domain rate limits and alerted on [N] real changes with [Y]% false alerts in tests.",
     "milestones": [
@@ -9504,7 +9769,8 @@
       "Data integrity",
       "Scheduling algorithms",
       "Failure handling",
-      "Testing distributed systems"
+      "Testing distributed systems",
+      "Go"
     ],
     "summary": "Build a peer-to-peer file transfer client in Go that splits files into hashed pieces, finds peers through a Kademlia DHT and downloads pieces from several peers at once using rarest-first selection. It teaches networking, concurrency and dealing with unreliable peers.",
     "whoItsFor": "Students aiming for systems, networking or distributed-systems roles who are comfortable with Go.",
@@ -9688,7 +9954,12 @@
       "Stream processing",
       "Low-latency serving",
       "Offline policy evaluation",
-      "Experiment design"
+      "Experiment design",
+      "Python",
+      "Kafka",
+      "Redis",
+      "FastAPI",
+      "Celery"
     ],
     "summary": "Build a recommendation service that updates session features from a click stream in Kafka, stores them in Redis and ranks items with contextual bandit algorithms (LinUCB, Thompson sampling) served through FastAPI. You learn online learning and the exploration-exploitation trade-off.",
     "whoItsFor": "Students interested in ML engineering or recommendation systems who know basic linear algebra.",
@@ -9802,7 +10073,8 @@
       "Redis 7",
       "FastAPI",
       "Docker Compose",
-      "Open Bandit Dataset or a simulator"
+      "Open Bandit Dataset or a simulator",
+      "Celery"
     ],
     "portfolioBulletFormula": "Built a real-time personalisation service with LinUCB and Thompson sampling over Kafka and Redis; served rankings at [X] ms p95 and cut simulated regret by [Y]% vs random.",
     "milestones": [
@@ -9874,7 +10146,11 @@
       "Distributed training",
       "gRPC",
       "Experiment design",
-      "Privacy attacks and evaluation"
+      "Privacy attacks and evaluation",
+      "Python",
+      "PyTorch",
+      "Docker",
+      "NumPy"
     ],
     "summary": "Build a federated learning system where simulated clients train a PyTorch model on their own data, add differential privacy with DP-SGD and send updates over gRPC to a server that aggregates them. You measure the accuracy cost of privacy and test robustness to bad clients.",
     "whoItsFor": "Students interested in ML research, privacy engineering or ML infrastructure roles.",
@@ -9987,7 +10263,9 @@
       "Opacus (DP-SGD and privacy accounting)",
       "gRPC with Protocol Buffers",
       "Docker Compose",
-      "NumPy"
+      "NumPy",
+      "gRPC",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a federated learning system in PyTorch and gRPC with DP-SGD; reached [X]% accuracy at epsilon=[E] across [N] non-IID clients and limited poisoning loss to [Y] points with robust aggregation.",
     "milestones": [
@@ -10058,7 +10336,9 @@
       "IndexedDB",
       "Offline UX",
       "Web Push",
-      "Lighthouse and DevTools auditing"
+      "Lighthouse and DevTools auditing",
+      "TypeScript",
+      "React"
     ],
     "summary": "Build an installable React PWA (for example a work-order log) that loads offline from a service worker cache, queues form submissions in IndexedDB while offline and receives push notifications. It is a practical introduction to service workers.",
     "whoItsFor": "Beginner-to-intermediate frontend students who want to show more than a standard React app.",
@@ -10240,7 +10520,10 @@
       "Persistence and recovery",
       "Failure injection testing",
       "RPC design",
-      "Linearizability"
+      "Linearizability",
+      "Go",
+      "gRPC",
+      "LevelDB"
     ],
     "summary": "Implement Raft from the paper in Go: leader election, log replication, persistence and snapshots, and build a replicated key-value store on top, tested under crashes and network partitions. It is one of the most respected distributed-systems projects for interviews.",
     "whoItsFor": "Students targeting backend, infrastructure or distributed-systems roles who want a deep, well-tested project.",
@@ -10353,7 +10636,9 @@
       "gRPC-Go and Protocol Buffers",
       "bbolt, Pebble or goleveldb for persistent state",
       "Docker Compose",
-      "Optional: Porcupine for linearizability checking"
+      "Optional: Porcupine for linearizability checking",
+      "gRPC",
+      "LevelDB"
     ],
     "portfolioBulletFormula": "Implemented Raft in Go with snapshots and a replicated KV store; passed [N] randomised partition tests with no linearizability violations and failed over in [X] ms.",
     "milestones": [
@@ -10425,7 +10710,12 @@
       "Prompt design",
       "Evaluation of retrieval and generation",
       "API design",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Python",
+      "FastAPI",
+      "pgvector",
+      "Docker",
+      "Sentence-Transformers"
     ],
     "summary": "Build a retrieval-augmented question-answering service over a document set that combines vector and keyword search in PostgreSQL, generates answers with an LLM and checks that each answer is supported by cited passages. The focus is on measuring retrieval and answer quality, not just building a chatbot.",
     "whoItsFor": "Students aiming for GenAI, ML engineering or backend roles who want a RAG project with real evaluation.",
@@ -10539,7 +10829,10 @@
       "PostgreSQL full-text search (tsvector)",
       "sentence-transformers",
       "Ollama or an LLM API",
-      "Docker Compose"
+      "Docker Compose",
+      "pgvector",
+      "PostgreSQL",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a hybrid RAG system on PostgreSQL/pgvector with citation checking; improved recall@5 from [A] to [B] over dense-only and refused [X]% of out-of-scope questions on a [N]-question eval set.",
     "milestones": [
@@ -10611,7 +10904,11 @@
       "Conflict resolution",
       "Reactive data",
       "Backend API design",
-      "Mobile testing"
+      "Mobile testing",
+      "TypeScript",
+      "SQLite",
+      "Node.js",
+      "Redux Toolkit"
     ],
     "summary": "Build a React Native app for field inspections that stores data in SQLite through WatermelonDB, works fully offline and syncs changes with a Node.js backend using WatermelonDB's pull/push protocol. You handle conflicts, retries and large syncs.",
     "whoItsFor": "Students targeting mobile or full-stack roles who already know React.",
@@ -10725,7 +11022,10 @@
       "@react-native-community/netinfo",
       "Node.js 22 LTS with Fastify or Express",
       "PostgreSQL 16",
-      "Jest and Detox or Maestro"
+      "Jest and Detox or Maestro",
+      "SQLite",
+      "Node.js",
+      "Redux Toolkit"
     ],
     "portfolioBulletFormula": "Built an offline-first React Native inspection app with WatermelonDB sync; synced [N] records in [X] s and preserved concurrent edits across [K] multi-device conflict tests.",
     "milestones": [
@@ -10796,7 +11096,12 @@
       "SQL aggregation",
       "Frontend performance",
       "Load testing",
-      "Horizontal scaling"
+      "Horizontal scaling",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Redis"
     ],
     "summary": "Build a dashboard that receives business events, pushes live metric updates to browsers over WebSockets across several Node.js processes using Redis Pub/Sub, and serves historical charts from PostgreSQL rollup tables. It covers real-time delivery and efficient aggregation.",
     "whoItsFor": "Full-stack students who want a project combining frontend charts with backend scaling concerns.",
@@ -10911,7 +11216,8 @@
       "Redis 7 (Pub/Sub)",
       "PostgreSQL 16",
       "A charting library (e.g. Recharts or uPlot)",
-      "Docker Compose"
+      "Docker Compose",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a real-time dashboard with WebSockets and Redis Pub/Sub across [N] Node processes; delivered updates at [X] ms p95 to [Y] concurrent clients and cut history query time from [A] to [B] ms with rollups.",
     "milestones": [
@@ -10983,7 +11289,10 @@
       "Syscall filtering",
       "Security testing",
       "Go systems programming",
-      "Threat modelling"
+      "Threat modelling",
+      "Go",
+      "cgroups",
+      "Docker"
     ],
     "summary": "Build a service in Go that compiles and runs untrusted code (like an online judge) inside isolated Linux processes using namespaces, cgroups v2 limits and a seccomp syscall filter, returning output, time and memory used. You learn how container isolation actually works and test it against malicious programs.",
     "whoItsFor": "Students interested in systems, security or platform roles who are comfortable on Linux.",
@@ -11174,7 +11483,11 @@
       "Offline persistence",
       "Presence and awareness",
       "End-to-end testing",
-      "Performance measurement"
+      "Performance measurement",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "IndexedDB"
     ],
     "summary": "Build a collaborative document and whiteboard editor in React where several users edit at once, see each other's cursors and keep working offline, using the Yjs CRDT library with a WebSocket server and IndexedDB persistence. You learn how tools like shared docs merge edits.",
     "whoItsFor": "Frontend and full-stack students who want a technically impressive, demo-friendly project.",
@@ -11286,7 +11599,9 @@
       "TipTap or ProseMirror for rich text",
       "Node.js 22 LTS",
       "PostgreSQL 16 or object storage for snapshots",
-      "Playwright"
+      "Playwright",
+      "WebSocket",
+      "IndexedDB"
     ],
     "portfolioBulletFormula": "Built a collaborative editor and whiteboard with Yjs, WebSockets and IndexedDB; achieved [X] ms p95 propagation and converged in [N]/[N] randomised multi-client tests including offline edits.",
     "milestones": [
@@ -11357,7 +11672,11 @@
       "Event-driven alerting",
       "WebSockets",
       "Data modelling",
-      "Load testing"
+      "Load testing",
+      "Python",
+      "Kafka",
+      "Redis",
+      "React"
     ],
     "summary": "Build a platform that streams trade ticks through Kafka, builds OHLCV candles in TimescaleDB, evaluates user price alerts in real time with Redis and pushes live prices to a React chart over WebSockets. It covers stream processing and time-series storage with a finance use case.",
     "whoItsFor": "Students interested in fintech, data engineering or backend roles.",
@@ -11470,7 +11789,9 @@
       "Redis 7",
       "FastAPI with WebSockets",
       "React with a charting library (e.g. Lightweight Charts)",
-      "Docker Compose"
+      "Docker Compose",
+      "React",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a market data platform with Kafka, TimescaleDB and Redis; sustained [X] ticks/s with [Y] ms p95 alert latency and fired [N]/[N] alerts exactly once across consumer restarts.",
     "milestones": [
@@ -11541,7 +11862,12 @@
       "Approximate nearest neighbour search",
       "Ranking metrics",
       "Model serving",
-      "Cold-start handling"
+      "Cold-start handling",
+      "Python",
+      "PyTorch",
+      "Redis",
+      "FastAPI",
+      "PostgreSQL"
     ],
     "summary": "Build a two-stage recommender: a two-tower PyTorch model creates user and item embeddings, FAISS retrieves candidates quickly, and a ranking step orders them before FastAPI serves results. You evaluate it offline with standard ranking metrics against simple baselines.",
     "whoItsFor": "Students targeting ML engineer or data scientist roles interested in recommender systems.",
@@ -11726,7 +12052,12 @@
       "API design",
       "Kafka serialisation",
       "Caching",
-      "CI checks"
+      "CI checks",
+      "Python",
+      "Kafka",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "Build a schema registry service in Python that stores versioned Avro schemas, rejects changes that would break existing consumers according to compatibility rules, and provides Kafka serializers that embed schema IDs. It shows how data contracts prevent pipeline breakages.",
     "whoItsFor": "Students interested in data engineering or backend roles working with event-driven systems.",
@@ -11835,7 +12166,9 @@
       "PostgreSQL 16",
       "Apache Kafka (KRaft mode) with confluent-kafka-python",
       "Docker Compose",
-      "pytest"
+      "pytest",
+      "Apache Kafka",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an Avro schema registry with compatibility checks and Kafka serializers; validated [N] schema-change cases against a reference registry and blocked breaking changes in CI.",
     "milestones": [
@@ -11907,7 +12240,8 @@
       "Concurrent indexing",
       "File formats",
       "Query parsing",
-      "Performance profiling"
+      "Performance profiling",
+      "Go"
     ],
     "summary": "Build a Lucene-inspired search engine in Go: text analysis, compressed inverted index segments on disk, BM25 ranking, boolean and phrase queries, and background segment merging, exposed through an HTTP API. You learn the data structures behind Elasticsearch.",
     "whoItsFor": "Students aiming for backend, search or systems roles who like data structures and performance work.",
@@ -12096,7 +12430,13 @@
       "Vector memory",
       "Evaluation of agents",
       "Cost and latency control",
-      "Sandboxed execution"
+      "Sandboxed execution",
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Qdrant",
+      "Docker",
+      "Sentence-Transformers"
     ],
     "summary": "Build an orchestrator where a planner LLM breaks a goal into a dependency graph of steps that researcher, coder and critic agents execute, with typed outputs, vector memory in Qdrant and bounded retries. You evaluate how often it actually completes tasks and what it costs.",
     "whoItsFor": "Students aiming for GenAI or LLM engineering roles who want to go beyond single-prompt apps.",
@@ -12210,7 +12550,9 @@
       "Qdrant",
       "FastAPI with Server-Sent Events",
       "Docker (for running generated code in an isolated container)",
-      "An LLM API or a local model via Ollama"
+      "An LLM API or a local model via Ollama",
+      "FastAPI",
+      "Sentence-Transformers"
     ],
     "portfolioBulletFormula": "Built a multi-agent orchestrator with Semantic Kernel, typed DAG plans and Qdrant memory; completed [X]% of [N] benchmark tasks vs [Y]% for a single-agent baseline at [Z] average cost per task.",
     "milestones": [
@@ -12281,7 +12623,9 @@
       "Idempotency",
       "Infrastructure as code",
       "AWS IAM",
-      "Local cloud testing"
+      "Local cloud testing",
+      "Python",
+      "LocalStack"
     ],
     "summary": "Build an event-driven order backend from AWS Lambda functions, API Gateway, SQS with a dead-letter queue and DynamoDB, developed and tested locally on LocalStack and defined as infrastructure as code. You learn idempotency, retries and failure isolation in serverless systems.",
     "whoItsFor": "Students interested in cloud, backend or DevOps roles who want hands-on AWS serverless experience without a large bill.",
@@ -12467,7 +12811,12 @@
       "Authorization policies",
       "Traffic management",
       "Observability",
-      "Kubernetes operations"
+      "Kubernetes operations",
+      "Kubernetes",
+      "Istio",
+      "Envoy",
+      "Docker",
+      "Prometheus"
     ],
     "summary": "Deploy a small microservice application on a local Kubernetes cluster with Istio, enforce mutual TLS and identity-based authorization between services, run a canary release with traffic splitting and observe it with Prometheus, Grafana and Kiali. You learn how a service mesh secures and controls service-to-service traffic.",
     "whoItsFor": "Students targeting DevOps, platform or cloud security roles who know basic Kubernetes.",
@@ -12581,7 +12930,9 @@
       "Prometheus and Grafana",
       "Kiali",
       "A sample app (e.g. 3-4 small services you write, or Istio's Bookinfo)",
-      "k6 or fortio for load"
+      "k6 or fortio for load",
+      "Docker",
+      "Prometheus"
     ],
     "portfolioBulletFormula": "Deployed an Istio service mesh with STRICT mTLS and deny-by-default authorization; blocked [N]/[N] unauthorised calls in tests, ran a canary at [X]% traffic and measured [Y] ms sidecar overhead per hop.",
     "milestones": [
@@ -12653,7 +13004,10 @@
       "Watermarks and late data",
       "Exactly-once sinks",
       "Data quality checks",
-      "Spark tuning"
+      "Spark tuning",
+      "Python",
+      "Kafka",
+      "MinIO"
     ],
     "summary": "Build a streaming pipeline that reads events from Kafka with Spark Structured Streaming and writes Bronze, Silver and Gold Delta Lake tables on MinIO object storage, with deduplication, watermarks and windowed aggregations. You learn how modern lakehouses process data continuously and recover from failures.",
     "whoItsFor": "Students targeting data engineering roles who know SQL and some Python.",
@@ -12837,7 +13191,10 @@
       "Constraint modelling",
       "Heuristics and metaheuristics",
       "Geospatial data",
-      "API design"
+      "API design",
+      "Python",
+      "FastAPI",
+      "React"
     ],
     "summary": "Build a service that plans delivery routes for a small fleet with vehicle capacities, customer time windows and driver shifts, using Google OR-Tools with real road distances from OpenStreetMap, and shows routes on a map. You compare the solver against simple heuristics.",
     "whoItsFor": "Students interested in algorithms, operations research or logistics-tech roles.",
@@ -12949,7 +13306,8 @@
       "OSRM (self-hosted in Docker with an India OSM extract) for travel-time matrices",
       "FastAPI",
       "React with Leaflet",
-      "SQLite or Redis for caching matrices"
+      "SQLite or Redis for caching matrices",
+      "React"
     ],
     "portfolioBulletFormula": "Built a vehicle routing optimizer with OR-Tools and OSRM road matrices; cut total distance by [X]% vs greedy for [N]-stop instances with zero constraint violations in [T] s solve time.",
     "milestones": [
@@ -13020,7 +13378,10 @@
       "Remote state and locking",
       "Policy as code",
       "CI/CD",
-      "AWS networking"
+      "AWS networking",
+      "Terraform",
+      "LocalStack",
+      "Docker"
     ],
     "summary": "Write reusable Terraform modules for a multi-tier AWS setup (VPC, subnets, compute, database, monitoring), check them in CI with formatting, TFLint, Checkov and terraform test, and apply them to LocalStack for fast local feedback. You learn how teams manage infrastructure safely as code.",
     "whoItsFor": "Students aiming for DevOps, cloud or platform roles.",
@@ -13205,7 +13566,12 @@
       "Backtesting",
       "Ensembling",
       "Prediction intervals",
-      "Model serving"
+      "Model serving",
+      "Python",
+      "XGBoost",
+      "FastAPI",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build a forecasting service that combines Prophet for trend and seasonality with an XGBoost model on residuals and external features, evaluates everything with rolling-origin backtests against simple baselines and serves forecasts with prediction intervals through FastAPI. You learn to evaluate forecasts honestly.",
     "whoItsFor": "Students interested in data science or ML engineering roles in retail, operations or finance.",
@@ -13391,7 +13757,12 @@
       "Cryptographic key handling",
       "Scheduling and retries",
       "Zero-downtime reloads",
-      "Observability"
+      "Observability",
+      "Go",
+      "PostgreSQL",
+      "Prometheus",
+      "Nginx",
+      "Docker"
     ],
     "summary": "Build a Go daemon that obtains and renews TLS certificates through the ACME protocol (RFC 8555) using HTTP-01 and DNS-01 challenges, stores keys encrypted, and reloads Nginx without dropping connections. You test against Pebble locally and Let's Encrypt staging.",
     "whoItsFor": "Students interested in security, SRE or platform roles who want to understand how HTTPS certificates are issued and rotated.",
@@ -13506,7 +13877,9 @@
       "PostgreSQL 16",
       "Nginx",
       "Prometheus client_golang",
-      "Docker Compose"
+      "Docker Compose",
+      "Prometheus",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an ACME client and renewal daemon in Go supporting HTTP-01 and DNS-01; automated issuance for [N] domains and reloaded Nginx [K] times under load with zero failed requests.",
     "milestones": [
@@ -13578,7 +13951,14 @@
       "Transaction isolation",
       "Resilient routing",
       "Event-driven settlement",
-      "Reconciliation"
+      "Reconciliation",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Kafka",
+      "Redis",
+      "Docker",
+      "Prometheus"
     ],
     "summary": "Build a simulated payment switch inspired by UPI: resolve virtual payment addresses, route payments to mock banks based on their health, prevent double debits with idempotency keys, record every movement in a double-entry ledger and run end-of-day net settlement. It teaches the consistency problems at the heart of payments engineering.",
     "whoItsFor": "Students targeting backend roles at fintech companies or banks who know Java.",
@@ -13704,7 +14084,9 @@
       "Flyway",
       "Testcontainers and JUnit 5",
       "Micrometer with Prometheus",
-      "Docker Compose"
+      "Docker Compose",
+      "Docker",
+      "Prometheus"
     ],
     "portfolioBulletFormula": "Built a UPI-style payment switch simulator in Spring Boot with idempotency and a double-entry ledger; processed [X] payments/s with zero double debits across [N] concurrent-retry tests and reconciled settlement across [K] mock banks.",
     "milestones": [
@@ -13776,7 +14158,11 @@
       "Performance optimisation in Python",
       "Benchmarking",
       "Persistence formats",
-      "API design"
+      "API design",
+      "Python",
+      "NumPy",
+      "FastAPI",
+      "Docker"
     ],
     "summary": "Implement the HNSW approximate nearest-neighbour algorithm yourself in Python and NumPy, with insertion, search, deletion markers and persistence, and serve it through a small REST API. You measure the recall-latency trade-off against brute force and an established library.",
     "whoItsFor": "Students interested in algorithms, ML infrastructure or GenAI backend roles.",
@@ -13889,7 +14275,8 @@
       "FastAPI",
       "hnswlib or FAISS (only as a reference for comparison)",
       "pytest",
-      "A public embedding dataset (e.g. SIFT1M subset or GloVe vectors)"
+      "A public embedding dataset (e.g. SIFT1M subset or GloVe vectors)",
+      "Docker"
     ],
     "portfolioBulletFormula": "Implemented HNSW from scratch in Python/NumPy; reached [X] recall@10 on [N] vectors at [Y] ms p95 per query, within [Z]x of hnswlib latency.",
     "milestones": [
@@ -13961,7 +14348,10 @@
       "Event sourcing",
       "Retries and idempotency",
       "Concurrency control",
-      "Failure testing"
+      "Failure testing",
+      "Java",
+      "Spring Boot",
+      "Maven"
     ],
     "summary": "Build a workflow engine in Java and Spring Boot that runs multi-step business processes durably: every step's result is persisted, failed steps are retried with backoff, crashed workers resume where they left off, and failed workflows run compensation steps in reverse order (sagas). It shows the ideas behind tools like Temporal and Camunda.",
     "whoItsFor": "Students targeting backend roles in Java who want a distributed-systems project.",
@@ -14076,7 +14466,9 @@
       "Resilience4j",
       "Testcontainers and JUnit 5",
       "Micrometer with Prometheus",
-      "Docker Compose"
+      "Docker Compose",
+      "Maven",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a durable workflow engine in Spring Boot with sagas and PostgreSQL task leasing; ran [X] steps/s, resumed after worker crashes within [Y] s and compensated [N]/[N] failed workflows in correct order.",
     "milestones": [
@@ -14148,7 +14540,11 @@
       "Rate limiting",
       "Threat modelling",
       "Security testing",
-      "API gateway design"
+      "API gateway design",
+      "Node.js",
+      "Express",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build an API gateway in Node.js and TypeScript that validates RS256 JWTs against a rotating JWKS, revokes tokens instantly through Redis, binds tokens to a client key or device, applies per-client rate limits and forwards identity to backend services. You test it against common API attacks.",
     "whoItsFor": "Students interested in security engineering or backend roles who want to understand API authentication in depth.",
@@ -14263,7 +14659,9 @@
       "Redis 7",
       "Prometheus (prom-client)",
       "Vitest or Jest",
-      "Docker Compose"
+      "Docker Compose",
+      "Express",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an API security gateway in TypeScript with JWKS key rotation, Redis revocation and DPoP token binding; rejected [N]/[N] attack test cases with [X] ms added p95 latency.",
     "milestones": [
@@ -14334,7 +14732,8 @@
       "S3 storage and access control",
       "EC2 basics",
       "Cost management",
-      "Shared responsibility model"
+      "Shared responsibility model",
+      "LocalStack"
     ],
     "summary": "Prepare for the AWS Certified Cloud Practitioner exam by building a small, documented AWS setup with the AWS CLI: least-privilege IAM, a VPC with public and private subnets, an S3 static site, an EC2 instance and budget alerts. You finish with both exam knowledge and a repository that shows you can use AWS.",
     "whoItsFor": "Beginners and early-year students starting with cloud who want a certification-aligned first project.",
@@ -14521,7 +14920,9 @@
       "Encryption with KMS",
       "Storage lifecycle and cost optimisation",
       "Infrastructure as code",
-      "Failure testing"
+      "Failure testing",
+      "LocalStack",
+      "Terraform"
     ],
     "summary": "Prepare for SAA-C03 by building a multi-AZ web application on AWS with Terraform: an Application Load Balancer, an Auto Scaling group across two AZs, SQS-based background processing, KMS-encrypted S3 storage with lifecycle rules and monitoring. You test failover and document the design decisions the exam asks about.",
     "whoItsFor": "Students with basic AWS knowledge preparing for the Solutions Architect Associate exam or cloud roles.",
@@ -14709,7 +15110,11 @@
       "Deployment strategies",
       "Configuration and secrets",
       "Network policies",
-      "Helm packaging"
+      "Helm packaging",
+      "Kubernetes",
+      "Docker",
+      "Helm",
+      "Minikube"
     ],
     "summary": "Prepare for the Certified Kubernetes Application Developer exam by deploying a small multi-service app on a local cluster using the patterns the exam covers (multi-container pods, probes, rolling updates, ConfigMaps and Secrets, NetworkPolicies, Helm) and practising timed kubectl drills. You leave with a reusable lab repository and faster command-line skills.",
     "whoItsFor": "Students preparing for CKAD or for roles that deploy applications to Kubernetes.",
@@ -14828,7 +15233,8 @@
       "Helm 3",
       "NGINX Ingress Controller",
       "Docker",
-      "k6 or hey for load"
+      "k6 or hey for load",
+      "Minikube"
     ],
     "portfolioBulletFormula": "Built a Kubernetes lab app covering CKAD patterns (sidecars, probes, NetworkPolicies, Helm); achieved zero failed requests during rolling updates under [X] req/s and cut average drill time from [A] to [B] minutes.",
     "milestones": [
@@ -14901,7 +15307,10 @@
       "Incident response basics",
       "Linux hardening",
       "PKI and certificates",
-      "Security documentation"
+      "Security documentation",
+      "Linux",
+      "Docker",
+      "Python"
     ],
     "summary": "Prepare for Security+ by running a small, isolated Docker lab: scan containers for known vulnerabilities and prioritise them by CVSS, detect simulated attacks with Suricata, automate a response, harden a Linux host and verify certificate chains with OpenSSL. Each exercise is mapped to an exam domain.",
     "whoItsFor": "Students preparing for Security+ or entry-level SOC and security analyst roles.",
@@ -15020,7 +15429,8 @@
       "Scapy, curl and nmap for generating test traffic inside the lab",
       "Python 3.12",
       "OpenSSL",
-      "Linux (Ubuntu or Debian container/VM)"
+      "Linux (Ubuntu or Debian container/VM)",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an isolated security lab for SY0-701 covering vulnerability scanning, Suricata detection and Linux hardening; detected [N]/[N] simulated attacks, cut critical/high CVEs by [X]% and raised the Lynis index from [A] to [B].",
     "milestones": [
@@ -15093,7 +15503,9 @@
       "Serverless containers on Cloud Run",
       "IAM service accounts and least-privilege role design",
       "Cloud Storage lifecycle rules",
-      "Cloud Monitoring uptime checks and alert policies"
+      "Cloud Monitoring uptime checks and alert policies",
+      "Terraform",
+      "Docker"
     ],
     "summary": "You provision a small Google Cloud environment with Terraform and the gcloud CLI, deploy one service to GKE and another to Cloud Run, and wire up IAM, storage lifecycle rules and uptime alerts. It turns Associate Cloud Engineer (ACE) exam topics into a reproducible repository you can tear down and rebuild.",
     "whoItsFor": "Students preparing for the Google Cloud Associate Cloud Engineer exam, or aiming for cloud, DevOps or platform roles.",
@@ -15203,7 +15615,8 @@
       "Terraform 1.x with the google provider",
       "kubectl",
       "Docker",
-      "A small HTTP service in Python or Go"
+      "A small HTTP service in Python or Go",
+      "Terraform"
     ],
     "portfolioBulletFormula": "Provisioned a Google Cloud environment with Terraform (GKE, Cloud Run, Cloud Storage, IAM, Cloud Monitoring); autoscaled the API from [N] to [M] nodes in [T] minutes under load and enforced least-privilege access verified by [K] denied requests.",
     "milestones": [
@@ -15274,7 +15687,9 @@
       "Thread pools and concurrency",
       "Timeouts and defensive input handling",
       "Load testing and benchmarking",
-      "Writing protocol-level tests"
+      "Writing protocol-level tests",
+      "Python",
+      "Linux"
     ],
     "summary": "You build an HTTP/1.1 server on top of Python's socket module, with your own request parser, router, keep-alive handling and a thread pool. It shows you what frameworks like FastAPI or Express hide, which helps when debugging timeouts, connection limits and malformed requests in real services.",
     "whoItsFor": "Students targeting backend or systems roles who want to understand networking below the framework level.",
@@ -15451,7 +15866,8 @@
       "Checksums for corruption detection",
       "Crash recovery",
       "Snapshots and log compaction",
-      "Concurrency with read/write locks"
+      "Concurrency with read/write locks",
+      "Go"
     ],
     "summary": "You build a key-value store that keeps data in memory but writes every change to an append-only write-ahead log (WAL) first, so it can rebuild its state after a crash. It is a small version of the durability technique used by real databases.",
     "whoItsFor": "Students interested in backend, storage or systems roles who want to understand how databases survive crashes.",
@@ -15627,7 +16043,10 @@
       "Middleware design",
       "Interface-driven storage adapters",
       "Unit and property-style testing",
-      "HTTP API conventions"
+      "HTTP API conventions",
+      "TypeScript",
+      "Node.js",
+      "Express"
     ],
     "summary": "You implement token bucket and leaky bucket rate limiters as Express middleware, with a pluggable storage interface and standard 429 responses. It teaches how APIs protect themselves from bursts and abuse, and how to test time-dependent code.",
     "whoItsFor": "Students targeting backend or full-stack roles who want a solid, well-tested algorithms project.",
@@ -15804,7 +16223,8 @@
       "Bit manipulation",
       "Experimental validation of theory",
       "Serialisation of binary data",
-      "Benchmarking memory use"
+      "Benchmarking memory use",
+      "Python"
     ],
     "summary": "You implement a Bloom filter for membership tests and a HyperLogLog counter for counting distinct items, then show experimentally that their error rates match the theory. These structures use far less memory than storing every key, at the cost of a known, tunable error.",
     "whoItsFor": "Students who like algorithms and maths and are aiming for backend, data or systems roles.",
@@ -15906,7 +16326,8 @@
       "mmh3 (MurmurHash3 bindings)",
       "bytearray for the bit array",
       "pytest",
-      "matplotlib for error-rate plots"
+      "matplotlib for error-rate plots",
+      "NumPy"
     ],
     "portfolioBulletFormula": "Implemented a Bloom filter and HyperLogLog in Python; measured [FPR]% false positives against a 1% target over [N] queries and [HLL_ERR]% cardinality error at [CARDINALITY] items, using [MEMORY] instead of [SET_MEMORY] for a Python set.",
     "milestones": [
@@ -15977,7 +16398,8 @@
       "AST design with discriminated unions",
       "Expression evaluation",
       "Query execution pipelines",
-      "Error reporting with positions"
+      "Error reporting with positions",
+      "TypeScript"
     ],
     "summary": "You build a small SQL engine that tokenises and parses SELECT queries with WHERE, ORDER BY and LIMIT, then runs them over in-memory tables loaded from CSV or JSON. It shows how databases turn query text into a tree and then into results.",
     "whoItsFor": "Students interested in compilers, databases or backend roles who want a project that goes beyond CRUD apps.",
@@ -16153,7 +16575,8 @@
       "zlib decompression",
       "Tree and graph traversal",
       "Packfile and delta decoding",
-      "Golden-file testing"
+      "Golden-file testing",
+      "Go"
     ],
     "summary": "You build a command-line tool that reads a repository's .git directory directly, without calling git, to print objects, walk trees and show commit history. It teaches how Git stores content by hash and why its history forms a Merkle DAG.",
     "whoItsFor": "Students aiming for backend, developer-tools or systems roles who want to understand a tool they use daily.",
@@ -16329,7 +16752,8 @@
       "Binary file format parsing",
       "Streaming I/O with bounded memory",
       "Secure path handling",
-      "Differential testing"
+      "Differential testing",
+      "Python"
     ],
     "summary": "You write a streaming reader for .tar.gz archives: a gzip and DEFLATE (Huffman) decoder of your own, plus a tar header parser that lists and safely extracts files without loading the whole archive into memory. It teaches binary formats, compression and secure file handling.",
     "whoItsFor": "Students who enjoy low-level problems and are aiming for systems, security or backend roles.",
@@ -16506,7 +16930,9 @@
       "Pipelining",
       "Concurrency control with mutexes and sharding",
       "Key expiry strategies",
-      "Interoperability testing"
+      "Interoperability testing",
+      "Go",
+      "Redis"
     ],
     "summary": "You build a TCP server in Go that speaks the Redis protocol (RESP2) well enough for the real redis-cli and Redis client libraries to use it. It covers wire protocols, buffered parsing, pipelining and safe concurrent access to shared data.",
     "whoItsFor": "Students targeting backend or infrastructure roles who want to understand how network services like Redis work.",
@@ -16682,7 +17108,9 @@
       "Async concurrency control",
       "Cancellation and timeouts",
       "Retry policies",
-      "Deterministic testing of async code"
+      "Deterministic testing of async code",
+      "TypeScript",
+      "Node.js"
     ],
     "summary": "You build a small workflow engine that takes tasks with dependencies, checks that they form a directed acyclic graph (DAG), and runs them in dependency order with a concurrency limit. It is a miniature version of what Airflow, Turborepo or GitHub Actions do.",
     "whoItsFor": "Students who want a practical graph-algorithms project useful for backend, DevOps or data-engineering roles.",
@@ -16858,7 +17286,8 @@
       "Concurrency and lock contention",
       "Sharding",
       "Benchmarking with realistic workloads",
-      "Generic Go APIs"
+      "Generic Go APIs",
+      "Go"
     ],
     "summary": "You implement LRU and LFU caches in Go with O(1) get, put and eviction, make them safe for concurrent use, and measure hit rates and throughput under realistic access patterns. It is the classic interview data structure taken to a tested, benchmarked library.",
     "whoItsFor": "Students preparing for backend or systems interviews who want to go beyond the LeetCode version of LRU cache.",
@@ -17033,7 +17462,8 @@
       "HTML rendering and escaping",
       "Static site generation",
       "Spec-based testing",
-      "File system tooling"
+      "File system tooling",
+      "TypeScript"
     ],
     "summary": "You write a Markdown parser that builds an abstract syntax tree (AST), render it to HTML, and use it to power a static site generator with front matter, templates and a table of contents. It teaches parsing, tree transforms and safe HTML output.",
     "whoItsFor": "Students interested in compilers, developer tools or frontend tooling who want a parser project with visible output.",
@@ -17210,7 +17640,8 @@
       "JSON Pointer error paths",
       "Schema references ($ref)",
       "Combinators (allOf/anyOf/oneOf/not)",
-      "Test-suite-driven development"
+      "Test-suite-driven development",
+      "TypeScript"
     ],
     "summary": "You build a validator for a substantial subset of JSON Schema draft-07 that walks schema and data recursively and reports every violation with a JSON Pointer path. It teaches recursive algorithms, specifications and good error design.",
     "whoItsFor": "Students targeting backend or full-stack roles who validate API input and want to understand how validators like Ajv work.",
@@ -17380,7 +17811,8 @@
       "Combining static analysis with LLMs",
       "Sandboxed code execution",
       "Evaluation with a labelled dataset",
-      "Git automation"
+      "Git automation",
+      "Python"
     ],
     "summary": "You build a pipeline of LLM agents that reads a pull-request diff, looks for security and performance issues, writes a failing test for a suspected bug, and proposes a patch that is only reported if the test then passes. The focus is on grounding LLM output in runnable checks rather than trusting it.",
     "whoItsFor": "Students aiming for GenAI engineering or developer-tools roles who want an agent project with measurable results.",
@@ -17565,7 +17997,9 @@
       "Rank fusion (RRF)",
       "Cross-encoder re-ranking",
       "Retrieval evaluation (Recall@k, MRR, nDCG)",
-      "Grounded answer generation with citations"
+      "Grounded answer generation with citations",
+      "Python",
+      "FastAPI"
     ],
     "summary": "You build a question-answering service over a document collection that combines keyword search (BM25) and vector search, merges them with Reciprocal Rank Fusion, re-ranks the top candidates with a cross-encoder, and answers with citations. You measure each stage's effect on retrieval quality with a labelled evaluation set.",
     "whoItsFor": "Students targeting GenAI or search engineering roles who want a RAG project with real retrieval metrics.",
@@ -17748,7 +18182,9 @@
       "PII detection and redaction",
       "Reverse-proxy design",
       "Detector evaluation with labelled data",
-      "Latency budgeting"
+      "Latency budgeting",
+      "Python",
+      "FastAPI"
     ],
     "summary": "You build a proxy that sits in front of an LLM API and applies layered checks: pattern and classifier-based prompt-injection detection, PII redaction before the prompt leaves your system, and output checks for leaked secrets or system-prompt text. You measure detection and false-positive rates on public and self-made test sets.",
     "whoItsFor": "Students interested in AI security or GenAI platform roles.",
@@ -17931,7 +18367,9 @@
       "Query rewriting",
       "Hallucination/faithfulness checks",
       "RAG evaluation with Ragas",
-      "Latency and cost accounting"
+      "Latency and cost accounting",
+      "Python",
+      "LangChain"
     ],
     "summary": "You build a RAG pipeline as a graph of steps that grades retrieved passages, rewrites the query when retrieval is poor, checks whether the draft answer is supported by the sources, and falls back to 'not enough information' when it is not. You measure whether these extra steps actually improve faithfulness and how much latency and cost they add.",
     "whoItsFor": "Students targeting GenAI engineering roles who already know basic RAG and want to work on reliability and evaluation.",
@@ -18042,7 +18480,8 @@
       "Chroma or Qdrant",
       "sentence-transformers embeddings",
       "Ragas (faithfulness, answer relevancy, context precision)",
-      "pytest"
+      "pytest",
+      "LangChain"
     ],
     "portfolioBulletFormula": "Built a self-correcting RAG pipeline in LangGraph with relevance grading, query rewriting and groundedness checks; improved faithfulness from [BASE] to [NEW] and correct-refusal rate from [R1]% to [R2]% on [N] questions at [MULT]x the LLM calls of basic RAG.",
     "milestones": [
@@ -18113,7 +18552,11 @@
       "API keys, rate limiting and token quotas",
       "Observability with Prometheus",
       "Load testing and capacity planning",
-      "GPU memory reasoning"
+      "GPU memory reasoning",
+      "Python",
+      "CUDA",
+      "FastAPI",
+      "Docker"
     ],
     "summary": "You deploy an open-weight model with vLLM and build a gateway in front of it that adds API keys, per-key rate and token limits, streaming, and Prometheus/Grafana dashboards. You then load-test it to see how vLLM's continuous batching and PagedAttention affect throughput and latency as concurrency grows.",
     "whoItsFor": "Students aiming for ML platform, MLOps or GenAI infrastructure roles who can get access to a GPU.",
@@ -18225,7 +18668,10 @@
       "Redis for rate-limit counters",
       "Prometheus and Grafana",
       "Locust or k6 for load testing",
-      "Docker"
+      "Docker",
+      "FastAPI",
+      "Prometheus",
+      "Locust"
     ],
     "portfolioBulletFormula": "Deployed [MODEL] on vLLM behind a FastAPI gateway with API keys, token quotas and Prometheus/Grafana monitoring; load-tested to [CONCURRENCY] concurrent streams on a [GPU], reaching [TOKENS_PER_SEC] output tokens/s at [TTFT] ms p95 time-to-first-token.",
     "milestones": [
@@ -18296,7 +18742,10 @@
       "Cache design: keys, TTLs, invalidation",
       "Threshold tuning with precision/recall",
       "Cost and latency measurement",
-      "Multi-tenant data isolation"
+      "Multi-tenant data isolation",
+      "Python",
+      "Redis",
+      "FastAPI"
     ],
     "summary": "You build a caching proxy for LLM calls that returns a stored answer when a new prompt is semantically similar to an earlier one, using embeddings and Redis vector search. The core of the project is measuring the trade-off: how many calls you save versus how often the cache returns an answer to a question that was actually different.",
     "whoItsFor": "Students targeting GenAI engineering or backend roles who are interested in cost and latency optimisation.",
@@ -18403,7 +18852,8 @@
       "Redis Stack or Redis 8 (includes vector search)",
       "sentence-transformers (e.g. all-MiniLM-L6-v2, 384 dimensions)",
       "pytest",
-      "Docker"
+      "Docker",
+      "Redis"
     ],
     "portfolioBulletFormula": "Built a semantic cache proxy for LLM APIs using [EMBED_MODEL] and Redis vector search; served [HIT_RATE]% of [N] replayed queries from cache at [LATENCY] ms p95 with a measured [FALSE_HIT]% false-hit rate, saving an estimated [TOKENS] tokens.",
     "milestones": [
@@ -18474,7 +18924,9 @@
       "MinHash and locality-sensitive hashing",
       "Benchmark decontamination",
       "Reproducible data pipelines",
-      "Reporting and data documentation"
+      "Reporting and data documentation",
+      "Python",
+      "Hugging Face"
     ],
     "summary": "You build a command-line pipeline that cleans instruction-tuning data before a LoRA fine-tune: schema validation, quality filtering, MinHash-based near-duplicate removal and n-gram decontamination against evaluation benchmarks. Every filter is reported and tested, so you know what was removed and why.",
     "whoItsFor": "Students interested in LLM fine-tuning, data engineering for ML or GenAI roles.",
@@ -18657,7 +19109,8 @@
       "Statistical comparison of runs",
       "Judge calibration against human labels",
       "Async batching with rate limits",
-      "CI quality gates"
+      "CI quality gates",
+      "Python"
     ],
     "summary": "You build a command-line harness that runs a prompt or RAG system over a test suite, scores outputs with G-Eval-style LLM judges and deterministic checks, compares runs statistically and fails CI when quality regresses. You also measure how well the judge agrees with human grades.",
     "whoItsFor": "Students aiming for GenAI engineering or ML platform roles who want to show they can evaluate LLM systems, not just build them.",
@@ -18769,7 +19222,8 @@
       "SciPy (Wilcoxon signed-rank, Spearman correlation)",
       "Rich for terminal reports",
       "pytest",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Pydantic"
     ],
     "portfolioBulletFormula": "Built an LLM evaluation harness with G-Eval judges, deterministic checks and paired statistical comparison; judges reached Spearman [RHO] with [N_HUMAN] human grades, and the CI gate caught [N_REG] seeded regressions across [N_CASES] test cases.",
     "milestones": [
@@ -18840,7 +19294,9 @@
       "Linux resource limits",
       "Security testing of your own system",
       "Async job execution",
-      "Structured tool interfaces"
+      "Structured tool interfaces",
+      "Python",
+      "Docker"
     ],
     "summary": "You build an agent that reasons step by step and runs Python code to answer data questions, with every code execution happening in a locked-down, short-lived Docker container. You write a test suite of escape and abuse attempts and report exactly which ones your sandbox stops.",
     "whoItsFor": "Students interested in AI agents, platform security or infrastructure roles.",
@@ -18948,7 +19404,8 @@
       "Docker Engine with the Docker SDK for Python",
       "Pydantic v2",
       "pytest",
-      "Optional: gVisor (runsc) runtime"
+      "Optional: gVisor (runsc) runtime",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a ReAct data-analysis agent whose Python tool runs in hardened single-use Docker containers (no network, read-only root, memory/pids/time limits); blocked all [N] escape tests in the suite at [LATENCY] ms pooled execution latency.",
     "milestones": [
@@ -19019,7 +19476,10 @@
       "Deterministic validation rules",
       "Field-level accuracy evaluation",
       "Human-in-the-loop review design",
-      "Handling money with Decimal"
+      "Handling money with Decimal",
+      "Python",
+      "FastAPI",
+      "Pydantic"
     ],
     "summary": "You build a service that turns PDF or image invoices into validated JSON using a vision-capable LLM constrained by a Pydantic schema, then checks the result with deterministic rules: line totals, tax arithmetic and GSTIN format. Anything that fails a check goes to a review queue instead of being trusted.",
     "whoItsFor": "Students aiming for GenAI engineering or backend roles in fintech, accounting or enterprise automation.",
@@ -19203,7 +19663,9 @@
       "Request fingerprinting",
       "Concurrency and race testing",
       "HTTP API semantics",
-      "Failure-mode analysis"
+      "Failure-mode analysis",
+      "Go",
+      "Redis"
     ],
     "summary": "You build HTTP middleware that makes POST endpoints safe to retry: requests with the same Idempotency-Key run once and later retries get the stored response. It handles concurrent duplicates, mismatched payloads and expiring locks, and is load-tested with deliberate retry storms.",
     "whoItsFor": "Students targeting backend or fintech roles where duplicate charges or orders are a real risk.",
@@ -19311,7 +19773,9 @@
       "Redis 7+ with go-redis",
       "crypto/sha256",
       "Docker Compose",
-      "k6 or vegeta for load tests"
+      "k6 or vegeta for load tests",
+      "Redis",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built Go idempotency-key middleware backed by Redis with request fingerprinting and lease extension; prevented duplicates across [N] concurrent retries in tests and added [OVERHEAD] ms p99 at [RPS] req/s.",
     "milestones": [
@@ -19382,7 +19846,11 @@
       "At-least-once delivery and idempotent consumers",
       "Kafka producer configuration",
       "Crash and failure testing",
-      "Operational monitoring of replication lag"
+      "Operational monitoring of replication lag",
+      "PostgreSQL",
+      "Kafka",
+      "Go",
+      "Docker"
     ],
     "summary": "You implement the transactional outbox pattern: services write business data and an outbox event in one PostgreSQL transaction, and a Go relay reads committed events from the write-ahead log via logical replication and publishes them to Kafka. You test crash scenarios to show that no committed event is lost and that duplicates are handled.",
     "whoItsFor": "Students aiming for backend or distributed-systems roles who want to work with real infrastructure (Postgres internals, Kafka).",
@@ -19494,7 +19962,9 @@
       "jackc/pglogrepl and pgx",
       "Apache Kafka (KRaft mode) with franz-go or confluent-kafka-go",
       "Testcontainers for Go",
-      "Docker Compose"
+      "Docker Compose",
+      "Apache Kafka",
+      "Testcontainers"
     ],
     "portfolioBulletFormula": "Implemented a transactional outbox with PostgreSQL logical replication and a Go CDC relay to Kafka; delivered [N] events with zero loss across [K] injected crashes at [LATENCY] ms p95 commit-to-Kafka latency.",
     "milestones": [
@@ -19565,7 +20035,9 @@
       "Dead-letter queues",
       "HMAC request signing",
       "SSRF protection",
-      "Load and failure testing"
+      "Load and failure testing",
+      "Node.js",
+      "TypeScript"
     ],
     "summary": "You build the outbound side of webhooks: a service that signs events, delivers them to customer URLs, retries failures with exponential backoff and jitter, and moves events that keep failing to a dead-letter queue. It also protects your network from customer-supplied URLs that point at internal addresses.",
     "whoItsFor": "Students targeting backend or platform roles who want a realistic messaging and reliability project.",
@@ -19677,7 +20149,8 @@
       "Redis 7+ (Streams and sorted sets) with ioredis",
       "undici/fetch for outbound HTTP",
       "Vitest",
-      "Docker Compose"
+      "Docker Compose",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a webhook delivery service in TypeScript on Redis Streams with HMAC signing, exponential backoff with jitter, a dead-letter queue and SSRF protection; delivered [N] events at [RATE]/s with zero loss across [K] worker crashes.",
     "milestones": [
@@ -19748,7 +20221,10 @@
       "Cache-database consistency",
       "Load testing hot keys",
       "Idempotent order confirmation",
-      "Failure and recovery analysis"
+      "Failure and recovery analysis",
+      "Redis",
+      "PostgreSQL",
+      "Go"
     ],
     "summary": "You build the reservation path for a flash sale: thousands of buyers compete for a few hundred items, and the service must never sell more than it has. Stock is reserved atomically in Redis with Lua scripts, reservations expire if unpaid, and confirmed orders are written to PostgreSQL.",
     "whoItsFor": "Students aiming for backend roles at e-commerce, ticketing or food-delivery companies where traffic spikes are common.",
@@ -19858,7 +20334,11 @@
       "Redis 7+ with Lua scripting (EVALSHA)",
       "PostgreSQL 16+ with pgx",
       "k6 for load testing",
-      "Docker Compose"
+      "Docker Compose",
+      "Redis",
+      "PostgreSQL",
+      "K6",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a flash-sale reservation service in Go using atomic Redis Lua scripts, expiring reservations and PostgreSQL order records; handled [RPS] req/s at [P99] ms p99 with zero oversells across [N] concurrent attempts on [STOCK] items.",
     "milestones": [
@@ -19929,7 +20409,10 @@
       "Cache-aside pattern",
       "Read-heavy system design",
       "Abuse prevention (rate limits, URL validation)",
-      "Load testing"
+      "Load testing",
+      "Go",
+      "PostgreSQL",
+      "Redis"
     ],
     "summary": "You build a URL shortener whose nodes generate unique, time-sortable 64-bit IDs without coordinating, encode them as Base62 slugs, and serve redirects from a Redis cache in front of PostgreSQL. Two 'regions' are simulated with Docker Compose to show IDs stay unique across them.",
     "whoItsFor": "Students preparing for backend system-design interviews who want to build the classic design for real.",
@@ -20040,7 +20523,9 @@
       "PostgreSQL 16+ with pgx",
       "Redis 7+",
       "Docker Compose",
-      "k6 for load tests"
+      "k6 for load tests",
+      "PostgreSQL",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go URL shortener with Snowflake-style IDs, Base62 slugs and Redis cache-aside over PostgreSQL; generated [IDS] IDs/s per node with zero collisions across [N] links in two simulated regions and served redirects at [P99] ms p99.",
     "milestones": [
@@ -20111,7 +20596,10 @@
       "Back-pressure and slow-consumer handling",
       "Cross-node messaging",
       "Load testing many connections",
-      "Memory profiling with pprof"
+      "Memory profiling with pprof",
+      "Go",
+      "WebSockets",
+      "Linux"
     ],
     "summary": "You build a horizontally scalable broadcast service that pushes messages to tens of thousands of connected clients over WebSockets or Server-Sent Events, with several server nodes kept in sync through Redis. You measure connections per node, memory per connection and fan-out latency, and handle slow clients and reconnects.",
     "whoItsFor": "Students targeting backend or infrastructure roles who want hands-on experience with long-lived connections at scale.",
@@ -20224,7 +20712,10 @@
       "Redis 7+ (Pub/Sub, optionally Streams for replay)",
       "Docker Compose",
       "k6 or a custom Go load client",
-      "Prometheus"
+      "Prometheus",
+      "Gorilla WebSocket",
+      "Docker",
+      "Locust"
     ],
     "portfolioBulletFormula": "Built a multi-node WebSocket/SSE broadcaster in Go with Redis Pub/Sub, bounded per-client queues and replay on reconnect; held [CONNS] connections per node at [MEM] KB each and fanned out to [SUBS] clients at [P99] ms p99.",
     "milestones": [
@@ -20295,7 +20786,10 @@
       "Persistent state machines",
       "Idempotent service APIs",
       "Failure injection testing",
-      "Workflow observability"
+      "Workflow observability",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "You build an orchestrator that runs a multi-step order workflow across separate services (inventory, payment, shipping), and when a step fails it runs compensating actions to undo earlier steps. Saga state is persisted in PostgreSQL so the orchestrator can crash and resume without losing or repeating work.",
     "whoItsFor": "Students aiming for backend or distributed-systems roles at companies with microservice architectures.",
@@ -20407,7 +20901,8 @@
       "PostgreSQL 16+",
       "XState v5 (or a hand-written state machine)",
       "Vitest",
-      "Docker Compose"
+      "Docker Compose",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a saga orchestrator in TypeScript with persistent XState workflows, idempotent steps and compensations; ran [N] sagas with [FAILURE_RATE]% injected failures and [K] orchestrator crashes with zero stranded reservations or charges.",
     "milestones": [
@@ -20478,7 +20973,11 @@
       "Deadline propagation and cancellation",
       "Retry policies and retry budgets",
       "Circuit breakers",
-      "Fault-injection testing"
+      "Fault-injection testing",
+      "Go",
+      "gRPC",
+      "Protocol Buffers",
+      "Docker"
     ],
     "summary": "You build a small chain of gRPC services in Go and make the calls between them resilient: client-side round-robin load balancing, deadline propagation, retry policies with budgets, and circuit breakers. You then inject failures and latency to show how each mechanism changes error rates and tail latency.",
     "whoItsFor": "Students targeting backend or platform roles at companies running microservices.",
@@ -20590,7 +21089,9 @@
       "sony/gobreaker",
       "Docker Compose",
       "ghz for gRPC load testing",
-      "Prometheus and Grafana (optional)"
+      "Prometheus and Grafana (optional)",
+      "gRPC",
+      "Protocol Buffers"
     ],
     "portfolioBulletFormula": "Built three gRPC services in Go with round-robin client-side balancing, deadline propagation, budgeted retries and circuit breakers; under injected failures, cut error rate from [E1]% to [E2]% and p99 from [P1] ms to [P2] ms at [RPS] RPC/s.",
     "milestones": [
@@ -20661,7 +21162,9 @@
       "Real-time config propagation (SSE)",
       "SDK design with local evaluation",
       "Experiment exposure logging",
-      "Statistical checks (sample-ratio mismatch)"
+      "Statistical checks (sample-ratio mismatch)",
+      "Go",
+      "Redis"
     ],
     "summary": "You build a feature-flag service and a Go SDK that evaluates flags in memory using deterministic hashing, so the same user always gets the same variant, and receives rule changes within seconds over Server-Sent Events. You add exposure logging and a basic experiment analysis with a sample-ratio check.",
     "whoItsFor": "Students targeting backend or product-engineering roles where gradual rollouts and experiments are common.",
@@ -20769,7 +21272,8 @@
       "MurmurHash3 (e.g. spaolacci/murmur3) or xxhash",
       "Redis 7+ (Pub/Sub and rule storage)",
       "PostgreSQL for exposure logs (optional)",
-      "Docker Compose"
+      "Docker Compose",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a feature-flag service and Go SDK with deterministic hash bucketing and SSE rule updates; evaluated flags in [NS] ns, propagated changes to [N] instances in [MS] ms, and kept 50% rollouts within [DEV] points across [USERS] users.",
     "milestones": [
@@ -20840,7 +21344,9 @@
       "Leases, heartbeats and crash recovery",
       "Weighted fair scheduling",
       "Retry with backoff",
-      "Testing concurrent systems"
+      "Testing concurrent systems",
+      "Go",
+      "Linux"
     ],
     "summary": "You build a Redis-backed job queue in Go that supports priorities, delayed and recurring jobs, worker leases with heartbeats, retries and fair sharing between tenants. You test it by crashing workers and flooding it with jobs from one noisy tenant.",
     "whoItsFor": "Students targeting backend roles who want to understand how tools like Sidekiq, Celery or Asynq work.",
@@ -20951,7 +21457,9 @@
       "Redis 7+ with go-redis",
       "Lua scripts for atomic moves",
       "Docker Compose",
-      "Prometheus client for metrics"
+      "Prometheus client for metrics",
+      "Redis",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Redis-backed job scheduler in Go with priorities, delayed jobs, leases and weighted per-tenant fairness; processed [RATE] jobs/s, recovered all jobs across [K] worker crashes, and kept other tenants' p95 wait at [WAIT] s during a [N]-job flood.",
     "milestones": [
@@ -21022,7 +21530,9 @@
       "Concurrency control and locking",
       "Money representation",
       "Tamper-evident logs",
-      "Property-based testing"
+      "Property-based testing",
+      "PostgreSQL",
+      "Go"
     ],
     "summary": "You build an append-only double-entry ledger where every transaction's debits and credits must balance per currency, enforced by the database at commit time, not just by application code. Entries are linked in a SHA-256 hash chain so later edits can be detected, and balances are served quickly without scanning all history.",
     "whoItsFor": "Students aiming for fintech, payments or banking-technology roles.",
@@ -21043,7 +21553,8 @@
       "Concurrent transfers on the same account: preventing overdrafts with SELECT ... FOR UPDATE on balance rows, locking accounts in a consistent order to avoid deadlocks",
       "Multi-currency: never mixing currencies in one balance; FX conversions go through explicit FX accounts with both legs recorded",
       "The hash chain forces writes to be ordered (each entry needs the previous hash), which limits throughput; consider chaining per batch",
-      "A hash chain stored in the same database only detects tampering if the latest hash is also anchored outside it (e.g. periodically exported)"
+      "A hash chain stored in the same database only detects tampering if the latest hash is also anchored outside it (e.g. periodically exported)",
+      "Guaranteeing ACID transactions: each posting must be atomic (all legs commit or none), consistent (debits equal credits), isolated under concurrent writers, and durable after commit; prove each property with a test."
     ],
     "recruiterSignalList": [
       "Invariants enforced by the database, with tests that bypass the application",
@@ -21134,7 +21645,8 @@
       "pgx",
       "Integer minor units (paise/cents) or NUMERIC for amounts",
       "Docker Compose",
-      "go test with Testcontainers"
+      "go test with Testcontainers",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a double-entry ledger in Go/PostgreSQL with deferred-trigger balance enforcement, overdraft-safe concurrency and a SHA-256 hash chain; posted [TPS] transactions/s with money conserved across [N] concurrent property-test transfers and verified [ENTRIES] entries in [TIME] s.",
     "milestones": [
@@ -21172,7 +21684,7 @@
     "starterDirectory": "ledger/\n├── cmd/\n│   ├── ledgerd/\n│   │   └── main.go\n│   └── verify/\n│       └── main.go\n├── internal/\n│   ├── ledger/\n│   │   ├── post.go\n│   │   ├── balances.go\n│   │   ├── fx.go\n│   │   └── hash.go\n│   └── api/\n│       └── handlers.go\n├── migrations/\n│   ├── 001_schema.sql\n│   └── 002_balance_trigger.sql\n├── tests/\n│   ├── property_test.go\n│   ├── concurrency_test.go\n│   └── tamper_test.go\n├── docker-compose.yml\n├── go.mod\n└── README.md",
     "safetyNote": "Use only synthetic accounts and amounts. This is a learning project, not a certified accounting or banking system.",
     "useCases": "Wallet balances in a payments app | Internal ledger for a lending or marketplace platform (escrow, fees, payouts) | Audit-friendly record of all money movements",
-    "problemItSolves": "Enforcing 'sum of debits = sum of credits per currency per transaction' at commit time with a DEFERRABLE INITIALLY DEFERRED constraint trigger | Concurrent transfers on the same account: preventing overdrafts with SELECT ... FOR UPDATE on balance rows, locking accounts in a consistent order to avoid deadlocks | Multi-currency: never mixing currencies in one balance; FX conversions go through explicit FX accounts with both legs recorded | The hash chain forces writes to be ordered (each entry needs the previous hash), which limits throughput; consider chaining per batch | A hash chain stored in the same database only detects tampering if the latest hash is also anchored outside it (e.g. periodically exported)",
+    "problemItSolves": "Enforcing 'sum of debits = sum of credits per currency per transaction' at commit time with a DEFERRABLE INITIALLY DEFERRED constraint trigger | Concurrent transfers on the same account: preventing overdrafts with SELECT ... FOR UPDATE on balance rows, locking accounts in a consistent order to avoid deadlocks | Multi-currency: never mixing currencies in one balance; FX conversions go through explicit FX accounts with both legs recorded | The hash chain forces writes to be ordered (each entry needs the previous hash), which limits throughput; consider chaining per batch | A hash chain stored in the same database only detects tampering if the latest hash is also anchored outside it (e.g. periodically exported) | Guaranteeing ACID transactions: each posting must be atomic (all legs commit or none), consistent (debits equal credits), isolated under concurrent writers, and durable after commit; prove each property with a test.",
     "recruiterSignal": "Invariants enforced by the database, with tests that bypass the application | Concurrency and property tests showing money is conserved | Tamper-detection demo",
     "architecture": "PostgreSQL holds accounts, transactions, entries and balance rows. The Go service posts transactions through one function that locks affected balances, inserts entries, updates balances and computes the hash; a deferred trigger rejects any transaction whose entries do not balance per currency. A verifier recomputes the chain. A client posts a transfer: debit user wallet ₹500, credit merchant wallet ₹500, with an external reference The service begins a transaction, locks both balance rows in account-ID order, and checks for insufficient funds Entries are inserted, balances updated, and the hash = SHA-256(previous hash + canonical entry bytes) is stored At commit, the deferred trigger verifies the transaction balances per currency; if not, the whole transaction rolls back Balances are read directly from account_balances; the verifier periodically recomputes the chain and exports the head hash",
     "scaleTargets": "Several hundred to a few thousand balanced transactions/s on a laptop, depending on contention and chaining | Verifying 1,000,000 entries in tens of seconds or less | Zero imbalance or negative-balance violations in all tests",
@@ -21205,7 +21717,9 @@
       "Batch database lookups",
       "Money arithmetic",
       "Discrepancy classification",
-      "Report generation"
+      "Report generation",
+      "Go",
+      "PostgreSQL"
     ],
     "summary": "You build a tool that reads a payment gateway's settlement report (CSV) in streaming mode, matches each row to internal orders and payments in PostgreSQL, and classifies discrepancies such as missing payments, amount or fee mismatches and status conflicts. The output is a report that a finance team could act on.",
     "whoItsFor": "Students targeting fintech or backend roles at e-commerce, payments or marketplace companies.",
@@ -21317,7 +21831,9 @@
       "PostgreSQL 16+ with pgx",
       "shopspring/decimal or integer paise for amounts",
       "Docker Compose",
-      "go test"
+      "go test",
+      "PostgreSQL",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go reconciliation engine that streams gateway settlement reports and matches them to PostgreSQL orders; reconciled [ROWS] rows in [TIME] s at [MEM] MB peak memory and detected all [N] injected discrepancies across [CATEGORIES] categories.",
     "milestones": [
@@ -21388,7 +21904,8 @@
       "Deterministic event processing",
       "Allocation-free hot paths",
       "Latency measurement and profiling",
-      "Property and replay testing"
+      "Property and replay testing",
+      "Go"
     ],
     "summary": "You build an exchange-style matching engine that keeps buy and sell limit orders sorted by price and time, matches crossing orders, supports cancels and modifies, and publishes trades and Level-2 depth. You benchmark it with realistic order flow and prove determinism by replaying input logs.",
     "whoItsFor": "Students interested in trading systems, low-latency engineering or fintech infrastructure roles.",
@@ -21569,7 +22086,10 @@
       "Rules engine design",
       "Latency budgeting",
       "Evaluation with labelled synthetic data",
-      "Explainable decisions"
+      "Explainable decisions",
+      "Go",
+      "Redis",
+      "FastAPI"
     ],
     "summary": "You build a service that scores payment authorisations in real time using velocity rules, such as too many attempts per card, too many cards per device or too much spent per hour, computed with Redis sliding windows. It returns approve, review or decline within a tight latency budget and is evaluated on synthetic transactions with planted fraud patterns.",
     "whoItsFor": "Students targeting fintech, payments or risk-engineering roles.",
@@ -21680,7 +22200,9 @@
       "Redis 7+ (sorted sets, Lua scripts)",
       "Docker Compose",
       "k6 for load tests",
-      "Python (optional) for the data generator and analysis"
+      "Python (optional) for the data generator and analysis",
+      "Docker",
+      "K6"
     ],
     "portfolioBulletFormula": "Built a real-time velocity fraud engine in Go with atomic Redis sliding windows; scored [RPS] transactions/s at [P99] ms p99, detecting [RECALL]% of planted card-testing attacks at a [FDR]% false-decline rate on [N] synthetic transactions.",
     "milestones": [
@@ -21751,7 +22273,9 @@
       "Ring buffers",
       "Fixed-point arithmetic",
       "WebSocket fan-out",
-      "Differential testing against offline computation"
+      "Differential testing against offline computation",
+      "Go",
+      "WebSockets"
     ],
     "summary": "You build a service that ingests trade ticks, builds open-high-low-close-volume (OHLCV) candles and VWAP for several intervals, keeps recent history in fixed-size ring buffers, and streams live updates to browser clients over WebSockets. Correctness is checked against an offline calculation on the same ticks.",
     "whoItsFor": "Students interested in fintech, trading-platform or real-time backend roles.",
@@ -21862,7 +22386,8 @@
       "gorilla/websocket or coder/websocket",
       "Integer fixed-point prices (or shopspring/decimal)",
       "Docker",
-      "A small web chart (e.g. TradingView Lightweight Charts) for the demo"
+      "A small web chart (e.g. TradingView Lightweight Charts) for the demo",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a Go market-data aggregator producing multi-interval OHLCV and VWAP candles in fixed-size ring buffers with WebSocket streaming; ingested [TPS] ticks/s with [LATENCY] ms tick-to-client latency and matched offline computation on [N] recorded ticks.",
     "milestones": [
@@ -21933,7 +22458,10 @@
       "Multilateral netting",
       "Idempotent message handling",
       "Batch processing with cut-offs",
-      "Exact money arithmetic and reconciliation"
+      "Exact money arithmetic and reconciliation",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL"
     ],
     "summary": "You build a simulator of how an instant-payment network settles between banks: individual payments are switched in real time, recorded per settlement cycle, and at cycle close a netting engine computes each bank's net position and produces settlement instructions. It models the ideas behind UPI and similar systems; it does not implement NPCI's real specifications.",
     "whoItsFor": "Students targeting fintech, banking-technology or Java backend roles.",
@@ -22046,7 +22574,9 @@
       "Long (paise) or BigDecimal for amounts",
       "JUnit 5 and Testcontainers",
       "Docker Compose",
-      "Optional: Jakarta XML Binding (JAXB) for ISO 20022-style messages"
+      "Optional: Jakarta XML Binding (JAXB) for ISO 20022-style messages",
+      "JUnit",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a UPI-style clearing and settlement simulator in Java/Spring Boot with idempotent switching and multilateral netting; settled [N] payments across [BANKS] simulated banks in [TIME] s, reducing gross obligations of ₹[GROSS] to ₹[NET] net with zero reconciliation differences.",
     "milestones": [
@@ -22117,7 +22647,10 @@
       "Exact money arithmetic and rounding",
       "Idempotent scheduled jobs",
       "Workflow state machines",
-      "Webhook handling"
+      "Webhook handling",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL"
     ],
     "summary": "You build the billing core of a SaaS product: plans, subscriptions, usage metering, proration on plan changes, invoice generation with GST, and a dunning workflow that retries failed payments and suspends accounts after a grace period. Charges go through a payment gateway's test mode or a mock gateway.",
     "whoItsFor": "Students targeting backend or fintech roles at SaaS companies.",
@@ -22231,7 +22764,9 @@
       "Integer paise for money",
       "Vitest",
       "Payment gateway test mode (e.g. Razorpay or Stripe) or a mock gateway",
-      "Docker Compose"
+      "Docker Compose",
+      "XState",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a TypeScript subscription billing engine with metered usage, proration, GST invoices and an XState dunning workflow; billed [N] subscriptions in [TIME] s with zero double charges across concurrent runs and matched [K] hand-calculated invoices to the paisa.",
     "milestones": [
@@ -22302,7 +22837,9 @@
       "Day-count conventions",
       "Worker pools",
       "Keyset pagination and bulk writes",
-      "Idempotent, restartable jobs"
+      "Idempotent, restartable jobs",
+      "Go",
+      "PostgreSQL"
     ],
     "summary": "You build a bank-style end-of-day batch job that calculates daily interest accruals for a million accounts using exact decimal arithmetic, processes them in parallel chunks, posts results to a ledger, and can be stopped and restarted without double-posting. It shows how core banking batch systems are designed.",
     "whoItsFor": "Students targeting fintech, banking-technology or backend roles.",
@@ -22413,7 +22950,9 @@
       "PostgreSQL 16+ with pgx (COPY for bulk writes)",
       "shopspring/decimal",
       "Docker Compose",
-      "go test"
+      "go test",
+      "PostgreSQL",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a restartable EOD interest batch in Go with exact decimal arithmetic, keyset-chunked worker pools and COPY bulk writes; accrued interest for [N] accounts in [TIME] s with zero duplicate accruals across [K] crash-and-rerun tests.",
     "milestones": [
@@ -22484,7 +23023,11 @@
       "ClickHouse Kafka engine and materialized views",
       "Deduplication strategies for at-least-once streams",
       "Query profiling with system.query_log",
-      "Load testing and benchmarking"
+      "Load testing and benchmarking",
+      "ClickHouse",
+      "Kafka",
+      "Docker",
+      "Go"
     ],
     "summary": "Build a pipeline that accepts website click events through a Go ingestion service, streams them through Kafka into ClickHouse, and serves pre-aggregated dashboard queries in Grafana. It teaches how columnar OLAP storage, sort keys and materialized views make event analytics fast where a row store struggles.",
     "whoItsFor": "Students aiming for data engineering, analytics engineering or backend roles that handle high-volume event data.",
@@ -22598,7 +23141,8 @@
       "ClickHouse 24.x",
       "Grafana with the ClickHouse data source plugin",
       "Docker Compose v2",
-      "Python 3.12 (traffic generator)"
+      "Python 3.12 (traffic generator)",
+      "Grafana"
     ],
     "portfolioBulletFormula": "Built a Kafka-to-ClickHouse clickstream pipeline that ingested [N] events/s on [hardware] and served hourly dashboard queries over [rows] rows in [X] ms, with [ratio]x columnar compression versus [baseline].",
     "milestones": [
@@ -22669,7 +23213,11 @@
       "Projection and filter pushdown",
       "Designing a safe query API",
       "Streaming large results with Apache Arrow",
-      "Performance measurement with EXPLAIN ANALYZE"
+      "Performance measurement with EXPLAIN ANALYZE",
+      "DuckDB",
+      "Apache Parquet",
+      "Python",
+      "FastAPI"
     ],
     "summary": "Build a FastAPI service that runs read-only analytical SQL with DuckDB directly over partitioned Parquet files on local disk or S3-compatible storage and streams results back as Arrow or JSON. It shows how columnar files plus an embedded engine can answer many analytics questions without running a warehouse cluster.",
     "whoItsFor": "Students interested in data engineering, analytics platforms or Python backend work.",
@@ -22777,7 +23325,8 @@
       "FastAPI",
       "PyArrow",
       "MinIO (S3-compatible storage)",
-      "pytest"
+      "pytest",
+      "Apache Parquet"
     ],
     "portfolioBulletFormula": "Built a DuckDB-backed SQL API over [size] of partitioned Parquet that answered aggregate queries in [X] ms and cut bytes read by [Y]% through partition pruning and column projection, with [N] hostile-query tests blocking unsafe SQL.",
     "milestones": [
@@ -22848,7 +23397,11 @@
       "Elasticsearch mappings and the Bulk API",
       "At-least-once delivery with idempotent writes",
       "Checkpointing and crash recovery",
-      "Measuring replication lag"
+      "Measuring replication lag",
+      "PostgreSQL",
+      "Elasticsearch",
+      "Go",
+      "Docker"
     ],
     "summary": "Build a Go service that reads row changes from PostgreSQL's logical replication stream and keeps an Elasticsearch index in sync, including updates and deletes. It replaces slow, database-heavy batch re-indexing with a log-based pipeline and teaches the reliability issues that come with it.",
     "whoItsFor": "Students targeting backend or data engineering roles who want hands-on experience with replication, search and exactly-what-happens-on-crash reasoning.",
@@ -22961,7 +23514,8 @@
       "PostgreSQL 16 (logical replication with pgoutput)",
       "jackc/pglogrepl and pgx v5",
       "Elasticsearch 8.x with the official Go client",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Elasticsearch"
     ],
     "portfolioBulletFormula": "Built a Go CDC service streaming PostgreSQL logical replication into Elasticsearch at [N] changes/s with p95 lag of [X] ms, and verified zero data loss across [K] forced crashes using a parity checker.",
     "milestones": [
@@ -23032,7 +23586,9 @@
       "Process pools, timeouts and failure isolation",
       "Task state machines and idempotent reruns",
       "Persisting run state in SQL",
-      "CLI design"
+      "CLI design",
+      "Python",
+      "SQLite"
     ],
     "summary": "Build a small Airflow-style orchestrator in Python: users define tasks and dependencies in code, and the engine validates the graph, runs ready tasks in parallel worker processes, retries failures and backfills past dates. It teaches graph algorithms, process management and state handling in one practical tool.",
     "whoItsFor": "Students interested in data engineering or backend infrastructure who want to understand how workflow schedulers work inside.",
@@ -23216,7 +23772,9 @@
       "TTL and windowed state expiry",
       "Concurrency and ordering for check-then-insert",
       "Benchmarking with go test -bench and pprof",
-      "Crash consistency"
+      "Crash consistency",
+      "Go",
+      "RocksDB"
     ],
     "summary": "Build a Go service that drops duplicate events from a stream exactly, using a Bloom filter to skip disk lookups for most new IDs and an embedded LSM-tree store as the source of truth with time-based expiry. It shows how to combine a probabilistic structure with exact storage to get both speed and correctness.",
     "whoItsFor": "Students interested in streaming systems, storage engines or backend performance work.",
@@ -23323,7 +23881,8 @@
       "Pebble (pure-Go LSM store) or RocksDB via grocksdb (requires cgo)",
       "Kafka 3.x or a simple TCP/HTTP input for testing",
       "Prometheus client for metrics",
-      "Docker"
+      "Docker",
+      "RocksDB"
     ],
     "portfolioBulletFormula": "Built a Go stream deduplicator combining rotating Bloom filters with an LSM store; processed [N] events/s over [K] million keys with [X] MB RAM and zero dropped unique events across [C] crash tests.",
     "milestones": [
@@ -23394,7 +23953,9 @@
       "Schema comparison and drift detection",
       "Statistical checks with tolerances",
       "CLI exit codes for CI gating",
-      "Report generation"
+      "Report generation",
+      "Python",
+      "Pandas"
     ],
     "summary": "Build a Python CLI that checks a dataset against a YAML data contract (types, nulls, uniqueness, ranges, formats, row counts), detects schema drift from a saved baseline and fails the CI job when critical checks break. It produces HTML and JSON reports so humans and pipelines can both read the results.",
     "whoItsFor": "Students interested in data engineering, analytics engineering or MLOps.",
@@ -23508,7 +24069,8 @@
       "Pydantic 2",
       "Jinja2",
       "pytest",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Pandas"
     ],
     "portfolioBulletFormula": "Built a Python data-quality gate that validated [N] rows against [K] contract checks in [X] s with under [M] MB memory, catching [types of issues] in CI before they reached [target system].",
     "milestones": [
@@ -23579,7 +24141,10 @@
       "Redis data structures for counters with expiry",
       "WebSocket fan-out to many clients",
       "GeoJSON generation",
-      "Load simulation and profiling"
+      "Load simulation and profiling",
+      "Go",
+      "Redis",
+      "WebSockets"
     ],
     "summary": "Build a Go service that ingests simulated rider and driver GPS pings, bins them into H3 hexagonal cells, computes a demand-to-supply ratio and a simple surge multiplier per cell, and streams a live heatmap to a web map. It teaches spatial indexing and windowed streaming aggregation on a problem every Indian user recognizes from ride-hailing and food delivery apps.",
     "whoItsFor": "Students interested in data engineering, backend systems or geospatial products.",
@@ -23692,7 +24257,8 @@
       "Redis 7",
       "WebSockets (gorilla/websocket or nhooyr.io/websocket)",
       "MapLibre GL JS or Leaflet",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built a Go + Redis pipeline that indexed [N] GPS pings/s into H3 cells and streamed a live demand heatmap, evaluating [K] cells per [T]-second tick in [X] ms.",
     "milestones": [
@@ -23763,7 +24329,9 @@
       "Commit protocols on object storage (manifests, write-then-publish)",
       "Idempotent batch jobs",
       "Schema handling across files",
-      "Benchmarking query performance"
+      "Benchmarking query performance",
+      "Python",
+      "Parquet"
     ],
     "summary": "Build a worker that finds partitions full of small JSON files in S3-compatible storage, merges them into large sorted Parquet files and publishes the result through a manifest so readers never see half-finished output. It addresses the common 'small files problem' in data lakes and teaches columnar formats and safe commits on object storage.",
     "whoItsFor": "Students interested in data engineering, data lakes or storage systems.",
@@ -23877,7 +24445,8 @@
       "boto3 or pyarrow.fs.S3FileSystem",
       "DuckDB (for query benchmarks)",
       "Click",
-      "pytest"
+      "pytest",
+      "Apache Parquet"
     ],
     "portfolioBulletFormula": "Built a Parquet compaction worker for an S3-compatible data lake that merged [N] small files into [M] files, cut storage by [X]% and query time by [Y]x, with a manifest commit verified safe under [K] injected crashes.",
     "milestones": [
@@ -23948,7 +24517,10 @@
       "Owner references and garbage collection",
       "Status subresources and conditions",
       "Controller testing with envtest and kind",
-      "RBAC for controllers"
+      "RBAC for controllers",
+      "Go",
+      "Kubernetes",
+      "Docker"
     ],
     "summary": "Build a Kubernetes operator with Kubebuilder that adds a DatabaseCluster custom resource and a controller that creates and manages the StatefulSet, Services, ConfigMap and status for a small replicated database (for example PostgreSQL with streaming replicas or Redis with replicas). It teaches the reconcile-loop model that most Kubernetes platform tooling is built on.",
     "whoItsFor": "Students aiming for platform engineering, DevOps or cloud infrastructure roles.",
@@ -24057,7 +24629,8 @@
       "controller-runtime",
       "kind (local Kubernetes cluster)",
       "envtest",
-      "Docker"
+      "Docker",
+      "Kubernetes"
     ],
     "portfolioBulletFormula": "Built a Kubernetes operator in Go with Kubebuilder that provisions and reconciles [database] clusters, correcting drift within [X] s and managing [N] custom resources with [M] MB controller memory.",
     "milestones": [
@@ -24128,7 +24701,9 @@
       "PromQL queries for error rate and latency percentiles",
       "Rollout state machines",
       "Statistical thinking for canary analysis",
-      "Load testing"
+      "Load testing",
+      "Go",
+      "Docker"
     ],
     "summary": "Build a Go control plane that serves Envoy configuration over xDS and shifts traffic between a stable and a canary version in steps, watching Prometheus error rate and latency, and rolling back automatically when they cross thresholds. It teaches progressive delivery, dynamic proxy configuration and metric-based decisions.",
     "whoItsFor": "Students targeting DevOps, SRE or platform engineering roles.",
@@ -24312,7 +24887,8 @@
       "Dynamic reverse-proxy routing with labels",
       "Idempotent event processing",
       "Garbage collection of infrastructure resources",
-      "Security isolation for untrusted builds"
+      "Security isolation for untrusted builds",
+      "Go"
     ],
     "summary": "Build a Go service that receives GitHub pull-request webhooks, builds the PR's code, starts an isolated Docker stack with its own database on a pr-<number> subdomain, comments the preview URL on the PR and tears everything down when the PR closes. It teaches container orchestration, reverse-proxy routing and lifecycle cleanup.",
     "whoItsFor": "Students interested in DevOps, platform or developer-tooling roles.",
@@ -24425,7 +25001,8 @@
       "Traefik v3 (Docker provider)",
       "GitHub webhooks and REST API",
       "PostgreSQL (per-preview database)",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go preview-environment provisioner that turned GitHub PRs into isolated Docker stacks in [X] s, ran [N] concurrent previews on one host and removed 100% of resources in [K] teardown tests.",
     "milestones": [
@@ -24496,7 +25073,10 @@
       "Tail-based sampling and trace buffering",
       "Memory limiting and back-pressure",
       "Regex and key-based data redaction",
-      "Benchmarking pipeline throughput"
+      "Benchmarking pipeline throughput",
+      "OpenTelemetry",
+      "Go",
+      "gRPC"
     ],
     "summary": "Build a custom OpenTelemetry Collector distribution in Go with two processors you write yourself: one that redacts sensitive span attributes and one that makes tail-based sampling decisions (keep errors and slow traces, sample the rest). Instrument a few demo microservices, send traces through your collector and view them in Jaeger.",
     "whoItsFor": "Students interested in observability, SRE or backend infrastructure roles.",
@@ -24608,7 +25188,10 @@
       "OpenTelemetry SDKs (Go or Python) for demo services",
       "OTLP over gRPC",
       "Jaeger",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "gRPC",
+      "Protocol Buffers",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a custom OpenTelemetry Collector with redaction and tail-based sampling that kept [100% of error traces in tests] while cutting stored trace volume by [X]%, handling [N] spans/s within [M] MB memory.",
     "milestones": [
@@ -24679,7 +25262,9 @@
       "Controller reconcile loops with periodic requeue",
       "Change detection with content hashes",
       "Triggering Deployment rollouts safely",
-      "Handling sensitive data in logs, events and status"
+      "Handling sensitive data in logs, events and status",
+      "Go",
+      "Kubernetes"
     ],
     "summary": "Build a Go controller with a VaultSecret custom resource that reads secrets from HashiCorp Vault using Kubernetes authentication, writes them into native Kubernetes Secrets, refreshes them on an interval and restarts dependent Deployments when values change. It teaches secret management, controller patterns and least-privilege access.",
     "whoItsFor": "Students interested in DevOps, platform engineering or cloud security.",
@@ -24859,7 +25444,8 @@
       "Resource inventory via cloud APIs",
       "Least-privilege IAM policies",
       "Safe automation (dry run, approvals, tags)",
-      "Testing cloud code with mocks"
+      "Testing cloud code with mocks",
+      "Python"
     ],
     "summary": "Build a Python service that pulls daily AWS cost data per service, flags unusual spend with a seasonal baseline, scans for idle resources such as unattached EBS volumes and unused Elastic IPs, and posts a report to Slack with cleanup actions behind a dry-run default. It teaches cloud APIs, simple time-series anomaly detection and safe automation.",
     "whoItsFor": "Students interested in DevOps, cloud engineering or FinOps.",
@@ -24968,7 +25554,8 @@
       "moto (AWS mocking for tests)",
       "Slack incoming webhooks",
       "pytest",
-      "Docker"
+      "Docker",
+      "NumPy"
     ],
     "portfolioBulletFormula": "Built an AWS cost-anomaly and idle-resource detector that reached [precision]/[recall] on labelled synthetic spikes and identified [N] idle resources worth about [amount]/month in a test account, with dry-run-first cleanup.",
     "milestones": [
@@ -25039,7 +25626,8 @@
       "Hysteresis and flap damping",
       "DNS record management via API",
       "Failure injection with network tools",
-      "Measuring end-to-end failover time"
+      "Measuring end-to-end failover time",
+      "Go"
     ],
     "summary": "Build a Go system where several probe agents health-check a primary and a secondary endpoint, a coordinator decides by quorum when the primary is really down, and the DNS record is switched through a DNS provider API, then switched back after recovery. It teaches distributed health checking, hysteresis and how DNS caching limits failover speed.",
     "whoItsFor": "Students interested in SRE, networking or cloud infrastructure roles.",
@@ -25145,7 +25733,8 @@
       "miekg/dns (local authoritative DNS server for testing)",
       "Cloudflare DNS API (optional, with a domain you own)",
       "Prometheus client",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go DNS failover system with quorum-based health checks across [N] probes that switched traffic within [X] s of an outage, with no false failovers across [K] injected single-probe failures.",
     "milestones": [
@@ -25216,7 +25805,9 @@
       "RPO and RTO definitions and measurement",
       "Data integrity checks (row counts, checksums, invariants)",
       "Container automation with the Docker API",
-      "Report generation"
+      "Report generation",
+      "Go",
+      "PostgreSQL"
     ],
     "summary": "Build a Go tool that regularly restores your PostgreSQL backups into a throwaway container, replays WAL to a target time, runs integrity checks and records how long recovery took (RTO) and how much data would have been lost (RPO). It turns 'we have backups' into evidence that they can actually be restored.",
     "whoItsFor": "Students interested in SRE, database reliability or DevOps roles.",
@@ -25399,7 +25990,8 @@
       "JWT signing, verification and key rotation",
       "Secure session and password handling (Argon2id or bcrypt)",
       "Refresh token rotation and reuse detection",
-      "Security testing of auth flows"
+      "Security testing of auth flows",
+      "Go"
     ],
     "summary": "Build an OAuth 2.0 / OpenID Connect authorization server in Go that supports the authorization code flow with PKCE, RS256-signed ID and access tokens, refresh token rotation with reuse detection, and the discovery and JWKS endpoints. Connect a small React single-page app to it as a public client.",
     "whoItsFor": "Students aiming for backend, identity or application security roles who want to understand login flows from the inside.",
@@ -25517,7 +26109,8 @@
       "golang-jwt/jwt v5 or go-jose",
       "PostgreSQL 16",
       "React + Vite (demo client)",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built an OAuth 2.0/OIDC server in Go with PKCE, RS256 tokens and refresh-token rotation, passing [N] negative security tests and issuing tokens at p95 [X] ms under [R] req/s.",
     "milestones": [
@@ -25589,7 +26182,8 @@
       "Secure randomness",
       "Share encoding and integrity checks",
       "Property-based and fuzz testing",
-      "CLI design for security tools"
+      "CLI design for security tools",
+      "Go"
     ],
     "summary": "Implement Shamir's Secret Sharing over GF(256) in Go and wrap it in a CLI that splits a key file into N shares, any M of which recover it, with share integrity checks so tampered or mixed-up shares are detected. It teaches finite-field arithmetic, polynomial interpolation and careful cryptographic engineering.",
     "whoItsFor": "Students interested in security engineering, cryptography or infrastructure roles that handle key management.",
@@ -25768,7 +26362,8 @@
       "Modelling sources, sinks and sanitizers",
       "SARIF output and GitHub code scanning",
       "Measuring precision and recall on a labelled corpus",
-      "Writing security rules"
+      "Writing security rules",
+      "Python"
     ],
     "summary": "Build a CLI that parses Python source into syntax trees, tracks untrusted input from web-framework sources through assignments and function calls to dangerous sinks (SQL execution, shell commands, eval, file paths), and reports findings as SARIF for GitHub code scanning. It shows why structural analysis beats grep, and where static analysis still has limits.",
     "whoItsFor": "Students interested in application security, developer tooling or compilers.",
@@ -25948,7 +26543,9 @@
       "TCP connection state tracking",
       "Sliding-window detection with bounded memory",
       "Concurrent pipelines and sharding by flow",
-      "Writing detection rules and measuring false positives"
+      "Writing detection rules and measuring false positives",
+      "Go",
+      "Linux"
     ],
     "summary": "Build a Go intrusion-detection engine that reads packets from a network interface or PCAP files, tracks TCP connection states and flags reconnaissance such as SYN, FIN, NULL, Xmas and UDP scans using sliding-window rules, emitting structured JSON alerts. It teaches packet decoding, stateful stream analysis and high-throughput Go.",
     "whoItsFor": "Students aiming for network security, SOC engineering or systems programming roles.",
@@ -26131,7 +26728,8 @@
       "Second-preimage attacks and domain separation",
       "Bitmap-based claim tracking",
       "Property-based testing",
-      "Cross-checking against a reference implementation"
+      "Cross-checking against a reference implementation",
+      "TypeScript"
     ],
     "summary": "Build a TypeScript library and small API that turns an allowlist of (address, amount) entries into a Merkle tree, publishes the 32-byte root, generates compact inclusion proofs per user and verifies them, using the same encoding as OpenZeppelin's Solidity MerkleProof so proofs work on-chain. It teaches hash trees, logarithmic proofs and the subtle encoding bugs that break them.",
     "whoItsFor": "Students interested in blockchain engineering, cryptography or backend roles that deal with data integrity.",
@@ -26316,7 +26914,8 @@
       "Signature and anomaly-score detection",
       "Measuring detection and false-positive rates",
       "Performance tuning of request inspection",
-      "Structured security logging"
+      "Structured security logging",
+      "Go"
     ],
     "summary": "Build a Go reverse proxy that normalizes incoming HTTP requests, inspects URLs, headers and bodies against a rule set inspired by the OWASP Core Rule Set, adds up an anomaly score and blocks requests above a threshold before they reach the application. Test it with an attack corpus and a benign corpus so both detection and false positives are measured.",
     "whoItsFor": "Students targeting application security, security engineering or backend roles.",
@@ -26429,7 +27028,8 @@
       "Go regexp (RE2) or Aho-Corasick for fast matching",
       "OWASP Juice Shop or DVWA as a deliberately vulnerable backend",
       "k6 (load testing)",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go WAF reverse proxy that blocked [D]% of a [N]-payload attack corpus with [F]% false positives on benign traffic, adding [X] ms p95 latency at [R] req/s.",
     "milestones": [
@@ -26500,7 +27100,8 @@
       "Mutual TLS configuration in Go",
       "Hot certificate reload with GetCertificate/GetClientCertificate",
       "Short-lived certificates as an alternative to revocation",
-      "Authorization based on certificate identity"
+      "Authorization based on certificate identity",
+      "Go"
     ],
     "summary": "Build a small private PKI in Go: an offline root CA, an online intermediate CA that signs short-lived service certificates from CSRs, and a client library that renews certificates before expiry and hot-reloads them so services talking over mutual TLS never need a restart. It teaches X.509, TLS handshakes and certificate lifecycle management.",
     "whoItsFor": "Students interested in security engineering, platform engineering or backend infrastructure.",
@@ -26607,7 +27208,8 @@
       "Go 1.22+",
       "Go standard library crypto/x509, crypto/tls, crypto/ecdsa",
       "OpenSSL CLI (inspection)",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Go internal CA and rotation library that issued [lifetime] mTLS certificates in [X] ms and rotated them [N] times under load with zero failed requests.",
     "milestones": [
@@ -26678,7 +27280,10 @@
       "Persisting CRDT documents and incremental updates in SQLite",
       "Sync protocol design over WebSockets",
       "Network state handling on mobile",
-      "Testing convergence under random operation orders"
+      "Testing convergence under random operation orders",
+      "TypeScript",
+      "SQLite",
+      "WebSockets"
     ],
     "summary": "Build a React Native notes app where every edit is saved locally first and works without a network, and devices sync through a relay server using a CRDT library (Yjs or Automerge) so concurrent edits merge without losing anyone's changes. It teaches local-first architecture, conflict-free merging and sync protocols.",
     "whoItsFor": "Students interested in mobile development, real-time collaboration or distributed systems.",
@@ -26787,7 +27392,8 @@
       "Yjs (or Automerge 2)",
       "SQLite via expo-sqlite or op-sqlite",
       "Node.js 22 WebSocket relay (ws or y-websocket)",
-      "Jest and React Native Testing Library"
+      "Jest and React Native Testing Library",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built an offline-first React Native notes app on Yjs CRDTs with a WebSocket relay; replicas converged in [N] randomized tests, local saves took [X] ms and reconnect syncs averaged [Y] KB.",
     "milestones": [
@@ -26858,7 +27464,8 @@
       "Frame timing and jank measurement",
       "Memory profiling on Android",
       "Pagination and prefetching",
-      "Performance budgets and regression checks"
+      "Performance budgets and regression checks",
+      "TypeScript"
     ],
     "summary": "Build an Instagram-style infinite feed of images and short video previews in React Native that stays smooth and within memory limits on a budget Android phone, using FlashList virtualization, correctly sized images, prefetching and paused off-screen video. Measure frame times and memory before and after each optimization.",
     "whoItsFor": "Students aiming for mobile engineering roles, especially at consumer apps where scroll performance matters.",
@@ -27038,7 +27645,8 @@
       "Activity recognition for adaptive sampling",
       "Background work with WorkManager constraints",
       "Local persistence with Room",
-      "Battery measurement with Battery Historian / batterystats"
+      "Battery measurement with Battery Historian / batterystats",
+      "SQLite"
     ],
     "summary": "Build an Android app in Kotlin that registers geofences, reacts to enter and exit events even when the app is in the background, adapts location sampling to the user's activity, stores events locally and uploads them in batches with WorkManager. Measure battery impact and event accuracy on a real device.",
     "whoItsFor": "Students targeting Android development roles, especially in logistics, delivery or mobility apps.",
@@ -27151,7 +27759,8 @@
       "Jetpack WorkManager",
       "Room",
       "Jetpack Compose",
-      "JUnit and AndroidX test"
+      "JUnit and AndroidX test",
+      "JUnit"
     ],
     "portfolioBulletFormula": "Built an Android geofencing app in Kotlin that detected [D]% of real transitions with [X]-minute median delay while adding only [B]% battery drain over 12 hours on a [device].",
     "milestones": [
@@ -27222,7 +27831,8 @@
       "Authenticated encryption (AES-GCM, ECIES)",
       "Writing React Native native modules",
       "Mobile threat modelling",
-      "Handling key invalidation when biometrics change"
+      "Handling key invalidation when biometrics change",
+      "TypeScript"
     ],
     "summary": "Build a React Native native module (or a thin wrapper over existing ones) that protects app secrets with keys held in Android Keystore and the iOS Secure Enclave/Keychain, requiring fingerprint or Face ID before a secret can be decrypted. Write a threat model and tests that show what the design does and does not protect against.",
     "whoItsFor": "Students interested in mobile development and mobile security, including banking and payments apps.",
@@ -27405,7 +28015,10 @@
       "Idempotent message delivery with client ids",
       "Per-conversation ordering with server sequence numbers",
       "WebSocket reconnection with backoff and heartbeats",
-      "State machines for connection and message lifecycle"
+      "State machines for connection and message lifecycle",
+      "WebSockets",
+      "SQLite",
+      "TypeScript"
     ],
     "summary": "Build a React Native chat app and a small Node.js WebSocket server where messages appear instantly when sent, are queued in SQLite while offline, are delivered exactly once after reconnecting and move through pending, sent, delivered and read states. It teaches optimistic UI, idempotent messaging and reconnection logic.",
     "whoItsFor": "Students interested in mobile or full-stack development who want to understand how messaging apps stay responsive on bad networks.",
@@ -27517,7 +28130,9 @@
       "expo-sqlite or op-sqlite",
       "XState 5 (connection and message state machines)",
       "Node.js 22 with ws and PostgreSQL or SQLite",
-      "Jest"
+      "Jest",
+      "SQLite",
+      "WebSocket"
     ],
     "portfolioBulletFormula": "Built an offline-first React Native chat app with a SQLite outbox and idempotent WebSocket delivery, delivering [N] queued messages with zero loss or duplication across [K] randomized flaky-network tests.",
     "milestones": [
@@ -27702,7 +28317,8 @@
       "JankStats",
       "Perfetto",
       "Baseline Profiles",
-      "GitHub Actions"
+      "GitHub Actions",
+      "JUnit"
     ],
     "portfolioBulletFormula": "Built an Android performance harness with Macrobenchmark, Perfetto and a CI regression gate; cut cold start from [A] ms to [B] ms and janky frames from [X]% to [Y]% on a [device].",
     "milestones": [
@@ -28325,7 +28941,9 @@
       "Authenticated encryption with nonces and associated data",
       "Key derivation from passphrases",
       "Write-back caching and consistency",
-      "Filesystem testing with standard tools"
+      "Filesystem testing with standard tools",
+      "Go",
+      "Linux"
     ],
     "summary": "Build a user-space filesystem with FUSE in Go that you can mount like a normal folder; files are split into chunks, encrypted with AES-256-GCM and stored in MinIO or S3, with a local cache for metadata and recently used chunks. It teaches filesystem semantics, authenticated encryption and caching.",
     "whoItsFor": "Students interested in systems programming, storage or security engineering.",
@@ -28438,7 +29056,8 @@
       "Go crypto/aes and crypto/cipher (AES-256-GCM)",
       "golang.org/x/crypto/argon2 (key derivation)",
       "MinIO (S3-compatible) and minio-go",
-      "Docker"
+      "Docker",
+      "Linux"
     ],
     "portfolioBulletFormula": "Built an encrypted FUSE filesystem in Go on MinIO with AES-256-GCM chunks, reaching [X] MB/s sequential reads and detecting 100% of [N] tampered-chunk tests.",
     "milestones": [
@@ -28509,7 +29128,8 @@
       "Work-stealing scheduling",
       "False sharing and cache-line padding",
       "Concurrency testing and stress testing",
-      "Scalability benchmarking"
+      "Scalability benchmarking",
+      "C++"
     ],
     "summary": "Build a C++ task scheduler where each worker thread owns a lock-free Chase-Lev deque, pushes and pops its own tasks without locks and steals from other workers when idle, then benchmark it against a single mutex-protected queue on recursive workloads. It teaches atomics, memory ordering and parallel scheduling.",
     "whoItsFor": "Students interested in systems programming, high-performance computing, game engines or trading infrastructure roles.",
@@ -28622,7 +29242,8 @@
       "CMake",
       "ThreadSanitizer",
       "Google Benchmark",
-      "perf"
+      "perf",
+      "C++"
     ],
     "portfolioBulletFormula": "Built a C++ work-stealing scheduler with Chase-Lev deques that reached [S]x speedup on [N] cores and [X]x the throughput of a mutex-based pool, validated by [M] million-task stress tests under ThreadSanitizer.",
     "milestones": [
@@ -28693,7 +29314,8 @@
       "Buffer pool management (pin counts, dirty flags, LRU or clock eviction)",
       "Binary serialization",
       "Range scans with leaf sibling pointers",
-      "Property-based testing against a reference map"
+      "Property-based testing against a reference map",
+      "Go"
     ],
     "summary": "Build a key-value storage engine in Go that stores a B+ tree in fixed-size 4 KB pages on disk, caches pages in a buffer pool with pinning and LRU eviction, and supports insert, lookup, delete and range scans. It is a hands-on version of what sits underneath databases like PostgreSQL, InnoDB and SQLite.",
     "whoItsFor": "Students interested in databases, storage systems or backend engineering, and anyone preparing for systems-design-heavy interviews.",
@@ -28876,7 +29498,12 @@
       "Transaction isolation levels and row locking",
       "Money representation (integer minor units, never floating point)",
       "Concurrency testing",
-      "Audit trails and immutable records"
+      "Audit trails and immutable records",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build a Spring Boot ledger service where every money movement is recorded as balanced debit and credit entries, retries with the same idempotency key never double-charge, and concurrent transfers cannot overdraw an account. It teaches the core correctness patterns used in payments and banking backends.",
     "whoItsFor": "Students targeting backend roles at fintech, payments or banking companies.",
@@ -28990,7 +29617,8 @@
       "Flyway",
       "Testcontainers",
       "JUnit 5",
-      "Redis 7 (optional response cache)"
+      "Redis 7 (optional response cache)",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Spring Boot double-entry ledger with transactional idempotency keys that processed [N] concurrent transfers at p95 [X] ms with zero balance drift or double charges in tests.",
     "milestones": [
@@ -29061,7 +29689,13 @@
       "Passing tenant context safely with pooled connections",
       "Role-based permissions within a tenant",
       "Audit logging",
-      "Security testing for data isolation"
+      "Security testing for data isolation",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Prisma",
+      "Docker",
+      "Tailwind CSS"
     ],
     "summary": "Build a multi-tenant project-management style app in Next.js where every tenant's data lives in shared PostgreSQL tables and isolation is enforced by Row-Level Security policies driven by the logged-in user's tenant, with workspace roles and an audit log. Prove isolation with an automated cross-tenant attack test suite.",
     "whoItsFor": "Students aiming for full-stack or backend roles at B2B SaaS companies.",
@@ -29177,7 +29811,9 @@
       "Auth.js",
       "Tailwind CSS",
       "Playwright and Vitest",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Prisma",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a multi-tenant Next.js SaaS on PostgreSQL Row-Level Security with transaction-scoped tenant context, blocking all [N] cross-tenant attack tests with [X]% query overhead.",
     "milestones": [
@@ -29248,7 +29884,12 @@
       "Idempotent consumers and processed-message tables",
       "Kafka partitioning and ordering by key",
       "Failure injection and chaos testing",
-      "Distributed tracing of a workflow"
+      "Distributed tracing of a workflow",
+      "Java",
+      "Spring Boot",
+      "Apache Kafka",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "Build an e-commerce order flow across Order, Inventory and Payment services in Spring Boot, where each service writes its state change and an outbox event in one local transaction, events flow through Kafka, and an orchestrator runs compensating actions (release stock, refund) when a step fails. It teaches reliable messaging and consistency without distributed transactions.",
     "whoItsFor": "Students targeting backend or distributed systems roles at e-commerce, food delivery or fintech companies.",
@@ -29433,7 +30074,12 @@
       "Idempotent event processing",
       "Order state machines",
       "Server-Sent Events for live updates",
-      "Reconciliation with a provider API"
+      "Reconciliation with a provider API",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Redis",
+      "Tailwind CSS"
     ],
     "summary": "Build a Next.js store checkout integrated with a payment gateway's test mode (Razorpay or Stripe), where order status is updated only from signature-verified webhooks, duplicate and out-of-order webhooks are handled safely, and the customer's checkout page updates live. It teaches how real payment integrations stay correct when networks misbehave.",
     "whoItsFor": "Students aiming for full-stack or backend roles at e-commerce, D2C or payments companies.",
@@ -29548,7 +30194,9 @@
       "Redis 7 (optional fast dedupe)",
       "Razorpay or Stripe in test mode",
       "Tailwind CSS",
-      "Vitest and Playwright"
+      "Vitest and Playwright",
+      "PostgreSQL",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Next.js checkout with signature-verified [Razorpay/Stripe] webhooks and idempotent order updates, reaching correct final states for [N] replayed events with duplicates and reordering, at p95 [X] ms handler latency.",
     "milestones": [
@@ -29619,7 +30267,11 @@
       "JWT validation and revocation",
       "Writing custom AuthorizationManager logic",
       "Hash-chained audit logs with HMAC",
-      "Security testing for broken access control"
+      "Security testing for broken access control",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker"
     ],
     "summary": "Build a Spring Boot API secured with JWTs where permissions come from hierarchical roles plus resource-ownership and department rules, revoked tokens are rejected, and every authorization decision is written to an audit log whose entries are chained with HMACs so tampering can be detected. Test it with a suite of privilege-escalation attempts.",
     "whoItsFor": "Students targeting backend or application security roles at companies building internal tools, HR, finance or healthcare systems.",
@@ -29733,7 +30385,9 @@
       "PostgreSQL 16",
       "Redis 7 (token revocation list)",
       "JUnit 5 and Testcontainers",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker",
+      "JUnit"
     ],
     "portfolioBulletFormula": "Built a Spring Security RBAC service with role hierarchy and resource-level rules that blocked all [N] privilege-escalation tests, added [X] ms per request and detected [K] simulated audit-log tampering attempts.",
     "milestones": [
@@ -29804,7 +30458,10 @@
       "HTTP middleware design",
       "Tiered quotas per API key",
       "Fail-open versus fail-closed decisions",
-      "Load testing and accuracy measurement"
+      "Load testing and accuracy measurement",
+      "Go",
+      "Redis",
+      "Docker"
     ],
     "summary": "Build Go HTTP middleware that enforces per-client and per-API-key limits shared across several server instances, using atomic Redis Lua scripts for sliding-window log, sliding-window counter and token-bucket algorithms, and returns proper 429 responses with Retry-After and rate-limit headers. Compare the algorithms on accuracy, memory and latency.",
     "whoItsFor": "Students preparing for backend roles and system design interviews, where rate limiting is a classic question.",
@@ -29918,7 +30575,8 @@
       "chi router",
       "Testcontainers for Go",
       "k6",
-      "Docker Compose v2"
+      "Docker Compose v2",
+      "Docker"
     ],
     "portfolioBulletFormula": "Built a Redis-backed rate limiter in Go with three algorithms in atomic Lua scripts, enforcing per-key quotas across [N] instances with [X] ms p99 overhead at [R] req/s and [E]% admission error for the sliding-window counter.",
     "milestones": [
