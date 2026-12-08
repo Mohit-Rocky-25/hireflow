@@ -21,8 +21,12 @@ import {
   Globe,
   CheckCircle2,
   FolderTree,
+  BookOpen,
+  Layers,
+  Sparkles,
+  MessageSquare,
 } from 'lucide-react';
-import { ProjectBrief, getBriefHoursRange } from '../bundleBriefs';
+import { ProjectBrief, getBriefHoursRange, asList } from '../bundleBriefs';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './briefHelpers';
 
 export function BriefDetailModal({
@@ -201,149 +205,103 @@ export function BriefDetailModal({
           onScroll={handleScroll}
           className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 relative focus:outline-none bg-near-black"
         >
-          {/* Problem Statement */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-volt">
-              <AlertCircle className="w-3.5 h-3.5 text-volt" /> Problem Statement
-            </h3>
-            <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">
-              {brief.problemStatement}
-            </p>
-          </section>
-
-          {/* Use Cases */}
-          {brief.useCases && (
-            <section className="space-y-2">
-              <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-volt">
-                <Globe className="w-3.5 h-3.5 text-volt" /> Real-World Use Cases
-              </h3>
-              <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">
-                {brief.useCases}
-              </p>
+          {/* Summary */}
+          {(brief.summary || brief.whoItsFor) && (
+            <section className="space-y-1.5">
+              {brief.summary && <p className="text-base text-white leading-relaxed">{brief.summary}</p>}
+              {brief.whoItsFor && <p className="text-sm text-silver"><span className="font-bold text-volt">Good fit for: </span>{brief.whoItsFor}</p>}
             </section>
           )}
 
-          {/* Competency Reducer */}
-          {brief.problemItSolves && (
-            <section className="space-y-2">
-              <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pale-yellow">
-                <Zap className="w-3.5 h-3.5 text-pale-yellow" /> Why This Reduces Competency Gap
-              </h3>
-              <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">
-                {brief.problemItSolves}
-              </p>
-            </section>
-          )}
+          <BriefSection icon={<AlertCircle className="w-3.5 h-3.5 text-volt" />} title="The problem">
+            <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">{brief.problemStatement}</p>
+          </BriefSection>
 
-          {/* What this project demonstrates */}
-          {brief.recruiterSignal && (
-            <section className="space-y-2">
-              <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-volt">
-                <TrendingUp className="w-3.5 h-3.5 text-volt" /> What this project demonstrates
-              </h3>
-              <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">
-                {brief.recruiterSignal}
-              </p>
-            </section>
-          )}
+          <BriefList icon={<BookOpen className="w-3.5 h-3.5 text-volt" />} title="Before you start" items={brief.prerequisites} />
+          <BriefList icon={<Globe className="w-3.5 h-3.5 text-volt" />} title="Where this is used" items={brief.useCaseList ?? asList(brief.useCases)} />
+          <BriefList icon={<Zap className="w-3.5 h-3.5 text-pale-yellow" />} title="The hard parts" items={brief.hardParts ?? asList(brief.problemItSolves)} />
 
           {/* Architecture */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">
-              <Code2 className="w-3.5 h-3.5 text-volt" /> Architecture & Data Flow
-            </h3>
-            <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">
-              {brief.architecture}
-            </p>
-          </section>
-
-          {/* Scale Targets */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pale-yellow">
-              <Target className="w-3.5 h-3.5 text-pale-yellow" /> Scale & Performance Targets
-            </h3>
-            <div className="text-sm font-mono bg-black border border-olive-border p-4 rounded text-pale-yellow leading-relaxed">
-              {brief.scaleTargets}
-            </div>
-          </section>
+          <BriefSection icon={<Code2 className="w-3.5 h-3.5 text-volt" />} title="Architecture">
+            {brief.architectureDetail ? (
+              <div className="space-y-3 bg-black p-4 rounded border border-charcoal">
+                <p className="text-sm text-silver leading-relaxed">{brief.architectureDetail.overview}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {brief.architectureDetail.components.map((c) => (
+                    <div key={c.name} className="p-2.5 rounded border border-charcoal bg-near-black">
+                      <p className="text-xs font-bold text-white">{c.name}</p>
+                      <p className="text-xs text-silver leading-relaxed">{c.responsibility}</p>
+                    </div>
+                  ))}
+                </div>
+                {brief.architectureDetail.dataFlow.length > 0 && (
+                  <ol className="space-y-1 list-decimal list-inside text-xs text-silver">
+                    {brief.architectureDetail.dataFlow.map((step, i) => <li key={i}>{step}</li>)}
+                  </ol>
+                )}
+              </div>
+            ) : (
+              <p className="text-sm text-silver leading-relaxed bg-black p-4 rounded border border-charcoal">{brief.architecture}</p>
+            )}
+          </BriefSection>
 
           {/* Tech Stack */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">
-              <Terminal className="w-3.5 h-3.5 text-silver" /> Tech Stack
-            </h3>
+          <BriefSection icon={<Layers className="w-3.5 h-3.5 text-volt" />} title="Tech stack">
             <div className="flex flex-wrap gap-2">
               {brief.techStack.map((tech, i) => (
-                <span key={i} className={`text-xs font-bold px-2.5 py-1 rounded border ${dc.bg} ${dc.text} ${dc.border}`}>
-                  {tech}
-                </span>
+                <span key={i} className="text-xs font-mono px-2.5 py-1 rounded bg-black border border-charcoal text-silver">{tech}</span>
               ))}
             </div>
-          </section>
+          </BriefSection>
 
-          {/* Starter Directory Structure */}
-          {brief.starterDirectory && (
-            <section className="space-y-2">
-              <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">
-                <FolderTree className="w-3.5 h-3.5 text-volt" /> Starter Directory Structure
-              </h3>
-              <pre className="p-4 rounded bg-black border border-charcoal font-mono text-xs text-silver overflow-x-auto leading-relaxed select-all">
-                {brief.starterDirectory}
-              </pre>
-            </section>
-          )}
-
-          {/* Project Milestones */}
+          {/* Milestones */}
           {brief.milestones && brief.milestones.length > 0 && (
-            <section className="space-y-2.5">
-              <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">
-                <CheckCircle2 className="w-3.5 h-3.5 text-volt" /> Project Milestones & Verification Criteria
-              </h3>
+            <BriefSection icon={<CheckCircle2 className="w-3.5 h-3.5 text-volt" />} title="Build it in milestones">
               <div className="space-y-2">
                 {brief.milestones.map((m, i) => (
                   <div key={i} className="bg-black p-3.5 rounded border border-charcoal space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-volt">
-                        Milestone {m.stepNumber || i + 1}: {m.title}
-                      </span>
-                    </div>
+                    <span className="font-bold text-volt">{m.stepNumber || i + 1}. {m.title}</span>
                     {m.description && <p className="text-silver leading-relaxed">{m.description}</p>}
-                    <div className="flex items-start gap-1.5 text-[11px] text-emerald-400 font-mono pt-0.5">
-                      <span className="font-bold text-emerald-300 shrink-0">Done when:</span>
-                      <span>{m.doneWhen}</span>
-                    </div>
+                    <p className="text-emerald-400"><span className="font-bold text-emerald-300">Done when: </span>{m.doneWhen}</p>
                   </div>
                 ))}
               </div>
-            </section>
+            </BriefSection>
           )}
 
-          {/* Automated Verification Kit */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-volt">
-              <Terminal className="w-3.5 h-3.5 text-volt" /> Automated Verification Kit & Harness
-            </h3>
-            <div className="p-3 bg-black rounded border border-charcoal text-xs text-silver font-mono space-y-1">
-              <div><span className="text-volt font-bold">Runner:</span> node tests/fixtures/briefs-kits/{brief.id}/verify.mjs</div>
-              <div><span className="text-volt font-bold">Checks:</span> {brief.verificationRubric.length} mapped acceptance assertions</div>
-              <div><span className="text-volt font-bold">Mutations:</span> 2 deliberate failure self-tests passed (Golden PASS, Mutations FAIL)</div>
-            </div>
-          </section>
+          {/* Self-checks */}
+          {brief.selfChecks && brief.selfChecks.length > 0 ? (
+            <BriefSection icon={<ShieldCheck className="w-3.5 h-3.5 text-volt" />} title="Check your own work">
+              <p className="text-xs text-silver">Run these in your repo before you call it done. They are checks for you, not something HireFlow runs.</p>
+              <div className="space-y-2">
+                {brief.selfChecks.map((c, i) => (
+                  <div key={i} className="bg-black p-3 rounded border border-charcoal text-xs space-y-1">
+                    <p className="font-bold text-white">{c.check}</p>
+                    <p className="text-silver"><span className="font-bold text-volt">How: </span>{c.howToVerify}</p>
+                    <p className="text-emerald-400"><span className="font-bold text-emerald-300">Pass when: </span>{c.passWhen}</p>
+                  </div>
+                ))}
+              </div>
+            </BriefSection>
+          ) : (
+            <BriefList icon={<ShieldCheck className="w-3.5 h-3.5 text-volt" />} title="Check your own work" items={brief.verificationRubric} />
+          )}
 
-          {/* Verification Rubric */}
-          <section className="space-y-2">
-            <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-volt">
-              <ShieldCheck className="w-3.5 h-3.5 text-volt" /> Screener Verification Rubric
-            </h3>
-            <div className="space-y-2">
-              {brief.verificationRubric.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 text-sm text-silver bg-black p-3 rounded border border-charcoal">
-                  <CheckCircle2 className="w-4 h-4 text-volt shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-          </section>
+          <BriefList icon={<TrendingUp className="w-3.5 h-3.5 text-pale-yellow" />} title="Suggested targets (adjust to your hardware)" items={brief.suggestedTargets ?? asList(brief.scaleTargets)} />
+          <BriefList icon={<Sparkles className="w-3.5 h-3.5 text-volt" />} title="Stretch goals" items={brief.stretchGoals} />
+          <BriefList icon={<MessageSquare className="w-3.5 h-3.5 text-volt" />} title="Be ready to explain in interviews" items={brief.interviewTalkingPoints} />
+          <BriefList icon={<TrendingUp className="w-3.5 h-3.5 text-volt" />} title="What a recruiter sees in your repo" items={brief.recruiterSignalList ?? asList(brief.recruiterSignal)} />
+
+          {/* Starter directory */}
+          {brief.starterDirectory && (
+            <BriefSection icon={<FolderTree className="w-3.5 h-3.5 text-volt" />} title="Suggested folder layout">
+              <pre className="text-xs text-silver font-mono bg-black p-4 rounded border border-charcoal overflow-x-auto">{brief.starterDirectory}</pre>
+            </BriefSection>
+          )}
+
+          {brief.safetyNote && (
+            <p className="text-xs text-amber-400 bg-black p-3 rounded border border-amber-500/30"><span className="font-bold">Safety: </span>{brief.safetyNote}</p>
+          )}
 
           {/* Portfolio Bullet Formula */}
           <section className="space-y-2">
@@ -425,5 +383,29 @@ export function BriefDetailModal({
         </div>
       </div>
     </div>
+  );
+}
+
+function BriefSection({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2">
+      <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white">{icon} {title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function BriefList({ icon, title, items }: { icon: React.ReactNode; title: string; items?: string[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <BriefSection icon={icon} title={title}>
+      <ul className="space-y-1.5 bg-black p-4 rounded border border-charcoal">
+        {items.map((it, i) => (
+          <li key={i} className="flex items-start gap-2 text-sm text-silver leading-relaxed">
+            <span className="text-volt mt-0.5">•</span><span>{it}</span>
+          </li>
+        ))}
+      </ul>
+    </BriefSection>
   );
 }

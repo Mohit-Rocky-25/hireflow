@@ -7,7 +7,7 @@ import {
   Check,
   Download,
 } from 'lucide-react';
-import { ProjectBrief, getBriefHoursRange } from '../bundleBriefs';
+import { ProjectBrief, getBriefHoursRange , asList } from '../bundleBriefs';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './briefHelpers';
 
 export function BriefCard({
@@ -119,10 +119,10 @@ export function BriefCard({
       </div>
 
       {/* Scale target (clamped to prevent lengthy card overflow) */}
-      {brief.scaleTargets && (
+      {(brief.summary || brief.scaleTargets) && (
         <div className="bg-near-black p-2.5 rounded border border-charcoal text-[11px] text-silver leading-snug">
-          <strong className="text-white">Scale Target: </strong>
-          <span className="line-clamp-2">{brief.scaleTargets}</span>
+          <strong className="text-white">{brief.summary ? 'What you build: ' : 'Suggested target: '}</strong>
+          <span className="line-clamp-2">{brief.summary ?? asList(brief.scaleTargets)[0]}</span>
         </div>
       )}
 

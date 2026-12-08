@@ -8,9 +8,9 @@ export interface SpecCellProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function SpecCell({ label, value, hint, className = '', ...props }: SpecCellProps) {
   return (
-    <div className={`border-l border-sp-hairline pl-4 flex flex-col justify-between ${className}`} {...props}>
+    <div className={`min-w-0 border-l border-sp-hairline pl-4 flex flex-col justify-between ${className}`} {...props}>
       <span className="sp-caption text-sp-muted uppercase tracking-wider font-semibold">{label}</span>
-      <div className="sp-body-sm font-semibold text-sp-ink mt-0.5 tabular-nums">{value}</div>
+      <div className="sp-body-sm font-semibold text-sp-ink mt-0.5 tabular-nums line-clamp-2 break-words" title={typeof value === 'string' ? value : undefined}>{value}</div>
       {hint && <span className="sp-micro text-sp-muted mt-0.5">{hint}</span>}
     </div>
   );

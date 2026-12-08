@@ -14,12 +14,13 @@ import {
   Modal,
 } from '../../ui';
 import { ALL_OPPORTUNITIES } from '../../../../features/suite/credentials/data/opportunitiesData';
-import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE } from '../../../../features/suite/credentials/types';
+import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE, OPPORTUNITY_DOMAINS } from '../../../../features/suite/credentials/types';
 import { getEffectiveTrustBadge, isVerified } from '../../../../features/suite/credentials/engine/trustBadge';
 import { getVerifiedTimeline } from '../../../../features/suite/credentials/engine/timelineEngine';
 
 /** Fee label: never invent "Free"; show what the record has or say it is not on file. */
 function feeLabel(opp: OpportunityRecord): string {
+  if (opp.cost && /not published/i.test(opp.cost)) return 'See official site';
   if (opp.cost) return opp.cost;
   if (opp.costInr) {
     const v = String(opp.costInr);
@@ -51,14 +52,7 @@ import {
   Check,
 } from 'lucide-react';
 
-const CATEGORIES = [
-  'All',
-  'Cloud and DevOps',
-  'Software Development',
-  'AI and Machine Learning',
-  'Cybersecurity',
-  'Data and Analytics',
-];
+const CATEGORIES = ['All', ...OPPORTUNITY_DOMAINS];
 
 export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date } = {}) {
   const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
@@ -66,6 +60,17 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
   const [selectedKind, setSelectedKind] = useState<'all' | 'certification' | 'event' | 'open_source'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeOpportunity, setActiveOpportunity] = useState<OpportunityRecord | null>(null);
+
+  const domainCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const o of ALL_OPPORTUNITIES) {
+      if (selectedKind !== 'all' && o.kind !== selectedKind) continue;
+      m.set('All', (m.get('All') ?? 0) + 1);
+      for (const c of o.category) m.set(c, (m.get(c) ?? 0) + 1);
+    }
+    return m;
+  }, [selectedKind]);
+  const visibleCategories = CATEGORIES.filter((c) => (domainCounts.get(c) ?? 0) > 0);
 
   const filteredOpportunities = useMemo(() => {
     return ALL_OPPORTUNITIES.filter((opp) => {
@@ -123,7 +128,7 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
         <div className="space-y-2">
           <span className="sp-caption text-sp-muted font-bold uppercase tracking-wider">Domain Category</span>
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => {
+            {visibleCategories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button
@@ -136,7 +141,7 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
                       : 'bg-sp-surface text-sp-body border-sp-hairline hover:bg-sp-mint-50/50'
                   }`}
                 >
-                  {cat}
+                  {cat} <span className="opacity-70">({domainCounts.get(cat) ?? 0})</span>
                 </button>
               );
             })}
@@ -160,7 +165,7 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
                 <div className="space-y-4">
                   {/* Top row: Monogram circle + StatusChip */}
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full bg-sp-mint-100 text-sp-primary-text font-bold text-sm flex items-center justify-center shrink-0 border border-sp-mint-200">
                         {issuer.charAt(0).toUpperCase()}
                       </div>
@@ -174,7 +179,9 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
                       </div>
                     </div>
 
-                    <TrustChip opp={opp} />
+                    <div className="shrink-0 whitespace-nowrap">
+                      <TrustChip opp={opp} />
+                    </div>
                   </div>
 
                   {/* Title */}
@@ -216,11 +223,12 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
                 {/* Bottom Action */}
                 <div className="pt-3 border-t border-sp-hairline flex items-center justify-between">
                   <span className="sp-micro text-sp-muted line-clamp-2 pr-2">
-                    {opp.feeWaiverNote ? 'Fee waiver note available' : scheduleText}
+                    {scheduleText}
                   </span>
                   <Button
                     variant="outline"
                     size="sm"
+                    className="shrink-0 whitespace-nowrap"
                     onClick={(e) => {
                       e.stopPropagation();
                       setActiveOpportunity(opp);

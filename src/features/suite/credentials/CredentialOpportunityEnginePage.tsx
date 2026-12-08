@@ -25,12 +25,14 @@ import { OpenSourceTab } from './components/OpenSourceTab';
 import { OpportunityPlanTab } from './components/OpportunityPlanTab';
 import { OpportunityDetailModal, ModalTab } from './components/OpportunityDetailModal';
 import { Top30DirectoryModal } from './components/Top30DirectoryModal';
-import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE } from './types';
+import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE, OPPORTUNITY_DOMAINS } from './types';
 import { CredentialsStorage, isDevicePersistenceAvailable } from './storage';
 import { ALL_OPPORTUNITIES } from './data/opportunitiesData';
 import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 
 export type EngineTab = 'certifications' | 'events' | 'open_source' | 'opportunity_plan';
+
+const domainCount = new Set(ALL_OPPORTUNITIES.flatMap((o) => o.category).filter((c) => (OPPORTUNITY_DOMAINS as readonly string[]).includes(c))).size;
 
 export function CredentialOpportunityEnginePage() {
   const [searchParams] = useSearchParams();
@@ -107,7 +109,7 @@ export function CredentialOpportunityEnginePage() {
 
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-charcoal text-neutral-400 text-xs font-mono font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-volt" />
-                  <span>Zero-Hallucination · Official Portals</span>
+                  <span>Official links · last-checked dates on every entry</span>
                 </span>
               </div>
 
@@ -116,7 +118,7 @@ export function CredentialOpportunityEnginePage() {
               </h1>
 
               <p className="text-sm sm:text-base text-neutral-400 font-medium leading-relaxed max-w-2xl">
-                Explore proctored certifications with <strong className="text-white">Indian student fee waivers & INR pricing</strong>, premier campus hackathons (<strong className="text-white">Flipkart GRiD, SIH, Goldman Sachs</strong>) with direct hiring routes, and funded fellowships (<strong className="text-white">GSoC, C4GT, LFX</strong>) with public commit proof.
+                Certifications, competitions, open-source programmes and research fellowships across {domainCount} domains, from software and cloud to healthcare, core engineering and finance. Each entry links to the organiser's own page and shows when we last checked its fee and dates; where a fee or date is not published, we say so.
               </p>
             </div>
 

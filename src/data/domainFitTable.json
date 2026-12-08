@@ -14,7 +14,8 @@
       "name": "Distributed Systems & Architecture",
       "aliases": [
         "Distributed Systems",
-        "High-Scale Backend & Distributed Architecture"
+        "High-Scale Backend & Distributed Architecture",
+        "Backend & Distributed Systems"
       ]
     },
     {
@@ -22,14 +23,16 @@
       "name": "FinTech & High-Integrity Systems",
       "aliases": [
         "FinTech Engineering",
-        "FinTech & High-Integrity Systems"
+        "FinTech & High-Integrity Systems",
+        "FinTech & Payments"
       ]
     },
     {
       "id": "fullstack_web",
       "name": "Full-Stack Web Development",
       "aliases": [
-        "Full-Stack Web"
+        "Full-Stack Web",
+        "Full-Stack & Frontend"
       ]
     },
     {
@@ -39,7 +42,8 @@
         "ML Engineering",
         "AI/ML Applications",
         "GenAI & LLM Engineering",
-        "Generative AI & LLMOps"
+        "Generative AI & LLMOps",
+        "Machine Learning"
       ]
     },
     {
@@ -58,7 +62,8 @@
         "Cloud Architecture & DevOps",
         "Cloud Native & Containers",
         "Cloud Infrastructure & Kubernetes",
-        "Cloud Native & DevOps Engineering"
+        "Cloud Native & DevOps Engineering",
+        "Cloud, DevOps & Platform"
       ]
     },
     {
@@ -67,7 +72,8 @@
       "aliases": [
         "Security & Platform",
         "Cybersecurity & Defense",
-        "Applied Security & Cryptography"
+        "Applied Security & Cryptography",
+        "Security & Cryptography"
       ]
     },
     {
@@ -75,7 +81,8 @@
       "name": "Mobile Engineering & Cross-Platform",
       "aliases": [
         "Mobile Engineering",
-        "Mobile Engineering & Cross-Platform"
+        "Mobile Engineering & Cross-Platform",
+        "Mobile Development"
       ]
     },
     {
@@ -83,7 +90,8 @@
       "name": "Computer Science Fundamentals & Algorithms",
       "aliases": [
         "Computer Science Fundamentals",
-        "Algorithms & Applied Math"
+        "Algorithms & Applied Math",
+        "CS Fundamentals & Algorithms"
       ]
     },
     {
