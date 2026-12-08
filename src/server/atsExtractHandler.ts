@@ -38,6 +38,7 @@ export type AtsExtractResponse =
       promptVersion: string;
       extraction: AiExtraction;
       droppedClaims: number;
+      downgradedClaims: number;
     }
   | { available: false; reason: ExtractUnavailableReason; message: string }
   | { available: false; reason: 'bad_request'; message: string };
@@ -174,6 +175,7 @@ export async function handleAtsExtract(
       promptVersion: AI_EXTRACTION_PROMPT_VERSION,
       extraction: verified.extraction,
       droppedClaims: verified.droppedClaims,
+      downgradedClaims: verified.downgradedClaims,
     },
   };
 }

@@ -10,7 +10,7 @@ import type { AiExtraction } from './extractionContract';
 import type { AtsExtractResponse } from '@/server/atsExtractHandler';
 
 export type AiEvidenceOutcome =
-  | { ok: true; model: string; extraction: AiExtraction; droppedClaims: number; redactedFields: number }
+  | { ok: true; model: string; extraction: AiExtraction; droppedClaims: number; downgradedClaims: number; redactedFields: number }
   | { ok: false; reason: string; message: string };
 
 function restoreExtraction(extraction: AiExtraction, replacements: PiiReplacement[]): AiExtraction {
@@ -71,6 +71,7 @@ export async function requestAiEvidence(
     model: body.model,
     extraction: restoreExtraction(body.extraction, replacements),
     droppedClaims: body.droppedClaims,
+    downgradedClaims: body.downgradedClaims ?? 0,
     redactedFields: resume.replacements.length,
   };
 }
