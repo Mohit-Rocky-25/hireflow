@@ -3,7 +3,7 @@
 // ============================================================
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuthStore } from './useAuthStore';
 import { SignInButton } from './SignInButton';
 import { isSupabaseRuntimeConfigured } from './supabaseClient';
@@ -24,6 +24,10 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
 }) => {
   const status = useAuthStore((s) => s.status);
   const cloudConfigured = isSupabaseRuntimeConfigured();
+  const location = useLocation();
+  // Send the user back to the exact page they asked for (e.g. /my-space/scans), falling back to returnTo.
+  const requestedPath = `${location.pathname}${location.search}`;
+  const effectiveReturnTo = location.pathname && location.pathname !== '/' ? requestedPath : returnTo;
 
   if (status === 'loading') {
     return (
@@ -34,8 +38,8 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
   }
 
   if (status !== 'authenticated') {
-    const registerUrl = returnTo
-      ? `/register?returnTo=${encodeURIComponent(returnTo)}`
+    const registerUrl = effectiveReturnTo
+      ? `/register?returnTo=${encodeURIComponent(effectiveReturnTo)}`
       : '/register';
     return (
       <div className="rounded-2xl border border-[#24241c] bg-[#10100d] p-7 max-w-md mx-auto my-12 space-y-4 text-[#f1f1e8]">
@@ -53,7 +57,7 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
             <span>Register Demo Session</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-          {cloudConfigured && <SignInButton returnTo={returnTo} />}
+          {cloudConfigured && <SignInButton returnTo={effectiveReturnTo} />}
         </div>
       </div>
     );

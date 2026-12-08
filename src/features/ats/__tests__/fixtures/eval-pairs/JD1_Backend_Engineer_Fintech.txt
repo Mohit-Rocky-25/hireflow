@@ -1,0 +1,30 @@
+Backend Engineer (SDE-2), Payments Platform
+Company: Ledgerline Fintech Pvt Ltd (fictional)
+Location: Bengaluru, India (Hybrid)
+Experience: 3-6 years
+
+About Us:
+Ledgerline runs a UPI and card payments switch for 40 partner banks. Our wider stack includes Kafka, Kubernetes, Terraform, Snowflake and a React dashboard, and our data team uses Spark.
+
+About the Role:
+You will own services in the payments ledger that move money in real time. You will design REST APIs, tune PostgreSQL queries and keep p99 latency low during festival-sale peaks.
+
+Requirements:
+- 3+ years of professional backend development experience.
+- Strong programming skills in Java or Kotlin.
+- Hands-on experience with Spring Boot and building microservices.
+- Solid understanding of PostgreSQL or MySQL, including query optimisation and indexing.
+- Experience with Redis caching.
+- Experience with AWS (EC2, S3, AWS Lambda).
+- Experience writing unit and integration tests (JUnit).
+
+Nice to Have:
+- Exposure to Kafka or RabbitMQ.
+- Experience with Docker.
+
+Not Required:
+- Kubernetes experience is NOT required; the platform team runs the clusters.
+- Prior payments-domain experience is not mandatory.
+
+Benefits:
+- Health insurance, ESOPs, learning budget.

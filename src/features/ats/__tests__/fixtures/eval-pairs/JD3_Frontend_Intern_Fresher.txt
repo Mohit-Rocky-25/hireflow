@@ -1,0 +1,22 @@
+Frontend Developer (Fresher / 2027 Graduates)
+Company: Pixelpatch Studios (fictional)
+Location: Hyderabad, India
+Experience: 0-1 years
+
+About the Role:
+Join our web team to build accessible, fast React interfaces for our design-collaboration product.
+
+Requirements:
+- Bachelor's degree in CS/IT or related branch (2026 or 2027 graduates).
+- Good knowledge of HTML/CSS and JavaScript.
+- Hands-on experience with React through projects or internships.
+- Familiarity with TypeScript.
+- Experience using Git and GitHub.
+- Understanding of REST APIs and how to consume them from a frontend.
+
+Preferred:
+- Experience with Tailwind CSS or styled-components.
+- Exposure to testing with Jest or React Testing Library.
+- Basic knowledge of AWS or Firebase hosting.
+
+AWS certification is NOT required.

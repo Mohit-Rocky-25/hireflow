@@ -22,6 +22,7 @@ import {
 import { useAtsRoasterController, STAGED_MESSAGES } from '../../../../features/ats/hooks/useAtsRoasterController';
 import { TargetTier, ExperienceLevel } from '../../../../features/ats/components/AtsInputSection';
 import { ExportDossierButton } from '../../../../features/dossier/ExportDossierButton';
+import { AiEvidencePanel } from '../../../../features/ats/components/AiEvidencePanel';
 import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
 import { bandLabel } from '../../../../features/ats/engine/bandLabel';
 import { buildFallbackAuditEntry, buildQuickRoastProjection } from '../../../../pages/tools/ResumeChecker';
@@ -568,6 +569,14 @@ export function SpruceResumeCheckerPage() {
                     </div>
                   )}
                 </ExpertTip>
+
+                {/* AI evidence check (beta, shadow mode): user-triggered, never changes the V5 score */}
+                <AiEvidencePanel
+                  resumeText={resumeText}
+                  jdText={jobText}
+                  candidateName={engineResult.candidateName || engineResult.audit?.contactInfo?.name || null}
+                  variant="spruce"
+                />
 
                 {/* 3. Report Navigation Tabs */}
                 <Tabs

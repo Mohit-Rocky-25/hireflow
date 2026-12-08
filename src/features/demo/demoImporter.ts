@@ -13,6 +13,13 @@ import { projectAuditsToScanRecords, projectAuditsToAtsHistory } from '@/lib/clo
  * Imports a sample dataset purely into in-memory session stores for unit tests & guest previews.
  * Never persists to browser localStorage or offline outboxes.
  */
+/** Existing (user-created) records first, then sample records whose id is not already present. */
+function mergeById<T extends { id: string }>(existing: readonly T[] | undefined, sample: readonly T[]): T[] {
+  const prior = existing ?? [];
+  const seen = new Set(prior.map((r) => r.id));
+  return [...prior, ...sample.filter((r) => !seen.has(r.id))];
+}
+
 export async function importDataset(ds: DemoDataset, _unusedSyncFlag = false): Promise<void> {
   for (const snap of ds.snapshots) {
     cacheSnapshotInMemory(snap);
@@ -34,10 +41,13 @@ export async function importDataset(ds: DemoDataset, _unusedSyncFlag = false): P
   const eventsMap: Record<string, typeof ds.events[0]> = {};
   for (const e of ds.events) eventsMap[e.id] = e;
 
+  // Keep anything the user already ran in this tab (e.g. a guest scan before registering a demo session):
+  // sample records are added alongside it, never in place of it.
+  const priorAudit = useAuditStore.getState();
   useAuditStore.setState({
-    entries: auditsMap,
-    events: eventsMap,
-    gapStatus: ds.gapOverlay,
+    entries: { ...auditsMap, ...priorAudit.entries },
+    events: { ...eventsMap, ...priorAudit.events },
+    gapStatus: { ...ds.gapOverlay, ...priorAudit.gapStatus },
   });
 
   const targetsMap: Record<string, typeof ds.targets[0]> = {};
@@ -55,11 +65,11 @@ export async function importDataset(ds: DemoDataset, _unusedSyncFlag = false): P
   });
 
   useScanHistoryStore.setState({
-    scans: projectAuditsToScanRecords(ds.audits),
+    scans: mergeById(useScanHistoryStore.getState().scans, projectAuditsToScanRecords(ds.audits)),
   });
 
   useAtsToolStore.setState({
-    scanHistory: projectAuditsToAtsHistory(ds.audits),
+    scanHistory: mergeById(useAtsToolStore.getState().scanHistory, projectAuditsToAtsHistory(ds.audits)),
   });
 }
 

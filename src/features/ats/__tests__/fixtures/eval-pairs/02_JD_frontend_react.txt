@@ -1,0 +1,40 @@
+  Frontend Engineer - React and TypeScript
+  Northstar Workflow Cloud | Bengaluru / Hybrid, India
+
+   LEVEL                                                                                       REFERENCE
+   2-4 years | Full-time                                                                       HF-EVAL-02
+
+
+  ABOUT THE COMPANY AND TEAM
+  Northstar Workflow Cloud develops a configurable operations platform for mid-market companies. The frontend group works with
+  product design and API teams to ship reliable interfaces for high-volume business workflows.
+
+  WHAT YOU WILL DO
+  - Build and maintain production interfaces using React 18+, TypeScript and Next.js App Router.
+  - Own complex client state with Redux Toolkit and integrate REST and GraphQL services.
+  - Create reusable, documented UI primitives and collaborate with design through Figma and a shared component library.
+  - Improve accessibility to WCAG 2.1 AA expectations and monitor Core Web Vitals on key journeys.
+  - Write unit and interaction tests with Jest and React Testing Library, plus browser-level tests in Playwright.
+  - Partner with product, design and backend engineering to estimate work, review code and ship incremental releases.
+
+  WHAT WE ARE LOOKING FOR
+  - 2-4 years building and maintaining customer-facing web applications.
+  - Strong React and TypeScript skills, including hooks, component composition and asynchronous UI states.
+  - Hands-on Next.js App Router experience and an understanding of server-side rendering and client boundaries.
+  - Production experience with Redux Toolkit or an equivalent Redux-based state architecture.
+  - Practical integration experience with REST and GraphQL APIs.
+  - Automated testing experience with Jest / React Testing Library and Playwright; working knowledge of accessibility and performance
+    measurement.
+
+  NICE TO HAVE
+  - Experience maintaining a design system or Storybook component library.
+  - Familiarity with analytics instrumentation, feature flags and frontend error monitoring.
+
+  INTERVIEW CONTEXT
+  The interview includes a component-design discussion, a debugging exercise and a review of a UI feature the candidate has
+  shipped.
+
+
+
+
+SYNTHETIC SAMPLE | JOB DESCRIPTION 02                                                                                                   1

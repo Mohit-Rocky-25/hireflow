@@ -1,0 +1,39 @@
+  Backend Software Engineer (Java)
+  MeridianPay Technologies | Pune / Hybrid, India
+
+   LEVEL                                                                                      REFERENCE
+   1-3 years | Full-time                                                                      HF-EVAL-01
+
+
+  ABOUT THE COMPANY AND TEAM
+  MeridianPay builds payment and account infrastructure for growing digital businesses. The engineering team owns
+  customer-facing APIs, internal ledgers and event-driven services used by partner platforms.
+
+  WHAT YOU WILL DO
+  - Design, implement and maintain backend services using Java 17+ and Spring Boot.
+  - Build versioned REST APIs, validate payloads and document contracts for internal and partner consumers.
+  - Model relational data in PostgreSQL; investigate query plans, indexes, transactions and data consistency issues.
+  - Write automated unit and integration tests using JUnit and Mockito or comparable frameworks.
+  - Contribute to event-driven workflows using Kafka or RabbitMQ, including retries and idempotent processing.
+  - Package services with Docker, participate in code reviews and support deployments and production incidents.
+
+  WHAT WE ARE LOOKING FOR
+  - 1-3 years of professional backend or platform engineering experience, with evidence of shipping production code.
+  - Strong Java fundamentals and hands-on Spring Boot experience; familiarity with JPA/Hibernate is expected.
+  - Practical SQL and relational database experience, preferably PostgreSQL or MySQL.
+  - Experience designing REST APIs and securing service endpoints using JWT or OAuth 2.0.
+  - Exposure to at least one message broker (Kafka or RabbitMQ) and container workflows (Docker).
+  - Ability to write maintainable tests, use Git and explain debugging decisions clearly.
+
+  NICE TO HAVE
+  - AWS experience, Redis, Kubernetes, observability tooling or payment-domain exposure.
+  - Experience with Testcontainers, CI pipelines and service-level performance troubleshooting.
+
+  INTERVIEW CONTEXT
+  Candidates should be able to discuss one production feature end to end, including design choices, failure handling, testing and
+  operational follow-through.
+
+
+
+
+SYNTHETIC SAMPLE | JOB DESCRIPTION 01                                                                                               1

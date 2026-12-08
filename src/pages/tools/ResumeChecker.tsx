@@ -73,6 +73,7 @@ import {
 } from '../../features/ats/engine/authoritativeSnapshot';
 import { exportDossier } from '../../features/dossier/exportDossier';
 import { ExportDossierButton } from '../../features/dossier/ExportDossierButton';
+import { AiEvidencePanel } from '@/features/ats/components/AiEvidencePanel';
 import { slug, makeTargetKey } from '../../domain/ids';
 import { sha256Hex } from '../../lib/crypto/sha256';
 import { normalizeText } from '../../lib/text/normalize';
@@ -1046,6 +1047,16 @@ export function ResumeChecker() {
                   roleTitle={detectedRoleTitle}
                   className="mb-6"
                 />
+
+                {/* AI evidence check (beta, shadow mode): user-triggered, never changes the V5 score */}
+                <div className="mb-6">
+                  <AiEvidencePanel
+                    resumeText={resumeText}
+                    jdText={jobText}
+                    candidateName={engineResult.candidateName || engineResult.audit?.contactInfo?.name || null}
+                    variant="classic"
+                  />
+                </div>
 
                 {/* Layout Section C: Tab Bar with Exactly 4 Tabs */}
                 <div className="space-y-6">

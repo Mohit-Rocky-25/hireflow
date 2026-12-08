@@ -1,0 +1,46 @@
+ Arjun Mehta
+ BACKEND ENGINEER | JAVA | SPRING BOOT | DISTRIBUTED SERVICES
+ Pune, Maharashtra | arjun.mehta@example.com | XXXXX 10001 (masked)
+
+ SUMMARY
+ Backend engineer with nearly 3 years of experience building and supporting Java services for commerce and fulfilment workflows.
+ Comfortable taking features from API design through database changes, automated tests, containerized delivery and production
+ support. Known for tracing latency across service boundaries and documenting operational trade-offs.
+
+ CORE TECHNOLOGIES
+ Languages: Java 17, SQL, Bash (working knowledge)
+ Backend: Spring Boot 3, Spring MVC, Spring Data JPA, Hibernate, REST, OpenAPI, Bean Validation
+ Data and messaging: PostgreSQL, Redis, Apache Kafka, database indexing, transaction management
+ Quality and delivery: JUnit 5, Mockito, Testcontainers, Maven, Git, Docker, GitHub Actions
+ Security and cloud: JWT, OAuth 2.0 fundamentals, AWS EC2 and S3; Kubernetes concepts
+
+ PROFESSIONAL EXPERIENCE
+ Backend Engineer | CobaltCart Technologies, Pune | Apr 2024 - Nov 2026
+ - Built and maintained 11 Spring Boot endpoints for cart, order and inventory workflows; added request validation and consistent error
+    responses used by three internal clients.
+ - Reworked two high-traffic PostgreSQL queries and introduced composite indexes, reducing p95 response time from 740 ms to 390
+    ms on the team's monitored order-search path.
+ - Implemented Kafka-based inventory update handling with idempotency keys and retry routing; reduced duplicate stock adjustments
+    reported by operations by 32% over the next release cycle.
+ - Added JUnit and Mockito coverage for service and controller layers; raised measured line coverage in the order module from 54% to
+    81%.
+ - Containerized a legacy service with Docker and added GitHub Actions checks for tests and image builds; participated in a rotating
+    production-support schedule and wrote two incident runbooks.
+
+ SELECTED ENGINEERING WORK
+ Payment Reconciliation Worker | Internal platform improvement | Jan 2026 - Mar 2026
+ - Developed a scheduled reconciliation worker that compared payment events with settlement records, surfaced mismatches to an
+   operations queue and retained an audit trail for replay.
+ - Used Spring Batch, PostgreSQL and object storage; designed restart-safe processing around business-date partitions. The tool cut a
+   recurring manual review from roughly 90 minutes to 25 minutes per run.
+
+ EDUCATION
+ B.Tech, Computer Science and Engineering | Deccan Institute of Technology, Pune | 2020 - 2024 | CGPA: 8.4/10
+
+ CERTIFICATION
+ AWS Certified Cloud Practitioner | 2025
+
+
+
+
+SYNTHETIC SAMPLE | RESUME 01                                                                                                              1

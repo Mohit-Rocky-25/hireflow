@@ -1,4 +1,4 @@
-import { defineConfig, Plugin } from 'vite'
+import { defineConfig, loadEnv, Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import crypto from 'node:crypto'
@@ -6,6 +6,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { runHybridAnalysis } from './src/lib/ats/pipeline'
+import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES, DEFAULT_GEMINI_EXTRACTION_MODEL } from './src/server/atsExtractHandler'
 
 export const ATS_MAX_BODY_BYTES = 256 * 1024;
 export const ATS_MAX_RESUME_CHARS = 100_000;
@@ -375,8 +376,8 @@ export function createAtsAnalyzeMiddleware(options: AtsMiddlewareOptions = {}) {
           return;
         }
 
-        const rawModel = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
-        const model = /^[a-zA-Z0-9._-]+$/.test(rawModel) ? rawModel : 'gemini-2.0-flash';
+        const rawModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_EXTRACTION_MODEL;
+        const model = /^[a-zA-Z0-9._-]+$/.test(rawModel) ? rawModel : DEFAULT_GEMINI_EXTRACTION_MODEL;
         const prompt = buildHardenedGeminiPrompt({ resumeText, jdText, facts });
 
         const controller = new AbortController();
@@ -458,13 +459,92 @@ export function createAtsAnalyzeMiddleware(options: AtsMiddlewareOptions = {}) {
   };
 }
 
+/**
+ * Dev-server route for POST /api/ats/extract (AI evidence extraction, shadow mode).
+ * Same transport guards as /api/ats/analyze; the work is done by src/server/atsExtractHandler.ts,
+ * which the Vercel function api/ats/extract.ts also uses.
+ */
+export function createAtsExtractMiddleware(options: { fetchImpl?: typeof fetch; maxBodyBytes?: number } = {}) {
+  const maxBodyBytes = options.maxBodyBytes ?? ATS_EXTRACT_MAX_BODY_BYTES;
+  const fetchFn = options.fetchImpl ?? fetch;
+  return (req: any, res: any, next: any) => {
+    const pathname = String(req?.url || '').split('?')[0];
+    if (pathname !== '/api/ats/extract') {
+      if (typeof next === 'function') next();
+      return;
+    }
+    if (!isAllowedDevOriginAndHost(req.headers)) {
+      sendJson(res, 403, { available: false, reason: 'bad_request', message: 'Origin or host is not allowed.' });
+      return;
+    }
+    if (req.method !== 'POST') {
+      sendJson(res, 405, { available: false, reason: 'bad_request', message: 'Only POST is supported.' }, { Allow: 'POST' });
+      return;
+    }
+    const mediaType = (getHeaderValue(req.headers, 'content-type') || '').split(';')[0].trim().toLowerCase();
+    if (mediaType !== 'application/json') {
+      sendJson(res, 415, { available: false, reason: 'bad_request', message: 'Content-Type must be application/json.' });
+      return;
+    }
+    const chunks: Buffer[] = [];
+    let total = 0;
+    let aborted = false;
+    req.on('data', (chunk: any) => {
+      if (aborted) return;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), 'utf8');
+      total += buf.length;
+      if (total > maxBodyBytes) {
+        aborted = true;
+        chunks.length = 0;
+        if (typeof req.destroy === 'function') req.destroy();
+        sendJson(res, 413, { available: false, reason: 'bad_request', message: 'Request payload exceeds maximum allowed size.' });
+        return;
+      }
+      chunks.push(buf);
+    });
+    req.on('error', () => {
+      if (aborted) return;
+      aborted = true;
+      sendJson(res, 400, { available: false, reason: 'bad_request', message: 'Unable to read request body.' });
+    });
+    req.on('end', async () => {
+      if (aborted) return;
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(Buffer.concat(chunks, total).toString('utf8') || '{}', (key, value) =>
+          DANGEROUS_JSON_KEYS.has(key) ? undefined : value
+        );
+      } catch {
+        sendJson(res, 400, { available: false, reason: 'bad_request', message: 'Invalid JSON request body.' });
+        return;
+      }
+      try {
+        const result = await handleAtsExtract(sanitizeJsonValue(parsed), {
+          GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+          GEMINI_MODEL: process.env.GEMINI_MODEL,
+        }, fetchFn);
+        sendJson(res, result.status, result.body as unknown as Record<string, unknown>);
+      } catch {
+        sendJson(res, 200, { available: false, reason: 'upstream_error', message: 'AI extraction failed unexpectedly.' });
+      }
+    });
+  };
+}
+
 function atsApiPlugin(): Plugin {
   return {
     name: 'ats-api-server',
     apply: 'serve',
     configureServer(server) {
       if (process.env.VITEST) return;
+      // Vite does not put .env values into process.env for server code. Load only the Gemini
+      // server-side keys (never VITE_-prefixed, never sent to the browser bundle).
+      const fileEnv = loadEnv(server.config.mode, server.config.envDir || process.cwd(), '');
+      for (const key of ['GEMINI_API_KEY', 'GEMINI_MODEL']) {
+        if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key];
+      }
       server.middlewares.use(createAtsAnalyzeMiddleware());
+      server.middlewares.use(createAtsExtractMiddleware());
     },
   };
 }

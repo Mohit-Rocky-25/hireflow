@@ -164,7 +164,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
 
-    // 1. Capture authoritative UI Score, Band, Role Title, and 7 Dimensions
+    // 1. Capture authoritative UI Score, Band, Role Title, and 5 V5 pillars
     const midpointText = await page.locator('text=/Midpoint:\\s*\\d+\\/100/').first().textContent();
     const uiScoreMatch = midpointText?.match(/(\d+)\/100/);
     expect(uiScoreMatch).toBeTruthy();
@@ -180,22 +180,21 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText(new RegExp(`${uiScore}`)).first()).toBeVisible();
     await page.getByRole('button', { name: /Close dialog/i }).click();
 
-    // Verify 1. Overview: all 7 Dimensions rendered with numeric scores & weights
+    // Verify 1. Overview: all 5 V5 pillars rendered with numeric scores & weights
     await page.getByRole('button', { name: /1\. Overview/i }).click();
+    // V5 canonical scoring (spec 3.0.0 / engine 5.0.0): 5 weighted pillars.
     const overviewExpectedDimensions = [
-      'Must-Have Skill Coverage',
-      'Evidence & Implementation Depth',
-      'Impact & Quantified Numerical Metrics',
-      'Project Relevance & Open-Source Signals',
-      'Seniority Alignment & Experience Fit',
-      'Format, Layout & Parsing Safety',
-      'Target Company Tier Alignment',
+      'Requirement Coverage',
+      'Evidence Quality',
+      'Project & Practical Readiness',
+      'Parser-Friendliness',
+      'Experience & Seniority Fit',
     ];
     for (const dimLabel of overviewExpectedDimensions) {
       await expect(page.getByText(dimLabel).first()).toBeVisible();
     }
 
-    // Extract 7 dimension contributions & weights directly from Overview DOM
+    // Extract 5 pillar contributions & weights directly from Overview DOM
     const uiDimMap: Record<string, { score: number; max: number }> = {};
     for (const dimLabel of overviewExpectedDimensions) {
       const rowText = await page
@@ -275,17 +274,18 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     expect(parsedPdf.fullText).toContain(CANDIDATE_A_EMPLOYER);
     expect(parsedPdf.fullText).toContain(CANDIDATE_A_ROLE);
     expect(parsedPdf.fullText).toContain(`${uiScore}`);
-    expect(parsedPdf.fullText).toContain('Score Reconciliation:');
-    expect(parsedPdf.fullText).toContain('Seniority & Eligibility:');
-    expect(parsedPdf.fullText).toContain('VERIFIED_EXACT');
-    expect(parsedPdf.fullText).toContain('DIRECTLY_SUPPORTED');
+    // Market-standard ATS Roaster PDF (50d02b9c): plain-language sections built from the V5 engine result.
+    expect(parsedPdf.fullText).toContain('Engine 5.0.0');
+    expect(parsedPdf.fullText).toContain('How the score was calculated');
+    expect(parsedPdf.fullText).toContain('Experience fit');
+    expect(parsedPdf.fullText).toContain('Shown in your work');
     expect(parsedPdf.fullText).toContain('18 million records');
-    expect(parsedPdf.fullText).toContain('CREDITED');
 
+    // Each pillar row: "<Pillar> <pillar score>/100 <weight>% <points added>" must match the Overview tab exactly.
+    const escapeRe = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const [dimLabel, vals] of Object.entries(uiDimMap)) {
-      expect(parsedPdf.fullText).toContain(dimLabel);
-      expect(parsedPdf.fullText).toContain(`${vals.score} / ${vals.max} pts`);
-      expect(parsedPdf.fullText).toContain(`${vals.max}%`);
+      const rowRe = new RegExp(`${escapeRe(dimLabel)}\\s+\\d+/100\\s+${vals.max}%\\s+${vals.score.toFixed(1)}`);
+      expect(parsedPdf.fullText, `PDF pillar row for ${dimLabel}`).toMatch(rowRe);
     }
 
     // --- A8: Deep DOCX ZIP + XML Inspection ---
@@ -313,7 +313,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     expect(mdText).toContain(`- **Candidate**: ${CANDIDATE_A_NAME}`);
     expect(mdText).not.toContain('Mohit');
     expect(mdText).toContain(`## Overall Benchmark Score: ${uiScore} / 100`);
-    expect(mdText).toContain('### Layer 1: 7-Dimension Weighted Subscores');
+    expect(mdText).toContain('### Layer 1: 5-Pillar Weighted Subscores');
     expect(mdText).toContain('### Seniority & Eligibility Assessment');
     expect(mdText).toContain('### Layer 2: High-Impact Fix These First');
     expect(mdText).toContain('### Layer 3: Complete Skills Inventory');
@@ -375,11 +375,20 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const mySpaceLink = page.getByRole('link', { name: /View in My Space/i });
     await expect(mySpaceLink).toBeVisible({ timeout: 5_000 });
     await mySpaceLink.click();
-    const dialog = page.getByRole('dialog', { name: /My Space/i });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(CANDIDATE_A_EMPLOYER).first()).toBeVisible();
-    await expect(dialog.getByText(new RegExp(CANDIDATE_A_ROLE, 'i')).first()).toBeVisible();
-    await expect(dialog.getByText(new RegExp(`${uiScore}\\s*of 100`)).first()).toBeVisible();
+    // My Space is now a protected page (not a dialog): a guest is asked to start a demo session,
+    // and the scan they just ran must carry over into My Space -> Scans.
+    await expect(page).toHaveURL(/\/my-space\/scans/);
+    await expect(page.getByRole('heading', { name: /Workspace access required/i })).toBeVisible();
+    await page.getByRole('link', { name: /Register Demo Session/i }).click();
+    await page.getByPlaceholder('e.g. Ananya Rao').fill('E2E Tester');
+    await page.getByPlaceholder('ananya@example.com').fill('e2e@example.com');
+    await page.getByRole('button', { name: /Enter Demo My Space/i }).click();
+    // In-app navigation only: a full reload would clear the RAM-only demo session.
+    await expect(page).toHaveURL(/\/my-space\/scans/);
+    const scansMain = page.locator('main').first();
+    await expect(scansMain.getByText(CANDIDATE_A_EMPLOYER).first()).toBeVisible();
+    await expect(scansMain.getByText(new RegExp(CANDIDATE_A_ROLE, 'i')).first()).toBeVisible();
+    await expect(scansMain.getByText(new RegExp(`\\b${uiScore}\\b`)).first()).toBeVisible();
 
     expect(telemetry.consoleErrors).toHaveLength(0);
     expect(telemetry.pageErrors).toHaveLength(0);
@@ -519,8 +528,18 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     await page.getByRole('button', { name: /1\. Overview/i }).click();
     await expect(page.getByText(/N\/A — Weight redistributed/i).first()).toBeVisible();
-    await expect(page.getByText(/\(Weight: 25 pts\)/)).toBeVisible(); // evidenceDepth redistributed 20 -> 25
-    await expect(page.getByText(/\(Weight: 15 pts\)/).nth(1)).toBeVisible(); // impactMetrics 15 & projectsAndOss 10 -> 15
+    // No stated experience requirement -> V5 fresher profile weights (spec 3.0.0): 40 / 25 / 20 / 15 / 0.
+    const fresherWeights: Array<[string, number]> = [
+      ['Requirement Coverage', 40],
+      ['Evidence Quality', 25],
+      ['Project & Practical Readiness', 20],
+      ['Parser-Friendliness', 15],
+      ['Experience & Seniority Fit', 0],
+    ];
+    for (const [pillar, weight] of fresherWeights) {
+      const row = page.locator('div').filter({ hasText: pillar }).filter({ hasText: `(Weight: ${weight} pts)` }).last();
+      await expect(row, `${pillar} should carry ${weight} pts`).toBeVisible();
+    }
 
     const mdNoEmp = await downloadReportFormat(page, /Markdown Report/i, '.md');
     const mdNoEmpText = mdNoEmp.buffer.toString('utf-8');
@@ -681,14 +700,13 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     await page.getByRole('button', { name: /1\. Overview/i }).click();
     const classicDims: Record<string, string> = {};
+    // V5 canonical pillars (spec 3.0.0 / engine 5.0.0); both designs render the engine trace labels.
     const dimLabels = [
-      'Must-Have Skill Coverage',
-      'Evidence & Implementation Depth',
-      'Impact & Quantified Numerical Metrics',
-      'Project Relevance & Open-Source Signals',
-      'Seniority Alignment & Experience Fit',
-      'Format, Layout & Parsing Safety',
-      'Target Company Tier Alignment',
+      'Requirement Coverage',
+      'Evidence Quality',
+      'Project & Practical Readiness',
+      'Parser-Friendliness',
+      'Experience & Seniority Fit',
     ];
     for (const lbl of dimLabels) {
       const txt = await page
@@ -720,16 +738,8 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const spruceUiScore = Number(spruceScoreText.match(/(\d+)%/)?.[1] ?? NaN);
     expect(spruceUiScore).toBe(classicScore);
 
-    // Collect all 7 Spruce SpecGrid dimension scores before checking strict parity
-    const spruceLabels = [
-      { spruce: 'Must-Have Coverage', classic: 'Must-Have Skill Coverage' },
-      { spruce: 'Evidence Depth', classic: 'Evidence & Implementation Depth' },
-      { spruce: 'Impact Metrics', classic: 'Impact & Quantified Numerical Metrics' },
-      { spruce: 'Projects & OSS', classic: 'Project Relevance & Open-Source Signals' },
-      { spruce: 'Seniority Fit', classic: 'Seniority Alignment & Experience Fit' },
-      { spruce: 'Format & Parse', classic: 'Format, Layout & Parsing Safety' },
-      { spruce: 'Tier Fit', classic: 'Target Company Tier Alignment' },
-    ];
+    // Collect all 5 Spruce SpecGrid pillar scores before checking strict parity
+    const spruceLabels = dimLabels.map((lbl) => ({ spruce: lbl, classic: lbl }));
     const spruceDims: Record<string, string> = {};
     for (const pair of spruceLabels) {
       const cellText = await page
@@ -763,7 +773,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const spruceShowsRealCitationOnOverview =
       (await page.getByText(/18 million records per day/i).count()) > 0;
 
-    // Emit structured comparison BEFORE strict 7-dimension parity assertion
+    // Emit structured comparison BEFORE strict 5-pillar parity assertion
     console.log(
       JSON.stringify({
         test: 'A6_CLASSIC_VS_SPRUCE',
@@ -780,7 +790,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
       })
     );
 
-    // Strictly assert all 7 dimensions match Classic authoritative values
+    // Strictly assert all 5 pillars match Classic authoritative values
     for (const pair of spruceLabels) {
       expect(
         spruceDims[pair.spruce],
@@ -862,7 +872,13 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const spruceMdText = spruceMd.buffer.toString('utf-8');
     expect(spruceMdText).toContain(CANDIDATE_A_NAME);
     expect(spruceMdText).toContain(CANDIDATE_A_EMPLOYER);
-    expect(spruceMdText).toContain('91 / 100');
+    // The exported score must equal the score Spruce shows on screen (V5 engine; not a hard-coded legacy value).
+    const spruceScoreLine =
+      (await page.getByText('Overall ATS Score', { exact: true }).locator('..').textContent()) || '';
+    const spruceOnScreenScore = Number(spruceScoreLine.match(/(\d+)%/)?.[1] ?? NaN);
+    expect(Number.isFinite(spruceOnScreenScore)).toBe(true);
+    expect(spruceMdText).toContain(`## Overall Benchmark Score: ${spruceOnScreenScore} / 100`);
+    expect(spruceMdText).toContain(`Final Score: ${spruceOnScreenScore} / 100`);
 
     await page.getByRole('button', { name: /^Clear$/i }).first().click();
     const spruceScoreStillVisibleAfterClear = await page.getByText(/Overall ATS Score/i).isVisible();

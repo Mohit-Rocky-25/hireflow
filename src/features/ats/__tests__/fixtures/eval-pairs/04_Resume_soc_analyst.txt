@@ -1,0 +1,44 @@
+ Farah Khan
+ SECURITY OPERATIONS | DETECTION TRIAGE | SIEM AND INCIDENT RESPONSE
+ Chennai, Tamil Nadu | farah.khan@example.com | XXXXX 10004 (masked)
+
+ SUMMARY
+ Security operations analyst with about 2 years in a managed detection environment. Experience triaging endpoint and network
+ alerts, enriching investigations with host telemetry and documenting containment recommendations. Most production time has been
+ on Elastic and QRadar; has lab exposure to Microsoft Sentinel and KQL, but has not administered a Sentinel production tenant.
+
+ SECURITY STACK
+ SIEM / analytics: IBM QRadar, Elastic Security, Wazuh; Microsoft Sentinel (lab exposure)
+ Endpoint and telemetry: Sysmon, Windows Event Logs, osquery, Linux audit logs, basic EDR alert triage
+ Detection: Sigma rules, MITRE ATT&CK mapping, YARA fundamentals, Suricata alerts, IOC enrichment
+ Scripting and query: Python (small enrichment scripts), PowerShell fundamentals, KQL basics, Lucene / EQL basics
+ Operations: incident intake, severity classification, evidence preservation, escalation notes, ticket handling
+
+ EMPLOYMENT
+ Security Operations Analyst | RedKite Managed Security, Chennai | Jan 2025 - Nov 2026
+ - Monitored and triaged an average of 25-35 SIEM alerts per shift across Windows, Linux and perimeter telemetry; escalated confirmed
+   incidents under documented severity criteria.
+ - Correlated QRadar offenses with Sysmon and firewall events to investigate suspicious PowerShell activity, repeated authentication
+   failures and unexpected scheduled tasks.
+ - Wrote and tuned 12 Sigma detection rules for common endpoint patterns; paired with a senior analyst to reduce recurring false
+   positives in three alert categories by approximately 18%.
+ - Created Python helpers to enrich IP and hash indicators from approved internal sources, reducing repeated manual lookups during
+   initial triage.
+ - Maintained incident timelines and handover notes; contributed to two tabletop exercises covering ransomware containment and
+   compromised credentials.
+
+ PRACTICAL LAB WORK
+ Cloud Identity Detection Lab | Home lab | 2026
+ - Ingested Windows and Entra ID sample logs into a trial Sentinel workspace; used introductory KQL queries to flag atypical sign-in
+    patterns and document investigation pivots.
+ - Followed guided Defender XDR exercises. No production administration or customer incident ownership in Microsoft security
+    products.
+
+ CERTIFICATIONS AND EDUCATION
+ ISC2 Certified in Cybersecurity (CC) | 2025
+ B.Tech, Information Technology | Coastal Engineering College, Chennai | 2020 - 2024 | CGPA: 8.0/10
+
+
+
+
+SYNTHETIC SAMPLE | RESUME 04                                                                                                            1

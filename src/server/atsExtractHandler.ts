@@ -1,0 +1,179 @@
+// ============================================================
+// HireFlow — server handler for POST /api/ats/extract
+// Shared by the Vite dev middleware and the Vercel function.
+// The Gemini key is read from the server environment only and is
+// never accepted from, or returned to, the client.
+// ============================================================
+
+import { redactPii } from '../lib/ai/piiRedaction';
+import {
+  AI_EXTRACTION_PROMPT_VERSION,
+  AI_EXTRACTION_RESPONSE_SCHEMA,
+  AI_EXTRACTION_SCHEMA_VERSION,
+  buildExtractionPrompt,
+  parseModelJson,
+  verifyExtraction,
+  type AiExtraction,
+} from '../lib/ai/extractionContract';
+
+export const ATS_EXTRACT_MAX_DOC_CHARS = 20_000;
+export const ATS_EXTRACT_MAX_BODY_BYTES = 128 * 1024;
+export const DEFAULT_GEMINI_EXTRACTION_MODEL = 'gemini-3.5-flash-lite';
+const UPSTREAM_TIMEOUT_MS = 30_000;
+const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+export type ExtractUnavailableReason =
+  | 'not_configured'
+  | 'rate_limited'
+  | 'upstream_error'
+  | 'invalid_model_output'
+  | 'timeout';
+
+export type AtsExtractResponse =
+  | {
+      available: true;
+      provider: 'gemini';
+      model: string;
+      schemaVersion: string;
+      promptVersion: string;
+      extraction: AiExtraction;
+      droppedClaims: number;
+    }
+  | { available: false; reason: ExtractUnavailableReason; message: string }
+  | { available: false; reason: 'bad_request'; message: string };
+
+export interface AtsExtractEnv {
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+}
+
+export interface AtsExtractResult {
+  status: number;
+  body: AtsExtractResponse;
+}
+
+function badRequest(message: string): AtsExtractResult {
+  return { status: 400, body: { available: false, reason: 'bad_request', message } };
+}
+
+function unavailable(reason: ExtractUnavailableReason, message: string): AtsExtractResult {
+  return { status: 200, body: { available: false, reason, message } };
+}
+
+function resolveModel(raw: string | undefined): string {
+  const candidate = (raw || '').trim();
+  return /^[a-zA-Z0-9._-]{3,64}$/.test(candidate) ? candidate : DEFAULT_GEMINI_EXTRACTION_MODEL;
+}
+
+function readModelText(data: unknown): string {
+  const candidates = (data as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> })?.candidates;
+  const parts = candidates?.[0]?.content?.parts || [];
+  return parts.map((p) => (typeof p?.text === 'string' ? p.text : '')).join('');
+}
+
+async function callGemini(
+  prompt: string,
+  model: string,
+  apiKey: string,
+  fetchImpl: typeof fetch,
+  useLegacyJsonConfig: boolean
+): Promise<Response> {
+  const generationConfig = useLegacyJsonConfig
+    ? { temperature: 0, responseMimeType: 'application/json', responseSchema: AI_EXTRACTION_RESPONSE_SCHEMA }
+    : {
+        temperature: 0,
+        responseFormat: { text: { mimeType: 'application/json', schema: AI_EXTRACTION_RESPONSE_SCHEMA } },
+      };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+  try {
+    return await fetchImpl(`${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig }),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Validates the request, redacts contact details again (defence in depth), calls Gemini once
+ * (plus one retry with the older JSON config if the newer field is rejected) and returns only
+ * quote-verified claims. Any failure returns { available: false } so the caller keeps the local engine.
+ */
+export async function handleAtsExtract(
+  body: unknown,
+  env: AtsExtractEnv,
+  fetchImpl: typeof fetch = fetch
+): Promise<AtsExtractResult> {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return badRequest('Request body must be a JSON object.');
+  const payload = body as Record<string, unknown>;
+  if (payload.apiKey !== undefined && payload.apiKey !== null && payload.apiKey !== '') {
+    return badRequest('Client-supplied apiKey is not permitted.');
+  }
+  const resumeText = typeof payload.resumeText === 'string' ? payload.resumeText : '';
+  const jdText = typeof payload.jdText === 'string' ? payload.jdText : '';
+  if (resumeText.trim().length < 50 || jdText.trim().length < 50) {
+    return badRequest('resumeText and jdText must each contain at least 50 characters.');
+  }
+  if (resumeText.length > ATS_EXTRACT_MAX_DOC_CHARS || jdText.length > ATS_EXTRACT_MAX_DOC_CHARS) {
+    return badRequest(`resumeText and jdText must each be at most ${ATS_EXTRACT_MAX_DOC_CHARS} characters.`);
+  }
+
+  const apiKey = (env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    return unavailable('not_configured', 'AI extraction is not configured on this server (GEMINI_API_KEY is not set).');
+  }
+  const model = resolveModel(env.GEMINI_MODEL);
+
+  // The browser already redacts; repeat it here so a direct API call cannot send contact details upstream.
+  const safeResume = redactPii(resumeText).text;
+  const safeJd = redactPii(jdText).text;
+  const prompt = buildExtractionPrompt(safeResume, safeJd);
+
+  let response: Response;
+  try {
+    response = await callGemini(prompt, model, apiKey, fetchImpl, false);
+    if (response.status === 400) {
+      response = await callGemini(prompt, model, apiKey, fetchImpl, true);
+    }
+  } catch (err) {
+    const aborted = (err as { name?: string })?.name === 'AbortError';
+    return aborted
+      ? unavailable('timeout', 'The AI provider did not respond in time.')
+      : unavailable('upstream_error', 'The AI provider could not be reached.');
+  }
+
+  if (response.status === 429) {
+    return unavailable('rate_limited', 'The free AI quota is used up for now. Try again later.');
+  }
+  if (!response.ok) {
+    return unavailable('upstream_error', `The AI provider returned an error (HTTP ${response.status}).`);
+  }
+
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    return unavailable('invalid_model_output', 'The AI provider returned an unreadable response.');
+  }
+  const verified = verifyExtraction(parseModelJson(readModelText(data)), safeResume, safeJd);
+  if (!verified) {
+    return unavailable('invalid_model_output', 'The AI response did not match the expected format.');
+  }
+
+  return {
+    status: 200,
+    body: {
+      available: true,
+      provider: 'gemini',
+      model,
+      schemaVersion: AI_EXTRACTION_SCHEMA_VERSION,
+      promptVersion: AI_EXTRACTION_PROMPT_VERSION,
+      extraction: verified.extraction,
+      droppedClaims: verified.droppedClaims,
+    },
+  };
+}

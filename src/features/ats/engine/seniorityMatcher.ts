@@ -476,6 +476,9 @@ export function evaluateSeniorityFit(
 
   const reqMonths = primaryRequirement.requiredMonths;
   const reqYears = primaryRequirement.requiredYears;
+  // Upper bound of a stated band ("1-3 years", "2 to 4 yrs"): inside the band is "meets", never "exceeds".
+  const statedRangeMatch = /(\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)\b/i.exec(primaryRequirement.rawText || '');
+  const statedRangeMaxMonths = statedRangeMatch ? Math.round(parseFloat(statedRangeMatch[2]) * 12) : null;
   const scope = primaryRequirement.scope;
 
   // Gate 1 Core Invariant: If no explicit requirement and no user override, gate is inactive:
@@ -727,9 +730,14 @@ export function evaluateSeniorityFit(
     status = 'PARTIALLY_MEETS_REQUIREMENT';
     scoreFactor = 0.95; // Near boundary active-month factor
   } else if (hasScopeYearOnly && minQualifyingCompleted >= reqMonths) {
-    status = completedMonths >= reqMonths + 12 && minQualifyingCompleted >= reqMonths + 12 ? 'EXCEEDS_REQUIREMENT' : 'MEETS_REQUIREMENT';
+    status =
+      completedMonths >= reqMonths + 12 &&
+      minQualifyingCompleted >= reqMonths + 12 &&
+      (statedRangeMaxMonths === null || minQualifyingCompleted > statedRangeMaxMonths)
+        ? 'EXCEEDS_REQUIREMENT'
+        : 'MEETS_REQUIREMENT';
     scoreFactor = 1.00;
-  } else if (completedMonths >= reqMonths + 12) {
+  } else if (completedMonths >= reqMonths + 12 && (statedRangeMaxMonths === null || completedMonths > statedRangeMaxMonths)) {
     status = 'EXCEEDS_REQUIREMENT';
     scoreFactor = 1.00;
   } else if (completedMonths >= reqMonths) {

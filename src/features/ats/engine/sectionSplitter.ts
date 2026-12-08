@@ -42,6 +42,12 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'industrial training': 'experience',
   'internship experience': 'experience',
   'work & internships': 'experience',
+  'employment': 'experience',
+  'professional employment': 'experience',
+
+  // Skills variants (exact; "core technologies" would otherwise be rejected as a company suffix)
+  'core technologies': 'skills',
+  'technologies and tools': 'skills',
 
   // Project variants
   'project': 'projects',
@@ -168,6 +174,26 @@ function cleanHeadingLabel(raw: string): string {
     .toLowerCase();
 }
 
+const HEADING_KEYWORD_RULES: Array<[RegExp, string]> = [
+  [/\b(?:employment|experience|work history|career history)\b/, 'experience'],
+  [/\b(?:projects?|lab work|labs?|initiatives?|portfolio|case stud(?:y|ies))\b/, 'projects'],
+  [/\b(?:certifications?|certificates?|licen[cs]es?|courses?|learning|training|professional development|additional development)\b/, 'certifications'],
+  [/\b(?:skills?|stack|toolkit|tools|technolog(?:y|ies)|capabilities|competenc(?:y|ies)|expertise|methods)\b/, 'skills'],
+  [/\b(?:education|academics?)\b/, 'education'],
+  [/\b(?:summary|profile|snapshot|objective)\b/, 'summary'],
+  [/\b(?:awards?|achievements?|honou?rs|publications|activities|accomplishments)\b/, 'achievements'],
+];
+
+function matchHeadingByKeyword(rawText: string, cleaned: string): string | null {
+  const label = rawText.trim().replace(/^[#*\-•▪●\s]+/, '').replace(/[:\s]+$/, '');
+  if (!/^[A-Z][A-Z\s&/,\-]{2,45}$/.test(label)) return null;
+  if (cleaned.split(/\s+/).length > 5) return null;
+  for (const [pattern, type] of HEADING_KEYWORD_RULES) {
+    if (pattern.test(cleaned)) return type;
+  }
+  return null;
+}
+
 function matchKnownHeadingType(
   rawText: string,
   options?: { allowCompanySuffixExactOnly?: boolean }
@@ -226,6 +252,13 @@ function matchKnownHeadingType(
         return { type: secType, confidence: 0.88 };
       }
     }
+  }
+
+  // Keyword fallback for short ALL-CAPS headings ("SECURITY STACK", "TOOLS AND METHODS", "PRACTICAL LAB WORK").
+  // Restricted to all-caps labels so project titles or sentences in Title Case are never read as headings.
+  const keywordType = matchHeadingByKeyword(rawText, cleaned);
+  if (keywordType) {
+    return { type: keywordType, confidence: 0.8 };
   }
 
   // Bilingual or parenthesized headings like "कौशल (Skills):" or "अनुभव और प्रोजेक्ट (Experience & Projects):"

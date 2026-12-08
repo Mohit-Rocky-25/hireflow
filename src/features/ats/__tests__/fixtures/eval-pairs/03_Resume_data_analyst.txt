@@ -1,0 +1,48 @@
+ Rahul Verma
+ DATA ANALYST | SQL | PYTHON | REPORTING AND EXPERIMENTATION
+ Hyderabad, Telangana | rahul.verma@example.com | XXXXX 10003 (masked)
+
+ SUMMARY
+ Entry-level analyst with internship experience turning operational and product data into recurring reports. Enjoys validating source
+ data, asking follow-up questions about metric definitions and explaining trends to non-technical stakeholders. Academic work
+ includes cohort analysis and a small controlled experiment.
+
+ TOOLS AND METHODS
+ Querying: SQL (PostgreSQL, joins, CTEs, window functions), BigQuery (basic)
+ Python: pandas, NumPy, matplotlib, Jupyter Notebook; CSV cleanup and exploratory analysis
+ BI and spreadsheets: Tableau, Excel, PivotTables, Power Query, Google Sheets; introductory Power BI coursework
+ Analysis: funnel analysis, cohort retention, descriptive statistics, A/B testing basics, data quality checks
+
+ INTERNSHIP EXPERIENCE
+ Data Analyst Intern | Loopline Retail Services, Hyderabad | Feb 2026 - Aug 2026
+ - Consolidated weekly order and returns extracts from three operational systems using SQL and Python; maintained a data dictionary
+    for 18 recurring fields.
+ - Built Tableau views for order ageing, return reasons and regional fulfilment; operations leads used the dashboard in the Monday
+    review instead of manually combining spreadsheets.
+ - Investigated an increase in late dispatches by comparing warehouse, carrier and order cohorts; identified two regions contributing
+    most of the rise and prepared a drill-down for the operations manager.
+ - Added null, duplicate and date-range checks to the reporting notebook. The recurring preparation process moved from about 4 hours
+    to 2.5 hours per week.
+
+ ACADEMIC AND INDEPENDENT PROJECTS
+ Online Grocery Retention Study | Capstone | Aug 2025 - Dec 2025
+ - Analysed 42,000 anonymised transaction rows in PostgreSQL and pandas; defined repeat purchase as a second completed order
+   within 30 days.
+ - Compared first-order cohorts by acquisition channel and used a two-proportion test to explore a checkout reminder experiment. The
+   study found a 3.4 percentage-point difference in the sample; results were observational for channel comparisons and not presented
+   as causal.
+ Public Transport Delay Explorer | Individual project | 2025
+ - Cleaned a public CSV dataset, created weekday and route summaries, and published an interactive Tableau workbook with filters for
+   month and route.
+
+ EDUCATION
+ B.Sc., Statistics and Computer Applications | Suryodaya University, Hyderabad | 2023 - 2026 | 8.6/10
+
+ LEARNING
+ Google Data Analytics Professional Certificate | Completed 2025
+ Power BI learning path | In progress; no professional Power BI deployment experience
+
+
+
+
+SYNTHETIC SAMPLE | RESUME 03                                                                                                            1

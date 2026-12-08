@@ -1,0 +1,26 @@
+Data Analyst, Growth Analytics
+Company: Kirana Konnect (fictional)
+Location: Gurugram, India
+Experience: 2-4 years
+
+About Kirana Konnect:
+We are a B2B grocery marketplace serving 60,000 retailers. Engineering uses Go, Kubernetes and Airflow.
+
+What you will do:
+- Build dashboards that track retention, repeat-order rate and churn for the growth team.
+- Design and analyse A/B tests for pricing and onboarding experiments.
+- Partner with product managers to define metrics and present findings to leadership.
+
+Must Have:
+- 2+ years of experience in a data or business analyst role.
+- Advanced SQL (window functions, CTEs).
+- Proficiency in Python (pandas) or R for analysis.
+- Experience with Tableau or Power BI.
+- Working knowledge of A/B testing and basic statistics (hypothesis testing, confidence intervals).
+- Strong communication and stakeholder management skills.
+
+Good to Have:
+- Experience with dbt or Airflow.
+- Familiarity with Google BigQuery.
+
+Not required: machine learning or deep learning experience.

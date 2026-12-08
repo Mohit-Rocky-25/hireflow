@@ -34,9 +34,9 @@ describe('Stage 2 — Static Knowledge Base Validation', () => {
     }
   });
 
-  it('skills.json has 165 skills across all required categories with proper ambiguity tagging', () => {
+  it('skills.json has 177 skills across all required categories with proper ambiguity tagging', () => {
     const data = JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, 'skills.json'), 'utf-8'));
-    expect(data.skills.length).toBe(165);
+    expect(data.skills.length).toBe(177);
 
     const categories = new Set(data.skills.map((s: any) => s.category));
     const requiredCategories = [
@@ -66,18 +66,18 @@ describe('Stage 2 — Static Knowledge Base Validation', () => {
     expect(aws.aliases).toContain('Lambda');
   });
 
-  it('roles.json contains all 12 required roles with valid weights and referenced skill IDs', () => {
+  it('roles.json contains all 13 required roles with valid weights and referenced skill IDs', () => {
     const skillsData = JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, 'skills.json'), 'utf-8'));
     const skillIdSet = new Set(skillsData.skills.map((s: any) => s.id));
 
     const rolesData = JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, 'roles.json'), 'utf-8'));
-    expect(rolesData.roles.length).toBe(12);
+    expect(rolesData.roles.length).toBe(13);
 
     const requiredRoles = [
       'frontend_engineer', 'backend_engineer', 'full_stack_engineer',
       'software_engineer_generic', 'ml_engineer', 'data_scientist',
       'data_engineer', 'devops_sre', 'mobile_android', 'mobile_ios', 'qa_sdet',
-      'security_operations',
+      'security_operations', 'data_analyst',
     ];
 
     const foundRoles = rolesData.roles.map((r: any) => r.id);
