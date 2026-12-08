@@ -1,5 +1,7 @@
 # HireFlow — Complete Product Relationship Map
 
+> **Update 2026-12-08:** Dual-JD Compare (`/tools/jd-compare`) has been removed from HireFlow. `/tools/jd-compare`, `/compare` and `/tools/company-compare` now redirect to the ATS Resume Roaster. Mentions below are historical.
+
 This document separates **Actual Implemented Relationships** (verified in code) from **Missing / Proposed Relationships** (to be built in subsequent phases without fabricating unsupported links).
 
 ---

@@ -67,7 +67,7 @@ export const ResumePicker: React.FC<ResumePickerProps> = ({ onSelectResume, clas
             value={selectedVersionId}
             onChange={handleSelectChange}
             aria-label="Choose Resume"
-            className="w-full appearance-none px-3 py-1.5 pr-8 text-xs font-mono rounded border border-neutral-800 bg-[#10100d] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69] cursor-pointer"
+            className="w-full appearance-none px-3 py-1.5 pr-8 text-xs font-mono rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)] cursor-pointer"
           >
             {activeWorkspaces.length > 0 ? (
               activeWorkspaces.map((ws) => {
@@ -85,7 +85,7 @@ export const ResumePicker: React.FC<ResumePickerProps> = ({ onSelectResume, clas
             ) : null}
             <option value="custom">Paste / Upload custom resume</option>
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral-400">
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-[var(--ms-muted)]">
             <ChevronDown className="w-3.5 h-3.5" />
           </div>
         </div>

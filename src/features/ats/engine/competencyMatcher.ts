@@ -31,7 +31,7 @@ import {
   evaluateLogicalExpression,
 } from './logicalExpression';
 import { IMPLIES_MAP, SKILL_BY_ID } from '../knowledge/taxonomy';
-import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
+import { SINGLE_PARENT_IMPLICATIONS, LISTED_SKILL_CORROBORATION } from '../../../config/impliedSkills';
 import compositeInferenceRules from '../knowledge/compositeInferenceRules.json';
 
 interface CompositeRuleAtom {
@@ -458,6 +458,54 @@ function evaluateOrAlternativesForReq(
   }
 
   return null;
+}
+
+/**
+ * A skill the candidate lists is backed up by hands-on work that uses it without naming it: Java listed
+ * plus a Spring Boot service built at work, or REST listed plus Spring Boot endpoints. Only called when
+ * the skill is already on the resume. Reported as inferred (never verified), citing the bullet itself.
+ */
+function evaluateCorroboratedListedSkill(
+  reqId: string,
+  canonical: string,
+  profile: StructuredCandidateProfile,
+  ledger?: CitationLedger
+): RequirementMatchResult | null {
+  const rule = LISTED_SKILL_CORROBORATION[reqId];
+  const childIds = new Set<string>(rule?.children || []);
+  for (const [childId, implied] of IMPLIES_MAP.entries()) {
+    if (implied.includes(reqId)) childIds.add(childId);
+  }
+  childIds.delete(reqId);
+  if (childIds.size === 0) return null;
+  const records = profile.allEvidenceRecords.filter(
+    (e) =>
+      e.sourceType !== 'SKILLS_SECTION' &&
+      e.competencyIds.some((c) => childIds.has(c)) &&
+      (!rule?.withWords || rule.withWords.test(e.originalText || '')) &&
+      !isNegativePolarity(getEffectivePolarity(e, e.competencyIds.filter((c) => childIds.has(c)))) &&
+      (e.candidateContribution === 'DIRECT_IMPLEMENTATION' ||
+        e.candidateContribution === 'ARCHITECTURE_DESIGN' ||
+        e.candidateContribution === 'OPERATIONAL_RESPONSIBILITY' ||
+        e.candidateContribution === 'OWNERSHIP')
+  );
+  if (records.length === 0) return null;
+  const childId = records[0].competencyIds.find((c) => childIds.has(c)) || '';
+  const childName = resolveCanonicalName(childId, childId);
+  const ids = new Set(records.map((r) => r.id));
+  return {
+    requirementId: reqId,
+    canonical,
+    status: 'PARTIALLY_SATISFIED',
+    matchMethod: 'INFERRED',
+    evidenceIds: records.map((r) => r.id),
+    citationIds: ledger ? ledger.citations.filter((c) => c.evidenceId && ids.has(c.evidenceId) && c.claimSupport !== 'CONTRADICTED').map((c) => c.id) : [],
+    competencyIds: Array.from(new Set([reqId, ...records.flatMap((r) => r.competencyIds)])),
+    evidenceContexts: records.map((r) => `${r.sourceType}::${r.environmentMaturity}`),
+    limitations: [`You list "${canonical}", and your ${childName} work backs it up, but no bullet names "${canonical}" directly.`],
+    explanation: `Listed in your skills and backed up by hands-on ${childName} work.`,
+    confidence: 0.7,
+  };
 }
 
 /**
@@ -1059,6 +1107,10 @@ export function evaluateSingleCompetency(
     const impliedMatch = evaluateImpliedByDemonstratedChild(reqId, canonical, profile, ledger);
     if (impliedMatch) {
       return impliedMatch;
+    }
+    const corroborated = evaluateCorroboratedListedSkill(reqId, canonical, profile, ledger);
+    if (corroborated) {
+      return corroborated;
     }
     matchedEvidence.push(...skillsOnlyRecords);
     status = 'PARTIALLY_SATISFIED';

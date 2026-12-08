@@ -194,7 +194,7 @@
     },
     "junior": {
       "id": "junior",
-      "displayName": "Junior Developer (1-2 YOE)",
+      "displayName": "Junior Developer (1-3 YOE)",
       "typicalBarText": "Junior developer bar requires proven ability to contribute clean, tested code to production repositories, actively participate in code reviews, debug incidents with supervision, and operate basic CI/CD automation.",
       "aliases": ["1-3", "1-2", "junior developer", "sde-1"],
       "keywords": [

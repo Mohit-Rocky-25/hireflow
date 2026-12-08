@@ -9,7 +9,6 @@ import { SpruceResumeCheckerPage } from './pages/ResumeChecker/ResumeCheckerPage
 import { SpruceBuildBriefsPage } from './pages/BuildBriefs/BuildBriefsPage';
 import { SpruceCredentialEnginePage } from './pages/Credentials/CredentialEnginePage';
 import { SpruceCareerPathHubPage } from './pages/CareerPath/CareerPathHubPage';
-import { SpruceCompareJDsPage } from './pages/CompareJDs/CompareJDsPage';
 import { SpruceTalentLensPage } from './pages/TalentLens/TalentLensPage';
 
 describe('Spruce Stage 9: Accessibility & Smoke Test Matrix', () => {
@@ -20,7 +19,6 @@ describe('Spruce Stage 9: Accessibility & Smoke Test Matrix', () => {
     { name: 'BuildBriefsPage', Component: SpruceBuildBriefsPage },
     { name: 'CredentialEnginePage', Component: SpruceCredentialEnginePage },
     { name: 'CareerPathHubPage', Component: SpruceCareerPathHubPage },
-    { name: 'CompareJDsPage', Component: SpruceCompareJDsPage },
     { name: 'TalentLensPage', Component: SpruceTalentLensPage },
   ];
 

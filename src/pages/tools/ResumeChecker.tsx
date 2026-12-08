@@ -3,7 +3,7 @@
 // Deterministic single source of truth with Quick Roast & Deep Roaster
 // ============================================================
 
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, Suspense } from 'react';
 import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
 import {
   ArrowLeft,
@@ -47,7 +47,11 @@ import { WordLimitSource } from '../../lib/config/limits';
 import { resolveTargetJob } from '../../features/career-path/resolveTargetJob';
 import { ConfirmRequirementsModal, ConfirmedRequirement } from '../../features/ats/components/ConfirmRequirementsModal';
 import { RealityFactorsPanel } from '../../components/common/RealityFactorsPanel';
-import { JobRoleProjectBridge } from '../../features/suite/briefs/components/JobRoleProjectBridge';
+// The project-brief bridge pulls in the full project-briefs catalogue (about 1.7 MB); it only shows
+// after a scan, so it loads on demand.
+const JobRoleProjectBridge = React.lazy(() =>
+  import('../../features/suite/briefs/components/JobRoleProjectBridge').then((m) => ({ default: m.JobRoleProjectBridge }))
+);
 import { ResumePreviewModal } from '../../components/common/ResumePreviewModal';
 import { FresherChecksPanel } from '../../components/common/FresherChecksPanel';
 import { DataProvenanceModal } from '../../components/common/DataProvenanceModal';
@@ -939,11 +943,13 @@ export function ResumeChecker() {
                       </div>
                     </div>
 
+                    <Suspense fallback={null}>
                     <JobRoleProjectBridge
                       skills={jobRoleBridgeSkills}
                       roleTitle={detectedRoleTitle}
                       className="mt-6"
                     />
+                    </Suspense>
 
                     <RealityFactorsPanel className="mt-6" />
                   </div>
@@ -1042,11 +1048,13 @@ export function ResumeChecker() {
                 />
 
                 {/* Target Role Skills & Project Brief Bridge */}
+                <Suspense fallback={null}>
                 <JobRoleProjectBridge
                   skills={jobRoleBridgeSkills}
                   roleTitle={detectedRoleTitle}
                   className="mb-6"
                 />
+                </Suspense>
 
                 {/* AI evidence check (beta, shadow mode): user-triggered, never changes the V5 score */}
                 <div className="mb-6">

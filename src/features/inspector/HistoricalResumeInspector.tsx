@@ -21,7 +21,7 @@ export const InspectorView: React.FC<HistoricalResumeInspectorProps> = ({
   const navigate = useNavigate();
 
   const auditId = propAuditId || routeAuditId;
-  const handleClose = propOnClose || (() => navigate('/?my=scans'));
+  const handleClose = propOnClose || (() => navigate('/my-space/scans'));
 
   const {
     audit,
@@ -41,9 +41,9 @@ export const InspectorView: React.FC<HistoricalResumeInspectorProps> = ({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#090907] flex items-center justify-center font-mono text-xs text-neutral-400">
+      <div className="min-h-screen bg-[var(--ms-canvas)] flex items-center justify-center font-mono text-xs text-[var(--ms-muted)]">
         <div className="flex items-center gap-2">
-          <Loader2 className="w-4 h-4 animate-spin text-[#faff69]" />
+          <Loader2 className="w-4 h-4 animate-spin text-[var(--ms-accent-text)]" />
           <span>Loading historical audit snapshot...</span>
         </div>
       </div>
@@ -52,20 +52,20 @@ export const InspectorView: React.FC<HistoricalResumeInspectorProps> = ({
 
   if (error || !audit) {
     return (
-      <div className="min-h-screen bg-[#090907] flex flex-col items-center justify-center p-6 font-mono text-xs text-neutral-300">
-        <div className="max-w-md w-full bg-[#10100d] border border-neutral-800 rounded p-6 text-center space-y-4">
-          <div className="text-rose-400 font-semibold text-sm">
-            Audit Record Not Found
+      <div className="py-16 flex flex-col items-center justify-center text-sm text-[var(--ms-body)]">
+        <div className="max-w-md w-full bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded-2xl p-6 text-center space-y-4">
+          <div className="text-[var(--ms-danger)] font-semibold text-sm">
+            Scan not found
           </div>
-          <p className="text-neutral-500 text-xs">
-            The requested audit could not be located in your local journal or cloud vault.
+          <p className="text-[var(--ms-muted)] text-xs">
+            This scan is not saved in this browser or your account. It may have been deleted, or it was made in another session.
           </p>
           <button
             type="button"
             onClick={handleClose}
-            className="px-4 py-2 rounded bg-[#141410] border border-neutral-700 text-[#faff69] hover:bg-neutral-800 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[var(--ms-surface)] border border-[var(--ms-border-strong)] text-[var(--ms-accent-text)] font-semibold hover:bg-[var(--ms-surface-2)] transition-colors cursor-pointer"
           >
-            Return to Command Center
+            Back to your scans
           </button>
         </div>
       </div>
@@ -73,7 +73,7 @@ export const InspectorView: React.FC<HistoricalResumeInspectorProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#090907] text-neutral-200 flex flex-col">
+    <div className="min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] flex flex-col">
       <InspectorHeader audit={audit} onClose={handleClose} resumeText={resumeText ?? undefined} jdText={jdText ?? undefined} />
 
       <main className="max-w-[1600px] w-full mx-auto p-6 flex-1 flex flex-col space-y-4">

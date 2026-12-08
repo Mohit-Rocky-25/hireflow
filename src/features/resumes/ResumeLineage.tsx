@@ -40,7 +40,7 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
 
   if (sortedVersions.length === 0) {
     return (
-      <div className="p-8 text-center text-neutral-500 font-mono text-xs">
+      <div className="p-8 text-center text-[var(--ms-muted)] font-mono text-xs">
         No versions recorded for this workspace.
       </div>
     );
@@ -48,11 +48,11 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="text-xs font-mono font-semibold text-neutral-400 uppercase tracking-wider mb-2">
+      <div className="text-xs font-mono font-semibold text-[var(--ms-muted)] uppercase tracking-wider mb-2">
         Version Lineage & Branches
       </div>
 
-      <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-px before:bg-neutral-800">
+      <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-px before:bg-[var(--ms-surface-2)]">
         {sortedVersions.map((version) => {
           const isHead = version.id === headVersionId;
           const hash8 = version.snapshotHash.slice(0, 8);
@@ -63,39 +63,39 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
               <div
                 className={`absolute -left-6 top-1 w-3 h-3 rounded-full border-2 transition-colors ${
                   isHead
-                    ? 'bg-[#faff69] border-[#faff69]'
-                    : 'bg-[#10100d] border-neutral-600 group-hover:border-neutral-400'
+                    ? 'bg-[var(--ms-accent)] border-[var(--ms-accent)]'
+                    : 'bg-[var(--ms-surface)] border-[var(--ms-border-strong)] group-hover:border-[var(--ms-muted)]'
                 }`}
               />
 
-              <div className="bg-[#141410] border border-neutral-800 rounded p-4 text-xs font-mono">
+              <div className="bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded p-4 text-xs font-mono">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-neutral-100">{version.label}</span>
+                    <span className="font-semibold text-[var(--ms-ink)]">{version.label}</span>
                     {isHead && (
-                      <span className="px-1.5 py-0.5 text-[10px] rounded bg-[#faff69]/10 text-[#faff69] border border-[#faff69]/30">
+                      <span className="px-1.5 py-0.5 text-[10px] rounded bg-[var(--ms-accent)]/10 text-[var(--ms-accent-text)] border border-[var(--ms-accent)]/30">
                         HEAD
                       </span>
                     )}
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-400 uppercase">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--ms-surface-2)] text-[var(--ms-muted)] uppercase">
                       {version.source}
                     </span>
                   </div>
-                  <div className="text-[10px] text-neutral-500">
-                    {new Date(version.createdAt).toLocaleDateString()} · <span className="font-mono text-neutral-400">{hash8}</span>
+                  <div className="text-[10px] text-[var(--ms-muted)]">
+                    {new Date(version.createdAt).toLocaleDateString()} · <span className="font-mono text-[var(--ms-muted)]">{hash8}</span>
                   </div>
                 </div>
 
                 {version.note && (
-                  <p className="text-[11px] text-neutral-400 mb-3 italic">
+                  <p className="text-[11px] text-[var(--ms-muted)] mb-3 italic">
                     {version.note}
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-neutral-800/80 text-[11px]">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--ms-border)]/80 text-[11px]">
                   <button
                     onClick={() => onSelectVersion(version)}
-                    className="inline-flex items-center gap-1 text-neutral-400 hover:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 text-[var(--ms-muted)] hover:text-[var(--ms-ink)] transition-colors"
                   >
                     <Eye className="w-3 h-3" /> View text
                   </button>
@@ -103,7 +103,7 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
                   {!isHead && (
                     <button
                       onClick={() => onSetHead(version.id)}
-                      className="inline-flex items-center gap-1 text-neutral-400 hover:text-[#faff69] transition-colors"
+                      className="inline-flex items-center gap-1 text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] transition-colors"
                     >
                       <Check className="w-3 h-3" /> Set as head
                     </button>
@@ -111,7 +111,7 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
 
                   <button
                     onClick={() => onBranch(version)}
-                    className="inline-flex items-center gap-1 text-neutral-400 hover:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 text-[var(--ms-muted)] hover:text-[var(--ms-ink)] transition-colors"
                   >
                     <GitBranch className="w-3 h-3" /> Branch from here
                   </button>
@@ -127,8 +127,8 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
                     }}
                     className={`inline-flex items-center gap-1 transition-colors ${
                       selectedForCompare?.id === version.id
-                        ? 'text-[#faff69]'
-                        : 'text-neutral-400 hover:text-neutral-200'
+                        ? 'text-[var(--ms-accent-text)]'
+                        : 'text-[var(--ms-muted)] hover:text-[var(--ms-ink)]'
                     }`}
                   >
                     {selectedForCompare?.id === version.id ? 'Select 2nd to compare' : 'Compare with...'}
@@ -136,7 +136,7 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
 
                   <button
                     onClick={() => handleScanVersion(version)}
-                    className="inline-flex items-center gap-1 text-[#faff69] hover:underline ml-auto"
+                    className="inline-flex items-center gap-1 text-[var(--ms-accent-text)] hover:underline ml-auto"
                   >
                     <Play className="w-3 h-3" /> Scan this version
                   </button>

@@ -7,7 +7,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { PublicNavbar } from '../components/common/PublicNavbar';
-import { careers } from '../careers-core';
+import { LANDING_TOP_COMPANIES } from '../data/landingCompanies';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
 import { CompanyLogo } from '../components/common/CompanyLogo';
 import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
@@ -16,7 +16,7 @@ import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
 const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
-const TOP_COMPANIES = careers.companies.list().slice(0, 24);
+const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
 const FEATURES = [
   {

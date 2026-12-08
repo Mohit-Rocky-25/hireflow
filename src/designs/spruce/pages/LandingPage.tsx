@@ -18,7 +18,7 @@ import {
   MarqueeRibbon,
 } from '../ui';
 import { SpruceIllustrations } from '../illustrations';
-import { careers } from '../../../careers-core';
+import { LANDING_TOP_COMPANIES } from '../../../data/landingCompanies';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
 import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
 import { Check, ArrowRight } from 'lucide-react';
@@ -29,7 +29,7 @@ export function LandingPage() {
   const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
   const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
   const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
-  const TOP_COMPANIES = careers.companies.list().slice(0, 24);
+  const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
   const features = [
     {
@@ -182,7 +182,7 @@ export function LandingPage() {
             </Link>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            {TOP_COMPANIES.map((company: any) => (
+            {TOP_COMPANIES.map((company) => (
               <Link
                 key={company.id}
                 to={`/demo/company/${company.id}`}

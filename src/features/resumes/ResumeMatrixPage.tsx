@@ -119,34 +119,38 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
   };
 
   return (
-    <div className={embedded ? 'text-neutral-200' : 'min-h-screen bg-[#090907] text-neutral-200'}>
+    <div className={embedded ? 'text-[var(--ms-ink)]' : 'min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)]'}>
       <div className={embedded ? '' : 'max-w-[1400px] mx-auto p-6'}>
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-neutral-800">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--ms-border)]">
           <div>
-            <div className="inline-block px-2.5 py-1 text-[11px] font-mono tracking-wider uppercase bg-[#181814] text-[#faff69] border border-[#faff69]/20 rounded mb-2">
-              Resume Matrix
-            </div>
-            <h1 className="text-xl font-mono font-semibold text-neutral-100">
-              Role-Tailored Resumes & Version Tree
-            </h1>
-            <p className="text-xs text-neutral-400">
-              Manage specialized resumes for different role tracks with snapshot-locked version branching.
+            {!embedded && (
+              <div className="inline-block px-2.5 py-1 text-[11px] font-mono tracking-wider uppercase bg-[var(--ms-surface)] text-[var(--ms-accent-text)] border border-[var(--ms-accent)]/20 rounded mb-2">
+                Resume Matrix
+              </div>
+            )}
+            {React.createElement(
+              embedded ? 'h2' : 'h1',
+              { className: embedded ? 'text-2xl font-semibold tracking-tight text-[var(--ms-ink)]' : 'text-xl font-mono font-semibold text-[var(--ms-ink)]' },
+              'Role-Tailored Resumes & Version Tree'
+            )}
+            <p className={embedded ? 'text-sm text-[var(--ms-muted)] mt-1' : 'text-xs text-[var(--ms-muted)]'}>
+              One resume per kind of role, each with its own versions. Scan any version against a job.
             </p>
           </div>
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded bg-[#faff69] text-[#090907] hover:bg-[#ebf059] transition-colors focus:ring-2 focus:ring-[#faff69]"
+            className="inline-flex items-center gap-1.5 px-4 h-9 text-[13px] font-semibold rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors focus:ring-2 focus:ring-[var(--ms-accent)]"
           >
             <Plus className="w-3.5 h-3.5" /> New Workspace
           </button>
         </div>
 
         {errorMsg && (
-          <div className="mt-4 p-3 rounded bg-red-950/40 border border-red-900/50 text-xs font-mono text-red-300 flex items-center justify-between">
+          <div className="mt-4 p-3 rounded bg-[var(--ms-danger)]/10 border border-[var(--ms-danger)]/40 text-xs font-mono text-[var(--ms-danger)] flex items-center justify-between">
             <span>{errorMsg}</span>
-            <button onClick={() => setErrorMsg(null)} className="text-red-400 hover:text-red-200">
+            <button onClick={() => setErrorMsg(null)} className="text-[var(--ms-danger)] hover:text-[var(--ms-danger)]">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -156,12 +160,12 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Rail: Workspaces list */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 uppercase tracking-wider mb-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[var(--ms-muted)] uppercase tracking-wider mb-2">
               <span>Workspaces ({activeWorkspaces.length}/{workspaceLimit})</span>
             </div>
 
             {activeWorkspaces.length === 0 ? (
-              <div className="p-6 rounded bg-[#10100d] border border-neutral-800 text-center font-mono text-xs text-neutral-500">
+              <div className="p-6 rounded bg-[var(--ms-surface)] border border-[var(--ms-border)] text-center font-mono text-xs text-[var(--ms-muted)]">
                 No active workspaces. Click "New Workspace" to create your first resume track.
               </div>
             ) : (
@@ -179,38 +183,38 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     }}
                     className={`p-4 rounded border transition-colors cursor-pointer text-xs font-mono ${
                       isSelected
-                        ? 'bg-[#141410] border-[#faff69]'
-                        : 'bg-[#10100d] border-neutral-800 hover:border-neutral-700'
+                        ? 'bg-[var(--ms-surface)] border-[var(--ms-accent)]'
+                        : 'bg-[var(--ms-surface)] border-[var(--ms-border)] hover:border-[var(--ms-border-strong)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="font-semibold text-neutral-100 text-sm">{ws.name}</span>
+                      <span className="font-semibold text-[var(--ms-ink)] text-sm">{ws.name}</span>
                       {ws.isPrimary && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-[#faff69]">
+                        <span className="inline-flex items-center gap-1 text-[10px] text-[var(--ms-accent-text)]">
                           <Star className="w-3 h-3 fill-current" /> Primary
                         </span>
                       )}
                     </div>
 
-                    <div className="text-[11px] text-neutral-400 mb-2">
-                      Track: <span className="text-neutral-200">{ws.roleTrack || 'General'}</span>
+                    <div className="text-[11px] text-[var(--ms-muted)] mb-2">
+                      Track: <span className="text-[var(--ms-ink)]">{ws.roleTrack || 'General'}</span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-2 border-t border-neutral-800/80">
+                    <div className="flex items-center justify-between text-[10px] text-[var(--ms-muted)] pt-2 border-t border-[var(--ms-border)]/80">
                       <span>Head: {headVer?.label || 'None'}</span>
                       <span>{vCount} version{vCount === 1 ? '' : 's'}</span>
                     </div>
 
                     {/* Actions on active card */}
                     {isSelected && (
-                      <div className="flex items-center gap-2 pt-3 mt-3 border-t border-neutral-800/80 text-[10px]">
+                      <div className="flex items-center gap-2 pt-3 mt-3 border-t border-[var(--ms-border)]/80 text-[10px]">
                         {!ws.isPrimary && (
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               setPrimary(ws.id);
                             }}
-                            className="text-neutral-400 hover:text-[#faff69]"
+                            className="text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]"
                           >
                             Set primary
                           </button>
@@ -224,7 +228,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                               roleTrack: ws.roleTrack,
                             });
                           }}
-                          className="text-neutral-400 hover:text-neutral-200 inline-flex items-center gap-0.5"
+                          className="text-[var(--ms-muted)] hover:text-[var(--ms-ink)] inline-flex items-center gap-0.5"
                         >
                           <GitFork className="w-3 h-3" /> Fork
                         </button>
@@ -233,7 +237,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                             e.stopPropagation();
                             archiveWorkspace(ws.id);
                           }}
-                          className="text-neutral-400 hover:text-red-400 ml-auto inline-flex items-center gap-0.5"
+                          className="text-[var(--ms-muted)] hover:text-[var(--ms-danger)] ml-auto inline-flex items-center gap-0.5"
                         >
                           <Archive className="w-3 h-3" /> Archive
                         </button>
@@ -246,7 +250,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
           </div>
 
           {/* Main Area: Lineage */}
-          <div className="lg:col-span-8 bg-[#10100d] border border-neutral-800 rounded p-6">
+          <div className="lg:col-span-8 bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded p-6">
             {currentWorkspace ? (
               <ResumeLineage
                 workspaceId={currentWorkspace.id}
@@ -267,7 +271,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                 onCompare={handleCompare}
               />
             ) : (
-              <div className="text-center py-16 text-neutral-500 font-mono text-xs">
+              <div className="text-center py-16 text-[var(--ms-muted)] font-mono text-xs">
                 Select a workspace on the left to inspect its version tree.
               </div>
             )}
@@ -278,52 +282,52 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
       {/* Modal Dialogs */}
       {modalMode === 'create' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="max-w-lg w-full bg-[#10100d] border border-neutral-800 p-6 rounded-lg text-xs font-mono">
-            <h2 className="text-sm font-semibold text-neutral-100 mb-4">Create New Resume Workspace</h2>
+          <div className="max-w-lg w-full bg-[var(--ms-surface)] border border-[var(--ms-border)] p-6 rounded-lg text-xs font-mono">
+            <h2 className="text-sm font-semibold text-[var(--ms-ink)] mb-4">Create New Resume Workspace</h2>
             <form onSubmit={handleCreateSubmit} className="space-y-4">
               <div>
-                <label className="block text-neutral-400 mb-1">Workspace Name</label>
+                <label className="block text-[var(--ms-muted)] mb-1">Workspace Name</label>
                 <input
                   type="text"
                   required
                   value={modalName}
                   onChange={(e) => setModalName(e.target.value)}
                   placeholder="e.g. Backend Engineering"
-                  className="w-full px-3 py-1.5 rounded border border-neutral-800 bg-[#141410] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69]"
+                  className="w-full px-3 py-1.5 rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)]"
                 />
               </div>
               <div>
-                <label className="block text-neutral-400 mb-1">Role Track</label>
+                <label className="block text-[var(--ms-muted)] mb-1">Role Track</label>
                 <input
                   type="text"
                   value={modalRoleTrack}
                   onChange={(e) => setModalRoleTrack(e.target.value)}
                   placeholder="e.g. Distributed Systems / Go"
-                  className="w-full px-3 py-1.5 rounded border border-neutral-800 bg-[#141410] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69]"
+                  className="w-full px-3 py-1.5 rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)]"
                 />
               </div>
               <div>
-                <label className="block text-neutral-400 mb-1">Resume Text</label>
+                <label className="block text-[var(--ms-muted)] mb-1">Resume Text</label>
                 <textarea
                   required
                   rows={8}
                   value={modalText}
                   onChange={(e) => setModalText(e.target.value)}
                   placeholder="Paste initial resume text..."
-                  className="w-full px-3 py-1.5 rounded border border-neutral-800 bg-[#141410] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69]"
+                  className="w-full px-3 py-1.5 rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-3 py-1.5 rounded border border-neutral-800 text-neutral-400 hover:text-neutral-200"
+                  className="px-3 py-1.5 rounded border border-[var(--ms-border)] text-[var(--ms-muted)] hover:text-[var(--ms-ink)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded font-semibold bg-[#faff69] text-[#090907]"
+                  className="px-4 py-1.5 rounded font-semibold bg-[var(--ms-accent)] text-[var(--ms-on-accent)]"
                 >
                   Create
                 </button>
@@ -335,40 +339,40 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
       {modalMode === 'branch' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="max-w-lg w-full bg-[#10100d] border border-neutral-800 p-6 rounded-lg text-xs font-mono">
-            <h2 className="text-sm font-semibold text-neutral-100 mb-4">Branch New Version</h2>
+          <div className="max-w-lg w-full bg-[var(--ms-surface)] border border-[var(--ms-border)] p-6 rounded-lg text-xs font-mono">
+            <h2 className="text-sm font-semibold text-[var(--ms-ink)] mb-4">Branch New Version</h2>
             <form onSubmit={handleBranchSubmit} className="space-y-4">
               <div>
-                <label className="block text-neutral-400 mb-1">Version Label</label>
+                <label className="block text-[var(--ms-muted)] mb-1">Version Label</label>
                 <input
                   type="text"
                   required
                   value={modalVersionLabel}
                   onChange={(e) => setModalVersionLabel(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded border border-neutral-800 bg-[#141410] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69]"
+                  className="w-full px-3 py-1.5 rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)]"
                 />
               </div>
               <div>
-                <label className="block text-neutral-400 mb-1">Resume Text</label>
+                <label className="block text-[var(--ms-muted)] mb-1">Resume Text</label>
                 <textarea
                   required
                   rows={8}
                   value={modalText}
                   onChange={(e) => setModalText(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded border border-neutral-800 bg-[#141410] text-neutral-200 focus:outline-none focus:ring-1 focus:ring-[#faff69]"
+                  className="w-full px-3 py-1.5 rounded border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ms-accent)]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-3 py-1.5 rounded border border-neutral-800 text-neutral-400 hover:text-neutral-200"
+                  className="px-3 py-1.5 rounded border border-[var(--ms-border)] text-[var(--ms-muted)] hover:text-[var(--ms-ink)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded font-semibold bg-[#faff69] text-[#090907]"
+                  className="px-4 py-1.5 rounded font-semibold bg-[var(--ms-accent)] text-[var(--ms-on-accent)]"
                 >
                   Save Branch
                 </button>
@@ -380,17 +384,17 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
       {modalMode === 'view_text' && viewingSnapshot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="max-w-2xl w-full bg-[#10100d] border border-neutral-800 p-6 rounded-lg text-xs font-mono flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-800 mb-3">
-              <span className="font-semibold text-neutral-100">Snapshot Locked Text</span>
-              <button onClick={() => setModalMode(null)} className="text-neutral-400 hover:text-neutral-200">
+          <div className="max-w-2xl w-full bg-[var(--ms-surface)] border border-[var(--ms-border)] p-6 rounded-lg text-xs font-mono flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--ms-border)] mb-3">
+              <span className="font-semibold text-[var(--ms-ink)]">Snapshot Locked Text</span>
+              <button onClick={() => setModalMode(null)} className="text-[var(--ms-muted)] hover:text-[var(--ms-ink)]">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto whitespace-pre-wrap p-4 bg-[#141410] border border-neutral-800/80 rounded text-neutral-300 leading-relaxed font-sans">
+            <div className="flex-1 overflow-y-auto whitespace-pre-wrap p-4 bg-[var(--ms-surface)] border border-[var(--ms-border)]/80 rounded text-[var(--ms-body)] leading-relaxed font-sans">
               {viewingSnapshot.text}
             </div>
-            <div className="pt-3 text-[10px] text-neutral-500 flex justify-between">
+            <div className="pt-3 text-[10px] text-[var(--ms-muted)] flex justify-between">
               <span>SHA-256: {viewingSnapshot.hash}</span>
               <span>{viewingSnapshot.wordCount} words · {viewingSnapshot.charCount} chars</span>
             </div>
@@ -400,32 +404,32 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
       {modalMode === 'compare' && compareDiff && compareLabels && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="max-w-3xl w-full bg-[#10100d] border border-neutral-800 p-6 rounded-lg text-xs font-mono flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-800 mb-3">
-              <span className="font-semibold text-neutral-100">
+          <div className="max-w-3xl w-full bg-[var(--ms-surface)] border border-[var(--ms-border)] p-6 rounded-lg text-xs font-mono flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--ms-border)] mb-3">
+              <span className="font-semibold text-[var(--ms-ink)]">
                 Word Diff: {compareLabels.v1} vs {compareLabels.v2}
               </span>
-              <button onClick={() => setModalMode(null)} className="text-neutral-400 hover:text-neutral-200">
+              <button onClick={() => setModalMode(null)} className="text-[var(--ms-muted)] hover:text-[var(--ms-ink)]">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto whitespace-pre-wrap p-4 bg-[#141410] border border-neutral-800/80 rounded leading-relaxed font-sans">
+            <div className="flex-1 overflow-y-auto whitespace-pre-wrap p-4 bg-[var(--ms-surface)] border border-[var(--ms-border)]/80 rounded leading-relaxed font-sans">
               {compareDiff.map((tok, i) => {
                 if (tok.type === 'add') {
                   return (
-                    <span key={i} className="bg-emerald-950/60 text-emerald-300 underline decoration-emerald-500">
+                    <span key={i} className="bg-[var(--ms-success)]/10 text-[var(--ms-success)] underline decoration-emerald-500">
                       +{tok.text}
                     </span>
                   );
                 }
                 if (tok.type === 'remove') {
                   return (
-                    <span key={i} className="bg-red-950/60 text-red-400 line-through">
+                    <span key={i} className="bg-[var(--ms-danger)]/10 text-[var(--ms-danger)] line-through">
                       {tok.text}
                     </span>
                   );
                 }
-                return <span key={i} className="text-neutral-300">{tok.text}</span>;
+                return <span key={i} className="text-[var(--ms-body)]">{tok.text}</span>;
               })}
             </div>
           </div>

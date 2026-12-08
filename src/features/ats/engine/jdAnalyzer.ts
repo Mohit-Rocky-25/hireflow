@@ -671,8 +671,12 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
           ) {
             const text = clause.replace(LIST_MARKER_REGEX, '').trim();
             // Title-case fragments without a verb ("Experience  Function  Work model") are layout, not requirements.
-            const isLayoutFragment = text.split(/\s+/).length <= 8 && !/[.!?;,]/.test(text) &&
-              text.split(/\s+/).every((w) => /^[A-Z0-9&(/]/.test(w));
+            // Page furniture from PDF extraction ("SYNTHETIC SAMPLE | JOB DESCRIPTION 01 1", "Page 2 of 3")
+            // is layout too: separators are ignored when checking for an all-caps label line.
+            const layoutWords = text.split(/\s+/).filter((w) => !/^[|·•\-–—]+$/.test(w));
+            const isLayoutFragment =
+              /^page\s+\d+(?:\s+of\s+\d+)?$/i.test(text) ||
+              (layoutWords.length <= 8 && !/[.!?;,]/.test(text) && layoutWords.every((w) => /^[A-Z0-9&(/]/.test(w)));
             if (!isLayoutFragment && !unmappedRequirements.some((u) => u.text === text)) {
               unmappedRequirements.push({ text, required: clauseImportance, kind: classifyUnmappedLine(text) });
             }

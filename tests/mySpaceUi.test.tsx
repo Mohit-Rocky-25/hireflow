@@ -6,7 +6,7 @@ import { OverviewSection } from '@/features/my-space/OverviewSection';
 import { TargetsSection } from '@/features/my-space/TargetsSection';
 import { PlanSection } from '@/features/my-space/PlanSection';
 import { ScansSection } from '@/features/my-space/ScansSection';
-import { MySpaceSheet } from '@/features/my-space/MySpaceSheet';
+import { MySpaceSheet, mySpacePathForLegacyParam } from '@/features/my-space/MySpaceSheet';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from '@/features/my-space/useMySpaceStore';
@@ -111,34 +111,32 @@ describe('My Space UI Components', () => {
       expect(html).toContain('TalentLens');
 
       // Verify ATS subsection
-      expect(html).toContain('ATS Resume Roaster Scans');
-      expect(html).toContain('Deterministic 5-pillar keyword coverage');
-      expect(html).toContain('+ New ATS Roast');
+      expect(html).toContain('ATS Roaster scans');
+      expect(html).toContain('Your resume scored against a job description');
+      expect(html).toContain('New scan');
 
       // Verify TalentLens subsection
-      expect(html).toContain('TalentLens Benchmark Scans');
-      expect(html).toContain('Company-calibrated 6-layer competency evaluations');
-      expect(html).toContain('+ New TalentLens Scan');
+      expect(html).toContain('TalentLens scans');
+      expect(html).toContain('matched against roles at specific companies');
+      expect(html).toContain('New TalentLens scan');
     });
   });
 
-  describe('MySpaceSheet', () => {
-    it('renders modal dialog with 6 navigation items when open', () => {
+  describe('MySpaceSheet (legacy ?my= links)', () => {
+    it('sends every old overlay link to the one My Space page', () => {
+      expect(mySpacePathForLegacyParam(null, null)).toBeNull();
+      expect(mySpacePathForLegacyParam('overview', null)).toBe('/my-space');
+      expect(mySpacePathForLegacyParam('plan', null)).toBe('/my-space/plan');
+      expect(mySpacePathForLegacyParam('resumes', null)).toBe('/my-space/library?tab=resumes');
+      expect(mySpacePathForLegacyParam('targets', null)).toBe('/my-space/library?tab=targets');
+      expect(mySpacePathForLegacyParam('profile', null)).toBe('/my-space/account');
+      expect(mySpacePathForLegacyParam('scans', 'a-1')).toBe('/my-space/scans?audit=a-1');
       const html = renderToString(
         <MemoryRouter initialEntries={['/?my=overview']}>
           <MySpaceSheet />
         </MemoryRouter>
       );
-
-      expect(html).toContain('role="dialog"');
-      expect(html).toContain('aria-label="My Space"');
-      expect(html).toContain('Overview');
-      expect(html).toContain('Scans');
-      expect(html).toContain('Targets');
-      expect(html).toContain('Plan');
-      expect(html).not.toContain('Outreach');
-      expect(html).toContain('Resumes');
-      expect(html).toContain('Profile');
+      expect(html).not.toContain('role="dialog"');
     });
   });
 });

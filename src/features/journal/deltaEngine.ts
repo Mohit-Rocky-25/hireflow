@@ -25,8 +25,9 @@ export function computeDelta(baseline: BaselineInput, current: DeltaInput): Audi
 
 /** "+18%", "-6%", "0%". The number is percentage points on the 0-100 audit score. */
 export function formatDelta(pts: number): string {
-  if (pts > 0) return `+${pts}%`;
-  if (pts < 0) return `-${Math.abs(pts)}%`;
-  return '0%';
+  // The audit score is 0 to 100, so a change is in points, not percent ("+7 pts", not "+7%").
+  if (pts > 0) return `+${pts} pts`;
+  if (pts < 0) return `-${Math.abs(pts)} pts`;
+  return '0 pts';
 }
 export const DELTA_FOOTNOTE = 'Change is measured in percentage points on the 0 to 100 audit score.';

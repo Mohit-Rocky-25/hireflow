@@ -62,10 +62,13 @@ describe('getNextBestAction', () => {
     expect(action.buttonText).toBe('Scan now');
   });
 
-  it('Branch B: returns "Add <skill> to your plan" when a target has open gaps not in the plan', () => {
+  it('Branch B: points an open, unplanned skill gap at the tool that closes it (Build Briefs for that skill)', () => {
     const action = getNextBestAction([dummyAudit], [dummyTarget], []);
-    expect(action.title).toBe('Add Kafka to your plan');
-    expect(action.buttonText).toBe('Add to plan');
+    expect(action.title).toBe('Close your Kafka gap');
+    expect(action.buttonText).toBe('Find a project');
+    expect(action.actionUrl).toBe('/tools/build-briefs?q=Kafka');
+    // Never the old dead link to the home page.
+    expect(action.actionUrl.startsWith('/?')).toBe(false);
   });
 
   it('Branch A: returns "Re-scan <target>" when gaps are awaiting re-scan (first match wins)', () => {

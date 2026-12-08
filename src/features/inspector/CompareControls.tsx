@@ -15,22 +15,22 @@ export const CompareControls: React.FC<CompareControlsProps> = ({
 }) => {
   if (availableAudits.length === 0) {
     return (
-      <div className="p-3 bg-[#0a0a08] border border-neutral-800 rounded font-mono text-xs text-neutral-500 flex items-center justify-between">
+      <div className="p-3 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded font-mono text-xs text-[var(--ms-muted)] flex items-center justify-between">
         <span>Single evaluation on file for this target</span>
-        <span className="text-[10px] text-neutral-600">Scan again to track diffs</span>
+        <span className="text-[10px] text-[var(--ms-muted)]">Scan again to track diffs</span>
       </div>
     );
   }
 
   return (
-    <div className="p-3 bg-[#10100d] border border-neutral-800 rounded font-mono text-xs flex flex-wrap items-center justify-between gap-3">
+    <div className="p-3 bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded font-mono text-xs flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
-        <GitCompare className="w-3.5 h-3.5 text-[#faff69]" />
-        <span className="text-neutral-300 font-medium">Compare with past audit:</span>
+        <GitCompare className="w-3.5 h-3.5 text-[var(--ms-accent-text)]" />
+        <span className="text-[var(--ms-body)] font-medium">Compare with past audit:</span>
         <select
           value={currentCompareId ?? ''}
           onChange={(e) => onSelectCompare(e.target.value ? e.target.value : null)}
-          className="bg-[#141410] border border-neutral-700 text-neutral-200 rounded px-2.5 py-1 text-xs outline-none focus:border-[#faff69]"
+          className="bg-[var(--ms-surface)] border border-[var(--ms-border-strong)] text-[var(--ms-ink)] rounded px-2.5 py-1 text-xs outline-none focus:border-[var(--ms-accent)]"
         >
           <option value="">No comparison (Single View)</option>
           {availableAudits.map((a) => (
@@ -45,7 +45,7 @@ export const CompareControls: React.FC<CompareControlsProps> = ({
         <button
           type="button"
           onClick={() => onSelectCompare(null)}
-          className="flex items-center gap-1 px-2 py-0.5 rounded border border-neutral-700 bg-[#141410] text-neutral-400 hover:text-neutral-200 text-[11px] cursor-pointer"
+          className="flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--ms-border-strong)] bg-[var(--ms-surface)] text-[var(--ms-muted)] hover:text-[var(--ms-ink)] text-[11px] cursor-pointer"
         >
           <X className="w-3 h-3" />
           <span>Exit Diff</span>

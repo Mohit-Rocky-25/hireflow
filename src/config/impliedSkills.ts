@@ -14,3 +14,24 @@ export const SINGLE_PARENT_IMPLICATIONS: ReadonlySet<string> = new Set([
   'jetpack_compose',
   'kotlin_coroutines',
 ]);
+
+/**
+ * A skill the candidate lists themselves is "corroborated" (reported as inferred, never verified) when
+ * a hands-on bullet shows work that uses it without naming it. Unlike SINGLE_PARENT_IMPLICATIONS this
+ * only applies when the skill is already on the resume, so a multi-language framework (Spring Boot)
+ * can back up the language the candidate lists (Java) without guessing between Java and Kotlin.
+ *
+ * - `children`: skills whose demonstrated use backs this one up (in addition to IMPLIES_MAP children).
+ * - `withWords`: if set, the bullet must also contain one of these words (for example, REST is only
+ *   backed up by framework work on endpoints or APIs, not by any mention of the framework).
+ */
+export interface CorroborationRule {
+  children: readonly string[];
+  withWords?: RegExp;
+}
+
+const WEB_BACKEND_FRAMEWORKS = ['spring_boot', 'express', 'django', 'flask', 'fastapi', 'node_js', 'nestjs', 'ruby_on_rails'];
+
+export const LISTED_SKILL_CORROBORATION: Readonly<Record<string, CorroborationRule>> = {
+  rest_apis: { children: WEB_BACKEND_FRAMEWORKS, withWords: /\b(?:endpoints?|apis?|routes?|controllers?|http|request validation)\b/i },
+};

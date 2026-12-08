@@ -1,5 +1,7 @@
 # My Space — Complete Subsection & Action Inventory
 
+> **Update 2026-12-08:** Dual-JD Compare (`/tools/jd-compare`) has been removed from HireFlow. `/tools/jd-compare`, `/compare` and `/tools/company-compare` now redirect to the ATS Resume Roaster. Mentions below are historical.
+
 Every existing My Space subsection, nested view, and related personal asset surface discovered in the codebase:
 
 | Exact Name | Parent | Route / Trigger | UI Component | Store / Data Source | Persistence | Read / Create / Edit / Delete / Export | Condition & Action |

@@ -24,9 +24,6 @@ export const SpruceCareerPathHubPage = React.lazy(() =>
   import('./pages/CareerPath/CareerPathHubPage').then((m) => ({ default: m.SpruceCareerPathHubPage }))
 );
 
-export const SpruceCompareJDsPage = React.lazy(() =>
-  import('./pages/CompareJDs/CompareJDsPage').then((m) => ({ default: m.SpruceCompareJDsPage }))
-);
 
 export const SpruceTalentLensPage = React.lazy(() =>
   import('./pages/TalentLens/TalentLensPage').then((m) => ({ default: m.SpruceTalentLensPage }))

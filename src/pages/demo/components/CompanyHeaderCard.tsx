@@ -134,13 +134,13 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
             </div>
           </div>
 
-          {/* Compare with another company button */}
+          {/* Open this company's roles in the opportunities directory */}
           <Link
-            to={`/tools/jd-compare?c1=${company.id}`}
+            to={`/tools/credential-engine?q=${encodeURIComponent(company.name)}`}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-white font-semibold text-xs uppercase tracking-wider transition-colors"
           >
-            <span className="text-volt text-sm font-bold">⇄</span>
-            <span>Compare</span>
+            <span className="text-volt text-sm font-bold">→</span>
+            <span>Opportunities</span>
           </Link>
 
           {/* Decode offer link */}

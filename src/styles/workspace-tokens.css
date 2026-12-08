@@ -1,0 +1,64 @@
+/*
+ * Workspace tokens (--ms-*): the colours My Space, the Resume Matrix, the resume picker and the
+ * historical inspector are drawn with. Classic (Neon Volt) keeps its dark olive palette; Spruce maps
+ * every role to its own tokens, so the same components follow Spruce Light and Spruce Dark.
+ */
+:root {
+  --ms-canvas: #090907;
+  --ms-surface: #10100d;
+  --ms-surface-2: #16160f;
+  --ms-hairline: #1b1b15;
+  --ms-border: #24241c;
+  --ms-border-strong: #34342a;
+  --ms-ink: #f1f1e8;
+  --ms-body: #b6b6a8;
+  --ms-muted: #9b9b8c;
+  --ms-accent: #faff69;
+  --ms-accent-hover: #ebf059;
+  --ms-accent-text: #faff69;
+  --ms-on-accent: #090907;
+  --ms-success: #34d399;
+  --ms-danger: #ff8a70;
+  --ms-warning: #fbbf24;
+}
+
+:root[data-design="spruce"] {
+  --ms-canvas: var(--sp-canvas);
+  --ms-surface: var(--sp-surface);
+  --ms-surface-2: var(--sp-canvas-soft);
+  --ms-hairline: var(--sp-hairline);
+  --ms-border: var(--sp-hairline);
+  --ms-border-strong: var(--sp-hairline-strong);
+  --ms-ink: var(--sp-ink);
+  --ms-body: var(--sp-body);
+  --ms-muted: var(--sp-muted);
+  --ms-accent: var(--sp-primary);
+  --ms-accent-hover: var(--sp-primary-hover);
+  --ms-accent-text: var(--sp-primary-text);
+  --ms-on-accent: var(--sp-on-primary);
+  --ms-success: var(--sp-primary-text);
+  --ms-danger: var(--sp-error-text);
+  --ms-warning: #b45309;
+}
+
+:root[data-design="spruce"][data-theme="dark"] {
+  --ms-warning: #fbbf24;
+}
+
+/* The global form-control rules force Classic's dark colours with !important. In Spruce, native
+   selects and their option lists follow the Spruce theme instead (Light and Dark). */
+:root[data-design="spruce"] select,
+:root[data-design="spruce"] input,
+:root[data-design="spruce"] textarea {
+  color-scheme: inherit !important;
+}
+:root[data-design="spruce"] select,
+:root[data-design="spruce"] select option,
+:root[data-design="spruce"] select optgroup {
+  background-color: var(--sp-canvas-soft) !important;
+  color: var(--sp-ink) !important;
+}
+:root[data-design="spruce"] select option:checked {
+  background-color: var(--sp-mint-100) !important;
+  color: var(--sp-ink) !important;
+}

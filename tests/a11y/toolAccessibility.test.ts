@@ -7,7 +7,6 @@ describe('R8.1: Candidate Tool Accessibility (a11y) & WCAG AA Verification', () 
 
   const toolFiles = [
     'src/pages/tools/ResumeChecker.tsx',
-    'src/features/suite/compare/CompareJDsPage.tsx',
     'src/features/suite/briefs/BuildBriefsPage.tsx',
     'src/features/career-path/CareerPathSimulator.tsx',
     'src/pages/demo/MatchingDemo.tsx',

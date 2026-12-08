@@ -8,20 +8,20 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
   authOverride,
 }) => {
   const { profile, updateProfile } = useProfileStore();
-  const { status: storeStatus, isDemo: storeIsDemo, deleteAllCloudData } = useAuthStore();
+  const { status: storeStatus, isDemo: storeIsDemo, deleteAllCloudData, displayName: authName } = useAuthStore();
   const status = authOverride?.status ?? storeStatus;
   const isDemo = authOverride?.isDemo ?? storeIsDemo;
   const isCloudSignedIn = status === 'authenticated' && !isDemo;
 
-  const [displayName, setDisplayName] = useState(profile.displayName || 'Candidate');
+  const [displayName, setDisplayName] = useState(profile.displayName || authName || '');
   const [degree, setDegree] = useState(profile.degree || '');
   const [branch, setBranch] = useState(profile.branch || '');
   const [graduationYear, setGraduationYear] = useState<number | string>(
-    profile.graduationYear || 2027
+    profile.graduationYear || ''
   );
   const [targetTier, setTargetTier] = useState(profile.targetTier || 'Tier A');
   const [targetRolesText, setTargetRolesText] = useState(
-    profile.targetRoles?.join(', ') || 'Backend Engineer, Systems Engineer'
+    profile.targetRoles?.join(', ') || ''
   );
   const [isSaved, setIsSaved] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -72,31 +72,32 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
 
   return (
     <div className="max-w-[700px]">
-      <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9b9b8c] uppercase mb-2">
+      <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ms-muted)] uppercase mb-2">
         Candidate Identity
       </div>
-      <h2 className="text-3xl font-bold tracking-tight text-[#f1f1e8] mb-6">
+      <h2 className="text-2xl font-semibold tracking-tight text-[var(--ms-ink)] mb-6">
         Profile
       </h2>
 
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="p-6 rounded-xl border border-[#24241c] bg-[#10100d] space-y-4">
+        <div className="p-6 rounded-xl border border-[var(--ms-border)] bg-[var(--ms-surface)] space-y-4">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+            <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
               First Name or Display Name
             </label>
             <input
               type="text"
               value={displayName}
+              placeholder="e.g. Ananya"
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
               required
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+              <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
                 Degree
               </label>
               <input
@@ -104,12 +105,12 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
                 placeholder="e.g. B.Tech"
                 value={degree}
                 onChange={(e) => setDegree(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+              <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
                 Branch or Major
               </label>
               <input
@@ -117,32 +118,33 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
                 placeholder="e.g. Computer Science"
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+              <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
                 Graduation Year
               </label>
               <input
                 type="number"
                 value={graduationYear}
+                placeholder="e.g. 2027"
                 onChange={(e) => setGraduationYear(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+              <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
                 Target Tier
               </label>
               <select
                 value={targetTier}
                 onChange={(e) => setTargetTier(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+                className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
               >
                 <option value="Tier A">Tier A (Google, Razorpay, Uber)</option>
                 <option value="Tier B">Tier B (Fast-growing product)</option>
@@ -152,21 +154,22 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#9b9b8c] mb-1.5">
+            <label className="block text-xs font-mono uppercase text-[var(--ms-muted)] mb-1.5">
               Target Roles (comma-separated)
             </label>
             <input
               type="text"
               value={targetRolesText}
+              placeholder="e.g. Backend Engineer, Data Analyst"
               onChange={(e) => setTargetRolesText(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-sm outline-none focus:border-[#faff69]"
+              className="w-full px-3 py-2 rounded-lg bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] text-sm outline-none focus:border-[var(--ms-accent)]"
             />
           </div>
 
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#faff69] text-[#090907] font-bold text-xs uppercase tracking-wider hover:bg-[#ebf059] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors cursor-pointer"
             >
               {isSaved ? (
                 <>
@@ -181,11 +184,11 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
         </div>
 
         {/* Sync Settings */}
-        <div className="p-6 rounded-xl border border-[#24241c] bg-[#10100d] space-y-4">
-          <div className="font-mono text-xs font-semibold tracking-wider text-[#9b9b8c] uppercase">
+        <div className="p-6 rounded-xl border border-[var(--ms-border)] bg-[var(--ms-surface)] space-y-4">
+          <div className="font-mono text-xs font-semibold tracking-wider text-[var(--ms-muted)] uppercase">
             Cloud Account Storage
           </div>
-          <p className="text-sm text-[#9b9b8c] leading-relaxed">
+          <p className="text-sm text-[var(--ms-muted)] leading-relaxed">
             {syncStatusDescription}
           </p>
 
@@ -195,7 +198,7 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
                 type="button"
                 onClick={handleDeleteCloud}
                 disabled={isDeleting}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-900/40 bg-[#16160f] text-xs font-semibold text-rose-400 hover:bg-rose-950/30 transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--ms-danger)]/40 bg-[var(--ms-surface-2)] text-xs font-semibold text-[var(--ms-danger)] hover:bg-[var(--ms-danger)]/10 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isDeleting ? 'Deleting...' : 'Delete my cloud data'}</span>

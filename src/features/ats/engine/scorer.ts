@@ -24,7 +24,7 @@ import {
 } from './types';
 import { getVerdictBand } from './reportState';
 import { buildPillarInputsFromRoaster } from './pillarAdapter';
-import { isWeakBulletWording } from './bulletAnalyzer';
+import { bulletNeedsRewrite } from './bulletRewriter';
 import { isTrainingRole } from './trainingRoleUtils';
 import type { SeniorityMatchResult } from './seniorityMatcher';
 import { getAtsConfigs } from '../../../lib/config/atsConfig';
@@ -286,7 +286,7 @@ export function computeAtsScore(input: ScorerInput) {
   }
 
   // Weak bullets & metrics ratio (wording-only weak bullets, quantified bullet ratio)
-  const weakBullets = allBullets.filter((b) => isWeakBulletWording(b));
+  const weakBullets = allBullets.filter((b) => bulletNeedsRewrite(b));
   const metricsRatio = adapted.allImpactEval.quantifiedBulletRatio ?? 0;
 
   // FixFirst items
@@ -335,7 +335,7 @@ export function computeAtsScore(input: ScorerInput) {
   if (weakBullets.length > 0 && fixFirst.length < 3) {
     fixFirst.push({
       title: 'Strengthen Weak Bullet Wording',
-      reason: `${weakBullets.length} bullet(s) use passive phrasing or lack a strong action verb.`,
+      reason: `${weakBullets.length} bullet(s) hide your own action or show no measured result.`,
       expectedScoreGain: 5,
       type: 'weak_bullet',
     });

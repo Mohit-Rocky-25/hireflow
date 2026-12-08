@@ -6,6 +6,7 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./designs/spruce/tokens.css";
+@import "./styles/workspace-tokens.css";
 @import "./styles/density.css";
 
 /* ── Fluid Typography Roles (R-TYPE-2, R-TYPE-3) ── */

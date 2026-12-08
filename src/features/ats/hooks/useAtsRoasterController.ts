@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
+import { useSavedJdStore } from '@/store/savedJdStore';
 import { useProfile } from '../../suite/profile/ProfileContext';
 import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
@@ -87,9 +88,23 @@ export function useAtsRoasterController() {
   const initialStoredResume = useTalentLensStore.getState().resumeText;
   const initialStoredFileName = useTalentLensStore.getState().resumeFileName;
 
+  const location = useLocation();
+  const querySavedJdId = searchParams.get('jd');
+
   const initialResolvedJob = useMemo(() => {
+    // Handoffs from My Space and the JD Library: a saved JD by id (?jd=) or JD text passed in route
+    // state. Both win over the company/role catalogue lookup because the user picked that exact JD.
+    const state = (location.state || {}) as { prefillJdText?: string; prefillJdTitle?: string };
+    if (state.prefillJdText && state.prefillJdText.trim()) {
+      return { text: state.prefillJdText, fileName: state.prefillJdTitle || 'Saved JD' };
+    }
+    if (querySavedJdId) {
+      const saved = useSavedJdStore.getState().getJdById(querySavedJdId);
+      if (saved) return { text: saved.text, fileName: saved.title };
+    }
     return resolveTargetJob(queryCompanyId, queryRoleTitle, queryProgramId);
-  }, [queryCompanyId, queryRoleTitle, queryProgramId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryCompanyId, queryRoleTitle, queryProgramId, querySavedJdId]);
 
   const [resumeText, setResumeTextState] = useState<string>(() => {
     // Only the user's own stored resume is carried over; never the sample resume (audit C-01).

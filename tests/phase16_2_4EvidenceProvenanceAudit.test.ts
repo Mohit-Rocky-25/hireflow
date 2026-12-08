@@ -107,8 +107,11 @@ describe('Phase 16.2.4 — Workstream 1: Java Evidence Attribution (10 Cases)', 
     expect(workedOn.result.skillResults.find((s) => s.skillId === 'java')?.status).toBe('weak');
 
     expect(bootOnly.result.skillResults.find((s) => s.skillId === 'java')?.status).not.toBe('verified');
-    expect(crossSection.result.skillResults.find((s) => s.skillId === 'java')?.status).toBe('weak');
-    expect(crossSection.result.skillResults.find((s) => s.skillId === 'java')?.provenance).toBe('SKILLS_SECTION');
+    // Changed 2026-12-08 (owner decision): Java listed in skills AND backed up by hands-on Spring Boot work
+    // is "inferred" (partial credit, labelled as such), never "verified". It stayed "weak" before, which
+    // told real Java backend engineers their Java was "listed only". Case 7 (no Java listed) is unchanged.
+    expect(crossSection.result.skillResults.find((s) => s.skillId === 'java')?.status).toBe('inferred');
+    expect(crossSection.result.skillResults.find((s) => s.skillId === 'java')?.status).not.toBe('verified');
   });
 
   it('9-10: preserves COURSEWORK and PERSONAL_PROJECT provenance for Java 17', () => {

@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 /**
  * Canonical redirect map for legacy /portal routes -> /my-space:
  * /portal -> /my-space
- * /portal/resumes -> /my-space/resumes
+ * /portal/resumes -> /my-space/library?tab=resumes
  * /portal/audits/:id -> /my-space/scans?audit=:id
  */
 export function getRedirectTarget(pathname: string, auditId?: string): string {
@@ -13,7 +13,7 @@ export function getRedirectTarget(pathname: string, auditId?: string): string {
     return `/my-space/scans?audit=${encodeURIComponent(id)}`;
   }
   if (pathname === '/portal/resumes') {
-    return '/my-space/resumes';
+    return '/my-space/library?tab=resumes';
   }
   return '/my-space';
 }

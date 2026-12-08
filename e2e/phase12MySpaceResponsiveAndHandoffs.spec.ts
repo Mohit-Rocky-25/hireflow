@@ -21,9 +21,11 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
     await page.getByRole('button', { name: /Enter Demo My Space/i }).click();
     await page.waitForURL('**/my-space**');
 
-    // Verify new Overview hierarchy & asset summary strip
+    // Home: next step, where you stand, continue, activity and the tools strip
     await expect(page.getByRole('heading', { name: 'Ananya' })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(/Demo Session · RAM Only/i).first()).toBeVisible();
+    await expect(page.getByRole('region', { name: /Your next step/i })).toBeVisible();
+    await expect(page.getByRole('region', { name: /Where you stand/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Continue where you left off/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Recent activity/i })).toBeVisible();
     await expect(page.getByRole('region', { name: /Connected HireFlow Tools/i })).toBeVisible();
@@ -52,13 +54,12 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
       fullPage: true,
     });
 
-    // Test mobile navigation drawer + clear sidebar filter + section switch
+    // Mobile navigation drawer: sections and tools, then a section switch
     await page.getByRole('button', { name: /Open workspace navigation/i }).click();
     const drawer = page.getByRole('dialog', { name: /Workspace navigation drawer/i });
-    const navFilter = drawer.getByLabel(/Filter My Space sections or tools/i);
-    await navFilter.fill('Progression');
-    await drawer.getByRole('button', { name: /Score Progression/i }).click();
-    await expect(page.getByRole('heading', { name: 'Score Progression', exact: true })).toBeVisible();
+    await expect(drawer.getByRole('link', { name: /Build Briefs/i })).toBeVisible();
+    await drawer.getByRole('button', { name: /^Scans$/ }).click();
+    await expect(page.getByRole('heading', { name: /Scans & Audits/i })).toBeVisible();
 
     // Verify Profile shows honest Demo disclosure (never Cloud synced)
     await page.goto('/my-space/profile');
@@ -68,7 +69,7 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
     // Verify the ATS handoff from My Space Overview (Tailor was removed)
     await page.goto('/my-space');
     await expect(page.getByRole('button', { name: /Tailor My Resume/i })).toHaveCount(0);
-    await page.getByRole('link', { name: /Check ATS/i }).first().click();
+    await page.getByRole('link', { name: /Run ATS Scan/i }).first().click();
     await page.waitForURL('**/tools/resume-checker**');
 
     expect(pageErrors).toEqual([]);

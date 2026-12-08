@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SpruceShell } from '../../layout/SpruceShell';
 import { PageHeader } from '../../layout/PageHeader';
 import {
@@ -58,7 +59,11 @@ export function SpruceCredentialEnginePage({ today: todayProp }: { today?: Date 
   const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedKind, setSelectedKind] = useState<'all' | 'certification' | 'event' | 'open_source'>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchParams] = useSearchParams();
+  // Other tools hand off a skill or company with ?q= (also ?skill= / ?query= / ?search=).
+  const [searchQuery, setSearchQuery] = useState<string>(
+    () => searchParams.get('q') || searchParams.get('skill') || searchParams.get('query') || searchParams.get('search') || ''
+  );
   const [activeOpportunity, setActiveOpportunity] = useState<OpportunityRecord | null>(null);
 
   const domainCounts = useMemo(() => {

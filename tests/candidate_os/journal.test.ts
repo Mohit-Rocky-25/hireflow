@@ -42,7 +42,7 @@ describe('planAuditRecord', () => {
       gaps: [gap('skill:docker', 2), gap('skill:system-design', 1)],
     });
     const d = second.entry.delta!;
-    expect(formatDelta(d.overallDeltaPts)).toBe('+18%');
+    expect(formatDelta(d.overallDeltaPts)).toBe('+18 pts');
     expect(d.baselineAuditId).toBe(first.entry.id);
     expect(d.resolvedGapIds).toEqual(['skill:kafka', 'skill:kubernetes']);
     expect(d.newGapIds).toEqual(['skill:system-design']);
@@ -93,7 +93,7 @@ describe('computeDelta', () => {
   it('omits breakdown keys that exist on one side only and formats signs', () => {
     const d = computeDelta({ id: 'b', createdAt: 'x', overallScore: 50, breakdown: [{ key: 'a', label: 'A', score: 50 }, { key: 'old', label: 'O', score: 10 }], gaps: [] },
       { overallScore: 44, breakdown: [{ key: 'a', label: 'A', score: 45 }, { key: 'new', label: 'N', score: 10 }], gaps: [] });
-    expect(d.breakdownDeltaPts).toEqual({ a: -5 }); expect(formatDelta(d.overallDeltaPts)).toBe('-6%'); expect(formatDelta(0)).toBe('0%');
+    expect(d.breakdownDeltaPts).toEqual({ a: -5 }); expect(formatDelta(d.overallDeltaPts)).toBe('-6 pts'); expect(formatDelta(0)).toBe('0 pts');
   });
 });
 

@@ -1,5 +1,7 @@
 # My Space — New Information Architecture
 
+> **Update 2026-12-08:** Dual-JD Compare (`/tools/jd-compare`) has been removed from HireFlow. `/tools/jd-compare`, `/compare` and `/tools/company-compare` now redirect to the ATS Resume Roaster. Mentions below are historical.
+
 ## 1. Design Goals
 - Elevate My Space from a secondary `?my=...` modal sheet into the **primary authenticated workspace** at `/my-space` and `/my-space/:section` (while preserving `?my=...` and `/portal/*` redirects for backwards compatibility).
 - Expose **every** discovered existing subsection — including nested `HistoricalResumeInspector` and previously isolated asset pages (`/history`, `/jd-library`, `/data`) — inside one structured, searchable navigation hierarchy.

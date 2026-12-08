@@ -8,7 +8,9 @@
  * - Asynchronous execution timeout guard
  */
 
-import JSZip from 'jszip';
+// JSZip is loaded only when a .docx is actually validated, so pages that merely import this module
+// (navbar, My Space) do not download the zip library.
+import type JSZip from 'jszip';
 import { DOMParser } from '@xmldom/xmldom';
 import { LIMITS } from '../config/limits';
 import { PARSING_THRESHOLDS } from '../config/thresholds';
@@ -420,7 +422,8 @@ export async function validateDocxArchive(
 
   let zip: JSZip;
   try {
-    zip = await JSZip.loadAsync(buffer);
+    const { default: JSZipLib } = await import('jszip');
+    zip = await JSZipLib.loadAsync(buffer);
   } catch {
     return { valid: false, error: 'File is corrupt or not a valid ZIP/DOCX archive.' };
   }

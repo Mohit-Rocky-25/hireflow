@@ -10,8 +10,8 @@ describe('portal legacy redirects to canonical /my-space', () => {
     expect(getRedirectTarget('/portal/')).toBe('/my-space');
   });
 
-  it('redirects /portal/resumes to /my-space/resumes', () => {
-    expect(getRedirectTarget('/portal/resumes')).toBe('/my-space/resumes');
+  it('redirects /portal/resumes to the Library resumes tab', () => {
+    expect(getRedirectTarget('/portal/resumes')).toBe('/my-space/library?tab=resumes');
   });
 
   it('redirects /portal/audits/:id to /my-space/scans?audit=:id', () => {
