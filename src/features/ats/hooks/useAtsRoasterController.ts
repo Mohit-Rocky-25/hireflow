@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
+import { requestAiEvidence } from '@/lib/ai/aiExtractionClient';
 import { useProfile } from '../../suite/profile/ProfileContext';
 import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
@@ -68,9 +69,9 @@ import { useAuditStore } from '../../journal/useAuditStore';
 import type { AuditEntry } from '../../../domain/types';
 
 export const STAGED_MESSAGES = [
-  'Reading resume tokens & structural sections...',
-  'Extracting job description requirements...',
-  'Validating word boundaries & verifying evidence...',
+  'Reading your resume and the job description...',
+  'AI is matching every requirement to your lines...',
+  'Checking every quote against your resume...',
   'Weighting the 5 scoring pillars...',
   'Preparing your evidence-backed report...',
 ];
@@ -154,6 +155,23 @@ export function useAtsRoasterController() {
   const [fileError, setFileError] = useState<string | null>(null);
 
   const [isScanning, setIsScanning] = useState(false);
+  // AI reading needs the user's one-time consent: until they turn it on, the resume never leaves the
+  // browser and the scan runs on rules alone. The choice is kept per browser.
+  const [useAiReading, setUseAiReadingState] = useState<boolean>(() => {
+    try {
+      return typeof localStorage !== 'undefined' && localStorage.getItem('hireflow:ai-reading') === 'on';
+    } catch {
+      return false;
+    }
+  });
+  const setUseAiReading = (on: boolean) => {
+    setUseAiReadingState(on);
+    try {
+      localStorage.setItem('hireflow:ai-reading', on ? 'on' : 'off');
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+  };
   const [stagedStageIndex, setStagedStageIndex] = useState(0);
   const [isFileExtracting, setIsFileExtracting] = useState(false);
   const [engineResult, setEngineResult] = useState<AtsEngineResult | null>(null);
@@ -393,7 +411,7 @@ export function useAtsRoasterController() {
     const mappedTier = tierMap[targetTier] || 'auto';
     const mappedLevel = levelMap[experienceLevel] || 'auto';
 
-    setTimeout(() => {
+    setTimeout(async () => {
       if (activeScanIdRef.current !== currentScanId) {
         return;
       }
@@ -401,7 +419,17 @@ export function useAtsRoasterController() {
         const activeRequirements = confirmedList || confirmedRequirements || undefined;
         const normalizedResume = normalizeText(resumeText);
         const normalizedJd = normalizeText(jobText);
+        // One AI reading of the whole resume + JD (redacted before it leaves the browser). The engine
+        // re-checks every quote; if the AI is off, out of quota or slow, the scan runs on rules alone.
+        const aiOutcome = useAiReading
+          ? await requestAiEvidence(normalizedResume, normalizedJd)
+          : ({ ok: false, reason: 'off', message: 'AI reading is off, so your resume stayed in this browser. Turn it on above the scan button to have AI read every line.' } as const);
+        if (activeScanIdRef.current !== currentScanId) {
+          return;
+        }
         const response = runAtsEngine(normalizedResume, normalizedJd, {
+          aiEvidence: aiOutcome.ok ? { model: aiOutcome.model, extraction: aiOutcome.extraction } : null,
+          aiUnavailableReason: aiOutcome.ok ? undefined : aiOutcome.message,
           today: new Date(),
           tier: mappedTier,
           level: mappedLevel,
@@ -548,6 +576,8 @@ export function useAtsRoasterController() {
   };
 
   return {
+    useAiReading,
+    setUseAiReading,
     navigate,
     resumeText,
     setResumeText,

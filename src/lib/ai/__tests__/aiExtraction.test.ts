@@ -9,7 +9,7 @@ import { buildExtractionPrompt, verifyExtraction, quoteAppearsIn, quoteIsInSkill
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { handleAtsExtract, DEFAULT_GEMINI_EXTRACTION_MODEL } from '../../../server/atsExtractHandler';
-import { requestAiEvidence } from '../aiExtractionClient';
+import { requestAiEvidence, clearAiEvidenceCache } from '../aiExtractionClient';
 
 const RESUME = `Riya Nair
 Hyderabad, India | riya.nair@example.com | +91 90000 12345 | linkedin.com/in/riya-nair-security
@@ -217,7 +217,28 @@ describe('requestAiEvidence (browser client)', () => {
     }
   });
 
+  it('reads the same resume + JD once per session (cache), then again after the cache is cleared', async () => {
+    clearAiEvidenceCache();
+    const body = JSON.stringify({ available: true, model: 'm', extraction: { jdRequirements: [], matches: [], resumeSkills: [] }, droppedClaims: 0 });
+    const fetchImpl = vi.fn(async () => new Response(body, { status: 200 }));
+    await requestAiEvidence(RESUME, JD, { fetchImpl: fetchImpl as unknown as typeof fetch });
+    await requestAiEvidence(RESUME, JD, { fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    clearAiEvidenceCache();
+    await requestAiEvidence(RESUME, JD, { fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('falls back with a clear reason when the AI call times out', async () => {
+    clearAiEvidenceCache();
+    const fetchImpl = (_u: string, init: RequestInit) =>
+      new Promise<Response>((_, reject) => init.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
+    const outcome = await requestAiEvidence(RESUME, JD, { fetchImpl: fetchImpl as unknown as typeof fetch, timeoutMs: 20 });
+    expect(outcome).toMatchObject({ ok: false, reason: 'timeout' });
+  });
+
   it('explains when the API route is not deployed', async () => {
+    clearAiEvidenceCache();
     const outcome = await requestAiEvidence(RESUME, JD, {
       fetchImpl: (async () => new Response('Not Found', { status: 404 })) as unknown as typeof fetch,
     });

@@ -354,6 +354,8 @@ export interface AtsEngineResult {
     stuffedSkills: string[];
   };
   learningPath: LearningPathResult;
+  /** Where the skill evidence came from: one checked AI reading plus the rules, or rules alone. */
+  evidencePipeline?: import('./aiEvidenceMerge').EvidencePipelineReport;
   reportState?: import('./reportState').ReportState;
   /** @deprecated Legacy canonical analysis is retired from live runAtsEngine execution. */
   canonicalResult?: import('../../../lib/ats/canonicalAnalysis').CanonicalAnalysis;

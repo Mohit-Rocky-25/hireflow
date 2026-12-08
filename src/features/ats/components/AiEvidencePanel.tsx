@@ -1,18 +1,21 @@
 // ============================================================
-// HireFlow — AI evidence check panel (beta, shadow mode)
-// Runs only when the user clicks. Shows what the AI found next to
-// the deterministic V5 result; it never changes the V5 score.
+// HireFlow — "How we read your resume" panel.
+// The AI reading now feeds the score itself (engine/aiEvidenceMerge.ts). This panel only reports what it
+// did: the evidence source, skills it showed through your wording, JD lines it added, requirements that
+// are shown but not scored, and where the rules overruled it. It makes no AI call of its own.
 // ============================================================
 
-import React, { useState } from 'react';
-import { Sparkles, Loader2, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { requestAiEvidence, type AiEvidenceOutcome } from '@/lib/ai/aiExtractionClient';
+import React from 'react';
+import { Sparkles, ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { MatchStatus, RequirementPriority } from '@/lib/ai/extractionContract';
+import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
 
 export interface AiEvidencePanelProps {
-  resumeText: string;
-  jdText: string;
-  candidateName?: string | null;
+  report?: EvidencePipelineReport;
+  useAiReading: boolean;
+  onToggleAiReading: (on: boolean) => void;
+  /** Re-run the scan, e.g. right after turning the AI reading on. */
+  onRescan?: () => void;
   variant: 'classic' | 'spruce';
 }
 
@@ -83,34 +86,12 @@ const STYLES: Record<'classic' | 'spruce', Styles> = {
   },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ resumeText, jdText, candidateName, variant }) => {
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiReading, onToggleAiReading, onRescan, variant }) => {
   const s = STYLES[variant];
-  const [loading, setLoading] = useState(false);
-  const [outcome, setOutcome] = useState<AiEvidenceOutcome | null>(null);
-
-  const run = async () => {
-    setLoading(true);
-    try {
-      setOutcome(await requestAiEvidence(resumeText, jdText, { candidateName }));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const canRun = resumeText.trim().length >= 50 && jdText.trim().length >= 50 && !loading;
-
-  const rows =
-    outcome?.ok === true
-      ? [...outcome.extraction.jdRequirements]
-          .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority])
-          .map((req) => ({
-            req,
-            match: outcome.extraction.matches.find((m) => m.requirement.toLowerCase() === req.requirement.toLowerCase()),
-          }))
-      : [];
-  const mustRows = rows.filter((r) => r.req.priority === 'must');
-  const mustShown = mustRows.filter((r) => r.match?.status === 'demonstrated').length;
-  const softSkills = outcome?.ok === true ? outcome.extraction.resumeSkills.filter((x) => x.kind === 'soft') : [];
+  const usedAi = report?.mode === 'ai+rules';
+  const other = [...(report?.otherRequirements || [])]
+    .filter((o) => o.priority !== 'context')
+    .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
 
   return (
     <section className={s.card} aria-labelledby="ai-evidence-title" data-testid="ai-evidence-panel">
@@ -118,93 +99,97 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ resumeText, jd
         <div className="space-y-1 max-w-2xl">
           <h3 id="ai-evidence-title" className={`${s.title} flex items-center gap-2`}>
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            AI evidence check (beta)
+            How we read your resume
           </h3>
           <p className={s.body}>
-            Reads your resume the way a recruiter would, so differently worded experience and soft skills are
-            recognised. Every finding must quote your resume word for word; anything it cannot quote is removed.
+            {usedAi
+              ? `AI (${report?.model}) read your whole resume against every line of the job description, so differently worded experience counts. Every quote it gave was checked word for word against your resume before it touched the score; the rule engine's own evidence is never removed.`
+              : report?.reason
+                ? `Rule engine only for this scan: ${report.reason}`
+                : 'Rule engine only for this scan.'}
           </p>
           <p className={`${s.muted} flex items-center gap-1`}>
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-            Your name, email, phone and links are removed before the text is sent to Google Gemini. This check does
-            not change your HireFlow score.
+            Your name, email, phone and links are removed before any text is sent to Google Gemini.
           </p>
         </div>
-        <button type="button" className={s.button} onClick={run} disabled={!canRun} data-testid="ai-evidence-run">
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />}
-          {loading ? 'Checking…' : outcome?.ok ? 'Run again' : 'Run AI check'}
-        </button>
+        <label className={`${s.chip} inline-flex items-center gap-2 cursor-pointer select-none`}>
+          <input type="checkbox" checked={useAiReading} onChange={(e) => onToggleAiReading(e.target.checked)} />
+          AI reading {useAiReading ? 'on' : 'off'} for next scan
+        </label>
+        {onRescan && useAiReading !== usedAi && (
+          <button type="button" onClick={onRescan} className={s.button}>
+            Scan again {useAiReading ? 'with' : 'without'} AI reading
+          </button>
+        )}
       </div>
 
-      {outcome && !outcome.ok && (
-        <div className={`${s.error} flex items-start gap-2`} role="status">
-          <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{outcome.message}</span>
-        </div>
-      )}
-
-      {outcome?.ok === true && (
+      {usedAi && report && (
         <div className="space-y-4">
-          <p className={s.body} data-testid="ai-evidence-summary">
-            {mustRows.length > 0
-              ? `${mustShown} of ${mustRows.length} must-have requirements are shown in your work.`
-              : 'No must-have requirements were found in this job description.'}
+          <p className={s.muted}>
+            {report.upgraded.length} skill{report.upgraded.length === 1 ? '' : 's'} added from your wording ·{' '}
+            {report.addedRequirements.length} JD requirement{report.addedRequirements.length === 1 ? '' : 's'} the rules missed ·{' '}
+            {report.rejectedClaims} AI claim{report.rejectedClaims === 1 ? '' : 's'} thrown out (quote not in your resume)
           </p>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className={s.tableHead}>
-                  <th scope="col" className="py-2 pr-3 font-semibold">Requirement</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">Needed</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">AI verdict</th>
-                  <th scope="col" className="py-2 font-semibold">Evidence from your resume</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(({ req, match }) => {
-                  const status: MatchStatus = match?.status ?? 'missing';
-                  // Background-only items are not requirements, so an absence is not a gap.
-                  const notRequired = req.priority === 'context' && status === 'missing';
-                  return (
-                    <tr key={`${req.priority}-${req.requirement}`} className={s.row}>
-                      <td className={`py-2 pr-3 ${s.body}`}>{req.requirement}</td>
-                      <td className={`py-2 pr-3 ${s.muted}`}>{PRIORITY_LABEL[req.priority]}</td>
-                      <td className={`py-2 pr-3 font-semibold ${notRequired ? s.muted : s.status[status]}`}>
-                        {notRequired ? 'Not required' : STATUS_LABEL[status]}
-                      </td>
-                      <td className="py-2">
-                        {match?.resumeQuote ? <span className={s.quote}>&ldquo;{match.resumeQuote}&rdquo;</span> : <span className={s.muted}>-</span>}
-                        {match?.note && <div className={s.muted}>{match.note}</div>}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {softSkills.length > 0 && (
-            <div className="space-y-2">
-              <h4 className={s.title}>Soft skills shown in your resume</h4>
-              <ul className="flex flex-wrap gap-1.5">
-                {softSkills.map((sk) => (
-                  <li key={sk.skill} className={s.chip} title={sk.resumeQuote}>
-                    {sk.skill}
+          {report.upgraded.length > 0 && (
+            <div>
+              <div className={s.tableHead}>Shown through your wording</div>
+              <ul className="mt-1 space-y-2">
+                {report.upgraded.map((u) => (
+                  <li key={u.skillId} className={s.body}>
+                    <span className={s.status[u.to === 'weak' ? 'mentioned' : 'demonstrated']}>
+                      {u.canonical}: {u.to === 'weak' ? 'listed only' : 'shown in your work (partial credit, no keyword)'}
+                    </span>
+                    <div className={s.quote}>&ldquo;{u.quote}&rdquo;</div>
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          <p className={s.muted}>
-            Model: {outcome.model}. {outcome.droppedClaims} unverifiable {outcome.droppedClaims === 1 ? 'claim was' : 'claims were'} removed
-            {outcome.downgradedClaims > 0
-              ? `, and ${outcome.downgradedClaims} skills-list-only ${outcome.downgradedClaims === 1 ? 'match was' : 'matches were'} moved to "Listed only"`
-              : ''}
-            .
-            AI verdicts are a second opinion; your score above comes from HireFlow&apos;s rule-based engine.
-          </p>
+          {report.addedRequirements.length > 0 && (
+            <div>
+              <div className={s.tableHead}>JD requirements the rules missed (now scored)</div>
+              <ul className="mt-1 space-y-1">
+                {report.addedRequirements.map((r) => (
+                  <li key={r.skillId} className={s.body}>
+                    {r.canonical} ({r.required === 'must' ? 'must-have' : 'preferred'}) <span className={s.quote}>&ldquo;{r.jdQuote}&rdquo;</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {other.length > 0 && (
+            <div>
+              <div className={s.tableHead}>Other requirements, incl. soft skills (shown, not scored)</div>
+              <ul className="mt-1 space-y-2">
+                {other.map((o, i) => (
+                  <li key={`${o.requirement}-${i}`} className={s.body}>
+                    <span className={s.status[o.status]}>{STATUS_LABEL[o.status]}</span> · {o.requirement}{' '}
+                    <span className={s.muted}>({PRIORITY_LABEL[o.priority]})</span>
+                    {o.resumeQuote && <div className={s.quote}>&ldquo;{o.resumeQuote}&rdquo;</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {report.disagreements.length > 0 && (
+            <div className={s.error}>
+              <div className="flex items-center gap-1 font-semibold">
+                <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Where the rules overruled the AI
+              </div>
+              <ul className="mt-1 space-y-1">
+                {report.disagreements.map((d) => (
+                  <li key={d.skillId}>
+                    {d.canonical}: rules say {d.rules}; AI said {STATUS_LABEL[d.ai].toLowerCase()}. {d.note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
     </section>

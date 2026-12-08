@@ -23,6 +23,7 @@ import { useAtsRoasterController, STAGED_MESSAGES } from '../../../../features/a
 import { TargetTier, ExperienceLevel } from '../../../../features/ats/components/AtsInputSection';
 import { ExportDossierButton } from '../../../../features/dossier/ExportDossierButton';
 import { AiEvidencePanel } from '../../../../features/ats/components/AiEvidencePanel';
+import { AiReadingToggle } from '../../../../features/ats/components/AiReadingToggle';
 import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
 import { bandLabel } from '../../../../features/ats/engine/bandLabel';
 import { buildFallbackAuditEntry, buildQuickRoastProjection } from '../../../../pages/tools/ResumeChecker';
@@ -68,6 +69,8 @@ export function SpruceResumeCheckerPage() {
     executeAnalysis,
     shadowNormalizedReport,
     runShadowDiagnostics,
+    useAiReading,
+    setUseAiReading,
   } = useAtsRoasterController();
 
   const effectiveAudit = React.useMemo(() => {
@@ -331,7 +334,8 @@ export function SpruceResumeCheckerPage() {
               </div>
 
               {/* Scan Button & Determinate Progress */}
-              <div className="pt-2">
+              <div className="pt-2 space-y-3">
+                <AiReadingToggle checked={useAiReading} onChange={setUseAiReading} variant="spruce" />
                 <Button
                   variant="primary"
                   size="md"
@@ -570,11 +574,12 @@ export function SpruceResumeCheckerPage() {
                   )}
                 </ExpertTip>
 
-                {/* AI evidence check (beta, shadow mode): user-triggered, never changes the V5 score */}
+                {/* How the resume was read: AI + rules (every quote checked) or rules only */}
                 <AiEvidencePanel
-                  resumeText={resumeText}
-                  jdText={jobText}
-                  candidateName={engineResult.candidateName || engineResult.audit?.contactInfo?.name || null}
+                  report={engineResult.evidencePipeline}
+                  useAiReading={useAiReading}
+                  onToggleAiReading={setUseAiReading}
+                  onRescan={() => executeAnalysis()}
                   variant="spruce"
                 />
 

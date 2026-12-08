@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useMemo } from 'react';
+import { AiReadingToggle } from './AiReadingToggle';
 import { FileText, Search, ScanLine, AlertCircle, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { SegmentedSelectors, TargetTier, ExperienceLevel } from './SegmentedSelectors';
 import { FileDropzone, ExtractionMetaInfo } from './FileDropzone';
@@ -120,6 +121,8 @@ interface Props {
   onClearResume: () => void;
   onClearJob: () => void;
   onAnalyze: () => void;
+  /** AI reading consent toggle, shown above the analyze button when provided. */
+  aiReading?: { checked: boolean; onChange: (on: boolean) => void };
   onImportTalentLensResume?: (text: string, fileName: string) => void;
 }
 
@@ -149,6 +152,7 @@ export const AtsInputSection: React.FC<Props> = ({
   onClearResume,
   onClearJob,
   onAnalyze,
+  aiReading,
   onImportTalentLensResume,
 }) => {
   const tlResumeText = useTalentLensStore((state) => state.resumeText);
@@ -302,6 +306,11 @@ export const AtsInputSection: React.FC<Props> = ({
           </div>
         ) : (
           <>
+            {aiReading && (
+              <div className="w-full max-w-xl mb-3">
+                <AiReadingToggle checked={aiReading.checked} onChange={aiReading.onChange} variant="classic" />
+              </div>
+            )}
             <button
               type="button"
               onClick={onAnalyze}
