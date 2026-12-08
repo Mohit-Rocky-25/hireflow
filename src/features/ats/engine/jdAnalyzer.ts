@@ -281,7 +281,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     .split(/\r?\n/)
     .filter((l) => !isNonRequirementYearsLine(l))
     .join('\n');
-  const isFresherJd = /\b(?:fresher|campus(?:\s*drive|\s*intake)?|university\s*graduate|entry[\s-]*level|new\s*grad|graduate\s*engineer\s*trainee|intern(?:ship)?)\b/i.test(jdTextForYears);
+  // "entry-level" inside a certification line ("an equivalent entry-level security credential") describes the
+  // credential, not the candidate level, so those lines never mark the posting as a fresher role.
+  const fresherSignalText = jdTextForYears
+    .split('\n')
+    .filter((l) => !/\b(?:certification|certificate|credential|licen[cs]e)s?\b/i.test(l))
+    .join('\n');
+  const isFresherJd = /\b(?:fresher|campus(?:\s*drive|\s*intake)?|university\s*graduate|entry[\s-]*level|new\s*grad|graduate\s*engineer\s*trainee|intern(?:ship)?)\b/i.test(fresherSignalText);
   if (isFresherJd) {
     detectedYears = 0;
     detectedYearsRange = { min: 0, max: 1 };
