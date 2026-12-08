@@ -1604,6 +1604,11 @@ async function runVerification() {
   console.log(`\nBaseline Ratchet Comparison (Top Gaps: ${top20Gaps.length}):`);
   console.log(`  Skill           | Baseline % | Current % | Delta % | Computed Explanation`);
 
+  // DSA briefs are needed by the ratchet explanations below (Stage E.4)
+  const dsaBriefs = allBriefs.filter((b) =>
+    deriveBriefRealSkills(b).some((s) => s.toLowerCase() === 'dsa')
+  );
+
   let a4Pass = true;
   for (const [gap, count] of top20Gaps) {
     const currPct = ((gapTopTwoClosedCounts[gap] || 0) / count) * 100;
@@ -1636,10 +1641,6 @@ async function runVerification() {
     console.log(`  ${gap.padEnd(15)} | ${String(basePct.toFixed(1)).padStart(10)}% | ${String(currPct.toFixed(1)).padStart(9)}% | ${String((currPct - basePct).toFixed(1)).padStart(7)}% | ${explanation}`);
   }
 
-  // DSA Reconciled Breakdown (Stage E.4)
-  const dsaBriefs = allBriefs.filter((b) =>
-    deriveBriefRealSkills(b).some((s) => s.toLowerCase() === 'dsa')
-  );
   console.log('\nDSA Gap Analysis & Catalog Reconciliation:');
   console.log(`  - Programmatically Validated DSA Briefs in Catalog: ${dsaBriefs.length} (${dsaBriefs.map((b) => b.id).join(', ')})`);
   console.log(`  - Discrepancy Reconciliation: Phase script contained stale prose claiming historical count; catalog inspection confirms exactly ${dsaBriefs.length} briefs.`);
