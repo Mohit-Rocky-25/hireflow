@@ -13,7 +13,6 @@ import {
   Award,
   FileSearch,
   FileEdit,
-  GitCompare,
   Mail,
   FolderGit2,
   Building2,
@@ -80,14 +79,6 @@ export function LocalhostNavigator() {
       badge: 'Core Tool',
       description: 'Harsh invariant ATS checker with verbatim citations & score auditing',
       icon: FileSearch,
-    },
-    {
-      id: 'jd-compare',
-      name: 'Compare Job Descriptions',
-      path: '/tools/jd-compare',
-      category: 'Career Decision Suite',
-      description: 'Side-by-side JD skill extraction, compensation, and gap analysis',
-      icon: GitCompare,
     },
     {
       id: 'build-briefs',

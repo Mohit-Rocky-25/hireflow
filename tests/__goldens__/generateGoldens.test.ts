@@ -3,8 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../src/features/ats/engine';
 import { computeScore, deepAnalyzeCompetency } from '../../src/pages/demo/talentLensEngine';
-import { compareJDsAndCandidate } from '../../src/engine/compare/compareEngine';
-import { SkillEvidence } from '../../src/engine/matching/types';
 import { ResumeFactLedger } from '../../src/engine/ledger/types';
 
 const FIXTURES = path.resolve(process.cwd(), 'tests/fixtures/golden');
@@ -24,7 +22,7 @@ describe('Capture and verify engine goldens', () => {
     expect(normalizeGoldenNewlines(crlf)).toBe(lf);
     expect(normalizeGoldenNewlines(cr)).toBe(lf);
   });
-  it('captures 8 golden fixtures across 3 engines', async () => {
+  it('captures 7 golden fixtures across 2 engines', async () => {
     const jdBackend = readFixture('golden_jd_01_backend_sde.txt');
     const jdFrontend = readFixture('golden_jd_02_frontend_react.txt');
     const resumeSingle = readFixture('golden_resume_01_single_column.txt');
@@ -64,12 +62,6 @@ describe('Capture and verify engine goldens', () => {
       analyses: analysesWeak.map(a => ({ status: a.status }))
     };
 
-    // 3. Compare JDs
-    const dummyEvidence: SkillEvidence[] = [
-      { skillId: 'react', canonical: 'React', level: 2, section: 'Work Experience', phrase: 'Developed React UI', spanStart: 0, spanEnd: 20, strength: 'strong', confidence: 'high', hasMetric: false },
-      { skillId: 'python', canonical: 'Python', level: 2, section: 'Work Experience', phrase: 'Engineered Python backend', spanStart: 0, spanEnd: 20, strength: 'strong', confidence: 'high', hasMetric: false }
-    ];
-    goldens['compare_jds'] = compareJDsAndCandidate(dummyEvidence, jdBackend, jdFrontend);
 
     const outDir = path.resolve(process.cwd(), 'tests/__goldens__');
     const targetFile = path.join(outDir, 'golden_engine_outputs.json');
@@ -83,7 +75,7 @@ describe('Capture and verify engine goldens', () => {
     }
 
     const saved = JSON.parse(fs.readFileSync(targetFile, 'utf-8'));
-    expect(Object.keys(saved).length).toBe(8);
+    expect(Object.keys(saved).length).toBe(7);
     for (const k of Object.keys(goldens)) {
       if (saved[k]?.result?.canonicalResult) {
         delete saved[k].result.canonicalResult.timestamp;

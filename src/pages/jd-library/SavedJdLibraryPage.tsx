@@ -1,7 +1,7 @@
 /**
  * HireFlow v4: Saved Job Description Library Page (A4.2, A4.3)
  * Full candidate JD library management, cross-JD demand aggregation,
- * and quick-launch into ATS Resume Roaster and JD Compare.
+ * and quick-launch into the ATS Resume Roaster.
  */
 
 import React, { useState, useMemo } from 'react';
@@ -35,7 +35,6 @@ export function SavedJdLibraryPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [jdToDelete, setJdToDelete] = useState<string | null>(null);
-  const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
 
   // Collect all unique tags
   const allTags = useMemo(() => {
@@ -76,32 +75,6 @@ export function SavedJdLibraryPage() {
     toast('info', `Loaded "${targetJd.title}" into ATS Resume Roaster.`);
     navigate('/tools/resume-checker', {
       state: { prefillJdText: targetJd.text, prefillJdTitle: targetJd.title },
-    });
-  };
-
-  const handleToggleSelectForCompare = (jdId: string) => {
-    setSelectedForCompare((prev) => {
-      if (prev.includes(jdId)) return prev.filter((id) => id !== jdId);
-      if (prev.length >= 3) {
-        toast('info', 'You can compare up to 3 job descriptions at once.');
-        return prev;
-      }
-      return [...prev, jdId];
-    });
-  };
-
-  const handleSendToCompare = () => {
-    if (selectedForCompare.length < 2) {
-      toast('warning', 'Please select at least 2 job descriptions to compare.');
-      return;
-    }
-
-    const selectedJdObjects = jds.filter((j) => selectedForCompare.includes(j.id));
-    toast('success', `Sent ${selectedForCompare.length} JDs to JD Compare.`);
-    navigate('/tools/jd-compare', {
-      state: {
-        comparePrefill: selectedJdObjects.map((j) => ({ title: j.title, text: j.text })),
-      },
     });
   };
 
@@ -212,16 +185,6 @@ export function SavedJdLibraryPage() {
               </select>
             )}
 
-            {selectedForCompare.length >= 2 && (
-              <button
-                type="button"
-                onClick={handleSendToCompare}
-                className="inline-flex items-center gap-1.5 rounded bg-volt hover:bg-volt-hover active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-black transition-colors"
-              >
-                <Layers className="h-3.5 w-3.5 text-black" />
-                <span>Compare Selected ({selectedForCompare.length})</span>
-              </button>
-            )}
           </div>
         </div>
 
@@ -237,15 +200,10 @@ export function SavedJdLibraryPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredJds.map((jd) => {
-              const isSelectedForCompare = selectedForCompare.includes(jd.id);
               return (
                 <div
                   key={jd.id}
-                  className={`rounded border p-5 flex flex-col justify-between space-y-4 transition-all ${
-                    isSelectedForCompare
-                      ? 'border-volt bg-surface'
-                      : 'border-charcoal bg-surface hover:border-neutral-500'
-                  }`}
+                  className="rounded border p-5 flex flex-col justify-between space-y-4 transition-all border-charcoal bg-surface hover:border-neutral-500"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -260,18 +218,6 @@ export function SavedJdLibraryPage() {
                       </div>
 
                       <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleSelectForCompare(jd.id)}
-                          title="Select for JD Compare"
-                          className={`rounded px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider border transition-colors ${
-                            isSelectedForCompare
-                              ? 'border-volt bg-volt text-black'
-                              : 'border-charcoal bg-surface-elevated text-neutral-300 hover:text-white hover:bg-neutral-800'
-                          }`}
-                        >
-                          {isSelectedForCompare ? 'Selected' : 'Compare'}
-                        </button>
                         <button
                           type="button"
                           onClick={() => setJdToDelete(jd.id)}

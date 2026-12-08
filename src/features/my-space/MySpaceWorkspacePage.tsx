@@ -26,7 +26,6 @@ import {
   Sparkles,
   ArrowUpRight,
   Compass,
-  GitCompare,
   FileEdit,
   Hammer,
   Award,
@@ -84,7 +83,6 @@ interface ToolEntry {
 const HIREFLOW_TOOLS: ToolEntry[] = [
   { label: 'ATS Resume Roaster', to: '/tools/resume-checker', description: '7D audit & gap scoring', icon: FileSearch },
   { label: 'TalentLens', to: '/demo', description: 'Company & role benchmarks', icon: Compass },
-  { label: 'Dual-JD Compare', to: '/tools/jd-compare', description: 'Head-to-head JD analysis', icon: GitCompare },
   { label: 'Build Briefs', to: '/tools/build-briefs', description: 'Verification projects', icon: Hammer },
   { label: 'Opportunities', to: '/tools/credential-engine', description: 'Credentials & fellowships', icon: Award },
   { label: 'Career Trajectory', to: '/tools/career-path', description: 'Level ladders & roadmaps', icon: MapIcon },

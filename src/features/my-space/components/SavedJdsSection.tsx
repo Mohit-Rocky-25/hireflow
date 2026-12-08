@@ -39,15 +39,15 @@ export const SavedJdsSection: React.FC = () => {
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-[#f1f1e8]">Saved JDs</h1>
           <p className="text-sm text-[#9b9b8c] mt-1">
-            Job descriptions saved for ATS scans and head-to-head comparison.
+            Job descriptions saved for ATS scans, gap tracking and project briefs.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            to="/tools/jd-compare"
+            to="/tools/resume-checker"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#24241c] bg-[#10100d] text-xs font-semibold text-[#f1f1e8] hover:border-[#faff69]/40"
           >
-            <span>Open Dual-JD Compare</span>
+            <span>Run ATS Scan</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link

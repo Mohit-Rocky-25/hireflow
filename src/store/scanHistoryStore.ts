@@ -12,7 +12,7 @@ import { ScanRecord } from '../types/schemas-v4';
 import { toast } from '../components/ui/Toast';
 
 export interface NewScanInput {
-  tool: 'roaster' | 'jd-compare' | 'talentlens' | 'tailor-validate';
+  tool: 'roaster' | 'talentlens' | 'tailor-validate';
   resumeVersionId: string;
   resumeLabel: string;
   resumeTextHash: string;

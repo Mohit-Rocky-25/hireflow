@@ -53,7 +53,7 @@ export type ProfileStoreData = z.infer<typeof ProfileStoreSchema>;
 export const ScanRecordSchema = z.object({
   id: z.string().max(64),
   createdAt: z.string().max(40),
-  tool: z.enum(['roaster', 'jd-compare', 'talentlens', 'tailor-validate']),
+  tool: z.enum(['roaster', 'talentlens', 'tailor-validate']),
   resumeVersionId: z.string().max(64),
   resumeLabel: z.string().max(100),
   resumeTextHash: z.string().max(80),

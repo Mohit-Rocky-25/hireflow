@@ -1,5 +1,7 @@
 # HireFlow — Complete Application Route Inventory
 
+> **Update 2026-12-08:** Dual-JD Compare (`/tools/jd-compare`) has been removed from HireFlow. `/tools/jd-compare`, `/compare` and `/tools/company-compare` now redirect to the ATS Resume Roaster. Mentions below are historical.
+
 Verified directly from `src/App.tsx` (with Classic vs. Spruce `DesignGate` resolution):
 
 | Route | Aliases / Redirects | Primary Component(s) | Purpose & Store |

@@ -1,5 +1,7 @@
 # HireFlow Platform Scorecard & Market Requirement Value Index (MRVI)
 
+> **Update 2026-12-08:** Dual-JD Compare (`/tools/jd-compare`) has been removed from HireFlow. `/tools/jd-compare`, `/compare` and `/tools/company-compare` now redirect to the ATS Resume Roaster. Mentions below are historical.
+
 ## Executive Summary
 This document provides an unvarnished, code-audited evaluation of all 10 HireFlow subsections. Every rating is derived from actual code implementation following the completion of Phases 1 through 4 (purging fake mathematical boosts, enforcing strict Truth Gate invariants, modularizing monolithic UI components, introducing pure-vector PDF export, and publishing open mathematical scoring formulas).
 

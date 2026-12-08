@@ -45,6 +45,8 @@ export interface CloudIdentityMeta {
 export function projectAuditsToScanRecords(audits: AuditEntry[]): ScanRecord[] {
   return audits
     .slice()
+    // Dual-JD Compare was removed; legacy jd_compare rows stay in the database but are no longer shown.
+    .filter((a) => a.kind !== 'jd_compare')
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .map((a) => {
       const scores: Record<string, number> = { overall: a.overallScore };
@@ -68,7 +70,7 @@ export function projectAuditsToScanRecords(audits: AuditEntry[]): ScanRecord[] {
       return {
         id: a.id,
         createdAt: a.createdAt,
-        tool: a.kind === 'jd_compare' ? 'jd-compare' : 'roaster',
+        tool: 'roaster',
         resumeVersionId: a.resume.versionId || 'cloud-resume',
         resumeLabel: a.resume.label || 'Resume',
         resumeTextHash: a.resume.snapshotHash,

@@ -64,8 +64,9 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     await page.goto('/demo');
     await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 15_000 });
 
+    // Dual-JD Compare was removed: old links land on the ATS Roaster.
     await page.goto('/tools/jd-compare');
-    await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page).toHaveURL(/\/tools\/resume-checker/);
 
     // Tailor and Reach Out were removed: their old routes fall through to the not-found page.
     for (const removed of ['/tools/tailor', '/tools/reach-out']) {

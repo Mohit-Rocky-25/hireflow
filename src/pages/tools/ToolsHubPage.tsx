@@ -133,16 +133,6 @@ export function ToolsHubPage() {
           cta: 'Explore Ladders',
           tags: ['Tier Positioning', 'Promotion Blockers', 'Market CTC'],
         },
-        {
-          id: 'jd-compare',
-          pill: 'Compare',
-          title: 'Compare Job Descriptions',
-          badge: 'Multi-JD Evaluator',
-          description: 'Compare 2–3 job descriptions side-by-side. Uncover shared vs unique gaps and choose the highest-yield target.',
-          link: '/tools/jd-compare',
-          cta: 'Compare JDs',
-          tags: ['Deterministic Ranking', 'Shared Gaps', 'Coverage Gain'],
-        },
         // Dev-only data explorer: never linked in production builds
         ...(import.meta.env.DEV
           ? [
