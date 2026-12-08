@@ -165,6 +165,18 @@
     {"id": "mitre_attack", "canonical": "MITRE ATT&CK", "category": "security", "aliases": ["MITRE ATT&CK", "MITRE ATTACK"], "related": ["cybersecurity"]},
     {"id": "soar", "canonical": "SOAR", "category": "security", "aliases": ["SOAR", "Security Orchestration, Automation and Response"], "related": ["siem_soc"]},
     {"id": "powershell", "canonical": "PowerShell", "category": "tools", "aliases": ["PowerShell", "Windows PowerShell"], "related": ["cybersecurity"]},
-    {"id": "vulnerability_management", "canonical": "Vulnerability Management", "category": "security", "aliases": ["Vulnerability Management", "Vulnerability Scanning"], "related": ["cybersecurity"]}
+    {"id": "vulnerability_management", "canonical": "Vulnerability Management", "category": "security", "aliases": ["Vulnerability Management", "Vulnerability Scanning"], "related": ["cybersecurity"]},
+    {"id": "bi_visualization", "canonical": "Business Intelligence & Visualization", "category": "data_ml", "aliases": ["Business Intelligence", "BI Dashboards", "Data Visualization"], "related": ["power_bi", "tableau", "sql"]},
+    {"id": "power_bi", "canonical": "Power BI", "category": "data_ml", "aliases": ["Power BI", "PowerBI", "DAX"], "related": ["bi_visualization"]},
+    {"id": "tableau", "canonical": "Tableau", "category": "data_ml", "aliases": ["Tableau", "Tableau Desktop"], "related": ["bi_visualization"]},
+    {"id": "statistical_analysis", "canonical": "Statistical Analysis", "category": "data_ml", "aliases": ["Statistics", "Statistical Analysis", "Hypothesis Testing"], "related": ["a_b_testing", "python"]},
+    {"id": "a_b_testing", "canonical": "A/B Testing", "category": "data_ml", "aliases": ["A/B Testing", "AB Testing", "Experimentation"], "related": ["statistical_analysis", "product_analytics"]},
+    {"id": "data_modeling", "canonical": "Data Modeling", "category": "databases", "aliases": ["Data Modeling", "Dimensional Modeling", "Star Schema"], "related": ["sql", "data_warehousing"]},
+    {"id": "stakeholder_communication", "canonical": "Stakeholder Communication", "category": "tools", "aliases": ["Stakeholder Management", "Stakeholder Communication", "Cross-functional Collaboration"], "related": ["product_analytics"]},
+    {"id": "product_analytics", "canonical": "Product Analytics", "category": "data_ml", "aliases": ["Product Analytics", "Mixpanel", "Amplitude", "Google Analytics"], "related": ["a_b_testing", "sql"]},
+    {"id": "data_quality", "canonical": "Data Quality & Validation", "category": "data_ml", "aliases": ["Data Quality", "Data Validation"], "related": ["sql", "etl"]},
+    {"id": "dbt", "canonical": "dbt", "category": "databases", "aliases": ["dbt", "dbt Core", "dbt Cloud"], "related": ["sql", "data_modeling"]},
+    {"id": "bigquery", "canonical": "BigQuery", "category": "databases", "aliases": ["BigQuery", "Google BigQuery"], "related": ["sql", "data_warehousing"]},
+    {"id": "snowflake", "canonical": "Snowflake", "category": "databases", "aliases": ["Snowflake", "Snowflake Data Cloud"], "related": ["sql", "data_warehousing"]}
   ]
 }

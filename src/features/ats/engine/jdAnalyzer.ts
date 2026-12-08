@@ -194,7 +194,12 @@ export function analyzeJobDescription(
 
   // The job title decides first: body keywords (an "About us" stack line, a tool list) must not turn a
   // Product Manager or Embedded Firmware posting into "Backend Engineer".
-  const titleLine = (jdText.split(/\r?\n/).map((l) => l.trim()).find((l) => l.length > 0) || '').toLowerCase();
+  // Brackets are dropped so "Security Operations Center (SOC) Analyst" still matches the "SOC Analyst" alias.
+  const titleLine = (jdText.split(/\r?\n/).map((l) => l.trim()).find((l) => l.length > 0) || '')
+    .toLowerCase()
+    .replace(/[()[\]]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   const titleHasRoleAlias = ROLES_LIST.some((r) =>
     r.titleAliases.some((a: string) => new RegExp(`\\b${a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(titleLine))
   );

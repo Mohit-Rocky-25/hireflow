@@ -26,7 +26,7 @@
     },
     {
       "id": "backend_engineer",
-      "titleAliases": ["Backend Engineer", "Backend Developer", "Server Engineer", "API Engineer", "Distributed Systems Engineer"],
+      "titleAliases": ["Backend Engineer", "Backend Developer", "Backend Software Engineer", "Backend Software Developer", "Server Engineer", "API Engineer", "Distributed Systems Engineer"],
       "must": [
         {"skillId": "sql", "weight": 5},
         {"skillId": "rest_apis", "weight": 5},
@@ -205,6 +205,32 @@
         {"skillId": "azure", "weight": 3}
       ],
       "expectedArtifacts": ["Saved SIEM detection or search with tuning notes", "Alert investigation write-up with evidence and an escalation decision", "Triage runbook for phishing or brute-force alerts"]
+    },
+    {
+      "id": "data_analyst",
+      "titleAliases": ["Data Analyst", "Junior Data Analyst", "Business Data Analyst", "Product Analyst", "Associate Product Analyst", "Business Intelligence Analyst", "BI Analyst", "Reporting Analyst", "Growth Analyst"],
+      "must": [
+        {"skillId": "sql", "weight": 5},
+        {"skillId": "bi_visualization", "weight": 4},
+        {"skillId": "statistical_analysis", "weight": 4},
+        {"skillId": "data_modeling", "weight": 3},
+        {"skillId": "data_quality", "weight": 3},
+        {"skillId": "stakeholder_communication", "weight": 3},
+        {"skillId": "python", "weight": 3}
+      ],
+      "nice": [
+        {"skillId": "a_b_testing", "weight": 3},
+        {"skillId": "product_analytics", "weight": 3},
+        {"skillId": "power_bi", "weight": 2},
+        {"skillId": "tableau", "weight": 2},
+        {"skillId": "dbt", "weight": 2},
+        {"skillId": "bigquery", "weight": 2},
+        {"skillId": "snowflake", "weight": 2},
+        {"skillId": "pandas", "weight": 2},
+        {"skillId": "etl", "weight": 2},
+        {"skillId": "data_warehousing", "weight": 2}
+      ],
+      "expectedArtifacts": ["Dashboard with a written insight and the decision it supported", "SQL analysis notebook with documented assumptions and data-quality checks", "Experiment or funnel analysis write-up with the metric definition"]
     },
     {
       "id": "mobile_android",
