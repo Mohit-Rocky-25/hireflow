@@ -150,6 +150,21 @@
     {"id": "mobx", "canonical": "MobX", "category": "frontend", "aliases": ["MobX"], "related": ["react", "state_management"]},
     {"id": "grpc_protobuf", "canonical": "Protobuf", "category": "backend", "aliases": ["Protobuf", "Protocol Buffers"], "related": ["grpc", "microservices"]},
     {"id": "linux_cli", "canonical": "Linux CLI", "category": "tools", "aliases": ["Linux CLI", "Unix", "Command Line"], "related": ["linux", "bash"]},
-    {"id": "vscode", "canonical": "VS Code", "category": "tools", "aliases": ["VS Code", "Visual Studio Code"], "related": ["developer_tools"]}
+    {"id": "vscode", "canonical": "VS Code", "category": "tools", "aliases": ["VS Code", "Visual Studio Code"], "related": ["developer_tools"]},
+    {"id": "siem_soc", "canonical": "SIEM and SOC Operations", "category": "security", "aliases": ["SIEM", "SOC", "Security Operations Center", "Security Monitoring"], "related": ["splunk_spl", "kql", "security_log_analysis"]},
+    {"id": "cybersecurity", "canonical": "Cybersecurity", "category": "security", "aliases": ["Cybersecurity", "Cyber Security", "Information Security"], "related": ["network_security", "siem_soc"]},
+    {"id": "security_log_analysis", "canonical": "Security Log Analysis", "category": "security", "aliases": ["Log Analysis", "Security Logs", "Event Log Analysis"], "related": ["siem_soc", "linux"]},
+    {"id": "edr", "canonical": "Endpoint Detection and Response", "category": "security", "aliases": ["EDR", "Endpoint Detection and Response"], "related": ["malware_analysis", "siem_soc"]},
+    {"id": "kql", "canonical": "KQL", "category": "security", "aliases": ["KQL", "Kusto Query Language"], "related": ["siem_soc"]},
+    {"id": "splunk_spl", "canonical": "Splunk SPL", "category": "security", "aliases": ["SPL", "Splunk Processing Language"], "related": ["siem_soc"]},
+    {"id": "network_security", "canonical": "Network Security", "category": "security", "aliases": ["Network Security", "Firewall Administration"], "related": ["cybersecurity", "tcp_ip"]},
+    {"id": "tcp_ip", "canonical": "TCP/IP", "category": "security", "aliases": ["TCP/IP", "TCP IP"], "related": ["dns", "network_security"]},
+    {"id": "dns", "canonical": "DNS", "category": "security", "aliases": ["DNS", "Domain Name System"], "related": ["tcp_ip"]},
+    {"id": "phishing_analysis", "canonical": "Phishing Analysis", "category": "security", "aliases": ["Phishing Analysis", "Phishing Investigation"], "related": ["cybersecurity", "malware_analysis"]},
+    {"id": "malware_analysis", "canonical": "Malware Analysis", "category": "security", "aliases": ["Malware Analysis", "Malware Triage"], "related": ["edr", "cybersecurity"]},
+    {"id": "mitre_attack", "canonical": "MITRE ATT&CK", "category": "security", "aliases": ["MITRE ATT&CK", "MITRE ATTACK"], "related": ["cybersecurity"]},
+    {"id": "soar", "canonical": "SOAR", "category": "security", "aliases": ["SOAR", "Security Orchestration, Automation and Response"], "related": ["siem_soc"]},
+    {"id": "powershell", "canonical": "PowerShell", "category": "tools", "aliases": ["PowerShell", "Windows PowerShell"], "related": ["cybersecurity"]},
+    {"id": "vulnerability_management", "canonical": "Vulnerability Management", "category": "security", "aliases": ["Vulnerability Management", "Vulnerability Scanning"], "related": ["cybersecurity"]}
   ]
 }
