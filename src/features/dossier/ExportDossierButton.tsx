@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import type { AuditEntry } from '@/domain/types';
-import { exportDossier, type DossierFormat } from './exportDossier';
+// The exporters pull in the report model, the company and project catalogues and the PDF/DOCX libraries,
+// so they are loaded on click rather than with every page that shows this button.
+import type { DossierFormat } from './exportDossier';
 import { Download, FileText, Loader2, ChevronDown, Check, FileCode, FileSpreadsheet, File } from 'lucide-react';
 
 interface ExportDossierButtonProps {
@@ -41,6 +43,7 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
     setIsOpen(false);
     setErrorMessage(null);
     try {
+      const { exportDossier } = await import('./exportDossier');
       await exportDossier({
         audit,
         resumeText,

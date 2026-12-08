@@ -708,12 +708,21 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('talentLensData')) {
-            return 'data-talentlens';
+          // Shared runtime pieces every page needs go with React, which every page loads anyway. Left to the
+          // bundler, Vite's preload helper and React's scheduler land in whichever big chunk is handy (TalentLens
+          // data, PDF, charts), and the home page then preloads that whole chunk.
+          if (
+            id.includes('vite/preload-helper') ||
+            id.includes('vite/modulepreload-polyfill') ||
+            id.includes('node_modules/scheduler/') ||
+            id.includes('node_modules/react-is/')
+          ) {
+            return 'vendor-react';
           }
-          if (id.includes('companyCatalog')) {
-            return 'data-company-catalog';
-          }
+          // Large, page-specific modules (TalentLens and company catalogues, PDF, DOCX and chart libraries) are NOT
+          // forced into named chunks:
+          // when they were, the bundler placed Vite's shared preload helper inside the 14 MB TalentLens chunk, so
+          // every page preloaded it. Left alone, they become lazy chunks loaded only by the pages that use them.
           if (id.includes('src/scoring') || id.includes('src/data/ats') || id.includes('src/config/scoring')) {
             return 'ats-scoring-spec';
           }
@@ -723,15 +732,6 @@ export default defineConfig({
             }
             if (id.includes('lucide-react')) {
               return 'vendor-icons';
-            }
-            if (id.includes('docx') || id.includes('mammoth') || id.includes('jszip')) {
-              return 'vendor-docutils';
-            }
-            if (id.includes('pdf-lib') || id.includes('pdfjs-dist')) {
-              return 'vendor-pdf';
-            }
-            if (id.includes('recharts')) {
-              return 'vendor-charts';
             }
           }
         },

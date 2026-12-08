@@ -26,7 +26,8 @@ import {
   resolveV5CompatibleResumeText,
   normalizeExtractedText as p2NormalizeExtractedText,
 } from '../../features/ats/fileParser';
-import JSZip from 'jszip';
+// JSZip is loaded when a .docx is uploaded, not when the Roaster page opens.
+import type JSZip from 'jszip';
 import { DOMParser } from '@xmldom/xmldom';
 
 async function getPdfJs() {
@@ -623,7 +624,8 @@ async function extractFromDocxBuffer(
       (async () => {
         let zip: JSZip;
         try {
-          zip = await JSZip.loadAsync(buffer);
+          const { default: JSZipLib } = await import('jszip');
+          zip = await JSZipLib.loadAsync(buffer);
         } catch {
           return {
             ok: false as const,
