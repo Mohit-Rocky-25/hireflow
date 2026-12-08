@@ -179,6 +179,34 @@
       "expectedArtifacts": ["Infrastructure-as-code Terraform repository with reusable modules", "Multi-stage CI/CD pipeline definition", "Kubernetes manifests and Helm chart deployments", "Monitoring dashboard with SLO/SLI alerts"]
     },
     {
+      "id": "security_operations",
+      "titleAliases": ["Security Operations Analyst", "SOC Analyst", "SOC Engineer", "Security Operations Engineer"],
+      "must": [
+        {"skillId": "siem_soc", "weight": 5},
+        {"skillId": "cybersecurity", "weight": 4},
+        {"skillId": "security_log_analysis", "weight": 5},
+        {"skillId": "edr", "weight": 4},
+        {"skillId": "kql", "weight": 4},
+        {"skillId": "splunk_spl", "weight": 4},
+        {"skillId": "network_security", "weight": 4},
+        {"skillId": "tcp_ip", "weight": 3},
+        {"skillId": "dns", "weight": 3},
+        {"skillId": "linux", "weight": 3},
+        {"skillId": "phishing_analysis", "weight": 3},
+        {"skillId": "malware_analysis", "weight": 3}
+      ],
+      "nice": [
+        {"skillId": "mitre_attack", "weight": 4},
+        {"skillId": "soar", "weight": 3},
+        {"skillId": "python", "weight": 3},
+        {"skillId": "powershell", "weight": 3},
+        {"skillId": "vulnerability_management", "weight": 3},
+        {"skillId": "aws", "weight": 3},
+        {"skillId": "azure", "weight": 3}
+      ],
+      "expectedArtifacts": ["Saved SIEM detection or search with tuning notes", "Alert investigation write-up with evidence and an escalation decision", "Triage runbook for phishing or brute-force alerts"]
+    },
+    {
       "id": "mobile_android",
       "titleAliases": ["Android Engineer", "Android Developer", "Mobile Engineer Android", "Android Application Developer"],
       "must": [
