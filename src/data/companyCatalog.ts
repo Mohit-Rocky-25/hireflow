@@ -411,8 +411,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Data Analyst",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "This Sr Data Analyst will join our analytics org within the Executive Insights team, which is responsible for synthesizing revenue and operational data from across the company to measure the trajectory and overall health of the business.\n\n You will work closely with partner teams in Analytics, FP&amp;A, Accounting, Clo...",
-        "aboutRole": "This Sr Data Analyst will join our analytics org within the Executive Insights team, which is responsible for synthesizing revenue and operational data from across the company to measure the trajectory and overall health of the business.\n\n You will work closely with partner teams in Analytics, FP&amp;A, Accounting, Clo...",
+        "desc": "MongoDB’s Analytics team partners across go-to-market and Product to help the business make better decisions. We work with Sales, GTM Operations, FP&amp;A, CRM Technology, and Product teams to connect data at a granular level, understand performance, and identify opportunities to improve how we operate.\n\n As a Senior D...",
+        "aboutRole": "MongoDB’s Analytics team partners across go-to-market and Product to help the business make better decisions. We work with Sales, GTM Operations, FP&amp;A, CRM Technology, and Product teams to connect data at a granular level, understand performance, and identify opportunities to improve how we operate.\n\n As a Senior D...",
         "compensation": "₹35-70 LPA",
         "location": "Gurugram",
         "competencies": [
@@ -424,16 +424,16 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "systemdesign"
         ],
         "responsibilities": [
-          "Deep dive on performance metrics from across the company to surface drivers of business growth to enable data-driven decision making at the executive level",
-          "Produce insights to answer requests ahead of critical reporting periods, including earnings and investor days",
-          "Partner with the rest of the team to own the end-to-end delivery of recurring consumption and revenue reports (weekly, monthly, and quarterly) ensuring they're accurate, timely, and trusted by stakeholders",
-          "Proactively identify and fix data quality issues, broken pipelines, or reporting discrepancies"
+          "Partner with Sales, GTM Operations, FP&amp;A, CRM Technology, and Product to understand business questions and shape them into clear analytical work",
+          "Analyze business performance, including pipeline health, funnel movement, productivity, attainment, and other team priorities",
+          "Write SQL analyses and build reusable datasets; use Python or R for data exploration, analysis, and automation",
+          "Build and improve dashboards and reporting that help teams monitor performance and investigate changes"
         ],
         "requiredQualifications": [
-          "4+ years in an analyst, data, or BI role with meaningful ownership of key business metrics reporting",
-          "Working proficiency in Python for data transformation, automation, or analysis",
-          "Hands-on Tableau or similar BI tool experience",
-          "Experience with agent-driven development practices"
+          "5+ years of experience in analytics, business intelligence, or a related field. We welcome candidates with different backgrounds and strong evidence of relevant skills and impact",
+          "Experience using Python or R for analysis and data manipulation is a plus",
+          "Experience turning business questions into structured analysis and communicating findings to different audiences",
+          "Familiarity with dashboards or data visualization tools; Tableau experience is helpful"
         ],
         "preferredQualifications": []
       },
@@ -521,10 +521,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Engineering Manager, Atlas Agent Engine",
         "level": "Engineering Manager",
         "experienceLevel": "Engineering Manager",
-        "desc": "We are seeking a Senior Engineering Manager to join our growing Bengaluru Product &amp; Technology team to provide technical direction, direct architecture, and implement core parts of a new platform we are building to make it easier for customers to build AI applications using MongoDB. \n\n As a Senior Engineering Manag...",
-        "aboutRole": "We are seeking a Senior Engineering Manager to join our growing Bengaluru Product &amp; Technology team to provide technical direction, direct architecture, and implement core parts of a new platform we are building to make it easier for customers to build AI applications using MongoDB. \n\n As a Senior Engineering Manag...",
+        "desc": "We are seeking an Engineering Manager to join our growing Gurugram Product &amp; Technology team to provide technical direction, direct architecture, and implement core parts of a new platform we are building to make it easier for customers to build AI applications using MongoDB. \n\n As an Engineering Manager on this ne...",
+        "aboutRole": "We are seeking an Engineering Manager to join our growing Gurugram Product &amp; Technology team to provide technical direction, direct architecture, and implement core parts of a new platform we are building to make it easier for customers to build AI applications using MongoDB. \n\n As an Engineering Manager on this ne...",
         "compensation": "₹35-70 LPA",
-        "location": "Bengaluru",
+        "location": "Gurugram",
         "competencies": [
           "java",
           "python",
@@ -1152,7 +1152,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.\n\n MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build...",
         "aboutRole": "We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.\n\n MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build...",
         "compensation": "₹35-70 LPA",
-        "location": "Gurugram",
+        "location": "Mumbai",
         "competencies": [
           "java",
           "python",
@@ -3041,7 +3041,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "About the role \n We are looking for a Senior AI Engineer to join Rubrik's Applied AI Apps org, building production-grade, full-stack applications and APIs for our internal Business teams while embedding AI-agentified capabilities into these internal platforms. This is a hands-on build role: you will own features end to...",
         "aboutRole": "About the role \n We are looking for a Senior AI Engineer to join Rubrik's Applied AI Apps org, building production-grade, full-stack applications and APIs for our internal Business teams while embedding AI-agentified capabilities into these internal platforms. This is a hands-on build role: you will own features end to...",
         "compensation": "₹42-85 LPA",
-        "location": "Bangalore",
+        "location": "Bangalore, India",
         "competencies": [
           "java",
           "python",
@@ -3997,20 +3997,19 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "location": "Remote - India",
         "competencies": [
           "react",
-          "devops",
           "systemdesign"
         ],
         "responsibilities": [
-          "Troubleshoot and resolve complex customer issues across platform, product, billing, usage, API, and service related areas.",
-          "Communicate clearly and empathetically with customers, especially when handling urgent, sensitive, or high-impact issues.",
-          "Contribute to proactive outreach strategies that improve customer education and reduce avoidable support contacts.",
-          "Report bugs and product defects with clear reproduction steps, customer impact, logs, examples, and business context."
+          "Work on support cases submitted by Wholesale providers.",
+          "Resolve complex customer requests",
+          "Assist customers with troubleshooting message deliverability issues and manage escalations with our Carrier partners.",
+          "Contribute to existing documentation including to correct errors, the elaboration of details, updates to current standards."
         ],
         "requiredQualifications": [
-          "Customer Experience &amp; Technical Support Provide live, high quality technical support to customers across APAC time zones through phone, video, chat, email, and case management channels.",
-          "Champion the adoption of AI-powered support tools and automation to improve troubleshooting, accelerate resolutions, enhance self-service, and deliver a more personalized customer experience.",
-          "Experience with incident communication and on-call.",
-          "3+ years of experience in technical support, support engineering, customer experience, operations, billing support, or a related technical customer facing role."
+          "Bachelor’s degree or equivalent work experience",
+          "3+ years of experience in a client-facing technical role, preferably in supporting REST API or enterprise software",
+          "Functional knowledge of general-purpose programming languages.",
+          "Previous exposure or knowledge of Twilio products."
         ],
         "preferredQualifications": []
       },
@@ -4119,7 +4118,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.okta.com",
     "avgPackage": "₹38-75 LPA",
-    "openRoles": 62,
+    "openRoles": 63,
     "depth": "deep",
     "roles": [
       {
@@ -4247,7 +4246,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Secure Every Identity, from AI to Human\n\n Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are look...",
         "aboutRole": "Secure Every Identity, from AI to Human\n\n Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are look...",
         "compensation": "₹38-75 LPA",
-        "location": "Bengaluru, India",
+        "location": "Bengaluru",
         "competencies": [
           "java",
           "aws",
@@ -4484,24 +4483,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "compensation": "₹38-75 LPA",
         "location": "Bengaluru, India",
         "competencies": [
+          "python",
           "aws",
           "kubernetes",
           "ml",
-          "databases",
           "devops",
-          "systemdesign"
+          "security"
         ],
         "responsibilities": [
-          "Exceptional communication skills, including technical writing in the English language",
-          "Systematic problem-solving approach, coupled with a strong sense of ownership and drive",
-          "Understanding of microservices, cloud infrastructure (AWS, Azure), databases (SQL, No-SQL, Key/Value), containers (docker, kubernetes), web technologies (web sockets, http) and networking (SSL, routing, VPN)",
-          "Live and breathe SLIs, SLOs, error budgets and SLAs"
+          "Building, operating, and improving our Kubernetes platform — cluster management, networking, security posture, and day-2 operations",
+          "Developing self-service capabilities, golden paths, and automation that let internal teams onboard and operate workflows with less platform expertise required",
+          "Supporting the platform's readiness to host AI-driven internal workflows reliably at scale",
+          "Troubleshooting and resolving production issues, including participating in a follow-the-sun on-call rotation shared with SRE peers in the US and India, and driving postmortems for incidents you own"
         ],
         "requiredQualifications": [
-          "Knowledge of Datadog or other observability platform is desired",
-          "3+ years as a Site Reliability Engineer or in a Cloud Operations/DevOps role",
-          "2+ years using golang, shell scripting and terraform",
-          "2+ years as software developer in a SaaS environment"
+          "5+ years of experience in Site Reliability Engineering, Platform Engineering, or Infrastructure Engineering",
+          "Strong hands-on experience with Kubernetes in production — deployment, networking, security, and troubleshooting",
+          "Experience operating large-scale internal infrastructure platforms in a public cloud, preferably AWS",
+          "Solid experience with infrastructure-as-code (Terraform) and CI/CD pipelines (Github Actions)"
         ],
         "preferredQualifications": []
       },
@@ -5460,25 +5459,19 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "compensation": "₹38-75 LPA",
         "location": "Bengaluru, India",
         "competencies": [
-          "golang",
-          "nodejs",
+          "java",
           "react",
-          "typescript",
           "aws",
-          "kubernetes"
+          "ml",
+          "databases",
+          "security"
         ],
         "responsibilities": [
-          "Identity Security Posture Management (ISPM): Delivering continuous, contextual visibility into complex identity infrastructure, surfacing misconfigurations, eliminating toxic combinations of permissions, and reducing overall attack surfaces.",
-          "Identity Threat Protection (ITP): ITP delivers real-time, surgical defense against the most sophisticated and rapidly evolving threats. By deeply integrating with existing security infrastructure, ITP relentlessly analyzes user behavior and system data to proactively hunt down and neutralize risks before they impact our customers.",
-          "Identity Threat Detection &amp; Response (ITDR): Detecting sophisticated credential compromise, privilege escalation, and lateral movement with speed and automated response capabilities.",
-          "Design and build high-quality backend services while collaborating with frontend developers to ensure seamless integration across the stack."
+          "Supporting Your Well-Being",
+          "Driving Social Impact",
+          "Developing Talent and Fostering Connection + Community"
         ],
-        "requiredQualifications": [
-          "Experience: 8+ years of professional software engineering experience building and maintaining complex, enterprise-grade distributed systems in high-growth environments.",
-          "Backend Expertise: 6+ years of hands-on experience designing and implementing backend services using Node.js and modern TypeScript .",
-          "Architectural Mastery: Deep knowledge of RESTful API design, microservices architecture, asynchronous event-driven design, and data persistence patterns.",
-          "Database &amp; Storage Systems: Practical experience working with relational databases as well as NoSQL/caching stores."
-        ],
+        "requiredQualifications": [],
         "preferredQualifications": []
       },
       {
@@ -5949,6 +5942,35 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Experience with the SuiteScript Generative AI APIs to integrate LLM capabilities for advanced scripting solutions."
         ],
         "preferredQualifications": []
+      },
+      {
+        "title": "Principal Engineer, Finance Technology",
+        "level": "Principal",
+        "experienceLevel": "Principal",
+        "desc": "Secure Every Identity, from AI to Human\n\n Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are look...",
+        "aboutRole": "Secure Every Identity, from AI to Human\n\n Identity is the key to unlocking the potential of AI. Okta secures AI by building the trusted, neutral infrastructure that enables organizations to safely embrace this new era. This work requires a relentless drive to solve complex challenges with real-world stakes. We are look...",
+        "compensation": "₹38-75 LPA",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "ml"
+        ],
+        "responsibilities": [
+          "Define the target-state architecture for Finance and Legal applications to ensure alignment with enterprise strategy and growth objectives.",
+          "Develop and maintain a multi-year roadmap for modernization across ERP, FP&amp;A, and other finance systems.",
+          "Lead the architecture design and governance for major financial transformation initiatives, global system implementations, and M&amp;A integrations.",
+          "Partner with Finance, IT, and business stakeholders to ensure technology investments drive measurable business outcomes and ROI."
+        ],
+        "requiredQualifications": [
+          "12+ years of experience in Enterprise or Solutions Architecture , with a focus on Finance, ERP, and SaaS ecosystems .",
+          "Expert knowledge of enterprise integration frameworks and technologies: SuiteScript/JavaScript, Python, API orchestration, AI MCP, and Agent event-driven architectures",
+          "Bachelor’s or Master’s degree in Finance, Accounting, Information Systems, Computer Science , or a related field."
+        ],
+        "preferredQualifications": []
       }
     ]
   },
@@ -6288,7 +6310,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.databricks.com",
     "avgPackage": "₹50-100 LPA",
-    "openRoles": 58,
+    "openRoles": 59,
     "depth": "deep",
     "roles": [
       {
@@ -6796,8 +6818,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Technical Solutions Engineer (Platform)",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "CSQ426R86\n\n Job Overview: \n We are seeking a highly skilled Frontline Senior Technical Solutions Engineer with over 7+ years of experience to join our Platform Support team. This role is pivotal in delivering exceptional support for our Databricks Data Intelligence platform, addressing complex technical challenges, and...",
-        "aboutRole": "CSQ426R86\n\n Job Overview: \n We are seeking a highly skilled Frontline Senior Technical Solutions Engineer with over 7+ years of experience to join our Platform Support team. This role is pivotal in delivering exceptional support for our Databricks Data Intelligence platform, addressing complex technical challenges, and...",
+        "desc": "P-1376\n\n Job Overview: \n We are seeking a highly skilled Frontline Senior Technical Solutions Engineer with over 7+ years of experience to join our Platform Support team. This role is pivotal in delivering exceptional support for our Databricks Data Intelligence platform, addressing complex technical challenges, and en...",
+        "aboutRole": "P-1376\n\n Job Overview: \n We are seeking a highly skilled Frontline Senior Technical Solutions Engineer with over 7+ years of experience to join our Platform Support team. This role is pivotal in delivering exceptional support for our Databricks Data Intelligence platform, addressing complex technical challenges, and en...",
         "compensation": "₹50-100 LPA",
         "location": "Bengaluru, India",
         "competencies": [
@@ -6812,7 +6834,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Collaboration: Work closely with engineering, product management, and DevOps teams to share insights, identify recurring issues, and drive improvements to the Databricks Data Intelligence platform."
         ],
         "requiredQualifications": [
-          "Experience: Minimum of 7+ years of hands-on experience in a technical support or engineering role related to Databricks Data Intelligence platform, cloud data platforms, or big data technologies.",
+          "Experience: Minimum of 7 years of hands-on experience in a technical support or engineering role related to Databricks Data Intelligence platform, cloud data platforms, or big data technologies.",
           "Technical Skills: A deep understanding of Databricks architecture and Apache Spark™, along with experience in cloud platforms like AWS, Azure, or GCP, is essential. Strong capabilities in designing and managing data pipelines, distributed computing are required. Proficiency in Unix/Linux administration, familiarity with DevOps practices, and skills in log analysis and monitoring tools are also crucial for effective troubleshooting and system optimization.",
           "Customer Focus: Proven experience in managing high-impact customer interactions and ensuring a positive customer experience.",
           "Education: Bachelor’s degree in Computer Science, Engineering, or a related field. Advanced degree or relevant certifications are highly desirable."
@@ -6915,7 +6937,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "FEQ327R299\n\n As an AI/ML Specialist Solutions Architect (SSA), you will be the trusted technical ML &amp; AI expert to both Databricks customers and the Field Engineering organization. You will work with Solution Architects to guide customers in architecting production-grade ML &amp; AI applications on Databricks, whil...",
         "aboutRole": "FEQ327R299\n\n As an AI/ML Specialist Solutions Architect (SSA), you will be the trusted technical ML &amp; AI expert to both Databricks customers and the Field Engineering organization. You will work with Solution Architects to guide customers in architecting production-grade ML &amp; AI applications on Databricks, whil...",
         "compensation": "₹50-100 LPA",
-        "location": "Mumbai, India",
+        "location": "Bengaluru, India",
         "competencies": [
           "aws",
           "ml",
@@ -7035,10 +7057,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Sr. Solutions Architect",
         "level": "Staff",
         "experienceLevel": "Staff",
-        "desc": "FEQ128R12\n\n As a Senior Solutions Architect, you will shape the future of the Data &amp; AI landscape by working with the most sophisticated data engineering and data science teams in the world. You will be a technical advisor internally to the sales team, and work with the product team as an advocate of your customers...",
-        "aboutRole": "FEQ128R12\n\n As a Senior Solutions Architect, you will shape the future of the Data &amp; AI landscape by working with the most sophisticated data engineering and data science teams in the world. You will be a technical advisor internally to the sales team, and work with the product team as an advocate of your customers...",
+        "desc": "FEQ227R53 \n\n As a Senior Solutions Architect, you will shape the future of the Data &amp; AI landscape by working with the most sophisticated data engineering and data science teams in the world. You will be a technical advisor internally to the sales team, and work with the product team as an advocate of your customer...",
+        "aboutRole": "FEQ227R53 \n\n As a Senior Solutions Architect, you will shape the future of the Data &amp; AI landscape by working with the most sophisticated data engineering and data science teams in the world. You will be a technical advisor internally to the sales team, and work with the product team as an advocate of your customer...",
         "compensation": "₹50-100 LPA",
-        "location": "Mumbai, India",
+        "location": "Bengaluru, India",
         "competencies": [
           "java",
           "python",
@@ -7054,8 +7076,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Collaborate with your fellow Solutions Architects, using your skills to support each other and our users"
         ],
         "requiredQualifications": [
-          "15+ years in a data engineering, data science, technical architecture, or similar pre-sales/consulting role",
-          "10+ years of experience with Big Data technologies, including Apache Spark™, AI, Data Science, Data Engineering, Hadoop, Cassandra, and others",
+          "8+ years in a data engineering, data science, technical architecture, or similar pre-sales/consulting role",
+          "8+ years of experience with Big Data technologies, including Apache Spark™, AI, Data Science, Data Engineering, Hadoop, Cassandra, and others",
           "Strong consulting / customer facing experience , working with external clients across a variety of industry markets",
           "Coding experience in Python, R, Java, Apache Spark™ or Scala"
         ],
@@ -7260,14 +7282,14 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Staff Software Engineer - Ingestion",
         "level": "Staff",
         "experienceLevel": "Staff",
-        "desc": "P-375\n\n Staff Software Engineer (L6)\n\n Location: Bangalore, India\n\n At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the w...",
-        "aboutRole": "P-375\n\n Staff Software Engineer (L6)\n\n Location: Bangalore, India\n\n At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the w...",
+        "desc": "P-1403\n\n Staff Software Engineer (L6)\n\n Location: Bangalore, India\n\n At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the...",
+        "aboutRole": "P-1403\n\n Staff Software Engineer (L6)\n\n Location: Bangalore, India\n\n At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the...",
         "compensation": "₹50-100 LPA",
         "location": "Bengaluru, India",
         "competencies": [
+          "java",
           "golang",
           "react",
-          "databases",
           "systemdesign"
         ],
         "responsibilities": [],
@@ -7563,7 +7585,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Req FEQ128R123 \n\n The Role \n\n As a Sr. Solutions Engineer, you will independently lead technical engagements for customers, owning discovery, solution design, and platform demonstrations. You are a builder who can code, architect, and present—combining technical depth with customer-facing skills to drive Databricks ado...",
         "aboutRole": "Req FEQ128R123 \n\n The Role \n\n As a Sr. Solutions Engineer, you will independently lead technical engagements for customers, owning discovery, solution design, and platform demonstrations. You are a builder who can code, architect, and present—combining technical depth with customer-facing skills to drive Databricks ado...",
         "compensation": "₹50-100 LPA",
-        "location": "Mumbai, India",
+        "location": "Delhi, India",
         "competencies": [
           "python",
           "aws",
@@ -7582,6 +7604,32 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Proficient in Python and SQL with demonstrated ability to debug, optimize, and write production-quality code — live coding is a required interview stage",
           "Hands-on experience designing and implementing data solutions on at least one public cloud platform (AWS, Azure, or GCP)",
           "Working knowledge of distributed data systems: Apache Spark™, Delta Lake, or equivalent (Hadoop, Kafka, Flink)"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior Manager - Technical Solutions (Big Data / AI)",
+        "level": "Engineering Manager",
+        "experienceLevel": "Engineering Manager",
+        "desc": "CSQ127R179 \n MissionThe \n Senior Manager (Data &amp; AI) for Technical Solutions Engineering will be responsible for leading and growing a regional team of Data &amp; AI technical experts in India , focused on providing resiliency and smooth operation of customer production workloads. This leader will oversee support o...",
+        "aboutRole": "CSQ127R179 \n MissionThe \n Senior Manager (Data &amp; AI) for Technical Solutions Engineering will be responsible for leading and growing a regional team of Data &amp; AI technical experts in India , focused on providing resiliency and smooth operation of customer production workloads. This leader will oversee support o...",
+        "compensation": "₹50-100 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "ml",
+          "systemdesign"
+        ],
+        "responsibilities": [
+          "Serve as the Tech Solutions Manager for an elite team of Data &amp; AI specialists that can provide coverage of customers across EMEA &amp; APJ business hours.",
+          "Grow the technical expertise of the team to support successful adoption of new products and features of the Databricks platform for customer production workloads.",
+          "Engage with top customers to understand how to support their business needs with their Data &amp; AI strategy, in collaboration with field engineering and sales when required.",
+          "Partner with internal product engineering teams to make Databricks products better and more supportable."
+        ],
+        "requiredQualifications": [
+          "Proven people leadership experience: at least 3+ years as a manager",
+          "12+ years in the IT industry, with a strong background in Software Engineering with specialization in Data Engineering, ideally with Big Data &amp; Cloud experience.",
+          "Experience leading teams either in engineering, technical support, or consulting. Support experience is not required - but customer facing experience is highly desirable .",
+          "Hands-on experience in at least two of the following at production scale:"
         ],
         "preferredQualifications": []
       }
@@ -7659,7 +7707,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
         "aboutRole": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
         "compensation": "₹60-120 LPA",
-        "location": "Bangalore, India",
+        "location": "Mumbai, India",
         "competencies": [
           "python",
           "ml",
@@ -50503,7 +50551,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
         "aboutRole": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
         "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
+        "location": "Gurugram, IND",
         "competencies": [
           "ml",
           "security",
@@ -50512,14 +50560,14 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "responsibilities": [
           "Take total ownership of the technical sale and associated processes",
           "Identify and qualify technical opportunities while developing and maintaining trusted advisor relationships with key customer stakeholders",
-          "Deliver impactful sales pitches, technical presentations, RFPs and whiteboards to ensure successful deployments",
+          "Deliver high-impact sales pitches, technical demonstrations, and whiteboard presentations to ensure successful deployments",
           "You thrive in ambiguity. You're comfortable building the path as you walk it. You thrive in a dynamic environment, seeing ambiguity not as a hindrance, but as the raw material to build something meaningful."
         ],
         "requiredQualifications": [
-          "Provide technical thought leadership and advice to public sector customers on how to transform their digital experience",
+          "Provide technical thought leadership and advice to enterprise customers on how to transform their digital experience",
           "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "Bachelor’s degree or equivalent combination of education and professional experience",
-          "15+ years of experience as a Sales Engineer or systems integrator"
+          "Bachelor’s degree or equivalent combination of education and experience",
+          "Extensive experience as a Sales Engineer or systems integrator within the enterprise space"
         ],
         "preferredQualifications": []
       },
@@ -50530,24 +50578,26 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
         "aboutRole": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 2...",
         "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND; Mohali, IND",
+        "location": "Bangalore, IND",
         "competencies": [
+          "python",
+          "aws",
           "kubernetes",
           "ml",
-          "security",
-          "systemdesign"
+          "databases",
+          "devops"
         ],
         "responsibilities": [
-          "Design, develop, and maintain regression automation pipelines to continuously validate dev, alpha, beta, and production environments",
-          "Build scalable test harnesses for non-standardized streaming protocols (e.g., MCP, gRPC, SignalR, SSE) and agentic communication flows",
-          "Develop automated testing suites for Model Context Protocol (MCP) servers, tools, and Agent-to-Agent (A2A) policy controls",
-          "Implement end-to-end integration tests covering identity lineage, agent sprawl scenarios, and upstream authentication mechanisms"
+          "Design and build production-grade AI services, APIs, and retrieval pipelines in Python with clean, tested, and well-documented code.",
+          "Lead scoped AI projects from design to launch, breaking down ambiguous business requirements into clear technical tasks.",
+          "Integrate test sets, regression checks, tracing, and cost/latency tracking into every feature to ensure system reliability.",
+          "Partner closely with global, cross-functional teams, share status transparently, review code, and mentor junior engineers."
         ],
         "requiredQualifications": [
+          "You excel at translating complex business problems into reliable, automated AI workflows and user-friendly experiences.",
           "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "Bachelor’s degree in Computer Science, Software Engineering, or a related field",
-          "3+ years of experience in software test automation, test harness development, or quality engineering",
-          "Strong programming and scripting experience in Go for building automated test suites"
+          "5+ years of software engineering experience, including 2+ years of hands-on experience building applications with LLMs or ML services.",
+          "Bachelor’s or Master’s degree in Computer Science/Engineering (or equivalent experience) with strong Python skills and solid API/service design."
         ],
         "preferredQualifications": []
       },
@@ -50587,24 +50637,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "compensation": "₹20-48 LPA",
         "location": "Bangalore, IND",
         "competencies": [
-          "java",
-          "golang",
-          "typescript",
-          "aws",
+          "kubernetes",
           "ml",
+          "security",
           "systemdesign"
         ],
         "responsibilities": [
-          "Creating and refining API development and integration processes, tools, and methodologies across ZScaler's product portfolio",
-          "Leading the creation of a scalable distributed API platform, ensuring it is highly available, observable, and operable",
-          "You thrive in ambiguity. You're comfortable building the path as you walk it. You thrive in a dynamic environment, seeing ambiguity not as a hindrance, but as the raw material to build something meaningful.",
-          "You act like an owner. Your passion for the mission fuels your bias for action. You operate with integrity because you genuinely care about the outcome. True ownership involves leveraging dynamic range: the ability to navigate seamlessly between high-level strategy and hands-on execution."
+          "Collaborate with a diverse team of engineers to design, build, and deliver an innovative zero-trust cybersecurity product",
+          "Write production-quality code in C and C++ for Linux-based systems",
+          "Diagnose, troubleshoot, and resolve issues in complex distributed systems",
+          "You thrive in ambiguity, comfortably building the path forward in a dynamic environment and viewing complex challenges as raw material to construct meaningful solutions."
         ],
         "requiredQualifications": [
-          "Delivering a unified API and developer platform for ZScaler products, focusing on standardization, governance, and a seamless developer experience",
           "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "10+ years experience in the architecture, design, and development of API frameworks and technologies",
-          "Experience in creating SDKs and designing APIs is required, following API-first design principles, standards, and best practices"
+          "8+ years of software development experience with fluency in C and C++",
+          "Experience in containerization technologies such as Kubernetes and Linux namespaces",
+          "Hands-on experience with unit testing and mocking frameworks like Google Test or JUnit"
         ],
         "preferredQualifications": []
       },
@@ -50681,10 +50729,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Design lab journeys that mirror real-world tasks, validate labs/demos end-to-end in the product, troubleshoot complex issues, and partner with lab/platform stakeholders to ensure stability, fidelity, and repeatability."
         ],
         "requiredQualifications": [
+          "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
           "7–10 years creating technical learning content across eLearning and instructor-led modalities, with demonstrated ownership of end-to-end program",
           "3-5 years training delivery experience, specifically delivering to a customer audience",
-          "Strong ability to ramp up on complex products quickly and convert SME input into persona- and task-based learning with measurable outcomes. Solid knowledge of or strong demonstrated interest in cybersecurity and networking, with comfort discussing technical workflows and terminology. Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "Advanced proficiency building interactive eLearning using Articulate (Storyline/Rise) and/or Adobe tools (e.g., Captivate), including scenario-based interactions and assessments"
+          "An agile learning professional with strong proficiency in building interactive, scenario-based eLearning using Articulate (Storyline/Rise) or Adobe Captivate, combined with a solid foundation in cybersecurity and networking concepts and a proven ability to rapidly convert SME input into persona- and task-based training with measurable outcomes"
         ],
         "preferredQualifications": []
       },
@@ -50783,24 +50831,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "compensation": "₹20-48 LPA",
         "location": "Bangalore, IND",
         "competencies": [
-          "java",
+          "python",
+          "golang",
           "aws",
-          "kubernetes",
           "ml",
           "security",
           "systemdesign"
         ],
         "responsibilities": [
-          "Design and develop enterprise-grade Identity Management Products for Zscaler",
-          "Participate in the design and implementation of core product functionality and key technical initiatives",
-          "Mentor junior engineers with software development best practices",
-          "Help maintain our positive culture as a collaborative and supportive teammate"
+          "Partnering with Product Management to drive detailed product requirements",
+          "Defining software design specifications and implementing bug free code using test driven methodology",
+          "Looking for opportunities to refactor existing code in the interests of maintainability and reusability",
+          "Collaborating closely with other cross functional engineering teams (security, UI, platform, analytics and quality assurance)"
         ],
         "requiredQualifications": [
           "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "8+ years of hands-on experience in application architecture and development",
-          "Expert-level technical knowledge of Enterprise Java, OOP, OOA, systems architecture, RESTful APIs, and related frameworks such as Hibernate and Spring",
-          "Strong knowledge of Identity and Access Management protocols, specifically SAML, OAuth, and OpenID Connect"
+          "8+ years of software development experience in building large-scale applications using Python, Golang or C/C++",
+          "Hands-on experience with popular public cloud services infrastructure offerings such as AWS, GCP, Azure",
+          "Strong knowledge of Firewalls and Networking protocols"
         ],
         "preferredQualifications": []
       },
@@ -51131,23 +51179,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "location": "Bangalore, IND",
         "competencies": [
           "java",
+          "python",
           "golang",
           "aws",
-          "kubernetes",
           "ml",
           "devops"
         ],
         "responsibilities": [
-          "Designing and implementing scalable, high-performance backend services and APIs",
-          "Ensuring code quality by writing and maintaining unit, integration, and performance tests; monitor, debug, and optimize system performance",
-          "Mentoring junior engineers, fostering their growth, and upholding best practices through active participation in code reviews",
-          "Collaborating with cross-functional teams to deliver integrated solutions and contribute to Agile/Scrum processes like sprint planning and retrospectives"
+          "Design, implement, and scale robust microservices, distributed systems, and cloud infrastructure using modern Infrastructure as Code (IaC) tooling",
+          "Build and maintain high-availability platform services and automation tools utilizing Go, Python, and Java",
+          "Champion secure container build practices and integrate vulnerability management and compliance tools across our infrastructure and application layers",
+          "Own production stability by participating in follow-the-sun on-call rotations, leading incident triage, and driving deep root cause analyses (RCA)"
         ],
         "requiredQualifications": [
           "Foundational understanding of AI/ML technologies and experience leveraging, securing, or positioning AI-driven solutions to optimize outcomes within your functional domain",
-          "5+ years of experience with proficiency coding in Java / Golang or similar",
-          "Hands-on experience with Docker, Kubernetes, and one or more major cloud platforms (AWS, GCP, or Azure)",
-          "Experience leveraging LLMs or AI code-assistance platforms to accelerate distributed systems development, code refactoring, and automated testing pipelines"
+          "5+ years of hands-on software engineering experience specializing in infrastructure, distributed systems, and platform engineering, with expert-level proficiency in Go and Java/Python for building production-grade microservices and backend platform components",
+          "Extensive experience with Infrastructure as Code (IaC) (e.g., Terraform, Crossplane) and orchestrating containerized workloads in cloud environments",
+          "Proven experience building secure, optimized OCI container images alongside familiarity with container security and hardening tools (e.g., Falco, Trivy, Wazuh)"
         ],
         "preferredQualifications": []
       },
@@ -54103,7 +54151,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "live_verified",
     "sourceUrl": "https://paytm.com/careers",
     "avgPackage": "₹14-38 LPA",
-    "openRoles": 10,
+    "openRoles": 12,
     "depth": "deep",
     "roles": [
       {
@@ -54349,6 +54397,46 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "python",
           "databases",
           "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Lead DevOps Engineer",
+        "level": "Lead",
+        "experienceLevel": "Lead",
+        "desc": "About Us:\nPaytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments\nrevolution in India, Paytm builds technologies that help small businesses with payments and commerce. Paytm’s mission is to\nserve half a billion Indians and bring them to the mainstream econ...",
+        "aboutRole": "About Us:\nPaytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments\nrevolution in India, Paytm builds technologies that help small businesses with payments and commerce. Paytm’s mission is to\nserve half a billion Indians and bring them to the mainstream econ...",
+        "compensation": "₹14-38 LPA",
+        "location": "Noida, Uttar Pradesh",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "databases",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior Data Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "About Us: Paytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small businesses with payments and commerce. Paytm’s mission is to serve half a billion Indians and bring them to the mainstream econ...",
+        "aboutRole": "About Us: Paytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small businesses with payments and commerce. Paytm’s mission is to serve half a billion Indians and bring them to the mainstream econ...",
+        "compensation": "₹14-38 LPA",
+        "location": "Noida, Uttar Pradesh",
+        "competencies": [
+          "java",
+          "python",
+          "react",
+          "aws",
+          "databases",
+          "devops"
         ],
         "responsibilities": [],
         "requiredQualifications": [],

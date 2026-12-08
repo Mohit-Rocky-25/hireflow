@@ -19,7 +19,7 @@ export const PLATFORM_DATA_META = {
     sourcedProfiles: 150, // checked against public sources (sourced, live-verified, campus-verified)
     legacyProfiles: 81, // legacy profiles still waiting for a manual source check
     employersWithRoles: 218, // employers that list at least one role
-    totalRoles: 2045, // role listings across all employers
+    totalRoles: 2049, // role listings across all employers (refresh when the live-company sync changes job counts)
   },
   definitions: {
     fullProfile:

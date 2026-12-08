@@ -466,7 +466,7 @@
       {
         "check": "Failover works",
         "howToVerify": "Stop one upstream container during a load test and record when errors stop",
-        "passWhen": "Errors stop within your configured detection time (e.g. 3 failed checks x 1 s interval)"
+        "passWhen": "Errors stop within your configured detection time (e.g. 3 failed checks x 1 seconds interval)"
       },
       {
         "check": "Overhead is measured",
@@ -542,7 +542,7 @@
       "Routing and plugins behave correctly: All tests pass, including 401 and 429 cases",
       "No race conditions: The race detector reports no races",
       "Hot reload drops no requests: 0 failed requests that are attributable to reloads (non-2xx count is 0 for unchanged routes)",
-      "Failover works: Errors stop within your configured detection time (e.g. 3 failed checks x 1 s interval)",
+      "Failover works: Errors stop within your configured detection time (e.g. 3 failed checks x 1 seconds interval)",
       "Overhead is measured: You report p50/p99 added latency with the request rate and hardware used"
     ],
     "safetyLegal": {
@@ -1014,7 +1014,7 @@
       }
     ],
     "suggestedTargets": [
-      "Rollback completed within one analysis interval (e.g. 30 s) plus about 10 s after a breach, on a local kind cluster",
+      "Rollback completed within one analysis interval (e.g. 30 seconds) plus about 10 seconds after a breach, on a local kind cluster",
       "Observed traffic share within ±3 percentage points of target at 1,000 requests per step"
     ],
     "stretchGoals": [
@@ -1076,7 +1076,7 @@
     "problemItSolves": "Writing an idempotent reconcile function: it can run many times for the same state and must decide the next step only from the resource's spec, status and observed cluster state | Traffic splitting: setting canary weight on the ingress precisely and confirming it took effect before measuring | Reliable metric analysis: handling missing samples, low traffic and short windows so one noisy reading does not trigger a rollback | Safe rollback: always returning traffic to the stable version first, then scaling down the canary, even if the controller restarts mid-step",
     "recruiterSignal": "A Kubebuilder-based controller with a clear CRD and status design | Scripted end-to-end tests on kind showing both promotion and rollback | Helm chart and README with a demo recording or screenshots",
     "architecture": "A controller-runtime manager watches CanaryRollout resources. For each step it updates the canary Deployment and ingress weight, waits for the analysis interval, queries Prometheus, and either advances, pauses or rolls back, recording progress in the resource status. User applies a CanaryRollout with a new image Reconciler creates the canary Deployment and sets ingress weight to the first step After the interval, the analyzer queries Prometheus for the canary's error rate and latency If metrics are within thresholds, the reconciler advances to the next weight; at 100% it promotes the canary to stable If thresholds are breached, it sets weight to 0, scales the canary down and marks the rollout Failed with an event",
-    "scaleTargets": "Rollback completed within one analysis interval (e.g. 30 s) plus about 10 s after a breach, on a local kind cluster | Observed traffic share within ±3 percentage points of target at 1,000 requests per step",
+    "scaleTargets": "Rollback completed within one analysis interval (e.g. 30 seconds) plus about 10 seconds after a breach, on a local kind cluster | Observed traffic share within ±3 percentage points of target at 1,000 requests per step",
     "verificationRubric": [
       "Reconciler logic is correct: All tests pass, including tests that call reconcile repeatedly on the same state without side effects",
       "Traffic weights are applied: Observed canary share is within a few percentage points of the configured weight",
@@ -1204,7 +1204,7 @@
       }
     ],
     "suggestedTargets": [
-      "p95 commit-to-searchable delay under 2 s on a laptop with the default 1 s Elasticsearch refresh interval",
+      "p95 commit-to-searchable delay under 2 seconds on a laptop with the default 1 seconds Elasticsearch refresh interval",
       "Sustain about 2,000 row changes per second on a 4-core, 8 GB machine without growing consumer lag"
     ],
     "stretchGoals": [
@@ -1266,7 +1266,7 @@
     "problemItSolves": "Replication slot management: if the connector is down, PostgreSQL keeps WAL for the slot and disk usage grows, so you must monitor slot lag | Idempotent writes: Kafka delivers at least once, so the consumer must use the primary key as the document ID and ignore out-of-date events (compare source LSN or a version column) | Handling deletes and tombstones so deleted rows disappear from the index | Ordering: changes to one row must be applied in order, which depends on keying topics by primary key and processing each partition sequentially | Schema changes: adding a column should not break the connector or consumer",
     "recruiterSignal": "One-command Docker Compose setup with a working connector | Reconciliation and replay tests showing the index stays correct | Measured latency numbers with method and hardware",
     "architecture": "PostgreSQL runs with wal_level=logical. Debezium, running in Kafka Connect, reads the WAL through a replication slot and publishes change events to one Kafka topic per table, keyed by primary key. A Python consumer applies the changes to Elasticsearch as upserts or deletes. Application commits an INSERT, UPDATE or DELETE in PostgreSQL Debezium reads the change from the WAL and publishes an event keyed by primary key The consumer reads the event from its partition It upserts the document (or deletes it on a delete event) using the primary key as document ID After Elasticsearch acknowledges the write, the consumer commits the Kafka offset",
-    "scaleTargets": "p95 commit-to-searchable delay under 2 s on a laptop with the default 1 s Elasticsearch refresh interval | Sustain about 2,000 row changes per second on a 4-core, 8 GB machine without growing consumer lag",
+    "scaleTargets": "p95 commit-to-searchable delay under 2 seconds on a laptop with the default 1 seconds Elasticsearch refresh interval | Sustain about 2,000 row changes per second on a 4-core, 8 GB machine without growing consumer lag",
     "verificationRubric": [
       "Index matches the database: 0 missing, 0 extra and 0 mismatched documents",
       "Replays create no duplicates: Document count and contents are unchanged",
@@ -1392,7 +1392,7 @@
       }
     ],
     "suggestedTargets": [
-      "Container stopped and removed within 5 s of a cancel request (depends on the image's shutdown behaviour)",
+      "Container stopped and removed within 5 seconds of a cancel request (depends on the image's shutdown behaviour)",
       "Log lines visible to viewers within about 100 ms of being printed on a local setup"
     ],
     "stretchGoals": [
@@ -1453,7 +1453,7 @@
     "problemItSolves": "Detecting cycles and scheduling ready steps in parallel while respecting dependencies | Cancelling reliably: propagating cancellation to workers and removing containers so none are left running | Streaming logs without unbounded memory: bounded buffers, chunking, and persisting logs so late viewers can catch up | Handling worker crashes: heartbeats and lease timeouts so a lost task is retried or marked failed | Isolation limits: containers share the host kernel and access to the Docker socket is root-equivalent, so the worker must not run untrusted code on a machine that matters",
     "recruiterSignal": "Clear separation between server, scheduler and worker packages | Tests for DAG ordering, cancellation and worker failure | Demo of a multi-step pipeline with live logs",
     "architecture": "A central server stores pipelines and runs in SQLite and schedules steps whose dependencies are complete. Workers connect over WebSockets, claim steps, run them in Docker containers and stream logs and results back. User submits a pipeline YAML with the CLI Server parses it into a DAG and stores a new run; steps with no dependencies become ready A worker claims a ready step, pulls the image and starts a container with the step's commands Container output streams to the server, which stores it and forwards it to viewers On exit, the worker reports the exit code; the scheduler marks the step and releases dependent steps",
-    "scaleTargets": "Container stopped and removed within 5 s of a cancel request (depends on the image's shutdown behaviour) | Log lines visible to viewers within about 100 ms of being printed on a local setup",
+    "scaleTargets": "Container stopped and removed within 5 seconds of a cancel request (depends on the image's shutdown behaviour) | Log lines visible to viewers within about 100 ms of being printed on a local setup",
     "verificationRubric": [
       "Dependencies are respected: Every step starts only after all of its dependencies have finished successfully",
       "No race conditions: No races reported",
@@ -4941,7 +4941,7 @@
       }
     ],
     "suggestedTargets": [
-      "Drift reverted within about 5 s on a local kind cluster (informer-driven, not polling)",
+      "Drift reverted within about 5 seconds on a local kind cluster (informer-driven, not polling)",
       "Controller memory under about 100 MB while managing a few hundred objects"
     ],
     "stretchGoals": [
@@ -5004,7 +5004,7 @@
     "problemItSolves": "Applying arbitrary resources correctly: use server-side apply with a dedicated field manager, which handles CRDs and avoids the limits of client-side three-way merges | Detecting drift without false alarms: compare only fields your manager owns, since other controllers (e.g. the HPA changing replicas) legitimately change some fields | Pruning resources deleted from Git safely, using labels to track ownership and never deleting resources the controller did not create | Ordering: applying namespaces and CRDs before resources that depend on them | Cleaning up preview namespaces reliably after TTL expiry or PR close",
     "recruiterSignal": "End-to-end tests on kind covering sync, drift and pruning | Clear package structure for source, renderer, applier and watcher | README documenting limitations and comparison with Argo CD/Flux",
     "architecture": "A Git poller fetches the target branch and renders manifests (plain YAML and Helm charts). A sync loop applies them with server-side apply and labels them as managed. Informers watch managed resources and enqueue them when they change, so the reconciler can re-apply desired state. A preview manager creates namespaces per PR branch with a TTL. A new commit lands on the tracked branch Poller fetches it; renderer produces the desired objects Applier applies them with server-side apply and prunes objects removed from Git Someone runs kubectl scale manually; the informer sees the change and enqueues the object Reconciler re-applies the Git version and records a drift event",
-    "scaleTargets": "Drift reverted within about 5 s on a local kind cluster (informer-driven, not polling) | Controller memory under about 100 MB while managing a few hundred objects",
+    "scaleTargets": "Drift reverted within about 5 seconds on a local kind cluster (informer-driven, not polling) | Controller memory under about 100 MB while managing a few hundred objects",
     "verificationRubric": [
       "Git changes are applied: Cluster matches within one poll interval plus apply time",
       "Drift is reverted: Change is reverted and a drift event or metric is recorded",
@@ -5840,7 +5840,7 @@
         },
         {
           "name": "Alert engine",
-          "responsibility": "Per-rule sliding windows (e.g. 1-second buckets over 60 s), thresholds, cool-down, webhook notifications"
+          "responsibility": "Per-rule sliding windows (e.g. 1-second buckets over 60 seconds), thresholds, cool-down, webhook notifications"
         },
         {
           "name": "Shipper",
@@ -5889,7 +5889,7 @@
     "suggestedTargets": [
       "50,000+ JSON lines/s on 4 cores with typical 200-byte lines, shipping to a local Elasticsearch",
       "RSS under about 100 MB with default buffer sizes, independent of input volume",
-      "Alert raised within about 1-2 s of a burst crossing the threshold with 1-second buckets"
+      "Alert raised within about 1-2 seconds of a burst crossing the threshold with 1-second buckets"
     ],
     "stretchGoals": [
       "Add an on-disk buffer to survive agent restarts",
@@ -5934,7 +5934,7 @@
         "stepNumber": 4,
         "title": "Elasticsearch shipper with backpressure",
         "description": "Add bulk shipping with batching, retries, partial-failure handling and backpressure.",
-        "doneWhen": "Stopping Elasticsearch for 60 s keeps memory bounded, and after restart all buffered events (or a reported number of drops) are accounted for."
+        "doneWhen": "Stopping Elasticsearch for 60 seconds keeps memory bounded, and after restart all buffered events (or a reported number of drops) are accounted for."
       },
       {
         "stepNumber": 5,
@@ -5949,7 +5949,7 @@
     "problemItSolves": "Bounded memory: fixed-size buffers between stages and an explicit policy when full (block the reader, or drop low-priority lines and count drops) | Parsing speed: Go's regexp is safe but not fast, so prefer format-specific parsers (JSON, logfmt) and reuse buffers to cut allocations | Sliding-window alerting with time buckets in memory, including alert cool-downs to avoid alert floods | Shipping: bulk requests sized by bytes and count, retries with backoff and jitter, and handling partial failures in the bulk response | Measuring honestly: throughput, CPU and RSS under realistic line sizes",
     "recruiterSignal": "Benchmarks and pprof-driven optimisation with before/after numbers | Outage test showing bounded memory and accounted-for events | Clean pipeline stages with metrics",
     "architecture": "Inputs feed lines into a bounded ring buffer. A pool of parser workers converts lines into events, which go to two consumers: an in-memory sliding-window alert engine and a batcher that ships to Elasticsearch. When the shipper falls behind, the bounded buffers fill and the configured backpressure policy applies. Input reads a line and pushes it into the ring buffer A parser worker converts it into an event The alert engine updates the window for matching rules and fires a webhook if over threshold The shipper adds the event to the current batch and sends it when full or on timer If Elasticsearch is slow, buffers fill and backpressure or dropping occurs, visible in metrics",
-    "scaleTargets": "50,000+ JSON lines/s on 4 cores with typical 200-byte lines, shipping to a local Elasticsearch | RSS under about 100 MB with default buffer sizes, independent of input volume | Alert raised within about 1-2 s of a burst crossing the threshold with 1-second buckets",
+    "scaleTargets": "50,000+ JSON lines/s on 4 cores with typical 200-byte lines, shipping to a local Elasticsearch | RSS under about 100 MB with default buffer sizes, independent of input volume | Alert raised within about 1-2 seconds of a burst crossing the threshold with 1-second buckets",
     "verificationRubric": [
       "No silent loss: Indexed count + reported drops = N",
       "Memory is bounded: RSS stays below a limit derived from your buffer sizes",
@@ -6262,7 +6262,7 @@
       }
     ],
     "suggestedTargets": [
-      "Final transcript available within about 1 s of end of speech using a small Whisper model on a GPU, or a few seconds on CPU",
+      "Final transcript available within about 1 seconds of end of speech using a small Whisper model on a GPU, or a few seconds on CPU",
       "WER under about 10% on clear English recordings with a small or medium model; report your measured value"
     ],
     "stretchGoals": [
@@ -6328,7 +6328,7 @@
     "problemItSolves": "Streaming audio: capturing 16 kHz PCM in the browser (AudioWorklet), sending small frames and buffering them on the server | Turn detection with voice activity detection so the system knows when an answer has ended without cutting the speaker off | Latency versus accuracy when choosing the Whisper model size and running on CPU or GPU | Reliable scoring: an explicit rubric, structured JSON output, required evidence quotes from the transcript and a check that each quote really appears in it | Validating scores: comparing LLM scores with your own or friends' ratings on the same answers",
     "recruiterSignal": "Measured WER, latency and human-agreement results | Working real-time voice demo | Clear privacy handling for recordings",
     "architecture": "The React app streams microphone audio over a WebSocket to FastAPI. The server segments speech with VAD, transcribes segments with faster-whisper and, when the turn ends, sends the transcript and rubric to the LLM. Validated feedback is streamed back and saved with the session. Student starts a session and receives a question Browser streams audio frames over the WebSocket Server detects speech segments and transcribes them, sending partial text back When VAD detects the end of the answer, the full transcript goes to the evaluator Evaluator returns scores per rubric criterion with quotes and suggestions, displayed to the student",
-    "scaleTargets": "Final transcript available within about 1 s of end of speech using a small Whisper model on a GPU, or a few seconds on CPU | WER under about 10% on clear English recordings with a small or medium model; report your measured value",
+    "scaleTargets": "Final transcript available within about 1 seconds of end of speech using a small Whisper model on a GPU, or a few seconds on CPU | WER under about 10% on clear English recordings with a small or medium model; report your measured value",
     "verificationRubric": [
       "Transcription accuracy is measured: WER is reported per model size, with notes on accents and noise conditions",
       "Latency is acceptable: You report p50/p95 for each stage on stated hardware",
@@ -6639,7 +6639,7 @@
       }
     ],
     "suggestedTargets": [
-      "Failover completed within about 30 s on kind with a 10 s failure-detection threshold; report actual mean and max",
+      "Failover completed within about 30 seconds on kind with a 10 seconds failure-detection threshold; report actual mean and max",
       "Write unavailability during a planned switchover of only a few seconds"
     ],
     "stretchGoals": [
@@ -6701,7 +6701,7 @@
     "problemItSolves": "Failover without split brain: record the current primary in the resource status, fence the old primary (delete the pod or remove the primary Service selector label) before promoting a replica, and only promote the replica with the most recent replay position | Detecting failure reliably without promoting on short glitches (health checks with thresholds) | Idempotent reconciliation of Pods/StatefulSets, Services and Secrets as the operator restarts or events arrive out of order | Rolling updates: update replicas first, then switch over to an updated replica before updating the old primary | Backups and restore: running pg_basebackup (or a tool such as WAL-G) to MinIO on a schedule, and testing restores, not just backups",
     "recruiterSignal": "Repeated chaos-style failover tests with measured results | Clear CRD status design with conditions | Working backup and restore flow",
     "architecture": "A PostgresCluster resource declares replicas, version, storage and backup schedule. The reconciler creates per-instance pods and PVCs, a read-write Service pointing at the primary and a read-only Service for replicas. A health monitor feeds failover decisions, and a backup controller creates Jobs on schedule. User applies a PostgresCluster with 3 instances Reconciler creates the primary, then replicas cloned with pg_basebackup Services route writes to the primary and reads to replicas Health monitor detects the primary is down for longer than the threshold Operator fences it, promotes the best replica, updates the Service and status, and rebuilds the old primary as a replica",
-    "scaleTargets": "Failover completed within about 30 s on kind with a 10 s failure-detection threshold; report actual mean and max | Write unavailability during a planned switchover of only a few seconds",
+    "scaleTargets": "Failover completed within about 30 seconds on kind with a 10 seconds failure-detection threshold; report actual mean and max | Write unavailability during a planned switchover of only a few seconds",
     "verificationRubric": [
       "Reconciler unit tests: All tests pass, including repeated reconciles without side effects",
       "Failover works repeatedly: Every run ends with exactly one writable primary; you report mean and max failover time",
@@ -7584,7 +7584,7 @@
     "suggestedTargets": [
       "Gateway overhead of a few milliseconds at p95 against a local zero-latency mock",
       "Exact cache hits served in under about 10 ms",
-      "Failover to a secondary provider within the configured timeout (e.g. 2 s) plus a few hundred milliseconds"
+      "Failover to a secondary provider within the configured timeout (e.g. 2 seconds) plus a few hundred milliseconds"
     ],
     "stretchGoals": [
       "Add budget alerts per tenant",
@@ -7645,7 +7645,7 @@
     "problemItSolves": "Normalising different providers' request formats, errors and streaming chunks into one OpenAI-style schema | Failover that does not make things worse: timeouts, circuit breakers per provider, no failover after streaming has started to the client, and a cap on total attempts | Token rate limits: estimating tokens before the call, reserving them atomically in Redis, and correcting with actual usage afterwards | Caching safely: exact-match cache keyed by model, parameters and full message list; semantic caching only for opted-in routes, scoped per tenant, with a similarity threshold tuned on labelled pairs to measure wrong hits | Accurate cost tracking from returned usage fields and a price table in config",
     "recruiterSignal": "Fault-injecting mock providers and integration tests for failover | Measured cache hit/wrong-hit trade-off | Per-tenant usage and cost reports",
     "architecture": "Clients call one /v1/chat/completions endpoint with a tenant API key. The gateway checks quotas, looks up the cache, picks a provider through the router and circuit breakers, streams the normalised response and records usage and cost. Client sends a chat request with its API key Gateway authenticates, estimates tokens and reserves quota in Redis Cache is checked; a hit returns immediately On a miss, the router picks a healthy provider; on failure before streaming starts, it tries the next one Response streams to the client in the unified format; usage, cost and cache entries are recorded",
-    "scaleTargets": "Gateway overhead of a few milliseconds at p95 against a local zero-latency mock | Exact cache hits served in under about 10 ms | Failover to a secondary provider within the configured timeout (e.g. 2 s) plus a few hundred milliseconds",
+    "scaleTargets": "Gateway overhead of a few milliseconds at p95 against a local zero-latency mock | Exact cache hits served in under about 10 ms | Failover to a secondary provider within the configured timeout (e.g. 2 seconds) plus a few hundred milliseconds",
     "verificationRubric": [
       "Failover works and is bounded: Request succeeds via the fallback within your timeout plus retry budget; total attempts never exceed the configured cap",
       "Rate limits are exact under concurrency: Allowed token total does not exceed the limit; rejected requests get 429",
@@ -7763,7 +7763,7 @@
       },
       {
         "check": "Draining",
-        "howToVerify": "Send slow requests (e.g. 5 s sleep endpoint), then call the drain endpoint",
+        "howToVerify": "Send slow requests (e.g. 5 seconds sleep endpoint), then call the drain endpoint",
         "passWhen": "All in-flight slow requests complete with 200 and no new requests reach the drained backend"
       },
       {
@@ -7779,7 +7779,7 @@
     ],
     "suggestedTargets": [
       "Added p95 latency under 1-2 ms at 2,000-5,000 req/s on a modern laptop with backends on the same machine",
-      "Crashed backend removed within about 3 probe intervals (e.g. under 6 s with a 2 s interval)",
+      "Crashed backend removed within about 3 probe intervals (e.g. under 6 seconds with a 2 seconds interval)",
       "Least-connections keeps per-backend active connections within roughly 10-15% of each other under mixed fast/slow requests"
     ],
     "stretchGoals": [
@@ -7840,7 +7840,7 @@
     "problemItSolves": "Tracking active connections per backend for least-connections without a global lock becoming the bottleneck | Detecting a dead backend quickly without hammering healthy ones with probes, and avoiding flapping | Draining a backend: stop new requests, wait for in-flight ones, enforce a deadline | Tuning the shared http.Transport (idle connections, timeouts) so the proxy itself does not leak sockets | Deciding which failed requests are safe to retry on another backend (only idempotent methods)",
     "recruiterSignal": "Idiomatic Go with tests for each balancing strategy | A load-test report with real measured numbers and the hardware used | A reproducible Docker Compose demo of killing and draining a backend",
     "architecture": "A single Go binary accepts client requests, picks a backend with a pluggable strategy and forwards the request through a shared connection pool. A background health checker and a passive failure counter decide which backends are eligible, and an admin endpoint lets an operator drain a backend. Client sends an HTTP request to the proxy The configured strategy picks an eligible backend (healthy and not draining) The proxy increments that backend's active count, forwards the request and decrements on completion Proxy errors feed the circuit breaker; health probes run independently every few seconds A backend that fails N consecutive probes or trips the breaker is removed until it recovers Metrics for requests, latency and backend state are scraped by Prometheus",
-    "scaleTargets": "Added p95 latency under 1-2 ms at 2,000-5,000 req/s on a modern laptop with backends on the same machine | Crashed backend removed within about 3 probe intervals (e.g. under 6 s with a 2 s interval) | Least-connections keeps per-backend active connections within roughly 10-15% of each other under mixed fast/slow requests",
+    "scaleTargets": "Added p95 latency under 1-2 ms at 2,000-5,000 req/s on a modern laptop with backends on the same machine | Crashed backend removed within about 3 probe intervals (e.g. under 6 seconds with a 2 seconds interval) | Least-connections keeps per-backend active connections within roughly 10-15% of each other under mixed fast/slow requests",
     "verificationRubric": [
       "Balancing correctness: Each strategy's distribution matches its expected ratio within the tolerance you set (e.g. 2%)",
       "Failure detection time: Backend is removed within interval x threshold + one timeout, matching your config",
@@ -8150,7 +8150,7 @@
     ],
     "suggestedTargets": [
       "Host entry bundle under about 100 KB gzipped, excluding shared React",
-      "Remote route visible within about 1 s on a simulated Fast 3G profile with warm CDN cache",
+      "Remote route visible within about 1 seconds on a simulated Fast 3G profile with warm CDN cache",
       "Every simulated remote failure in the test suite handled without a blank page"
     ],
     "stretchGoals": [
@@ -8212,7 +8212,7 @@
     "problemItSolves": "Configuring shared singletons (react, react-dom) so only one copy loads and version mismatches are caught | Loading remotes whose URLs come from a runtime manifest instead of build-time config | Containing failures: a remote that 404s, times out or throws during render must not blank the shell | Keeping styles isolated between host and remotes | Designing a typed event bus that does not couple remotes to each other",
     "recruiterSignal": "Deployed host and remotes on separate origins | Playwright tests for failure handling | A clear README diagram of ownership and loading",
     "architecture": "A host shell owns routing, layout and theme, and lazily loads remote apps listed in a runtime manifest. Each remote is a separate webpack build that exposes components; shared libraries are negotiated at runtime. Browser loads the host shell and fetches the remote manifest User navigates to a route owned by a remote The loader injects that remote's remoteEntry.js and resolves the exposed module, reusing shared React The remote renders inside the shell layout; cross-app events go through the typed bus If loading fails or the remote throws, the boundary shows a fallback with retry while the rest of the shell keeps working",
-    "scaleTargets": "Host entry bundle under about 100 KB gzipped, excluding shared React | Remote route visible within about 1 s on a simulated Fast 3G profile with warm CDN cache | Every simulated remote failure in the test suite handled without a blank page",
+    "scaleTargets": "Host entry bundle under about 100 KB gzipped, excluding shared React | Remote route visible within about 1 seconds on a simulated Fast 3G profile with warm CDN cache | Every simulated remote failure in the test suite handled without a blank page",
     "verificationRubric": [
       "Single React copy: react-dom is downloaded once in total",
       "Failure isolation: Fallback card appears, other routes still render, and no uncaught error reaches the console",
@@ -8534,8 +8534,8 @@
       }
     ],
     "suggestedTargets": [
-      "Cold start under about 1.5 s for a release build on a mid-range Android phone",
-      "Sync of 50 pending mutations under 2 s on a normal 4G connection",
+      "Cold start under about 1.5 seconds for a release build on a mid-range Android phone",
+      "Sync of 50 pending mutations under 2 seconds on a normal 4G connection",
       "Smooth scrolling (no visible jank) on a 1,000-item list in profile mode"
     ],
     "stretchGoals": [
@@ -8599,7 +8599,7 @@
     "problemItSolves": "Designing the mutation queue so retries are idempotent (client-generated IDs) and ordered per record | Resolving conflicts when the server copy changed while the device was offline | Keeping BLoC states small and testable while the UI stays responsive | Profiling list performance and avoiding unnecessary rebuilds | Managing signing keys and build flavours in CI without committing secrets",
     "recruiterSignal": "Clear layered architecture with BLoC tests | A demo video of offline edits syncing after reconnecting | A CI workflow producing signed builds",
     "architecture": "The app is split into presentation (widgets), BLoCs, repositories and data sources. Repositories write to SQLite first and record a pending mutation; a sync service sends pending mutations when online and pulls server changes. User creates or edits a record; the widget sends an event to the BLoC The BLoC calls the repository, which writes to SQLite and adds a pending mutation The UI updates immediately from the local data When connectivity is available, the sync service sends pending mutations in order The server applies them idempotently and returns updated records, which are written back locally The sync service pulls other changes since the last cursor",
-    "scaleTargets": "Cold start under about 1.5 s for a release build on a mid-range Android phone | Sync of 50 pending mutations under 2 s on a normal 4G connection | Smooth scrolling (no visible jank) on a 1,000-item list in profile mode",
+    "scaleTargets": "Cold start under about 1.5 seconds for a release build on a mid-range Android phone | Sync of 50 pending mutations under 2 seconds on a normal 4G connection | Smooth scrolling (no visible jank) on a 1,000-item list in profile mode",
     "verificationRubric": [
       "BLoC logic: All BLoC tests pass, covering success, error and offline cases",
       "Offline persistence: All 20 records are still present and marked pending",
@@ -8724,7 +8724,7 @@
       }
     ],
     "suggestedTargets": [
-      "p95 end-to-end latency under 5 s for a short question on a 12-16 GB consumer GPU with a 7B 4-bit VLM",
+      "p95 end-to-end latency under 5 seconds for a short question on a 12-16 GB consumer GPU with a 7B 4-bit VLM",
       "Multimodal answers at least 20 percentage points more accurate than text-only on your own evaluation set (depends heavily on how image-dependent your questions are)",
       "All models resident in under 12 GB VRAM"
     ],
@@ -8788,7 +8788,7 @@
     "problemItSolves": "Fitting Whisper, a CLIP model and a quantised VLM into limited GPU memory at the same time | Reducing end-to-end latency by running transcription and image encoding in parallel and streaming the answer | Handling missing or poor-quality inputs (no audio, blurry image) without crashing or inventing answers | Building a small but honest evaluation set and comparing against text-only and image-only baselines | Understanding that the VLM uses its own vision encoder, so CLIP is for retrieval, not for feeding the VLM",
     "recruiterSignal": "A demo video and a reproducible Docker setup | An evaluation table with baselines, not just examples | Per-stage latency and memory measurements",
     "architecture": "A FastAPI gateway accepts multipart uploads, transcribes audio and preprocesses the image in parallel, then sends both to a quantised vision-language model. Separately, CLIP embeddings of a reference image collection let the service retrieve similar images to include as context. Client uploads an image and a WAV/MP3 question The gateway validates inputs and starts ASR and image encoding concurrently CLIP retrieves the top reference images and their text notes The VLM receives the image, transcribed question and retrieved notes in its prompt The answer streams back with the transcript, retrieved references and per-stage timings",
-    "scaleTargets": "p95 end-to-end latency under 5 s for a short question on a 12-16 GB consumer GPU with a 7B 4-bit VLM | Multimodal answers at least 20 percentage points more accurate than text-only on your own evaluation set (depends heavily on how image-dependent your questions are) | All models resident in under 12 GB VRAM",
+    "scaleTargets": "p95 end-to-end latency under 5 seconds for a short question on a 12-16 GB consumer GPU with a 7B 4-bit VLM | Multimodal answers at least 20 percentage points more accurate than text-only on your own evaluation set (depends heavily on how image-dependent your questions are) | All models resident in under 12 GB VRAM",
     "verificationRubric": [
       "Input validation: Each returns a 4xx error with a clear message, no 500s",
       "Transcription quality: WER is reported and is low enough that answers are not dominated by ASR errors",
@@ -8920,7 +8920,7 @@
     "suggestedTargets": [
       "Ingestion of 2,000+ requests/s on a laptop with all services in Docker",
       "Fallback to the secondary channel within primary timeout + 100 ms",
-      "Critical messages delivered within 1 s even while a large bulk backlog is queued"
+      "Critical messages delivered within 1 seconds even while a large bulk backlog is queued"
     ],
     "stretchGoals": [
       "User-facing preference centre UI",
@@ -8981,7 +8981,7 @@
     "problemItSolves": "Deduplicating requests with an idempotency key so retries from callers do not cause duplicate sends | Accepting that providers can deliver twice after a timeout, so the guarantee is at-least-once with deduplication, not exactly-once | Keeping urgent messages (OTP, security) ahead of bulk marketing messages | Per-user rate limiting that never blocks critical messages | Deciding when a provider timeout means 'failed' and fallback is safe",
     "recruiterSignal": "A clear status timeline for each notification | Integration tests for duplicate, fallback and rate-limit cases | Load-test results with stated hardware",
     "architecture": "An HTTP API validates requests and records them in PostgreSQL, uses Redis to reject duplicates and publishes to priority queues in RabbitMQ. Workers apply preferences and rate limits, call channel adapters and record every attempt. A caller POSTs a notification with an idempotency key The API checks Redis; a duplicate returns the existing notification ID The request is saved as QUEUED and published to the queue for its priority A worker loads user preferences, checks the rate limit and calls the primary channel adapter On timeout or error it retries with backoff, then falls back to the next channel Each attempt and the final status are written to PostgreSQL",
-    "scaleTargets": "Ingestion of 2,000+ requests/s on a laptop with all services in Docker | Fallback to the secondary channel within primary timeout + 100 ms | Critical messages delivered within 1 s even while a large bulk backlog is queued",
+    "scaleTargets": "Ingestion of 2,000+ requests/s on a laptop with all services in Docker | Fallback to the secondary channel within primary timeout + 100 ms | Critical messages delivered within 1 seconds even while a large bulk backlog is queued",
     "verificationRubric": [
       "Idempotency: Exactly one notification row and one delivery attempt sequence exist",
       "Fallback: All 30 are delivered on the secondary channel and each timeline shows the fallback",
@@ -9676,7 +9676,7 @@
     ],
     "suggestedTargets": [
       "100+ JavaScript-rendered pages per minute against a local test site with 4 workers on a laptop",
-      "Webhook sent within 10 s of a change being detected",
+      "Webhook sent within 10 seconds of a change being detected",
       "Extraction failures detected and reported instead of storing empty values"
     ],
     "stretchGoals": [
@@ -9738,7 +9738,7 @@
     "problemItSolves": "Respecting robots.txt and per-domain rate limits across many parallel workers | Extracting stable fields from pages whose layout changes, and detecting when extraction breaks | Separating meaningful changes from noise (timestamps, rotating ads, reordered lists) | Avoiding duplicate work: a Redis set or Bloom filter for URLs already scheduled this cycle, accepting that a Bloom filter can wrongly skip a small fraction | Managing browser memory and timeouts in long-running workers",
     "recruiterSignal": "A working local demo site with change alerts | Clear robots.txt and rate-limit handling | Crawl health metrics",
     "architecture": "A FastAPI service manages watched URLs and extraction rules. A scheduler enqueues due URLs into Celery, workers render pages with Playwright under per-domain rate limits, extract fields, store snapshots and run a diff against the previous snapshot. A user registers a URL with extraction rules and a schedule The scheduler enqueues due URLs and records them in Redis to avoid duplicates A worker checks robots.txt and the domain's rate limit, then renders the page Extracted fields are normalised and saved as a new snapshot The diff engine compares with the last snapshot; significant changes trigger a webhook",
-    "scaleTargets": "100+ JavaScript-rendered pages per minute against a local test site with 4 workers on a laptop | Webhook sent within 10 s of a change being detected | Extraction failures detected and reported instead of storing empty values",
+    "scaleTargets": "100+ JavaScript-rendered pages per minute against a local test site with 4 workers on a laptop | Webhook sent within 10 seconds of a change being detected | Extraction failures detected and reported instead of storing empty values",
     "verificationRubric": [
       "Extraction accuracy: All expected fields extracted; a broken selector is reported, not silently empty",
       "Change detection: The field change triggers an alert; the timestamp change does not",
@@ -9864,7 +9864,7 @@
     ],
     "suggestedTargets": [
       "Around 3-4x speedup from 5 bandwidth-limited seeders vs 1 (depends on your tc limits)",
-      "DHT lookup in a 200-node simulated network within a few hops and under 1 s locally",
+      "DHT lookup in a 200-node simulated network within a few hops and under 1 seconds locally",
       "Correct file after 20 corrupted pieces and random peer churn"
     ],
     "stretchGoals": [
@@ -9923,7 +9923,7 @@
     "problemItSolves": "Implementing Kademlia routing (XOR distance, k-buckets, iterative lookups) correctly over unreliable UDP | Managing many concurrent peer connections with request pipelining and timeouts | Rarest-first piece selection plus end-game mode without wasting bandwidth | Verifying each piece and banning peers that send bad data | Simulating churn, latency and packet loss to test the system realistically",
     "recruiterSignal": "Protocol code with clear package boundaries and tests | Network simulation results | A demo of recovery from corrupt peers",
     "architecture": "Each node runs a DHT service over UDP and a peer-wire service over TCP. A metadata file lists piece hashes; the downloader finds peers through the DHT, exchanges bitfields and requests blocks according to a piece picker, verifying each piece before announcing it. A seeder creates metainfo and announces itself in the DHT under the info hash A downloader looks up the info hash in the DHT and gets peer addresses It connects to peers, exchanges handshakes and bitfields The piece picker requests 16 KB blocks of the rarest pieces from several peers Completed pieces are hash-checked; good pieces are announced, bad ones re-requested and the sender penalised Peers that disconnect have their outstanding requests reassigned",
-    "scaleTargets": "Around 3-4x speedup from 5 bandwidth-limited seeders vs 1 (depends on your tc limits) | DHT lookup in a 200-node simulated network within a few hops and under 1 s locally | Correct file after 20 corrupted pieces and random peer churn",
+    "scaleTargets": "Around 3-4x speedup from 5 bandwidth-limited seeders vs 1 (depends on your tc limits) | DHT lookup in a 200-node simulated network within a few hops and under 1 seconds locally | Correct file after 20 corrupted pieces and random peer churn",
     "verificationRubric": [
       "File integrity: Hashes match in every run",
       "Corruption handling: All 20 bad pieces are detected and re-downloaded from other peers, and the bad peer is banned",
@@ -10427,7 +10427,7 @@
       }
     ],
     "suggestedTargets": [
-      "Offline reload shows content in under 1 s on a laptop",
+      "Offline reload shows content in under 1 seconds on a laptop",
       "Zero duplicate records after repeated offline/online cycles in your tests",
       "Lighthouse performance score of 90+ on desktop for the main page"
     ],
@@ -10489,7 +10489,7 @@
     "problemItSolves": "Choosing caching strategies per resource (precache shell, stale-while-revalidate for data) without serving stale code forever | Making queued submissions idempotent so a retry does not create duplicates | Background Sync is only supported in Chromium browsers, so a fallback (sync on app open / online event) is needed | Handling service-worker updates and telling users a new version is available | Web Push on iOS works only for PWAs added to the home screen",
     "recruiterSignal": "A deployed, installable PWA link | A short video showing offline use and sync | Notes on browser support and update handling",
     "architecture": "A Vite React app uses vite-plugin-pwa to generate a Workbox service worker that precaches the shell and caches API responses. Form submissions go to an IndexedDB queue and are sent when online; a small Node backend stores data and sends push messages. First visit installs the service worker, which precaches the app shell API data is cached with stale-while-revalidate Offline form submissions are saved in IndexedDB and shown as pending When back online (Background Sync or online event), the queue is sent in order with idempotency IDs The backend confirms; pending items are marked synced The backend sends a push notification, which the service worker displays",
-    "scaleTargets": "Offline reload shows content in under 1 s on a laptop | Zero duplicate records after repeated offline/online cycles in your tests | Lighthouse performance score of 90+ on desktop for the main page",
+    "scaleTargets": "Offline reload shows content in under 1 seconds on a laptop | Zero duplicate records after repeated offline/online cycles in your tests | Lighthouse performance score of 90+ on desktop for the main page",
     "verificationRubric": [
       "Offline load: App shell and last cached data render",
       "Queue and sync: All 10 reach the server exactly once and show as synced",
@@ -10617,7 +10617,7 @@
       }
     ],
     "suggestedTargets": [
-      "Failover in under 1 s with 150-300 ms election timeouts on a local cluster",
+      "Failover in under 1 seconds with 150-300 ms election timeouts on a local cluster",
       "1,000+ writes/s on a 3-node local cluster with batched fsync (much lower with fsync per entry)",
       "All tests passing with -race over many repeated runs"
     ],
@@ -10679,7 +10679,7 @@
     "problemItSolves": "Getting election timeouts, terms and vote rules right so there is never more than one leader per term | Log matching and fast backtracking of nextIndex when follower logs diverge | Persisting currentTerm, votedFor and log entries before responding to RPCs | Snapshots and InstallSnapshot while keeping indexes consistent | Serving linearizable reads (read index or leader lease) and deduplicating client retries | Testing with a fake network that drops, delays and partitions messages",
     "recruiterSignal": "A large test suite with fault injection and -race | Linearizability check results | Clear explanation of each Raft rule in code comments",
     "architecture": "Each node runs a Raft module and a key-value state machine. Clients send commands to the leader, which appends them to its log, replicates them to followers and applies them once a majority has stored them. A client sends Put(key, value) to any node and is redirected to the leader The leader appends the command to its log and persists it The leader sends AppendEntries to followers, which persist and acknowledge Once a majority holds the entry, the leader advances commitIndex and applies it The leader replies to the client; followers apply the entry when they learn the new commitIndex If the leader fails, followers time out, hold an election and a new leader continues",
-    "scaleTargets": "Failover in under 1 s with 150-300 ms election timeouts on a local cluster | 1,000+ writes/s on a 3-node local cluster with batched fsync (much lower with fsync per entry) | All tests passing with -race over many repeated runs",
+    "scaleTargets": "Failover in under 1 seconds with 150-300 ms election timeouts on a local cluster | 1,000+ writes/s on a 3-node local cluster with batched fsync (much lower with fsync per entry) | All tests passing with -race over many repeated runs",
     "verificationRubric": [
       "Election safety: Never two leaders in the same term across all runs",
       "Log consistency: All nodes apply the same commands in the same order",
@@ -11002,7 +11002,7 @@
     ],
     "suggestedTargets": [
       "Local write under 20 ms p95 on a mid-range Android phone",
-      "Sync of 500 records in under 3 s on Wi-Fi",
+      "Sync of 500 records in under 3 seconds on Wi-Fi",
       "No lost edits in your concurrent-edit test matrix"
     ],
     "stretchGoals": [
@@ -11066,7 +11066,7 @@
     "problemItSolves": "Implementing the server side of WatermelonDB sync: changes since last_pulled_at and applying pushed changes atomically | Conflict resolution per field; wall-clock timestamps from devices can be wrong, so use server timestamps or a logical version | Syncing large batches (thousands of records, photos) without blocking the UI | Schema migrations on devices that may be several versions behind | Testing offline and reconnection flows reliably",
     "recruiterSignal": "Video of offline work and later sync on two devices | Server sync tests | Clear conflict policy documentation",
     "architecture": "The app reads and writes WatermelonDB models backed by SQLite, and the UI observes queries reactively. A sync module calls the backend's pull and push endpoints; the backend stores records in PostgreSQL with server-side versions and tombstones. Inspector edits a record; WatermelonDB writes to SQLite and marks it changed The UI updates immediately through observed queries When connectivity is detected, sync pulls server changes since the last pull Local changes are pushed; the server applies them in one transaction and rejects conflicts it cannot merge The client applies the server's response and updates last_pulled_at Photos upload in the background and link to records when done",
-    "scaleTargets": "Local write under 20 ms p95 on a mid-range Android phone | Sync of 500 records in under 3 s on Wi-Fi | No lost edits in your concurrent-edit test matrix",
+    "scaleTargets": "Local write under 20 ms p95 on a mid-range Android phone | Sync of 500 records in under 3 seconds on Wi-Fi | No lost edits in your concurrent-edit test matrix",
     "verificationRubric": [
       "Offline persistence: All 20 present and marked unsynced",
       "Server sync correctness: All cases pass, including deletes made offline",
@@ -13101,7 +13101,7 @@
     ],
     "suggestedTargets": [
       "5,000-20,000 events/s on a laptop with a single local Spark worker (depends on cores and trigger interval)",
-      "Event-to-Gold latency under 30 s with a 10 s trigger",
+      "Event-to-Gold latency under 30 seconds with a 10 seconds trigger",
       "Zero duplicates in Silver after repeated kill-and-restart tests"
     ],
     "stretchGoals": [
@@ -13161,7 +13161,7 @@
     "problemItSolves": "Deduplicating with dropDuplicatesWithinWatermark (or dropDuplicates + watermark) while bounding state size | Choosing watermark delays that balance late-data handling and latency | Achieving end-to-end exactly-once into Delta tables using checkpoints (and understanding that Kafka sources can replay) | Avoiding the small-files problem with trigger intervals, OPTIMIZE and compaction | Handling schema evolution and bad records (quarantine table)",
     "recruiterSignal": "A failure-recovery test with counts that match | Clear Medallion layer design | Measured throughput and latency",
     "architecture": "Producers write JSON events to Kafka. One streaming query lands raw events in a Bronze Delta table; a second cleans, validates and deduplicates them into Silver; a third computes windowed aggregates into Gold. Delta's transaction log in MinIO gives atomic commits, and each query has its own checkpoint. Generator publishes events to Kafka, including duplicates and late arrivals Bronze query appends raw records to a Delta table and commits its checkpoint Silver query reads Bronze as a stream, applies a watermark on event time, deduplicates by transaction ID and validates Gold query computes windowed aggregates from Silver Analysts query Gold tables with Spark SQL After a crash, each query restarts from its checkpoint without duplicating committed data",
-    "scaleTargets": "5,000-20,000 events/s on a laptop with a single local Spark worker (depends on cores and trigger interval) | Event-to-Gold latency under 30 s with a 10 s trigger | Zero duplicates in Silver after repeated kill-and-restart tests",
+    "scaleTargets": "5,000-20,000 events/s on a laptop with a single local Spark worker (depends on cores and trigger interval) | Event-to-Gold latency under 30 seconds with a 10 seconds trigger | Zero duplicates in Silver after repeated kill-and-restart tests",
     "verificationRubric": [
       "Deduplication: Exactly one row per transaction ID in Silver",
       "Recovery without duplicates: Silver and Gold counts match the expected totals",
@@ -13286,7 +13286,7 @@
       }
     ],
     "suggestedTargets": [
-      "Feasible solutions for 100 stops and 5 vehicles within 15-30 s on a laptop",
+      "Feasible solutions for 100 stops and 5 vehicles within 15-30 seconds on a laptop",
       "15-30% less total distance than the greedy baseline on generated urban instances (depends on instance structure)",
       "Zero constraint violations in all returned routes"
     ],
@@ -13348,7 +13348,7 @@
     "problemItSolves": "Modelling capacities, time windows, service times and shift limits as OR-Tools dimensions | Getting travel-time matrices from OSRM efficiently and caching them | Tuning first-solution strategy and local search (e.g. Guided Local Search) under a time limit | Handling infeasible inputs by allowing dropped visits with penalties and explaining them | Fair evaluation against a greedy baseline on reproducible instances",
     "recruiterSignal": "A map demo on real Indian city roads | A benchmark table against greedy and best-known solutions | Independent constraint-checking tests",
     "architecture": "A FastAPI service accepts depots, vehicles and orders, builds a travel-time matrix from a local OSRM server, solves the routing model with OR-Tools under a time limit and returns routes with arrival times, which a React/Leaflet page draws on a map. Note that the solver returns the best solution it finds in the time limit, not a proven optimum. Dispatcher submits orders with locations, weights and time windows The matrix service fetches a travel-time matrix from OSRM (or cache) The routing model is built with all constraints and solved under a time limit Routes, arrival times and any dropped orders are returned as JSON The UI draws the routes using OSRM route geometries",
-    "scaleTargets": "Feasible solutions for 100 stops and 5 vehicles within 15-30 s on a laptop | 15-30% less total distance than the greedy baseline on generated urban instances (depends on instance structure) | Zero constraint violations in all returned routes",
+    "scaleTargets": "Feasible solutions for 100 stops and 5 vehicles within 15-30 seconds on a laptop | 15-30% less total distance than the greedy baseline on generated urban instances (depends on instance structure) | Zero constraint violations in all returned routes",
     "verificationRubric": [
       "Constraint satisfaction: No capacity, time-window or shift violations in returned routes",
       "Improvement over greedy: Average distance reduction vs greedy reported per instance size",
@@ -15596,7 +15596,7 @@
     ],
     "suggestedTargets": [
       "Node scale-up (pending pod to node Ready) in roughly 2-4 minutes on GKE Standard with e2-standard-2 nodes; record your actual number",
-      "Cloud Run cold start under ~2 s for a small Go or Python image with minimum instances set to 0; depends heavily on image size and language",
+      "Cloud Run cold start under ~2 seconds for a small Go or Python image with minimum instances set to 0; depends heavily on image size and language",
       "Total cost of one 3-hour lab session kept under a budget you set (e.g. ₹300), checked against the billing report"
     ],
     "stretchGoals": [
@@ -15657,7 +15657,7 @@
     "problemItSolves": "Designing IAM so each service account has only the roles it needs, without breaking deployments (e.g. Artifact Registry reader for GKE nodes, a bucket-scoped role instead of a project-wide one) | Configuring the cluster autoscaler and HPA together so new pods actually trigger node scale-up, and measuring how long it takes | Keeping Terraform state safe (remote state in a GCS bucket) and making `terraform destroy` leave nothing billable behind | Using Workload Identity so pods call Google APIs without exported service account keys",
     "recruiterSignal": "Terraform modules and Kubernetes manifests that recreate the whole environment from scratch | A scaling report with measured pod/node timings from a real load test | A scripted IAM negative test showing an unauthorised account is refused | A README with a cost note and a one-command teardown",
     "architecture": "Terraform creates the project-level resources (network, GKE cluster, Artifact Registry, buckets, service accounts, IAM bindings, monitoring). Container images are built locally or in Cloud Build and pushed to Artifact Registry, then deployed to GKE with kubectl manifests and to Cloud Run with gcloud or Terraform. Run `terraform apply` to create the network, cluster, registry, buckets, service accounts and IAM bindings Build images with Docker and push them to Artifact Registry Deploy the API to GKE with kubectl; the HPA scales pods and the cluster autoscaler adds nodes when pods are pending Deploy the webhook service to Cloud Run with a dedicated service account that can only write to one bucket Uptime checks probe both services; a failed check opens an incident and sends an email notification Run `terraform destroy` at the end of each session to stop billing",
-    "scaleTargets": "Node scale-up (pending pod to node Ready) in roughly 2-4 minutes on GKE Standard with e2-standard-2 nodes; record your actual number | Cloud Run cold start under ~2 s for a small Go or Python image with minimum instances set to 0; depends heavily on image size and language | Total cost of one 3-hour lab session kept under a budget you set (e.g. ₹300), checked against the billing report",
+    "scaleTargets": "Node scale-up (pending pod to node Ready) in roughly 2-4 minutes on GKE Standard with e2-standard-2 nodes; record your actual number | Cloud Run cold start under ~2 seconds for a small Go or Python image with minimum instances set to 0; depends heavily on image size and language | Total cost of one 3-hour lab session kept under a budget you set (e.g. ₹300), checked against the billing report",
     "verificationRubric": [
       "Infrastructure is fully reproducible: All resources come back and `terraform plan` immediately afterwards reports no changes",
       "Least privilege on storage: Every attempt fails with a 403/permission-denied error, while the webhook's own account can write",
@@ -15777,7 +15777,7 @@
     ],
     "suggestedTargets": [
       "Around 1,000+ requests/s for a tiny static response with wrk -c100 on a 4-core laptop; Python's GIL limits CPU-bound scaling, so treat this as a rough guide",
-      "Idle and read timeouts of ~5 s so slow clients cannot hold workers indefinitely",
+      "Idle and read timeouts of ~5 seconds so slow clients cannot hold workers indefinitely",
       "Header block limited to 8 KB and body to a configurable maximum (e.g. 1 MB)"
     ],
     "stretchGoals": [
@@ -15821,7 +15821,7 @@
         "stepNumber": 4,
         "title": "Thread pool, keep-alive and timeouts",
         "description": "Move connections onto a ThreadPoolExecutor, support persistent connections and `Connection: close`, and add idle and read timeouts.",
-        "doneWhen": "Five requests sent over one socket all get responses, and a client that sends one byte every 2 s is disconnected after the timeout"
+        "doneWhen": "Five requests sent over one socket all get responses, and a client that sends one byte every 2 seconds is disconnected after the timeout"
       },
       {
         "stepNumber": 5,
@@ -15836,7 +15836,7 @@
     "problemItSolves": "Reading a request correctly from a byte stream: headers can arrive split across several recv() calls, and the body length comes from Content-Length | Keep-alive: serving several requests on one connection and knowing when a request ends and the next begins | Slow or malicious clients (Slowloris-style) holding worker threads; you need per-connection read timeouts and limits on header size | Rejecting malformed requests with the right status (400, 405, 413, 431, 505) instead of crashing a worker",
     "recruiterSignal": "Server code that uses only the standard library socket API, no web framework | Parser tests covering split reads and malformed requests | A benchmark table with methodology and a written explanation of the bottleneck",
     "architecture": "A listener thread accepts TCP connections and hands each socket to a fixed-size thread pool. Each worker reads bytes into a buffer until the header block ends, parses the request, dispatches to a route handler, writes the response and either keeps the connection open or closes it. Client opens a TCP connection; the listener accepts it and submits the socket to the thread pool The worker reads into a buffer until it finds the blank line (CRLF CRLF) that ends the headers The parser validates the request line and headers, then reads exactly Content-Length body bytes The router calls the matching handler, which returns status, headers and body The writer sends the response; the worker either waits for the next request (keep-alive) or closes the socket",
-    "scaleTargets": "Around 1,000+ requests/s for a tiny static response with wrk -c100 on a 4-core laptop; Python's GIL limits CPU-bound scaling, so treat this as a rough guide | Idle and read timeouts of ~5 s so slow clients cannot hold workers indefinitely | Header block limited to 8 KB and body to a configurable maximum (e.g. 1 MB)",
+    "scaleTargets": "Around 1,000+ requests/s for a tiny static response with wrk -c100 on a 4-core laptop; Python's GIL limits CPU-bound scaling, so treat this as a rough guide | Idle and read timeouts of ~5 seconds so slow clients cannot hold workers indefinitely | Header block limited to 8 KB and body to a configurable maximum (e.g. 1 MB)",
     "verificationRubric": [
       "Basic HTTP correctness: Response has status line `HTTP/1.1 200 OK`, a Date header, and Content-Length equal to the body size",
       "Parser robustness: All cases pass and no test causes an unhandled exception in a worker",
@@ -17009,7 +17009,7 @@
       },
       {
         "check": "Expiry",
-        "howToVerify": "SET 1,000 keys with PX 500, wait 1 s, then check DBSIZE (or KEYS *)",
+        "howToVerify": "SET 1,000 keys with PX 500, wait 1 seconds, then check DBSIZE (or KEYS *)",
         "passWhen": "No expired keys remain readable"
       },
       {
@@ -18632,7 +18632,7 @@
       },
       {
         "check": "Disconnect handling",
-        "howToVerify": "Start a long generation, close the client after 2 s, and check vLLM metrics or logs",
+        "howToVerify": "Start a long generation, close the client after 2 seconds, and check vLLM metrics or logs",
         "passWhen": "The request is aborted on the vLLM side shortly after the disconnect"
       },
       {
@@ -18648,7 +18648,7 @@
     ],
     "suggestedTargets": [
       "Aggregate throughput rising clearly with concurrency up to a plateau thanks to continuous batching; report the plateau for your GPU and model",
-      "TTFT p95 under ~1 s at your recommended concurrency for a small model on a single data-centre or gaming GPU (depends on prompt length and model size)",
+      "TTFT p95 under ~1 seconds at your recommended concurrency for a small model on a single data-centre or gaming GPU (depends on prompt length and model size)",
       "Gateway overhead of only a few milliseconds per request compared with calling vLLM directly"
     ],
     "stretchGoals": [
@@ -18712,7 +18712,7 @@
     "problemItSolves": "Proxying Server-Sent Events without buffering, and propagating client disconnects so vLLM stops generating | Limiting by tokens rather than requests (prompt + max_tokens) so one user cannot monopolise the GPU | Understanding vLLM settings (max_model_len, gpu_memory_utilization, max_num_seqs) and how they trade context length for concurrency | Designing a fair load test: realistic prompt/output lengths, warm-up, and separate measurement of TTFT and inter-token latency",
     "recruiterSignal": "A capacity report with real measurements and hardware stated | Grafana dashboard screenshots from a load test | Correct streaming proxy with disconnect handling",
     "architecture": "Clients call the gateway with an API key. The gateway checks the key and quotas in Redis, forwards the request to vLLM's OpenAI-compatible server, streams tokens back and records metrics. Prometheus scrapes both the gateway and vLLM's own /metrics endpoint; Grafana shows dashboards. The client sends POST /v1/chat/completions with stream=true and an API key The gateway validates the key and reserves estimated tokens in Redis; over-quota requests get 429 The request is forwarded to vLLM, which schedules it into the running batch Tokens stream back through the gateway to the client; TTFT and token counts are recorded On completion or disconnect, actual token usage is reconciled in the quota and metrics are updated",
-    "scaleTargets": "Aggregate throughput rising clearly with concurrency up to a plateau thanks to continuous batching; report the plateau for your GPU and model | TTFT p95 under ~1 s at your recommended concurrency for a small model on a single data-centre or gaming GPU (depends on prompt length and model size) | Gateway overhead of only a few milliseconds per request compared with calling vLLM directly",
+    "scaleTargets": "Aggregate throughput rising clearly with concurrency up to a plateau thanks to continuous batching; report the plateau for your GPU and model | TTFT p95 under ~1 seconds at your recommended concurrency for a small model on a single data-centre or gaming GPU (depends on prompt length and model size) | Gateway overhead of only a few milliseconds per request compared with calling vLLM directly",
     "verificationRubric": [
       "OpenAI compatibility: Both work without code changes beyond base_url and API key",
       "Quota enforcement: Total admitted tokens do not exceed the limit (allowing for the documented estimation margin)",
@@ -19384,8 +19384,8 @@
       }
     ],
     "suggestedTargets": [
-      "Pooled execution latency of a few hundred milliseconds for small scripts on a Linux laptop; cold container start is often 0.5-1 s",
-      "Memory limit of e.g. 256 MB, 50 pids and a 10 s timeout per execution",
+      "Pooled execution latency of a few hundred milliseconds for small scripts on a Linux laptop; cold container start is often 0.5-1 seconds",
+      "Memory limit of e.g. 256 MB, 50 pids and a 10 seconds timeout per execution",
       "All escape tests in your suite blocked, with untested risks listed in the README"
     ],
     "stretchGoals": [
@@ -19446,7 +19446,7 @@
     "problemItSolves": "Configuring isolation correctly: --network none, read-only root filesystem, a small tmpfs, non-root user, --cap-drop ALL, no-new-privileges, pids, memory and CPU limits | Enforcing wall-clock timeouts and always cleaning up containers, even when the gateway crashes | Container start-up latency: a pool of pre-started containers or a reusable warm process cuts it, but reuse risks state leaking between runs | Passing input files in and charts/results out without mounting host directories writable | Writing an honest escape test suite and stating what Docker isolation does not protect against (kernel vulnerabilities)",
     "recruiterSignal": "An escape test suite with clear results | A working agent demo with charts | Clean container lifecycle with no leaks",
     "architecture": "The agent loop calls an LLM with a run_python tool. Each tool call is sent to an execution gateway that starts a hardened container, copies in the code and input files, runs it with limits, collects stdout, stderr and output files, destroys the container and returns an observation. The user asks a question about an uploaded CSV The LLM replies with a thought and a run_python tool call The gateway starts a container with no network, read-only root, tmpfs /tmp, non-root user and memory/pids/CPU limits Code runs with a timeout; stdout, stderr, exit status and output files (e.g. PNG charts) are collected The container is removed; the observation goes back to the LLM, which continues or answers",
-    "scaleTargets": "Pooled execution latency of a few hundred milliseconds for small scripts on a Linux laptop; cold container start is often 0.5-1 s | Memory limit of e.g. 256 MB, 50 pids and a 10 s timeout per execution | All escape tests in your suite blocked, with untested risks listed in the README",
+    "scaleTargets": "Pooled execution latency of a few hundred milliseconds for small scripts on a Linux laptop; cold container start is often 0.5-1 seconds | Memory limit of e.g. 256 MB, 50 pids and a 10 seconds timeout per execution | All escape tests in your suite blocked, with untested risks listed in the README",
     "verificationRubric": [
       "Network isolation: Both fail inside the sandbox",
       "Filesystem isolation: Writes fail (read-only root) and host files are not visible",
@@ -19755,7 +19755,7 @@
     "suggestedTargets": [
       "Added latency of about 1-2 ms p99 with Redis on the same machine",
       "Zero duplicate executions across your retry-storm and concurrency tests",
-      "Completed responses kept for 24 hours; in-progress leases of 30-60 s with extension"
+      "Completed responses kept for 24 hours; in-progress leases of 30-60 seconds with extension"
     ],
     "stretchGoals": [
       "Store idempotency records in PostgreSQL in the same transaction as the business write and compare with Redis",
@@ -19816,7 +19816,7 @@
     "problemItSolves": "Atomic claim of a key with `SET key value NX EX ttl`, so only one request executes | Concurrent duplicates: return 409 Conflict (as the IETF Idempotency-Key draft suggests) or wait for the first to finish; both need clear rules | Lock expiry during slow processing: if the TTL ends early, a retry could execute twice; you need lease extension or a fencing check in the business write | Fingerprinting: hash method, path and a canonical body so the same key with a different payload is rejected (422) | Deciding which responses to store (2xx and 4xx) and which to release for retry (5xx, timeouts)",
     "recruiterSignal": "Concurrency tests proving single execution | A failure-scenario table with tested outcomes | Clear HTTP semantics (409, 422, replay header)",
     "architecture": "The middleware wraps handlers. For requests with an Idempotency-Key, it claims the key in Redis with an in-progress record, runs the handler while capturing the response, stores the completed response with a longer TTL and replays it for later retries. The client sends POST /payments with Idempotency-Key and a JSON body The middleware hashes method + path + canonical body and runs SET key {in_progress, fingerprint} NX EX 60 If the claim succeeds, the handler runs while the lease is extended; the response is stored as completed with a 24 h TTL If the key exists and is completed with the same fingerprint, the stored response is replayed with an Idempotent-Replayed header If the key exists with a different fingerprint, return 422; if it is still in progress, return 409 (or wait, depending on configuration)",
-    "scaleTargets": "Added latency of about 1-2 ms p99 with Redis on the same machine | Zero duplicate executions across your retry-storm and concurrency tests | Completed responses kept for 24 hours; in-progress leases of 30-60 s with extension",
+    "scaleTargets": "Added latency of about 1-2 ms p99 with Redis on the same machine | Zero duplicate executions across your retry-storm and concurrency tests | Completed responses kept for 24 hours; in-progress leases of 30-60 seconds with extension",
     "verificationRubric": [
       "Exactly-once execution under concurrency: Handler executed exactly once, 1 success and the rest replays or 409s, no races",
       "Payload mismatch: 422 returned and the original stored response unchanged",
@@ -20095,7 +20095,7 @@
       ],
       "dataFlow": [
         "An event is added to the deliveries stream with endpoint ID and attempt = 1",
-        "A worker reads it, signs the payload with the endpoint secret and POSTs with a 5-10 s timeout",
+        "A worker reads it, signs the payload with the endpoint secret and POSTs with a 5-10 seconds timeout",
         "On 2xx the worker acknowledges with XACK; on 4xx (except 408/429) it dead-letters immediately",
         "On 5xx, 408, 429 or timeout, it computes delay = random(0, min(cap, base × 2^attempt)) and adds the event to the retry sorted set",
         "The scheduler moves due events back to the stream; after max attempts the event goes to the dead-letter stream"
@@ -20190,7 +20190,7 @@
     "useCases": "Notifying merchants about payment status changes | Delivering events from a SaaS product to customer integrations | Internal event delivery between services with unreliable consumers",
     "problemItSolves": "Redis Streams have no built-in delayed delivery: schedule retries in a sorted set scored by next-attempt time and move due items back to the stream | Recovering messages from crashed workers with XPENDING/XAUTOCLAIM so nothing stays stuck | Signing with a timestamp (e.g. HMAC-SHA256 over `timestamp.body`) so receivers can reject replays | SSRF: resolve the hostname and block private, loopback and link-local addresses (including 169.254.169.254) both at registration and at delivery time | Per-endpoint concurrency limits so one slow customer does not block everyone",
     "recruiterSignal": "Crash tests showing no lost events | Signed webhooks with replay protection | SSRF protection with tests",
-    "architecture": "Producers add events to a Redis Stream. Workers in a consumer group sign and deliver each event. Failures are scheduled in a delay sorted set with exponential backoff and full jitter; a scheduler moves due retries back into the stream. After the maximum attempts, events go to a dead-letter stream with the failure history. An event is added to the deliveries stream with endpoint ID and attempt = 1 A worker reads it, signs the payload with the endpoint secret and POSTs with a 5-10 s timeout On 2xx the worker acknowledges with XACK; on 4xx (except 408/429) it dead-letters immediately On 5xx, 408, 429 or timeout, it computes delay = random(0, min(cap, base × 2^attempt)) and adds the event to the retry sorted set The scheduler moves due events back to the stream; after max attempts the event goes to the dead-letter stream",
+    "architecture": "Producers add events to a Redis Stream. Workers in a consumer group sign and deliver each event. Failures are scheduled in a delay sorted set with exponential backoff and full jitter; a scheduler moves due retries back into the stream. After the maximum attempts, events go to a dead-letter stream with the failure history. An event is added to the deliveries stream with endpoint ID and attempt = 1 A worker reads it, signs the payload with the endpoint secret and POSTs with a 5-10 seconds timeout On 2xx the worker acknowledges with XACK; on 4xx (except 408/429) it dead-letters immediately On 5xx, 408, 429 or timeout, it computes delay = random(0, min(cap, base × 2^attempt)) and adds the event to the retry sorted set The scheduler moves due events back to the stream; after max attempts the event goes to the dead-letter stream",
     "scaleTargets": "Hundreds to a few thousand deliveries per second to fast local receivers, depending on worker count; report your measured number | Retry delays within ±50% jitter of the exponential schedule, capped at e.g. 1 hour | Zero lost events across crash tests",
     "verificationRubric": [
       "At-least-once delivery: Every event is received at least once or is in the DLQ; none are missing",
@@ -20741,7 +20741,7 @@
         "stepNumber": 4,
         "title": "Replay on reconnect",
         "description": "Store messages in Redis Streams and replay from Last-Event-ID or a client-provided offset.",
-        "doneWhen": "A client that disconnects for 10 s and reconnects receives every message it missed"
+        "doneWhen": "A client that disconnects for 10 seconds and reconnects receives every message it missed"
       },
       {
         "stepNumber": 5,
@@ -21049,7 +21049,7 @@
       },
       {
         "check": "Deadline propagation",
-        "howToVerify": "Inject 1 s latency in inventory and call the gateway with a 300 ms deadline",
+        "howToVerify": "Inject 1 seconds latency in inventory and call the gateway with a 300 ms deadline",
         "passWhen": "Gateway returns DEADLINE_EXCEEDED near 300 ms, and inventory logs show the cancelled context"
       },
       {
@@ -21111,7 +21111,7 @@
         "stepNumber": 3,
         "title": "Deadlines and cancellation",
         "description": "Propagate deadlines and make servers stop work when the context is cancelled.",
-        "doneWhen": "With inventory slowed to 1 s, gateway requests fail at ~300 ms and inventory logs cancellations"
+        "doneWhen": "With inventory slowed to 1 seconds, gateway requests fail at ~300 ms and inventory logs cancellations"
       },
       {
         "stepNumber": 4,
@@ -21243,7 +21243,7 @@
       {
         "check": "Propagation latency",
         "howToVerify": "Change a rule and record when each of 20 local SDK instances applies it",
-        "passWhen": "Max propagation time reported (target under 1 s locally)"
+        "passWhen": "Max propagation time reported (target under 1 seconds locally)"
       },
       {
         "check": "Evaluation speed",
@@ -21253,7 +21253,7 @@
     ],
     "suggestedTargets": [
       "In-memory flag evaluation in about a microsecond or less, with zero or few allocations",
-      "Rule changes applied by all local SDK instances within ~1 s",
+      "Rule changes applied by all local SDK instances within ~1 seconds",
       "Rollout shares within ±0.5 percentage points at 100,000 users"
     ],
     "stretchGoals": [
@@ -21314,12 +21314,12 @@
     "problemItSolves": "Bucketing: hash(flagKey + ':' + userID) mod 10,000, so assignments are stable, independent across flags and monotonic (raising 10% to 20% keeps the original 10%) | Propagation: the server streams rule updates over SSE to SDK instances, with reconnect and a full resync on version gaps | Fail-safe behaviour: the SDK serves the last known rules (or defaults) when the server is unreachable | Exposure logging without slowing evaluation: buffer and batch events | Statistics: with 100,000 users at 50%, the standard deviation of the observed share is about 0.16 percentage points, so test against roughly ±0.5 points, not ±0.2",
     "recruiterSignal": "Statistical tests of bucketing behaviour | Live-update demo across many SDK instances | Benchmarks for local evaluation",
     "architecture": "The flag server stores flags and rules in Redis and publishes changes. SDKs embedded in services keep the full rule set in memory, evaluate locally with deterministic hashing, receive updates over SSE, and send exposure events in batches. An admin changes a flag's rollout from 10% to 30%; the server bumps the version and publishes the change Every SDK instance receives the update over SSE and swaps its rule set atomically A service calls IsEnabled('new-checkout', user); the SDK checks targeting rules, then bucket = hash(flag:user) mod 10,000 The SDK returns the variant and buffers an exposure event Exposure batches are flushed and later analysed per variant",
-    "scaleTargets": "In-memory flag evaluation in about a microsecond or less, with zero or few allocations | Rule changes applied by all local SDK instances within ~1 s | Rollout shares within ±0.5 percentage points at 100,000 users",
+    "scaleTargets": "In-memory flag evaluation in about a microsecond or less, with zero or few allocations | Rule changes applied by all local SDK instances within ~1 seconds | Rollout shares within ±0.5 percentage points at 100,000 users",
     "verificationRubric": [
       "Distribution accuracy: Share in treatment within 50% ± 0.5 points, and a chi-square test does not reject even split at α = 0.01",
       "Monotonic rollout: Every user enabled at 10% is still enabled at 30%",
       "Flag independence: Overlap close to 25% (independent), not 50%",
-      "Propagation latency: Max propagation time reported (target under 1 s locally)",
+      "Propagation latency: Max propagation time reported (target under 1 seconds locally)",
       "Evaluation speed: ns/op and allocations reported"
     ],
     "safetyLegal": {
@@ -22304,7 +22304,7 @@
       "Soak test showing flat memory"
     ],
     "architectureDetail": {
-      "overview": "A feed adapter delivers ticks to per-symbol aggregators. Each aggregator updates in-progress candles for every interval (1 s, 1 m, 5 m), closes them on time boundaries into ring buffers, and publishes updates to a hub that streams to subscribed WebSocket clients. A REST endpoint serves recent history.",
+      "overview": "A feed adapter delivers ticks to per-symbol aggregators. Each aggregator updates in-progress candles for every interval (1 seconds, 1 m, 5 m), closes them on time boundaries into ring buffers, and publishes updates to a hub that streams to subscribed WebSocket clients. A REST endpoint serves recent history.",
       "components": [
         {
           "name": "Feed adapter",
@@ -22347,7 +22347,7 @@
       },
       {
         "check": "Late ticks",
-        "howToVerify": "Test with ticks arriving 500 ms and 10 s late",
+        "howToVerify": "Test with ticks arriving 500 ms and 10 seconds late",
         "passWhen": "Within the grace window the candle is updated; beyond it the tick is logged as late and handled per the documented policy"
       },
       {
@@ -22427,7 +22427,7 @@
     "useCases": "Live candlestick charts for a trading or paper-trading app | Feeding indicators to a strategy backtester | Monitoring dashboards for crypto or simulated markets",
     "problemItSolves": "Bucketing by exchange timestamp, not arrival time, and handling late ticks (update the closed candle within a grace window, or log and drop) | VWAP = Σ(price × qty) / Σ(qty): use integer or decimal arithmetic so sums do not drift | Fixed memory: per-symbol, per-interval ring buffers with a set capacity | Fan-out to many clients without letting slow clients block ingestion (bounded queues, coalescing updates) | Data source: real exchange feeds have licensing terms; use a synthetic generator or a public feed within its terms",
     "recruiterSignal": "Differential tests against offline computation | Live chart demo | Soak test showing flat memory",
-    "architecture": "A feed adapter delivers ticks to per-symbol aggregators. Each aggregator updates in-progress candles for every interval (1 s, 1 m, 5 m), closes them on time boundaries into ring buffers, and publishes updates to a hub that streams to subscribed WebSocket clients. A REST endpoint serves recent history. Ticks arrive from the feed and are routed to the aggregator for their symbol The aggregator finds the bucket for each interval from the tick timestamp and updates open/high/low/close/volume and VWAP sums When a bucket's end time passes (plus grace period), the candle is closed and written to the ring buffer Updates are published to the hub, which sends them to subscribed clients, coalescing if a client falls behind Clients load history from the REST endpoint, then apply live updates",
+    "architecture": "A feed adapter delivers ticks to per-symbol aggregators. Each aggregator updates in-progress candles for every interval (1 seconds, 1 m, 5 m), closes them on time boundaries into ring buffers, and publishes updates to a hub that streams to subscribed WebSocket clients. A REST endpoint serves recent history. Ticks arrive from the feed and are routed to the aggregator for their symbol The aggregator finds the bucket for each interval from the tick timestamp and updates open/high/low/close/volume and VWAP sums When a bucket's end time passes (plus grace period), the candle is closed and written to the ring buffer Updates are published to the hub, which sends them to subscribed clients, coalescing if a client falls behind Clients load history from the REST endpoint, then apply live updates",
     "scaleTargets": "Hundreds of thousands of ticks/s through the aggregator on a laptop (single symbol, in-process feed) | Tick-to-client latency of a few milliseconds locally | Flat memory during a 1-hour soak test",
     "verificationRubric": [
       "Candle correctness: Every OHLCV and VWAP value identical",
@@ -22553,7 +22553,7 @@
       }
     ],
     "suggestedTargets": [
-      "Netting 500,000 payments across 50 banks in under ~30 s on a laptop with PostgreSQL aggregation",
+      "Netting 500,000 payments across 50 banks in under ~30 seconds on a laptop with PostgreSQL aggregation",
       "Exactly zero paise difference in reconciliation for every cycle",
       "Gross-to-net reduction reported for your simulated traffic pattern (it depends on how balanced flows between banks are)"
     ],
@@ -22617,7 +22617,7 @@
     "problemItSolves": "Exactness: amounts in paise (long) or BigDecimal; the sum of all banks' net positions in a cycle must be exactly zero | Cycle cut-off: a payment belongs to exactly one cycle even when it arrives at the boundary; closing a cycle must be atomic | Idempotency: duplicate payment messages (same transaction reference) must not be counted twice | Status uncertainty: timed-out payments need a status check and reversal flow, and reversals may land in a later cycle | Scale: netting 500,000 payments should use SQL aggregation or streaming, not loading everything into memory",
     "recruiterSignal": "Zero-sum and reconciliation tests | Clear simulation of failure flows | Scale results with documented assumptions",
     "architecture": "A switch service receives payment requests between simulated banks, validates and routes them, and records successful payments in the open settlement cycle. At cut-off, the cycle is closed, a netting job aggregates per bank pair and computes net positions, and settlement instructions plus per-bank reports are generated and reconciled. A payment request (payer VPA at bank A to payee at bank B) arrives at the switch with a unique transaction reference The switch debits via bank A's simulator, credits via bank B's simulator, and records the payment as successful in the open cycle At cut-off, the cycle manager closes the cycle; new payments go to the next one The netting engine sums, for each bank, total received minus total sent, and checks that all net positions sum to zero Settlement instructions debit net payers' and credit net receivers' settlement accounts; per-bank reports are generated and reconciled",
-    "scaleTargets": "Netting 500,000 payments across 50 banks in under ~30 s on a laptop with PostgreSQL aggregation | Exactly zero paise difference in reconciliation for every cycle | Gross-to-net reduction reported for your simulated traffic pattern (it depends on how balanced flows between banks are)",
+    "scaleTargets": "Netting 500,000 payments across 50 banks in under ~30 seconds on a laptop with PostgreSQL aggregation | Exactly zero paise difference in reconciliation for every cycle | Gross-to-net reduction reported for your simulated traffic pattern (it depends on how balanced flows between banks are)",
     "verificationRubric": [
       "Zero-sum net positions: Sum of all net positions is exactly 0 paise in every cycle",
       "Netting matches gross data: Identical per-bank results",
@@ -23495,9 +23495,9 @@
       }
     ],
     "suggestedTargets": [
-      "p95 commit-to-searchable lag under 1 s at 1,000 changes/s on a laptop (Elasticsearch's refresh interval, 1 s by default, sets a floor)",
+      "p95 commit-to-searchable lag under 1 seconds at 1,000 changes/s on a laptop (Elasticsearch's refresh interval, 1 seconds by default, sets a floor)",
       "Sustained 3,000 changes/s with batched bulk writes on a 4-core machine",
-      "Restart recovery under 10 s without data loss"
+      "Restart recovery under 10 seconds without data loss"
     ],
     "stretchGoals": [
       "Denormalize a one-to-many relation (product with categories) into nested documents",
@@ -23556,7 +23556,7 @@
     "problemItSolves": "Acknowledging the LSN to PostgreSQL only after Elasticsearch has durably accepted the batch, otherwise a crash loses changes | Making replays harmless: using the primary key as document id and the commit LSN as an external version so older events cannot overwrite newer ones | Getting old-row data for deletes and key changes (REPLICA IDENTITY settings) | Initial snapshot plus streaming handover without gaps or duplicates | Replication slots retain WAL while the consumer is down, which can fill the database disk; this needs monitoring",
     "recruiterSignal": "Crash-test script with parity results | Lag and throughput numbers with methodology | Well-tested pgoutput decoding code | docker compose environment that reproduces the demo",
     "architecture": "PostgreSQL publishes changes for selected tables through a publication. A Go daemon holds a replication slot, decodes pgoutput messages, maps rows to documents and writes them to Elasticsearch in bulk, then confirms the flushed LSN back to PostgreSQL. Application commits a transaction in PostgreSQL WAL entries are decoded into pgoutput messages for the slot Reader groups messages by transaction and passes them to the mapper Bulk writer sends index/delete actions to Elasticsearch After a successful bulk response, checkpoint manager confirms the LSN On restart, streaming resumes from the last confirmed LSN",
-    "scaleTargets": "p95 commit-to-searchable lag under 1 s at 1,000 changes/s on a laptop (Elasticsearch's refresh interval, 1 s by default, sets a floor) | Sustained 3,000 changes/s with batched bulk writes on a 4-core machine | Restart recovery under 10 s without data loss",
+    "scaleTargets": "p95 commit-to-searchable lag under 1 seconds at 1,000 changes/s on a laptop (Elasticsearch's refresh interval, 1 seconds by default, sets a floor) | Sustained 3,000 changes/s with batched bulk writes on a 4-core machine | Restart recovery under 10 seconds without data loss",
     "verificationRubric": [
       "Full parity after mixed load: Zero missing, extra or mismatched documents",
       "No loss on crash: Parity script reports zero differences",
@@ -23668,7 +23668,7 @@
       {
         "check": "Parallelism is real and capped",
         "howToVerify": "Run 8 independent 2-second tasks with max_workers=4",
-        "passWhen": "Total time is about 4 s, and at most 4 tasks overlap at any moment"
+        "passWhen": "Total time is about 4 seconds, and at most 4 tasks overlap at any moment"
       },
       {
         "check": "Crash recovery works",
@@ -23746,7 +23746,7 @@
     "verificationRubric": [
       "Cycles are detected with a useful message: Validation fails and the error lists the cycle path, e.g. a -> b -> c -> a",
       "Dependencies are respected: No task starts before all its upstream tasks finish",
-      "Parallelism is real and capped: Total time is about 4 s, and at most 4 tasks overlap at any moment",
+      "Parallelism is real and capped: Total time is about 4 seconds, and at most 4 tasks overlap at any moment",
       "Crash recovery works: All dates complete; tasks that had succeeded are not rerun (attempt count stays 1)",
       "Scheduler overhead is measured: Time per pass is reported; target in suggestedTargets is met or the gap is explained"
     ],
@@ -24048,7 +24048,7 @@
       }
     ],
     "suggestedTargets": [
-      "Validate 1 million rows against 25 checks in under 15 s on a laptop",
+      "Validate 1 million rows against 25 checks in under 15 seconds on a laptop",
       "Peak memory under 300 MB when streaming a multi-gigabyte Parquet file (excluding exact-uniqueness checks on huge columns)",
       "Every failing check lists a count and up to 5 sample offending values"
     ],
@@ -24111,7 +24111,7 @@
     "problemItSolves": "Running checks on files larger than memory: most checks stream in chunks, but exact uniqueness needs a hash set or an external sort | Distinguishing a column rename from a drop plus an add; this can only be a heuristic (matching type and value overlap), so the report must say so | Designing severity levels (error vs warning) so the gate is strict without being noisy | Making failure messages actionable: which rows, how many, sample values",
     "recruiterSignal": "CI workflow that visibly fails on bad data | Clear YAML contract examples in the README | HTML report screenshot | Test suite covering every check type",
     "architecture": "A CLI loads a YAML contract, reads the dataset in chunks with PyArrow, runs check plugins that accumulate statistics per chunk, compares the schema with a stored baseline and writes JSON and HTML reports. The exit code is non-zero when any error-level check fails. CI or ETL step calls dq validate data.parquet --contract orders.yml Contract is parsed and checks are instantiated Reader streams batches; each check updates its state Checks finalize and produce pass/fail with details Schema is compared to the baseline Reports are written and the process exits 0 or 1",
-    "scaleTargets": "Validate 1 million rows against 25 checks in under 15 s on a laptop | Peak memory under 300 MB when streaming a multi-gigabyte Parquet file (excluding exact-uniqueness checks on huge columns) | Every failing check lists a count and up to 5 sample offending values",
+    "scaleTargets": "Validate 1 million rows against 25 checks in under 15 seconds on a laptop | Peak memory under 300 MB when streaming a multi-gigabyte Parquet file (excluding exact-uniqueness checks on huge columns) | Every failing check lists a count and up to 5 sample offending values",
     "verificationRubric": [
       "Each check catches what it should: Every failing fixture is detected and every clean fixture passes",
       "Exit codes gate CI: Exit code is 0 for clean data and 1 when an error-level check fails; warnings alone give 0",
@@ -24185,11 +24185,11 @@
         },
         {
           "name": "Window store (Redis)",
-          "responsibility": "Per-cell counters bucketed by 10 s windows with TTLs, plus driver last-seen keys"
+          "responsibility": "Per-cell counters bucketed by 10 seconds windows with TTLs, plus driver last-seen keys"
         },
         {
           "name": "Surge evaluator",
-          "responsibility": "Every 10 s computes demand/supply per cell with neighbour smoothing and maps it to a capped multiplier"
+          "responsibility": "Every 10 seconds computes demand/supply per cell with neighbour smoothing and maps it to a capped multiplier"
         },
         {
           "name": "Heatmap broadcaster",
@@ -24424,7 +24424,7 @@
       }
     ],
     "suggestedTargets": [
-      "Compact 10,000 small files (about 1 GB of JSON) in under 60 s on a laptop with local MinIO",
+      "Compact 10,000 small files (about 1 GB of JSON) in under 60 seconds on a laptop with local MinIO",
       "Parquet output at least 4x smaller than raw JSON for typical log data",
       "Target output files of 128-512 MB with row groups around 128 MB, tuned for your query engine"
     ],
@@ -24487,7 +24487,7 @@
     "problemItSolves": "S3 has no atomic directory rename, so you need a manifest or pointer file that readers trust, and old files must stay until no reader needs them | Ensuring a crash at any point leaves either the old or the new state visible, never both | Choosing target file and row-group sizes for the query engine you test with | Handling schema differences between small files (missing or extra fields, type changes) | Not compacting files that writers are still appending to",
     "recruiterSignal": "Fault-injection tests proving commit safety | Before/after benchmark tables | Clear explanation of the small-files problem in the README",
     "architecture": "Writers drop small JSON Lines files into a staging prefix per partition. The compactor selects eligible partitions, reads their files into Arrow tables, sorts and writes Parquet to a new versioned path, then atomically publishes a new manifest listing the live files. Readers use the manifest, not a raw listing. Generator writes many small JSON files per hour partition Scanner selects closed partitions with many files Compactor reads, unifies, sorts and writes Parquet to a new path Committer publishes a new manifest version Readers switch to the new file list on their next query Cleaner removes old small files after the retention window",
-    "scaleTargets": "Compact 10,000 small files (about 1 GB of JSON) in under 60 s on a laptop with local MinIO | Parquet output at least 4x smaller than raw JSON for typical log data | Target output files of 128-512 MB with row groups around 128 MB, tuned for your query engine",
+    "scaleTargets": "Compact 10,000 small files (about 1 GB of JSON) in under 60 seconds on a laptop with local MinIO | Parquet output at least 4x smaller than raw JSON for typical log data | Target output files of 128-512 MB with row groups around 128 MB, tuned for your query engine",
     "verificationRubric": [
       "No rows lost or duplicated: Counts and hashes match",
       "Readers see consistent data: Every read returns the same total for unchanged data",
@@ -24609,7 +24609,7 @@
       }
     ],
     "suggestedTargets": [
-      "Drift corrected within 5 s on a kind cluster on a laptop",
+      "Drift corrected within 5 seconds on a kind cluster on a laptop",
       "Controller memory under 100 MB while managing 200 resources",
       "Every reconcile completes without errors in steady state (check the controller_runtime_reconcile_errors_total metric)"
     ],
@@ -24671,7 +24671,7 @@
     "problemItSolves": "Writing Reconcile so it is idempotent and correct whether it runs once or many times for the same state | Avoiding update conflicts and hot loops when updating status and child objects | Scaling a StatefulSet down safely (PVCs are retained by default; decide and document what happens to data) | envtest runs only the API server and etcd, so garbage collection of owned objects does not happen there; cascading deletion must be tested on a real cluster such as kind | Defining meaningful status conditions (Ready, Progressing, Degraded)",
     "recruiterSignal": "Working operator installable with a single make deploy | envtest and kind-based tests in CI | Clear CRD reference in the README with sample manifests",
     "architecture": "A DatabaseCluster CRD describes the desired version, replica count, storage size and config. The controller watches DatabaseCluster objects and the resources it owns, and on each event reconciles StatefulSet, headless Service, client Service and ConfigMap, then writes status back. User applies a DatabaseCluster manifest API server stores it and notifies the controller Reconciler builds desired children and applies them with owner references Kubernetes schedules pods; changes to children trigger another reconcile Reconciler updates status conditions Deleting the resource runs the finalizer, then garbage collection removes children",
-    "scaleTargets": "Drift corrected within 5 s on a kind cluster on a laptop | Controller memory under 100 MB while managing 200 resources | Every reconcile completes without errors in steady state (check the controller_runtime_reconcile_errors_total metric)",
+    "scaleTargets": "Drift corrected within 5 seconds on a kind cluster on a laptop | Controller memory under 100 MB while managing 200 resources | Every reconcile completes without errors in steady state (check the controller_runtime_reconcile_errors_total metric)",
     "verificationRubric": [
       "Reconcile is idempotent: No object generation changes after the first run",
       "Drift is corrected: Service is recreated and replicas return to the spec value within a few seconds",
@@ -24795,8 +24795,8 @@
       }
     ],
     "suggestedTargets": [
-      "Weight change applied by Envoy within 1 s of the API call on a local setup",
-      "Rollback within 15-30 s of fault injection with a 5 s scrape interval and a 10 s analysis window",
+      "Weight change applied by Envoy within 1 seconds of the API call on a local setup",
+      "Rollback within 15-30 seconds of fault injection with a 5 seconds scrape interval and a 10 seconds analysis window",
       "Minimum of a few hundred canary requests per analysis window before a promote decision"
     ],
     "stretchGoals": [
@@ -24857,7 +24857,7 @@
     "problemItSolves": "Implementing xDS correctly: versioned snapshots, consistent cluster and route updates, and handling NACKs from Envoy | Rollback time is dominated by detection (scrape interval plus evaluation window), not by the xDS push itself | Avoiding false rollbacks at 1-5% traffic, where a handful of errors can look like a big error rate | Making rollout state survive a controller restart",
     "recruiterSignal": "Demo GIF of an automatic rollback | k6 scripts and results in the repo | Well-tested analyser and state machine",
     "architecture": "Envoy receives all user traffic and gets its listeners, routes and clusters from the Go control plane over ADS. A rollout controller moves through weight steps, queries Prometheus between steps, and either promotes the canary or snaps weight back to stable. Operator starts a rollout with steps such as 5, 25, 50, 100% Controller builds a new snapshot with updated weights and pushes it Envoy ACKs the config and shifts traffic After the bake time, analyser queries Prometheus for each cluster If healthy with enough samples, go to the next step; if not, push 0% canary immediately At 100% the canary becomes the new stable",
-    "scaleTargets": "Weight change applied by Envoy within 1 s of the API call on a local setup | Rollback within 15-30 s of fault injection with a 5 s scrape interval and a 10 s analysis window | Minimum of a few hundred canary requests per analysis window before a promote decision",
+    "scaleTargets": "Weight change applied by Envoy within 1 seconds of the API call on a local setup | Rollback within 15-30 seconds of fault injection with a 5 seconds scrape interval and a 10 seconds analysis window | Minimum of a few hundred canary requests per analysis window before a promote decision",
     "verificationRubric": [
       "Traffic split matches configuration: Canary share is within about 1 percentage point of 10%",
       "Bad canary is rolled back: Controller rolls back to 0% canary before reaching the next step; logged reason names the failing metric",
@@ -24981,7 +24981,7 @@
       }
     ],
     "suggestedTargets": [
-      "Preview healthy within 60 s of the webhook for a small app with cached base images",
+      "Preview healthy within 60 seconds of the webhook for a small app with cached base images",
       "Up to 10 concurrent previews on a 4-core, 16 GB machine with per-container memory limits",
       "Stale stacks removed within 5 minutes by the reconciler"
     ],
@@ -25043,7 +25043,7 @@
     "problemItSolves": "Verifying webhook signatures and handling duplicate or out-of-order deliveries | Reconciling actual Docker state with desired state so crashes or missed webhooks do not leak containers | Isolating previews from each other and from the host (networks, CPU/memory limits, no Docker socket inside previews) | Builds of untrusted code: PRs from forks should not be built automatically | Keeping total resource usage within one machine's limits with a queue and a maximum number of active previews",
     "recruiterSignal": "End-to-end demo video of a PR getting a preview link | Reconciler and teardown tests | Documented security model",
     "architecture": "A Go provisioner receives PR events, queues jobs, builds images and starts a per-PR Docker network with app and database containers labelled for Traefik. A reconciler periodically compares running stacks with open PRs and removes anything stale. GitHub sends a pull_request webhook Receiver verifies, dedupes and queues it Worker builds images for the head commit Stack manager starts the stack; Traefik picks up the labels and routes the subdomain Notifier comments the URL on the PR On close, or when the reconciler finds a stale stack, all resources with that PR's label are removed",
-    "scaleTargets": "Preview healthy within 60 s of the webhook for a small app with cached base images | Up to 10 concurrent previews on a 4-core, 16 GB machine with per-container memory limits | Stale stacks removed within 5 minutes by the reconciler",
+    "scaleTargets": "Preview healthy within 60 seconds of the webhook for a small app with cached base images | Up to 10 concurrent previews on a 4-core, 16 GB machine with per-container memory limits | Stale stacks removed within 5 minutes by the reconciler",
     "verificationRubric": [
       "Webhook signatures are enforced: Only correctly signed requests are accepted",
       "Teardown leaves nothing behind: No resources with that PR label remain",
@@ -25169,7 +25169,7 @@
     ],
     "suggestedTargets": [
       "20,000+ spans/s through one collector instance on a 4-core laptop",
-      "Collector memory under 256 MB with a 10 s decision wait at that rate (depends heavily on spans per trace)",
+      "Collector memory under 256 MB with a 10 seconds decision wait at that rate (depends heavily on spans per trace)",
       "Redaction adding under 10% CPU overhead compared to a pipeline without it"
     ],
     "stretchGoals": [
@@ -25232,7 +25232,7 @@
     "problemItSolves": "Buffering spans per trace id until the trace is complete, with a decision wait and a cap on traces held in memory | Spans of one trace must reach the same collector instance (e.g. a load-balancing exporter keyed by trace id), otherwise 'keep every error trace' cannot hold | Redaction that is thorough without being slow (precompiled patterns, key allowlists) | Behaviour under burst load: drop or refuse data predictably instead of running out of memory",
     "recruiterSignal": "Custom processors with unit tests | Jaeger screenshots before and after sampling | Load and memory results with methodology",
     "architecture": "Demo services export OTLP spans to the custom collector. The pipeline runs a memory limiter, the attribute scrubber and the tail sampler, then exports kept traces to Jaeger. Collector self-metrics go to Prometheus. Services emit spans via OTLP gRPC Memory limiter checks headroom Scrubber redacts sensitive attributes Tail sampler groups spans into traces and waits for the decision period Kept traces are exported to Jaeger; dropped ones are counted Metrics show throughput, buffer size and decisions",
-    "scaleTargets": "20,000+ spans/s through one collector instance on a 4-core laptop | Collector memory under 256 MB with a 10 s decision wait at that rate (depends heavily on spans per trace) | Redaction adding under 10% CPU overhead compared to a pipeline without it",
+    "scaleTargets": "20,000+ spans/s through one collector instance on a 4-core laptop | Collector memory under 256 MB with a 10 seconds decision wait at that rate (depends heavily on spans per trace) | Redaction adding under 10% CPU overhead compared to a pipeline without it",
     "verificationRubric": [
       "Sensitive values are removed: None of the planted values appear",
       "Error traces are kept: Every trace with an error status is present in Jaeger",
@@ -25353,7 +25353,7 @@
       }
     ],
     "suggestedTargets": [
-      "Rotation visible in the Kubernetes Secret within 60 s with a 30 s refresh interval",
+      "Rotation visible in the Kubernetes Secret within 60 seconds with a 30 seconds refresh interval",
       "Controller memory under 100 MB while managing 1,000 VaultSecrets on kind",
       "No more than a configured number of rollouts per minute during mass rotation"
     ],
@@ -25414,7 +25414,7 @@
     "problemItSolves": "Authenticating to Vault with short-lived service-account tokens and renewing Vault tokens without writing them to disk | A Deployment only rolls when its pod template changes, so the checksum annotation must go on spec.template.metadata.annotations, not on the Deployment's own metadata | Avoiding restart storms when many secrets change at once | Never logging or exposing secret values in events, status or error messages | Kubernetes Secrets are not encrypted at rest by default; document enabling etcd encryption and tight RBAC",
     "recruiterSignal": "Working end-to-end demo on kind with Vault | Documented threat model | Tests showing no value leakage and correct rotation",
     "architecture": "A VaultSecret resource names a Vault path, a target Secret and optionally Deployments to restart. The controller authenticates to Vault with the Kubernetes auth method, reads the secret, writes or updates the target Secret, and patches dependent pod templates with a checksum when the content changes. User applies a VaultSecret Controller authenticates to Vault and reads the path It compares the content hash with status.contentHash If changed, it updates the Secret and patches rollout targets Status is updated without secret values Controller requeues after refreshInterval",
-    "scaleTargets": "Rotation visible in the Kubernetes Secret within 60 s with a 30 s refresh interval | Controller memory under 100 MB while managing 1,000 VaultSecrets on kind | No more than a configured number of rollouts per minute during mass rotation",
+    "scaleTargets": "Rotation visible in the Kubernetes Secret within 60 seconds with a 30 seconds refresh interval | Controller memory under 100 MB while managing 1,000 VaultSecrets on kind | No more than a configured number of rollouts per minute during mass rotation",
     "verificationRubric": [
       "Rotation reaches the app: Secret updates and pods roll within the refresh interval plus rollout time",
       "No secret values leak: Values do not appear anywhere",
@@ -25679,7 +25679,7 @@
         }
       ],
       "dataFlow": [
-        "Probes check primary and secondary every 5 s",
+        "Probes check primary and secondary every 5 seconds",
         "Results stream to the coordinator",
         "If at least 2 of 3 probes see the primary failing for 3 cycles, coordinator switches the record to the secondary",
         "Alert is sent and state persisted",
@@ -25699,7 +25699,7 @@
       },
       {
         "check": "No flapping",
-        "howToVerify": "Make the primary alternate up/down every 10 s for 5 minutes",
+        "howToVerify": "Make the primary alternate up/down every 10 seconds for 5 minutes",
         "passWhen": "At most one failover and no rapid switching back and forth"
       },
       {
@@ -25714,9 +25714,9 @@
       }
     ],
     "suggestedTargets": [
-      "Record updated within 20-30 s of a real outage with 5 s probes and 3 failing cycles",
-      "Client-visible failover within detection time plus the record TTL (e.g. 60 s TTL gives up to about 90 s total)",
-      "200 endpoints checked every 5 s by one probe agent on a laptop"
+      "Record updated within 20-30 seconds of a real outage with 5 seconds probes and 3 failing cycles",
+      "Client-visible failover within detection time plus the record TTL (e.g. 60 seconds TTL gives up to about 90 seconds total)",
+      "200 endpoints checked every 5 seconds by one probe agent on a laptop"
     ],
     "stretchGoals": [
       "Weighted or latency-based routing between more than two endpoints",
@@ -25774,8 +25774,8 @@
     "useCases": "Failing over a small web service between two VMs or regions | Health monitoring for a self-hosted app | Teaching tool for SRE concepts such as quorum and TTL",
     "problemItSolves": "Separating 'the primary is down' from 'one probe's network is broken' using a quorum of probes in different networks | Hysteresis: require several consecutive failures to fail over and a longer healthy period to fail back | DNS TTL and resolver caching mean clients switch only after the TTL; the measured failover time must include it | Making the coordinator itself safe to restart without flipping the record",
     "recruiterSignal": "Failure-injection scripts and timing results | State machine tests including flapping | Clear diagram of probes, coordinator and DNS",
-    "architecture": "Probe agents run in separate containers (simulating different locations) and report results to a coordinator. The coordinator keeps a per-endpoint state machine and, when a quorum confirms failure for N cycles, updates the DNS record through a provider interface. Probes check primary and secondary every 5 s Results stream to the coordinator If at least 2 of 3 probes see the primary failing for 3 cycles, coordinator switches the record to the secondary Alert is sent and state persisted When the primary is healthy on a quorum for a longer window, coordinator switches back",
-    "scaleTargets": "Record updated within 20-30 s of a real outage with 5 s probes and 3 failing cycles | Client-visible failover within detection time plus the record TTL (e.g. 60 s TTL gives up to about 90 s total) | 200 endpoints checked every 5 s by one probe agent on a laptop",
+    "architecture": "Probe agents run in separate containers (simulating different locations) and report results to a coordinator. The coordinator keeps a per-endpoint state machine and, when a quorum confirms failure for N cycles, updates the DNS record through a provider interface. Probes check primary and secondary every 5 seconds Results stream to the coordinator If at least 2 of 3 probes see the primary failing for 3 cycles, coordinator switches the record to the secondary Alert is sent and state persisted When the primary is healthy on a quorum for a longer window, coordinator switches back",
+    "scaleTargets": "Record updated within 20-30 seconds of a real outage with 5 seconds probes and 3 failing cycles | Client-visible failover within detection time plus the record TTL (e.g. 60 seconds TTL gives up to about 90 seconds total) | 200 endpoints checked every 5 seconds by one probe agent on a laptop",
     "verificationRubric": [
       "No failover on a single bad probe: DNS record never changes",
       "Failover on real outage: Record switches to the secondary after the configured cycles; time is logged",
@@ -25900,7 +25900,7 @@
     ],
     "suggestedTargets": [
       "Restore and verify a 5 GB database in under 10 minutes on a laptop SSD (scales with disk speed and WAL volume)",
-      "RPO under 60 s with archive_timeout set to 60 s",
+      "RPO under 60 seconds with archive_timeout set to 60 seconds",
       "Drill fails within 2 minutes when a required WAL segment is missing"
     ],
     "stretchGoals": [
@@ -25960,7 +25960,7 @@
     "problemItSolves": "Point-in-time recovery needs a physical base backup plus continuous WAL archiving; a pg_dump file cannot be combined with WAL replay | Measuring RPO properly: the gap between the last recovered transaction and the simulated failure time, using a heartbeat table written every second | Integrity checks that catch real problems (missing WAL, partial restore) and not just 'the server started' | Keeping drills isolated: separate network, no access to the source database, and cleanup that runs even when a drill fails",
     "recruiterSignal": "Drill reports with real measured timings | Failure-scenario tests | Clear README explaining backup and recovery concepts",
     "architecture": "A source PostgreSQL container runs a workload and archives WAL to MinIO, with periodic base backups. The harness fetches a chosen backup, starts a fresh PostgreSQL container, restores and replays WAL to a target time, runs checks, records timings and writes a report. Workload writes transactions and heartbeats to the source WAL segments and base backups are archived to MinIO At drill time the runner picks a target time and fetches the base backup A fresh container restores and replays WAL to the target Checker validates the data; recorder computes RTO and RPO Report is written and the container and volumes are removed",
-    "scaleTargets": "Restore and verify a 5 GB database in under 10 minutes on a laptop SSD (scales with disk speed and WAL volume) | RPO under 60 s with archive_timeout set to 60 s | Drill fails within 2 minutes when a required WAL segment is missing",
+    "scaleTargets": "Restore and verify a 5 GB database in under 10 minutes on a laptop SSD (scales with disk speed and WAL volume) | RPO under 60 seconds with archive_timeout set to 60 seconds | Drill fails within 2 minutes when a required WAL segment is missing",
     "verificationRubric": [
       "Good backups restore with correct data: All row counts, checksums and invariants match the source at the target time",
       "Broken backups fail the drill: Drill fails and names the missing segment",
@@ -26091,7 +26091,7 @@
     "suggestedTargets": [
       "Token exchange p95 under 20 ms on a laptop (RSA-2048 signing takes about 1 ms per token)",
       "Token verification above 5,000/s on one core, since RSA verification is much cheaper than signing",
-      "Authorization codes valid for at most 60 s and access tokens for 5-15 minutes"
+      "Authorization codes valid for at most 60 seconds and access tokens for 5-15 minutes"
     ],
     "stretchGoals": [
       "Add TOTP-based two-factor login",
@@ -26151,7 +26151,7 @@
     "problemItSolves": "Exact redirect URI matching and state/nonce handling: many real vulnerabilities come from loose matching | Making authorization codes single-use and short-lived even under concurrent redemption attempts | Refresh token rotation with reuse detection that revokes the whole token family | Signing key rotation: publishing old and new keys in JWKS with kid headers so verifiers do not break | Following the specs closely enough that a standard client library works against your server",
     "recruiterSignal": "Negative security test suite with clear names | Working SPA login demo | Clean separation between protocol handling and storage",
     "architecture": "A Go server exposes /authorize, /token, /userinfo, /.well-known/openid-configuration and /jwks.json. Users log in through a server-rendered page; codes, refresh tokens and sessions are stored hashed in PostgreSQL. A demo SPA uses a standard OIDC client library. SPA creates a code_verifier and sends its S256 challenge to /authorize User logs in; server stores a hashed one-time code bound to the challenge, client and redirect URI Browser returns to the SPA with code and state SPA posts code and verifier to /token Server checks everything, marks the code used, signs ID and access tokens, issues a refresh token Later refreshes rotate the refresh token; reuse of an old one revokes the family",
-    "scaleTargets": "Token exchange p95 under 20 ms on a laptop (RSA-2048 signing takes about 1 ms per token) | Token verification above 5,000/s on one core, since RSA verification is much cheaper than signing | Authorization codes valid for at most 60 s and access tokens for 5-15 minutes",
+    "scaleTargets": "Token exchange p95 under 20 ms on a laptop (RSA-2048 signing takes about 1 ms per token) | Token verification above 5,000/s on one core, since RSA verification is much cheaper than signing | Authorization codes valid for at most 60 seconds and access tokens for 5-15 minutes",
     "verificationRubric": [
       "PKCE is enforced: All are rejected with invalid_grant or invalid_request",
       "Redirect URIs are matched exactly: All variants are rejected before any redirect happens",
@@ -26454,7 +26454,7 @@
     "suggestedTargets": [
       "Scan 20,000+ lines of Python per second for intraprocedural rules on a laptop",
       "Precision of 80% or better on your labelled corpus, with recall reported alongside",
-      "Interprocedural analysis of a 50,000-line project in under 60 s"
+      "Interprocedural analysis of a 50,000-line project in under 60 seconds"
     ],
     "stretchGoals": [
       "Path-sensitive handling of simple if checks used as sanitizers",
@@ -26513,7 +26513,7 @@
     "problemItSolves": "Propagating taint through f-strings, concatenation, % formatting, containers and attribute access | Following taint across function calls and returns without exploding analysis time | Modelling sanitizers correctly: parameterized queries are safe, manual escaping often is not | Measuring false positives and false negatives honestly with a labelled test corpus | Producing SARIF that GitHub accepts, with correct locations and rule metadata",
     "recruiterSignal": "Labelled evaluation corpus with precision/recall numbers | SARIF integration screenshot from GitHub | Readable rule definitions",
     "architecture": "The scanner walks a directory, parses each file with ast, builds a simple symbol table and call graph, and runs a taint analysis per function with summaries for called functions. Findings are deduplicated and written as terminal output, JSON or SARIF. CLI receives a target directory Files are parsed into ASTs and indexed Functions are analysed; tainted values are tracked When a tainted value reaches a sink, a finding with the flow path is created Findings are filtered by severity and suppression comments Reports are written and the exit code reflects findings",
-    "scaleTargets": "Scan 20,000+ lines of Python per second for intraprocedural rules on a laptop | Precision of 80% or better on your labelled corpus, with recall reported alongside | Interprocedural analysis of a 50,000-line project in under 60 s",
+    "scaleTargets": "Scan 20,000+ lines of Python per second for intraprocedural rules on a laptop | Precision of 80% or better on your labelled corpus, with recall reported alongside | Interprocedural analysis of a 50,000-line project in under 60 seconds",
     "verificationRubric": [
       "Comments and strings do not trigger findings: Zero findings",
       "Detection quality on a labelled corpus: Precision and recall are printed per rule; missed cases are listed in the README as known limitations",
@@ -26639,7 +26639,7 @@
     ],
     "suggestedTargets": [
       "Process 500,000+ packets/s from a PCAP file on a 4-core laptop (live capture rates depend on the NIC and kernel)",
-      "Alert within 1 s of the threshold being crossed in live mode",
+      "Alert within 1 seconds of the threshold being crossed in live mode",
       "Under 100 MB RAM while tracking 100,000 active sources"
     ],
     "stretchGoals": [
@@ -26698,7 +26698,7 @@
     "problemItSolves": "Decoding at high packet rates without allocating per packet (reuse decoders, DecodingLayerParser) | Keeping per-source state for many IPs with fixed memory: expiry, LRU eviction or count-min sketches | Telling scans apart from normal behaviour such as browsers opening many connections or NAT gateways | Sharding work across goroutines by flow hash so each connection's packets stay in order | Capturing needs root or CAP_NET_RAW, which affects how you run and test it",
     "recruiterSignal": "Lab setup that anyone can reproduce with Docker | Detection table with true and false positive results | Benchmarks with allocation profiles",
     "architecture": "A capture stage reads packets from an interface or PCAP file and hashes each packet by flow to one of several worker goroutines. Workers decode layers, update TCP state and per-source sliding windows, and send alerts to a JSON output stage. Packets are captured or read from a PCAP Dispatcher routes each packet to a worker by flow hash Worker decodes layers and updates flow state Per-source window counters are updated When a threshold is crossed, an alert is emitted once per window State older than the timeout is evicted",
-    "scaleTargets": "Process 500,000+ packets/s from a PCAP file on a 4-core laptop (live capture rates depend on the NIC and kernel) | Alert within 1 s of the threshold being crossed in live mode | Under 100 MB RAM while tracking 100,000 active sources",
+    "scaleTargets": "Process 500,000+ packets/s from a PCAP file on a 4-core laptop (live capture rates depend on the NIC and kernel) | Alert within 1 seconds of the threshold being crossed in live mode | Under 100 MB RAM while tracking 100,000 active sources",
     "verificationRubric": [
       "Each scan type is detected: Each run produces an alert with the correct scan type and source",
       "Benign traffic stays quiet: Zero alerts, or each false alert explained and thresholds adjusted",
@@ -26822,7 +26822,7 @@
       }
     ],
     "suggestedTargets": [
-      "Build a 100,000-leaf tree in under 1 s on a laptop with @noble/hashes",
+      "Build a 100,000-leaf tree in under 1 seconds on a laptop with @noble/hashes",
       "Verify a proof in well under 1 ms in Node.js",
       "Proof API p95 under 20 ms for cached trees"
     ],
@@ -26884,7 +26884,7 @@
     "problemItSolves": "Leaf encoding must be unambiguous (ABI-encode address and uint256) and leaves must be domain-separated from internal nodes, e.g. by hashing leaves twice as OpenZeppelin does, to prevent second-preimage attacks | Keccak-256 used by Ethereum is not the same as NIST SHA3-256 (different padding); mixing them gives wrong roots | Sorted-pair hashing versus positional hashing: both work, but the builder and verifier must agree | Handling odd numbers of leaves consistently | Matching the on-chain verifier byte for byte",
     "recruiterSignal": "Cross-check tests against OpenZeppelin's implementation | Attack tests with explanations | Clean, typed library API with documentation",
     "architecture": "A builder reads a CSV/JSON allowlist, validates and normalizes entries, hashes leaves, builds the tree layer by layer and writes the root plus a proof file. A verifier library and API check proofs, and a claim registry with a bitmap prevents double claims. Operator provides the allowlist file Entries are validated and leaves hashed Tree is built and the root published User requests a proof for their address Verifier checks the proof against the root Claim registry marks the index as claimed and rejects repeats",
-    "scaleTargets": "Build a 100,000-leaf tree in under 1 s on a laptop with @noble/hashes | Verify a proof in well under 1 ms in Node.js | Proof API p95 under 20 ms for cached trees",
+    "scaleTargets": "Build a 100,000-leaf tree in under 1 seconds on a laptop with @noble/hashes | Verify a proof in well under 1 ms in Node.js | Proof API p95 under 20 ms for cached trees",
     "verificationRubric": [
       "Roots match a reference implementation: Roots are identical in every case",
       "Every valid proof verifies: 100% of leaves verify",
@@ -27374,7 +27374,7 @@
     "suggestedTargets": [
       "Local save under 16 ms (within one frame) on a mid-range Android phone",
       "Reconnect sync payload under 5 KB for a typical few-minute offline session",
-      "App opens 500 notes list in under 1 s on the same device"
+      "App opens 500 notes list in under 1 seconds on the same device"
     ],
     "stretchGoals": [
       "End-to-end encryption of updates so the relay cannot read note contents",
@@ -27434,7 +27434,7 @@
     "problemItSolves": "Persisting incremental updates efficiently and compacting them periodically so storage and load time do not grow without bound | Sync handshake: exchange state vectors so each side sends only the missing updates | Mapping rich text or list edits to CRDT types while keeping the UI responsive | Convergence is not the same as preserving intent: concurrent edits to the same sentence merge deterministically but may read oddly, which the UI should make visible | Handling deletes and tombstones without unbounded memory growth",
     "recruiterSignal": "Demo video of two devices editing offline and merging | Randomized convergence tests in CI | Clear architecture diagram",
     "architecture": "Each note is a Yjs document stored in SQLite as an initial snapshot plus appended updates. The UI edits the document directly; a sync manager connects to a relay server when online, exchanges state vectors and streams updates in both directions. The relay stores updates but never resolves conflicts itself. User types; the edit is applied to the local Yjs document The update is written to SQLite immediately When online, the sync manager sends its state vector and pending updates Relay replies with updates the device has not seen and forwards new ones to other devices Remote updates are applied and persisted; the UI re-renders affected notes Periodic compaction merges updates into a snapshot",
-    "scaleTargets": "Local save under 16 ms (within one frame) on a mid-range Android phone | Reconnect sync payload under 5 KB for a typical few-minute offline session | App opens 500 notes list in under 1 s on the same device",
+    "scaleTargets": "Local save under 16 ms (within one frame) on a mid-range Android phone | Reconnect sync payload under 5 KB for a typical few-minute offline session | App opens 500 notes list in under 1 seconds on the same device",
     "verificationRubric": [
       "Replicas converge: Final encoded states are identical on all replicas in every run",
       "Offline edits survive: No edits are lost and they sync after reconnecting",
@@ -27556,7 +27556,7 @@
     "suggestedTargets": [
       "Under 5% janky frames during a continuous scroll on a mid-range Android phone (release build)",
       "Memory plateau under 250 MB after scrolling 10,000 items on that phone",
-      "First screen of images visible within 1.5 s of a cold start on Wi-Fi"
+      "First screen of images visible within 1.5 seconds of a cold start on Wi-Fi"
     ],
     "stretchGoals": [
       "Adaptive image quality based on network type and data saver mode",
@@ -27615,7 +27615,7 @@
     "problemItSolves": "Measuring correctly: release builds on a real device, not debug builds on an emulator | Image memory: a decoded bitmap costs width x height x 4 bytes, so loading 1080p images into 300 px cells wastes memory; request sized variants or downsample | Keeping item components cheap so recycling is fast (stable keys, memoization, no heavy work in render) | Video previews: only the visible item should play, and decoders must be released when items leave the screen | Prefetching enough to avoid blank cells without spiking memory or data usage",
     "recruiterSignal": "Before/after table for each optimization with device details | Screen recording and profiler screenshots | Repeatable scroll benchmark script",
     "architecture": "A mock API serves paginated feed items with image URLs in several sizes. The app renders them in FlashList with fixed-ratio cells, loads images through expo-image at the cell's pixel size, prefetches the next page and nearby images, and plays only the most visible video. App requests the first page FlashList renders visible cells and recycles off-screen ones Each cell picks the image variant closest to its pixel size Viewability callbacks start or pause video previews Near the end of the list, the next page is fetched Images leaving the cache window are released from memory cache",
-    "scaleTargets": "Under 5% janky frames during a continuous scroll on a mid-range Android phone (release build) | Memory plateau under 250 MB after scrolling 10,000 items on that phone | First screen of images visible within 1.5 s of a cold start on Wi-Fi",
+    "scaleTargets": "Under 5% janky frames during a continuous scroll on a mid-range Android phone (release build) | Memory plateau under 250 MB after scrolling 10,000 items on that phone | First screen of images visible within 1.5 seconds of a cold start on Wi-Fi",
     "verificationRubric": [
       "Frame smoothness: Janky frame percentage is reported for each version and meets your target on the test device",
       "Memory stays bounded: Memory plateaus instead of growing steadily, with no out-of-memory crash",
@@ -28110,8 +28110,8 @@
       }
     ],
     "suggestedTargets": [
-      "Outbox of 2,000 messages flushed within 10 s on a local network",
-      "Reconnect and catch-up within 2 s after network returns on Wi-Fi",
+      "Outbox of 2,000 messages flushed within 10 seconds on a local network",
+      "Reconnect and catch-up within 2 seconds after network returns on Wi-Fi",
       "Zero lost or duplicated messages across 100 randomized flaky-network runs"
     ],
     "stretchGoals": [
@@ -28173,7 +28173,7 @@
     "problemItSolves": "Exactly-once effect over an at-least-once channel: the server dedupes by client message id and the client handles duplicate acks | Ordering: client clocks are unreliable, so the server assigns a sequence number per conversation and the client reorders local pending messages after sync | Reconnection: detecting dead connections with heartbeats, backing off, and resuming from the last seen sequence | Keeping the UI smooth while many queued messages flush at once",
     "recruiterSignal": "Flaky-network test harness with results | Demo video of offline sending and delivery ticks | State machine diagrams in the README",
     "architecture": "The app writes each new message to SQLite with status pending and a UUID, shows it immediately and lets a sync worker send queued messages over WebSocket. The server persists messages with a per-conversation sequence, acknowledges them, fans them out and relays delivered and read receipts. User taps send; message saved as pending and rendered Sync worker sends it when connected Server dedupes, assigns sequence, stores and acks; client marks it sent Server forwards to the recipient; recipient acks delivery, then read Receipts flow back and update ticks After reconnect, client requests messages after its last sequence",
-    "scaleTargets": "Outbox of 2,000 messages flushed within 10 s on a local network | Reconnect and catch-up within 2 s after network returns on Wi-Fi | Zero lost or duplicated messages across 100 randomized flaky-network runs",
+    "scaleTargets": "Outbox of 2,000 messages flushed within 10 seconds on a local network | Reconnect and catch-up within 2 seconds after network returns on Wi-Fi | Zero lost or duplicated messages across 100 randomized flaky-network runs",
     "verificationRubric": [
       "Instant send: Message renders within one frame (about 16 ms) on a mid-range phone",
       "No loss across app kills: All 50 are delivered exactly once",
@@ -29037,7 +29037,7 @@
     ],
     "suggestedTargets": [
       "Sequential reads above 100 MB/s from local MinIO with warm caches on a laptop SSD",
-      "Listing a directory of 10,000 files in under 1 s with cached metadata",
+      "Listing a directory of 10,000 files in under 1 seconds with cached metadata",
       "Every stored chunk encrypted with a unique nonce (checked by a test that scans stored nonces)"
     ],
     "stretchGoals": [
@@ -29098,7 +29098,7 @@
     "problemItSolves": "Nonce management: every chunk encryption needs a unique nonce for the key; reuse breaks GCM's security | Binding each chunk to its file and position (file id and chunk index as associated data) so chunks cannot be swapped or reordered | Random writes inside a chunk require read-modify-write and re-encryption | Metadata (directory tree, sizes, chunk lists) consistency when the process crashes mid-write | Performance: object storage latency is high, so caching and parallel chunk fetches matter",
     "recruiterSignal": "Mounted-folder demo with standard tools | Tamper-detection and crash tests | Benchmark numbers with methodology",
     "architecture": "The FUSE layer translates kernel requests into operations on an in-memory inode table backed by an encrypted metadata object. File contents are split into fixed-size chunks (e.g. 1 MB), each encrypted with AES-256-GCM using a random nonce and the file id plus chunk index as associated data, and stored as separate objects. User runs cat or cp in the mounted folder Kernel forwards the operation to the FUSE daemon Metadata store resolves the path and chunk list Chunk manager serves reads from cache or fetches, verifies and decrypts chunks Writes go into dirty cached chunks; on flush they are encrypted and uploaded, then metadata is updated Unmount flushes everything and saves metadata",
-    "scaleTargets": "Sequential reads above 100 MB/s from local MinIO with warm caches on a laptop SSD | Listing a directory of 10,000 files in under 1 s with cached metadata | Every stored chunk encrypted with a unique nonce (checked by a test that scans stored nonces)",
+    "scaleTargets": "Sequential reads above 100 MB/s from local MinIO with warm caches on a laptop SSD | Listing a directory of 10,000 files in under 1 seconds with cached metadata | Every stored chunk encrypted with a unique nonce (checked by a test that scans stored nonces)",
     "verificationRubric": [
       "Standard tools work: diff reports no differences and all operations succeed",
       "No plaintext at rest: Nothing found",
@@ -29217,7 +29217,7 @@
       },
       {
         "check": "Idle CPU is low",
-        "howToVerify": "Leave the pool idle for 30 s and measure CPU use",
+        "howToVerify": "Leave the pool idle for 30 seconds and measure CPU use",
         "passWhen": "CPU use is close to zero"
       }
     ],
@@ -29789,7 +29789,7 @@
     ],
     "suggestedTargets": [
       "RLS adds under 10% to common query times with tenant_id indexes on a dataset of 100 tenants and 1 million tasks",
-      "Largest Contentful Paint under 2.5 s on Lighthouse's mobile profile for the main dashboard",
+      "Largest Contentful Paint under 2.5 seconds on Lighthouse's mobile profile for the main dashboard",
       "Zero cross-tenant leaks across the full isolation suite on every CI run"
     ],
     "stretchGoals": [
@@ -29854,7 +29854,7 @@
     "problemItSolves": "With pooled connections, a session-level SET app.tenant_id can leak to the next request; set it per transaction (set_config('app.tenant_id', ..., true) or SET LOCAL) and run each request's queries inside that transaction | Table owners and superusers bypass RLS: the app must connect as a separate non-owner role without BYPASSRLS, and tables should use FORCE ROW LEVEL SECURITY | Writing policies for INSERT/UPDATE (WITH CHECK) as well as SELECT | Making sure ORM features (raw queries, nested writes) all run in the tenant-scoped transaction | Indexing tenant_id so policies do not slow queries",
     "recruiterSignal": "Isolation attack test suite running in CI | Clear security model section in the README | Polished, deployed demo with two sample tenants",
     "architecture": "Users sign in with Auth.js; the session holds user id, active tenant and role. Server actions and route handlers run database work through a helper that opens a transaction, sets the tenant and user in transaction-local settings and then executes queries. RLS policies on every tenant table compare tenant_id with current_setting('app.tenant_id'). User signs in and selects a workspace Request handler calls withTenant(session) Transaction sets app.tenant_id and app.user_id locally Queries run; PostgreSQL applies RLS policies to every row Changes are written to the audit log Transaction commits and settings disappear with it",
-    "scaleTargets": "RLS adds under 10% to common query times with tenant_id indexes on a dataset of 100 tenants and 1 million tasks | Largest Contentful Paint under 2.5 s on Lighthouse's mobile profile for the main dashboard | Zero cross-tenant leaks across the full isolation suite on every CI run",
+    "scaleTargets": "RLS adds under 10% to common query times with tenant_id indexes on a dataset of 100 tenants and 1 million tasks | Largest Contentful Paint under 2.5 seconds on Lighthouse's mobile profile for the main dashboard | Zero cross-tenant leaks across the full isolation suite on every CI run",
     "verificationRubric": [
       "Cross-tenant access is blocked: All 50+ attack cases fail to read or modify the other tenant's data",
       "No context leaks through the pool: Every response contains only the requesting tenant's data",
@@ -29983,8 +29983,8 @@
     ],
     "suggestedTargets": [
       "500+ orders/s end to end on a laptop with 3 Kafka partitions (measure your own ceiling)",
-      "p95 time from order to final state under 2 s at that load",
-      "Compensation started within 1 s of a payment failure reply"
+      "p95 time from order to final state under 2 seconds at that load",
+      "Compensation started within 1 seconds of a payment failure reply"
     ],
     "stretchGoals": [
       "Add a Shipping service and a choreography-based variant for comparison",
@@ -30044,7 +30044,7 @@
     "problemItSolves": "Outbox relay: either Debezium CDC or a poller with careful ordering; both give at-least-once delivery, so duplicates must be expected | Idempotent consumers: record processed event ids in the same transaction as the business change | Ordering: use the order id as the Kafka key so all events for an order land in one partition | Compensations must themselves be idempotent and handle 'nothing to undo' cases | Timeouts: deciding what to do when a service never replies",
     "recruiterSignal": "Chaos test suite with Testcontainers | Saga state diagram in the README | Tracing screenshots of a full order flow",
     "architecture": "The Order service creates an order and an OrderCreated outbox row in one transaction. Debezium (or a poller) publishes outbox rows to Kafka. A saga orchestrator in the Order service sends commands to Inventory and Payment and reacts to their replies, moving the order through states and issuing compensations on failure. Client places an order; Order service commits order + outbox event Relay publishes ReserveStock to Kafka Inventory reserves stock and replies (via its own outbox) Orchestrator sends ChargePayment On payment failure, orchestrator sends ReleaseStock and marks the order cancelled On success, the order is confirmed and a final event is published",
-    "scaleTargets": "500+ orders/s end to end on a laptop with 3 Kafka partitions (measure your own ceiling) | p95 time from order to final state under 2 s at that load | Compensation started within 1 s of a payment failure reply",
+    "scaleTargets": "500+ orders/s end to end on a laptop with 3 Kafka partitions (measure your own ceiling) | p95 time from order to final state under 2 seconds at that load | Compensation started within 1 seconds of a payment failure reply",
     "verificationRubric": [
       "Every committed event is published: Every outbox row appears in Kafka at least once",
       "Duplicates have no effect: Stock levels and reservation records are unchanged",
@@ -30174,7 +30174,7 @@
     "suggestedTargets": [
       "Webhook handler p95 under 100 ms on a local setup (gateways time out after several seconds, so keep it fast)",
       "Zero incorrect final order states across the randomized replay test",
-      "Status visible on the customer's page within 2 s of the webhook arriving"
+      "Status visible on the customer's page within 2 seconds of the webhook arriving"
     ],
     "stretchGoals": [
       "Refunds and partial refunds with their own webhook handling",
@@ -30237,7 +30237,7 @@
     "problemItSolves": "Signatures are computed over the exact raw request body; read it with request.text() before parsing JSON, and compare with crypto.timingSafeEqual | Dedupe by event id with a database unique constraint (Redis can be a fast path but is not the source of truth) | State machine rules so a late 'payment.failed' cannot overwrite an already captured payment | Respond to the gateway quickly (2xx) and do heavier work after recording the event | Reconciling orders stuck in pending by querying the gateway's API",
     "recruiterSignal": "Randomized webhook replay test | Working test-mode checkout demo | Clear order state diagram",
     "architecture": "The checkout creates an order in the database and a matching gateway order, then opens the gateway's checkout. The webhook route verifies the signature, stores the event once and applies a valid state transition to the order. The customer's page listens for updates over SSE. Customer pays in the gateway's test checkout Gateway sends a webhook to /api/webhooks/payments Handler verifies the signature on the raw body and records the event id Processor applies the transition if valid and bumps the order version SSE pushes the new status to the customer's page Reconciler fixes any orders whose webhooks never arrived",
-    "scaleTargets": "Webhook handler p95 under 100 ms on a local setup (gateways time out after several seconds, so keep it fast) | Zero incorrect final order states across the randomized replay test | Status visible on the customer's page within 2 s of the webhook arriving",
+    "scaleTargets": "Webhook handler p95 under 100 ms on a local setup (gateways time out after several seconds, so keep it fast) | Zero incorrect final order states across the randomized replay test | Status visible on the customer's page within 2 seconds of the webhook arriving",
     "verificationRubric": [
       "Forged webhooks are rejected: All are rejected and none change any order",
       "Duplicates are harmless: Each order ends in the correct state and each event id is processed once",
