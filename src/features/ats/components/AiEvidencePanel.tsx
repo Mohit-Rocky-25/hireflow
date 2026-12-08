@@ -198,7 +198,11 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ resumeText, jd
           )}
 
           <p className={s.muted}>
-            Model: {outcome.model}. {outcome.droppedClaims} unverifiable {outcome.droppedClaims === 1 ? 'claim was' : 'claims were'} removed.
+            Model: {outcome.model}. {outcome.droppedClaims} unverifiable {outcome.droppedClaims === 1 ? 'claim was' : 'claims were'} removed
+            {outcome.downgradedClaims > 0
+              ? `, and ${outcome.downgradedClaims} skills-list-only ${outcome.downgradedClaims === 1 ? 'match was' : 'matches were'} moved to "Listed only"`
+              : ''}
+            .
             AI verdicts are a second opinion; your score above comes from HireFlow&apos;s rule-based engine.
           </p>
         </div>

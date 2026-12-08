@@ -8,7 +8,7 @@
 // ============================================================
 
 export const AI_EXTRACTION_SCHEMA_VERSION = 'resume-jd-extraction.v1';
-export const AI_EXTRACTION_PROMPT_VERSION = 'resume-jd-extraction-prompt.v1';
+export const AI_EXTRACTION_PROMPT_VERSION = 'resume-jd-extraction-prompt.v2';
 
 export type SkillKind = 'hard' | 'soft';
 export type RequirementPriority = 'must' | 'nice' | 'context';
@@ -43,6 +43,8 @@ export interface AiExtraction {
 export interface VerifiedExtraction {
   extraction: AiExtraction;
   droppedClaims: number;
+  /** "Shown in your work" verdicts whose only quote was a skills-list entry, moved to "Listed only". */
+  downgradedClaims: number;
 }
 
 const MAX_ITEMS = 60;
@@ -111,14 +113,17 @@ export function buildExtractionPrompt(redactedResume: string, redactedJd: string
     '1. jdRequirements: list each distinct requirement in JOB_DESCRIPTION, technical (hard) or behavioural (soft).',
     '   priority = "must" for required items, "nice" for preferred or good-to-have items, and "context" for',
     '   tools the JD mentions only as company background or explicitly says are out of scope for this role.',
+    '   Split compound lines into one item per skill or behaviour: "designing REST APIs and securing endpoints',
+    '   using JWT or OAuth 2.0" is two items ("REST API design", "JWT or OAuth 2.0"). Years of experience are not a skill.',
     '   jdQuote = an exact, contiguous phrase copied from JOB_DESCRIPTION.',
     '2. matches: for every jdRequirement, judge CANDIDATE_RESUME.',
     '   "demonstrated" = a work, project or lab bullet shows the candidate doing it (equivalent wording counts,',
     '   e.g. "enriched IP and hash indicators" demonstrates threat intelligence use);',
-    '   "mentioned" = only listed in a skills line or summary; "missing" = no support.',
+    '   "mentioned" = only listed in a skills, tools or technologies line (never "demonstrated"); "missing" = no support.',
     '   resumeQuote = an exact, contiguous phrase copied from CANDIDATE_RESUME supporting the verdict, or null when missing.',
     '   note = one short plain sentence, or null.',
-    '3. resumeSkills: hard and soft skills the resume shows, each with an exact resumeQuote.',
+    '3. resumeSkills: hard and soft skills the resume shows, each with an exact resumeQuote. Include soft skills',
+    '   shown by actions (communication, documentation, ownership, collaboration, mentoring, incident handling).',
     'Rules: copy quotes character for character (no paraphrase, no ellipsis); never invent experience;',
     'judge only from the text; keep each list under 40 items.',
     '',
@@ -153,6 +158,35 @@ function pick<T extends string>(value: unknown, allowed: readonly T[], fallback:
   return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
 }
 
+const SKILLS_HEADING = /\b(?:skills?|stack|toolkit|tools|technolog(?:y|ies)|capabilities|competenc(?:y|ies)|expertise)\b/i;
+const HEADING_LINE = /^[A-Z][A-Z0-9 &/,()+-]{2,48}:?$/;
+
+/**
+ * True when the quote sits in a skills/technologies list rather than in a work, project or summary line:
+ * either the line is a "Label: a, b, c" list, or the nearest ALL-CAPS heading above it is a skills heading.
+ * A list entry is a claim, not evidence, so it can never be "demonstrated".
+ */
+export function quoteIsInSkillsList(quote: string | null | undefined, source: string): boolean {
+  const q = normaliseForMatch(quote || '');
+  if (q.length < 3) return false;
+  const lines = (source || '').split(/\r?\n/);
+  const probe = q.slice(0, 40);
+  for (let i = 0; i < lines.length; i++) {
+    if (!normaliseForMatch(lines[i]).includes(probe)) continue;
+    const line = lines[i].trim();
+    const listItems = line.split(/[,;|]/).length;
+    if (/^[A-Za-z][A-Za-z &/()+-]{1,40}:\s/.test(line) && listItems >= 3) return true;
+    for (let j = i - 1; j >= 0; j--) {
+      const above = lines[j].trim();
+      if (!above) continue;
+      if (/^[-*•▪●]/.test(above)) continue;
+      if (HEADING_LINE.test(above)) return SKILLS_HEADING.test(above);
+    }
+    return false;
+  }
+  return false;
+}
+
 /** Strips a Markdown code fence if the model added one, then parses. Returns null on any failure. */
 export function parseModelJson(raw: string): unknown {
   const trimmed = (raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -172,6 +206,7 @@ export function verifyExtraction(raw: unknown, redactedResume: string, redactedJ
   const obj = raw as Record<string, unknown>;
   const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v.slice(0, MAX_ITEMS) : []);
   let dropped = 0;
+  let downgraded = 0;
 
   const jdRequirements: AiJdRequirement[] = [];
   for (const item of arr(obj.jdRequirements)) {
@@ -207,7 +242,13 @@ export function verifyExtraction(raw: unknown, redactedResume: string, redactedJ
       resumeQuote = null;
     }
     if (status === 'missing') resumeQuote = null;
-    matches.push({ requirement, status, resumeQuote, note: str(m.note, 240) || null });
+    let note = str(m.note, 240) || null;
+    if (status === 'demonstrated' && quoteIsInSkillsList(resumeQuote, redactedResume)) {
+      status = 'mentioned';
+      downgraded += 1;
+      note = 'Only appears in the skills list; no work or project bullet shows it.';
+    }
+    matches.push({ requirement, status, resumeQuote, note });
   }
 
   const resumeSkills: AiResumeSkill[] = [];
@@ -222,5 +263,5 @@ export function verifyExtraction(raw: unknown, redactedResume: string, redactedJ
     resumeSkills.push({ skill, kind: pick(s.kind, ['hard', 'soft'] as const, 'hard'), resumeQuote });
   }
 
-  return { extraction: { jdRequirements, matches, resumeSkills }, droppedClaims: dropped };
+  return { extraction: { jdRequirements, matches, resumeSkills }, droppedClaims: dropped, downgradedClaims: downgraded };
 }
