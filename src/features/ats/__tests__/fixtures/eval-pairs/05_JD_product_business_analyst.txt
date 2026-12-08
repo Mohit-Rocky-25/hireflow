@@ -1,0 +1,39 @@
+  Associate Product Analyst
+  OrbitDesk SaaS | Mumbai / Hybrid, India
+
+   LEVEL                                                                                      REFERENCE
+   1-3 years | Full-time                                                                      HF-EVAL-05
+
+
+  ABOUT THE COMPANY AND TEAM
+  OrbitDesk builds workflow software for distributed service teams. The product team uses customer evidence and product data to
+  improve activation, task completion and retention across web-based workflows.
+
+  WHAT YOU WILL DO
+  - Partner with product managers to investigate user friction and turn discovery into clear problem statements and requirements.
+  - Write user stories, acceptance criteria and functional specifications; maintain traceability in Jira and Confluence.
+  - Use SQL to analyse product events and operational tables; build funnels, cohorts and recurring product health views.
+  - Instrument and interpret product analytics using Amplitude or Mixpanel, including event definitions and experiment readouts.
+  - Map current and proposed workflows using BPMN or equivalent process notation; identify business rules and edge cases.
+  - Coordinate UAT, validate REST API behavior with engineering and support release readiness.
+
+  WHAT WE ARE LOOKING FOR
+  - 1-3 years in product analysis, business analysis or product operations for a software product.
+  - Ability to write precise user stories, acceptance criteria and functional requirements.
+  - Working SQL skills for joins, aggregations and analysis of event-level data.
+  - Hands-on exposure to Amplitude or Mixpanel and product funnel / cohort analysis.
+  - Understanding of REST APIs, JSON payloads and basic client-server interactions.
+  - Experience coordinating UAT and communicating clearly with product, design, engineering and business stakeholders.
+
+  NICE TO HAVE
+  - BPMN process mapping, experimentation, feature flags or analytics event taxonomy.
+  - Experience with B2B SaaS onboarding, workflow products or customer-support platforms.
+
+  INTERVIEW CONTEXT
+  The case interview asks candidates to define a product problem, propose measurable success criteria and draft acceptance
+  criteria for one workflow change.
+
+
+
+
+SYNTHETIC SAMPLE | JOB DESCRIPTION 05                                                                                               1

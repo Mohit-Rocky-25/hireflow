@@ -1,0 +1,48 @@
+ Nisha Kulkarni
+ FRONTEND DEVELOPER | REACT | TYPESCRIPT | WEB PERFORMANCE
+ Bengaluru, Karnataka | nisha.kulkarni@example.com | XXXXX 10002 (masked)
+
+ SUMMARY
+ Frontend developer with 2+ years of experience delivering responsive customer portals and internal workflow tools. Strong in React
+ component design, browser debugging and translating product designs into accessible interfaces. Has worked with modern state
+ libraries and test runners; prefers small, observable components over large page-level code.
+
+ PROFILE SNAPSHOT
+ 2 years 5 months of commercial UI development across a B2B SaaS product and a small digital studio.
+ Focus areas: reusable components, responsive behavior, API integration, accessibility fixes and performance profiling.
+
+ TECHNICAL TOOLKIT
+ JavaScript (ES2022), TypeScript, React 18, Next.js (Pages Router), HTML5, CSS3, Sass, CSS Modules
+ State and data: Zustand, React Query, Context API, Axios, REST/JSON; basic GraphQL query reading
+ Testing and quality: Vitest, React Testing Library, Cypress, ESLint, Lighthouse, axe DevTools
+ Workflow: Figma, Storybook, Git, Vite, npm, Agile / Scrum
+
+ EXPERIENCE
+ Frontend Developer | BrightLayer Systems, Bengaluru | Jul 2024 - Nov 2026
+ - Delivered account, billing and reporting screens in a React and TypeScript application used by approximately 1,800 monthly business
+    users.
+ - Replaced duplicated form logic with a shared field and validation layer; reduced related UI defects logged by QA by 21% across two
+    releases.
+ - Used route-level code splitting, image sizing and memoization to improve the Lighthouse performance score on the account overview
+    from 58 to 84 in the team test environment.
+ - Integrated REST endpoints with React Query, including loading, empty and retry states; worked with backend engineers to resolve
+    inconsistent pagination behavior.
+ - Fixed keyboard navigation and screen-reader labeling issues in 14 components after an internal accessibility review; added
+    component tests with Vitest and React Testing Library.
+ UI Developer Intern | PixelHarbor Studio, Bengaluru | Jan 2024 - Jun 2024
+ - Built responsive landing pages and a reusable navigation component from Figma specifications; checked layouts across common
+    mobile and desktop breakpoints.
+
+ PROJECTS
+ FieldOps Dashboard | Personal project | 2023
+ - Created a role-based dashboard in React, TypeScript and Next.js with server data fetched from a public REST API; implemented
+   client-side filtering and chart views.
+ - Added Cypress end-to-end checks for sign-in and filter flows. This was a learning project, not a production deployment.
+
+ EDUCATION
+ B.E., Information Science | Lakeview College of Engineering, Mysuru | 2019 - 2023 | CGPA: 8.1/10
+
+
+
+
+SYNTHETIC SAMPLE | RESUME 02                                                                                                             1

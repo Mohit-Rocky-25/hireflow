@@ -1,0 +1,26 @@
+SNEHA IYER
+Hyderabad, India | sneha.iyer@example.com | github.com/sneha-iyer-example
+
+EDUCATION
+B.Tech, Information Technology, CVR College of Engineering, 2023 – 2027 (expected), CGPA 8.9/10
+
+INTERNSHIP
+Frontend Intern, Doodlebox Labs, Hyderabad                    05/26 – 07/26
+- Built 9 reusable React components in TypeScript with Tailwind CSS for the onboarding flow.
+- Improved Lighthouse accessibility score from 72 to 96 by fixing contrast and adding ARIA labels.
+- Wrote 30 React Testing Library tests for form validation.
+
+PROJECTS
+StudySync — collaborative notes app (React, TypeScript, Firebase)
+- Built real-time shared notes with Firebase Firestore and deployed on Firebase Hosting; 150 classmates used it during exams.
+- Consumed a REST API for course schedules and cached responses in localStorage.
+
+Portfolio site (HTML, CSS, JavaScript)
+- Hand-coded responsive layout; Git and GitHub Actions for deployment.
+
+SKILLS
+HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS, Git, GitHub, Firebase, REST APIs
+Currently learning Rust. No hands-on AWS work yet.
+
+ACHIEVEMENTS
+- Ranked 212 of 9,000 teams in a national hackathon.

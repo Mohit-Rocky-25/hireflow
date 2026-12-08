@@ -1,0 +1,38 @@
+  Junior Data Analyst
+  AsterLoop Consumer Platforms | Hyderabad / Hybrid, India
+
+   LEVEL                                                                                     REFERENCE
+   0-2 years | Full-time                                                                     HF-EVAL-03
+
+
+  ABOUT THE COMPANY AND TEAM
+  AsterLoop operates digital ordering and loyalty products for consumer brands. The analytics team helps product and operations
+  leaders understand customer behavior, monitor business health and evaluate experiments.
+
+  WHAT YOU WILL DO
+  - Write reliable SQL to combine event, customer and transaction tables and create reusable analysis datasets.
+  - Use Python for data cleaning, exploratory analysis, validation and repeatable reporting workflows.
+  - Build and maintain stakeholder-facing dashboards in Power BI; explain metric definitions and limitations.
+  - Prepare curated warehouse models in Snowflake and transform source tables using dbt.
+  - Analyse funnels, cohorts and A/B tests; communicate uncertainty and distinguish correlation from causation.
+  - Work with product and operations partners to translate business questions into measurable analysis.
+
+  WHAT WE ARE LOOKING FOR
+  - 0-2 years of relevant experience, including internships or substantial academic projects.
+  - Working SQL proficiency (joins, aggregations, CTEs and window functions) and basic relational data concepts.
+  - Python with pandas or a comparable data-analysis library.
+  - Hands-on dashboard development in Power BI and familiarity with data visualization principles.
+  - Understanding of dimensional modeling, ETL / ELT concepts and version-controlled analytical workflows.
+  - Clear communication, careful data validation and basic statistical reasoning.
+
+  NICE TO HAVE
+  - Exposure to Snowflake and dbt, including model tests and documentation.
+  - Experience designing or analysing controlled experiments and product funnels.
+
+  INTERVIEW CONTEXT
+  Applicants may be asked to complete a short SQL exercise and explain a dashboard or analysis they personally built.
+
+
+
+
+SYNTHETIC SAMPLE | JOB DESCRIPTION 03                                                                                             1

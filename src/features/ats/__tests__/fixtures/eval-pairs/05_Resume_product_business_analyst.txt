@@ -1,0 +1,48 @@
+ Devika Rao
+ OPERATIONS AND BUSINESS ANALYSIS | PROCESS IMPROVEMENT | UAT
+ Mumbai, Maharashtra | devika.rao@example.com | XXXXX 10005 (masked)
+
+ SUMMARY
+ Business operations analyst with 2 years supporting a B2B service platform. Experienced in clarifying process pain points,
+ coordinating user acceptance testing and translating stakeholder feedback into workable changes. Comfortable with spreadsheets
+ and service workflows; SQL is introductory and product analytics tooling has not been used in a production role.
+
+ CAPABILITIES
+ Requirements: stakeholder interviews, process discovery, business rules, user stories, acceptance criteria, change logs
+ Process and delivery: swimlane diagrams, BPMN fundamentals, UAT planning, defect triage, release notes, Jira, Confluence
+ Data and systems: Excel (Power Query, PivotTables), Looker Studio, Salesforce reports, basic SQL SELECT / GROUP BY, CSV
+ reconciliation
+ Domain exposure: onboarding, case management, SLA reporting, customer support operations, CRM workflows
+
+ WORK HISTORY
+ Business Operations Analyst | AxisBridge Services, Mumbai | Sep 2024 - Nov 2026
+ - Worked with customer support, compliance and engineering teams to document onboarding and account-maintenance workflows for
+    a B2B service platform.
+ - Converted workshop notes into process maps, business rules and Jira tickets; clarified acceptance conditions with requestors before
+    sprint planning.
+ - Coordinated UAT for six quarterly releases, preparing scenario sheets, recording defects and following fixes through retest and
+    sign-off.
+ - Reconciled monthly case and SLA exports in Excel and Salesforce reports; created a Looker Studio summary used by team leads to
+    review backlog ageing and category trends.
+ - Identified a repeated hand-off between two queues and proposed a routing rule. After rollout, the operations lead reported fewer
+    reassigned cases; no controlled impact study was performed.
+ Operations Coordinator | AxisBridge Services, Mumbai | Jan 2024 - Aug 2024
+ - Maintained process documentation, tracked service requests and prepared weekly status summaries for internal stakeholders.
+
+ SELECTED INITIATIVE
+ Customer Onboarding Simplification | Cross-functional improvement | 2025
+ - Mapped the existing process from form submission to account activation and grouped 22 recurring failure reasons from ticket notes.
+ - Proposed mandatory-field guidance and clearer ownership at two hand-off points; supported UAT and prepared a short adoption
+   guide for the operations team.
+
+ EDUCATION
+ B.Com, Business Analytics | Western Bay University, Mumbai | 2020 - 2023 | 78%
+
+ ADDITIONAL DEVELOPMENT
+ Business Analysis Foundations | Online certificate, 2024
+ Introductory SQL practice | SELECT, filtering, grouping and simple joins
+
+
+
+
+SYNTHETIC SAMPLE | RESUME 05                                                                                                             1

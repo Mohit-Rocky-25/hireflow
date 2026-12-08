@@ -1,0 +1,27 @@
+ANANYA RAO
+Bengaluru, India | ananya.rao@example.com | +91 90000 00001 | linkedin.com/in/ananya-rao-example
+
+SUMMARY
+Backend engineer with 4 years of experience building Java and Spring Boot services for high-traffic consumer products.
+
+EXPERIENCE
+Software Engineer II, Cartwheel Commerce, Bengaluru          Jul'22 – Till Date
+- Built 6 Spring Boot microservices in Java 17 for the order and refunds platform, serving 2M orders a day.
+- Reduced p99 checkout latency from 480 ms to 120 ms by adding Redis caching and rewriting N+1 PostgreSQL queries.
+- Cut false-positive fraud flags by 35% by adding rule versioning to the risk service.
+- Deployed services on AWS (EC2, S3) and moved nightly reconciliation jobs to AWS Lambda.
+- Wrote JUnit and Testcontainers integration tests; raised service coverage from 41% to 78%.
+
+Software Engineer, Brightpath Logistics, Pune                 06/2020 – 06/2022
+- Developed REST APIs in Java and Spring Boot for shipment tracking used by 300 enterprise clients.
+- Designed PostgreSQL schemas and added composite indexes, bringing report query time down to 2 s from 14 s.
+- Containerised 4 services with Docker for local development.
+
+SKILLS
+Languages: Java, Kotlin (basic), SQL, Python
+Frameworks: Spring Boot, Hibernate, JUnit
+Data: PostgreSQL, MySQL, Redis
+Cloud & Tools: AWS (EC2, S3, Lambda), Docker, Git, Jenkins
+
+EDUCATION
+B.Tech, Computer Science, Vellore Institute of Technology, 2016 – 2020, CGPA 8.4/10

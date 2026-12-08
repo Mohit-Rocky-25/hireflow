@@ -1,0 +1,100 @@
+HIREFLOW TEST DOCUMENT | JOB DESCRIPTION
+
+Security Operations Analyst (L1/L2)
+NorthBridge Global Services India | Hyderabad, India | Hybrid | Full-time
+Experience
+1-3 years
+
+Function
+Cybersecurity / SOC
+
+Work model
+Hybrid, rotational shifts
+
+About NorthBridge
+NorthBridge Global Services is the India engineering and operations centre of a multinational technology
+services group. We support customers across banking, retail, healthcare and digital commerce, with
+security operations delivered from teams in Hyderabad, Bengaluru and Singapore.
+Across the wider organisation, teams work with AWS and Azure, Microsoft 365, Kubernetes, Terraform,
+Snowflake and a mix of enterprise networking products. The SOC receives telemetry from several of these
+environments, but this role is focused on security monitoring and first-line investigation rather than
+infrastructure engineering.
+We are adding analysts to our Hyderabad SOC. The team works with regional IT and incident response
+groups, and provides monitoring coverage across a rotating schedule.
+
+What You'll Do
+- Monitor security events from endpoints, identity systems, email gateways and network devices; review
+alerts and decide what needs investigation.
+- Investigate suspicious logins, phishing reports, malware detections, unusual processes and possible
+unauthorised access.
+- Use SIEM searches to connect activity across user accounts, devices and IP addresses. Record the
+evidence behind a close or escalation decision.
+- Carry out initial incident triage, preserve relevant details and escalate confirmed or high-severity
+incidents using the SOC playbooks.
+- Review Windows event logs, basic Linux authentication logs, firewall events and endpoint detections.
+- Prepare incident notes and shift handovers so that another analyst can continue an open investigation
+without repeating the work.
+- Work with infrastructure and application teams to confirm affected assets and track remediation actions.
+
+What We're Looking For
+Experience and education
+- Around 1-3 years of experience in a SOC, cybersecurity, IT security, infrastructure support or a closely
+related operations role.
+- Bachelor's degree in Computer Science, Information Technology, Information Security or another relevant
+discipline.
+
+Technical background
+- Working knowledge of networking basics - TCP/IP, DNS, HTTP/HTTPS, common ports and firewall traffic.
+- Hands-on experience with Microsoft Sentinel or Splunk. We are looking for practical alert investigation on
+at least one SIEM platform, not just product familiarity.
+- Ability to search security events using KQL or SPL and explain what the query is checking.
+- Comfortable reviewing Windows event logs and basic Linux system or authentication logs.
+- Exposure to endpoint detection tools such as Microsoft Defender for Endpoint or CrowdStrike.
+- Understand the basic flow of incident triage: validate the alert, gather context, assess impact, document
+findings and escalate when needed.
+- Some familiarity with phishing, malware, suspicious PowerShell activity, brute-force attempts and account
+compromise indicators.
+
+Synthetic test material - fictional employer and candidate
+
+Page 1
+
+HIREFLOW TEST DOCUMENT | JOB DESCRIPTION
+
+How You Work
+- You can explain a technical finding in clear language to someone outside the security team.
+- You stay methodical when several alerts arrive together, and you know when to ask for a second review
+rather than guess.
+- You are comfortable working with colleagues across shifts and keeping investigation notes accurate and
+complete.
+
+Good to Have
+* Exposure to the MITRE ATT&CK; framework or common attacker tactics and techniques.
+* Basic Python or PowerShell scripting for parsing logs, checking indicators or automating a repetitive task.
+* Familiarity with SOAR tools, alert-enrichment workflows or automated response playbooks.
+* Some exposure to cloud security events from AWS CloudTrail, Microsoft Entra ID or Azure activity logs.
+* Certifications such as CompTIA Security+, Microsoft SC-200, CEH or an equivalent entry-level security
+credential.
+* An understanding of vulnerability scanning and how findings are prioritised for remediation.
+
+A Note on Scope
+Kubernetes cluster administration, Terraform module development and Snowflake data engineering are
+handled by other teams. They are not part of the day-to-day responsibilities for this SOC position. Previous
+payments or banking experience is useful context, but it is not a condition for applying.
+
+Benefits
+- Medical insurance for employees and eligible dependants; annual wellness allowance.
+- Learning budget and access to internal security labs and certification support.
+- Shift allowance where applicable, paid leave and a hybrid working arrangement subject to customer
+coverage.
+
+Equal Opportunity
+NorthBridge is an equal opportunity employer. We welcome applicants from different backgrounds and
+make employment decisions based on role-related skills, experience and business requirements.
+Reasonable accommodation is available during the recruitment process.
+NorthBridge Global Services India is a fictional employer. This document is synthetic material created for ATS testing.
+
+Synthetic test material - fictional employer and candidate
+
+Page 2
+

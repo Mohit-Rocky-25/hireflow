@@ -1,0 +1,40 @@
+  Security Operations Center (SOC) Analyst
+  GreyShield Cyber Defense | Chennai / Hybrid, India
+
+   LEVEL                                                                                      REFERENCE
+   1-3 years | Full-time | Rotational shifts                                                  HF-EVAL-04
+
+
+  ABOUT THE COMPANY AND TEAM
+  GreyShield provides managed detection and response services to enterprise customers. Analysts investigate identity, endpoint
+  and network signals and work with incident responders to improve detection coverage.
+
+  WHAT YOU WILL DO
+  - Monitor and triage security events in Microsoft Sentinel and Microsoft Defender XDR, escalating incidents according to severity and
+     playbooks.
+  - Use Kusto Query Language (KQL) to investigate sign-in, endpoint and cloud activity; pivot between related entities and timelines.
+  - Apply MITRE ATT&CK to classify adversary behaviors and identify telemetry gaps.
+  - Investigate phishing, suspicious scripts, credential abuse, malware alerts and unusual network activity.
+  - Write clear incident notes, preserve relevant evidence and coordinate containment with customer IT teams.
+  - Tune analytics rules and contribute to detection improvements using threat intelligence and post-incident findings.
+
+  WHAT WE ARE LOOKING FOR
+  - 1-3 years of SOC, security monitoring or incident-response experience.
+  - Hands-on working experience with Microsoft Sentinel and Defender XDR in an operational environment.
+  - Ability to write and adapt KQL queries for alert investigation and threat hunting.
+  - Practical understanding of Windows event telemetry, endpoint detection, network fundamentals and identity logs.
+  - Ability to map observed behaviors to MITRE ATT&CK and explain escalation decisions.
+  - Comfort with shift handovers, evidence handling and concise technical documentation.
+
+  NICE TO HAVE
+  - Splunk or QRadar experience, Python or PowerShell automation, Sigma rules or relevant security certification.
+  - Exposure to Azure, Entra ID, cloud workload monitoring or vulnerability management.
+
+  INTERVIEW CONTEXT
+  The technical round uses a sample alert and asks the candidate to explain investigation steps, query logic, evidence and
+  escalation thresholds.
+
+
+
+
+SYNTHETIC SAMPLE | JOB DESCRIPTION 04                                                                                                     1
