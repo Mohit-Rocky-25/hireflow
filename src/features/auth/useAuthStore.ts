@@ -269,8 +269,12 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   },
 
   registerDemoSession: async (fullName, email, options) => {
-    const { resetAllUserMemoryStores } = await import('@/lib/cloud/cloudHydrator');
-    resetAllUserMemoryStores();
+    // Switching away from another signed-in identity must start clean. A guest registering a demo
+    // session keeps the work already done in this tab (e.g. the scan that led them to My Space).
+    if (get().status === 'authenticated' && get().userId) {
+      const { resetAllUserMemoryStores } = await import('@/lib/cloud/cloudHydrator');
+      resetAllUserMemoryStores();
+    }
 
     const descriptor = DemoAuthProvider.registerDemo(fullName, email, {
       seededSample: options?.seedSampleWorkspace !== false,
