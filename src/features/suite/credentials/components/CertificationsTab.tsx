@@ -28,6 +28,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
+import { DomainChips } from './DomainChips';
 import {
   OpportunityRecord,
   TrustLevel,
@@ -387,30 +388,8 @@ export function CertificationsTab({
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Category Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        {[
-          'All',
-          'Software Development',
-          'Cloud and DevOps',
-          'Data and Analytics',
-          'AI and Machine Learning',
-          'Cybersecurity',
-          'Product, Business, and Design',
-        ].map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
-              selectedCategory === cat
-                ? 'bg-primary !text-black font-black border-primary shadow-xs'
-                : 'bg-surface border-border text-text-secondary hover:text-foreground hover:bg-surface-2'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+      {/* Domain chips (counts per domain) */}
+      <DomainChips items={allCerts} selected={selectedCategory} onSelect={setSelectedCategory} />
 
       {/* Search & Comprehensive Filters Bar */}
       <div className="p-5 sm:p-6 rounded-2xl bg-surface/80 backdrop-blur-md border border-border space-y-4 shadow-sm relative overflow-hidden">

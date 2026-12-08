@@ -23,7 +23,29 @@ export type OpportunityCategory =
   | 'Mobile Development'
   | 'Quality Engineering'
   | 'Open Source'
-  | 'Competitions and Events';
+  | 'Competitions and Events'
+  | 'Healthcare and Life Sciences'
+  | 'Electronics and Embedded Systems'
+  | 'Mechanical, Automotive, and Aerospace'
+  | 'Civil, Architecture, and Sustainability'
+  | 'Finance and Economics'
+  | 'Research and Science';
+
+/** Domains shown as filter chips, in display order. "All" is added by the UI. */
+export const OPPORTUNITY_DOMAINS: readonly OpportunityCategory[] = [
+  'Software Development',
+  'Cloud and DevOps',
+  'Data and Analytics',
+  'AI and Machine Learning',
+  'Cybersecurity',
+  'Product, Business, and Design',
+  'Healthcare and Life Sciences',
+  'Electronics and Embedded Systems',
+  'Mechanical, Automotive, and Aerospace',
+  'Civil, Architecture, and Sustainability',
+  'Finance and Economics',
+  'Research and Science',
+];
 
 export type EventType =
   | 'hackathon'
@@ -446,7 +468,8 @@ export function formatComputedInr(usd: number | null, inrOfficial?: number | nul
     const computed = Math.round(usd * USD_TO_INR_EXCHANGE_RATE);
     return `~₹${computed.toLocaleString('en-IN')} ($${usd})`;
   }
-  return 'Free';
+  // 0 means the issuer says it is free; null means we do not know the fee.
+  return usd === 0 ? 'Free' : 'Fee not published here';
 }
 
 // ── Opportunity Plan & Recommendation Models ──

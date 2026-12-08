@@ -8,6 +8,8 @@ import { OpportunityRecord, RawOpportunityRecord } from '../types';
 import { INDIAN_FLAGSHIP_OPPORTUNITIES } from './indianOpportunitiesData';
 import { RESEARCHED_MARKET_OPPORTUNITIES } from './researchedOpportunitiesData';
 import { enrichOpportunityWithCuratedBrief } from './curatedBriefsPayload';
+import { applyVerifiedCorrection, mergeDuplicates, normaliseRecord } from './catalogNormalize';
+import { EXPANDED_OPPORTUNITIES } from './expandedOpportunitiesData';
 
 export { INDIAN_FLAGSHIP_OPPORTUNITIES, RESEARCHED_MARKET_OPPORTUNITIES };
 
@@ -1967,23 +1969,30 @@ const RAW_TOP_30_OPPORTUNITIES: RawOpportunityRecord[] = [
 export const TOP_30_OPPORTUNITIES: OpportunityRecord[] =
   RAW_TOP_30_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief);
 
-// Combined catalog: Core Top 30 + Indian Flagship Competitions & Fellowships + Researched Market Opportunities
-// Enforces P-6 rule: No duplicate IDs or normalized names across curated & researched catalogs
-const baseCatalog = [
+// Combined catalog: Core Top 30 + Indian flagships + researched market catalogue +
+// expanded domains. Duplicates are folded into one record and every record goes
+// through the same honesty rules (catalogNormalize.ts) before the UI sees it.
+const assembled = mergeDuplicates([
   ...TOP_30_OPPORTUNITIES,
   ...INDIAN_FLAGSHIP_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
-];
-const existingNames = new Set(baseCatalog.map((o) => o.name.toLowerCase().trim()));
-const existingIds = new Set(baseCatalog.map((o) => o.id));
+  ...RESEARCHED_MARKET_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
+  ...EXPANDED_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
+]).map(applyVerifiedCorrection).map(normaliseRecord);
 
-const deduplicatedResearched = RESEARCHED_MARKET_OPPORTUNITIES
-  .map(enrichOpportunityWithCuratedBrief)
-  .filter((o) => !existingNames.has(o.name.toLowerCase().trim()) && !existingIds.has(o.id));
+// Removed after the December 2026 fact-check: no organiser page could be found
+// (only aggregator listings or posts), or the exam was retired and replaced.
+const REMOVED_AFTER_FACT_CHECK = new Set([
+  'hack-agentic-ai-india',
+  'hack-cv-isac',
+  'hack-etech-iitd',
+  'cert-arm-aae',
+  'cert-az-204',
+]);
 
-export const ALL_OPPORTUNITIES: OpportunityRecord[] = [
-  ...baseCatalog,
-  ...deduplicatedResearched,
-];
+const seenIds = new Set<string>(REMOVED_AFTER_FACT_CHECK);
+export const ALL_OPPORTUNITIES: OpportunityRecord[] = assembled
+  .filter((o) => (seenIds.has(o.id) ? false : (seenIds.add(o.id), true)))
+  .map((o, i) => ({ ...o, rank: i + 1 }));
 
 export function getAllOpportunities(): OpportunityRecord[] {
   return ALL_OPPORTUNITIES;

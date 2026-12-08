@@ -29,6 +29,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
+import { DomainChips } from './DomainChips';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
 import { CredentialsStorage } from '../storage';
 import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
@@ -52,6 +53,7 @@ export function OpenSourceTab({
   const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('All');
+  const [selectedDomain, setSelectedDomain] = useState<string>('All');
   const [selectedTrust, setSelectedTrust] = useState<string>('All');
   const [selectedFlag, setSelectedFlag] = useState<string>('All');
   const [selectedBranch, setSelectedBranch] = useState<string>('All');
@@ -77,6 +79,7 @@ export function OpenSourceTab({
 
   const filteredOpps = useMemo(() => {
     return osOpportunities.filter((opp) => {
+      if (selectedDomain !== 'All' && !opp.category.includes(selectedDomain as any)) return false;
       if (onlyIndian && !opp.isIndianFlagship && !opp.id.includes('c4gt') && !opp.id.includes('fossee') && !opp.id.includes('sonic')) {
         return false;
       }
@@ -127,6 +130,7 @@ export function OpenSourceTab({
       return true;
     });
   }, [
+    selectedDomain,
     osOpportunities,
     onlyIndian,
     onlyPaidStipend,
@@ -206,6 +210,8 @@ export function OpenSourceTab({
 
   return (
     <div className="space-y-6 animate-fade-in">
+      <DomainChips items={osOpportunities} selected={selectedDomain} onSelect={setSelectedDomain} />
+
       {/* Season Banner: open-now count is computed from dated windows vs today */}
       <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-primary/10 border border-emerald-500/25 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

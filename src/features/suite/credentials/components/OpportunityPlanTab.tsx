@@ -4,6 +4,8 @@
 // Schema 2.0: Weekly availability, budget thresholds, branch fit, progress tracking, & verified evidence
 // ============================================================
 
+import { RoadmapSchedule } from './RoadmapSchedule';
+import { ROLE_PROFILES, resolveRole } from '../engine/roadmapEngine';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   Calendar,
@@ -77,8 +79,9 @@ export function OpportunityPlanTab({
   // Determine effective target role
   const effectiveRole = useMemo(() => {
     if (selectedRoleOverride) return selectedRoleOverride;
-    if (selectedRoleTitle) return selectedRoleTitle;
-    if (profile?.roles && profile.roles.length > 0) return profile.roles[0].title;
+    const fromProfile = selectedRoleTitle || profile?.roles?.[0]?.title;
+    // Show the matching list entry so the dropdown always has a selected value.
+    if (fromProfile) return resolveRole(fromProfile).label;
     return 'Backend Developer';
   }, [selectedRoleOverride, selectedRoleTitle, profile]);
 
@@ -214,18 +217,9 @@ export function OpportunityPlanTab({
               onChange={(e) => setSelectedRoleOverride(e.target.value)}
               className="px-3 py-1.5 rounded-xl bg-surface-2 border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
             >
-              <option value="Backend Developer">Backend Developer</option>
-              <option value="Frontend Developer">Frontend Developer</option>
-              <option value="Full-Stack Developer">Full-Stack Developer</option>
-              <option value="Cloud/DevOps Engineer">Cloud / DevOps Engineer</option>
-              <option value="AI/ML Engineer">AI / ML Engineer</option>
-              <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
-              <option value="Data Engineer">Data Engineer</option>
-              <option value="Data Analyst">Data Analyst</option>
-              <option value="Embedded Systems Engineer">Embedded Systems Engineer</option>
-              <option value="Product Analyst">Product Analyst</option>
-              <option value="UX/Product Designer">UX / Product Designer</option>
-              <option value="QA Automation Engineer">QA Automation Engineer</option>
+              {ROLE_PROFILES.map((r) => (
+                <option key={r.id} value={r.label}>{r.label}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -244,7 +238,8 @@ export function OpportunityPlanTab({
             >
               <option value="CSE">CSE / IT (Computer Science)</option>
               <option value="ECE">ECE / EEE (Electronics & Core)</option>
-              <option value="MECH">Mechanical / Civil</option>
+              <option value="MECH">Mechanical / Automotive</option>
+              <option value="CIVIL">Civil / Architecture</option>
               <option value="ALL">Non-CS / Open Branch</option>
             </select>
           </div>
@@ -392,6 +387,8 @@ export function OpportunityPlanTab({
       {/* SUBTAB 1: 30-60-90 DAY STRUCTURED ROADMAP */}
       {activeSubTab === 'roadmap' && (
         <div className="space-y-10">
+          <RoadmapSchedule roadmap={planResult.roadmap} onSelectOpportunity={onSelectOpportunity} />
+
           {/* Phase 1: Days 1–30 */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">

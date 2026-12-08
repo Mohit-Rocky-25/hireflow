@@ -16,6 +16,7 @@ import {
 import {
   bundleBriefsForGaps,
   ALL_PROJECT_BRIEFS,
+  asList,
   ProjectBrief,
   BriefDifficulty,
   getBriefHoursRange,
@@ -109,14 +110,14 @@ export function SpruceBuildBriefsPage() {
   }, [selectedDomain, searchQuery, sortBy]);
 
   const handleCopyBrief = (brief: ProjectBrief) => {
-    const text = `PROJECT BRIEF: ${brief.title}\nDomain: ${brief.domain}\nDifficulty: ${brief.difficulty}\nEst. Hours: ${brief.estimatedHours}\nTech Stack: ${brief.techStack.join(', ')}\n\nProblem Statement:\n${brief.problemStatement}\n\nRecruiter Signal:\n${brief.recruiterSignal}\n\nScale Targets:\n${brief.scaleTargets}`;
+    const text = `PROJECT BRIEF: ${brief.title}\nDomain: ${brief.domain}\nDifficulty: ${brief.difficulty}\nEst. Hours: ${brief.estimatedHours}\nTech Stack: ${brief.techStack.join(', ')}\n\nProblem Statement:\n${brief.problemStatement}\n\nWhat recruiters see:\n${asList(brief.recruiterSignal).join('\n')}\n\nSuggested targets:\n${asList(brief.scaleTargets).join('\n')}`;
     navigator.clipboard.writeText(text);
     setCopiedId(brief.id);
     setTimeout(() => setCopiedId(null), 1500);
   };
 
   const handleDownloadBrief = (brief: ProjectBrief) => {
-    const text = `PROJECT BRIEF: ${brief.title}\nDomain: ${brief.domain}\nDifficulty: ${brief.difficulty}\nEst. Hours: ${brief.estimatedHours}\nTech Stack: ${brief.techStack.join(', ')}\n\nProblem Statement:\n${brief.problemStatement}\n\nArchitecture & Delivery:\n${brief.architecture}\n\nScale Targets:\n${brief.scaleTargets}\n\nRecruiter Signal:\n${brief.recruiterSignal}`;
+    const text = `PROJECT BRIEF: ${brief.title}\nDomain: ${brief.domain}\nDifficulty: ${brief.difficulty}\nEst. Hours: ${brief.estimatedHours}\nTech Stack: ${brief.techStack.join(', ')}\n\nProblem Statement:\n${brief.problemStatement}\n\nArchitecture:\n${brief.architecture}\n\nSuggested targets:\n${asList(brief.scaleTargets).join('\n')}\n\nWhat recruiters see:\n${asList(brief.recruiterSignal).join('\n')}`;
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -137,7 +138,7 @@ export function SpruceBuildBriefsPage() {
           { label: 'Project Build Briefs' },
         ]}
         title="Project Build Briefs"
-        subtitle={`${ALL_PROJECT_BRIEFS.length} deeply researched, market-backed engineering briefs. Every brief closes a real job description skill gap with verifiable architecture.`}
+        subtitle={`${ALL_PROJECT_BRIEFS.length} reviewed project briefs, each with milestones, an architecture, self-checks and a resume bullet. Pick the ones that cover the skills your target jobs ask for.`}
       />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
@@ -338,8 +339,8 @@ export function SpruceBuildBriefsPage() {
 
                   {brief.scaleTargets && (
                     <div className="p-2.5 rounded-sp-md bg-sp-canvas-soft border border-sp-hairline text-sp-body sp-caption leading-snug line-clamp-2">
-                      <strong className="text-sp-ink font-bold">Scale Target: </strong>
-                      {brief.scaleTargets}
+                      <strong className="text-sp-ink font-bold">Suggested target: </strong>
+                      {(brief.suggestedTargets ?? asList(brief.scaleTargets))[0]}
                     </div>
                   )}
 
@@ -467,27 +468,70 @@ export function SpruceBuildBriefsPage() {
               />
             </div>
 
+            {activeBrief.summary && <p className="sp-body text-sp-ink leading-relaxed">{activeBrief.summary}</p>}
+
             <div className="space-y-2">
-              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Problem Statement</h4>
+              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">The problem</h4>
               <p className="sp-body text-sp-body leading-relaxed">{activeBrief.problemStatement}</p>
             </div>
 
-            <div className="space-y-2">
-              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Production Architecture</h4>
-              <p className="sp-body text-sp-body leading-relaxed">{activeBrief.architecture}</p>
-            </div>
+            <SpruceList title="The hard parts" items={activeBrief.hardParts ?? asList(activeBrief.problemItSolves)} />
 
             <div className="space-y-2">
-              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Scale &amp; Benchmark Targets</h4>
-              <div className="p-4 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline sp-mono text-sp-ink text-sm">
-                {activeBrief.scaleTargets}
+              <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Architecture</h4>
+              <p className="sp-body text-sp-body leading-relaxed">{activeBrief.architectureDetail?.overview ?? activeBrief.architecture}</p>
+              {activeBrief.architectureDetail && (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {activeBrief.architectureDetail.components.map((c) => (
+                    <li key={c.name} className="p-2.5 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
+                      <p className="sp-body-sm text-sp-ink font-bold">{c.name}</p>
+                      <p className="sp-caption text-sp-body">{c.responsibility}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {activeBrief.milestones && activeBrief.milestones.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Milestones</h4>
+                <ol className="space-y-2">
+                  {activeBrief.milestones.map((m, i) => (
+                    <li key={i} className="p-3 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
+                      <p className="sp-body-sm text-sp-ink font-bold">{m.stepNumber || i + 1}. {m.title}</p>
+                      {m.description && <p className="sp-caption text-sp-body">{m.description}</p>}
+                      <p className="sp-caption text-sp-primary-text"><strong>Done when:</strong> {m.doneWhen}</p>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            </div>
+            )}
 
-            {/* Recruiter Talking Points in MintPanel */}
+            {activeBrief.selfChecks && activeBrief.selfChecks.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">Check your own work</h4>
+                <ul className="space-y-2">
+                  {activeBrief.selfChecks.map((c, i) => (
+                    <li key={i} className="p-3 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
+                      <p className="sp-body-sm text-sp-ink font-bold">{c.check}</p>
+                      <p className="sp-caption text-sp-body"><strong>How:</strong> {c.howToVerify}</p>
+                      <p className="sp-caption text-sp-body"><strong>Pass when:</strong> {c.passWhen}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <SpruceList title="Suggested targets (adjust to your hardware)" items={activeBrief.suggestedTargets ?? asList(activeBrief.scaleTargets)} />
+            <SpruceList title="Stretch goals" items={activeBrief.stretchGoals} />
+
             <MintPanel className="p-5">
-              <span className="sp-eyebrow text-sp-primary-text font-bold">Interview Talking Points</span>
-              <p className="sp-body-sm text-sp-body mt-1.5 leading-relaxed">{activeBrief.recruiterSignal}</p>
+              <span className="sp-eyebrow text-sp-primary-text font-bold">Be ready to explain</span>
+              <ul className="mt-1.5 space-y-1">
+                {(activeBrief.interviewTalkingPoints ?? asList(activeBrief.recruiterSignal)).map((t, i) => (
+                  <li key={i} className="sp-body-sm text-sp-body leading-relaxed">• {t}</li>
+                ))}
+              </ul>
             </MintPanel>
 
             <div className="flex items-center justify-between pt-4 border-t border-sp-hairline">
@@ -534,3 +578,16 @@ export function SpruceBuildBriefsPage() {
   );
 }
 
+function SpruceList({ title, items }: { title: string; items?: string[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="space-y-2">
+      <h4 className="sp-ui-label text-sp-ink font-bold uppercase tracking-wider">{title}</h4>
+      <ul className="space-y-1">
+        {items.map((it, i) => (
+          <li key={i} className="sp-body-sm text-sp-body leading-relaxed">• {it}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}

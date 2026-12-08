@@ -8,7 +8,7 @@ import {
   generateOpportunityPlan,
   normalizeTargetRole,
 } from '../engine/planGenerator';
-import { TOP_30_OPPORTUNITIES } from '../data/opportunitiesData';
+import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
 
 describe('Credential & Opportunity Engine — Plan Generator Engine', () => {
   it('normalizes various role strings into standard target roles', () => {
@@ -65,7 +65,7 @@ describe('Credential & Opportunity Engine — Plan Generator Engine', () => {
 
       // Verify all recommended opportunities are valid Top 30 items
       for (const rec of [...plan.thirtyDayPlan, ...plan.ninetyDayPlan]) {
-        expect(TOP_30_OPPORTUNITIES.some((o) => o.id === rec.opportunity.id)).toBe(true);
+        expect(ALL_OPPORTUNITIES.some((o) => o.id === rec.opportunity.id)).toBe(true);
         expect(rec.reason.length).toBeGreaterThan(15);
         expect(rec.evidenceCreated.length).toBeGreaterThan(15);
         expect(rec.resumeImprovement.length).toBeGreaterThan(15);

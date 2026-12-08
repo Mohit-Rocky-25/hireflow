@@ -28,6 +28,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
+import { DomainChips } from './DomainChips';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
 import { CredentialsStorage } from '../storage';
 import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
@@ -96,6 +97,7 @@ export function EventsTab({
   const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('All');
+  const [selectedDomain, setSelectedDomain] = useState<string>('All');
   const [selectedRole, setSelectedRole] = useState<string>('All');
   const [selectedBranch, setSelectedBranch] = useState<string>('All');
   const [selectedTrust, setSelectedTrust] = useState<string>('All');
@@ -134,6 +136,7 @@ export function EventsTab({
 
   const filteredEvents = useMemo(() => {
     return eventOpportunities.filter((event) => {
+      if (selectedDomain !== 'All' && !event.category.includes(selectedDomain as any)) return false;
       if (onlyIndianFlagships && !event.isIndianFlagship && event.id !== 'opp-sih' && !event.id.includes('sih') && !event.id.includes('grid')) {
         return false;
       }
@@ -193,6 +196,7 @@ export function EventsTab({
     onlyIndianFlagships,
     onlyHiringPipeline,
     searchQuery,
+    selectedDomain,
     selectedType,
     selectedRole,
     selectedBranch,
@@ -271,6 +275,8 @@ export function EventsTab({
 
   return (
     <div className="space-y-6 animate-fade-in">
+      <DomainChips items={eventOpportunities} selected={selectedDomain} onSelect={setSelectedDomain} />
+
       {/* Category Definitions Showcase Banner */}
       <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-orange-500/10 via-primary/10 to-indigo-500/10 border border-orange-500/25 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

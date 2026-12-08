@@ -33,6 +33,32 @@ export interface ProjectBrief {
     doneWhen: string;
   }>;
   starterDirectory?: string;
+
+  // ── Brief v3 (reviewed 2026-12) — structured content shown in the brief view ──
+  summary?: string;
+  whoItsFor?: string;
+  prerequisites?: string[];
+  hardParts?: string[];
+  useCaseList?: string[];
+  recruiterSignalList?: string[];
+  architectureDetail?: {
+    overview: string;
+    components: Array<{ name: string; responsibility: string }>;
+    dataFlow: string[];
+  };
+  selfChecks?: Array<{ check: string; howToVerify: string; passWhen: string }>;
+  suggestedTargets?: string[];
+  stretchGoals?: string[];
+  interviewTalkingPoints?: string[];
+  safetyNote?: string | null;
+  lastReviewed?: string;
+}
+
+/** A legacy " | "-joined string or a list, as a list. */
+export function asList(v: string | string[] | undefined | null): string[] {
+  if (!v) return [];
+  if (Array.isArray(v)) return v.filter(Boolean);
+  return v.split(' | ').map((x) => x.trim()).filter(Boolean);
 }
 
 export interface BriefCoverageDetail {

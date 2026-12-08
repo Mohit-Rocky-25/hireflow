@@ -1,7 +1,7 @@
 // ============================================================
 // Suite UI — Build Briefs (/tools/build-briefs)
 // Decision Group: "What do I build or fix?"
-// 164 deep-research, market-backed project briefs with:
+// Reviewed project briefs with:
 //  - useCases, recruiterSignal, problemItSolves context
 //  - Rich detail modal with X close button
 //  - Download full brief as .txt + Copy to clipboard
@@ -169,7 +169,7 @@ export function BuildBriefsPage() {
             </span>
           </div>
           <p className="text-sm text-silver mt-1 max-w-2xl">
-            <strong className="text-white">{ALL_PROJECT_BRIEFS.length} deeply researched, market-backed project briefs</strong> — each with real-world use cases, recruiter shortlist signals, and architecture depth. Every brief closes a real JD skill gap.
+            <strong className="text-white">{ALL_PROJECT_BRIEFS.length} reviewed project briefs</strong>, each with an architecture, milestones, self-checks and a resume bullet. Pick the ones that cover the skills your target jobs ask for.
           </p>
         </div>
 

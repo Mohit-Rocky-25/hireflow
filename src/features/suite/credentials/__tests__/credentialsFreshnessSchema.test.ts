@@ -120,6 +120,8 @@ describe('Credential Data Model — Freshness & Provenance (Stage 1)', () => {
       verified: 0,
       'needs-recheck': 0,
       unverified: 0,
+      'checked-manually': 0,
+      expired: 0,
     };
 
     for (const opp of ALL_OPPORTUNITIES) {
@@ -132,7 +134,7 @@ describe('Credential Data Model — Freshness & Provenance (Stage 1)', () => {
     console.log(`- Unverified:    ${counts.unverified}`);
     console.log(`- Total:         ${ALL_OPPORTUNITIES.length}`);
 
-    expect(counts.verified + counts['needs-recheck'] + counts.unverified).toBe(
+    expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(
       ALL_OPPORTUNITIES.length
     );
   });
