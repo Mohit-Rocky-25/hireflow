@@ -5,7 +5,9 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { redactPii, restorePii, containsPiiPlaceholder } from '../piiRedaction';
-import { buildExtractionPrompt, verifyExtraction, quoteAppearsIn } from '../extractionContract';
+import { buildExtractionPrompt, verifyExtraction, quoteAppearsIn, quoteIsInSkillsList } from '../extractionContract';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { handleAtsExtract, DEFAULT_GEMINI_EXTRACTION_MODEL } from '../../../server/atsExtractHandler';
 import { requestAiEvidence } from '../aiExtractionClient';
 
@@ -220,5 +222,55 @@ describe('requestAiEvidence (browser client)', () => {
       fetchImpl: (async () => new Response('Not Found', { status: 404 })) as unknown as typeof fetch,
     });
     expect(outcome).toMatchObject({ ok: false, reason: 'not_deployed' });
+  });
+});
+
+describe('skills-list quotes are never "Shown in your work"', () => {
+  const arjun = readFileSync(
+    join(__dirname, '../../../features/ats/__tests__/fixtures/eval-pairs/01_Resume_java_backend.txt'),
+    'utf8'
+  );
+  const jd = readFileSync(
+    join(__dirname, '../../../features/ats/__tests__/fixtures/eval-pairs/01_JD_java_backend.txt'),
+    'utf8'
+  );
+
+  it('detects "Label: a, b, c" lines and lines under a skills heading', () => {
+    expect(quoteIsInSkillsList('JWT, OAuth 2.0 fundamentals, AWS EC2 and S3', arjun)).toBe(true);
+    expect(quoteIsInSkillsList('PostgreSQL, Redis, Apache Kafka', arjun)).toBe(true);
+    expect(quoteIsInSkillsList('Built and maintained 11 Spring Boot endpoints', arjun)).toBe(false);
+    expect(quoteIsInSkillsList('Known for tracing latency across service boundaries', arjun)).toBe(false);
+    expect(quoteIsInSkillsList('Kafka', 'SKILLS\nJava\nKafka\nEXPERIENCE\n- Built a Kafka consumer')).toBe(true);
+  });
+
+  it('moves a skills-list "demonstrated" verdict to "mentioned" and keeps real work evidence', () => {
+    const verified = verifyExtraction(
+      {
+        jdRequirements: [
+          { requirement: 'JWT or OAuth 2.0', kind: 'hard', priority: 'must', jdQuote: 'securing service endpoints using JWT or OAuth 2.0' },
+          { requirement: 'Spring Boot', kind: 'hard', priority: 'must', jdQuote: 'hands-on Spring Boot experience' },
+        ],
+        matches: [
+          { requirement: 'JWT or OAuth 2.0', status: 'demonstrated', resumeQuote: 'JWT, OAuth 2.0 fundamentals, AWS EC2 and S3', note: null },
+          { requirement: 'Spring Boot', status: 'demonstrated', resumeQuote: 'Built and maintained 11 Spring Boot endpoints', note: null },
+        ],
+        resumeSkills: [],
+      },
+      arjun,
+      jd
+    )!;
+    const jwt = verified.extraction.matches.find((m) => m.requirement === 'JWT or OAuth 2.0')!;
+    expect(jwt.status).toBe('mentioned');
+    expect(jwt.note).toMatch(/skills list/i);
+    expect(verified.extraction.matches.find((m) => m.requirement === 'Spring Boot')!.status).toBe('demonstrated');
+    expect(verified.downgradedClaims).toBe(1);
+    expect(verified.droppedClaims).toBe(0);
+  });
+
+  it('asks the model to split compound requirements and to look for soft skills', () => {
+    const prompt = buildExtractionPrompt('resume', 'jd');
+    expect(prompt).toMatch(/Split compound lines/);
+    expect(prompt).toMatch(/never "demonstrated"/);
+    expect(prompt).toMatch(/soft skills/i);
   });
 });
