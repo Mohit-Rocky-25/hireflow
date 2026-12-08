@@ -136,9 +136,19 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         expect(item.whyItMatters.length).toBeGreaterThan(15);
         expect(item.orderRationale.length).toBeGreaterThan(10);
         expect(item.steps).toHaveLength(3);
-        expect(item.steps[0].title).toBe('Learn');
-        expect(item.steps[1].title).toBe('Build proof');
+        if (item.status === 'weak') {
+          // Listed but never shown in work: the first job is to show existing experience, not to learn it.
+          expect(item.whyItMatters).toMatch(/^You list /);
+          expect(item.steps[0].title).toBe('Show what you already did');
+          expect(item.steps[1].title).toBe('If you have not used it yet');
+          expect(item.effort).toBe('Small');
+        } else {
+          expect(item.steps[0].title).toBe('Learn');
+          expect(item.steps[1].title).toBe('Build proof');
+        }
         expect(item.steps[2].title).toBe('Add it to your resume');
+        // Prerequisite notes name skills, never raw ids like "spring_boot".
+        expect(item.orderRationale).not.toMatch(/[a-z]+_[a-z]+/);
         expect(item.exampleBullet).toContain(item.canonical);
         expect(item.exampleBullet).toMatch(/\[X%\]|\[N\]/);
         expect(item.evidenceOfDone.length).toBeGreaterThanOrEqual(2);
@@ -147,14 +157,20 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
   });
 
   // TEST 6: Bullet rewrites are templates with bracketed metrics and zero invented numbers
-  it('Test 6: Bullet rewrites convert the 3 weakest real bullets into templates without fake metrics', () => {
+  it('Test 6: Bullet rewrites cover every weak bullet, never repeat the original, and invent no metrics', () => {
     const res = runAtsEngine(reactFresherResume, fresherJd, { tier: 'top_product' });
     expect(res.success).toBe(true);
 
     if (res.success) {
       const rewrites = res.result.learningPath.rewrites;
       expect(rewrites.length).toBeGreaterThan(0);
-      expect(rewrites.length).toBe(res.result.audit.weakBulletsCount);
+      // Every bullet that hides its action is rewritten; bullets with a specific verb but no result may be too.
+      expect(rewrites.length).toBeGreaterThanOrEqual(res.result.audit.weakBulletsCount);
+      // A rewrite is never the original bullet again.
+      const norm = (t: string) => t.toLowerCase().replace(/^(?:[*\-•▪●]+\s*)/, '').replace(/[.;,\s]+$/, '').replace(/\s+/g, ' ').trim();
+      for (const rw of rewrites) {
+        expect(norm(rw.structuredRewrite ?? '')).not.toBe(norm(rw.originalBullet));
+      }
 
       for (const rw of rewrites) {
         expect(rw.originalBullet.length).toBeGreaterThan(15);

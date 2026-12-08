@@ -122,6 +122,10 @@ const WEAK_OPENERS = [
 ];
 const ASSISTED = /^(?:helped|assisted|participated|contributed|supported|was part of|part of)\b/i;
 const WORKED_WITH_TO = /^(?:worked|collaborated|partnered)\s+(?:closely\s+)?with\s+(.{2,60}?)\s+to\s+([a-z]+)\s+(.+)$/i;
+/** "Used Excel for reports" -> the candidate picks the true verb: "[Built / Prepared ...] reports using Excel". */
+const USED_FOR = /^used\s+(.{2,60}?)\s+(?:for|in|on)\s+(.+)$/i;
+/** "Used Python to automate the weekly report" -> "Automated the weekly report using Python". */
+const USED_TO_ACTION = /^used\s+(.{2,90}?)\s+to\s+([a-z]+)\s+(.+)$/i;
 const PASSIVE_ACTION = /^(.{3,80}?)\s+(?:is|are|was|were)\s+(performed|conducted|executed|completed|handled|managed|carried\s+out|prepared|reviewed|tested|implemented|maintained)\s+(.*)$/i;
 
 const FILLERS: Array<[RegExp, string]> = [
@@ -228,16 +232,54 @@ export function buildStructuredRewrite(
     issues.push(`Opens with who you worked with. Lead with what you did; the shared credit stays at the end.`);
   }
 
+  // "Used X; designed Y" / "Used X to automate Y": "used" only says a tool was touched. The verb that
+  // follows is the candidate's real action, so it leads and the tools move to "using X".
+  let usedHandled = false;
+  if (!workedWithHandled && /^used\s/i.test(text)) {
+    const usedTo = text.match(USED_TO_ACTION);
+    let m: RegExpMatchArray | null = usedTo && isActionVerbToken(usedTo[2]) ? usedTo : null;
+    if (!m) {
+      // Try every separator after the tool list ("A, B and C; designed ..."), not just the first comma.
+      const afterUsed = text.slice(5);
+      const sep = /(?:;|,|\s-\s|\sand\s)\s*([A-Za-z]+)\s+/g;
+      let hit: RegExpExecArray | null;
+      while ((hit = sep.exec(afterUsed)) !== null) {
+        if (isActionVerbToken(hit[1]) && /(?:ed|built|wrote|ran|led|made|set|cut)$/i.test(hit[1])) {
+          m = ['', afterUsed.slice(0, hit.index), hit[1], afterUsed.slice(hit.index + hit[0].length)] as unknown as RegExpMatchArray;
+          break;
+        }
+      }
+    }
+    const usedFor = m ? null : text.match(USED_FOR);
+    if (usedFor) {
+      verb = '[Built / Prepared / Automated: pick what is true]';
+      rest = `${usedFor[2]} using ${usedFor[1]}`;
+      usedHandled = true;
+      issues.push('Opens with "Used", which says a tool was touched, not what you did. Say what you made or changed with it.');
+    }
+    if (m && isActionVerbToken(m[2])) {
+      const tools = m[1].trim();
+      const action = m[3];
+      const cut = action.search(/\.\s+[A-Z]|;\s/);
+      const head = cut >= 0 ? action.slice(0, cut) : action;
+      const tail = cut >= 0 ? action.slice(cut) : '';
+      verb = capitalizeFirst(/ed$|^(?:built|wrote|ran|led|made|set|cut|drove|kept|sent|held|found)$/i.test(m[2]) ? m[2].toLowerCase() : pastTense(m[2]));
+      rest = `${head} using ${tools}${tail}`;
+      usedHandled = true;
+      issues.push(`Opens with "Used", which says a tool was touched, not what you did. Lead with "${verb}".`);
+    }
+  }
+
   // "Device isolation is performed with approval from the incident lead": no actor. The active
   // version is offered only as "if you did this yourself".
-  const passive = workedWithHandled ? null : text.match(PASSIVE_ACTION);
+  const passive = workedWithHandled || usedHandled ? null : text.match(PASSIVE_ACTION);
   if (passive) {
     const participle = passive[2].replace(/\s+/g, ' ');
     passiveIfTrue = `${capitalizeFirst(participle)} ${passive[1].charAt(0).toLowerCase()}${passive[1].slice(1)} ${passive[3]}`.trim();
     issues.push('Passive voice: it does not say who did it. If you did it, say so with an action verb.');
   }
 
-  const weak = workedWithHandled ? undefined : WEAK_OPENERS.find((w) => lower.startsWith(w + ' '));
+  const weak = workedWithHandled || usedHandled ? undefined : WEAK_OPENERS.find((w) => lower.startsWith(w + ' '));
   if (weak) {
     assisted = ASSISTED.test(weak);
     issues.push(`Opens with "${weak}", which hides what you did.`);
@@ -380,4 +422,24 @@ export function buildStructuredRewrite(
     resultPrompt,
     toolHints,
   };
+}
+
+/** Openers that say you touched something, not what you did. */
+const GENERIC_OPENER_WORDS = new Set(['used', 'worked', 'did', 'handled', 'helped', 'assisted', 'supported', 'participated', 'involved', 'responsible', 'was', 'were', 'got', 'took', 'utilized', 'utilised']);
+
+/**
+ * True when a bullet's wording hides the candidate's action: it opens with a weak phrase ("Responsible
+ * for", "Worked on"), a generic verb ("Used", "Handled"), or no action verb at all. A specific past-tense
+ * verb ("Reworked", "Added", "Containerized") is not weak. Shared by the report's weak-bullet count and
+ * the rewrite selection, so both always agree.
+ */
+export function bulletHidesAction(rawText: string): boolean {
+  const text = (rawText || '').trim().replace(/^(?:[*\-•▪●]+\s*)/, '');
+  const lower = text.toLowerCase();
+  if (WEAK_OPENERS.some((w) => lower.startsWith(w + ' '))) return true;
+  const first = (text.split(/\s+/)[0] || '').replace(/[^A-Za-z-]/g, '');
+  if (!first) return false;
+  if (GENERIC_OPENER_WORDS.has(first.toLowerCase())) return true;
+  if (/^(?:i|we|my)$/i.test(first)) return true;
+  return !(isActionVerbToken(first) || /^[A-Za-z-]{3,}ed$/i.test(first));
 }

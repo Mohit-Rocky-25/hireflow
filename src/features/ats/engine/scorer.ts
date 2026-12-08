@@ -24,7 +24,7 @@ import {
 } from './types';
 import { getVerdictBand } from './reportState';
 import { buildPillarInputsFromRoaster } from './pillarAdapter';
-import { isWeakBulletWording } from './bulletAnalyzer';
+import { bulletHidesAction } from './bulletRewriter';
 import { isTrainingRole } from './trainingRoleUtils';
 import type { SeniorityMatchResult } from './seniorityMatcher';
 import { getAtsConfigs } from '../../../lib/config/atsConfig';
@@ -286,7 +286,7 @@ export function computeAtsScore(input: ScorerInput) {
   }
 
   // Weak bullets & metrics ratio (wording-only weak bullets, quantified bullet ratio)
-  const weakBullets = allBullets.filter((b) => isWeakBulletWording(b));
+  const weakBullets = allBullets.filter((b) => bulletHidesAction(b.rawText));
   const metricsRatio = adapted.allImpactEval.quantifiedBulletRatio ?? 0;
 
   // FixFirst items

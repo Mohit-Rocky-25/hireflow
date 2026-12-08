@@ -6,10 +6,11 @@
 import prerequisitesData from '../knowledge/prerequisites.json';
 import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
-import { isStrongVerb, isWeakBulletWording } from './bulletAnalyzer';
+import { isStrongVerb } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
-import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken } from './bulletRewriter';
+import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken, bulletHidesAction } from './bulletRewriter';
 import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
+import { getKindPlaybook } from '../knowledge/learningKinds';
 import {
   SkillResult,
   BulletAnalysis,
@@ -26,6 +27,17 @@ export interface GenerateLearningPathParams {
   targetTier?: TargetTierId | string;
   projects?: Array<{ title: string; techStack?: string[] }>;
   bullets?: BulletAnalysis[];
+}
+
+const SKILL_NAMES = new Map<string, string>(
+  (skillsData as { skills: Array<{ id: string; canonical: string }> }).skills.map((sk) => [sk.id, sk.canonical])
+);
+
+/** Openers that say you touched something, not what you did. */
+const GENERIC_OPENERS = new Set(['used', 'worked', 'did', 'handled', 'helped', 'assisted', 'supported', 'participated', 'involved', 'responsible', 'was', 'were', 'got', 'took', 'utilized', 'utilised']);
+
+function normaliseBullet(text: string): string {
+  return text.toLowerCase().replace(/^(?:[*\-•▪●]+\s*)/, '').replace(/[.;,\s]+$/, '').replace(/\s+/g, ' ').trim();
 }
 
 const FOUNDATION_CATEGORIES = new Set(['languages', 'fundamentals', 'version_control']);
@@ -169,24 +181,37 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       stage = 'Differentiators';
     }
 
-    // Load Playbook
-    const catalog = getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
-    const playbook = SKILL_PLAYBOOKS[skill.skillId] || catalog || getGenericPlaybook(skill.canonical, roleTitle);
+    // Load one complete plan. Precedence: the skill's kind (ORM, cache, broker ...), then a hand-written
+    // playbook, then the category template, then the neutral fallback. Topics, steps and evidence always
+    // come from the same plan, so a cache never gets SQL "joins" and Git never gets an engineering template.
+    const kindPlan = getKindPlaybook(skill.skillId, skill.canonical, roleTitle);
+    const handPlan = kindPlan ? undefined : SKILL_PLAYBOOKS[skill.skillId];
+    const catalog = kindPlan || handPlan ? undefined : getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
+    const playbook = kindPlan || handPlan || catalog || getGenericPlaybook(skill.canonical, roleTitle);
+    const planTopics = (kindPlan || catalog)?.topics;
+    const planEffort = (kindPlan || catalog)?.effort;
+    // "Weak" means the resume lists the skill but no work or project bullet shows it: the first job is to
+    // show existing experience, not to learn the skill from scratch.
+    const listedOnly = skill.status === 'weak';
 
+    const nameOf = (id: string) =>
+      params.skillResults.find((sr) => sr.skillId === id)?.canonical ||
+      SKILL_NAMES.get(id) ||
+      id.replace(/_/g, ' ');
     let orderRationale = `Must-have in this job description (priority ${skill.weight} of 5).`;
     if (unlocksInRole.length > 0) {
-      orderRationale = `Learn this first: it is a prerequisite for ${unlocksInRole.join(', ')}.`;
+      orderRationale = `Learn this first: it is a prerequisite for ${unlocksInRole.map(nameOf).join(', ')}.`;
     } else if (needed.length > 0) {
-      orderRationale = `Builds on ${needed.join(', ')}.`;
+      orderRationale = `Builds on ${needed.map(nameOf).join(', ')}.`;
     } else if (skill.required === 'nice') {
       orderRationale = 'Preferred skill: it strengthens your application but is not required.';
     }
 
-    // Point at the candidate's own project, never a fixed "[N] requests / [X%] latency" claim that
-    // makes no sense for most skills (A/B testing, Tailwind, Jest...).
-    const exampleBullet = !SKILL_PLAYBOOKS[skill.skillId] && catalog
-      ? catalog.resumeAction
-      : `${playbook.resumeAction.replace(/^.*?:/i, '').trim()} [e.g. for ${projectContext}: what you built with ${skill.canonical}, how you used it, and a measured result such as [X%] or [N] items, only if you measured it].`;
+    // A bracketed template ("Built [what] with X [how], [result ...]") is used as written; prose advice
+    // from older hand-written playbooks becomes a template pointing at the candidate's own project.
+    const exampleBullet = /\[[^\]]+\]/.test(playbook.resumeAction)
+      ? playbook.resumeAction
+      : `[What you did] with ${skill.canonical} in ${projectContext} [how you used it], [result: e.g. [X%] or [N] items, only if measured]`;
 
     return {
       skillId: skill.skillId,
@@ -197,20 +222,28 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       required: skill.required,
       status: skill.status as 'missing' | 'weak',
       weight: skill.weight,
-      whyItMatters: playbook.whyItMatters,
+      whyItMatters: listedOnly
+        ? `You list ${skill.canonical}, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. ${playbook.whyItMatters}`
+        : playbook.whyItMatters,
       orderRationale,
       prerequisitesNeeded: needed,
       unlocksSkills: unlocksInRole,
-      steps: [
-        { stepNumber: 1, title: 'Learn', action: playbook.concepts },
-        { stepNumber: 2, title: 'Build proof', action: playbook.proofProject },
-        { stepNumber: 3, title: 'Add it to your resume', action: playbook.resumeAction },
-      ],
+      steps: listedOnly
+        ? [
+          { stepNumber: 1, title: 'Show what you already did', action: `If you have used ${skill.canonical} at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from "listed" to "shown".` },
+          { stepNumber: 2, title: 'If you have not used it yet', action: playbook.proofProject },
+          { stepNumber: 3, title: 'Add it to your resume', action: playbook.resumeAction },
+        ]
+        : [
+          { stepNumber: 1, title: 'Learn', action: playbook.concepts },
+          { stepNumber: 2, title: 'Build proof', action: playbook.proofProject },
+          { stepNumber: 3, title: 'Add it to your resume', action: playbook.resumeAction },
+        ],
       exampleBullet,
       evidenceOfDone: playbook.evidence,
-      topics: catalog?.topics,
+      topics: planTopics,
       resources: getResources(skill.skillId, skill.category),
-      effort: catalog?.effort || getEffort(skill.category),
+      effort: listedOnly ? 'Small' : planEffort || getEffort(skill.category),
     };
   });
 
@@ -234,10 +267,13 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
   // 4. Generate Resume Rewrites only for wording-weak bullets
   const realBullets = (params.bullets || []).filter((b) => b.rawText && b.rawText.trim().length > 15);
   realBullets.sort((a, b) => a.score - b.score);
-  const underperformingBullets = realBullets.filter((b) => isWeakBulletWording(b));
+  // A bullet needs a rewrite when its opener hides the action, it has no action verb, or it has no
+  // measured result. A specific past-tense verb ("Reworked", "Added", "Containerized") is not "generic".
+  const openerOf = (t: string) => (t.trim().replace(/^(?:[*\-•▪●]+\s*)/, '').split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, '');
+  const underperformingBullets = realBullets.filter((b) => Boolean(b.hasWeakPhrase) || bulletHidesAction(b.rawText) || !b.hasMetric);
 
   const rewrites: WeakBulletRewrite[] = underperformingBullets
-    .map((bullet) => {
+    .map((bullet): WeakBulletRewrite | null => {
       const original = bullet.rawText.trim().replace(/^(?:[*\-•▪●]+\s*)/, '');
       const isAssisted = ASSISTED_PHRASE.test(original);
       const startsWithVerb = startsWithActionVerb(original);
@@ -247,7 +283,14 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       let suggestedVerb: string;
       let rewritten = original.replace(/\.$/, '');
       let weakness: string;
-      if (bullet.hasWeakPhrase) {
+      const startsWeak = Boolean(bullet.weakPhrase) && original.toLowerCase().startsWith(String(bullet.weakPhrase).toLowerCase());
+      if (bullet.hasWeakPhrase && !startsWeak && startsWithVerb) {
+        // A weak phrase in the middle ("...; participated in a rotating schedule") does not hide the opener.
+        suggestedVerb = original.split(/\s+/)[0];
+        weakness = bullet.hasMetric
+          ? `"${bullet.weakPhrase}" in the middle hides your own part of that work. Say what you did there.`
+          : `"${bullet.weakPhrase}" in the middle hides your own part, and there is no measured result.`;
+      } else if (bullet.hasWeakPhrase) {
         suggestedVerb = isAssisted ? 'Collaborated on' : 'Delivered';
         rewritten = `${suggestedVerb} ${stripWeakPrefix(original).replace(/\.$/, '')}`;
         weakness = `Starts with "${bullet.weakPhrase}", which hides what you did. Lead with your own action.`;
@@ -262,17 +305,20 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
         suggestedVerb = original.split(/\s+/)[0];
         rewritten = `${original.replace(/\.$/, '')} [say which part you did yourself]`;
         weakness = `"${suggestedVerb}" hides your own part. Say what you did yourself.`;
-      } else {
-        // Keep the candidate's own verb; the gap is specificity or a missing result.
+      } else if (GENERIC_OPENERS.has(openerOf(original))) {
         suggestedVerb = original.split(/\s+/)[0];
-        weakness = bullet.hasMetric
-          ? 'Opening verb is generic; a more specific verb would show your role.'
-          : 'Opening verb is generic and there is no measured result.';
+        weakness = `"${suggestedVerb}" says you touched it, not what you did. Lead with the action (designed, built, automated, fixed).`;
+      } else {
+        // A specific verb is kept as written; the gap is the missing result.
+        suggestedVerb = original.split(/\s+/)[0];
+        weakness = 'Says what you did but not what changed. Add a result you measured, if you have one.';
       }
       const templateRewrite = bullet.hasMetric
         ? `${rewritten} [optional: add scale only if measured, e.g. [N] users or [X%]].`
         : `${rewritten}, ${pickResultPrompt(original)}.`;
       const structured = buildStructuredRewrite(original, { hasMetric: bullet.hasMetric, skillResults: params.skillResults });
+      // Never show a "rewrite" that says the same thing as the original.
+      if (normaliseBullet(structured.structuredRewrite) === normaliseBullet(original)) return null;
 
       return {
         originalBullet: bullet.rawText,
@@ -290,7 +336,8 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
         keywordSwaps: structured.keywordSwaps,
         toolHints: structured.toolHints,
       };
-    });
+    })
+    .filter((r): r is WeakBulletRewrite => r !== null);
 
 
   const byStage = {
