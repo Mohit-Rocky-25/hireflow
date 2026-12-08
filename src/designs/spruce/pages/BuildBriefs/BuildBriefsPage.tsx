@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SpruceShell } from '../../layout/SpruceShell';
 import { PageHeader } from '../../layout/PageHeader';
 import {
@@ -53,7 +54,14 @@ export function SpruceBuildBriefsPage() {
   const [activeTab, setActiveTab] = useState<'bundle' | 'library'>('bundle');
   const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [selectedTrack, setSelectedTrack] = useState<string>('fullstack');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchParams] = useSearchParams();
+  // Other tools hand off a skill or company with ?q= (also ?skill= / ?query= / ?search=).
+  const [searchQuery, setSearchQuery] = useState<string>(
+    () =>
+      searchParams.get('q') || searchParams.get('skill') || searchParams.get('query') || searchParams.get('search') ||
+      // ?brief=<id> (from My Space "Continue") filters to that brief by its title.
+      (searchParams.get('brief') ? ALL_PROJECT_BRIEFS.find((b) => b.id === searchParams.get('brief'))?.title || '' : '')
+  );
   const [selectedDomain, setSelectedDomain] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'default' | 'title' | 'difficulty' | 'hours'>('default');
   const [activeBrief, setActiveBrief] = useState<ProjectBrief | null>(null);

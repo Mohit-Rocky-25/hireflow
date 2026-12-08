@@ -58,7 +58,12 @@ import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 export function BuildBriefsPage() {
   const { profile } = useProfile();
   const [searchParams, setSearchParams] = useSearchParams();
-  const incomingQuery = searchParams.get('query') || searchParams.get('skill') || searchParams.get('q') || '';
+  // ?brief=<id> (from My Space "Continue") opens the library filtered to that brief by its title.
+  const incomingBriefTitle = (() => {
+    const id = searchParams.get('brief');
+    return id ? ALL_PROJECT_BRIEFS.find((b) => b.id === id)?.title || '' : '';
+  })();
+  const incomingQuery = searchParams.get('query') || searchParams.get('skill') || searchParams.get('q') || incomingBriefTitle;
 
   const [gapMode,         setGapMode]         = useState<'profile' | 'custom'>('profile');
   const [customGapsInput, setCustomGapsInput] = useState('Kafka, Go, Redis, Docker, System Design');
