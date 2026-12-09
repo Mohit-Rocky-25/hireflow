@@ -127,10 +127,8 @@ html {
 
 body {
   min-height: 100%;
-  /* clip, not hidden: hidden (with overflow-y auto) turned body into a scroll container that
-     never scrolls, which silently broke every position: sticky on the site. */
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--color-background, #090907);
   color: var(--color-foreground, #f2f2ef);
   font-family: var(--font-sans);
@@ -585,10 +583,3 @@ span[class*="rounded"][class*="border"][class*="px-1.5"] {
     -webkit-overflow-scrolling: touch;
   }
 }
-
-/* Landing page logo marquee (Classic). Pauses on hover and stops for reduced motion. */
-@keyframes hf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.hf-marquee { animation: hf-marquee 60s linear infinite; }
-.hf-marquee-reverse { animation-direction: reverse; animation-duration: 70s; }
-.hf-marquee-mask:hover .hf-marquee { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hf-marquee { animation: none; } }
