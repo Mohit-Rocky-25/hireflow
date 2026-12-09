@@ -8,6 +8,8 @@
 // ============================================================
 
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CountUp, CursorGlow, EASE, Reveal, Stagger, StaggerItem, trackCursor } from './landingMotion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'lucide-react';
 import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
@@ -33,7 +35,7 @@ const STYLE = {
     body: 'text-[14.5px] text-silver leading-relaxed',
     muted: 'text-[13px] text-silver/70',
     card: 'rounded-2xl bg-near-black border border-charcoal',
-    cardHover: 'hover:border-volt/60 transition-colors',
+    cardHover: 'hover:border-volt/60 hover:-translate-y-1 transition-all duration-300',
     accent: 'text-volt',
     accentBg: 'bg-volt text-black',
     soft: 'bg-black border border-charcoal',
@@ -62,7 +64,7 @@ const STYLE = {
     body: 'sp-body-sm text-sp-body leading-relaxed',
     muted: 'sp-caption text-sp-muted',
     card: 'rounded-sp-lg bg-sp-surface border border-sp-hairline',
-    cardHover: 'hover:border-sp-primary-text transition-colors',
+    cardHover: 'hover:border-sp-primary-text hover:-translate-y-1 transition-all duration-300',
     accent: 'text-sp-primary-text',
     accentBg: 'bg-sp-primary text-sp-on-primary',
     soft: 'bg-sp-canvas-soft border border-sp-hairline',
@@ -85,6 +87,8 @@ const STYLE = {
   },
 } as const;
 
+const GLOW = { classic: 'rgba(250,255,105,0.09)', spruce: 'rgba(16,185,129,0.10)' } as const;
+
 function Wrap({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
@@ -92,11 +96,11 @@ function Wrap({ children, className = '' }: { children: React.ReactNode; classNa
 function Heading({ v, eyebrow, title, lead, center = false }: { v: Variant; eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
   const s = STYLE[v];
   return (
-    <div className={`max-w-[760px] ${center ? 'mx-auto text-center' : ''}`}>
+    <Reveal className={`max-w-[760px] ${center ? 'mx-auto text-center' : ''}`}>
       <p className={s.eyebrow}>{eyebrow}</p>
       <h2 className={`${s.h2} mt-3`}>{title}</h2>
       {lead && <p className={`${s.lead} mt-4`}>{lead}</p>}
-    </div>
+    </Reveal>
   );
 }
 
@@ -228,7 +232,7 @@ function Problem({ v }: { v: Variant }) {
     <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-problem">
       <Wrap>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className={s.eyebrow}>Why you are not hearing back</p>
             <h2 id="lp-problem" className={`${s.h2} mt-3`}>
               Most resumes don&apos;t fail on skill. They fail on <span className={s.accent}>proof</span>.
@@ -236,18 +240,19 @@ function Problem({ v }: { v: Variant }) {
             <p className={`${s.lead} mt-5`}>
               You have done the work. The question a screener asks in a few seconds is whether your resume shows it, in the words this job uses.
             </p>
-          </div>
-          <ol className="lg:col-span-7 space-y-4">
+          </Reveal>
+          <Stagger as="ol" className="lg:col-span-7 space-y-4" gap={0.12}>
             {PROBLEMS.map((p, i) => (
-              <li key={p.title} className={`${s.card} p-6 sm:p-7 flex gap-5`}>
-                <span className={`${s.num} text-[13px] pt-1 shrink-0`}>0{i + 1}</span>
-                <div>
+              <StaggerItem as="li" key={p.title} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 sm:p-7 flex gap-5`}>
+                <CursorGlow color={GLOW[v]} />
+                <span className={`${s.num} relative text-[13px] pt-1 shrink-0`}>0{i + 1}</span>
+                <div className="relative">
                   <h3 className={s.h3}>{p.title}</h3>
                   <p className={`${s.body} mt-2`}>{p.body}</p>
                 </div>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
+          </Stagger>
         </div>
       </Wrap>
     </section>
@@ -265,24 +270,25 @@ function HowItWorks({ v }: { v: Variant }) {
           title={<span id="lp-how">From &ldquo;no reply&rdquo; to ready, in four steps.</span>}
           lead="Each step is a tool, and each tool hands its results to the next. You never start over."
         />
-        <ol className="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <Stagger as="ol" className="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" gap={0.12}>
           {STEPS.map((st, i) => (
-            <li key={st.title} className={`${s.card} ${s.cardHover} p-6 flex flex-col`}>
-              <div className="flex items-center justify-between">
-                <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[14px] ${s.accentBg}`}>{i + 1}</span>
+            <StaggerItem as="li" key={st.title} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 flex flex-col`}>
+              <CursorGlow color={GLOW[v]} />
+              <div className="relative flex items-center justify-between">
+                <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[14px] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${s.accentBg}`}>{i + 1}</span>
                 <span className={s.muted}>{st.tool}</span>
               </div>
-              <h3 className={`${s.h3} mt-6`}>{st.title}</h3>
-              <p className={`${s.body} mt-3 flex-1`}>{st.body}</p>
-              <div className={`mt-6 pt-4 border-t ${s.rule} flex items-center justify-between gap-3`}>
+              <h3 className={`${s.h3} relative mt-6`}>{st.title}</h3>
+              <p className={`${s.body} relative mt-3 flex-1`}>{st.body}</p>
+              <div className={`relative mt-6 pt-4 border-t ${s.rule} flex items-center justify-between gap-3`}>
                 <span className={`${s.muted}`}>{st.proof}</span>
                 <Link to={st.to} aria-label={`Open ${st.tool}`} className={`${s.accent} shrink-0`}>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </Wrap>
     </section>
   );
@@ -300,28 +306,35 @@ function SampleReport({ v }: { v: Variant }) {
     <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-sample">
       <Wrap>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className={s.eyebrow}>What you actually get</p>
             <h2 id="lp-sample" className={`${s.h2} mt-3`}>A report that points at your own lines.</h2>
             <p className={`${s.lead} mt-5`}>
               Not a vague score and a list of buzzwords. For every requirement you see the exact proof, or the gap, and the next step to close it.
             </p>
-            <ul className="mt-8 space-y-3.5">
+            <Stagger as="ul" className="mt-8 space-y-3.5" gap={0.1}>
               {[
                 'Every skill the job asks for, sorted into must-have and nice-to-have',
                 'The line from your resume that proves each one',
                 'Bullets rewritten with your own facts, in order of impact',
                 'A project or course for each gap, one click away',
               ].map((t) => (
-                <li key={t} className="flex items-start gap-3">
+                <StaggerItem as="li" key={t} className="flex items-start gap-3">
                   <Check className={`w-4 h-4 mt-1 shrink-0 ${s.accent}`} aria-hidden="true" />
                   <span className={s.body}>{t}</span>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
-          </div>
+            </Stagger>
+          </Reveal>
 
-          <figure className="lg:col-span-7">
+          <motion.figure
+            className="lg:col-span-7"
+            initial={{ opacity: 0, y: 40, rotateX: 8 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.9, ease: EASE }}
+            style={{ transformPerspective: 1200 }}
+          >
             <div className={`${s.paper} overflow-hidden`}>
               <div className={`px-6 sm:px-7 py-5 border-b ${s.paperRule} flex items-start justify-between gap-4`}>
                 <div>
@@ -330,13 +343,13 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}>62</div>
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={62} from={40} duration={1.8} /></div>
                   <div className={`text-[11.5px] ${s.paperBody}`}>of 100 · was 40</div>
                 </div>
               </div>
-              <ul className={`divide-y ${v === 'spruce' ? 'divide-neutral-200' : 'divide-charcoal'}`}>
+              <Stagger as="ul" className={`divide-y ${v === 'spruce' ? 'divide-neutral-200' : 'divide-charcoal'}`} gap={0.18}>
                 {rows.map((r) => (
-                  <li key={r.skill} className="px-6 sm:px-7 py-4">
+                  <StaggerItem as="li" key={r.skill} className="px-6 sm:px-7 py-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className={`text-[14.5px] font-semibold ${s.paperInk}`}>{r.skill}</span>
                       <span className={`text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full ${chip(r.status)}`}>{r.label}</span>
@@ -352,9 +365,9 @@ function SampleReport({ v }: { v: Variant }) {
                         {r.next.text} <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     )}
-                  </li>
+                  </StaggerItem>
                 ))}
-                <li className="px-6 sm:px-7 py-5">
+                <StaggerItem as="li" className="px-6 sm:px-7 py-5">
                   <div className={`text-[11px] font-semibold uppercase tracking-[1.4px] ${s.paperBody}`}>Rewrite</div>
                   <p className={`mt-2 text-[13px] ${s.paperBody}`}>
                     Before: Made a live dashboard of ticket sales by day and channel for the fest committee of 40 volunteers.
@@ -364,13 +377,13 @@ function SampleReport({ v }: { v: Variant }) {
                     <span className={s.paperAccent}>[using which tool?]</span>, <span className={s.paperAccent}>[result: e.g. cut manual effort by [X%], only if measured]</span>
                   </p>
                   <p className={`mt-1.5 text-[12px] ${s.paperBody}`}>The brackets are yours to fill in truthfully, or delete.</p>
-                </li>
-              </ul>
+                </StaggerItem>
+              </Stagger>
             </div>
             <figcaption className={`${s.muted} mt-3`}>
               Fictional candidate, real HireFlow output: rule engine 40, then 62 with AI reading on. Shortened for this page.
             </figcaption>
-          </figure>
+          </motion.figure>
         </div>
       </Wrap>
     </section>
@@ -388,15 +401,16 @@ function Promises({ v }: { v: Variant }) {
           title={<span id="lp-promises">Built on six promises, not on hype.</span>}
           lead="A career tool only helps if you can trust what it tells you. These are the rules HireFlow is built and tested against."
         />
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-2xl overflow-hidden border border-transparent">
+        <Stagger className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-2xl overflow-hidden border border-transparent" gap={0.08}>
           {PROMISES.map((p, i) => (
-            <div key={p.title} className={`${s.card} p-7 rounded-none sm:rounded-none`}>
-              <span className={`${s.num} text-[12px]`}>{String(i + 1).padStart(2, '0')}</span>
-              <h3 className={`${s.h3} mt-3`}>{p.title}</h3>
-              <p className={`${s.body} mt-2.5`}>{p.body}</p>
-            </div>
+            <StaggerItem key={p.title} onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden p-7 rounded-none sm:rounded-none`}>
+              <CursorGlow color={GLOW[v]} />
+              <span className={`${s.num} relative text-[12px]`}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 className={`${s.h3} relative mt-3`}>{p.title}</h3>
+              <p className={`${s.body} relative mt-2.5`}>{p.body}</p>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Wrap>
     </section>
   );
@@ -418,21 +432,24 @@ function Toolkit({ v }: { v: Variant }) {
             All tools <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <Stagger className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" gap={0.08}>
           {TOOLKIT.map((t) => (
-            <Link key={t.name} to={t.to} className={`${s.card} ${s.cardHover} p-7 flex flex-col group`}>
-              <div className="flex items-center justify-between">
-                <span className={`${s.h3}`}>{t.name}</span>
-                <ArrowUpRight className={`w-4 h-4 ${s.accent} opacity-60 group-hover:opacity-100`} aria-hidden="true" />
-              </div>
-              <div className="mt-6 flex items-baseline gap-2">
-                <span className={`text-[34px] font-bold leading-none tabular-nums ${v === 'spruce' ? 'text-sp-ink' : 'text-white'}`}>{t.figure}</span>
-                <span className={s.muted}>{t.unit}</span>
-              </div>
-              <p className={`${s.body} mt-4`}>{t.body}</p>
-            </Link>
+            <StaggerItem key={t.name} className="h-full">
+              <Link to={t.to} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} relative overflow-hidden h-full p-7 flex flex-col group`}>
+                <CursorGlow color={GLOW[v]} />
+                <div className="relative flex items-center justify-between">
+                  <span className={`${s.h3}`}>{t.name}</span>
+                  <ArrowUpRight className={`w-4 h-4 ${s.accent} opacity-60 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
+                </div>
+                <div className="relative mt-6 flex items-baseline gap-2">
+                  <span className={`text-[34px] font-bold leading-none tabular-nums ${v === 'spruce' ? 'text-sp-ink' : 'text-white'}`}><CountUp value={t.figure} /></span>
+                  <span className={s.muted}>{t.unit}</span>
+                </div>
+                <p className={`${s.body} relative mt-4`}>{t.body}</p>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Wrap>
     </section>
   );
@@ -444,11 +461,12 @@ function Audiences({ v }: { v: Variant }) {
     <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-who">
       <Wrap>
         <Heading v={v} eyebrow="Who it is for" title={<span id="lp-who">Wherever you are starting from.</span>} center />
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <Stagger className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5" gap={0.12}>
           {AUDIENCES.map((a) => (
-            <div key={a.who} className={`${s.card} p-7`}>
-              <h3 className={s.h3}>{a.who}</h3>
-              <ul className="mt-5 space-y-3">
+            <StaggerItem key={a.who} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-7`}>
+              <CursorGlow color={GLOW[v]} />
+              <h3 className={`${s.h3} relative`}>{a.who}</h3>
+              <ul className="relative mt-5 space-y-3">
                 {a.lines.map((l) => (
                   <li key={l} className="flex items-start gap-3">
                     <Check className={`w-4 h-4 mt-1 shrink-0 ${s.accent}`} aria-hidden="true" />
@@ -456,9 +474,9 @@ function Audiences({ v }: { v: Variant }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Wrap>
     </section>
   );
@@ -484,13 +502,26 @@ function Faq({ v }: { v: Variant }) {
                   className="w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer"
                 >
                   <span className={`${s.h3} text-[17px]`}>{f.q}</span>
-                  {isOpen ? <Minus className={`w-4 h-4 shrink-0 ${s.accent}`} /> : <ChevronDown className={`w-4 h-4 shrink-0 ${s.accent}`} />}
+                  <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className="shrink-0">
+                    {isOpen ? <Minus className={`w-4 h-4 ${s.accent}`} /> : <ChevronDown className={`w-4 h-4 ${s.accent}`} />}
+                  </motion.span>
                 </button>
-                {isOpen && (
-                  <p id={`lp-faq-${i}`} className={`${s.body} pb-6 pr-10`}>
-                    {f.a}
-                  </p>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="a"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p id={`lp-faq-${i}`} className={`${s.body} pb-6 pr-10`}>
+                        {f.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -505,7 +536,10 @@ function FinalCta({ v }: { v: Variant }) {
   return (
     <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-cta">
       <Wrap>
-        <div className={`${s.card} px-6 py-14 sm:px-14 sm:py-20 text-center`}>
+        <Reveal>
+        <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-20 text-center`}>
+          <CursorGlow color={GLOW[v]} size={560} />
+          <div className="relative">
           <p className={s.eyebrow}>Free · no account needed to scan</p>
           <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px] mx-auto`}>
             Make your next application your <span className={s.accent}>strongest</span> one.
@@ -514,8 +548,8 @@ function FinalCta({ v }: { v: Variant }) {
             Bring one resume and one job you want. In a few minutes you will know what it shows, what it hides, and what to do next.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link to="/tools/resume-checker" className={s.btnPrimary}>
-              Scan my resume <ArrowRight className="w-4 h-4" />
+            <Link to="/tools/resume-checker" className={`${s.btnPrimary} group/btn hover:-translate-y-0.5 transition-transform`}>
+              Scan my resume <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
             </Link>
             <Link to="/demo" className={s.btnGhost}>
               Explore TalentLens
@@ -524,7 +558,9 @@ function FinalCta({ v }: { v: Variant }) {
           <p className={`${s.muted} mt-6 flex items-center justify-center gap-1.5`}>
             <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No sign-up to scan.
           </p>
+          </div>
         </div>
+        </Reveal>
       </Wrap>
     </section>
   );
