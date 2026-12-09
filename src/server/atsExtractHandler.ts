@@ -47,6 +47,8 @@ export type AtsExtractResponse =
 export interface AtsExtractEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  /** Wait before the single retry after a 503/500 (tests set 0). */
+  GEMINI_RETRY_DELAY_MS?: string | number;
 }
 
 export interface AtsExtractResult {
@@ -178,6 +180,11 @@ export async function handleAtsExtract(
     if (response.status === 400) {
       response = await callGemini(prompt, model, apiKey, fetchImpl, true);
     }
+    // 503/500 from Gemini usually means "overloaded right now" (seen in the live eval): wait and retry once.
+    if (response.status === 503 || response.status === 500) {
+      await new Promise((r) => setTimeout(r, env.GEMINI_RETRY_DELAY_MS !== undefined ? Number(env.GEMINI_RETRY_DELAY_MS) : 1500));
+      response = await callGemini(prompt, model, apiKey, fetchImpl, false);
+    }
   } catch (err) {
     const aborted = (err as { name?: string })?.name === 'AbortError';
     return aborted
@@ -187,6 +194,9 @@ export async function handleAtsExtract(
 
   if (response.status === 429) {
     return unavailable('rate_limited', 'The free AI quota is used up for now. Try again later.');
+  }
+  if (response.status === 503 || response.status === 500) {
+    return unavailable('upstream_error', 'Google Gemini is overloaded right now, so this scan used the rule engine alone. Try again in a minute.');
   }
   if (!response.ok) {
     return unavailable('upstream_error', `The AI provider returned an error (HTTP ${response.status}).`);

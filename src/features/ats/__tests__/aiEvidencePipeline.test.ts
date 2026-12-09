@@ -258,3 +258,47 @@ Good to have
     expect(none.result.score).toBeGreaterThanOrEqual(base.result.score);
   });
 });
+
+describe('AI evidence pipeline: second live run findings', () => {
+  const resume = `Priya Nair
+priya@example.com
+SUMMARY
+Known for tracing latency across service boundaries.
+EXPERIENCE
+Business Analyst | Finly | Jan 2023 - Present
+- Coordinated UAT for six quarterly releases, preparing scenario sheets and recording defects.
+CERTIFICATIONS
+AWS Certified Cloud Practitioner | 2025`;
+  const jd = `Business Analyst
+Must have
+- Coordinate UAT and validate REST API behavior.
+- AWS experience.
+- Observability of services.`;
+  const extraction: AiExtraction = {
+    jdRequirements: [
+      { requirement: 'REST APIs', kind: 'hard', priority: 'must', jdQuote: 'Coordinate UAT and validate REST API behavior' },
+      { requirement: 'AWS', kind: 'hard', priority: 'must', jdQuote: 'AWS experience' },
+      { requirement: 'Observability', kind: 'hard', priority: 'must', jdQuote: 'Observability of services' },
+    ],
+    matches: [
+      { requirement: 'REST APIs', status: 'demonstrated', resumeQuote: 'Coordinated UAT for six quarterly releases, preparing scenario sheets and recording defects.', note: null },
+      { requirement: 'AWS', status: 'demonstrated', resumeQuote: 'AWS Certified Cloud Practitioner | 2025', note: null },
+      { requirement: 'Observability', status: 'demonstrated', resumeQuote: 'Known for tracing latency across service boundaries.', note: null },
+    ],
+    resumeSkills: [],
+  };
+  const res = runAtsEngine(resume, jd, { aiEvidence: { model: 't', extraction } });
+  if (!res.success) throw new Error('engine failed');
+  const r = res.result as any;
+  const st = (id: string) => r.skillResults.find((s: any) => s.skillId === id)?.status;
+
+  it('a line that shares no wording with the skill is not counted (UAT is not REST)', () => {
+    expect(st('rest_apis')).not.toBe('inferred');
+  });
+  it('a certification line is not work evidence', () => {
+    expect(st('aws')).not.toBe('inferred');
+  });
+  it('a summary claim is not work evidence', () => {
+    expect(st('monitoring_observability')).not.toBe('inferred');
+  });
+});

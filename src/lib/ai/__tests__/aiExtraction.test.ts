@@ -329,3 +329,28 @@ describe('server cache and rate guard', () => {
     expect(fetchImpl.mock.calls.length).toBeLessThanOrEqual(12);
   });
 });
+
+describe('Gemini overload (503)', () => {
+  const okBody = JSON.stringify({
+    candidates: [{ content: { parts: [{ text: JSON.stringify({ jdRequirements: [], matches: [], resumeSkills: [] }) }] } }],
+  });
+  const R = 'Backend engineer resume. Built REST APIs in Java and Spring Boot for payments, cutting latency by 30 percent.';
+  const J = 'Backend Engineer. Requirements: Java, Spring Boot, REST APIs, PostgreSQL. Two years of experience required.';
+
+  it('retries once and succeeds when the first call is overloaded', async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('overloaded', { status: 503 }))
+      .mockResolvedValueOnce(new Response(okBody, { status: 200 }));
+    const res = await handleAtsExtract({ resumeText: R, jdText: J }, { GEMINI_API_KEY: 'k', GEMINI_RETRY_DELAY_MS: 0 }, fetchImpl as unknown as typeof fetch);
+    expect((res.body as { available: boolean }).available).toBe(true);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('falls back with a plain "overloaded" reason when the retry is overloaded too', async () => {
+    const fetchImpl = vi.fn(async () => new Response('overloaded', { status: 503 }));
+    const res = await handleAtsExtract({ resumeText: R, jdText: J }, { GEMINI_API_KEY: 'k', GEMINI_RETRY_DELAY_MS: 0 }, fetchImpl as unknown as typeof fetch);
+    expect(res.body).toMatchObject({ available: false, reason: 'upstream_error' });
+    expect(String((res.body as { message: string }).message)).toMatch(/overloaded/);
+  });
+});

@@ -36,16 +36,24 @@ for (const [i, p] of pairs.entries()) {
   const jdText = readFileSync(join(DIR, p.jd), 'utf8');
   const t0 = Date.now();
   let body;
-  try {
-    const res = await fetch(`${BASE}/api/ats/extract`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ resumeText, jdText }),
-    });
-    body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-  } catch (e) {
-    console.error(`\nCould not reach ${BASE}. Is "npm run dev" running?`);
-    process.exit(1);
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`${BASE}/api/ats/extract`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resumeText, jdText }),
+      });
+      body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+    } catch (e) {
+      console.error(`\nCould not reach ${BASE}. Is "npm run dev" running?`);
+      process.exit(1);
+    }
+    // Gemini overload or the per-minute guard: wait and try the same pair again (up to 3 times).
+    if (body?.available || !['upstream_error', 'rate_limited', 'timeout'].includes(body?.reason)) break;
+    if (attempt < 3) {
+      console.log(`${p.n}  busy (${body.reason}), retrying in 20s...`);
+      await new Promise((r) => setTimeout(r, 20000));
+    }
   }
   const ms = Date.now() - t0;
   out.results.push({ pair: p.n, resume: p.resume, jd: p.jd, ms, response: body });
