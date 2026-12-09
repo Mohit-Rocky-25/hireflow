@@ -6,6 +6,7 @@
 // ============================================================
 
 import { redactPii } from '../lib/ai/piiRedaction';
+import { AI_PIPELINE } from '../config/aiPipeline';
 import {
   AI_EXTRACTION_PROMPT_VERSION,
   AI_EXTRACTION_RESPONSE_SCHEMA,
@@ -99,6 +100,36 @@ async function callGemini(
   }
 }
 
+// ---- Per-instance cache and rate guard (protects the shared free-tier quota) -------------------
+const serverCache = new Map<string, AtsExtractResult>();
+const callTimes: number[] = [];
+
+function cacheKeyFor(model: string, a: string, b: string): string {
+  let h1 = 5381;
+  let h2 = 52711;
+  const s = `${AI_EXTRACTION_PROMPT_VERSION}\u0000${model}\u0000${a}\u0000${b}`;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = ((h1 << 5) + h1 + c) | 0;
+    h2 = ((h2 << 5) + h2 + c) | 0;
+  }
+  return `${s.length}:${h1}:${h2}`;
+}
+
+/** True when another upstream call is allowed now; records it. */
+function takeCallSlot(now: number, perMinute: number): boolean {
+  while (callTimes.length && now - callTimes[0] > 60_000) callTimes.shift();
+  if (callTimes.length >= perMinute) return false;
+  callTimes.push(now);
+  return true;
+}
+
+/** Test hook: clear the server cache and rate window. */
+export function resetAtsExtractServerState(): void {
+  serverCache.clear();
+  callTimes.length = 0;
+}
+
 /**
  * Validates the request, redacts contact details again (defence in depth), calls Gemini once
  * (plus one retry with the older JSON config if the newer field is rejected) and returns only
@@ -134,6 +165,13 @@ export async function handleAtsExtract(
   const safeJd = redactPii(jdText).text;
   const prompt = buildExtractionPrompt(safeResume, safeJd);
 
+  const key = cacheKeyFor(model, safeResume, safeJd);
+  const hit = serverCache.get(key);
+  if (hit) return hit;
+  if (!takeCallSlot(Date.now(), AI_PIPELINE.serverCallsPerMinute)) {
+    return unavailable('rate_limited', 'HireFlow AI is busy right now, so this scan used the rule engine alone. Try again in a minute.');
+  }
+
   let response: Response;
   try {
     response = await callGemini(prompt, model, apiKey, fetchImpl, false);
@@ -165,7 +203,7 @@ export async function handleAtsExtract(
     return unavailable('invalid_model_output', 'The AI response did not match the expected format.');
   }
 
-  return {
+  const result: AtsExtractResult = {
     status: 200,
     body: {
       available: true,
@@ -178,4 +216,7 @@ export async function handleAtsExtract(
       downgradedClaims: verified.downgradedClaims,
     },
   };
+  if (serverCache.size >= AI_PIPELINE.serverCacheEntries) serverCache.delete(serverCache.keys().next().value as string);
+  serverCache.set(key, result);
+  return result;
 }

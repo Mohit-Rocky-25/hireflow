@@ -267,7 +267,21 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       }
     }
     // AI reading of requirements outside the skill list (often soft skills): shown with the checked quote.
-    const aiOther = (r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.otherRequirements : []).filter((o) => o.priority !== 'context');
+    const softList = r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.softSkills || [] : [];
+    if (softList.length) {
+      const pts = r?.evidencePipeline?.softSkillPoints ?? 0;
+      sub(c, `Soft skills this JD asks for (${pts > 0 ? `+${pts}` : 'no change'} to the score, capped at +2)`);
+      bullets(
+        c,
+        softList.map((o) => {
+          const st = o.status === 'demonstrated' ? 'Shown in your work' : o.status === 'mentioned' ? 'Listed only' : 'Not found';
+          return `${o.requirement} (${o.required === 'must' ? 'must-have' : 'preferred'}): ${st}${o.resumeQuote ? ` - "${o.resumeQuote}"` : ''}`;
+        }),
+        { size: 8.5 }
+      );
+    }
+    const softNames = new Set(softList.map((x) => x.requirement));
+    const aiOther = (r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.otherRequirements : []).filter((o) => o.priority !== 'context' && !softNames.has(o.requirement));
     if (aiOther.length) {
       sub(c, 'Other requirements read by AI (not scored)');
       bullets(
@@ -388,6 +402,11 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     if (r?.penalties?.length) {
       sub(c, 'Deductions');
       bullets(c, r.penalties.map((p: any) => `${p.label || p.id}: -${Math.abs(p.points ?? p.value ?? 0)} - ${p.reason || ''}`), { size: 8.8 });
+    }
+    const softPts = r?.evidencePipeline?.softSkillPoints ?? 0;
+    if (softPts > 0) {
+      sub(c, 'Additions');
+      bullets(c, [`Soft skills the JD asks for: +${softPts} - shown in your own lines (AI-read, capped at +2, never a deduction).`], { size: 8.8 });
     }
   }
 

@@ -54,12 +54,15 @@ export interface EvidencePipelineReport {
     jdQuote: string;
     resumeQuote: string | null;
   }>;
+  /** Soft skills the JD asks for, read by the AI, and the small capped score line they produce. */
+  softSkills: Array<{ requirement: string; required: 'must' | 'nice'; status: MatchStatus; jdQuote: string; resumeQuote: string | null }>;
+  softSkillPoints: number;
   /** AI claims thrown out here because their quote is not in the original text. */
   rejectedClaims: number;
 }
 
 export function rulesOnlyReport(reason?: string): EvidencePipelineReport {
-  return { mode: 'rules', reason, upgraded: [], addedRequirements: [], disagreements: [], otherRequirements: [], rejectedClaims: 0 };
+  return { mode: 'rules', reason, upgraded: [], addedRequirements: [], disagreements: [], otherRequirements: [], softSkills: [], softSkillPoints: 0, rejectedClaims: 0 };
 }
 
 /**
@@ -67,16 +70,44 @@ export function rulesOnlyReport(reason?: string): EvidencePipelineReport {
  * fallback: live runs showed it maps soft requirements to unrelated skills ("shift handovers" →
  * hardware protocols), so a requirement with no skill in its name stays an unscored requirement.
  */
-function skillIdsFor(requirement: string, _jdQuote: string): Array<{ id: string; canonical: string; category: string }> {
+type ReqSkill = { id: string; canonical: string; category: string; span: string; example: boolean };
+
+function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
   const pick = scanSkillMentions(requirement);
+  // Tools given as examples of a practice: inside brackets, or after "such as / e.g. / like / including".
+  const exampleFrom = (() => {
+    const idx = [requirement.indexOf('('), requirement.search(/\b(?:such as|e\.g\.|eg|like|including|for example)\b/i)].filter((i) => i >= 0);
+    return idx.length ? Math.min(...idx) : Infinity;
+  })();
   const seen = new Set<string>();
-  const out: Array<{ id: string; canonical: string; category: string }> = [];
+  const out: ReqSkill[] = [];
   for (const m of pick) {
     if (seen.has(m.skill.id)) continue;
     seen.add(m.skill.id);
-    out.push({ id: m.skill.id, canonical: m.skill.canonical, category: (m.skill as { category?: string }).category || 'general' });
+    out.push({
+      id: m.skill.id,
+      canonical: m.skill.canonical,
+      category: (m.skill as { category?: string }).category || 'general',
+      span: `${m.start}:${m.end}`,
+      example: m.start >= exampleFrom,
+    });
   }
   return out;
+}
+
+/**
+ * Skills a quote that names none of the requirement's skills can back up by wording alone:
+ * - a requirement about one skill (several ids from the SAME words count as one skill);
+ * - "Practice (Tool A, Tool B)": the practice only, never the example tools.
+ * A requirement listing several different tools gets no wording credit.
+ */
+function wordingCreditIds(ids: ReqSkill[]): Set<string> {
+  const spans = new Set(ids.map((s) => s.span));
+  if (spans.size === 1) return new Set(ids.map((s) => s.id));
+  const heads = ids.filter((s) => !s.example);
+  const headSpans = new Set(heads.map((s) => s.span));
+  if (headSpans.size === 1 && heads.length < ids.length) return new Set(heads.map((s) => s.id));
+  return new Set();
 }
 
 const RANK: Record<MatchStatus, number> = { demonstrated: 2, mentioned: 1, missing: 0 };
@@ -192,12 +223,14 @@ export function mergeAiEvidence(
     mapped.add(req.requirement.toLowerCase());
     // A requirement that names several skills ("Python (pandas)") only backs up the skills its quote
     // actually names; otherwise one Python bullet would also count as pandas work.
-    // Wording credit (no tool named in the quote) is only given for a requirement about ONE skill. In a
-    // requirement listing several tools ("GitHub Actions, Jenkins or GitLab CI"), a generic "set up
-    // pipelines" line proves none of the named tools, so only tools named in the quote count.
-    const inQuote = ids.length > 1 && v.quote ? new Set(scanSkillMentions(v.quote).map((m) => m.skill.id)) : null;
+    // A quote that names some of the requirement's skills backs up exactly those. A quote that names none
+    // is judged on wording, and only for the practice itself (see wordingCreditIds): a generic "set up
+    // pipelines" line proves CI/CD, never the GitHub Actions / Jenkins / GitLab CI given as examples.
+    const inQuote = v.quote ? new Set(scanSkillMentions(v.quote).map((m) => m.skill.id)) : new Set<string>();
+    const namesSome = ids.some((x) => inQuote.has(x.id));
+    const allowed = ids.length === 1 ? new Set([ids[0].id]) : namesSome ? inQuote : wordingCreditIds(ids);
     for (const s of ids) {
-      if (inQuote && !inQuote.has(s.id)) continue;
+      if (!allowed.has(s.id)) continue;
       consider(s.id, v);
     }
   }
@@ -290,4 +323,24 @@ export function mergeAiEvidence(
     }
   }
   return skillResults;
+}
+
+/**
+ * Step 3: soft skills the JD asks for. They come from the unscored "other requirements" of kind soft,
+ * and add a small capped bonus on top of the V5 pillars (see AI_PIPELINE). Never a deduction.
+ */
+export function scoreSoftSkills(report: EvidencePipelineReport): number {
+  const soft = report.otherRequirements
+    .filter((o) => o.kind === 'soft' && o.priority !== 'context')
+    .sort((a, b) => (a.priority === 'must' ? 0 : 1) - (b.priority === 'must' ? 0 : 1))
+    .slice(0, AI_PIPELINE.maxSoftRequirements);
+  let pts = 0;
+  for (const o of soft) {
+    const required = o.priority === 'must' ? 'must' : 'nice';
+    report.softSkills.push({ requirement: o.requirement, required, status: o.status, jdQuote: o.jdQuote, resumeQuote: o.resumeQuote });
+    if (o.status === 'demonstrated') pts += required === 'must' ? AI_PIPELINE.softMustPoints : AI_PIPELINE.softNicePoints;
+  }
+  pts = Math.min(AI_PIPELINE.softMaxBonus, pts);
+  report.softSkillPoints = Math.round(pts);
+  return report.softSkillPoints;
 }

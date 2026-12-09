@@ -11,8 +11,23 @@ export const AI_PIPELINE = {
   addedNiceWeight: 2,
   /** At most this many AI-found requirements are added to one JD, so the AI can never reshape a JD. */
   maxAddedRequirements: 6,
+  /**
+   * Soft skills the JD itself asks for (communication, documentation, ...): a separate bonus line on top
+   * of the unchanged V5 pillars. Each soft must-have shown in your own lines adds softMustPoints, each
+   * soft nice-to-have softNicePoints, capped at softMaxBonus. Never a deduction. At most
+   * maxSoftRequirements per JD are read.
+   */
+  softMustPoints: 1,
+  softNicePoints: 0.5,
+  softMaxBonus: 2,
+  maxSoftRequirements: 4,
   /** Client timeout for the AI call; after it the scan runs on rules alone. */
   requestTimeoutMs: 30_000,
   /** Successful AI readings kept per browser session, keyed by resume + JD. */
   cacheEntries: 20,
+  /** Server: successful readings kept per server instance (same resume + JD answered without a new call). */
+  serverCacheEntries: 200,
+  /** Server: Gemini calls allowed per minute per instance, under the free tier's limit, so a burst of
+   *  users gets a clear "busy, rules used" answer instead of a provider error for everyone. */
+  serverCallsPerMinute: 12,
 } as const;
