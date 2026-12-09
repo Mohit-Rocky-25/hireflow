@@ -4,7 +4,6 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { useStore } from './store/useStore';
-import { CinematicLoader } from './components/Loader/CinematicLoader';
 import { Loader as SpruceLoader } from './designs/spruce/layout/Loader';
 import { useTheme } from './lib/theme/useTheme';
 import { DesignGate } from './components/common/DesignGate';
@@ -245,12 +244,9 @@ export default function App() {
   return (
     <ToolErrorBoundary>
       <SkipToContent />
-      {!appReady && (
-        design === 'spruce' ? (
-          <SpruceLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />
-        ) : (
-          <CinematicLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />
-        )
+      {/* Classic opens straight onto the page: no loading screen that makes people wait for nothing. */}
+      {!appReady && design === 'spruce' && (
+        <SpruceLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />
       )}
       <AuthProvider>
       <ProfileProvider>
