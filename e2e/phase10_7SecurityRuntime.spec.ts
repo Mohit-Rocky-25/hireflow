@@ -274,11 +274,11 @@ Responsibilities:
     const jdTextarea = page.locator('textarea').last();
     await jdTextarea.fill(jdPayload);
 
-    const analyzeBtn = page.getByRole('button', { name: /Roast & Analyze Match/i });
+    const analyzeBtn = page.getByRole('button', { name: /Check my resume/i });
     await expect(analyzeBtn).toBeEnabled();
     await analyzeBtn.click();
 
-    const confirmBtn = page.getByRole('button', { name: /Confirm & Run Simulation/i });
+    const confirmBtn = page.getByRole('button', { name: /Run the check/i });
     await expect(confirmBtn).toBeVisible({ timeout: 5000 });
     await confirmBtn.click();
 

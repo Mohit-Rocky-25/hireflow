@@ -121,25 +121,24 @@ export function MatchingDemo() {
       <div className="max-w-[1400px] mx-auto px-6 py-24 page-enter">
 
         {/* Hero */}
-        <div className="text-center mb-12 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-near-black border border-charcoal rounded text-xs font-semibold text-silver uppercase tracking-[1.4px] mb-4 flex-wrap justify-center">
-            <span>TalentLens | Evidence-First Placement Readiness</span>
-            <span className="text-charcoal-deep">|</span>
+        <div className="mb-12 max-w-3xl">
+          <p className="text-[14px] font-medium text-sky mb-3">TalentLens</p>
+          <h1 className="text-[34px] sm:text-[48px] text-white mb-4 leading-[1.08]">
+            Where do I fit, <span className="text-volt">and what should I prepare for?</span>
+          </h1>
+          <p className="text-[16px] sm:text-[17px] text-silver leading-relaxed">
+            Add your resume, pick a company and role, and see which skills you already show, which ones are missing, and what to prepare first.
+          </p>
+          <div className="mt-4 text-[13.5px]">
             <DataProvenanceModal
-              triggerButtonText="Data Sources & Disclosures"
-              triggerButtonClassName="text-volt hover:text-white uppercase tracking-[1px] text-xs font-bold transition-colors cursor-pointer"
+              triggerButtonText="Where the data comes from"
+              triggerButtonClassName="text-sky hover:text-white text-[13.5px] font-medium transition-colors cursor-pointer"
             />
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3.5 tracking-tight leading-[1.08]">
-            Where do I fit, <span className="block text-volt">and what should I prepare for?</span>
-          </h1>
-          <p className="text-[15px] sm:text-[16px] text-silver leading-relaxed font-normal">
-            An evidence-first placement-readiness platform that helps you understand which roles and company paths fit your current profile, identify missing evidence, improve your resume for specific opportunities, and follow a practical preparation plan.
-          </p>
         </div>
 
         {/* Step Progress */}
-        <div ref={sectionSwitcherRef} className="flex items-center justify-center gap-2 mb-10 scroll-mt-28">
+        <div ref={sectionSwitcherRef} className="flex items-center gap-2 mb-10 scroll-mt-28">
           {[
             { n: 1, label: "Your Resume" },
             { n: 2, label: "Company & Role" },

@@ -441,40 +441,38 @@ export function ResumeChecker() {
           <button
             type="button"
             onClick={() => (engineResult ? handleTryAnotherJob() : navigate('/tools'))}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-near-black border border-charcoal text-silver hover:text-white hover:border-volt text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-near-black border border-charcoal text-silver hover:text-white hover:border-sky/60 text-[13px] font-medium transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5px]" />
-            <span>{engineResult ? 'Modify Inputs' : 'Decision Suite'}</span>
+            <span>{engineResult ? 'Change inputs' : 'All tools'}</span>
           </button>
 
           <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded bg-near-black border border-charcoal text-[11px] font-semibold text-silver uppercase tracking-[1px]">
             <span>Tools</span>
             <span className="text-charcoal-deep">/</span>
-            <span className="text-white">ATS Resume Roaster</span>
+            <span className="text-white">ATS Roaster</span>
           </div>
         </div>
 
         {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto mb-8 mt-1 print:mb-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-near-black border border-charcoal text-silver text-xs font-semibold uppercase tracking-[1.4px] mb-4 flex-wrap justify-center">
-            <span>Deterministic ATS Fit Audit</span>
-            <span className="text-charcoal-deep">|</span>
-            <span>Zero-Fabrication Analysis</span>
-            <span className="text-charcoal-deep">|</span>
+        <div className="max-w-3xl mb-8 mt-2 print:mb-4">
+          <p className="text-[14px] font-medium text-sky mb-3">ATS Resume Roaster</p>
+          <h1 className="text-[34px] sm:text-[48px] text-white leading-[1.08] mb-4">
+            How well does your resume match, <span className="text-volt">and what should you improve?</span>
+          </h1>
+          <p className="text-silver text-[16px] sm:text-[17px] leading-relaxed max-w-2xl">
+            Paste your resume and one job description. You get a score, the exact line that proves each requirement, and rewrites built only from your own facts.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px] text-silver/80">
+            <span>Free, no sign-up</span>
+            <span className="h-1 w-1 rounded-full bg-charcoal-deep" aria-hidden="true" />
+            <span>Runs in your browser</span>
+            <span className="h-1 w-1 rounded-full bg-charcoal-deep" aria-hidden="true" />
             <DataProvenanceModal
-              triggerButtonText="Data Sources & Disclosures"
-              triggerButtonClassName="text-volt hover:text-white uppercase tracking-[1px] text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1"
+              triggerButtonText="Where the data comes from"
+              triggerButtonClassName="text-sky hover:text-white text-[13.5px] font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
             />
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.12] mb-3.5">
-            How well does your resume match,{' '}
-            <span className="block text-volt">
-              and what should you improve?
-            </span>
-          </h1>
-          <p className="text-silver text-[15px] sm:text-[16px] leading-relaxed max-w-2xl mx-auto font-normal">
-            Audit your resume against any target job description. Receive deterministic keyword scoring, verbatim citations, and actionable bullet rewrites calibrated to engineering hiring bars.
-          </p>
         </div>
 
         {/* Input Panel Section */}

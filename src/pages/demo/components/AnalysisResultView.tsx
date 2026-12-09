@@ -342,7 +342,7 @@ export function AnalysisResultView({
             <div className="text-right">
               {isInvalid ? (
                 <>
-                  <span className="text-2xl sm:text-3xl font-black text-danger">UNSCOREABLE</span>
+                  <span className="text-2xl sm:text-3xl font-black text-danger">Can't be scored</span>
                   <div className="text-xs uppercase text-silver mt-1">
                     Non-Resume Input Refused
                   </div>

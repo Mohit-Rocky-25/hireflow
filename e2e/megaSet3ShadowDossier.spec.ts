@@ -52,8 +52,8 @@ test.describe('Mega Set 3 — Browser E2E: V5 Roaster, Opt-In V5.1 Shadow, Ident
     await textareas.nth(1).click();
     await textareas.nth(1).fill(JD);
     await expect(textareas.nth(1)).toHaveValue(JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    const confirmBtn = page.getByRole('button', { name: /Confirm & Run Simulation/i }).first();
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    const confirmBtn = page.getByRole('button', { name: /Run the check/i }).first();
     if (await confirmBtn.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true).catch(() => false)) {
       await confirmBtn.click();
     }
@@ -91,7 +91,7 @@ test.describe('Mega Set 3 — Browser E2E: V5 Roaster, Opt-In V5.1 Shadow, Ident
     await textareas.nth(1).click();
     await textareas.nth(1).fill(JD);
     await expect(textareas.nth(1)).toHaveValue(JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
+    await page.getByRole('button', { name: /Check my resume/i }).click();
     if (await confirmBtn.waitFor({ state: 'visible', timeout: 6_000 }).then(() => true).catch(() => false)) {
       await confirmBtn.click();
     }

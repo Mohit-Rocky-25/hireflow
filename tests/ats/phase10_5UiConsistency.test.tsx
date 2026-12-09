@@ -286,7 +286,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       expect(html).toContain('PROTOTYPE');
       expect(html).toContain('DIRECT IMPLEMENTATION');
       expect(html).not.toContain('VERIFIED EXACT');
-      expect(html).not.toContain('DIRECTLY SUPPORTED');
+      expect(html).not.toContain('Directly supported');
     });
 
     it('never labels RELATED_ONLY or CONTRADICTED as verified or directly supported', () => {
@@ -376,11 +376,11 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       );
 
       expect(html).toContain('Non-Equivalent');
-      expect(html).toContain('RELATED ONLY');
+      expect(html).toContain('Related only');
       expect(html).toContain('VERIFIED EXACT');
       expect(html).toContain('Contradicted');
       expect(html).toContain('CONTRADICTED');
-      expect(html).not.toContain('DIRECTLY SUPPORTED');
+      expect(html).not.toContain('Directly supported');
     });
   });
 

@@ -289,7 +289,7 @@ export function ScanHistoryPage() {
 
                           <div className="flex items-center gap-3">
                             <div className="text-right">
-                              <span className="text-[10px] text-neutral-500 font-mono block">OVERALL</span>
+                              <span className="text-[10px] text-neutral-500 font-mono block">Overall</span>
                               <span className="text-base font-bold font-mono text-volt">
                                 {s.scores.overall || s.scores.finalScore || '—'}
                               </span>

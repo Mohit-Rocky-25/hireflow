@@ -65,7 +65,7 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
 
     // 5. Open existing tools & verify routes load cleanly
     await page.goto('/tools/resume-checker');
-    await expect(page.getByPlaceholder(/Paste your complete resume here/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByPlaceholder(/Paste your full resume here/i)).toBeVisible({ timeout: 15_000 });
 
     await page.goto('/demo');
     await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 15_000 });

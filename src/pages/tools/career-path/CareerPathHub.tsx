@@ -92,53 +92,40 @@ export function CareerPathHub() {
       <PublicNavbar />
 
       {/* Hero Section */}
-      <section className="relative flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-near-black border border-charcoal text-silver text-xs font-bold tracking-wide uppercase mb-6">
-            <span>India Market | INR (₹) Career Intelligence</span>
-          </div>
-
-          {/* Very Large Heading (Marketing Display scale) */}
-          <h1 className="font-black tracking-tight text-white leading-tight max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
-            Career Trajectory
+      <section className="relative px-4 sm:px-6 lg:px-8 pt-32 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-10 right-0 h-[340px] w-[460px] rounded-full bg-sky/[0.07] blur-[120px]" />
+        <div className="relative max-w-6xl mx-auto">
+          <p className="text-[14px] font-medium text-sky">Career Path · India, salaries in INR</p>
+          <h1 className="mt-3 text-white leading-[1.05] max-w-4xl text-[40px] sm:text-[56px] lg:text-[64px]">
+            From campus to the company you want.
           </h1>
-
-          {/* One-line subheading */}
-          <p className="mt-6 text-base sm:text-lg md:text-xl text-silver max-w-3xl font-normal leading-relaxed">
-            Plan your path from campus to your dream company: real eligibility rules, fresher CTC in INR, and the exact steps to get there.
+          <p className="mt-5 text-[17px] sm:text-[18px] text-silver max-w-2xl leading-relaxed">
+            Real eligibility rules, fresher salary bands in INR, and the steps that get you from where you are to the role you want.
           </p>
-
-          {/* Quick Action Navigation Buttons: exactly ONE Neon Primary, ONE Ghost */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               to="/tools/career-path/dream-job-roadmap"
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded bg-volt !text-black hover:bg-[#1d1d1d] hover:!text-white font-black text-sm border border-volt transition-colors min-h-[44px]"
+              className="group inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-volt !text-black hover:bg-[#ebf059] font-semibold text-[15px] transition-colors"
             >
-              <Compass className="w-4 h-4 !text-black group-hover:!text-white" />
-              <span className="!text-black group-hover:!text-white">Build my roadmap</span>
-              <ArrowRight className="w-4 h-4 !text-black group-hover:!text-white" />
+              <span className="!text-black">Build my roadmap</span>
+              <ArrowRight className="w-4 h-4 !text-black transition-transform group-hover:translate-x-1" />
             </Link>
-
             <Link
               to="/tools/career-path/company-levels"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded bg-black hover:bg-near-black text-white font-bold text-sm border border-olive-border transition-colors min-h-[44px]"
+              className="inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-transparent text-white font-semibold text-[15px] border border-charcoal hover:border-sky/60 hover:text-sky transition-colors"
             >
-              <Building2 className="w-4 h-4 text-silver" />
-              <span>Company Levels &amp; Pay</span>
+              Company levels and pay
             </Link>
+            <button
+              type="button"
+              onClick={scrollToSection}
+              className="inline-flex items-center gap-1.5 px-3 h-12 text-[15px] font-medium text-silver hover:text-white transition-colors"
+              aria-label="Scroll down to tool showcases"
+            >
+              See all career tools
+              <ChevronDown className="w-4 h-4" />
+            </button>
           </div>
-
-          {/* Subtle Scroll Cue */}
-          <button
-            type="button"
-            onClick={scrollToSection}
-            className="mt-16 sm:mt-20 inline-flex flex-col items-center gap-2 text-xs font-bold text-silver hover:text-volt transition-colors rounded p-2 cursor-pointer"
-            aria-label="Scroll down to tool showcases"
-          >
-            <span>Explore the Tools</span>
-            <ChevronDown className="w-4 h-4" />
-          </button>
         </div>
       </section>
 

@@ -50,8 +50,8 @@ for (const design of ['neon-volt', 'spruce'] as const) {
 
     const scan = async () => {
       if (design === 'neon-volt') {
-        await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-        const confirm = page.getByRole('button', { name: /Confirm & Run/i }).first();
+        await page.getByRole('button', { name: /Check my resume/i }).click();
+        const confirm = page.getByRole('button', { name: /Run the check/i }).first();
         if (await confirm.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false)) await confirm.click();
       } else {
         await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
@@ -68,7 +68,7 @@ for (const design of ['neon-volt', 'spruce'] as const) {
     // 2. Turn it on and scan again: one call, contact details removed, reading used.
     await page.getByTestId('ai-evidence-panel').getByRole('checkbox').check();
     await page.getByRole('button', { name: /Scan again with AI reading/i }).click();
-    const confirm = page.getByRole('button', { name: /Confirm & Run/i }).first();
+    const confirm = page.getByRole('button', { name: /Run the check/i }).first();
     if (await confirm.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false)) await confirm.click();
     await expect.poll(() => calls.length, { timeout: 20_000 }).toBe(1);
     expect(calls[0]).not.toContain('@'); // the email address never leaves the browser

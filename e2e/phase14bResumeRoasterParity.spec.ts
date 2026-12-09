@@ -101,9 +101,9 @@ async function runThemeScenario(
   await expect(textareas.nth(1)).toHaveValue(jd);
 
   if (theme === 'neon-volt') {
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
+    await page.getByRole('button', { name: /Check my resume/i }).click();
     // Modal opens when JD has requirements; wait up to 4s and confirm if visible
-    const confirmBtn = page.getByRole('button', { name: /Confirm/i }).first();
+    const confirmBtn = page.getByRole('button', { name: /Run the check/i }).first();
     const hasModal = await confirmBtn.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false);
     if (hasModal) {
       await confirmBtn.click();

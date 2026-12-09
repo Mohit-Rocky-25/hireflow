@@ -28,30 +28,30 @@ const STYLE = {
   classic: {
     section: 'bg-black border-t border-charcoal',
     sectionAlt: 'bg-[#070707] border-t border-charcoal',
-    eyebrow: 'text-[12px] font-bold uppercase tracking-[1.6px] text-volt',
-    h2: 'text-[34px] sm:text-[48px] font-black tracking-tight text-white leading-[1.04]',
-    h3: 'text-[19px] font-bold text-white tracking-tight',
+    eyebrow: 'text-[13px] font-semibold text-sky',
+    h2: 'text-[34px] sm:text-[48px] font-semibold text-white leading-[1.08]',
+    h3: 'text-[20px] font-semibold text-white',
     lead: 'text-[17px] sm:text-[18px] text-silver leading-relaxed',
     body: 'text-[14.5px] text-silver leading-relaxed',
     muted: 'text-[13px] text-silver/70',
     card: 'rounded-2xl bg-near-black border border-charcoal',
-    cardHover: 'hover:border-volt/60 hover:-translate-y-1 transition-all duration-300',
+    cardHover: 'hover:border-sky/50 hover:-translate-y-1 transition-all duration-300',
     accent: 'text-volt',
     accentBg: 'bg-volt text-black',
     soft: 'bg-black border border-charcoal',
     rule: 'border-charcoal',
     btnPrimary:
-      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded bg-volt !text-black font-black text-[13px] uppercase tracking-[1.2px] border border-volt hover:bg-[#ebf059] transition-colors',
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-volt !text-black font-semibold text-[15px] border border-volt hover:bg-[#ebf059] transition-colors',
     btnGhost:
-      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded border border-charcoal text-white font-semibold text-[13px] uppercase tracking-[1.2px] hover:border-volt/60 transition-colors',
-    num: 'font-mono text-volt',
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl border border-charcoal text-white font-semibold text-[15px] hover:border-sky/60 hover:text-sky transition-colors',
+    num: 'font-mono text-sky',
     paper: 'rounded-2xl bg-[#0d0d0b] border border-charcoal',
     paperInk: 'text-white',
     paperBody: 'text-silver',
     paperRule: 'border-charcoal',
     paperAccent: 'text-volt',
     paperGood: 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30',
-    paperMid: 'bg-volt/10 text-volt border border-volt/30',
+    paperMid: 'bg-sky/10 text-sky border border-sky/30',
     paperBad: 'bg-[#ff8a70]/10 text-[#ff8a70] border border-[#ff8a70]/30',
   },
   spruce: {
@@ -87,7 +87,7 @@ const STYLE = {
   },
 } as const;
 
-const GLOW = { classic: 'rgba(250,255,105,0.09)', spruce: 'rgba(16,185,129,0.10)' } as const;
+const GLOW = { classic: 'rgba(124,200,255,0.10)', spruce: 'rgba(16,185,129,0.10)' } as const;
 
 function Wrap({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
@@ -460,7 +460,7 @@ function Audiences({ v }: { v: Variant }) {
   return (
     <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-who">
       <Wrap>
-        <Heading v={v} eyebrow="Who it is for" title={<span id="lp-who">Wherever you are starting from.</span>} center />
+        <Heading v={v} eyebrow="Who it is for" title={<span id="lp-who">Wherever you are starting from.</span>} />
         <Stagger className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5" gap={0.12}>
           {AUDIENCES.map((a) => (
             <StaggerItem key={a.who} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-7`}>
@@ -487,9 +487,9 @@ function Faq({ v }: { v: Variant }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-faq">
-      <Wrap className="max-w-[880px]">
-        <Heading v={v} eyebrow="Straight answers" title={<span id="lp-faq">Questions candidates ask us.</span>} center />
-        <div className={`mt-12 border-t ${s.rule}`}>
+      <Wrap>
+        <Heading v={v} eyebrow="Straight answers" title={<span id="lp-faq">Questions candidates ask us.</span>} />
+        <div className={`mt-12 max-w-[880px] border-t ${s.rule}`}>
           {FAQ.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -537,17 +537,17 @@ function FinalCta({ v }: { v: Variant }) {
     <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-cta">
       <Wrap>
         <Reveal>
-        <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-20 text-center`}>
+        <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-16`}>
           <CursorGlow color={GLOW[v]} size={560} />
           <div className="relative">
           <p className={s.eyebrow}>Free · no account needed to scan</p>
-          <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px] mx-auto`}>
+          <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px]`}>
             Make your next application your <span className={s.accent}>strongest</span> one.
           </h2>
-          <p className={`${s.lead} mt-5 max-w-[620px] mx-auto`}>
+          <p className={`${s.lead} mt-5 max-w-[620px]`}>
             Bring one resume and one job you want. In a few minutes you will know what it shows, what it hides, and what to do next.
           </p>
-          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3">
             <Link to="/tools/resume-checker" className={`${s.btnPrimary} group/btn hover:-translate-y-0.5 transition-transform`}>
               Scan my resume <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
             </Link>
@@ -555,7 +555,7 @@ function FinalCta({ v }: { v: Variant }) {
               Explore TalentLens
             </Link>
           </div>
-          <p className={`${s.muted} mt-6 flex items-center justify-center gap-1.5`}>
+          <p className={`${s.muted} mt-6 flex items-center gap-1.5`}>
             <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No sign-up to scan.
           </p>
           </div>

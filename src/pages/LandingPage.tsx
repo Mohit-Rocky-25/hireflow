@@ -46,23 +46,29 @@ export function LandingPage() {
           animate={{ scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-8%] top-[240px] h-[420px] w-[520px] rounded-full bg-sky/[0.08] blur-[130px]"
+          animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        />
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-[960px] mx-auto flex flex-col items-center">
             
             {/* Uppercase Section Overline */}
             <motion.p
-              initial={{ opacity: 0, y: 10, letterSpacing: '6px' }}
-              animate={{ opacity: 1, y: 0, letterSpacing: '1.4px' }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: EASE }}
-              className="text-[13px] sm:text-[14px] font-semibold text-silver uppercase tracking-[1.4px] mb-6 select-none"
+              className="text-[14px] sm:text-[15px] font-medium text-sky mb-6 select-none"
             >
               Candidate Career Decision Suite
             </motion.p>
 
             {/* Display Mega Headline */}
-            <h1 className="text-[40px] sm:text-[64px] md:text-[80px] lg:text-[96px] font-black text-white leading-[1.0] tracking-tight mb-8">
-              <RiseWords text="TAKE CONTROL OF YOUR" delay={0.1} />
-              <RiseWords text="CAREER." delay={0.5} className="text-volt" />
+            <h1 className="text-[44px] sm:text-[64px] md:text-[78px] lg:text-[88px] font-semibold text-white leading-[1.02] mb-8">
+              <RiseWords text="Take control of your" delay={0.1} />
+              <RiseWords text="career." delay={0.5} className="text-volt" />
             </h1>
 
             {/* Subtitle */}
@@ -87,25 +93,25 @@ export function LandingPage() {
               <Link to="/demo" className="w-full sm:w-auto">
                 <button
                   type="button"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[48px] px-8 rounded text-[14px] font-bold uppercase tracking-[1.2px] !text-black bg-volt hover:bg-[#1d1d1d] hover:!text-white border border-volt transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none hover:-translate-y-0.5 transition-transform"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-volt hover:bg-[#1d1d1d] hover:!text-white border border-volt transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none hover:-translate-y-0.5 transition-transform"
                 >
-                  <span className="!text-black group-hover:!text-white font-black">TRY TALENTLENS</span>
+                  <span className="!text-black group-hover:!text-white font-semibold">Try TalentLens</span>
                 </button>
               </Link>
               <Link to="/tools/resume-checker" className="w-full sm:w-auto">
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[48px] px-8 rounded text-[14px] font-semibold uppercase tracking-[1.2px] text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-volt/60 transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-sky/60 hover:text-sky transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
                 >
-                  <span>ATS ROASTER</span>
+                  <span>ATS Roaster</span>
                 </button>
               </Link>
               <Link to="/tools" className="w-full sm:w-auto">
                 <button
                   type="button"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[48px] px-8 rounded text-[14px] font-semibold uppercase tracking-[1.2px] text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-volt/60 transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-sky/60 hover:text-sky transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
                 >
-                  <span>DECISION SUITE</span>
+                  <span>All tools</span>
                 </button>
               </Link>
             </motion.div>
@@ -116,22 +122,22 @@ export function LandingPage() {
             <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left" gap={0.1}>
               
               {/* Card 1: Employers (Wide 2-col) */}
-              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-volt/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
+                    <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
                       Company Directory
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-400 font-semibold uppercase">
-                      ENTERPRISE READY
+                    <span className="text-[12px] text-sky font-semibold">
+                      Public sources
                     </span>
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
                       <CountUp value={TOTAL_COMPANIES} />
                     </div>
-                    <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
+                    <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
                       Top Employers &amp; Recruiters
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
@@ -142,22 +148,22 @@ export function LandingPage() {
               </StaggerItem>
 
               {/* Card 2: Roles */}
-              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-volt/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
+                    <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
                       Calibrated Roles
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-400 font-semibold uppercase">
-                      CALIBRATED
+                    <span className="text-[12px] text-sky font-semibold">
+                      Role by role
                     </span>
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
                       <CountUp value={TOTAL_ROLES} />
                     </div>
-                    <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
+                    <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
                       Calibrated Roles
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
@@ -167,49 +173,49 @@ export function LandingPage() {
                 </div>
               </StaggerItem>
 
-              {/* Card 3: Deep ATS Audit */}
-              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-volt/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              {/* Card 3: Proof-based ATS check */}
+              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
-                      Zero-Egress Security
+                    <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
+                      Resume check
                     </span>
-                    <span className="font-mono text-[10px] text-volt font-semibold uppercase">
-                      INVARIANT
+                    <span className="text-[12px] text-sky font-semibold">
+                      Quoted proof
                     </span>
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
                       6-Layer
                     </div>
-                    <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
-                      Deep ATS Audit
+                    <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
+                      Proof-based ATS check
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      Harsh citations, invariant scoring &amp; exact gap fixes.
+                      Every verdict quotes your own line, with a clear fix for each gap.
                     </p>
                   </div>
                 </div>
               </StaggerItem>
 
               {/* Card 4: Campus Intelligence (Wide 2-col) */}
-              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-volt/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
+                    <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
                       Campus Programs
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-400 font-semibold uppercase">
-                      LIVE INTAKE
+                    <span className="text-[12px] text-sky font-semibold">
+                      2026–27
                     </span>
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
                       &apos;26-27
                     </div>
-                    <p className="text-[18px] sm:text-[20px] font-bold text-white mb-2 tracking-tight">
+                    <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
                       Campus Intelligence
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
@@ -224,7 +230,7 @@ export function LandingPage() {
           {/* Calibrated Employers Strip with Authentic Vector Logos & Disclosures */}
           <div className="mt-14 max-w-[1280px] mx-auto text-left">
             <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-              <p className="text-[12px] font-semibold text-silver uppercase tracking-[1.4px]">
+              <p className="text-[14px] font-medium text-silver">
                 {PLATFORM_DATA_META.companyCounts.fullProfiles} Detailed Company Profiles &amp; {PLATFORM_DATA_META.companyCounts.basicListings} Directory Listings
               </p>
               <DataProvenanceModal triggerButtonText="Data Sources & Disclosures" />
@@ -235,7 +241,7 @@ export function LandingPage() {
                 <Link
                   key={company.id}
                   to={`/demo/company/${company.id}`}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-near-black border border-charcoal text-[12px] font-semibold uppercase tracking-[1px] text-white hover:text-volt hover:border-volt/60 hover:-translate-y-0.5 transition-all group"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-near-black border border-charcoal text-[13px] font-medium text-white hover:text-sky hover:border-sky/50 hover:-translate-y-0.5 transition-all group"
                 >
                   <CompanyLogo company={company} size="xs" showBorder={false} interactive={false} />
                   <span>{company.name}</span>

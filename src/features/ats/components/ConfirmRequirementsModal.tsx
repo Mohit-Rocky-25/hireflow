@@ -140,15 +140,12 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
         <div className="flex items-center justify-between p-6 border-b border-charcoal bg-black">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded bg-near-black border border-charcoal text-volt">
-                <Search className="w-5 h-5 stroke-[1.5px]" />
-              </span>
-              <h2 className="text-xl font-bold text-white uppercase tracking-tight">
-                Confirm Job Requirements
+              <h2 className="text-[22px] text-white">
+                Confirm what this job requires
               </h2>
             </div>
-            <p className="text-xs text-silver mt-1">
-              Review what this job description actually requires before running the simulation.
+            <p className="text-[14px] text-silver mt-1">
+              Check the requirements we pulled from the job description. Move or remove any that look wrong, then run the check.
             </p>
           </div>
           <button
@@ -165,12 +162,11 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           {/* Must-Haves Section */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase tracking-[1.4px] text-volt flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-volt stroke-[1.5px]" />
-                Must-Have Requirements ({mustHaves.length})
+              <span className="text-[14px] font-semibold text-volt">
+                Must-haves ({mustHaves.length})
               </span>
-              <span className="text-[11px] text-silver uppercase tracking-[1px]">
-                Full weight in coverage pillar
+              <span className="text-[12.5px] text-silver">
+                Count fully towards the score
               </span>
             </div>
 
@@ -183,7 +179,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                 {mustHaves.map((item) => (
                   <div
                     key={item.text}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-volt/60 transition-colors gap-2"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
@@ -208,8 +204,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal text-silver hover:text-white transition-colors uppercase tracking-[1px]"
                         title="Move to Nice-to-Have"
                       >
-                        <ArrowRightLeft className="w-3 h-3 text-silver stroke-[1.5px]" />
-                        <span>Make Nice</span>
+                        <span>Move to nice-to-have</span>
                       </button>
                       <button
                         onClick={() => handleDelete(item.text, 'must')}
@@ -228,11 +223,11 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           {/* Nice-to-Haves Section */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase tracking-[1.4px] text-silver flex items-center gap-1.5">
-                Nice-to-Have / Preferred ({niceToHaves.length})
+              <span className="text-[14px] font-semibold text-sky">
+                Nice-to-haves ({niceToHaves.length})
               </span>
-              <span className="text-[11px] text-silver uppercase tracking-[1px]">
-                Secondary differentiator credit
+              <span className="text-[12.5px] text-silver">
+                Add a little extra credit
               </span>
             </div>
 
@@ -245,7 +240,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                 {niceToHaves.map((item) => (
                   <div
                     key={item.text}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-volt/60 transition-colors gap-2"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
@@ -270,8 +265,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal text-silver hover:text-white transition-colors uppercase tracking-[1px]"
                         title="Move to Must-Have"
                       >
-                        <ArrowRightLeft className="w-3 h-3 text-silver stroke-[1.5px]" />
-                        <span>Make Must</span>
+                        <span>Move to must-have</span>
                       </button>
                       <button
                         onClick={() => handleDelete(item.text, 'nice')}
@@ -291,10 +285,9 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           {unrecognized.length > 0 && (
             <div className="p-4 rounded bg-black border border-charcoal space-y-3">
               <div className="flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-pale-yellow shrink-0 mt-0.5 stroke-[1.5px]" />
                 <div>
                   <h4 className="text-xs font-bold text-white uppercase tracking-[1.4px]">
-                    Unrecognized JD Cue Terms ({unrecognized.length})
+                    Terms we don't recognise yet ({unrecognized.length})
                   </h4>
                   <p className="text-[11px] text-silver mt-1">
                     These terms were highlighted in cue phrases like "must have" or "experience with" but are not yet in the standard skills taxonomy. Adopt them if they are genuine requirements:
@@ -362,7 +355,6 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               type="submit"
               className="inline-flex items-center gap-1 px-3 py-2 rounded bg-near-black hover:bg-hover-gray border border-charcoal text-white text-xs font-semibold uppercase tracking-[1px] transition-colors"
             >
-              <Plus className="w-3.5 h-3.5 stroke-[1.5px]" />
               <span>Add</span>
             </button>
           </form>
@@ -378,9 +370,9 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           </button>
           <button
             onClick={handleSubmit}
-            className="px-5 py-2 text-xs font-bold uppercase tracking-[1.4px] rounded bg-volt text-[#151515] border border-volt hover:bg-[#1d1d1d] hover:text-white transition-colors"
+            className="px-5 py-2.5 text-[14px] font-semibold rounded-lg bg-volt text-[#151515] border border-volt hover:bg-[#1d1d1d] hover:text-white transition-colors"
           >
-            Confirm &amp; Run Simulation ({mustHaves.length} Must-Haves)
+            Run the check ({mustHaves.length} must-haves)
           </button>
         </div>
       </div>

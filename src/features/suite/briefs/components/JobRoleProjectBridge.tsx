@@ -7,6 +7,7 @@
 // option to close their skill holes and ace technical interviews.
 // ============================================================
 
+import { PLATFORM_DATA_META } from '@/data/meta';
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -68,15 +69,12 @@ export function JobRoleProjectBridge({
       {/* ── Section Header ── */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-charcoal">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-black border border-volt/40 text-[11px] font-mono font-bold uppercase tracking-wider text-volt">
-            <Hammer className="w-3.5 h-3.5 text-volt" />
-            <span>Target Role Skill Blueprint · Multi-Option Project Bridge</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            Required Skills &amp; Recommended Project Paths
+          <p className="text-[13px] font-medium text-sky">Skills and projects</p>
+          <h2 className="text-[26px] sm:text-[30px] text-white">
+            What this job needs, and how to prove the rest
           </h2>
-          <p className="text-xs sm:text-sm text-silver max-w-2xl leading-relaxed">
-            Skills extracted from your target job description matched against your resume evidence. Left-out skills are mapped to 3–4 tailored, production-grade project options so you can choose the track and stack that fits you best.
+          <p className="text-[15px] text-silver max-w-2xl leading-relaxed">
+            Every skill from the job description, checked against your resume. For the ones you can't show yet, pick one project that makes you build them.
           </p>
         </div>
 
@@ -128,7 +126,7 @@ export function JobRoleProjectBridge({
           <div className="bg-black/80 rounded-lg border border-charcoal p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-volt font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-volt" /> Verified Evidence ({matchResult.verifiedCount})
+                <CheckCircle2 className="w-3.5 h-3.5 text-volt" /> Shown in your resume ({matchResult.verifiedCount})
               </span>
               <span className="text-silver/60">Sufficient Resume Proof</span>
             </div>
@@ -154,7 +152,7 @@ export function JobRoleProjectBridge({
           <div className="bg-black/80 rounded-lg border border-charcoal p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-danger font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5 text-danger" /> Left-Out Skill Holes ({matchResult.gapCount})
+                <AlertCircle className="w-3.5 h-3.5 text-danger" /> Not shown yet ({matchResult.gapCount})
               </span>
               <span className="text-silver/60">Candidate Missing Proof</span>
             </div>
@@ -183,23 +181,19 @@ export function JobRoleProjectBridge({
       <div className="pt-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-volt/10 border border-volt/30 text-[10px] font-mono font-bold uppercase tracking-wider text-volt mb-1.5">
-              <Hammer className="w-3 h-3 text-volt" />
-              <span>Multi-Option Strategy · Choose Either Option</span>
-            </div>
-            <h3 className="text-sm font-bold font-mono uppercase tracking-wider text-white flex items-center gap-2">
-              <Hammer className="w-4 h-4 text-volt" />
-              <span>Recommended Project Paths To Fill Skill Gaps ({matchResult.recommendations.length} Options)</span>
+            <p className="text-[13px] font-medium text-sky mb-1.5">Pick any one</p>
+            <h3 className="text-[22px] text-white">
+              {matchResult.recommendations.length} projects that would close these gaps
             </h3>
-            <p className="text-xs text-silver mt-0.5 max-w-2xl">
-              Each option below is an independent, production-grade project that covers your target role skill gaps. Choose whichever technology stack or architectural focus best matches your background.
+            <p className="text-[14px] text-silver mt-1 max-w-2xl">
+              Each one is a complete project on its own. Choose the stack that fits what you already know.
             </p>
           </div>
           <Link
             to="/tools/build-briefs"
-            className="text-xs font-mono text-volt hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-[14px] font-medium text-sky hover:underline inline-flex items-center gap-1 shrink-0"
           >
-            <span>Browse Full Catalog</span>
+            <span>See all {PLATFORM_DATA_META.catalogCounts.buildBriefs} briefs</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -215,18 +209,18 @@ export function JobRoleProjectBridge({
             return (
               <div
                 key={brief.id}
-                className="shiny-edge-card bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between space-y-4 hover:border-volt/60 transition-colors"
+                className="shiny-edge-card bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between space-y-4 hover:border-sky/50 transition-colors"
               >
                 <div className="space-y-3">
                   {/* Track / Option Header Badge */}
                   <div className="flex items-center justify-between gap-2 border-b border-charcoal/80 pb-2.5">
-                    <span className="px-2 py-1 rounded bg-[#161616] border border-volt/40 text-volt text-[11px] font-mono font-bold tracking-tight inline-flex items-center gap-1.5">
+                    <span className="px-2 py-1 rounded-md bg-sky/10 border border-sky/30 text-sky text-[12.5px] font-semibold inline-flex items-center gap-1.5">
                       <Layers className="w-3 h-3 text-volt shrink-0" />
                       <span>{optionTitle}</span>
                     </span>
                     {percentCovered !== null && percentCovered > 0 && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-volt/10 text-volt border border-volt/30 font-semibold shrink-0">
-                        {percentCovered}% Gaps Closed
+                      <span className="text-[12px] px-2 py-0.5 rounded-md bg-volt/10 text-volt border border-volt/30 font-semibold shrink-0">
+                        Closes {percentCovered}% of gaps
                       </span>
                     )}
                   </div>
@@ -268,7 +262,7 @@ export function JobRoleProjectBridge({
                       <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider">
                         <span className="text-volt flex items-center gap-1">
                           <Check className="w-3 h-3 text-volt" />
-                          <span>Closes Your Left-Out Skill Holes:</span>
+                          <span>Closes these gaps:</span>
                         </span>
                         <span className="text-silver/70">
                           {matchedGapSkills.length} of {matchResult.gapCount || matchedGapSkills.length} skills
@@ -291,7 +285,7 @@ export function JobRoleProjectBridge({
                   {reinforcedSkills && reinforcedSkills.length > 0 && (
                     <div className="px-2.5 py-1.5 rounded bg-black border border-charcoal/80 text-[11px] font-mono flex items-center gap-1.5 text-silver/80">
                       <CheckCircle2 className="w-3 h-3 text-volt shrink-0" />
-                      <span className="text-[10px] uppercase font-bold text-volt/90">Leverages Your Strengths:</span>
+                      <span className="text-[12.5px] font-semibold text-sky">Builds on what you have:</span>
                       <span className="text-white truncate">{reinforcedSkills.slice(0, 3).join(', ')}</span>
                     </div>
                   )}
@@ -308,7 +302,7 @@ export function JobRoleProjectBridge({
                   <div className="p-2.5 rounded bg-near-black/60 border border-charcoal text-xs space-y-1">
                     <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-silver flex items-center gap-1">
                       <TrendingUp className="w-3 h-3 text-volt" />
-                      <span>Interview Proof Point / Recruiter Signal:</span>
+                      <span>What to show in an interview:</span>
                     </p>
                     <p className="text-silver/90 italic text-[11px] leading-relaxed line-clamp-2">
                       "{interviewProofPoint}"
@@ -324,14 +318,14 @@ export function JobRoleProjectBridge({
                     className="px-3 py-1.5 rounded bg-[#141414] hover:bg-near-black border border-charcoal hover:border-silver text-xs font-mono font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5 text-volt" />
-                    <span>Preview Architecture</span>
+                    <span>Preview the design</span>
                   </button>
 
                   <Link
                     to={`/tools/build-briefs?query=${encodeURIComponent(brief.title)}`}
                     className="px-3 py-1.5 rounded bg-volt text-black hover:bg-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
                   >
-                    <span>Choose Option</span>
+                    <span>Choose this one</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

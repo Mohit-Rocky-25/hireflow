@@ -95,17 +95,6 @@ export function PublicNavbar() {
       {/* ── Left: Home, Back, Forward, Logo, and TOOLS HUB ── */}
       <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
         <div className="flex items-center gap-1 sm:gap-1.5">
-          {/* Home button */}
-          <button
-            type="button"
-            title="Go to Home"
-            aria-label="Go to home"
-            onClick={() => navigate('/')}
-            className="w-8 h-8 rounded-full border border-[#24241c] bg-[#16160f]/60 flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors focus-visible:outline-2 focus-visible:outline-[#faff69] cursor-pointer"
-          >
-            <Home className="w-3.5 h-3.5" />
-          </button>
-
           {/* Back button */}
           <button
             type="button"
@@ -117,16 +106,6 @@ export function PublicNavbar() {
             <ArrowLeft className="w-3.5 h-3.5" />
           </button>
 
-          {/* Forward button */}
-          <button
-            type="button"
-            title="Go forward"
-            aria-label="Go forward"
-            onClick={() => navigate(1)}
-            className="w-8 h-8 rounded-full border border-[#24241c] bg-[#16160f]/60 flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors focus-visible:outline-2 focus-visible:outline-[#faff69] cursor-pointer max-sm:hidden"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         {/* Logo */}
@@ -134,32 +113,30 @@ export function PublicNavbar() {
           <span className="w-[30px] h-[30px] rounded-lg border border-[#24241c] bg-[#16160f] flex items-center justify-center text-sm font-black text-[#faff69]">
             H
           </span>
-          <span className="max-sm:hidden tracking-wider text-[15px]">HIREFLOW</span>
+          <span className="max-sm:hidden tracking-wider text-[15px]">HireFlow</span>
         </Link>
 
         {/* Tools Hub Pill */}
         <Link
           to="/tools"
-          className="h-[36px] px-3.5 sm:px-4 rounded-full bg-[#faff69] text-[#090907] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#ebf059] transition-colors shadow-sm select-none shrink-0"
+          className="h-[36px] px-4 rounded-full bg-[#faff69] text-[#090907] font-semibold text-[13.5px] flex items-center gap-1.5 hover:bg-[#ebf059] transition-colors shadow-sm select-none shrink-0"
         >
-          <LayoutGrid className="w-3.5 h-3.5" />
-          <span>Tools Hub</span>
-          <span className="font-mono text-xs">&rarr;</span>
+          <span>All tools</span>
         </Link>
       </div>
 
       {/* ── Center: Desktop Navigation Links (Visible >= 1100px) ── */}
-      <nav className="hidden min-[1100px]:flex items-center gap-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#f1f1e8]/90">
-        <Link to="/demo" className="hover:text-[#faff69] transition-colors">
+      <nav className="hidden min-[1100px]:flex items-center gap-7 text-[14px] font-medium text-[#f1f1e8]/85">
+        <Link to="/demo" className="hover:text-sky transition-colors">
           TalentLens
         </Link>
-        <Link to="/tools/resume-checker" className="hover:text-[#faff69] transition-colors">
+        <Link to="/tools/resume-checker" className="hover:text-sky transition-colors">
           ATS Roaster
         </Link>
-        <Link to="/tools/career-path" className="hover:text-[#faff69] transition-colors">
-          Career Trajectory
+        <Link to="/tools/career-path" className="hover:text-sky transition-colors">
+          Career Path
         </Link>
-        <Link to="/tools/credential-engine" className="hover:text-[#faff69] transition-colors">
+        <Link to="/tools/credential-engine" className="hover:text-sky transition-colors">
           Opportunities
         </Link>
       </nav>
@@ -182,28 +159,28 @@ export function PublicNavbar() {
               <Link
                 to="/demo"
                 onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-[#faff69] hover:bg-[#16160f] transition-colors"
+                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
               >
                 TalentLens
               </Link>
               <Link
                 to="/tools/resume-checker"
                 onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-[#faff69] hover:bg-[#16160f] transition-colors"
+                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
               >
                 ATS Roaster
               </Link>
               <Link
                 to="/tools/career-path"
                 onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-[#faff69] hover:bg-[#16160f] transition-colors"
+                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
               >
                 Career Trajectory
               </Link>
               <Link
                 to="/tools/credential-engine"
                 onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-[#faff69] hover:bg-[#16160f] transition-colors"
+                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
               >
                 Opportunities
               </Link>
@@ -216,7 +193,7 @@ export function PublicNavbar() {
           <div className="flex items-center gap-2">
             <Link
               to="/register"
-              className="h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
+              className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
             >
               Demo Mode
             </Link>

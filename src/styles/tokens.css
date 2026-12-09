@@ -112,8 +112,11 @@
   --border-width-2: 2px;
 
   /* ── Typography & Fallback Stacks (R-TYPE-1) ── */
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-sans:    'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  /* Claude-style pairing: a book serif for headings (open-source stand-in for Claude's serif)
+     and a clean grotesk for text and UI (stand-in for Claude's sans). */
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-serif:   'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --font-code:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
@@ -130,6 +133,7 @@
 
   /* ── Compatibility Aliases for Design 1 (Neon Volt Theme) ── */
   --color-volt:           #faff69;
+  --color-sky:            #7cc8ff;
   --color-forest:         #166534;
   --color-forest-dark:    #14572f;
   --color-pale-yellow:    #f4f692;
@@ -201,6 +205,7 @@
   --color-info-text:        #7dd3fc;
 
   --color-volt:           #faff69;
+  --color-sky:            #7cc8ff;
   --color-forest:         #166534;
   --color-forest-dark:    #14572f;
   --color-pale-yellow:    #f4f692;
