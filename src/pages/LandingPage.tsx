@@ -5,78 +5,18 @@
 // ============================================================
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
 import { PublicNavbar } from '../components/common/PublicNavbar';
 import { LANDING_TOP_COMPANIES } from '../data/landingCompanies';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
 import { CompanyLogo } from '../components/common/CompanyLogo';
 import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
+import { LandingStory } from '../features/landing/LandingStory';
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
 const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
-
-const FEATURES = [
-  {
-    code: 'Harsh Truth AI',
-    title: 'Harsh Truth AI',
-    desc: "We don't sugarcoat. Our AI acts like a ruthless recruiter, tearing apart your resume to tell you exactly why you'd be rejected.",
-  },
-  {
-    code: 'Trajectory',
-    title: 'Trajectory Mapping',
-    desc: 'Stop guessing your next move. Input your dream job and we generate a year-by-year syllabus of skills you need to learn.',
-  },
-  {
-    code: 'Simulation',
-    title: 'Instant ATS Simulation',
-    desc: 'Drop in any Job Description and your Resume. HireFlow checks, rule by rule, how clearly your resume shows what the JD asks for, and quotes your own lines as evidence.',
-  },
-];
-
-const TOOLS = [
-  {
-    code: 'Simulation',
-    title: 'TalentLens Simulator',
-    badge: `${TOTAL_COMPANIES} Employers | 6-Layer Evaluation`,
-    cardHoverStyle: 'hover:border-volt/60 hover:shadow-level-3',
-    points: [
-      'See how your resume lines up with a company role, using fixed and explainable rules',
-      'Find the skills a role asks for that your resume does not yet show',
-      'Understand semantic gap analysis & evidence extraction',
-    ],
-    cta: 'Launch Simulator',
-    link: '/demo',
-  },
-  {
-    code: 'ATS Roaster',
-    title: 'ATS Resume Roaster',
-    badge: 'Invariant Audit',
-    cardHoverStyle: 'hover:border-volt/60 hover:shadow-level-3',
-    points: [
-      'Simulate exactly what ATS filters see',
-      'Get a harsh match score for any Job Description',
-      'Identify missing hard skills & red flags instantly',
-    ],
-    cta: 'Roast My Resume',
-    link: '/tools/resume-checker',
-  },
-  {
-    code: 'Career Engine',
-    title: 'Career Trajectory',
-    badge: 'CTC | Level Ladders',
-    cardHoverStyle: 'hover:border-volt/60 hover:shadow-level-3',
-    points: [
-      'Plan your path from campus to dream companies',
-      'Real eligibility rules, cutoffs & fresher CTC in INR',
-      'Step-by-step offer routes, timeline & action guide',
-    ],
-    cta: 'Plan My Trajectory',
-    link: '/tools/career-path',
-  },
-];
 
 export function LandingPage() {
   return (
@@ -264,217 +204,8 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── 3. Core Features Section ── */}
-      <section id="features" className="py-20 sm:py-24 border-t border-charcoal bg-black relative">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="mb-14 text-center max-w-2xl mx-auto">
-            <p className="text-[12px] font-bold text-volt uppercase tracking-[1.4px] mb-3">
-              Core Features
-            </p>
-            <h2 className="text-[32px] sm:text-[44px] font-black text-white tracking-tight uppercase mb-3">
-              Built for the modern candidate
-            </h2>
-            <p className="text-[16px] text-silver leading-relaxed">
-              We reverse-engineered enterprise ATS systems so you can finally beat them.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1240px] mx-auto">
-            {FEATURES.map((f, i) => (
-              <div
-                key={i}
-                className="shiny-edge-card group relative rounded-2xl bg-near-black border border-charcoal p-8 hover:border-volt/60 transition-all duration-200"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
-                    {f.code}
-                  </span>
-                </div>
-                <h3 className="text-[20px] font-bold text-white mb-2.5 tracking-tight group-hover:text-volt transition-colors">
-                  {f.title}
-                </h3>
-                <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed font-normal">
-                  {f.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. The AI Showcase: "Know exactly why you're getting rejected" ── */}
-      <section className="py-20 sm:py-28 border-t border-charcoal bg-black relative overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          
-          {/* Left Narrative Column */}
-          <div className="flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-near-black border border-charcoal rounded text-[11px] font-mono font-bold text-volt uppercase tracking-[1.4px] mb-6">
-              Harsh Truth AI
-            </div>
-            
-            <h2 className="text-[36px] sm:text-[46px] md:text-[50px] font-black text-white tracking-tight leading-[1.05] uppercase mb-6">
-              Know exactly <span className="text-volt">why</span> you&apos;re getting rejected.
-            </h2>
-            
-            <p className="text-[16px] sm:text-[17px] text-silver leading-relaxed mb-8 max-w-xl">
-              Stop firing your resume into the void. Our scanner evaluates your profile with industry-leading precision, instantly flagging missing hard skills, overused buzzwords, and formatting errors before you apply.
-            </p>
-            
-            <ul className="space-y-4 text-[14px] sm:text-[15px] text-white font-medium">
-              <li className="flex items-center gap-3 justify-center lg:justify-start">
-                <Check className="w-4 h-4 text-volt shrink-0" aria-hidden="true" />
-                <span>Enterprise ATS simulation</span>
-              </li>
-              <li className="flex items-center gap-3 justify-center lg:justify-start">
-                <Check className="w-4 h-4 text-volt shrink-0" aria-hidden="true" />
-                <span>Identifies semantic keyword gaps</span>
-              </li>
-              <li className="flex items-center gap-3 justify-center lg:justify-start">
-                <Check className="w-4 h-4 text-volt shrink-0" aria-hidden="true" />
-                <span>Actionable, calibrated feedback</span>
-              </li>
-            </ul>
-          </div>
-          
-          {/* Right Live ATS Match Report Mockup Card */}
-          <div className="flex-1 w-full max-w-[580px]">
-            <div className="shiny-edge-card bg-near-black border border-charcoal rounded-2xl shadow-level-3 overflow-hidden">
-              
-              {/* Header */}
-              <div className="px-6 py-4 border-b border-charcoal bg-black flex items-center justify-between">
-                <div>
-                  <p className="text-[12px] font-mono uppercase text-silver tracking-wider">ATS Match Report</p>
-                  <h3 className="text-[15px] font-bold text-white">Target: Senior Frontend Engineer</h3>
-                </div>
-                <span className="px-3 py-1 bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[11px] font-mono font-bold rounded-full uppercase">
-                  Score: 42%
-                </span>
-              </div>
-
-              {/* Body Errors List */}
-              <div className="p-6 space-y-4">
-                
-                {/* Error 1: Missing Critical Skill */}
-                <div className="shiny-edge-card border border-charcoal rounded-xl p-4 bg-black space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[14px] font-bold text-white font-mono">Missing Skill: Webpack/Vite</span>
-                    <span className="bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">
-                      Critical
-                    </span>
-                  </div>
-                  <div className="bg-near-black rounded-lg p-3 border border-charcoal">
-                    <p className="text-[12px] font-bold text-rose-300 mb-1">
-                      Critical Must-Have Gap Identified
-                    </p>
-                    <p className="text-[13px] text-silver leading-relaxed">
-                      The job description highlights Webpack 5 times as a core requirement, but no bundler evidence was found in your resume. Add a bullet that shows real bundler work if you have it.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Error 2: Impact Metrics */}
-                <div className="shiny-edge-card border border-charcoal rounded-xl p-4 bg-black space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[14px] font-bold text-white font-mono">Impact Metrics</span>
-                    <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">
-                      Needs Work
-                    </span>
-                  </div>
-                  <div className="bg-near-black rounded-lg p-3 border border-charcoal">
-                    <p className="text-[13px] text-silver leading-relaxed">
-                      &ldquo;Responsible for building components&rdquo; is a weak bullet point. Change this to <span className="text-white font-semibold">&ldquo;Built [N] reusable components, cutting development time by [X]%&rdquo;</span>, using your real numbers.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. Free Tools Cards (Symmetrical 3-Column Grid) ── */}
-      <section className="py-20 sm:py-24 border-t border-charcoal bg-black">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 max-w-2xl mx-auto">
-            <p className="text-[12px] font-bold text-volt uppercase tracking-[1.4px] mb-3">
-              Free Tools
-            </p>
-            <h2 className="text-[32px] sm:text-[44px] font-black text-white tracking-tight uppercase mb-3">
-              Accelerate your career.
-            </h2>
-            <p className="text-[16px] text-silver leading-relaxed">
-              Everything you need to land your next big role.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1240px] mx-auto">
-            {TOOLS.map((role, i) => (
-              <Link
-                key={i}
-                to={role.link}
-                className={`shiny-edge-card group relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-9 flex flex-col justify-between transition-all duration-200 cursor-pointer ${role.cardHoverStyle}`}
-              >
-                <div>
-                  {/* Top row: Code and Badge */}
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
-                      {role.code}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[1.2px] px-2.5 py-1 rounded bg-black text-silver border border-charcoal">
-                      {role.badge}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-[22px] font-bold text-white mb-3 tracking-tight group-hover:text-volt transition-colors">
-                    {role.title}
-                  </h3>
-
-                  {/* Points list */}
-                  <ul className="space-y-3 mb-8">
-                    {role.points.map((p, j) => (
-                      <li key={j} className="flex items-start gap-2.5 text-[14px] text-silver leading-snug">
-                        <span className="text-volt font-bold text-[12px] mt-0.5 shrink-0">•</span>
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Interactive Button */}
-                <div className="w-full py-3 px-4 rounded bg-near-black border border-charcoal text-white text-[13px] font-semibold uppercase tracking-[1.2px] flex items-center justify-between group-hover:border-volt group-hover:text-volt transition-colors">
-                  <span>{role.cta}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Conversion Section ── */}
-      <section className="py-20 border-t border-charcoal bg-black">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-[13px] font-semibold text-silver uppercase tracking-[1.4px] mb-3">
-            Open &amp; Free For Candidates
-          </p>
-          <h2 className="text-[36px] sm:text-[48px] font-black text-white uppercase tracking-tight mb-4">
-            Zero Black Box. Zero Gatekeeping.
-          </h2>
-          <p className="text-[16px] text-silver max-w-xl mx-auto mb-8 leading-relaxed">
-            Every score, formula, and invariant audit rule is publicly transparent. No accounts or credit cards required.
-          </p>
-          <div className="flex justify-center">
-            <Link to="/tools">
-              <button
-                type="button"
-                className="group inline-flex items-center gap-2.5 h-[48px] px-8 rounded bg-volt !text-black border border-volt hover:bg-[#1d1d1d] hover:!text-white text-[14px] font-bold uppercase tracking-[1.2px] transition-colors cursor-pointer select-none"
-              >
-                <span className="!text-black group-hover:!text-white font-black">GET STARTED WITH TOOLS HUB</span>
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── 3. The story below the employers: problem, how it works, sample report, promises, tools, FAQ ── */}
+      <LandingStory variant="classic" />
 
       {/* ── 7. Minimal Footer ── */}
       <footer className="py-12 border-t border-charcoal bg-black">
@@ -498,7 +229,7 @@ export function LandingPage() {
             </div>
 
             <p className="text-[13px] text-silver/60">
-              © 2026 HireFlow. Client-side career intelligence.
+              © 2026 HireFlow. Free career tools for candidates.
             </p>
           </div>
         </div>

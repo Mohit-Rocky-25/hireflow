@@ -10,18 +10,13 @@ import {
   StatChip,
   MintPanel,
   Eyebrow,
-  Tile,
-  ExpertTip,
-  SpecGrid,
-  SpecCell,
   StatusChip,
-  MarqueeRibbon,
 } from '../ui';
 import { SpruceIllustrations } from '../illustrations';
 import { LANDING_TOP_COMPANIES } from '../../../data/landingCompanies';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
 import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
-import { Check, ArrowRight } from 'lucide-react';
+import { LandingStory } from '../../../features/landing/LandingStory';
 
 export function LandingPage() {
   const navigate = useNavigate();
@@ -30,56 +25,6 @@ export function LandingPage() {
   const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
   const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
   const TOP_COMPANIES = LANDING_TOP_COMPANIES;
-
-  const features = [
-    {
-      code: 'Harsh Truth AI',
-      title: 'Harsh truth AI',
-      desc: "We don't sugarcoat. Our AI acts like a ruthless recruiter, tearing apart your resume to tell you exactly why you'd be rejected.",
-      icon: <SpruceIllustrations.target size={36} />,
-    },
-    {
-      code: 'Trajectory',
-      title: 'Trajectory mapping',
-      desc: 'Stop guessing your next move. Input your dream job and we generate a year-by-year syllabus of skills you need to learn.',
-      icon: <SpruceIllustrations.compass size={36} />,
-    },
-    {
-      code: 'Simulation',
-      title: 'Instant ATS simulation',
-      desc: 'Drop in any Job Description and your Resume. HireFlow checks, rule by rule, how clearly your resume shows what the JD asks for, and quotes your own lines as evidence.',
-      icon: <SpruceIllustrations.balance size={36} />,
-    },
-  ];
-
-  const tools = [
-    {
-      title: 'TalentLens Simulator',
-      desc: 'Proprietary candidate placement engine evaluating multi-layer semantic gap proof and recruiter decision signals.',
-      illustration: <SpruceIllustrations.target />,
-      link: '/demo',
-    },
-    {
-      title: 'ATS Resume Roaster',
-      desc: 'Simulate exactly what enterprise ATS filters see with calibrated scoring and invariant gap detection.',
-      illustration: <SpruceIllustrations.resumeSheet />,
-      link: '/tools/resume-checker',
-    },
-    {
-      title: 'Career Trajectory',
-      desc: 'Plan your path from campus to dream companies with real eligibility rules, level cutoffs and CTC progression in INR.',
-      illustration: <SpruceIllustrations.compass />,
-      link: '/tools/career-path',
-    },
-  ];
-
-  const marqueeFacts = [
-    `${TOTAL_COMPANIES} Employer Profiles`,
-    `${TOTAL_ROLES} Calibrated Roles`,
-    'Zero Egress Client-Side Privacy',
-    `${TOTAL_CAMPUS_PROGRAMS} Verified Campus Programs`,
-    '100% Deterministic Rule-Based Scoring',
-  ];
 
   return (
     <SpruceShell>
@@ -198,156 +143,8 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── 4. Core Features Section ── */}
-      <section className="py-16 sm:py-20 bg-sp-canvas-soft border-b border-sp-hairline">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="mb-12 text-center max-w-2xl mx-auto">
-            <Eyebrow>Core Features</Eyebrow>
-            <h2 className="sp-h1 text-sp-ink mt-2">Built for the modern candidate</h2>
-            <p className="sp-body text-sp-muted mt-2">
-              We reverse-engineered enterprise ATS systems so you can finally beat them.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <Card
-                key={f.code}
-                className={`flex flex-col justify-between ${
-                  i === 0 ? 'md:col-span-1 md:row-span-1 border-sp-primary-text' : ''
-                }`}
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-full bg-sp-mint-50 text-sp-primary-text flex items-center justify-center mb-5">
-                    {f.icon}
-                  </div>
-                  <h3 className="sp-h3 text-sp-ink">{f.title}</h3>
-                  <p className="sp-body-sm text-sp-body mt-2 leading-relaxed">{f.desc}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. Harsh Truth Split Section ── */}
-      <section className="py-16 sm:py-24 bg-sp-canvas border-b border-sp-hairline">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Narrative Column (ExpertTip) */}
-            <div className="lg:col-span-7">
-              <ExpertTip label="Harsh Truth Recruiter Intelligence">
-                <h2 className="sp-h2 text-sp-on-lime font-bold">
-                  Know exactly why you&apos;re getting rejected.
-                </h2>
-                <p className="sp-body text-sp-on-lime leading-relaxed mt-2">
-                  Stop firing your resume into the void. Our scanner evaluates your profile with industry-leading precision, instantly flagging missing hard skills, overused buzzwords, and formatting errors before you apply.
-                </p>
-                <div className="pt-4 space-y-2.5">
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-sp-primary stroke-[3]" />
-                    <span className="font-semibold text-sp-on-lime">Enterprise ATS simulation</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-sp-primary stroke-[3]" />
-                    <span className="font-semibold text-sp-on-lime">Identifies semantic keyword gaps</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-sp-primary stroke-[3]" />
-                    <span className="font-semibold text-sp-on-lime">No-BS actionable feedback</span>
-                  </div>
-                </div>
-              </ExpertTip>
-            </div>
-
-            {/* Right Live ATS Match Report Mockup Card */}
-            <div className="lg:col-span-5">
-              <Card className="shadow-sp-4 p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-sp-hairline">
-                  <div>
-                    <span className="sp-eyebrow text-sp-muted">ATS Match Report</span>
-                    <h3 className="sp-h3 text-sp-ink mt-0.5">Target: Senior Frontend Engineer</h3>
-                  </div>
-                  <StatBlock figure="42%" label="Score" className="py-2 px-3.5" />
-                </div>
-
-                <div className="mt-5 space-y-4">
-                  <div className="p-3.5 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="sp-ui-label text-sp-ink">Missing Skill: Webpack/Vite</span>
-                      <StatusChip status="missing" label="Critical" />
-                    </div>
-                    <p className="sp-body-sm text-sp-muted">
-                      The job description highlights Webpack 5 times as a core requirement, but no bundler evidence was found in your resume.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="sp-ui-label text-sp-ink">Impact Metrics Quality</span>
-                      <StatusChip status="partial" label="Needs Work" />
-                    </div>
-                    <p className="sp-body-sm text-sp-muted">
-                      &ldquo;Responsible for building components&rdquo; is a weak bullet point. Change to quantifiable proof with measurable scale.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Free Tools Cards ── */}
-      <section className="py-16 sm:py-20 bg-sp-canvas-soft border-b border-sp-hairline">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12 max-w-2xl mx-auto">
-            <Eyebrow>Free Tools</Eyebrow>
-            <h2 className="sp-h1 text-sp-ink mt-2">Accelerate your career</h2>
-            <p className="sp-body text-sp-muted mt-2">
-              Everything you need to land your next big role.
-            </p>
-          </div>
-
-          <MintPanel className="p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {tools.map((tool) => (
-                <Tile
-                  key={tool.title}
-                  illustration={tool.illustration}
-                  title={tool.title}
-                  description={tool.desc}
-                  onClick={() => navigate(tool.link)}
-                />
-              ))}
-            </div>
-          </MintPanel>
-
-          {/* Optional Marquee Ribbon directly below */}
-          <div className="mt-8">
-            <MarqueeRibbon items={marqueeFacts} />
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. Conversion Section ── */}
-      <section className="py-20 bg-sp-canvas">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <MintPanel className="text-center py-12 sm:py-16 flex flex-col items-center">
-            <Eyebrow>Open &amp; Free For Candidates</Eyebrow>
-            <h2 className="sp-h1 text-sp-ink mt-3 max-w-xl">
-              Zero black box. Zero gatekeeping.
-            </h2>
-            <p className="sp-body text-sp-body max-w-xl mx-auto mt-3 mb-8">
-              Every score, formula, and invariant audit rule is publicly transparent. No accounts or credit cards required.
-            </p>
-            <Button variant="primary" size="md" onClick={() => navigate('/tools')}>
-              <span>Get started with tools hub</span>
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
-          </MintPanel>
-        </div>
-      </section>
+      {/* ── 4. The story below the employers: problem, how it works, sample report, promises, tools, FAQ ── */}
+      <LandingStory variant="spruce" />
     </SpruceShell>
   );
 }

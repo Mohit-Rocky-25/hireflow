@@ -21,6 +21,13 @@ export const PLATFORM_DATA_META = {
     employersWithRoles: 218, // employers that list at least one role
     totalRoles: 2049, // role listings across all employers (refresh when the live-company sync changes job counts)
   },
+  // Sizes of the other catalogues the landing page names. tests/unit/catalogCounts.test.ts recomputes
+  // them from the data, so a stale number fails the build instead of reaching users.
+  catalogCounts: {
+    buildBriefs: 164, // src/features/suite/briefs (ALL_PROJECT_BRIEFS)
+    opportunities: 202, // src/features/suite/credentials/data/opportunitiesData (ALL_OPPORTUNITIES)
+    skillsRecognised: 344, // ATS skill taxonomy (ALL_TAXONOMY_SKILLS)
+  },
   definitions: {
     fullProfile:
       'Detailed company profile containing role taxonomy, level ladders, competency rubrics, and salary estimate ranges.',

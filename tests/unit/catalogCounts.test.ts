@@ -50,3 +50,16 @@ describe('catalogue counts shown in the UI', () => {
     expect(careers.companies.get('goldman')?.id).toBe('goldman-sachs');
   });
 });
+
+describe('other catalogue counts shown on the landing page', () => {
+  it('match the briefs, opportunities and skill catalogues', async () => {
+    const { ALL_PROJECT_BRIEFS } = await import('../../src/features/suite/briefs/bundleBriefs');
+    const { ALL_OPPORTUNITIES } = await import('../../src/features/suite/credentials/data/opportunitiesData');
+    const { ALL_TAXONOMY_SKILLS } = await import('../../src/features/ats/knowledge/taxonomy');
+    const { PATHWAYS_MANIFEST } = await import('../../src/pathways/facts/manifest.generated');
+    expect(PLATFORM_DATA_META.catalogCounts.buildBriefs).toBe(ALL_PROJECT_BRIEFS.length);
+    expect(PLATFORM_DATA_META.catalogCounts.opportunities).toBe(ALL_OPPORTUNITIES.length);
+    expect(PLATFORM_DATA_META.catalogCounts.skillsRecognised).toBe(ALL_TAXONOMY_SKILLS.length);
+    expect(PATHWAYS_MANIFEST.totalPrograms).toBeGreaterThan(0);
+  });
+});
