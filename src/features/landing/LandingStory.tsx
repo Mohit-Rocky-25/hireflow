@@ -1,0 +1,547 @@
+// ============================================================
+// HireFlow — landing page story (everything below the employer strip).
+// One set of words for both designs, so Classic and Spruce never say different things.
+// Rules for this copy: every number comes from the data (src/data/meta.ts, checked by
+// tests/unit/catalogCounts.test.ts), every claim describes something the product actually does
+// today, and limits are stated plainly. The sample report is a fictional candidate scored by the
+// real engine (eval pair 07).
+// ============================================================
+
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'lucide-react';
+import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
+import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
+
+type Variant = 'classic' | 'spruce';
+
+const C = PLATFORM_DATA_META.companyCounts;
+const K = PLATFORM_DATA_META.catalogCounts;
+const EMPLOYERS = C.totalPlatformListings;
+const ROLES = formatCount(C.totalRoles);
+const PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
+
+// ---- Style map: one structure, two skins -----------------------------------------------------
+const STYLE = {
+  classic: {
+    section: 'bg-black border-t border-charcoal',
+    sectionAlt: 'bg-[#070707] border-t border-charcoal',
+    eyebrow: 'text-[12px] font-bold uppercase tracking-[1.6px] text-volt',
+    h2: 'text-[34px] sm:text-[48px] font-black tracking-tight text-white leading-[1.04]',
+    h3: 'text-[19px] font-bold text-white tracking-tight',
+    lead: 'text-[17px] sm:text-[18px] text-silver leading-relaxed',
+    body: 'text-[14.5px] text-silver leading-relaxed',
+    muted: 'text-[13px] text-silver/70',
+    card: 'rounded-2xl bg-near-black border border-charcoal',
+    cardHover: 'hover:border-volt/60 transition-colors',
+    accent: 'text-volt',
+    accentBg: 'bg-volt text-black',
+    soft: 'bg-black border border-charcoal',
+    rule: 'border-charcoal',
+    btnPrimary:
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded bg-volt !text-black font-black text-[13px] uppercase tracking-[1.2px] border border-volt hover:bg-[#ebf059] transition-colors',
+    btnGhost:
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded border border-charcoal text-white font-semibold text-[13px] uppercase tracking-[1.2px] hover:border-volt/60 transition-colors',
+    num: 'font-mono text-volt',
+    paper: 'rounded-2xl bg-[#0d0d0b] border border-charcoal',
+    paperInk: 'text-white',
+    paperBody: 'text-silver',
+    paperRule: 'border-charcoal',
+    paperAccent: 'text-volt',
+    paperGood: 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30',
+    paperMid: 'bg-volt/10 text-volt border border-volt/30',
+    paperBad: 'bg-[#ff8a70]/10 text-[#ff8a70] border border-[#ff8a70]/30',
+  },
+  spruce: {
+    section: 'bg-sp-canvas border-t border-sp-hairline',
+    sectionAlt: 'bg-sp-canvas-soft border-t border-sp-hairline',
+    eyebrow: 'sp-eyebrow text-sp-primary-text',
+    h2: 'sp-h1 text-sp-ink',
+    h3: 'sp-h3 text-sp-ink',
+    lead: 'sp-body text-sp-body text-[17px] leading-relaxed',
+    body: 'sp-body-sm text-sp-body leading-relaxed',
+    muted: 'sp-caption text-sp-muted',
+    card: 'rounded-sp-lg bg-sp-surface border border-sp-hairline',
+    cardHover: 'hover:border-sp-primary-text transition-colors',
+    accent: 'text-sp-primary-text',
+    accentBg: 'bg-sp-primary text-sp-on-primary',
+    soft: 'bg-sp-canvas-soft border border-sp-hairline',
+    rule: 'border-sp-hairline',
+    btnPrimary:
+      'inline-flex items-center justify-center gap-2 h-12 px-6 rounded-sp-pill bg-sp-primary text-sp-on-primary font-semibold text-[14px] hover:bg-sp-primary-hover transition-colors',
+    btnGhost:
+      'inline-flex items-center justify-center gap-2 h-12 px-6 rounded-sp-pill border border-sp-hairline-strong text-sp-ink font-semibold text-[14px] hover:border-sp-primary-text transition-colors',
+    num: 'font-mono text-sp-primary-text',
+    // An intentional "paper" preview of a report (CLAUDE.md: bg-white + neutral ink, never sp-* ink).
+    paper: 'rounded-sp-lg bg-white border border-neutral-200 shadow-sp-4',
+    paperInk: 'text-neutral-900',
+    paperBody: 'text-neutral-600',
+    paperRule: 'border-neutral-200',
+    // Fixed light colours: the paper stays white in Spruce Dark too.
+    paperAccent: 'text-emerald-700',
+    paperGood: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    paperMid: 'bg-amber-50 text-amber-800 border border-amber-200',
+    paperBad: 'bg-rose-50 text-rose-700 border border-rose-200',
+  },
+} as const;
+
+function Wrap({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <div className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+}
+
+function Heading({ v, eyebrow, title, lead, center = false }: { v: Variant; eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
+  const s = STYLE[v];
+  return (
+    <div className={`max-w-[760px] ${center ? 'mx-auto text-center' : ''}`}>
+      <p className={s.eyebrow}>{eyebrow}</p>
+      <h2 className={`${s.h2} mt-3`}>{title}</h2>
+      {lead && <p className={`${s.lead} mt-4`}>{lead}</p>}
+    </div>
+  );
+}
+
+// ---- Content ---------------------------------------------------------------------------------
+const PROBLEMS = [
+  {
+    title: 'Your skills are in a list, not in your work.',
+    body: 'A skills line says you know SQL. A bullet that says you queried 42,000 orders to find why returns spiked proves it. Screeners look for the second kind.',
+  },
+  {
+    title: 'Your bullets hide what you did.',
+    body: '"Worked on", "helped with" and "responsible for" tell a reader nothing about your part or the result. The work is there; the wording buries it.',
+  },
+  {
+    title: 'You can\'t see what the job actually asks for.',
+    body: 'Every posting mixes must-haves, nice-to-haves and filler. Without pulling them apart, you tune your resume to the wrong things.',
+  },
+];
+
+const STEPS = [
+  {
+    tool: 'ATS Roaster',
+    to: '/tools/resume-checker',
+    title: 'Scan your resume against a real job',
+    body: `Paste any job description. HireFlow pulls out each requirement, checks it against ${K.skillsRecognised} skills it can recognise, and shows the line from your resume that proves it, or says plainly that nothing does.`,
+    proof: 'Score out of 100, must-haves met, and your own lines as evidence',
+  },
+  {
+    tool: 'Rewrites and gaps',
+    to: '/tools/resume-checker',
+    title: 'See exactly what to fix, in order',
+    body: 'Weak bullets come back restructured as action, method and result, using only your facts. Where only you know the number, you get a [bracket] to fill in, never an invented figure.',
+    proof: 'Prioritised fixes and line-by-line rewrites',
+  },
+  {
+    tool: 'Build Briefs · Opportunities',
+    to: '/tools/build-briefs',
+    title: 'Close the gaps with real proof',
+    body: `For each missing skill, pick one of ${K.buildBriefs} project briefs that makes you build it, or one of ${K.opportunities} courses, certifications and programs that teaches it. Each skill gets its own learning plan.`,
+    proof: 'A project or course for every gap',
+  },
+  {
+    tool: 'My Space',
+    to: '/my-space',
+    title: 'Re-scan and watch it move',
+    body: 'Every scan, saved job description, resume version and plan item stays in one place. Re-scan after each change and see the score move in points, against the same job.',
+    proof: 'Your history, your plan, your progress',
+  },
+];
+
+const PROMISES = [
+  {
+    title: 'Every verdict shows its proof',
+    body: 'Each "shown in your work" quotes the exact line from your resume. Each "not found" is a real gap you can check yourself.',
+  },
+  {
+    title: 'Nothing is made up',
+    body: 'Rewrites use your own facts. If a number or tool is not on your resume, HireFlow leaves a [bracket] for you to fill in, or to delete.',
+  },
+  {
+    title: 'AI that has to show its work',
+    body: 'Optional. When you turn it on, it reads your whole resume against every line of the job, so experience in your own words counts. Every quote it gives is checked word for word before it touches your score.',
+  },
+  {
+    title: 'Your resume stays yours',
+    body: 'Scanning needs no account. With AI reading off, your resume never leaves your browser. With it on, your name, email, phone and links are removed before anything is sent.',
+  },
+  {
+    title: 'Built for Indian early careers',
+    body: `${EMPLOYERS} employers from Indian startups to global firms, ${PROGRAMS} campus hiring programs, and salary bands in INR, not just US job boards.`,
+  },
+  {
+    title: 'Honest about its limits',
+    body: 'Real employer ATS systems differ, and no score guarantees an interview. HireFlow measures how clearly your resume shows what a job asks for, and tells you how sure it is.',
+  },
+];
+
+const TOOLKIT = [
+  { name: 'ATS Roaster', to: '/tools/resume-checker', figure: `${K.skillsRecognised}`, unit: 'skills it can recognise', body: 'Match score, requirement-by-requirement proof, rewrites and a fix order for any job description.' },
+  { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
+  { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
+  { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
+  { name: 'Career Path', to: '/tools/career-path', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Levels, ladders, eligibility and a year-by-year roadmap from campus to the role you want.' },
+  { name: 'My Space', to: '/my-space', figure: '5', unit: 'views: home, scans, library, plan, account', body: 'Every scan, saved job description, resume version and plan item, linked back to the tool that made it.' },
+];
+
+const AUDIENCES = [
+  {
+    who: 'Students and freshers',
+    lines: ['Turn projects and internships into bullets that read as real work', 'Find out which skills a fresher role actually requires', 'Pick projects that prove what you are missing'],
+  },
+  {
+    who: 'Switching roles',
+    lines: ['See which of your existing experience already counts for the new role', 'Find the 2 or 3 gaps that matter most', 'Learn them with a plan, not a playlist'],
+  },
+  {
+    who: 'Working professionals',
+    lines: ['Tailor one resume to each job without rewriting it from scratch', 'Benchmark yourself against roles at specific companies', 'Track every application-ready version'],
+  },
+];
+
+const FAQ = [
+  {
+    q: 'Is HireFlow really free?',
+    a: 'Yes. Every tool on this page is free to use, and scanning a resume needs no account. An account (or the demo profile) only adds My Space, where your scans and plan are kept.',
+  },
+  {
+    q: 'Is this what a real company ATS will see?',
+    a: 'Not exactly, and nobody outside a company can promise that. Employer systems differ in how they parse and rank. HireFlow checks the thing they all depend on: how clearly your resume shows what the job description asks for.',
+  },
+  {
+    q: 'What happens to my resume?',
+    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to Google Gemini to be read.',
+  },
+  {
+    q: 'Does the AI write my resume for me?',
+    a: 'No. The AI only reads. It finds where your resume shows each requirement, and every quote it returns is checked against your resume before it counts. Rewrites are built from your own lines, with brackets where only you know the answer.',
+  },
+  {
+    q: 'Does a higher score mean I will get the interview?',
+    a: 'No score can promise that. A higher score means your resume shows more of what this job asks for, with clearer proof. That is the part of the process you control.',
+  },
+];
+
+// ---- Sections ---------------------------------------------------------------------------------
+function Problem({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-problem">
+      <Wrap>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className={s.eyebrow}>Why you are not hearing back</p>
+            <h2 id="lp-problem" className={`${s.h2} mt-3`}>
+              Most resumes don&apos;t fail on skill. They fail on <span className={s.accent}>proof</span>.
+            </h2>
+            <p className={`${s.lead} mt-5`}>
+              You have done the work. The question a screener asks in a few seconds is whether your resume shows it, in the words this job uses.
+            </p>
+          </div>
+          <ol className="lg:col-span-7 space-y-4">
+            {PROBLEMS.map((p, i) => (
+              <li key={p.title} className={`${s.card} p-6 sm:p-7 flex gap-5`}>
+                <span className={`${s.num} text-[13px] pt-1 shrink-0`}>0{i + 1}</span>
+                <div>
+                  <h3 className={s.h3}>{p.title}</h3>
+                  <p className={`${s.body} mt-2`}>{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function HowItWorks({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section id="features" className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-how">
+      <Wrap>
+        <Heading
+          v={v}
+          eyebrow="How HireFlow works"
+          title={<span id="lp-how">From &ldquo;no reply&rdquo; to ready, in four steps.</span>}
+          lead="Each step is a tool, and each tool hands its results to the next. You never start over."
+        />
+        <ol className="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          {STEPS.map((st, i) => (
+            <li key={st.title} className={`${s.card} ${s.cardHover} p-6 flex flex-col`}>
+              <div className="flex items-center justify-between">
+                <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[14px] ${s.accentBg}`}>{i + 1}</span>
+                <span className={s.muted}>{st.tool}</span>
+              </div>
+              <h3 className={`${s.h3} mt-6`}>{st.title}</h3>
+              <p className={`${s.body} mt-3 flex-1`}>{st.body}</p>
+              <div className={`mt-6 pt-4 border-t ${s.rule} flex items-center justify-between gap-3`}>
+                <span className={`${s.muted}`}>{st.proof}</span>
+                <Link to={st.to} aria-label={`Open ${st.tool}`} className={`${s.accent} shrink-0`}>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Wrap>
+    </section>
+  );
+}
+
+function SampleReport({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  const rows: Array<{ skill: string; status: 'good' | 'mid' | 'bad'; label: string; quote?: string; next?: { text: string; to: string } }> = [
+    { skill: 'Python', status: 'good', label: 'Shown in your work', quote: 'Built a model in Python that flagged customers likely to stop ordering' },
+    { skill: 'A/B testing', status: 'mid', label: 'Shown through your wording', quote: 'Ran a two-week split test of two checkout page versions on 18,000 visitors' },
+    { skill: 'Tableau or Power BI', status: 'bad', label: 'Listed only', next: { text: 'Prove it with a project', to: '/tools/build-briefs?q=Tableau' } },
+  ];
+  const chip = (st: 'good' | 'mid' | 'bad') => (st === 'good' ? s.paperGood : st === 'mid' ? s.paperMid : s.paperBad);
+  return (
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-sample">
+      <Wrap>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-5">
+            <p className={s.eyebrow}>What you actually get</p>
+            <h2 id="lp-sample" className={`${s.h2} mt-3`}>A report that points at your own lines.</h2>
+            <p className={`${s.lead} mt-5`}>
+              Not a vague score and a list of buzzwords. For every requirement you see the exact proof, or the gap, and the next step to close it.
+            </p>
+            <ul className="mt-8 space-y-3.5">
+              {[
+                'Every skill the job asks for, sorted into must-have and nice-to-have',
+                'The line from your resume that proves each one',
+                'Bullets rewritten with your own facts, in order of impact',
+                'A project or course for each gap, one click away',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <Check className={`w-4 h-4 mt-1 shrink-0 ${s.accent}`} aria-hidden="true" />
+                  <span className={s.body}>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <figure className="lg:col-span-7">
+            <div className={`${s.paper} overflow-hidden`}>
+              <div className={`px-6 sm:px-7 py-5 border-b ${s.paperRule} flex items-start justify-between gap-4`}>
+                <div>
+                  <div className={`text-[11px] font-semibold uppercase tracking-[1.4px] ${s.paperBody}`}>ATS resume report</div>
+                  <div className={`mt-1 text-[17px] font-bold ${s.paperInk}`}>Associate Data Analyst, Retail Analytics</div>
+                  <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}>62</div>
+                  <div className={`text-[11.5px] ${s.paperBody}`}>of 100 · was 40</div>
+                </div>
+              </div>
+              <ul className={`divide-y ${v === 'spruce' ? 'divide-neutral-200' : 'divide-charcoal'}`}>
+                {rows.map((r) => (
+                  <li key={r.skill} className="px-6 sm:px-7 py-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className={`text-[14.5px] font-semibold ${s.paperInk}`}>{r.skill}</span>
+                      <span className={`text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full ${chip(r.status)}`}>{r.label}</span>
+                    </div>
+                    {r.quote && (
+                      <p className={`mt-2 text-[13px] leading-relaxed flex gap-2 ${s.paperBody}`}>
+                        <Quote className="w-3.5 h-3.5 mt-0.5 shrink-0 opacity-60" aria-hidden="true" />
+                        <span className="italic">{r.quote}</span>
+                      </p>
+                    )}
+                    {r.next && (
+                      <Link to={r.next.to} className={`mt-2 inline-flex items-center gap-1 text-[13px] font-semibold ${s.paperAccent}`}>
+                        {r.next.text} <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+                  </li>
+                ))}
+                <li className="px-6 sm:px-7 py-5">
+                  <div className={`text-[11px] font-semibold uppercase tracking-[1.4px] ${s.paperBody}`}>Rewrite</div>
+                  <p className={`mt-2 text-[13px] ${s.paperBody}`}>
+                    Before: Made a live dashboard of ticket sales by day and channel for the fest committee of 40 volunteers.
+                  </p>
+                  <p className={`mt-1.5 text-[13.5px] font-medium ${s.paperInk}`}>
+                    After: Made a live dashboard of ticket sales by day and channel for the fest committee of 40 volunteers{' '}
+                    <span className={s.paperAccent}>[using which tool?]</span>, <span className={s.paperAccent}>[result: e.g. cut manual effort by [X%], only if measured]</span>
+                  </p>
+                  <p className={`mt-1.5 text-[12px] ${s.paperBody}`}>The brackets are yours to fill in truthfully, or delete.</p>
+                </li>
+              </ul>
+            </div>
+            <figcaption className={`${s.muted} mt-3`}>
+              Fictional candidate, real HireFlow output: rule engine 40, then 62 with AI reading on. Shortened for this page.
+            </figcaption>
+          </figure>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function Promises({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-promises">
+      <Wrap>
+        <Heading
+          v={v}
+          eyebrow="What we promise"
+          title={<span id="lp-promises">Built on six promises, not on hype.</span>}
+          lead="A career tool only helps if you can trust what it tells you. These are the rules HireFlow is built and tested against."
+        />
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-2xl overflow-hidden border border-transparent">
+          {PROMISES.map((p, i) => (
+            <div key={p.title} className={`${s.card} p-7 rounded-none sm:rounded-none`}>
+              <span className={`${s.num} text-[12px]`}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 className={`${s.h3} mt-3`}>{p.title}</h3>
+              <p className={`${s.body} mt-2.5`}>{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function Toolkit({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-tools">
+      <Wrap>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <Heading
+            v={v}
+            eyebrow="Everything in one place"
+            title={<span id="lp-tools">Six tools that talk to each other.</span>}
+            lead="Free, linked, and built around the same resume. A gap found in one tool opens the fix in the next."
+          />
+          <Link to="/tools" className={`${s.btnGhost} shrink-0`}>
+            All tools <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {TOOLKIT.map((t) => (
+            <Link key={t.name} to={t.to} className={`${s.card} ${s.cardHover} p-7 flex flex-col group`}>
+              <div className="flex items-center justify-between">
+                <span className={`${s.h3}`}>{t.name}</span>
+                <ArrowUpRight className={`w-4 h-4 ${s.accent} opacity-60 group-hover:opacity-100`} aria-hidden="true" />
+              </div>
+              <div className="mt-6 flex items-baseline gap-2">
+                <span className={`text-[34px] font-bold leading-none tabular-nums ${v === 'spruce' ? 'text-sp-ink' : 'text-white'}`}>{t.figure}</span>
+                <span className={s.muted}>{t.unit}</span>
+              </div>
+              <p className={`${s.body} mt-4`}>{t.body}</p>
+            </Link>
+          ))}
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function Audiences({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-who">
+      <Wrap>
+        <Heading v={v} eyebrow="Who it is for" title={<span id="lp-who">Wherever you are starting from.</span>} center />
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {AUDIENCES.map((a) => (
+            <div key={a.who} className={`${s.card} p-7`}>
+              <h3 className={s.h3}>{a.who}</h3>
+              <ul className="mt-5 space-y-3">
+                {a.lines.map((l) => (
+                  <li key={l} className="flex items-start gap-3">
+                    <Check className={`w-4 h-4 mt-1 shrink-0 ${s.accent}`} aria-hidden="true" />
+                    <span className={s.body}>{l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function Faq({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-faq">
+      <Wrap className="max-w-[880px]">
+        <Heading v={v} eyebrow="Straight answers" title={<span id="lp-faq">Questions candidates ask us.</span>} center />
+        <div className={`mt-12 border-t ${s.rule}`}>
+          {FAQ.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={f.q} className={`border-b ${s.rule}`}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`lp-faq-${i}`}
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer"
+                >
+                  <span className={`${s.h3} text-[17px]`}>{f.q}</span>
+                  {isOpen ? <Minus className={`w-4 h-4 shrink-0 ${s.accent}`} /> : <ChevronDown className={`w-4 h-4 shrink-0 ${s.accent}`} />}
+                </button>
+                {isOpen && (
+                  <p id={`lp-faq-${i}`} className={`${s.body} pb-6 pr-10`}>
+                    {f.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+function FinalCta({ v }: { v: Variant }) {
+  const s = STYLE[v];
+  return (
+    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-cta">
+      <Wrap>
+        <div className={`${s.card} px-6 py-14 sm:px-14 sm:py-20 text-center`}>
+          <p className={s.eyebrow}>Free · no account needed to scan</p>
+          <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px] mx-auto`}>
+            Make your next application your <span className={s.accent}>strongest</span> one.
+          </h2>
+          <p className={`${s.lead} mt-5 max-w-[620px] mx-auto`}>
+            Bring one resume and one job you want. In a few minutes you will know what it shows, what it hides, and what to do next.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link to="/tools/resume-checker" className={s.btnPrimary}>
+              Scan my resume <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/demo" className={s.btnGhost}>
+              Explore TalentLens
+            </Link>
+          </div>
+          <p className={`${s.muted} mt-6 flex items-center justify-center gap-1.5`}>
+            <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No sign-up to scan.
+          </p>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/** Everything on the landing page below the employer strip. */
+export function LandingStory({ variant }: { variant: Variant }) {
+  return (
+    <>
+      <Problem v={variant} />
+      <HowItWorks v={variant} />
+      <SampleReport v={variant} />
+      <Promises v={variant} />
+      <Toolkit v={variant} />
+      <Audiences v={variant} />
+      <Faq v={variant} />
+      <FinalCta v={variant} />
+    </>
+  );
+}
