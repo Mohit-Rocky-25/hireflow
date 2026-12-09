@@ -16,6 +16,7 @@ import { matchRequiredSkills } from './skillMatcher';
 import { computeAtsScore } from './scorer';
 import { computeAtsScore as computeAtsScoreLegacyV4 } from './legacy/scorerV4';
 import { generateLearningPath } from './learningPath';
+import { augmentJdWithAi, mergeAiEvidence, rulesOnlyReport, type AiEvidenceInput, type EvidencePipelineReport } from './aiEvidenceMerge';
 import { rankFixes } from '../../suite/engine/simulateFix';
 import { buildReportState, assertReportConsistency, ReportState } from './reportState';
 import {
@@ -109,6 +110,10 @@ export interface AtsEngineOptions {
   today?: Date;
   confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>;
   scoringEngine?: AtsScoringEngineMode;
+  /** One verified AI reading of this resume + JD. When present it feeds the real score (see aiEvidenceMerge). */
+  aiEvidence?: AiEvidenceInput | null;
+  /** Why no AI reading was supplied (shown in the report as the evidence source). */
+  aiUnavailableReason?: string;
 }
 
 export interface AtsShadowOptions extends AtsEngineOptions {
@@ -582,7 +587,13 @@ export function runAtsEngine(
   });
 
   // 5. Analyze Job Description & Extract Target Employer Contextually
-  const jdAnalysis = analyzeJobDescription(jdText, options?.confirmedRequirements);
+  // Evidence source: one AI reading (checked against the text) plus the rule engine, or rules alone.
+  const ai = options?.aiEvidence || null;
+  const evidencePipeline: EvidencePipelineReport = ai
+    ? { ...rulesOnlyReport(), mode: 'ai+rules', model: ai.model }
+    : rulesOnlyReport(options?.aiUnavailableReason);
+  const ruleJdAnalysis = analyzeJobDescription(jdText, options?.confirmedRequirements);
+  const jdAnalysis = ai ? augmentJdWithAi(ruleJdAnalysis, jdText, ai, evidencePipeline) : ruleJdAnalysis;
   const employerExtraction = extractEmployerFromJd(jdText);
   const detectedEmployer = employerExtraction.companyName;
 
@@ -618,6 +629,7 @@ export function runAtsEngine(
       requiredYears: jdAnalysis.detectedYears,
     }
   );
+  if (ai) mergeAiEvidence(skillResults, resumeText, sections, ai, evidencePipeline);
 
   // Attach validated citations to skillResults without leaking non-equivalent citations
   const citationById = new Map(citationLedger.citations.map(c => [c.id, c]));
@@ -900,6 +912,8 @@ export function runAtsEngine(
     specFingerprint: unifiedTrace.specFingerprint,
     metricEvidences: scoring.metricEvidences,
     impactTrace: scoring.impactTrace,
+    // Present whenever the caller took part in the AI pipeline (used it, or says why it could not).
+    ...(ai || options?.aiUnavailableReason ? { evidencePipeline } : {}),
   };
 
   return {

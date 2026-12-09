@@ -1,21 +1,29 @@
-# AI evidence check (beta)
+# AI reading pipeline
 
-A second opinion next to the ATS Roaster score. Gemini reads the resume and JD so that differently worded
-experience and soft skills are recognised. It runs only when the user clicks **Run AI check**, and it never
-changes the V5 score.
+Changed 2026-12-09 (owner decision): the AI reading is no longer a side panel. When the user turns it on
+(one-time consent above the scan button), one Gemini call reads the whole resume against every JD line and
+that checked reading feeds the real V5 score. V5 weights, penalties and bands are unchanged; only the evidence
+source changes. With it off, nothing leaves the browser and the scan runs on the rule engine alone.
 
 ## How it works
 
-1. **Browser** (`src/lib/ai/aiExtractionClient.ts`): replaces the candidate's name, email, phone and links with
-   placeholders such as `[NAME]` and `[EMAIL_1]`, then calls `POST /api/ats/extract`.
-2. **Server** (`src/server/atsExtractHandler.ts`): redacts again, sends one request to Gemini with the
-   documents fenced as untrusted data, and asks for typed JSON (`resume-jd-extraction.v1`).
-3. **Quote check** (`src/lib/ai/extractionContract.ts`): every requirement, verdict and skill must quote the
-   source text word for word. Anything it cannot quote is dropped; a verdict without a quote becomes "Not found".
-4. **Display** (`src/features/ats/components/AiEvidencePanel.tsx`): placeholders are swapped back for on-screen
-   quotes only. Reports and the V5 score are untouched.
+1. **Browser** (`src/lib/ai/aiExtractionClient.ts`): replaces name, email, phone and links with placeholders,
+   calls `POST /api/ats/extract` once per resume + JD (session cache, 30 s timeout from `src/config/aiPipeline.ts`).
+2. **Server** (`src/server/atsExtractHandler.ts`): redacts again, one Gemini request, typed JSON
+   (`resume-jd-extraction.v1`), first quote check.
+3. **Engine** (`src/features/ats/engine/aiEvidenceMerge.ts`), with rules the AI cannot bend:
+   - every quote is checked again against the original resume / JD;
+   - a skills-list quote is "listed", never "shown in your work";
+   - a skill shown only through wording becomes **inferred** (partial credit), never verified;
+   - AI evidence only adds support: rule evidence is never removed, and rule verdicts of "negated" or
+     "a different skill" win (recorded as disagreements);
+   - JD requirements the parser missed are added only when the skill is named in the quoted JD line
+     (at most 6 per JD); other requirements, such as soft skills, are shown beside the score, not scored.
+4. **Report** (`AiEvidencePanel.tsx`, "How we read your resume"): the evidence source, skills shown through
+   wording, added JD lines, unscored requirements, overrulings, and how many AI claims were thrown out.
 
-If the key is missing, the quota is used up or Gemini fails, the panel says so and the rule-based report stays as is.
+If the key is missing, the quota is used up, the call times out or Gemini fails, the scan runs on rules and
+the report says why. Tests: `src/features/ats/__tests__/aiEvidencePipeline.test.ts`, `e2e/aiReadingPipeline.spec.ts`.
 
 ## Setup
 

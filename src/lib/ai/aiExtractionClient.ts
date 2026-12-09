@@ -8,6 +8,19 @@ import { extractContactInfo } from '@/features/ats/engine/contactExtractor';
 import { redactPii, restorePii, type PiiReplacement } from './piiRedaction';
 import type { AiExtraction } from './extractionContract';
 import type { AtsExtractResponse } from '@/server/atsExtractHandler';
+import { AI_PIPELINE } from '@/config/aiPipeline';
+
+/** Session cache: the same resume + JD is read once, which keeps free-tier quota for new scans. */
+const cache = new Map<string, AiEvidenceOutcome & { ok: true }>();
+function cacheKey(a: string, b: string): string {
+  let h = 5381;
+  const s = `${a}\u0000${b}`;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return `${s.length}:${h}`;
+}
+export function clearAiEvidenceCache(): void {
+  cache.clear();
+}
 
 export type AiEvidenceOutcome =
   | { ok: true; model: string; extraction: AiExtraction; droppedClaims: number; downgradedClaims: number; redactedFields: number }
@@ -25,7 +38,7 @@ function restoreExtraction(extraction: AiExtraction, replacements: PiiReplacemen
 export async function requestAiEvidence(
   resumeText: string,
   jdText: string,
-  options?: { candidateName?: string | null; fetchImpl?: typeof fetch }
+  options?: { candidateName?: string | null; fetchImpl?: typeof fetch; timeoutMs?: number }
 ): Promise<AiEvidenceOutcome> {
   const fetchImpl = options?.fetchImpl ?? fetch;
   let detectedName: string | null = null;
@@ -38,15 +51,27 @@ export async function requestAiEvidence(
   const resume = redactPii(resumeText, { names });
   const jd = redactPii(jdText, { names });
 
+  const key = cacheKey(resume.text, jd.text);
+  const cached = cache.get(key);
+  if (cached) return cached;
+
   let response: Response;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), options?.timeoutMs ?? AI_PIPELINE.requestTimeoutMs) : null;
   try {
     response = await fetchImpl('/api/ats/extract', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ resumeText: resume.text, jdText: jd.text }),
+      signal: controller?.signal,
     });
   } catch {
+    if (controller?.signal.aborted) {
+      return { ok: false, reason: 'timeout', message: 'The AI reading took too long, so this scan used the rule engine alone.' };
+    }
     return { ok: false, reason: 'network', message: 'Could not reach the HireFlow AI service.' };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 
   let body: AtsExtractResponse | null = null;
@@ -66,7 +91,7 @@ export async function requestAiEvidence(
     return { ok: false, reason: body.reason, message: body.message };
   }
   const replacements = [...resume.replacements, ...jd.replacements];
-  return {
+  const outcome: AiEvidenceOutcome & { ok: true } = {
     ok: true,
     model: body.model,
     extraction: restoreExtraction(body.extraction, replacements),
@@ -74,4 +99,7 @@ export async function requestAiEvidence(
     downgradedClaims: body.downgradedClaims ?? 0,
     redactedFields: resume.replacements.length,
   };
+  if (cache.size >= AI_PIPELINE.cacheEntries) cache.delete(cache.keys().next().value as string);
+  cache.set(key, outcome);
+  return outcome;
 }

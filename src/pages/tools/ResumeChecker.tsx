@@ -84,9 +84,9 @@ import { normalizeText } from '../../lib/text/normalize';
 import type { AuditEntry, TextSnapshot, Uuid } from '../../domain/types';
 
 const STAGED_MESSAGES = [
-  'Reading resume tokens & structural sections...',
-  'Extracting job description requirements...',
-  'Validating word boundaries & verifying evidence...',
+  'Reading your resume and the job description...',
+  'AI is matching every requirement to your lines...',
+  'Checking every quote against your resume...',
   'Calculating 7-category weights & penalty metrics...',
   'Synthesizing grounded recruiter intelligence...',
 ];
@@ -309,6 +309,8 @@ export function ResumeChecker() {
     handleTryAnotherJob,
     shadowNormalizedReport,
     runShadowDiagnostics,
+    useAiReading,
+    setUseAiReading,
   } = useAtsRoasterController();
 
   const [lastTargetAudit, setLastTargetAudit] = useState<AuditEntry | null>(null);
@@ -589,6 +591,7 @@ export function ResumeChecker() {
               onClearResume={handleClearResume}
               onClearJob={handleClearJob}
               onAnalyze={handleAnalyze}
+              aiReading={{ checked: useAiReading, onChange: setUseAiReading }}
               onImportTalentLensResume={handleImportTalentLensResume}
             />
           </div>
@@ -1056,14 +1059,15 @@ export function ResumeChecker() {
                 />
                 </Suspense>
 
-                {/* AI evidence check (beta, shadow mode): user-triggered, never changes the V5 score */}
+                {/* How the resume was read: AI + rules (every quote checked) or rules only */}
                 <div className="mb-6">
                   <AiEvidencePanel
-                    resumeText={resumeText}
-                    jdText={jobText}
-                    candidateName={engineResult.candidateName || engineResult.audit?.contactInfo?.name || null}
-                    variant="classic"
-                  />
+                  report={engineResult.evidencePipeline}
+                  useAiReading={useAiReading}
+                  onToggleAiReading={setUseAiReading}
+                  onRescan={handleAnalyze}
+                  variant="classic"
+                />
                 </div>
 
                 {/* Layout Section C: Tab Bar with Exactly 4 Tabs */}
