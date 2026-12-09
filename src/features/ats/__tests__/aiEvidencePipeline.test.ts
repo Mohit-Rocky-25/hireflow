@@ -153,3 +153,48 @@ Requirements:
     expect(st('a_b_testing')).toBe('inferred');
   });
 });
+
+describe('AI evidence pipeline: findings from the first live Gemini run', () => {
+  const resume = `Arjun Pillai
+arjun@example.com
+EXPERIENCE
+Platform Engineer | Paylane | Jun 2023 - Present
+- Set up pipelines that run the test suite and deploy to staging on every merge, cutting release time from 2 days to 40 minutes.
+- Maintained incident timelines and shift-handover notes for the on-call team.
+SKILLS
+Linux, Bash, Docker, BPMN fundamentals`;
+  const jd = `DevOps Engineer
+Must have
+- CI/CD (GitHub Actions, Jenkins or GitLab CI).
+- Prepare incident notes and shift handovers so that another analyst can continue an open investigation.
+- Experimentation and A/B testing.`;
+  const extraction: AiExtraction = {
+    jdRequirements: [
+      { requirement: 'CI/CD (GitHub Actions, Jenkins or GitLab CI)', kind: 'hard', priority: 'must', jdQuote: 'CI/CD (GitHub Actions, Jenkins or GitLab CI)' },
+      { requirement: 'Prepare incident notes and shift handovers so that another analyst can continue', kind: 'soft', priority: 'must', jdQuote: 'Prepare incident notes and shift handovers so that another analyst can continue an open investigation' },
+      { requirement: 'Experimentation', kind: 'hard', priority: 'must', jdQuote: 'Experimentation and A/B testing' },
+    ],
+    matches: [
+      { requirement: 'CI/CD (GitHub Actions, Jenkins or GitLab CI)', status: 'demonstrated', resumeQuote: 'Set up pipelines that run the test suite and deploy to staging on every merge', note: null },
+      { requirement: 'Prepare incident notes and shift handovers so that another analyst can continue', status: 'demonstrated', resumeQuote: 'Maintained incident timelines and shift-handover notes for the on-call team.', note: null },
+      { requirement: 'Experimentation', status: 'mentioned', resumeQuote: 'BPMN fundamentals', note: null },
+    ],
+    resumeSkills: [],
+  };
+  const res = runAtsEngine(resume, jd, { aiEvidence: { model: 't', extraction } });
+  if (!res.success) throw new Error('engine failed');
+  const r = res.result as any;
+  const st = (id: string) => r.skillResults.find((s: any) => s.skillId === id)?.status;
+
+  it('a generic "set up pipelines" line proves none of the named CI tools', () => {
+    for (const id of ['github_actions', 'jenkins', 'gitlab_ci']) expect(st(id)).not.toBe('inferred');
+  });
+  it('"another analyst can continue" is not the CAN bus protocol, and stays an unscored requirement', () => {
+    expect(r.skillResults.some((s: any) => s.skillId === 'hardware_protocols')).toBe(false);
+    expect(r.evidencePipeline.otherRequirements.some((o: any) => /shift handovers/.test(o.requirement))).toBe(true);
+  });
+  it('"listed only" needs the skill name in the quote ("BPMN fundamentals" is not A/B testing)', () => {
+    expect(st('a_b_testing')).not.toBe('weak');
+    expect(r.evidencePipeline.upgraded.some((u: any) => u.quote === 'BPMN fundamentals')).toBe(false);
+  });
+});
