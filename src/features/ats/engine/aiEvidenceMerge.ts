@@ -15,6 +15,7 @@
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 import { quoteAppearsIn, quoteIsInSkillsList, type AiExtraction, type MatchStatus } from '../../../lib/ai/extractionContract';
 import { scanSkillMentions as scanAll } from './jdSpecification';
+import { ALL_TAXONOMY_SKILLS } from '../knowledge/taxonomy';
 
 /**
  * Skill mentions for AI text. Short all-caps aliases must match in the same case, so ordinary words
@@ -118,13 +119,62 @@ interface Verdict {
 }
 
 /** Re-checks one AI verdict against the original resume. Unverifiable support becomes "missing". */
-function verifyVerdict(status: MatchStatus, quote: string | null, resumeText: string): Verdict & { rejected: boolean } {
+/** Sections whose lines can show the candidate doing the work. Summary, skills, certifications and
+ *  education lines are claims or lists: at most "listed". (Live run: "AWS Certified Cloud Practitioner"
+ *  and a summary's "Known for tracing latency" were sent as work evidence.) */
+const WORK_SECTIONS = new Set(['experience', 'projects', 'achievements', 'leadership', 'volunteer', 'research', 'internships', 'activities']);
+
+function verifyVerdict(status: MatchStatus, quote: string | null, resumeText: string, sections: ParsedSection[]): Verdict & { rejected: boolean } {
   if (status === 'missing') return { status, quote: null, rejected: false };
   if (!quote || !quoteAppearsIn(quote, resumeText)) return { status: 'missing', quote: null, rejected: true };
   if (status === 'demonstrated' && (quoteIsInSkillsList(quote, resumeText) || isNegatedUsageText(quote))) {
     return { status: quoteIsInSkillsList(quote, resumeText) ? 'mentioned' : 'missing', quote, rejected: false };
   }
+  if (status === 'demonstrated' && sections.length > 0) {
+    const sec = locate(quote, resumeText, sections).section;
+    if (!WORK_SECTIONS.has(sec)) return { status: 'mentioned', quote, rejected: false };
+  }
   return { status, quote, rejected: false };
+}
+
+// ---- Wording proof --------------------------------------------------------------------------
+// A quote that does not name the skill must still share real wording with it: words from the skill's
+// names and aliases, the AI's own name for the requirement, or the cue words below. (Live run:
+// "Fixed keyboard navigation and screen-reader labeling" was sent as React Testing Library, and
+// "Coordinated UAT for six quarterly releases" as REST APIs; neither shares a word with the skill.)
+const WORDING_CUES: Record<string, string[]> = {
+  sql: ['query', 'queries', 'database', 'join', 'select', 'tables'],
+  machine_learning: ['model', 'predict', 'prediction', 'classifier', 'classification', 'regression', 'forecast', 'training'],
+  monitoring_observability: ['dashboard', 'alerts', 'alerting', 'latency', 'metrics', 'tracing', 'logging', 'uptime'],
+  ci_cd: ['pipeline', 'deploy', 'deployment', 'release', 'merge', 'build'],
+  a_b_testing: ['split', 'experiment', 'variant', 'control', 'uplift'],
+  stakeholder_communication: ['presented', 'presentation', 'stakeholder', 'leadership', 'review', 'briefed', 'reported', 'team'],
+  threat_intelligence: ['indicator', 'enrich', 'enrichment', 'threat', 'ioc'],
+  data_quality: ['checks', 'validation', 'duplicate', 'null', 'reconcil'],
+  web_vitals: ['lighthouse', 'lcp', 'cls', 'inp', 'paint'],
+  web_performance: ['lighthouse', 'splitting', 'lazy', 'bundle', 'load time', 'memoiz'],
+  incident_response: ['incident', 'on-call', 'postmortem', 'outage', 'pager'],
+  site_reliability_engineering: ['incident', 'on-call', 'postmortem', 'outage', 'reliability', 'slo'],
+  siem_soc: ['alert', 'triage', 'incident', 'escalat', 'detection'],
+  infrastructure_as_code: ['as code', 'templates', 'provision'],
+  forecasting: ['forecast', 'estimate', 'predict', 'demand'],
+  vendor_management: ['supplier', 'vendor', 'negotiat'],
+};
+const STOP_STEMS = new Set(['experi', 'skills', 'strong', 'basic', 'with', 'from', 'work', 'projec', 'that', 'this', 'have', 'using', 'used', 'year', 'years', 'good', 'abilit', 'knowle', 'unders', 'manage', 'develo', 'solid', 'profic', 'famili', 'hands', 'applic', 'system', 'tools', 'techni', 'more', 'role', 'platfo', 'engine', 'design', 'servic']);
+const stem = (w: string) => w.toLowerCase().replace(/[^a-z0-9/+#-]/g, '').slice(0, 6);
+const stemsOf = (text: string) =>
+  new Set(text.toLowerCase().split(/[^a-z0-9/+#-]+/).filter((w) => w.length >= 4).map(stem).filter((x) => !STOP_STEMS.has(x)));
+
+function wordingSupports(skillId: string, _requirement: string, quote: string): boolean {
+  // Only the skill's own names and the cue words count. The AI's requirement text is not used: it can
+  // bundle two things ("Coordinate UAT and validate REST API behavior") so a UAT line would "prove" REST.
+  const skill = ALL_TAXONOMY_SKILLS.find((x) => x.id === skillId);
+  const cues = [skill?.canonical || '', ...(skill?.aliases || [])].join(' ');
+  const q = quote.toLowerCase();
+  if ((WORDING_CUES[skillId] || []).some((c) => q.includes(c))) return true;
+  const qs = stemsOf(quote);
+  for (const st of stemsOf(cues)) if (qs.has(st)) return true;
+  return false;
 }
 
 /**
@@ -206,7 +256,7 @@ export function mergeAiEvidence(
   for (const m of ai.extraction.matches) {
     const req = reqByName.get(m.requirement.toLowerCase());
     if (!req) continue;
-    const v = verifyVerdict(m.status, m.resumeQuote, resumeText);
+    const v = verifyVerdict(m.status, m.resumeQuote, resumeText, sections);
     if (v.rejected) report.rejectedClaims += 1;
     const ids = skillIdsFor(req.requirement, req.jdQuote);
     if (ids.length === 0) {
@@ -231,11 +281,22 @@ export function mergeAiEvidence(
     const allowed = ids.length === 1 ? new Set([ids[0].id]) : namesSome ? inQuote : wordingCreditIds(ids);
     for (const s of ids) {
       if (!allowed.has(s.id)) continue;
+      // Wording-only support (quote does not name the skill) must share real wording with it.
+      if (v.status === 'demonstrated' && v.quote && !inQuote.has(s.id) && !wordingSupports(s.id, req.requirement, v.quote)) {
+        if (skillResults.some((x) => x.skillId === s.id)) report.disagreements.push({
+          skillId: s.id,
+          canonical: s.canonical,
+          rules: 'no shared wording between the quote and this skill',
+          ai: 'demonstrated',
+          note: `The quoted line does not mention ${s.canonical} or anything it involves, so it was not counted.`,
+        });
+        continue;
+      }
       consider(s.id, v);
     }
   }
   for (const rs of ai.extraction.resumeSkills) {
-    const v = verifyVerdict('demonstrated', rs.resumeQuote, resumeText);
+    const v = verifyVerdict('demonstrated', rs.resumeQuote, resumeText, sections);
     if (v.rejected) {
       report.rejectedClaims += 1;
       continue;
