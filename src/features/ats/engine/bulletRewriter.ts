@@ -136,7 +136,7 @@ const FILLERS: Array<[RegExp, string]> = [
 ];
 
 const RESULT_PROMPTS: Array<[RegExp, string]> = [
-  [/\b(alerts?|incidents?|cases?|tickets?|investigat\w*|triage\w*|phishing|malware|vulnerabilit\w*|detections?|soc|siem|threats?|escalat\w*|analytic\s+rules?)\b/i,
+  [/\b(alerts?|incidents?|(?:support|it|jira|helpdesk|service|security)\s+tickets?|tickets?\s+(?:resolved|closed|triaged)|investigat\w*|triage\w*|phishing|malware|vulnerabilit\w*|detections?|soc|siem|threats?|escalat\w*|analytic\s+rules?)\b/i,
     '[result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]'],
   [/\b(accuracy|f1|precision|recall|model|classifier|prediction|ml|machine learning|nlp|llm)\b/i,
     '[result: e.g. reached [X%] accuracy on [N] test samples, only if measured]'],

@@ -195,7 +195,14 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   const boxW = (A4[0] - 2 * M - 30) / 4;
   ensure(c, 60);
   statBox(c, M, boxW, `Match score${r?.band ? ` - ${r.band}` : ''}`, `${score}/100`, bandColor(score));
-  statBox(c, M + (boxW + 10), boxW, 'Must-haves shown in your work', r?.mustHavesMet ?? `${must.filter((s) => s.status === 'verified').length}/${must.length}`);
+  const mustInferred = must.filter((s) => s.status === 'inferred').length;
+  statBox(
+    c,
+    M + (boxW + 10),
+    boxW,
+    mustInferred > 0 ? `Must-haves shown by name (+${mustInferred} through related work)` : 'Must-haves shown in your work',
+    r?.mustHavesMet ?? `${must.filter((s) => s.status === 'verified').length}/${must.length}`
+  );
   statBox(c, M + 2 * (boxW + 10), boxW, 'Job keywords not found', String(r?.missingKeywordsCount ?? skills.filter((s) => s.status === 'missing').length));
   statBox(c, M + 3 * (boxW + 10), boxW, 'Bullets with a number', r ? `${Math.round((r.audit.metricsRatio || 0) * 100)}%` : '-');
   c.y -= 58;
@@ -231,7 +238,15 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     ], sorted.map((s) => [
       { t: s.canonical + (s.orAlternatives?.length ? ` (or ${s.orAlternatives.join(', ')})` : ''), bold: true },
       { t: s.required === 'must' ? 'Must-have' : 'Preferred' },
-      { t: s.status === 'inferred' && s.satisfiedByCanonical ? `${SKILL_STATUS_LABEL.inferred} (${s.satisfiedByCanonical})` : SKILL_STATUS_LABEL[s.status], color: statusColor(s.status) },
+      {
+        t:
+          s.status === 'inferred' && s.evidence?.[0]?.sourceType === 'AI_READ'
+            ? 'Shown through your wording (AI-read, partial credit)'
+            : s.status === 'inferred' && s.satisfiedByCanonical && s.satisfiedByCanonical !== s.canonical
+              ? `${SKILL_STATUS_LABEL.inferred} (${s.satisfiedByCanonical})`
+              : SKILL_STATUS_LABEL[s.status],
+        color: statusColor(s.status),
+      },
       { t: s.evidence?.[0]?.quote ? `"${s.evidence[0].quote.slice(0, 180)}"` : '-', color: MUTED },
     ]));
     const ja = r?.jobAnalysis;
@@ -250,6 +265,19 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
         text(c, label, { size: 9, font: c.bold, gap: 1 });
         bullets(c, items.slice(0, 12), { size: 8.5 });
       }
+    }
+    // AI reading of requirements outside the skill list (often soft skills): shown with the checked quote.
+    const aiOther = (r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.otherRequirements : []).filter((o) => o.priority !== 'context');
+    if (aiOther.length) {
+      sub(c, 'Other requirements read by AI (not scored)');
+      bullets(
+        c,
+        aiOther.slice(0, 12).map((o) => {
+          const st = o.status === 'demonstrated' ? 'Shown in your work' : o.status === 'mentioned' ? 'Listed only' : 'Not found';
+          return `${o.requirement} (${o.priority === 'must' ? 'must-have' : 'preferred'}): ${st}${o.resumeQuote ? ` - "${o.resumeQuote}"` : ''}`;
+        }),
+        { size: 8.5 }
+      );
     }
     const excluded = ja?.excludedRequirements ?? [];
     if (excluded.length) {
@@ -364,7 +392,11 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   }
 
   section(c, 8, 'About this report');
-  text(c, 'The score is computed by HireFlow\'s rule-based engine from the resume and job description you provided; no AI model writes or changes it, and the same inputs always give the same result. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real employer ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
+  const aiUsed = r?.evidencePipeline?.mode === 'ai+rules';
+  text(c, aiUsed
+    ? `Evidence source: AI reading (${r?.evidencePipeline?.model}) plus HireFlow's rule engine. The AI read your resume against every JD line; each quote it gave was checked word for word against your resume before it counted, skills it found only through your wording earn partial credit, and it can never remove evidence the rules found. The score itself is computed by HireFlow's fixed scoring rules, not written by the AI.`
+    : 'Evidence source: HireFlow\'s rule engine only (no AI reading for this scan). The same inputs always give the same result.', { size: 8.8, color: MUTED });
+  text(c, 'The score is computed by HireFlow\'s scoring rules from the resume and job description you provided. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real employer ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
 
   // Footer on every page.
   const pages = doc.getPages();

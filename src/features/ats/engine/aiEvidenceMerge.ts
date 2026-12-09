@@ -174,7 +174,15 @@ export function mergeAiEvidence(
       continue;
     }
     mapped.add(req.requirement.toLowerCase());
-    for (const s of ids) consider(s.id, v);
+    // A requirement that names several skills ("Python (pandas)") only backs up the skills its quote
+    // actually names; otherwise one Python bullet would also count as pandas work.
+    // If the quote names none of them, it is judged on wording and backs up the requirement as a whole.
+    const inQuote = ids.length > 1 && v.quote ? new Set(scanSkillMentions(v.quote).map((m) => m.skill.id)) : null;
+    const named = inQuote && ids.some((x) => inQuote.has(x.id)) ? inQuote : null;
+    for (const s of ids) {
+      if (named && !named.has(s.id)) continue;
+      consider(s.id, v);
+    }
   }
   for (const rs of ai.extraction.resumeSkills) {
     const v = verifyVerdict('demonstrated', rs.resumeQuote, resumeText);
@@ -182,7 +190,10 @@ export function mergeAiEvidence(
       report.rejectedClaims += 1;
       continue;
     }
-    for (const m of scanSkillMentions(rs.skill)) consider(m.skill.id, v);
+    // The resume-skill list is only used where the quote names the skill itself; credit for wording
+    // without the name comes only through a JD requirement the AI matched.
+    const inQuote = new Set(scanSkillMentions(rs.resumeQuote).map((m) => m.skill.id));
+    for (const m of scanSkillMentions(rs.skill)) if (inQuote.has(m.skill.id)) consider(m.skill.id, v);
   }
 
   for (const sr of skillResults) {
@@ -218,6 +229,8 @@ export function mergeAiEvidence(
     if (v.status === 'demonstrated' && (sr.status === 'missing' || sr.status === 'weak')) {
       sr.status = 'inferred';
       sr.found = true;
+      sr.satisfiedBySkillId = undefined;
+      sr.satisfiedByCanonical = undefined;
       sr.proficiency = Math.max(sr.proficiency || 0, 3);
       sr.evidenceScore = Math.max(sr.evidenceScore || 0, 3);
       sr.evidence = [

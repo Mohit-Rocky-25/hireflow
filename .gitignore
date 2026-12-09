@@ -85,3 +85,4 @@ scripts/_corpus_diff.ts
 # JD corpus: only the encrypted copy lives on the jd-corpus/data branch; never commit plain text
 scripts/jd-corpus/out/
 *.corpus.jsonl
+ai-eval-results.json

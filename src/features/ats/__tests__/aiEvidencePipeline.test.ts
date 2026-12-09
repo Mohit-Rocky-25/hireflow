@@ -120,3 +120,36 @@ describe('AI evidence pipeline', () => {
     expect(invented.skillResults.some((s: any) => s.skillId === 'kubernetes')).toBe(false);
   });
 });
+
+describe('AI evidence pipeline: tool names in the quote', () => {
+  it('a quote naming a different tool does not back up this one (Python bullet is not pandas work)', () => {
+    const resume = `Kavya Menon
+kavya@example.com
+EXPERIENCE
+Analyst Intern | Cartly | May 2025 - Jul 2025
+- Built a model in Python that flagged customers likely to stop ordering.
+- Ran a two-week split test of two checkout pages on 18,000 visitors, lifting orders by 6%.
+SKILLS
+Python, pandas`;
+    const jd = `Data Analyst
+Requirements:
+- Python (pandas) for analysis.
+- Experience designing A/B tests.`;
+    const extraction: AiExtraction = {
+      jdRequirements: [
+        { requirement: 'Python (pandas)', kind: 'hard', priority: 'must', jdQuote: 'Python (pandas) for analysis' },
+        { requirement: 'A/B testing', kind: 'hard', priority: 'must', jdQuote: 'Experience designing A/B tests' },
+      ],
+      matches: [
+        { requirement: 'Python (pandas)', status: 'demonstrated', resumeQuote: 'Built a model in Python that flagged customers likely to stop ordering', note: null },
+        { requirement: 'A/B testing', status: 'demonstrated', resumeQuote: 'Ran a two-week split test of two checkout pages on 18,000 visitors', note: null },
+      ],
+      resumeSkills: [{ skill: 'pandas', resumeQuote: 'Built a model in Python that flagged customers likely to stop ordering' }],
+    };
+    const r = runAtsEngine(resume, jd, { aiEvidence: { model: 't', extraction } });
+    if (!r.success) throw new Error('engine failed');
+    const st = (id: string) => r.result.skillResults.find((s: any) => s.skillId === id)?.status;
+    expect(st('pandas')).not.toBe('inferred');
+    expect(st('a_b_testing')).toBe('inferred');
+  });
+});

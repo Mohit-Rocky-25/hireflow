@@ -1,0 +1,17 @@
+Associate Data Analyst (Freshers 2026) - Retail Analytics
+Location: Bengaluru (Hybrid)
+
+About the role
+You will help category and marketing teams make decisions with data.
+
+Requirements
+- Strong SQL for querying transactional data.
+- Python (pandas) for analysis.
+- Experience designing and reading A/B tests.
+- Basic machine learning for churn or demand prediction.
+- Dashboarding in Tableau or Power BI.
+- Clear communication of findings to non-technical stakeholders.
+
+Nice to have
+- Forecasting experience.
+- Experience working in a startup or fast-paced team.

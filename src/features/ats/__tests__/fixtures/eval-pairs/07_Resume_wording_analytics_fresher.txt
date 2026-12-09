@@ -1,0 +1,25 @@
+Kavya Menon
+Bengaluru, Karnataka | kavya.menon@example.com | +91 90000 11107 | github.com/kavya-demo
+
+EDUCATION
+B.Tech, Computer Science, PES University, Bengaluru | 2022 - 2026 | CGPA 8.4
+
+EXPERIENCE
+Growth Analytics Intern | Cartly (D2C grocery startup) | May 2025 - Jul 2025
+- Ran a two-week split test of two checkout page versions on 18,000 visitors and showed the shorter page lifted completed orders by 6%.
+- Wrote queries against the orders database to find which coupon codes brought back lapsed customers, and shared a weekly sheet with the marketing lead.
+- Built a model in Python that flagged customers likely to stop ordering, using their last 90 days of activity; the retention team called the top 300 each week.
+- Presented the findings to the head of operations and changed the plan after her questions about delivery slots.
+
+PROJECTS
+Hostel Mess Demand Forecast | Python, pandas
+- Predicted next-day meal counts from 14 months of mess records, cutting food waste by about 20% in a one-month trial.
+
+Campus Fest Ticketing Dashboard
+- Made a live dashboard of ticket sales by day and channel for the fest committee of 40 volunteers.
+
+SKILLS
+Python, pandas, SQL, Excel, Google Sheets, Tableau
+
+ACHIEVEMENTS
+- Led a team of 4 in the college data hackathon, finished 2nd of 60 teams.
