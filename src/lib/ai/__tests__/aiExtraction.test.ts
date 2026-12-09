@@ -3,12 +3,15 @@
 // handler and browser client. Gemini is always mocked here.
 // ============================================================
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { redactPii, restorePii, containsPiiPlaceholder } from '../piiRedaction';
 import { buildExtractionPrompt, verifyExtraction, quoteAppearsIn, quoteIsInSkillsList } from '../extractionContract';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { handleAtsExtract, DEFAULT_GEMINI_EXTRACTION_MODEL } from '../../../server/atsExtractHandler';
+import { handleAtsExtract, DEFAULT_GEMINI_EXTRACTION_MODEL, resetAtsExtractServerState } from '../../../server/atsExtractHandler';
+
+// The server keeps a per-instance cache and rate window; every test starts from a clean server.
+beforeEach(() => resetAtsExtractServerState());
 import { requestAiEvidence, clearAiEvidenceCache } from '../aiExtractionClient';
 
 const RESUME = `Riya Nair
@@ -293,5 +296,36 @@ describe('skills-list quotes are never "Shown in your work"', () => {
     expect(prompt).toMatch(/Split compound lines/);
     expect(prompt).toMatch(/never "demonstrated"/);
     expect(prompt).toMatch(/soft skills/i);
+  });
+});
+
+describe('server cache and rate guard', () => {
+  const okBody = JSON.stringify({
+    candidates: [{ content: { parts: [{ text: JSON.stringify({ jdRequirements: [], matches: [], resumeSkills: [] }) }] } }],
+  });
+  const R = 'Backend engineer resume. Built REST APIs in Java and Spring Boot for payments, cutting latency by 30 percent.';
+  const J = 'Backend Engineer. Requirements: Java, Spring Boot, REST APIs, PostgreSQL. Two years of experience required.';
+
+  it('answers a repeat of the same resume + JD from cache, without a second Gemini call', async () => {
+    const fetchImpl = vi.fn(async () => new Response(okBody, { status: 200 }));
+    const a = await handleAtsExtract({ resumeText: R, jdText: J }, { GEMINI_API_KEY: 'k' }, fetchImpl as unknown as typeof fetch);
+    const b = await handleAtsExtract({ resumeText: R, jdText: J }, { GEMINI_API_KEY: 'k' }, fetchImpl as unknown as typeof fetch);
+    expect(a.status).toBe(200);
+    expect(b).toEqual(a);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('says "busy, rules used" instead of calling Gemini past the per-minute limit', async () => {
+    const fetchImpl = vi.fn(async () => new Response(okBody, { status: 200 }));
+    let busy: unknown = null;
+    for (let i = 0; i < 20; i++) {
+      const res = await handleAtsExtract({ resumeText: `${R} Variant ${i}.`, jdText: J }, { GEMINI_API_KEY: 'k' }, fetchImpl as unknown as typeof fetch);
+      if ((res.body as { available?: boolean }).available === false) {
+        busy = res.body;
+        break;
+      }
+    }
+    expect(busy).toMatchObject({ available: false, reason: 'rate_limited' });
+    expect(fetchImpl.mock.calls.length).toBeLessThanOrEqual(12);
   });
 });

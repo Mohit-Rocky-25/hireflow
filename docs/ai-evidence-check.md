@@ -19,7 +19,16 @@ source changes. With it off, nothing leaves the browser and the scan runs on the
      "a different skill" win (recorded as disagreements);
    - JD requirements the parser missed are added only when the skill is named in the quoted JD line
      (at most 6 per JD); other requirements, such as soft skills, are shown beside the score, not scored.
-4. **Report** (`AiEvidencePanel.tsx`, "How we read your resume"): the evidence source, skills shown through
+   - wording-only credit is given for the practice, never for tools listed as examples:
+     "CI/CD (GitHub Actions, Jenkins)" + "set up pipelines that deploy on merge" → CI/CD only;
+   - "listed only" needs the skill's name in the quote; short all-caps aliases (CAN, REST) match in caps only;
+   - soft skills the JD asks for add a separate bonus line: +1 per soft must-have shown, +0.5 per soft
+     nice-to-have, capped at +2, never a deduction (`src/config/aiPipeline.ts`). V5 pillars are unchanged.
+4. **Server guard** (`atsExtractHandler.ts`): same resume + JD answered from a per-instance cache; at most
+   12 Gemini calls per minute per instance, after which the scan runs on rules and says "busy".
+5. **Live eval**: `npm run dev`, then `npm run ai:eval` sends every pair in
+   `src/features/ats/__tests__/fixtures/eval-pairs` through the real key and saves `ai-eval-results.json`.
+6. **Report** (`AiEvidencePanel.tsx`, "How we read your resume"): the evidence source, skills shown through
    wording, added JD lines, unscored requirements, overrulings, and how many AI claims were thrown out.
 
 If the key is missing, the quota is used up, the call times out or Gemini fails, the scan runs on rules and
@@ -46,3 +55,8 @@ Never prefix these with `VITE_`: that would ship the key to every browser.
 - Gemini API terms: unpaid-tier content may be used to improve Google products and may be read by human
   reviewers; users must be 18+. That is why contact details are removed and why this is labelled beta.
   Move to a paid tier before opening HireFlow to the public.
+
+## Not in the pipeline yet
+- **TalentLens** still scores with rules only. It matches one resume against many company roles at once;
+  one AI call per role would use the free quota within minutes. Planned for the paid key, reusing
+  `aiEvidenceMerge.ts` unchanged.

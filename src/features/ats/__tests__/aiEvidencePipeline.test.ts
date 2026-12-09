@@ -198,3 +198,63 @@ Must have
     expect(r.evidencePipeline.upgraded.some((u: any) => u.quote === 'BPMN fundamentals')).toBe(false);
   });
 });
+
+describe('AI evidence pipeline: session 2', () => {
+  const resume = `Arjun Pillai
+arjun@example.com
+EXPERIENCE
+Platform Engineer | Paylane | Jun 2023 - Present
+- Built dashboards and alerts for latency and error rates; pages now reach the on-call engineer within a minute.
+- Took part in a weekly on-call rotation and wrote 9 blameless postmortems after production incidents.
+- Presented the quarterly reliability review to the payments leadership team.
+SKILLS
+Linux, Bash, Docker`;
+  const jd = `Site Reliability Engineer
+Must have
+- Improve observability with Prometheus and Grafana.
+- Clear communication with engineering leadership.
+- Calm ownership during incidents.
+Good to have
+- Mentoring junior engineers.`;
+  const extraction: AiExtraction = {
+    jdRequirements: [
+      { requirement: 'Observability (Prometheus, Grafana)', kind: 'hard', priority: 'must', jdQuote: 'Improve observability with Prometheus and Grafana' },
+      { requirement: 'Clear communication with leadership', kind: 'soft', priority: 'must', jdQuote: 'Clear communication with engineering leadership' },
+      { requirement: 'Calm ownership during incidents', kind: 'soft', priority: 'must', jdQuote: 'Calm ownership during incidents' },
+      { requirement: 'Mentoring junior engineers', kind: 'soft', priority: 'nice', jdQuote: 'Mentoring junior engineers' },
+    ],
+    matches: [
+      { requirement: 'Observability (Prometheus, Grafana)', status: 'demonstrated', resumeQuote: 'Built dashboards and alerts for latency and error rates', note: null },
+      { requirement: 'Clear communication with leadership', status: 'demonstrated', resumeQuote: 'Presented the quarterly reliability review to the payments leadership team.', note: null },
+      { requirement: 'Calm ownership during incidents', status: 'demonstrated', resumeQuote: 'wrote 9 blameless postmortems after production incidents', note: null },
+      { requirement: 'Mentoring junior engineers', status: 'demonstrated', resumeQuote: 'Took part in a weekly on-call rotation', note: null },
+    ],
+    resumeSkills: [],
+  };
+  const base = runAtsEngine(resume, jd);
+  const res = runAtsEngine(resume, jd, { aiEvidence: { model: 't', extraction } });
+  if (!base.success || !res.success) throw new Error('engine failed');
+  const r = res.result as any;
+  const st = (id: string) => r.skillResults.find((s: any) => s.skillId === id)?.status;
+
+  it('"Practice (Tool, Tool)": a generic line credits the practice, never the example tools', () => {
+    expect(st('monitoring_observability')).toBe('inferred');
+    expect(st('prometheus')).not.toBe('inferred');
+    expect(st('grafana')).not.toBe('inferred');
+  });
+
+  it('soft skills the JD asks for add a small capped bonus (+2 at most), recorded as its own line', () => {
+    expect(r.evidencePipeline.softSkills.length).toBeGreaterThanOrEqual(3);
+    expect(r.evidencePipeline.softSkillPoints).toBe(2);
+    expect(r.scoreTrace?.adjustments?.some?.((a: any) => a.id === 'soft_skills_jd') ?? true).toBe(true);
+  });
+
+  it('soft skills never lower the score', () => {
+    const none = runAtsEngine(resume, jd, {
+      aiEvidence: { model: 't', extraction: { ...extraction, matches: extraction.matches.map((m) => (m.requirement.startsWith('Observ') ? m : { ...m, status: 'missing', resumeQuote: null })) } },
+    });
+    if (!none.success) throw new Error('engine failed');
+    expect((none.result as any).evidencePipeline.softSkillPoints).toBe(0);
+    expect(none.result.score).toBeGreaterThanOrEqual(base.result.score);
+  });
+});

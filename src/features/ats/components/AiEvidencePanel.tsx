@@ -89,8 +89,9 @@ const STYLES: Record<'classic' | 'spruce', Styles> = {
 export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiReading, onToggleAiReading, onRescan, variant }) => {
   const s = STYLES[variant];
   const usedAi = report?.mode === 'ai+rules';
+  const softSet = new Set((report?.softSkills || []).map((x) => x.requirement));
   const other = [...(report?.otherRequirements || [])]
-    .filter((o) => o.priority !== 'context')
+    .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement))
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
 
   return (
@@ -161,9 +162,26 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiR
             </div>
           )}
 
+          {(report.softSkills || []).length > 0 && (
+            <div>
+              <div className={s.tableHead}>
+                Soft skills this JD asks for (adds {report.softSkillPoints > 0 ? `+${report.softSkillPoints}` : 'nothing'} to your score, capped at +2)
+              </div>
+              <ul className="mt-1 space-y-2">
+                {report.softSkills.map((o, i) => (
+                  <li key={`${o.requirement}-${i}`} className={s.body}>
+                    <span className={s.status[o.status]}>{STATUS_LABEL[o.status]}</span> · {o.requirement}{' '}
+                    <span className={s.muted}>({PRIORITY_LABEL[o.required]})</span>
+                    {o.resumeQuote && <div className={s.quote}>&ldquo;{o.resumeQuote}&rdquo;</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {other.length > 0 && (
             <div>
-              <div className={s.tableHead}>Other requirements, incl. soft skills (shown, not scored)</div>
+              <div className={s.tableHead}>Other requirements (shown, not scored)</div>
               <ul className="mt-1 space-y-2">
                 {other.map((o, i) => (
                   <li key={`${o.requirement}-${i}`} className={s.body}>

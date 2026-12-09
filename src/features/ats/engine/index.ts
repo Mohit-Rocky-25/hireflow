@@ -16,7 +16,7 @@ import { matchRequiredSkills } from './skillMatcher';
 import { computeAtsScore } from './scorer';
 import { computeAtsScore as computeAtsScoreLegacyV4 } from './legacy/scorerV4';
 import { generateLearningPath } from './learningPath';
-import { augmentJdWithAi, mergeAiEvidence, rulesOnlyReport, type AiEvidenceInput, type EvidencePipelineReport } from './aiEvidenceMerge';
+import { augmentJdWithAi, mergeAiEvidence, rulesOnlyReport, scoreSoftSkills, type AiEvidenceInput, type EvidencePipelineReport } from './aiEvidenceMerge';
 import { rankFixes } from '../../suite/engine/simulateFix';
 import { buildReportState, assertReportConsistency, ReportState } from './reportState';
 import {
@@ -712,6 +712,19 @@ export function runAtsEngine(
     seniorityMatchResult,
     roleFamily: options?.roleFamily as any,
   };
+  // Soft skills the JD asks for (AI-read): a small capped bonus line on top of the unchanged V5 pillars.
+  const softPoints = ai && engineMode !== 'legacy_v4' ? scoreSoftSkills(evidencePipeline) : 0;
+  if (softPoints > 0) {
+    (scorerPayload as { bonuses?: unknown[] }).bonuses = [
+      {
+        id: 'soft_skills_jd',
+        label: 'Soft skills the JD asks for',
+        points: softPoints,
+        reason: `${evidencePipeline.softSkills.filter((x) => x.status === 'demonstrated').length} of ${evidencePipeline.softSkills.length} soft skills this JD names are shown in your own lines (AI-read, capped at +2).`,
+        cause: 'soft_skills_jd',
+      },
+    ];
+  }
   const scoring =
     engineMode === 'legacy_v4'
       ? computeAtsScoreLegacyV4(scorerPayload)

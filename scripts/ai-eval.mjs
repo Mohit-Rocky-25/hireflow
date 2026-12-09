@@ -16,12 +16,17 @@ const GAP_MS = Number(process.env.AI_EVAL_GAP_MS || 5000);
 const only = process.argv.slice(2);
 
 const files = readdirSync(DIR);
-const pairs = files
-  .filter((f) => /^\d+_Resume_/.test(f))
-  .map((f) => {
+// Two naming styles: "07_Resume_x.txt" + "07_JD_y.txt", and "Resume1_x.txt" + "JD1_y.txt" (run as "R1").
+const pairs = [
+  ...files.filter((f) => /^\d+_Resume_/.test(f)).map((f) => {
     const n = f.split('_')[0];
     return { n, resume: f, jd: files.find((x) => x.startsWith(`${n}_JD_`)) };
-  })
+  }),
+  ...files.filter((f) => /^Resume\d+_/.test(f)).map((f) => {
+    const k = f.match(/^Resume(\d+)_/)[1];
+    return { n: `R${k}`, resume: f, jd: files.find((x) => x.startsWith(`JD${k}_`)) };
+  }),
+]
   .filter((p) => p.jd && (only.length === 0 || only.includes(p.n)))
   .sort((a, b) => a.n.localeCompare(b.n));
 
