@@ -1,0 +1,20 @@
+DevOps / Site Reliability Engineer (2-4 years)
+Company: Finverse Payments, Hyderabad
+
+What you will do
+- Own CI/CD pipelines for 30+ microservices.
+- Run workloads on Kubernetes in AWS.
+- Improve observability with Prometheus and Grafana.
+- Lead incident response and write postmortems.
+- Manage infrastructure as code with Terraform.
+
+Must have
+- 2+ years in DevOps or SRE.
+- Docker and Kubernetes.
+- CI/CD (GitHub Actions, Jenkins or GitLab CI).
+- AWS.
+- Linux and scripting (Bash or Python).
+
+Good to have
+- Terraform.
+- On-call experience in a payments or fintech company.

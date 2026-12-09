@@ -1,0 +1,22 @@
+Arjun Pillai
+Hyderabad, Telangana | arjun.pillai@example.com | +91 90000 11108 | linkedin.com/in/arjun-demo
+
+SUMMARY
+Platform engineer with 2.5 years keeping payment services running and shipping safely.
+
+EXPERIENCE
+Platform Engineer | Paylane Technologies | Jun 2023 - Present
+- Set up pipelines that run the test suite and deploy to staging on every merge, taking release time from 2 days to 40 minutes.
+- Moved 14 services from hand-managed VMs to containers scheduled on a managed cluster on AWS, with rolling updates and automatic restarts.
+- Built dashboards and alerts for latency and error rates; pages now reach the on-call engineer within a minute.
+- Took part in a weekly on-call rotation and wrote 9 blameless postmortems after production incidents.
+- Wrote the infrastructure for new environments as code so a full staging copy can be created in 25 minutes.
+
+Associate Engineer | Paylane Technologies | Jan 2023 - May 2023
+- Automated nightly database backups with shell scripts and checked restores every month.
+
+SKILLS
+Linux, Bash, Docker, Git, AWS, Python
+
+EDUCATION
+B.E., Electronics and Communication, Osmania University | 2018 - 2022

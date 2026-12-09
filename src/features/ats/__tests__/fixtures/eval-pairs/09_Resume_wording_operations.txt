@@ -1,0 +1,22 @@
+Neha Sharma
+Pune, Maharashtra | neha.sharma@example.com | +91 90000 11109
+
+SUMMARY
+Operations analyst with 3 years in warehousing and supplier coordination for an FMCG distributor.
+
+EXPERIENCE
+Operations Analyst | Sahyadri Distributors | Aug 2022 - Present
+- Estimated monthly stock needs for 1,200 items from past sales and festival seasons; stockouts fell from 9% to 4%.
+- Negotiated delivery terms with 25 suppliers and tracked their on-time rate every week.
+- Pulled order and inventory data from the company database with queries and built pivot reports for the regional head.
+- Ran the weekly review with warehouse leads and the sales team, and kept a list of actions until each was closed.
+- Mapped the returns process and removed two approval steps, cutting refund time from 10 days to 6.
+
+Operations Trainee | Sahyadri Distributors | Jun 2021 - Jul 2022
+- Reconciled daily dispatch records against invoices.
+
+SKILLS
+Excel (pivot tables, VLOOKUP), SQL, SAP MM basics, PowerPoint
+
+EDUCATION
+BBA, Savitribai Phule Pune University | 2018 - 2021
