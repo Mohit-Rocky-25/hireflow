@@ -778,6 +778,22 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     usedSkillIds.add(req.skillId);
   }
 
+  // "Incident response" is both a SOC skill (SIEM & Incident Response) and an SRE practice (on-call,
+  // postmortems). Without any security wording in the JD, it is the SRE practice: a DevOps JD's "Lead
+  // incident response and write postmortems" must not be reported as a missing SIEM skill.
+  const SECURITY_WORDING = /\b(?:security|soc|siem|threat|phishing|malware|cyber|vulnerab\w*|edr|xdr|forensic\w*|sentinel|splunk|qradar|intrusion|attack)\b/i;
+  if (!SECURITY_WORDING.test(jdText)) {
+    const idx = rawSkills.findIndex((r) => r.skillId === 'siem_soc' && /incident\s+response/i.test(r.sourceSentence || ''));
+    if (idx >= 0) {
+      if (rawSkills.some((r) => r.skillId === 'site_reliability_engineering')) {
+        rawSkills.splice(idx, 1); // the SRE requirement already covers it
+      } else {
+        rawSkills[idx].skillId = 'site_reliability_engineering';
+        rawSkills[idx].canonical = 'Site Reliability Engineering (SRE)';
+        rawSkills[idx].category = 'cloud_devops';
+      }
+    }
+  }
   const requiredSkills = rawSkills;
 
   if (confirmedRequirements && confirmedRequirements.length > 0) {

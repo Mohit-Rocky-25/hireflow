@@ -302,3 +302,29 @@ Must have
     expect(st('monitoring_observability')).not.toBe('inferred');
   });
 });
+
+describe('AI evidence pipeline: third live run findings', () => {
+  it('square brackets mark example tools too: "CI/CD [GitHub Actions, Jenkins]" credits CI/CD only', () => {
+    const resume = `Arjun Pillai
+arjun@example.com
+EXPERIENCE
+Platform Engineer | Paylane | Jun 2023 - Present
+- Set up pipelines that run the test suite and deploy to staging on every merge.
+SKILLS
+Linux`;
+    const jd = `DevOps Engineer
+Must have
+- CI/CD (GitHub Actions, Jenkins or GitLab CI).`;
+    const extraction: AiExtraction = {
+      jdRequirements: [{ requirement: 'CI/CD [GitHub Actions, Jenkins]', kind: 'hard', priority: 'must', jdQuote: 'CI/CD (GitHub Actions, Jenkins or GitLab CI)' }],
+      matches: [{ requirement: 'CI/CD [GitHub Actions, Jenkins]', status: 'demonstrated', resumeQuote: 'Set up pipelines that run the test suite and deploy to staging on every merge.', note: null }],
+      resumeSkills: [],
+    };
+    const res = runAtsEngine(resume, jd, { aiEvidence: { model: 't', extraction } });
+    if (!res.success) throw new Error('engine failed');
+    const st = (id: string) => (res.result as any).skillResults.find((s: any) => s.skillId === id)?.status;
+    expect(st('ci_cd')).toBe('inferred');
+    expect(st('github_actions')).not.toBe('inferred');
+    expect(st('jenkins')).not.toBe('inferred');
+  });
+});

@@ -75,9 +75,9 @@ type ReqSkill = { id: string; canonical: string; category: string; span: string;
 
 function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
   const pick = scanSkillMentions(requirement);
-  // Tools given as examples of a practice: inside brackets, or after "such as / e.g. / like / including".
+  // Tools given as examples of a practice: inside ( ) or [ ] brackets, or after "such as / e.g. / like / including".
   const exampleFrom = (() => {
-    const idx = [requirement.indexOf('('), requirement.search(/\b(?:such as|e\.g\.|eg|like|including|for example)\b/i)].filter((i) => i >= 0);
+    const idx = [requirement.indexOf('('), requirement.indexOf('['), requirement.search(/\b(?:such as|e\.g\.|eg|like|including|for example)\b/i)].filter((i) => i >= 0);
     return idx.length ? Math.min(...idx) : Infinity;
   })();
   const seen = new Set<string>();

@@ -81,3 +81,14 @@ describe('report consistency', () => {
     expect(lines.some((l) => /SYNTHETIC SAMPLE|Page 2 of 3/.test(l))).toBe(false);
   });
 });
+
+describe('incident response outside security JDs', () => {
+  it('a DevOps JD\'s "Lead incident response and write postmortems" is not a missing SIEM skill', () => {
+    const res = runAtsEngine(read('08_Resume_wording_devops'), read('08_JD_wording_devops')).result as any;
+    expect(res.skillResults.some((s: any) => s.skillId === 'siem_soc')).toBe(false);
+  });
+  it('a SOC JD keeps SIEM & Incident Response', () => {
+    const res = runAtsEngine(read('04_Resume_soc_analyst'), read('04_JD_soc_analyst')).result as any;
+    expect(res.skillResults.some((s: any) => s.skillId === 'siem_soc')).toBe(true);
+  });
+});

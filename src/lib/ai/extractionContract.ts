@@ -8,7 +8,7 @@
 // ============================================================
 
 export const AI_EXTRACTION_SCHEMA_VERSION = 'resume-jd-extraction.v1';
-export const AI_EXTRACTION_PROMPT_VERSION = 'resume-jd-extraction-prompt.v3';
+export const AI_EXTRACTION_PROMPT_VERSION = 'resume-jd-extraction-prompt.v4';
 
 export type SkillKind = 'hard' | 'soft';
 export type RequirementPriority = 'must' | 'nice' | 'context';
@@ -111,12 +111,15 @@ export function buildExtractionPrompt(redactedResume: string, redactedJd: string
     '',
     'Tasks:',
     '1. jdRequirements: list each distinct requirement in JOB_DESCRIPTION, technical (hard) or behavioural (soft).',
+    '   Cover every bullet under responsibilities, "what you will do", requirements, must-have and good-to-have:',
+    '   do not skip a bullet because it looks like a duty rather than a skill (e.g. "Improve observability with',
+    '   Prometheus and Grafana" and "Lead incident response and write postmortems" are both requirements).',
     '   priority = "must" for required items, "nice" for preferred or good-to-have items, and "context" for',
     '   tools the JD mentions only as company background or explicitly says are out of scope for this role.',
     '   Split compound lines into one item per skill or behaviour: "designing REST APIs and securing endpoints',
     '   using JWT or OAuth 2.0" is two items ("REST API design", "JWT or OAuth 2.0"). Years of experience are not a skill.',
     '   requirement = a short name for the skill or behaviour itself. When the JD names a practice together with',
-    '   example tools, write the practice first and the tools in brackets: "Observability (Prometheus, Grafana)",',
+    '   example tools, write the practice first and the tools in round brackets: "Observability (Prometheus, Grafana)",',
     '   "CI/CD (GitHub Actions, Jenkins)", "Incident response and postmortems". Soft skills get plain names such',
     '   as "Stakeholder communication" or "Written documentation".',
     '   jdQuote = an exact, contiguous phrase copied from JOB_DESCRIPTION.',
