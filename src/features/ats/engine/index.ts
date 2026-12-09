@@ -175,6 +175,15 @@ function buildPresentationProjections(input: {
   const isContradictedSkill = (sr: SkillResult) =>
     sr.matchResult?.status === 'CONTRADICTED' || sr.claimSupport === 'CONTRADICTED';
 
+  // "Met" stays strict (named in your work). Must-haves shown through related work or wording ("inferred")
+  // are named alongside it, and count half toward the apply guidance, so the verdict never reads
+  // "1/6 met, significant gaps" when the other five are shown in the candidate's own lines.
+  const inferredMustCount = skillResults.filter((sr) => sr.required === 'must' && sr.status === 'inferred').length;
+  const mustTotal = skillResults.filter((sr) => sr.required === 'must').length;
+  const mustHavesMetText =
+    inferredMustCount > 0 ? `${mustHavesMet} must-haves met, ${inferredMustCount} more through related work` : `${mustHavesMet} must-haves met`;
+  const guidanceMustRatio = mustTotal > 0 ? Math.min(1, mustHavesMetRatio + (0.5 * inferredMustCount) / mustTotal) : mustHavesMetRatio;
+
   const contradictedMusts = skillResults.filter(
     sr => sr.required === 'must' && isContradictedSkill(sr)
   );
@@ -230,7 +239,7 @@ function buildPresentationProjections(input: {
     contradictedMusts.length === 0
   ) {
     applicationGuidance = 'Ready to apply';
-  } else if (finalScore >= 60 && mustHavesMetRatio >= 0.4) {
+  } else if (finalScore >= 60 && guidanceMustRatio >= 0.4) {
     applicationGuidance = 'Apply after high-priority fixes';
   } else {
     applicationGuidance = 'Significant gaps to address';
@@ -251,15 +260,15 @@ function buildPresentationProjections(input: {
   } else if (applicationGuidance === 'Insufficient evidence to evaluate') {
     oneLineVerdict = `Insufficient parseable resume evidence for ${roleTitle}; add structured experience or project bullets.`;
   } else if (isMandatorySeniorityGateActive && !isSeniorityEligible && seniorityMatchResult) {
-    oneLineVerdict = `${bandLabel(band)} (${finalScore}%, ${mustHavesMet} must-haves met) for ${roleTitle}, but below required ${seniorityMatchResult.requiredYears} YOE (${seniorityMatchResult.shortfallMonths}m shortfall).`;
+    oneLineVerdict = `${bandLabel(band)} (${finalScore}%, ${mustHavesMetText}) for ${roleTitle}, but below required ${seniorityMatchResult.requiredYears} YOE (${seniorityMatchResult.shortfallMonths}m shortfall).`;
   } else if (band === 'Strong') {
     oneLineVerdict = `Strong match (${finalScore}%) for ${roleTitle} with ${mustHavesMet} must-have requirements verified.`;
   } else if (band === 'Competitive') {
-    oneLineVerdict = `Competitive match (${finalScore}%) for ${roleTitle} (${mustHavesMet} must-haves met); targeted fixes will strengthen candidacy.`;
+    oneLineVerdict = `Competitive match (${finalScore}%) for ${roleTitle} (${mustHavesMetText}); targeted fixes will strengthen candidacy.`;
   } else if (band === 'Needs work') {
-    oneLineVerdict = `Needs work (${finalScore}%) for ${roleTitle} (${mustHavesMet} must-haves met); address priority skill and evidence gaps.`;
+    oneLineVerdict = `Needs work (${finalScore}%) for ${roleTitle} (${mustHavesMetText}); address priority skill and evidence gaps.`;
   } else {
-    oneLineVerdict = `Weak match (${finalScore}%) for ${roleTitle} (${mustHavesMet} must-haves met); significant skill and experience gaps remain.`;
+    oneLineVerdict = `Weak match (${finalScore}%) for ${roleTitle} (${mustHavesMetText}); significant skill and experience gaps remain.`;
   }
 
   // 3. Verified Strengths (up to 3) — strictly verbatim quotes from verified skillResults or credited metricEvidences
