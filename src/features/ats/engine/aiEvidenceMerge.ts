@@ -14,7 +14,19 @@
 
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 import { quoteAppearsIn, quoteIsInSkillsList, type AiExtraction, type MatchStatus } from '../../../lib/ai/extractionContract';
-import { scanSkillMentions } from './jdSpecification';
+import { scanSkillMentions as scanAll } from './jdSpecification';
+
+/**
+ * Skill mentions for AI text. Short all-caps aliases must match in the same case, so ordinary words
+ * are not read as acronyms ("another analyst can continue" is not CAN bus, "rest of" is not REST).
+ */
+function scanSkillMentions(text: string) {
+  return scanAll(text).filter((m) => {
+    const a = m.alias;
+    if (a.length <= 4 && a === a.toUpperCase() && /[A-Z]/.test(a)) return text.slice(m.start, m.end) === a;
+    return true;
+  });
+}
 import { isNegatedUsageText } from './statementExtractor';
 import type { JdAnalysis, JdRequirement, ParsedSection, SkillResult } from './types';
 
@@ -50,11 +62,13 @@ export function rulesOnlyReport(reason?: string): EvidencePipelineReport {
   return { mode: 'rules', reason, upgraded: [], addedRequirements: [], disagreements: [], otherRequirements: [], rejectedClaims: 0 };
 }
 
-/** Taxonomy skills named in a requirement: from its own short name first, else a single skill in its JD line. */
-function skillIdsFor(requirement: string, jdQuote: string): Array<{ id: string; canonical: string; category: string }> {
-  const fromName = scanSkillMentions(requirement);
-  const pick = fromName.length > 0 ? fromName : scanSkillMentions(jdQuote);
-  if (fromName.length === 0 && pick.length !== 1) return [];
+/**
+ * Taxonomy skills named in the AI's own short name for a requirement. The JD line is not used as a
+ * fallback: live runs showed it maps soft requirements to unrelated skills ("shift handovers" →
+ * hardware protocols), so a requirement with no skill in its name stays an unscored requirement.
+ */
+function skillIdsFor(requirement: string, _jdQuote: string): Array<{ id: string; canonical: string; category: string }> {
+  const pick = scanSkillMentions(requirement);
   const seen = new Set<string>();
   const out: Array<{ id: string; canonical: string; category: string }> = [];
   for (const m of pick) {
@@ -150,6 +164,8 @@ export function mergeAiEvidence(
   // Best verified AI verdict per skill id, from requirement matches and from the resume-skill list.
   const best = new Map<string, Verdict>();
   const consider = (id: string, v: Verdict) => {
+    // "Listed" means the skill's name is on the resume: the quote must name it.
+    if (v.status === 'mentioned' && !(v.quote && scanSkillMentions(v.quote).some((m) => m.skill.id === id))) return;
     const cur = best.get(id);
     if (!cur || RANK[v.status] > RANK[cur.status]) best.set(id, v);
   };
@@ -176,11 +192,12 @@ export function mergeAiEvidence(
     mapped.add(req.requirement.toLowerCase());
     // A requirement that names several skills ("Python (pandas)") only backs up the skills its quote
     // actually names; otherwise one Python bullet would also count as pandas work.
-    // If the quote names none of them, it is judged on wording and backs up the requirement as a whole.
+    // Wording credit (no tool named in the quote) is only given for a requirement about ONE skill. In a
+    // requirement listing several tools ("GitHub Actions, Jenkins or GitLab CI"), a generic "set up
+    // pipelines" line proves none of the named tools, so only tools named in the quote count.
     const inQuote = ids.length > 1 && v.quote ? new Set(scanSkillMentions(v.quote).map((m) => m.skill.id)) : null;
-    const named = inQuote && ids.some((x) => inQuote.has(x.id)) ? inQuote : null;
     for (const s of ids) {
-      if (named && !named.has(s.id)) continue;
+      if (inQuote && !inQuote.has(s.id)) continue;
       consider(s.id, v);
     }
   }
