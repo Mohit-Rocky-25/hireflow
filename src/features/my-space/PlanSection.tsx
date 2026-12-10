@@ -16,7 +16,7 @@ interface PlanSectionProps {
 /** Where each kind of plan item came from, in plain words. */
 export function planItemKindLabel(item: PlanItem): string {
   if (item.kind === 'build_brief') return 'Project (Build Brief)';
-  if (item.refId.startsWith('learn:')) return 'Skill to learn (ATS Roaster)';
+  if (item.refId.startsWith('learn:')) return 'Skill to learn';
   if (item.refId.startsWith('manual-')) return 'Added by you';
   return 'Course or program (Opportunities)';
 }

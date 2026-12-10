@@ -6,7 +6,7 @@
 
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { CareerPathBackButton } from '../../components/career-path/CareerPathBackButton';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Dropdown } from '../../components/career-path/Dropdown';
 import { CompanyLogo } from '../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../components/common/DataProvenanceModal';
@@ -227,18 +227,11 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
 
   return (
     <div className="min-h-screen bg-black text-white pb-20 selection:bg-volt selection:text-black">
-      {/* ── Reusable Back Button & Breadcrumbs Navigation ─────────── */}
-      <CareerPathBackButton
-        isHub={false}
-        currentPageTitle={
-          activeTab === 'simulator'
-            ? 'Dream Job Roadmap'
-            : 'Company Levels & Pay'
-        }
-      />
+      {/* Site navbar: Back steps out of each choice made on this page (company, level, track). */}
+      <PublicNavbar />
 
       {/* ── Sub-Page Title & Tab Navigation Bar ───────────────────── */}
-      <div className="border-b border-charcoal bg-black/95 sticky top-0 z-20">
+      <div className="border-b border-charcoal bg-black pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
