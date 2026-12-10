@@ -1,373 +1,93 @@
-/* ============================================================
-   HireFlow AI — AAA High-Tech Thunder Entry & "HF" Monogram
-   Luxury Obsidian (#030305), Neon Volt (#F5FF00), Electric Cyan (#00F0FF)
-   Master-Crafted Demoscene Architecture & 60FPS Mobile Precision
-   ============================================================ */
-
-.hf-thunder-loader {
+/* HireFlow opening: the mark assembles itself, the name follows, and a thin line shows real
+   readiness (it fills only when the app says it is ready). No fake percentages or status text. */
+.hf-loader {
   position: fixed;
   inset: 0;
-  z-index: 999999;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #030305;
-  color: #ffffff;
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
-  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
-  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.38s ease-out;
-  will-change: opacity, transform, filter;
+  background: #000;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.hf-loader.is-leaving { opacity: 0; transform: scale(1.02); pointer-events: none; }
 
-.hf-thunder-exit {
-  opacity: 0;
-  transform: scale(1.05);
-  filter: brightness(1.2) blur(2px);
-  pointer-events: none;
-}
-
-/* ── Deep Atmospheric Void & Subtle Radial Vignette ── */
-.hf-thunder-backdrop {
+.hf-loader__glow {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: 
-    radial-gradient(circle at 50% 45%, rgba(14, 18, 30, 0.8) 0%, rgba(4, 4, 7, 0.96) 65%, #020204 100%);
-}
-
-.hf-thunder-flash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: rgba(255, 255, 255, 0.45);
-  mix-blend-mode: screen;
-  transition: opacity 0.08s ease-out;
-  z-index: 5;
-}
-
-/* ── High-Voltage Lightning Canvas ── */
-.hf-thunder-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* ── Top Bar: Quick Skip ── */
-.hf-thunder-top-bar {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  z-index: 50;
-}
-
-.hf-thunder-skip-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  font-family: var(--font-mono, 'Inconsolata', monospace);
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-  color: #909090;
-  background: rgba(12, 12, 16, 0.85);
-  border: 1px solid rgba(70, 70, 85, 0.6);
+  width: 520px;
+  height: 520px;
   border-radius: 9999px;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(circle at 35% 50%, rgba(250, 255, 105, 0.14), transparent 55%),
+              radial-gradient(circle at 65% 50%, rgba(124, 200, 255, 0.14), transparent 55%);
+  filter: blur(30px);
+  animation: hf-glow 2.4s ease-in-out infinite;
 }
 
-.hf-thunder-skip-btn:hover {
-  color: #F5FF00;
-  border-color: #F5FF00;
-  background: rgba(245, 255, 0, 0.08);
-  box-shadow: 0 0 20px rgba(245, 255, 0, 0.3);
-  transform: translateY(-1px);
-}
+.hf-loader__mark { position: relative; width: 96px; height: 96px; }
+.hf-loader__tile { animation: hf-tile 520ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: center; transform-box: fill-box; }
+.hf-loader__stem { transform-box: fill-box; transform-origin: bottom; animation: hf-stem 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hf-loader__stem--right { animation-delay: 120ms; }
+.hf-loader__bar { stroke-dasharray: 26; stroke-dashoffset: 26; animation: hf-bar 520ms cubic-bezier(0.65, 0, 0.35, 1) 430ms forwards; }
 
-.hf-thunder-kbd {
-  font-size: 10px;
-  font-weight: 800;
-  color: #F5FF00;
-  background: #000000;
-  border: 1px solid rgba(245, 255, 0, 0.5);
-  padding: 1px 6px;
-  border-radius: 4px;
-  letter-spacing: 0.5px;
-}
-
-/* ── Center Stage ── */
-.hf-thunder-stage {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 520px;
-  width: 100%;
-  padding: 24px;
-  text-align: center;
-  will-change: transform;
-}
-
-/* ── Bespoke Combined "HF" Monogram Emblem ── */
-.hf-monogram-container {
-  position: relative;
-  width: 112px;
-  height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 34px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hf-monogram-glow-ring {
-  position: absolute;
-  inset: -12px;
-  border-radius: 34px;
-  background: radial-gradient(circle, rgba(245, 255, 0, 0.15) 0%, transparent 70%);
-  pointer-events: none;
-  opacity: 0.4;
-  transition: opacity 0.3s ease;
-}
-
-.hf-monogram-shockwave {
-  position: absolute;
-  inset: 0;
-  border-radius: 28px;
-  border: 1.5px solid rgba(0, 240, 255, 0);
-  pointer-events: none;
-}
-
-.hf-monogram-svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 16px rgba(245, 255, 0, 0.3));
-  transition: filter 0.3s ease;
-}
-
-.hf-svg-backplate {
-  transition: stroke 0.3s ease, fill 0.3s ease;
-}
-
-/* Energized Monogram State (Ignited by Lightning) */
-.hf-monogram-energized {
-  transform: scale(1.04);
-}
-
-.hf-monogram-energized .hf-monogram-glow-ring {
-  opacity: 1;
-  background: radial-gradient(circle, rgba(245, 255, 0, 0.4) 0%, rgba(0, 240, 255, 0.2) 50%, transparent 75%);
-}
-
-.hf-monogram-energized .hf-monogram-shockwave {
-  animation: hf-shockwave-pulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-@keyframes hf-shockwave-pulse {
-  0% {
-    transform: scale(0.95);
-    border-color: rgba(245, 255, 0, 0.8);
-    opacity: 1;
-  }
-  60% {
-    transform: scale(1.25);
-    border-color: rgba(0, 240, 255, 0.3);
-    opacity: 0.3;
-  }
-  100% {
-    transform: scale(1.4);
-    border-color: rgba(0, 240, 255, 0);
-    opacity: 0;
-  }
-}
-
-.hf-monogram-energized .hf-monogram-svg {
-  filter: 
-    drop-shadow(0 0 24px rgba(245, 255, 0, 0.75))
-    drop-shadow(0 0 45px rgba(0, 240, 255, 0.35));
-}
-
-.hf-monogram-energized .hf-svg-backplate {
-  stroke: rgba(245, 255, 0, 0.75);
-}
-
-/* Filament Lasers & Nodes */
-.hf-filament-laser {
-  animation: hf-filament-pulse 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes hf-filament-pulse {
-  0% { stroke-opacity: 0.7; stroke: #FFFFFF; }
-  100% { stroke-opacity: 1; stroke: #F5FF00; filter: drop-shadow(0 0 6px #F5FF00); }
-}
-
-.hf-filament-node {
-  animation: hf-node-glow 0.8s ease-in-out infinite alternate;
-}
-
-@keyframes hf-node-glow {
-  0% { r: 2.8; fill: #00F0FF; filter: drop-shadow(0 0 4px #00F0FF); }
-  100% { r: 3.6; fill: #FFFFFF; filter: drop-shadow(0 0 10px #FFFFFF); }
-}
-
-/* ── Brand Lockup ── */
-.hf-brand-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 32px;
-}
-
-.hf-brand-title {
-  font-size: clamp(38px, 8vw, 58px);
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  margin: 0;
-  font-family: var(--font-sans, sans-serif);
-  text-transform: uppercase;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
-}
-
-.hf-brand-title .text-volt {
-  color: #F5FF00;
-  text-shadow: 
-    0 0 25px rgba(245, 255, 0, 0.65),
-    0 0 50px rgba(245, 255, 0, 0.3);
-  animation: hf-volt-shimmer 2s ease-in-out infinite alternate;
-}
-
-@keyframes hf-volt-shimmer {
-  0% { filter: brightness(1); }
-  100% { filter: brightness(1.25); }
-}
-
-.hf-brand-tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  border-radius: 9999px;
-  background: rgba(245, 255, 0, 0.08);
-  border: 1px solid rgba(245, 255, 0, 0.28);
-  font-size: clamp(10px, 2.3vw, 11px);
-  font-weight: 700;
-  font-family: var(--font-mono, monospace);
-  color: #EDF73A;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  box-shadow: 0 0 16px rgba(245, 255, 0, 0.08);
-}
-
-.hf-tagline-bolt {
-  color: #F5FF00;
-  font-size: 13px;
-  animation: hf-bolt-flicker 1.4s infinite;
-}
-
-@keyframes hf-bolt-flicker {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.9); }
-  75% { opacity: 1; transform: scale(1.15); }
-}
-
-/* ── Minimal High-Tech Neon Power Line ── */
-.hf-meter-wrap {
-  width: 100%;
-  max-width: 380px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.hf-meter-track {
-  position: relative;
-  width: 100%;
-  height: 4px;
-  background: rgba(22, 24, 34, 0.85);
-  border-radius: 6px;
-  overflow: visible;
-  border: 1px solid rgba(60, 65, 80, 0.5);
-}
-
-.hf-meter-fill {
-  position: relative;
-  height: 100%;
-  background: linear-gradient(90deg, #00F0FF 0%, #F5FF00 100%);
-  border-radius: 6px;
-  box-shadow: 0 0 12px rgba(245, 255, 0, 0.7);
-  transition: width 0.08s linear;
-}
-
-.hf-meter-laser-head {
-  position: absolute;
-  right: -2px;
-  top: -3px;
-  bottom: -3px;
-  width: 7px;
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 0 10px #ffffff, 0 0 16px #F5FF00;
-}
-
-.hf-meter-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-family: var(--font-mono, monospace);
-  font-size: 10.5px;
-}
-
-.hf-meta-status {
-  color: #c4c4d0;
-  letter-spacing: 0.6px;
+.hf-loader__word {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: 30px;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #fff;
+  clip-path: inset(0 100% 0 0);
+  animation: hf-word 640ms cubic-bezier(0.22, 1, 0.36, 1) 620ms forwards;
+}
+.hf-loader__word span { color: #faff69; }
+.hf-loader__tag {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #a0a09a;
+  opacity: 0;
+  animation: hf-fade 600ms ease 900ms forwards;
+}
+
+.hf-loader__track {
+  position: relative;
+  margin-top: 34px;
+  width: 160px;
+  height: 2px;
+  border-radius: 2px;
+  background: #1f1f1b;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-
-.hf-meta-pct {
-  color: #F5FF00;
-  font-weight: 800;
-  font-size: 11.5px;
-  letter-spacing: 0.5px;
+.hf-loader__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #faff69, #7cc8ff);
+  transform: translateX(-60%) scaleX(0.4);
+  transform-origin: left;
+  animation: hf-wait 1.2s ease-in-out infinite;
 }
+.hf-loader.is-ready .hf-loader__fill { animation: none; transform: none; transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* ── Mobile & Small Screen Adaptations ── */
-@media (max-width: 640px) {
-  .hf-thunder-stage {
-    padding: 16px;
-  }
+.hf-loader__skip {
+  position: absolute;
+  bottom: 28px;
+  font-size: 13px;
+  color: #6f6f69;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.hf-loader__skip:hover { color: #fff; }
 
-  .hf-monogram-container {
-    width: 96px;
-    height: 96px;
-    margin-bottom: 24px;
-  }
+@keyframes hf-tile { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes hf-stem { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hf-bar { to { stroke-dashoffset: 0; } }
+@keyframes hf-word { to { clip-path: inset(0 0 0 0); } }
+@keyframes hf-fade { to { opacity: 1; } }
+@keyframes hf-glow { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes hf-wait { 0% { transform: translateX(-100%) scaleX(0.4); } 100% { transform: translateX(250%) scaleX(0.4); } }
 
-  .hf-brand-wrap {
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-
-  .hf-brand-tagline {
-    padding: 4px 10px;
-    font-size: 9.5px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .hf-loader__glow, .hf-loader__fill { animation: none; }
+  .hf-loader__tile, .hf-loader__stem, .hf-loader__bar, .hf-loader__word, .hf-loader__tag { animation: none; opacity: 1; transform: none; clip-path: none; stroke-dashoffset: 0; }
 }

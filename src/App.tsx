@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { useStore } from './store/useStore';
 import { CinematicLoader } from './components/Loader/CinematicLoader';
-import { Loader as SpruceLoader } from './designs/spruce/layout/Loader';
+import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
 import { DesignGate } from './components/common/DesignGate';
 import {
@@ -197,9 +197,9 @@ class ToolErrorBoundary extends React.Component<{ children: React.ReactNode }, E
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6 space-y-4">
-      <div className="w-10 h-10 border-2 border-charcoal border-t-volt rounded-full animate-spin" />
-      <span className="text-xs font-mono text-silver uppercase tracking-[1.4px]">Loading module...</span>
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6 gap-4" role="status" aria-label="Loading page">
+      <div className="hf-route-mark"><HireFlowMark size={44} /></div>
+      <span className="text-[13px] text-silver">Loading…</span>
     </div>
   );
 }
@@ -245,13 +245,8 @@ export default function App() {
   return (
     <ToolErrorBoundary>
       <SkipToContent />
-      {!appReady && (
-        design === 'spruce' ? (
-          <SpruceLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />
-        ) : (
-          <CinematicLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />
-        )
-      )}
+      {/* One opening screen for both designs: the HireFlow mark building itself. */}
+      {!appReady && <CinematicLoader onFinish={handleLoadingFinish} isAppReady={_initialized} />}
       <AuthProvider>
       <ProfileProvider>
         <BrowserRouter>

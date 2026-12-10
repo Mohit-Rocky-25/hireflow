@@ -4,6 +4,7 @@
 // Always one click away on TalentLens and ATS Resume Roaster
 // ============================================================
 
+import { DialogNav } from './DialogNav';
 import React from 'react';
 import { ShieldAlert, CheckCircle2, XCircle, Info, X, ExternalLink, HelpCircle } from 'lucide-react';
 
@@ -57,13 +58,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
             aria-modal="true"
             aria-labelledby="honesty-modal-title"
           >
-            <button
-              onClick={handleClose}
-              className="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-100 rounded-lg hover:bg-slate-800/60 transition-colors"
-              aria-label="Close honesty panel"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <DialogNav onClose={handleClose} closeLabel="Close honesty panel" className="absolute top-5 right-5" />
 
             <div className="flex items-center gap-3 mb-6">
               <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">

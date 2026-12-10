@@ -4,6 +4,7 @@
  * Features: focus trap, Esc to close, focus restoration, backdrop dismiss, accessible ARIA attributes.
  */
 
+import { DialogNav } from './DialogNav';
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
@@ -133,14 +134,7 @@ export function Drawer({
             <h2 className="text-[18px] font-bold text-white tracking-tight">{title}</h2>
             {description && <p className="mt-1 text-xs text-silver">{description}</p>}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close panel"
-            className="rounded p-2 text-silver hover:bg-hover-gray hover:text-volt focus-visible:outline-2 focus-visible:outline-volt"
-          >
-            <X className="h-5 w-5 stroke-[1.5px]" />
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close panel" />
         </div>
 
         {/* Scrollable body */}

@@ -3,6 +3,7 @@
 // Compact drawer to inspect, edit, export, and clear local profile
 // ============================================================
 
+import { DialogNav } from '../../../../components/common/DialogNav';
 import React, { useState, useRef } from 'react';
 import {
   X,
@@ -106,14 +107,7 @@ export function ProfileDrawer() {
               <p className="text-xs text-silver">Parsed once, used across all tools</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={closeDrawer}
-            className="p-1.5 rounded text-silver hover:text-volt hover:bg-black transition-colors cursor-pointer"
-            aria-label="Close drawer"
-          >
-            <X className="w-5 h-5 stroke-[1.5px]" />
-          </button>
+          <DialogNav onClose={closeDrawer} closeLabel="Close drawer" />
         </div>
 
         {/* Content Body */}

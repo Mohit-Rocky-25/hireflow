@@ -5,6 +5,7 @@
 // Strictly adheres to Rule A2 (Zero UI arithmetic) & Dark Theme
 // ============================================================
 
+import { DialogNav } from '../common/DialogNav';
 import React, { useState, useEffect, useMemo } from 'react';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import {
@@ -166,14 +167,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="w-9 h-9 rounded-xl text-silver hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer border border-transparent hover:border-white/10 shrink-0"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close dialog" className="shrink-0" />
         </div>
 
         {/* ============================================================ */}

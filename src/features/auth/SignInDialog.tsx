@@ -2,6 +2,7 @@
 // HireFlow — Google OAuth Sign-In Dialog (Zero Demo Bypasses)
 // ============================================================
 
+import { DialogNav } from '../../components/common/DialogNav';
 import React, { useState } from 'react';
 import { X, ShieldAlert } from 'lucide-react';
 import { useAuthStore } from './useAuthStore';
@@ -51,14 +52,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
                 'Connect your Google identity via Supabase Auth to save resumes, scans, targets, and files in your private cloud account.'}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close sign in dialog"
-            className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close sign in dialog" />
         </div>
 
         {!configured && (

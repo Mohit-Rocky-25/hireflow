@@ -7,7 +7,7 @@
 // ============================================================
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { X } from 'lucide-react';
+import { DialogNav } from '../../../../components/common/DialogNav';
 import { ProjectBrief, getBriefHoursRange, asList } from '../bundleBriefs';
 import { buildBriefText } from './briefHelpers';
 
@@ -242,22 +242,15 @@ export function BriefDetailModal({
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="relative flex h-[94vh] w-full max-w-[1180px] flex-col overflow-hidden rounded-t-2xl border border-charcoal bg-[#0c0c0a] shadow-2xl focus:outline-none sm:h-[90vh] sm:rounded-2xl"
+            className="relative flex h-[92vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-t-2xl border border-charcoal bg-[#0c0c0a] shadow-2xl focus:outline-none sm:h-[min(84vh,860px)] sm:rounded-2xl"
           >
-            <button
-              id={`modal-close-${brief.id}`}
-              type="button"
-              onClick={onClose}
-              aria-label="Close brief"
-              title="Close (Esc)"
-              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-charcoal bg-black/70 text-silver transition-colors hover:border-sky/50 hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div id={`modal-close-${brief.id}`} className="absolute right-4 top-4 z-20">
+              <DialogNav onClose={onClose} closeLabel="Close brief" />
+            </div>
 
             <div ref={bodyRef} className="flex-1 overflow-y-auto">
               {/* Title block */}
-              <header className="border-b border-charcoal px-6 pb-8 pt-10 sm:px-12 sm:pt-12">
+              <header className="border-b border-charcoal px-6 pb-7 pt-16 sm:px-10 sm:pt-14">
                 <motion.p
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -271,7 +264,7 @@ export function BriefDetailModal({
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.16, duration: 0.6, ease: EASE }}
-                  className="mt-3 max-w-[820px] pr-10 text-[30px] leading-[1.15] text-white sm:text-[40px]"
+                  className="mt-2.5 max-w-[760px] text-[26px] leading-[1.18] text-white sm:text-[32px]"
                 >
                   {brief.title}
                 </motion.h2>
@@ -280,7 +273,7 @@ export function BriefDetailModal({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.24, duration: 0.6, ease: EASE }}
-                    className="mt-5 max-w-[760px] font-serif text-[18px] leading-[1.65] text-[#dcdcd6]"
+                    className="mt-4 max-w-[700px] font-serif text-[17px] leading-[1.65] text-[#dcdcd6]"
                   >
                     {brief.summary}
                   </motion.p>
@@ -293,9 +286,9 @@ export function BriefDetailModal({
                 )}
               </header>
 
-              <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1fr)_300px]">
+              <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1fr)_270px]">
                 {/* Reading column */}
-                <article className="px-6 py-10 sm:px-12">
+                <article className="px-6 py-9 sm:px-10">
                   {sections.map((s, i) => (
                     <motion.section
                       key={s.id}
@@ -304,11 +297,11 @@ export function BriefDetailModal({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, root: bodyRef, margin: '-40px' }}
                       transition={{ duration: 0.55, ease: EASE }}
-                      className="mb-14 max-w-[720px] scroll-mt-6 last:mb-4"
+                      className="mb-11 max-w-[660px] scroll-mt-6 last:mb-4"
                     >
                       <div className="mb-5 flex items-baseline gap-3">
                         <span className="font-mono text-[13px] text-silver/60">{String(i + 1).padStart(2, '0')}</span>
-                        <h3 className="text-[24px] leading-tight text-white">{s.title}</h3>
+                        <h3 className="text-[21px] leading-tight text-white">{s.title}</h3>
                       </div>
                       {s.render()}
                     </motion.section>
@@ -321,8 +314,8 @@ export function BriefDetailModal({
                 </article>
 
                 {/* Rail */}
-                <aside className="border-t border-charcoal px-6 py-8 sm:px-12 lg:border-l lg:border-t-0 lg:px-7 lg:pb-10 lg:pt-16">
-                  <div className="space-y-8 lg:sticky lg:top-14">
+                <aside className="border-t border-charcoal px-6 py-8 sm:px-12 lg:border-l lg:border-t-0 lg:px-6 lg:pb-9 lg:pt-9">
+                  <div className="space-y-7 lg:sticky lg:top-6">
                     <dl className="space-y-4 text-[14px]">
                       <Fact label="Level" value={capitalise(brief.difficulty)} />
                       <Fact label="Time" value={hours.label} hint={hours.assumption} />
@@ -421,7 +414,7 @@ function Bullets({ items, note }: { items?: string[]; note?: string }) {
     <div>
       <ul className="space-y-3">
         {items.map((it, i) => (
-          <li key={i} className="flex gap-3.5 text-[16px] leading-[1.65] text-[#d4d4ce]">
+          <li key={i} className="flex gap-3.5 text-[15.5px] leading-[1.65] text-[#d4d4ce]">
             <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky/80" />
             <span>{it}</span>
           </li>

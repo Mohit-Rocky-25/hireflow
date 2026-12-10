@@ -3,6 +3,7 @@
 // Optional light in-memory intake for batch year, branch, CGPA, and archetype
 // ============================================================
 
+import { DialogNav } from './DialogNav';
 import React, { useState, useEffect } from 'react';
 import { GraduationCap, X, Check, BookOpen, Building2, ShieldCheck } from 'lucide-react';
 import { ArchetypeId } from '../../data/market/types';
@@ -73,12 +74,7 @@ export function FresherIntakeModal({ isOpen, onClose, onSave }: FresherIntakeMod
               <p className="text-xs text-text-muted">Optional local intake to calibrate eligibility and expectations</p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="text-text-muted hover:text-text p-1.5 rounded-lg hover:bg-surface-2 transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close" />
         </div>
 
         {/* Form Body */}

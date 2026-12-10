@@ -4,6 +4,7 @@
 // student waivers, timeline windows, verifiable resume evidence, & official citations.
 // ============================================================
 
+import { DialogNav } from '../../../../components/common/DialogNav';
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import {
   X,
@@ -335,15 +336,7 @@ export function OpportunityDetailModal({
             </a>
 
             {/* Prominent Cross Button on Top Edge to Go Back */}
-            <button
-              onClick={onClose}
-              className="p-2 sm:p-2.5 rounded-xl bg-surface-2 hover:bg-rose-500/10 hover:text-rose-600 border border-border hover:border-rose-500/30 text-text-secondary transition-all cursor-pointer shrink-0 shadow-xs flex items-center gap-1.5"
-              aria-label="Close detail view"
-              title="Close details (Esc)"
-            >
-              <X className="w-5 h-5" />
-              <span className="text-xs font-bold hidden md:inline">Close</span>
-            </button>
+            <DialogNav onClose={onClose} closeLabel="Close detail view" className="shrink-0" />
           </div>
         </div>
 

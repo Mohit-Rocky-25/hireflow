@@ -1,3 +1,4 @@
+import { DialogNav } from './DialogNav';
 import { PLATFORM_DATA_META, ATS_LABEL_TEXT } from '../../data/meta';
 // ============================================================
 // HireFlow — In-Product Data Provenance & Legal Disclosures Modal
@@ -81,13 +82,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
             aria-labelledby="provenance-modal-title"
           >
             {/* Close Button */}
-            <button
-              onClick={handleClose}
-              className="absolute top-5 right-5 p-2 text-silver hover:text-white rounded-lg hover:bg-[#1a1a1a] transition-colors cursor-pointer"
-              aria-label="Close provenance modal"
-            >
-              <X className="w-5 h-5 stroke-[1.5px]" />
-            </button>
+            <DialogNav onClose={handleClose} closeLabel="Close provenance modal" className="absolute top-5 right-5" />
 
             {/* Header */}
             <div className="mb-6 pb-4 border-b border-charcoal">
