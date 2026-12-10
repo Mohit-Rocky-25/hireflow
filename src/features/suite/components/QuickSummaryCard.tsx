@@ -167,16 +167,16 @@ export function QuickSummaryCard({
                   <span
                     className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border uppercase tracking-[1px] shrink-0 ${
                       fix.gapClass === 'wording'
-                        ? 'bg-near-black text-volt border-volt/60'
+                        ? 'bg-sky/10 text-sky border-sky/40'
                         : 'bg-near-black text-pale-yellow border-pale-yellow/60'
                     }`}
                   >
-                    {fix.gapClass === 'wording' ? 'Wording Fix' : 'Learn Needed'}
+                    {fix.gapClass === 'wording' ? 'Reword' : 'Learn'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-silver pt-1 border-t border-charcoal">
-                  <span className="text-volt font-mono font-semibold">{fix.gapClass === 'wording' ? 'Wording fix' : 'Skill to build'}</span>
+                  <span className="text-sky font-semibold">{fix.gapClass === 'wording' ? 'Wording fix' : 'Skill to build'}</span>
                   {fix.evidenceSnippet ? (
                     <span className="text-silver italic truncate max-w-[100px]" title={fix.evidenceSnippet}>
                       Has proof

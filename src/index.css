@@ -1,5 +1,4 @@
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/source-serif-4";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/inter";
 @import "@fontsource/inconsolata/600.css";
@@ -127,10 +126,8 @@ html {
 
 body {
   min-height: 100%;
-  /* clip, not hidden: hidden (with overflow-y auto) turned body into a scroll container that
-     never scrolls, which silently broke every position: sticky on the site. */
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--color-background, #090907);
   color: var(--color-foreground, #f2f2ef);
   font-family: var(--font-sans);
@@ -507,9 +504,11 @@ code, pre, kbd, samp, .font-code {
   line-height: 1.55 !important;
 }
 
-/* Clean spacing on uppercase badges & labels */
+/* No shouting: labels and buttons read in sentence case across the site.
+   (Text typed in capitals in the source is fixed where it is written.) */
 .uppercase {
-  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
 }
 
 /* Crisp, high-readability text contrast */
@@ -586,9 +585,55 @@ span[class*="rounded"][class*="border"][class*="px-1.5"] {
   }
 }
 
-/* Landing page logo marquee (Classic). Pauses on hover and stops for reduced motion. */
-@keyframes hf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.hf-marquee { animation: hf-marquee 60s linear infinite; }
-.hf-marquee-reverse { animation-direction: reverse; animation-duration: 70s; }
-.hf-marquee-mask:hover .hf-marquee { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hf-marquee { animation: none; } }
+
+/* ============================================================
+   Typography — Claude-style
+   Headings in a book serif, everything else in a clean sans at a calm 16px / 1.65 rhythm.
+   Unlayered on purpose: it must win over font-black / font-sans utilities on headings.
+   ============================================================ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-transform: none;
+  text-wrap: balance;
+}
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.font-serif { font-family: var(--font-serif) !important; }
+
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  p, li { line-height: 1.65; }
+}
+
+/* ============================================================
+   Declutter: tiny decorative icons (12–14px) in front of labels, chips, tags and option
+   buttons are hidden site-wide. Kept: icon-only buttons/links (they carry an aria-label or
+   title), arrows and chevrons (they show direction), and spinners.
+   ============================================================ */
+svg.lucide:is(.w-3, .w-3\.5, .h-3, .h-3\.5, .w-2\.5, .h-2\.5):not([class*="lucide-arrow"]):not([class*="lucide-chevron"]):not(.animate-spin):not(:is(button, a, [role="button"])[aria-label] svg):not(:is(button, a, [role="button"])[title] > svg:only-child) {
+  display: none;
+}
+
+/* Decorative icon tiles (a small bordered square holding only an icon, beside a heading) are
+   hidden too: the heading already says what the block is. */
+:is(div, span):is(.w-7, .w-8, .w-9, .w-10, .w-11):is(.border, [class*="border-"]):has(> svg.lucide:only-child):not(:is(button, a, [role="button"]) *) {
+  display: none;
+}
+
+/* Long-form reading text (brief bodies, explanations): Claude-style serif at a comfortable measure. */
+.brief-prose {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.72;
+  color: #dcdcd6;
+}

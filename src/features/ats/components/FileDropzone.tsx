@@ -131,7 +131,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         setDragActive(false);
       }}
       onDrop={handleDrop}
-      className={`group relative bg-near-black border rounded-lg p-6 flex flex-col h-[590px] transition-colors duration-150 ${
+      className={`group relative bg-near-black border rounded-xl p-5 sm:p-6 flex flex-col h-[clamp(380px,62vh,540px)] transition-colors duration-150 ${
         dragActive
           ? 'border-volt bg-black shadow-level-5'
           : 'border-charcoal hover:border-charcoal-deep shadow-level-1'
@@ -151,35 +151,26 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
       {/* Card Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded bg-black border border-charcoal flex items-center justify-center text-volt shrink-0">
-            {icon}
-          </div>
           <div>
-            <h2 className="text-[20px] font-bold text-white tracking-tight leading-none mb-1">
+            <h2 className="text-[21px] text-white leading-tight mb-1.5">
               {title}
             </h2>
             <div className="flex items-center gap-2">
               <span
                 className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded uppercase tracking-[1px] ${
                   isReady
-                    ? 'bg-black text-volt border border-volt/60'
+                    ? 'bg-sky/10 text-sky border border-sky/40'
                     : wordCount > 0
                     ? 'bg-black text-pale-yellow border border-pale-yellow/60'
                     : 'bg-black text-silver border border-charcoal'
                 }`}
               >
                 {isReady ? (
-                  <>
-                    <CheckCircle2 className="w-3 h-3 text-volt stroke-[1.5px]" />
-                    <span>Ready for scan</span>
-                  </>
+                  <span>Ready to scan</span>
                 ) : wordCount > 0 ? (
-                  <>
-                    <AlertCircle className="w-3 h-3 text-pale-yellow stroke-[1.5px]" />
-                    <span>{minWords - wordCount} more words needed</span>
-                  </>
+                  <span>{minWords - wordCount} more words needed</span>
                 ) : (
-                  <span>Awaiting input</span>
+                  <span>Waiting for text</span>
                 )}
               </span>
             </div>
@@ -197,7 +188,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 : 'text-silver hover:text-white font-medium'
             }`}
           >
-            Paste Text
+            Paste text
           </button>
           <button
             type="button"
@@ -208,7 +199,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 : 'text-silver hover:text-white font-medium'
             }`}
           >
-            Upload File
+            Upload file
           </button>
         </div>
       </div>
@@ -232,31 +223,30 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
               <button
                 type="button"
                 onClick={() => onLoadSample('sample')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black text-silver hover:text-white border border-charcoal hover:border-silver text-[11px] font-semibold uppercase tracking-[1px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black text-silver hover:text-sky border border-charcoal hover:border-sky/40 text-[12.5px] font-medium transition-colors cursor-pointer"
               >
-                <PlusCircle className="w-3 h-3" />
-                <span>Load Sample Resume</span>
+                <span>Try a sample resume</span>
               </button>
             )}
           </div>
         ) : (
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-semibold text-silver uppercase tracking-[1.4px] mr-1">Presets:</span>
+            <span className="text-[12.5px] font-medium text-silver mr-1">Try a sample:</span>
             {onLoadSample && (
               <>
                 <button
                   type="button"
                   onClick={() => onLoadSample('fullstack')}
-                  className="px-2 py-0.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-white border border-charcoal text-[11px] font-semibold transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-sky border border-charcoal hover:border-sky/40 text-[12.5px] font-medium transition-colors cursor-pointer"
                 >
-                  + Fullstack SDE
+                  Full-stack SDE
                 </button>
                 <button
                   type="button"
                   onClick={() => onLoadSample('senior-backend')}
-                  className="px-2 py-0.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-white border border-charcoal text-[11px] font-semibold transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded bg-black hover:bg-hover-gray text-silver hover:text-sky border border-charcoal hover:border-sky/40 text-[12.5px] font-medium transition-colors cursor-pointer"
                 >
-                  + Senior Backend
+                  Senior backend
                 </button>
               </>
             )}
@@ -271,7 +261,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
             className="text-[11px] text-danger hover:underline cursor-pointer ml-auto shrink-0 flex items-center gap-1 transition-colors px-2 py-0.5 rounded hover:bg-black uppercase tracking-[1px] font-semibold"
             title="Clear text"
           >
-            <RotateCcw className="w-3 h-3" /> Clear Text
+            Clear
           </button>
         )}
       </div>
@@ -292,14 +282,13 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 
       {/* Main Body: Mode 1 (Paste Editor) vs Mode 2 (File Dropzone) */}
       {mode === 'paste' ? (
-        <div className="flex-1 flex flex-col min-h-0 relative rounded border border-charcoal bg-black focus-within:border-volt transition-colors overflow-hidden">
+        <div className="flex-1 flex flex-col min-h-0 relative rounded border border-charcoal bg-black focus-within:border-sky/60 transition-colors overflow-hidden">
           
           {/* File attachment banner if loaded via file */}
           {fileName && (
             <div className="px-3.5 py-2 bg-near-black border-b border-charcoal flex items-center justify-between text-xs text-white">
               <div className="flex items-center gap-2 truncate font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-volt shrink-0 stroke-[1.5px]" />
-                <span className="font-bold text-white truncate max-w-[220px]">
+                <span className="font-semibold text-white truncate max-w-[220px]">
                   {fileName}
                 </span>
                 <span className="text-silver font-mono text-[11px]">
@@ -312,17 +301,14 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 className="text-danger hover:underline font-semibold cursor-pointer text-xs ml-2 inline-flex items-center gap-1"
                 title="Remove attached file"
               >
-                <Trash2 className="w-3 h-3" /> Remove File
+                Remove file
               </button>
             </div>
           )}
 
           {/* Editor Sub-Header Bar */}
           <div className="px-3.5 py-1.5 bg-near-black border-b border-charcoal flex items-center justify-between text-[11px] text-silver font-medium">
-            <div className="flex items-center gap-2">
-              <FileCode className="w-3 h-3 text-silver stroke-[1.5px]" />
-              <span className="uppercase tracking-[1px]">Plain Text / Markdown</span>
-            </div>
+            <span>Plain text</span>
             {text && (
               <button
                 type="button"
@@ -330,7 +316,6 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 className="flex items-center gap-1 text-silver hover:text-white cursor-pointer font-semibold transition-colors uppercase tracking-[1px]"
                 title="Copy text to clipboard"
               >
-                {copied ? <Check className="w-3 h-3 text-volt" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             )}
@@ -341,7 +326,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
             value={text}
             onChange={(e) => onTextChange(e.target.value)}
             placeholder={placeholder}
-            className="flex-1 w-full p-4 bg-transparent text-[14px] font-mono leading-relaxed text-white placeholder:text-silver placeholder:font-sans focus:outline-none resize-none overflow-y-auto selection:bg-volt selection:text-black"
+            className="flex-1 w-full p-4 bg-transparent text-[14.5px] leading-relaxed text-white placeholder:text-silver/70 focus:outline-none resize-none overflow-y-auto selection:bg-volt selection:text-black"
           />
         </div>
       ) : (

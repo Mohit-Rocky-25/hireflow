@@ -137,7 +137,7 @@ function RequirementCard({ assessment }: { assessment: RequirementAssessment }) 
           {assessment.missingEvidenceExplanation && (
             <div className="bg-black border border-charcoal rounded p-3">
               <p className="text-[10px] font-mono font-bold text-silver uppercase tracking-wider mb-1">
-                EVIDENCE STATUS
+                Evidence status
               </p>
               <p className="text-xs text-silver leading-relaxed">{assessment.missingEvidenceExplanation}</p>
             </div>
@@ -146,7 +146,7 @@ function RequirementCard({ assessment }: { assessment: RequirementAssessment }) 
           {assessment.recruiterAction && (
             <div className="bg-black border border-charcoal rounded p-3">
               <p className="text-[10px] font-mono font-bold text-volt uppercase tracking-wider mb-1">
-                RECRUITER ACTION
+                Recruiter action
               </p>
               <p className="text-xs text-white leading-relaxed">{assessment.recruiterAction}</p>
             </div>
@@ -156,7 +156,7 @@ function RequirementCard({ assessment }: { assessment: RequirementAssessment }) 
             <div className="bg-black border border-charcoal rounded p-3">
               <p className="text-[10px] font-mono font-bold text-silver uppercase tracking-wider mb-1">
                 <MessageSquare className="w-3 h-3 inline mr-1 text-volt" />
-                SUGGESTED INTERVIEW QUESTION
+                Suggested interview question
               </p>
               <p className="text-xs text-white italic leading-relaxed">"{assessment.suggestedInterviewQuestion}"</p>
             </div>

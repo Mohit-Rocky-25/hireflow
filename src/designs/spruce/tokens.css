@@ -140,7 +140,7 @@ html[data-design="spruce"] #root {
   --shadow-sp-3: var(--sp-shadow-3);
   --shadow-sp-4: var(--sp-shadow-4);
 
-  --font-sp-sans: "Montserrat Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sp-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sp-serif: "Source Serif 4 Variable", Georgia, serif;
   --font-sp-mono: "Inconsolata", ui-monospace, monospace;
 }

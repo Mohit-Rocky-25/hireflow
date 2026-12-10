@@ -98,7 +98,7 @@ export function DemoRegisterPage() {
             <span className="w-7 h-7 rounded-lg bg-[#16160f] border border-[#24241c] flex items-center justify-center font-black text-[#faff69] text-xs">
               H
             </span>
-            <span className="text-sm font-extrabold tracking-wider text-[#f1f1e8]">HIREFLOW</span>
+            <span className="text-sm font-extrabold tracking-wider text-[#f1f1e8]">HireFlow</span>
           </Link>
         </div>
 

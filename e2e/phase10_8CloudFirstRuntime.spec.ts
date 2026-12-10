@@ -31,8 +31,8 @@ test.describe('Phase 10.8 Cloud-First Browser Runtime Acceptance', () => {
     });
     await page.goto('/tools/resume-checker');
 
-    const resumeTextarea = page.getByPlaceholder(/Paste your complete resume here/i).first();
-    const jdTextarea = page.getByPlaceholder(/Paste the target job description/i).first();
+    const resumeTextarea = page.getByPlaceholder(/Paste your full resume here/i).first();
+    const jdTextarea = page.getByPlaceholder(/Paste the job description here/i).first();
 
     const sampleResume = [
       'Jordan Lee',
@@ -61,12 +61,12 @@ test.describe('Phase 10.8 Cloud-First Browser Runtime Acceptance', () => {
     await resumeTextarea.fill(sampleResume);
     await jdTextarea.fill(sampleJd);
 
-    const runBtn = page.getByRole('button', { name: /Roast & Analyze Match/i }).first();
+    const runBtn = page.getByRole('button', { name: /Check my resume/i }).first();
     await expect(runBtn).toBeEnabled();
     await runBtn.click();
 
-    await expect(page.getByRole('button', { name: /Confirm & Run Simulation/i })).toBeVisible({ timeout: 5_000 });
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await expect(page.getByRole('button', { name: /Run the check/i })).toBeVisible({ timeout: 5_000 });
+    await page.getByRole('button', { name: /Run the check/i }).click();
 
     await expect(page.getByText(/Resume Match Estimate|\/100/i).first()).toBeVisible({ timeout: 20_000 });
 

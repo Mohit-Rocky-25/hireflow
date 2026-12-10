@@ -1,10 +1,10 @@
 // ============================================================
-// HireFlow — Tools Hub Page (High-Contrast Dark System)
-// Strictly adhering to DESIGN.md and Stage 4 specs
-// Linear-style telemetry badges (No vibe-coded icon squircles)
+// HireFlow — Tools Hub (Classic). Left-aligned, plain words, every count from the data.
 // ============================================================
 import { PLATFORM_DATA_META } from '../../data/meta';
 import React, { useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import { CursorGlow, Reveal, Stagger, StaggerItem, trackCursor } from '../../features/landing/landingMotion';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useAuthStore } from '../../features/auth/useAuthStore';
@@ -64,74 +64,74 @@ export function ToolsHubPage() {
     {
       id: 'group-a',
       groupLetter: 'A',
-      title: 'Resume Audit',
-      description: 'Audit your resume against any job description and see exactly what to fix.',
+      title: 'Check your resume',
+      description: 'See how your resume reads against one real job, and what to fix first.',
       tools: [
         {
           id: 'resume-checker',
           pill: 'Audit',
-          title: 'ATS Resume Roaster',
-          badge: 'Harsh Invariant Scorer',
-          description: 'Scan your resume against any JD. Get strict subscore audits, verbatim citations, and simulated wording fixes.',
+          title: 'ATS Roaster',
+          badge: '',
+          description: 'Paste your resume and a job description. You get a score, the line that proves each requirement, and rewrites built only from your own facts.',
           link: '/tools/resume-checker',
-          cta: 'Roast My Resume',
-          tags: ['Invariant Engine', 'Verbatim Citations', 'Zero Fabrication'],
+          cta: 'Check my resume',
+          tags: ['Proof quoted from your resume', 'Rewrites from your facts', 'Fix order'],
         },
       ],
     },
     {
       id: 'group-b',
       groupLetter: 'B',
-      title: 'Projects & Career Evidence',
-      description: 'Close missing resume gaps with production-grade engineering briefs and verifiable career credentials.',
+      title: 'Build proof',
+      description: 'Close a gap with a project you build or a course, competition or program you complete.',
       tools: [
         {
           id: 'credential-engine',
           pill: 'Credentials',
-          title: 'Credential & Opportunity Engine',
-          badge: 'Evidence-Building Hub',
-          description: 'Find industry-relevant certifications, competitions, and open-source programs that create verifiable resume evidence for your target role.',
+          title: 'Opportunities',
+          badge: '',
+          description: `${PLATFORM_DATA_META.catalogCounts.opportunities} certifications, competitions and open-source programs, filtered by skill and cost in INR.`,
           link: '/tools/credential-engine',
-          cta: 'Build Career Evidence',
-          tags: ['Certifications', 'Competitions & SIH', 'GSoC & LFX', 'Opportunity Plan'],
+          cta: 'Find opportunities',
+          tags: ['Certifications', 'Competitions and SIH', 'GSoC and LFX'],
         },
         {
           id: 'build-briefs',
           pill: 'Briefs',
-          title: 'Project Build Briefs',
-          badge: 'Gap-Driven Generation',
-          description: 'Generate production engineering briefs directly from your JD skill gaps, complete with deliverables and interview talking points.',
+          title: 'Build Briefs',
+          badge: '',
+          description: `${PLATFORM_DATA_META.catalogCounts.buildBriefs} project briefs with milestones, self-checks and a resume line, matched to the skills you are missing.`,
           link: '/tools/build-briefs',
-          cta: 'Find Projects to Build',
-          tags: ['Real JD Inputs', 'Scale Targets', 'Verification Rubric'],
+          cta: 'Find a project',
+          tags: ['Milestones', 'Self-checks', 'Interview points'],
         },
       ],
     },
     {
       id: 'group-c',
       groupLetter: 'C',
-      title: 'Discovery & Direction',
-      description: 'Explore career ladders and evaluate target roles side-by-side.',
+      title: 'Choose your direction',
+      description: 'See what real roles expect and how careers move from campus onwards.',
       tools: [
         {
           id: 'talentlens',
           pill: 'Placement',
-          title: 'TalentLens Fit Simulator',
-          badge: `${PLATFORM_DATA_META.companyCounts.totalPlatformListings} Employers | 6-Layer Evaluation`,
-          description: 'Calibrate your candidate placement readiness against real engineering hiring rubrics and enterprise roles.',
+          title: 'TalentLens',
+          badge: '',
+          description: `See how your resume lines up with ${PLATFORM_DATA_META.companyCounts.totalRoles.toLocaleString('en-US')} roles across ${PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers, and what each one expects.`,
           link: '/demo',
-          cta: 'Launch Simulator',
-          tags: ['Role Benchmark', 'Gap Diagnosis', 'Readiness Score'],
+          cta: 'Open TalentLens',
+          tags: ['Role by role', 'Gaps per company'],
         },
         {
           id: 'career-path',
           pill: 'Trajectory',
-          title: 'Career Trajectory & Levels',
-          badge: 'India Market Intelligence',
-          description: 'Dream job roadmaps, India-office leveling ladders, CTC medians, and market tier positioning from Tier C to Tier S.',
+          title: 'Career Path',
+          badge: '',
+          description: 'Levels, eligibility, salary bands in INR and a year-by-year roadmap from campus to the role you want.',
           link: '/tools/career-path',
-          cta: 'Explore Ladders',
-          tags: ['Tier Positioning', 'Promotion Blockers', 'Market CTC'],
+          cta: 'Explore career paths',
+          tags: ['Levels', 'Salary bands', 'Roadmap'],
         },
         // Dev-only data explorer: never linked in production builds
         ...(import.meta.env.DEV
@@ -166,147 +166,104 @@ export function ToolsHubPage() {
 
   const totalTools = decisionGroups.reduce((acc, g) => acc + g.tools.length, 0);
 
+  const cols = (n: number) => (n >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1');
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-black text-white font-sans selection:bg-volt selection:text-black">
       <PublicNavbar />
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-16 animate-fade-in relative">
-        {/* Hero Header (§3 App Scale) */}
-        <div className="text-center max-w-4xl mx-auto space-y-4">
-          <p className="text-[13px] font-semibold text-silver uppercase tracking-[1.4px]">
-            HireFlow Decision Suite | {totalTools} Essential Tools
-          </p>
-          <h1 className="text-[36px] sm:text-[48px] font-black text-white uppercase tracking-tight leading-tight">
-            Everything You Need To Win Your Next Tech Role
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 space-y-16 relative">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-10 right-0 h-[320px] w-[420px] rounded-full bg-sky/[0.06] blur-[120px]" />
+        {/* Header */}
+        <Reveal className="relative max-w-3xl">
+          <p className="text-[14px] font-medium text-sky">{totalTools} free tools</p>
+          <h1 className="mt-3 text-[38px] sm:text-[52px] text-white leading-[1.06]">
+            Everything you need for your next <span className="text-volt">tech role.</span>
           </h1>
-          <p className="text-[16px] text-silver max-w-2xl mx-auto leading-relaxed">
-            From evaluating target roles to building proof projects and checking your resume against real JDs. Every result comes from fixed, explainable rules (HireFlow's estimates, not any company's ATS).
+          <p className="mt-5 text-[17px] text-silver max-w-2xl leading-relaxed">
+            Check your resume against real jobs, build proof for what is missing, and see where each role leads. Scores are HireFlow's estimates from fixed rules, not any company's ATS.
           </p>
-
-          {/* Search Bar (§4 Derived Input) */}
-          <div className="pt-4 max-w-xl mx-auto">
-            <div className="relative">
-              <span className="text-silver/60 absolute left-4 top-1/2 -translate-y-1/2 font-mono text-sm pointer-events-none">/</span>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools by capability (e.g. resume, projects, career)..."
-                className="w-full pl-10 pr-4 py-3 rounded bg-near-black border border-charcoal text-[14px] text-white placeholder:text-silver/50 focus:outline-none focus:border-volt focus:ring-1 focus:ring-volt transition-colors"
-              />
-            </div>
+          <div className="mt-7 max-w-lg">
+            <input
+              type="search"
+              aria-label="Search tools"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search: resume, projects, salary…"
+              className="w-full px-4 py-3 rounded-xl bg-near-black border border-charcoal text-[15px] text-white placeholder:text-silver/50 focus:outline-none focus:border-sky/60 transition-colors"
+            />
           </div>
-        </div>
+        </Reveal>
 
         {/* Pick up where you left off (signed-in only with scan data) */}
         {isAuthenticated && latestAudit && (
-          <div className="p-4 rounded-xl border border-[#24241c] bg-[#10100d] flex max-sm:flex-col sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl border border-charcoal bg-near-black flex max-sm:flex-col sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#6d6d61]">
-                Pick up where you left off
-              </span>
-              <span className="text-sm font-semibold text-[#f1f1e8]">
+              <span className="text-[13px] text-silver">Pick up where you left off</span>
+              <span className="text-[15px] font-semibold text-white">
                 {[latestAudit.jd.company, latestAudit.jd.roleTitle].filter(Boolean).join(', ')}, {latestAudit.overallScore} of 100
               </span>
               {latestAudit.delta?.overallDeltaPts !== undefined && latestAudit.delta?.overallDeltaPts !== null && (
-                <span className="text-xs font-semibold text-[#faff69] px-2 py-0.5 rounded-full bg-[#faff69]/10">
+                <span className="text-[12.5px] font-semibold text-sky px-2 py-0.5 rounded-full bg-sky/10">
                   {formatDelta(latestAudit.delta.overallDeltaPts)}
                 </span>
               )}
             </div>
             <Link
               to={`/tools/resume-checker?company=${encodeURIComponent(latestAudit.jd.company || '')}`}
-              className="px-4 py-2 rounded-full bg-[#faff69] text-[#090907] font-bold text-xs uppercase tracking-wider hover:bg-[#ebf059] transition-colors shrink-0"
+              className="px-4 py-2 rounded-xl bg-volt !text-black font-semibold text-[14px] hover:bg-[#ebf059] transition-colors shrink-0"
             >
-              Continue &rarr;
+              Continue
             </Link>
           </div>
         )}
 
-        {/* Decision Groups Container */}
         <div className="space-y-16">
           {filteredGroups.map((group) => (
             <section key={group.id} className="space-y-6">
-              {/* Group Header */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-charcoal">
-                <div className="flex items-start gap-4">
-                  <span className="w-10 h-10 rounded bg-near-black border border-charcoal font-mono text-lg font-bold text-volt flex items-center justify-center shrink-0">
-                    {group.groupLetter}
-                  </span>
-                  <div>
-                    <h2 className="text-[24px] font-bold text-white uppercase tracking-tight">
-                      {group.title}
-                    </h2>
-                    <p className="text-[14px] text-silver">{group.description}</p>
-                  </div>
+              <Reveal className="pb-4 border-b border-charcoal flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-[28px] text-white">{group.title}</h2>
+                  <p className="mt-1 text-[15px] text-silver">{group.description}</p>
                 </div>
-                <span className="text-[12px] font-semibold text-silver uppercase tracking-[1.4px]">
-                  {group.tools.length} Tools
-                </span>
-              </div>
+                <span className="text-[13px] text-silver">{group.tools.length} {group.tools.length === 1 ? 'tool' : 'tools'}</span>
+              </Reveal>
 
-              {/* Tools Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Stagger className={`grid grid-cols-1 ${cols(group.tools.length)} gap-5`} gap={0.08}>
                 {group.tools.map((tool) => (
-                  <Link
-                    key={tool.id}
-                    to={tool.link}
-                    className="shiny-edge-card group bg-near-black rounded-lg border border-charcoal p-6 flex flex-col justify-between hover:border-volt/60 hover:shadow-level-3 transition-colors cursor-pointer select-none"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-bold text-volt tracking-widest uppercase bg-black px-2.5 py-1 rounded border border-charcoal">
-                            {tool.pill}
-                          </span>
-                          <span className="w-1.5 h-1.5 rounded-full bg-volt" />
-                        </div>
-                        <div className="flex items-center gap-2">
+                  <StaggerItem key={tool.id} className="h-full">
+                    <Link
+                      to={tool.link}
+                      onMouseMove={trackCursor}
+                      className="group relative overflow-hidden h-full bg-near-black rounded-2xl border border-charcoal p-7 flex flex-col justify-between hover:border-sky/40 hover:-translate-y-1 transition-all duration-300 cursor-pointer select-none"
+                    >
+                      <CursorGlow color="rgba(124,200,255,0.09)" />
+                      <div className="relative">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-[13px] font-medium text-sky">{tool.pill}</span>
                           {getCardStatus(tool.id) && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold text-[#faff69] bg-[#faff69]/10 border border-[#faff69]/30">
+                            <span className="px-2 py-0.5 rounded-md text-[12px] font-semibold text-volt bg-volt/10 border border-volt/30">
                               {getCardStatus(tool.id)}
                             </span>
                           )}
-                          <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-[1.2px] bg-black text-silver border border-charcoal">
-                            {tool.badge}
-                          </span>
                         </div>
+                        <h3 className="mt-3 text-[24px] text-white leading-snug">{tool.title}</h3>
+                        <p className="text-[15px] text-silver mt-2.5 leading-relaxed max-w-[560px]">{tool.description}</p>
+                        <p className="mt-4 text-[13px] text-silver/70">{tool.tags.join(' · ')}</p>
                       </div>
-
-                      <div>
-                        <h3 className="text-[20px] font-bold text-white group-hover:text-volt transition-colors leading-snug">
-                          {tool.title}
-                        </h3>
-                        <p className="text-[14px] text-silver mt-2 leading-relaxed">
-                          {tool.description}
-                        </p>
-                      </div>
-
-                      {/* Capability Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {tool.tags.map((tag, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[11px] font-semibold uppercase tracking-[1px] px-2 py-0.5 rounded bg-black text-silver/80 border border-charcoal"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom CTA Button */}
-                    <div className="mt-6 pt-4 border-t border-charcoal flex items-center justify-between">
-                      <span className="text-[13px] font-bold uppercase tracking-[1.2px] text-white group-hover:text-volt transition-colors">
+                      <div className="relative mt-7 flex items-center gap-2 text-[15px] font-semibold text-white group-hover:text-volt transition-colors">
                         {tool.cta}
-                      </span>
-                    </div>
-                  </Link>
+                        <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </div>
+                    </Link>
+                  </StaggerItem>
                 ))}
-              </div>
+              </Stagger>
             </section>
           ))}
         </div>
       </div>
     </div>
+    </MotionConfig>
   );
 }

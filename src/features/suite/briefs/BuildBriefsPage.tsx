@@ -163,34 +163,31 @@ export function BuildBriefsPage() {
           <div className="flex items-center gap-2 mb-2 text-xs text-silver">
             <Link to="/tools" className="hover:text-white transition-colors">Tools</Link>
             <span>/</span>
-            <span className="font-medium text-white">Project Build Briefs</span>
+            <span className="font-medium text-white">Build Briefs</span>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Project Build Briefs
+            <h1 className="text-[34px] sm:text-[44px] leading-[1.08] text-white">
+              Build Briefs
             </h1>
-            <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-near-black text-volt border border-charcoal">
-              {ALL_PROJECT_BRIEFS.length} Projects
-            </span>
           </div>
-          <p className="text-sm text-silver mt-1 max-w-2xl">
-            <strong className="text-white">{ALL_PROJECT_BRIEFS.length} reviewed project briefs</strong>, each with an architecture, milestones, self-checks and a resume bullet. Pick the ones that cover the skills your target jobs ask for.
+          <p className="text-[16px] text-silver mt-3 max-w-2xl leading-relaxed">
+            <span className="text-white">{ALL_PROJECT_BRIEFS.length} project briefs</span>, each with a design, milestones, self-checks and a resume line. Pick the ones that build the skills your target jobs ask for.
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0 flex-wrap">
-          <DataProvenanceModal triggerButtonText="Data Sources & Disclosures" />
+          <DataProvenanceModal triggerButtonText="Where the data comes from" />
           <Link
             to="/my-space/plan"
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded border border-charcoal bg-near-black hover:bg-hover-gray text-white hover:text-volt transition-colors"
           >
-            My Skill Plan <ArrowRight className="w-3.5 h-3.5" />
+            My plan <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             to="/tools/resume-checker"
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded border border-charcoal bg-near-black hover:bg-hover-gray text-white hover:text-volt transition-colors"
           >
-            ATS Resume Scan <ArrowRight className="w-3.5 h-3.5" />
+            Check my resume <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -303,25 +300,23 @@ export function BuildBriefsPage() {
       <div className="bg-near-black border border-charcoal rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Hammer className="w-5 h-5 text-volt" />
-            <span className="text-xs font-black uppercase tracking-wider text-volt">Suggested Bundle</span>
+            <span className="text-[14px] font-medium text-sky">Suggested set</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white">
-            {bundleResult.recommendedBriefs.length} Projects Cover {bundleResult.coveredSkills.length} of {activeGaps.length} Target Skills
+          <h2 className="text-[26px] sm:text-[30px] text-white">
+            {bundleResult.recommendedBriefs.length} {bundleResult.recommendedBriefs.length === 1 ? 'project covers' : 'projects cover'} {bundleResult.coveredSkills.length} of your {activeGaps.length} skill gaps
           </h2>
-          <p className="text-xs text-silver max-w-2xl leading-relaxed">
-            Greedy set-cover algorithm suggests portfolio projects with high coverage.
-            Estimated completion: <strong className="text-white">{bundleResult.totalEstimatedHours} hours</strong>.
+          <p className="text-[15px] text-silver max-w-2xl leading-relaxed">
+            A small set of projects picked to cover as many of your gaps as possible. About <span className="text-white">{bundleResult.totalEstimatedHours} hours</span> in total.
           </p>
         </div>
         <div className="flex items-center gap-4 shrink-0">
           <div className="text-center px-4 py-2 rounded bg-black border border-charcoal">
-            <span className="block text-2xl font-black text-white">{bundleResult.coveragePercentage}%</span>
-            <span className="text-[11px] text-silver uppercase font-bold">Gap Coverage</span>
+            <span className="block text-[28px] font-semibold text-sky">{bundleResult.coveragePercentage}%</span>
+            <span className="text-[12.5px] text-silver">of gaps covered</span>
           </div>
           <div className="text-center px-4 py-2 rounded bg-black border border-charcoal">
-            <span className="block text-2xl font-black text-white">{bundleResult.totalEstimatedHours}h</span>
-            <span className="text-[11px] text-silver uppercase font-bold">Estimated Time</span>
+            <span className="block text-[28px] font-semibold text-white">{bundleResult.totalEstimatedHours}h</span>
+            <span className="text-[12.5px] text-silver">estimated</span>
           </div>
         </div>
       </div>
@@ -331,20 +326,20 @@ export function BuildBriefsPage() {
         <button
           id="tab-bundle"
           onClick={() => setActiveTab('bundle')}
-          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
-            activeTab === 'bundle' ? 'border-volt text-volt font-black' : 'border-transparent text-silver hover:text-white'
+          className={`px-4 py-2.5 text-[14px] font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
+            activeTab === 'bundle' ? 'border-sky text-sky' : 'border-transparent text-silver hover:text-white'
           }`}
         >
-          <Hammer className="w-4 h-4" /> Suggested Bundle ({bundleResult.recommendedBriefs.length})
+          Suggested set ({bundleResult.recommendedBriefs.length})
         </button>
         <button
           id="tab-library"
           onClick={() => setActiveTab('library')}
-          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
-            activeTab === 'library' ? 'border-volt text-volt font-black' : 'border-transparent text-silver hover:text-white'
+          className={`px-4 py-2.5 text-[14px] font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
+            activeTab === 'library' ? 'border-sky text-sky' : 'border-transparent text-silver hover:text-white'
           }`}
         >
-          <Layers className="w-4 h-4" /> Complete Library ({ALL_PROJECT_BRIEFS.length})
+          All briefs ({ALL_PROJECT_BRIEFS.length})
         </button>
       </div>
 

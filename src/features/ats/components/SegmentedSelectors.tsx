@@ -38,21 +38,18 @@ export const SegmentedSelectors: React.FC<Props> = ({
   onExperienceLevelChange,
 }) => {
   return (
-    <div className="max-w-6xl mx-auto bg-near-black border border-charcoal rounded-lg p-4 sm:p-5">
+    <div className="max-w-6xl mx-auto bg-near-black border border-charcoal rounded-xl p-4 sm:p-5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 lg:divide-x lg:divide-charcoal">
         
         {/* Target Tier Selector */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-[140px]">
-            <div className="w-8 h-8 rounded bg-black border border-charcoal flex items-center justify-center text-volt shrink-0">
-              <Building2 className="w-4 h-4 stroke-[1.5px]" />
-            </div>
+          <div className="flex items-center gap-2.5 min-w-[180px]">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[1.4px] text-silver block">
-                Target Tier
+              <span className="text-[15px] font-semibold text-white block">
+                Employer type
               </span>
-              <span className="text-[14px] font-bold text-white">
-                Employer Bar
+              <span className="text-[13px] text-silver">
+                Sets how strict the bar is
               </span>
             </div>
           </div>
@@ -65,9 +62,9 @@ export const SegmentedSelectors: React.FC<Props> = ({
                   key={tier}
                   type="button"
                   onClick={() => onTargetTierChange(tier)}
-                  className={`px-2.5 py-1.5 text-xs rounded transition-all text-center cursor-pointer select-none ${
+                  className={`px-2.5 py-1.5 text-[13px] rounded-md transition-all text-center cursor-pointer select-none ${
                     isSelected
-                      ? 'bg-near-black text-volt font-bold border border-volt shadow-level-4'
+                      ? 'bg-sky/10 text-sky font-semibold border border-sky/50'
                       : 'text-silver hover:text-white hover:bg-hover-gray font-medium'
                   }`}
                 >
@@ -80,16 +77,13 @@ export const SegmentedSelectors: React.FC<Props> = ({
 
         {/* Experience Level Selector */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:pl-8 pt-3 lg:pt-0 border-t lg:border-t-0 border-charcoal">
-          <div className="flex items-center gap-2.5 min-w-[140px]">
-            <div className="w-8 h-8 rounded bg-black border border-charcoal flex items-center justify-center text-volt shrink-0">
-              <GraduationCap className="w-4 h-4 stroke-[1.5px]" />
-            </div>
+          <div className="flex items-center gap-2.5 min-w-[180px]">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[1.4px] text-silver block">
-                Seniority
+              <span className="text-[15px] font-semibold text-white block">
+                Experience
               </span>
-              <span className="text-[14px] font-bold text-white">
-                Experience Level
+              <span className="text-[13px] text-silver">
+                Auto reads it from the job
               </span>
             </div>
           </div>
@@ -102,9 +96,9 @@ export const SegmentedSelectors: React.FC<Props> = ({
                   key={lvl}
                   type="button"
                   onClick={() => onExperienceLevelChange(lvl)}
-                  className={`px-2 py-1.5 text-xs rounded transition-all text-center cursor-pointer select-none ${
+                  className={`px-2 py-1.5 text-[13px] rounded-md transition-all text-center cursor-pointer select-none ${
                     isSelected
-                      ? 'bg-near-black text-volt font-bold border border-volt shadow-level-4'
+                      ? 'bg-sky/10 text-sky font-semibold border border-sky/50'
                       : 'text-silver hover:text-white hover:bg-hover-gray font-medium'
                   }`}
                 >

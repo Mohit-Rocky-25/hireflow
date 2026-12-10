@@ -218,7 +218,7 @@ export function FresherProgramCard({
               </div>
               {activeResume?.ledger?.rawText === resumeText && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-black text-volt border border-volt/60 font-mono">
-                  SYNCED
+                  Synced
                 </span>
               )}
             </div>

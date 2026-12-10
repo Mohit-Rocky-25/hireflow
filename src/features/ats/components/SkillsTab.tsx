@@ -69,22 +69,22 @@ function getClaimSupportBadge(status: ClaimSupportStatus): { label: string; clas
   switch (status) {
     case 'DIRECTLY_SUPPORTED':
       return {
-        label: 'DIRECTLY SUPPORTED',
+        label: 'Directly supported',
         className: 'bg-volt/10 text-volt border border-volt/40',
       };
     case 'CONTEXTUALLY_SUPPORTED':
       return {
-        label: 'CONTEXTUALLY SUPPORTED',
+        label: 'Supported in context',
         className: 'bg-volt/10 text-volt border border-volt/40',
       };
     case 'PARTIALLY_SUPPORTED':
       return {
-        label: 'PARTIALLY SUPPORTED',
+        label: 'Partly supported',
         className: 'bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/40',
       };
     case 'RELATED_ONLY':
       return {
-        label: 'RELATED ONLY',
+        label: 'Related only',
         className: 'bg-charcoal text-silver border border-charcoal-deep',
       };
     case 'CONTRADICTED':
@@ -100,7 +100,7 @@ function getClaimSupportBadge(status: ClaimSupportStatus): { label: string; clas
     case 'NOT_SUPPORTED':
     default:
       return {
-        label: 'NOT SUPPORTED',
+        label: 'Not supported',
         className: 'bg-danger/15 text-danger border border-danger/50',
       };
   }

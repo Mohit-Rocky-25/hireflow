@@ -88,23 +88,23 @@ async function initClassicPage(page: Page) {
       window.localStorage.setItem('hireflow:v4:design', 'neon-volt');
     }
   });
-  await expect(page.getByPlaceholder(/Paste your complete resume here/i)).toBeVisible({ timeout: 25_000 });
+  await expect(page.getByPlaceholder(/Paste your full resume here/i)).toBeVisible({ timeout: 25_000 });
 }
 
 async function runClassicScanViaInputs(page: Page, resumeText: string, jdText: string) {
-  const resumeBox = page.getByPlaceholder(/Paste your complete resume here/i);
-  const jdBox = page.getByPlaceholder(/Paste the target job description/i);
+  const resumeBox = page.getByPlaceholder(/Paste your full resume here/i);
+  const jdBox = page.getByPlaceholder(/Paste the job description here/i);
 
   await resumeBox.fill(resumeText);
   await jdBox.fill(jdText);
 
-  const analyzeBtn = page.getByRole('button', { name: /Roast & Analyze Match/i });
+  const analyzeBtn = page.getByRole('button', { name: /Check my resume/i });
   await expect(analyzeBtn).toBeEnabled();
   await analyzeBtn.click();
 
-  const confirmModalHeading = page.getByRole('heading', { name: /Confirm Job Requirements/i });
+  const confirmModalHeading = page.getByRole('heading', { name: /Confirm what this job requires/i });
   await expect(confirmModalHeading).toBeVisible();
-  await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+  await page.getByRole('button', { name: /Run the check/i }).click();
 
   await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
 }
@@ -157,10 +157,10 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText('vikram-menon-resume.txt')).toBeVisible();
 
     // Fill realistic JD with explicit employer & role metadata
-    await page.getByPlaceholder(/Paste the target job description/i).fill(CANDIDATE_A_JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await expect(page.getByRole('heading', { name: /Confirm Job Requirements/i })).toBeVisible();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_A_JD);
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await expect(page.getByRole('heading', { name: /Confirm what this job requires/i })).toBeVisible();
+    await page.getByRole('button', { name: /Run the check/i }).click();
 
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
 
@@ -404,7 +404,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const telemetry = attachTelemetry(page);
     await initClassicPage(page);
 
-    const jdBox = page.getByPlaceholder(/Paste the target job description/i);
+    const jdBox = page.getByPlaceholder(/Paste the job description here/i);
     await jdBox.fill(CANDIDATE_A_JD);
 
     // 1. Valid .docx upload via real <input type="file">
@@ -420,8 +420,8 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText(/DOCX XML/i)).toBeVisible();
 
     await jdBox.fill(CANDIDATE_B_JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_B_NAME);
@@ -441,9 +441,9 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText('arjun-kulkarni.pdf')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(/PDF Text/i)).toBeVisible();
 
-    await page.getByPlaceholder(/Paste the target job description/i).fill(CANDIDATE_C_JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_C_JD);
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_C_NAME);
@@ -455,7 +455,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     const corruptDocxPath = await writeTempFile(testInfo, 'corrupt.docx', buildCorruptDocxBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(corruptDocxPath);
-    await expect(page.getByText(/File Extraction Notice:/i)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText(/Corrupt File Signature|invalid Microsoft Word archive/i)).toBeVisible();
     // Prior candidate's score/identity MUST NOT be shown when subsequent upload fails
     await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
@@ -463,7 +463,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     const oversizedPath = await writeTempFile(testInfo, 'oversized.txt', buildOversizedTxtBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(oversizedPath);
-    await expect(page.getByText(/File Extraction Notice:/i)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText(/5 MB/i)).toBeVisible();
     await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
 
@@ -471,9 +471,9 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const noContactPath = await writeTempFile(testInfo, 'no-contact.txt', RESUME_MISSING_CONTACT);
     await page.locator('input[type="file"]').first().setInputFiles(noContactPath);
     await expect(page.getByText('no-contact.txt')).toBeVisible({ timeout: 10_000 });
-    await page.getByPlaceholder(/Paste the target job description/i).fill(CANDIDATE_A_JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_A_JD);
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
 
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
@@ -487,9 +487,9 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const ambigPath = await writeTempFile(testInfo, 'ambiguous-dates.txt', RESUME_AMBIGUOUS_DATES);
     await page.locator('input[type="file"]').first().setInputFiles(ambigPath);
     await expect(page.getByText('ambiguous-dates.txt')).toBeVisible({ timeout: 10_000 });
-    await page.getByPlaceholder(/Paste the target job description/i).fill(JD_NO_EMPLOYER_NO_EXPERIENCE);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByPlaceholder(/Paste the job description here/i).fill(JD_NO_EMPLOYER_NO_EXPERIENCE);
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText('Neha Verma');
@@ -668,17 +668,17 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
 
     // Step 5: Failed upload after valid scan -> Clear Text -> Navigate away & return
     await page.getByRole('button', { name: /Try Another Job/i }).click();
-    await page.getByRole('button', { name: /Clear Text/i }).first().click();
+    await page.getByRole('button', { name: /^Clear$/i }).first().click();
     const corruptPath = await writeTempFile(testInfo, 'corrupt-isolation.docx', buildCorruptDocxBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(corruptPath);
-    await expect(page.getByText(/File Extraction Notice:/i)).toBeVisible();
+    await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible();
     await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
 
     // Navigate away to /tools and back to /tools/resume-checker
     await page.goto('/tools');
     await expect(page.locator('h1').first()).toBeVisible({ timeout: 15_000 });
     await page.goto('/tools/resume-checker');
-    await expect(page.getByPlaceholder(/Paste your complete resume here/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByPlaceholder(/Paste your full resume here/i)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
 
     expect(telemetry.consoleErrors).toHaveLength(0);
@@ -829,16 +829,16 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.locator('input[type="file"]').first().setInputFiles(validDocxPath);
     await expect(page.getByText('candidate-a-valid.docx')).toBeVisible({ timeout: 10_000 });
 
-    await page.getByPlaceholder(/Paste the target job description/i).fill(CANDIDATE_A_JD);
-    await page.getByRole('button', { name: /Roast & Analyze Match/i }).click();
-    await page.getByRole('button', { name: /Confirm & Run Simulation/i }).click();
+    await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_A_JD);
+    await page.getByRole('button', { name: /Check my resume/i }).click();
+    await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
 
     // Return to inputs via "Modify Inputs", then upload a corrupt .docx WITHOUT clicking "Remove File"
-    await page.getByRole('button', { name: /Modify Inputs/i }).click();
+    await page.getByRole('button', { name: /Change inputs/i }).click();
     const corruptPath = await writeTempFile(testInfo, 'corrupt-replace.docx', buildCorruptDocxBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(corruptPath);
-    await expect(page.getByText(/File Extraction Notice:/i)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible({ timeout: 10_000 });
 
     const staleFileChipVisible = await page.getByText('candidate-a-valid.docx').isVisible();
     console.log(
