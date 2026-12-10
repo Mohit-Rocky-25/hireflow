@@ -7,8 +7,8 @@
   "sector": "AdTech & AI Consumer Platforms",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.inmobi.com",
-  "lastSyncedAt": "2026-12-07T11:13:03.027Z",
-  "liveRoleCount": 9,
+  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -22,7 +22,7 @@
       "department": "Kunal Nagpal (Exchange) North America",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8336816",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "9e089596e96afaa197b2e2b6ef962e84265d200a4d4910c7e8d52d75e7e475e6",
@@ -75,7 +75,7 @@
       "department": "Mohit Saxena(Engineering and Data Sciences)",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/6898755",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "15bf2d701fac5826b98e0216b5c4634a38a428d78b0790aa0adb22e21eef8cf2",
@@ -154,7 +154,7 @@
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7116456",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "81b8e4c234a41c42d27916bc02683bfbd1b4dd3dc0c8d26423119a143f45c75e",
@@ -393,7 +393,7 @@
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8019835",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "790bda58f629740d2d49003c5da10229a78999c3f764f5345d41579f417f1355",
@@ -471,7 +471,7 @@
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7493120",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "7869c74eb84c310cc212022cb676b6f04ce0c45bbf642a920c46400f2c2c4a06",
@@ -548,7 +548,7 @@
       "department": "Rohit Dosi (Bing and Etisalat)",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7795140",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "bc095324d5b8c3081a21ba16c87b7b35e2e2115bd994aed94593af0f8d362693",
@@ -598,7 +598,7 @@
       "department": "Platform Engineering- Tech & DS",
       "source": "Official InMobi Greenhouse ATS Feed",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8420110",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "b073b6aed8a91da9bde064e3e0cae581a1f30b305a7300f8d50b74d34133ce6c",
@@ -652,6 +652,215 @@
         "You make trade-offs explicit: speed, reliability, quality, cost, governance, and developer experience."
       ],
       "fullText": "Product Manager - Platform Engineering\n\nLocation: Bangalore\nDepartment: Platform Engineering- Tech & DS\n\nInMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd.\n\n InMobi Advertising \n\n InMobi Advertising, part of global technology company InMobi, is an agentic advertising platform helping brands and merchants achieve their business outcomes. Through its proprietary intelligence, AI-led solutions, and vast consumer reach — including flagship consumer platform Glance — InMobi Advertising delivers the omnichannel performance defining what's next in advertising and commerce. Glance is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. To learn more, visit advertising.inmobi.com.\n\n Glance \n\n Glance is an intelligent shopping agent, redefining the commerce experience. Powered by proprietary agentic intelligence and generative AI, Glance delivers a hyper-personalized consumer experience across mobile and TV — shaping the new era of shopping. Glance is operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of global technology leader InMobi, and is backed by Mithril Capital, Google and Jio Platforms. To learn more, visit glance.com.\n\n What is the role about ? \n\n We are investing in the next generation of ML and Data Platforms so that data scientists, ML engineers, analysts, application teams, and product teams can move from idea to production model faster—with stronger quality, governance, observability, and cost efficiency.\n\n We are looking for a Product Manager — ML and Data Platforms to define and drive the product strategy for the platforms that power InMobi’s data and machine-learning lifecycle.\n\n You will help create a paved, self-service path across:\n\n Data and feature quality → Training → Evaluation → Promotion → Serving → Monitoring → Drift detection → Rollback / Retraining\n\n The role spans ML lifecycle capabilities, data and feature platforms, model operations, developer experience, platform governance, and GPU / accelerator adoption. You will work closely with engineering, data science, ML engineering, platform infrastructure, security, finance, and business stakeholders.\n\n This is a hands-on, technically fluent product role. You will work with senior leadership on strategy and investment decisions while working directly with developer customers—data scientists, ML engineers, platform engineers, and application teams—to understand their workflows, make pragmatic product trade-offs, and deliver useful platform capabilities.\n\n This is a high-leverage role for someone who enjoys turning complex technical systems into clear product experiences, reusable platform capabilities, and measurable business outcomes.\n\n What will you be doing? \n\n Define the vision, strategy, and roadmap for ML and Data Platform capabilities, translating company and business priorities into platform product outcomes. You will identify the highest-value opportunities across data quality, feature management, model lifecycle, train"
+    },
+    {
+      "id": "gh-8410783",
+      "title": "Group Product Manager – Ads Intelligence Platform (ML)",
+      "level": "Engineering Manager",
+      "desc": "InMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences m...",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Abhay Singhal ( DSP Product Team )",
+      "source": "Official InMobi Greenhouse ATS Feed",
+      "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410783",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b1d22a1335f4ccd6de2a993ac066abe105c352298601800ccad5a39737d8a9e7",
+      "competencies": [
+        "react",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Statistical Analysis & A/B Testing",
+        "SQL"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Statistical Analysis & A/B Testing",
+        "SQL"
+      ],
+      "responsibilities": [
+        "Set strategy and roadmap for features, embeddings and shared ML modules used across business lines, and stay hands-on in shaping and validating them.",
+        "Decide what learning compounds across lines and what stays line- or tenant-specific.",
+        "Define success metrics for the layer, such as lift in line models and data freshness.",
+        "Draw clear boundaries with line PMs, who keep their own models, and with the central data team.",
+        "Work hands-on with Data Science and ML Engineering to frame problems, validate approaches and ship at scale, reviewing data, features and model results yourself.",
+        "Form and defend your own point of view on hard ML and data questions, and validate the reasoning behind models, features and metrics.",
+        "Set up experimentation, guardrails and monitoring for drift and retraining.",
+        "Define what derived intelligence can be reused when direct signals are contractually restricted."
+      ],
+      "requiredQualifications": [
+        "9+ years of Product Management, including leading or mentoring PMs.",
+        "3+ years owning ML-powered or data-driven products in production (for example ranking, recommendation, personalization, search, risk or fraud, pricing).",
+        "Experience with shared ML platforms used by several product lines, or privacy-safe signal strategies.",
+        "Ad-tech, martech or marketplace experience."
+      ],
+      "fullText": "Group Product Manager – Ads Intelligence Platform (ML)\n\nLocation: Bengaluru\nDepartment: Abhay Singhal ( DSP Product Team )\n\nInMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd.\n\n InMobi Advertising \n\n InMobi Advertising, part of global technology company InMobi, is an agentic advertising platform helping brands and merchants achieve their business outcomes. Through its proprietary intelligence, AI-led solutions, and vast consumer reach — including flagship consumer platform Glance — InMobi Advertising delivers the omnichannel performance defining what's next in advertising and commerce. Glance is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. To learn more, visit advertising.inmobi.com.\n\n Glance \n\n Glance is an intelligent shopping agent, redefining the commerce experience. Powered by proprietary agentic intelligence and generative AI, Glance delivers a hyper-personalized consumer experience across mobile and TV — shaping the new era of shopping. Glance is operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of global technology leader InMobi, and is backed by Mithril Capital, Google and Jio Platforms. To learn more, visit glance.com.\n\n About the Role \n\n Intelligence turns every signal into shared learning, so each new business line starts from what the stack already knows. This role leads Context &amp; Intelligence: features, embeddings, long-horizon intelligence and learning shared across lines. You will lead the Intelligence charter and report to the Director of Platform &amp; Intelligence.\n\n We are looking for a group product manager who has owned ML-powered products in production and can set direction for a shared ML foundation that other teams’ models depend on. This is a hands-on role: you will manage the Data Platform PM directly, but you stay close to the data, features and models yourself.\n\n What You Will Do \n\n Set strategy and roadmap for features, embeddings and shared ML modules used across business lines, and stay hands-on in shaping and validating them.\n\n Decide what learning compounds across lines and what stays line- or tenant-specific.\n\n Define success metrics for the layer, such as lift in line models and data freshness.\n\n Draw clear boundaries with line PMs, who keep their own models, and with the central data team.\n\n Work hands-on with Data Science and ML Engineering to frame problems, validate approaches and ship at scale, reviewing data, features and model results yourself.\n\n Form and defend your own point of view on hard ML and data questions, and validate the reasoning behind models, features and metrics.\n\n Set up experimentation, guardrails and monitoring for drift and retraining.\n\n Define what derived intelligence can be reused when direct signals are contractually restricted.\n\n Own the feedback loop from post-serve signals into models, with clear speed expectations.\n\n Lead the Data Platform PM directly and work with the analysts who support Intelligence.\n\n Craft We"
+    },
+    {
+      "id": "gh-8410796",
+      "title": "Product Manager – Ads Data Platform",
+      "level": "Engineering Manager",
+      "desc": "InMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences m...",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Abhay Singhal ( DSP Product Team )",
+      "source": "Official InMobi Greenhouse ATS Feed",
+      "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410796",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "178c9e3713346cfa5c44ba33765c4eaeffcb9de6715742eb832243a3994e88e3",
+      "competencies": [
+        "react",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Grafana",
+        "SQL",
+        "Security Compliance"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Grafana",
+        "SQL",
+        "Security Compliance"
+      ],
+      "responsibilities": [
+        "Own the roadmap for data quality: freshness, completeness, accuracy and lineage, with measurable SLAs.",
+        "Define what the analytics store holds, who uses it and how it serves analysts and models.",
+        "Own identity resolution and the identity-graph integration across mobile, household and CTV devices, with match rate, privacy and consent built in.",
+        "Set the rules for which data is shared across lines and which stays isolated.",
+        "Work with the central data team on clear boundaries: Intelligence validates and consumes, central owns.",
+        "Partner with Data Engineering, Data Science and the Ads Intelligence GPM to ship data products at scale.",
+        "Write data contracts and requirements for ML teams, analysts and business lines.",
+        "Own telemetry and attribution data quality across surfaces (client beacons, pixel, partner and advertiser postbacks)."
+      ],
+      "requiredQualifications": [
+        "4+ years of Product Management.",
+        "Ad-tech or martech data experience.",
+        "Identity graph or identity resolution experience (deterministic / probabilistic matching, match-rate tracking).",
+        "Experience mentoring junior PMs."
+      ],
+      "fullText": "Product Manager – Ads Data Platform\n\nLocation: Bengaluru\nDepartment: Abhay Singhal ( DSP Product Team )\n\nInMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd.\n\n InMobi Advertising \n\n InMobi Advertising, part of global technology company InMobi, is an agentic advertising platform helping brands and merchants achieve their business outcomes. Through its proprietary intelligence, AI-led solutions, and vast consumer reach — including flagship consumer platform Glance — InMobi Advertising delivers the omnichannel performance defining what's next in advertising and commerce. Glance is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. To learn more, visit advertising.inmobi.com.\n\n Glance \n\n Glance is an intelligent shopping agent, redefining the commerce experience. Powered by proprietary agentic intelligence and generative AI, Glance delivers a hyper-personalized consumer experience across mobile and TV — shaping the new era of shopping. Glance is operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of global technology leader InMobi, and is backed by Mithril Capital, Google and Jio Platforms. To learn more, visit glance.com.\n\n About the Role \n\n Every model in our stack is only as good as the data under it. The Data Platform owns data quality, the analytics store and how we connect to an identity graph. It also decides which data is shared across business lines and which stays specific to one business line or customer.\n\n We are looking for a product manager who treats data as a product, with clear quality bars, consumers and SLAs. You do not need to come from ad-tech. You do need strong platform and data product craft. You will report to the Group Product Manager, Ads Intelligence Platform.\n\n What You Will Do \n\n Own the roadmap for data quality: freshness, completeness, accuracy and lineage, with measurable SLAs.\n\n Define what the analytics store holds, who uses it and how it serves analysts and models.\n\n Own identity resolution and the identity-graph integration across mobile, household and CTV devices, with match rate, privacy and consent built in.\n\n Set the rules for which data is shared across lines and which stays isolated.\n\n Work with the central data team on clear boundaries: Intelligence validates and consumes, central owns.\n\n Partner with Data Engineering, Data Science and the Ads Intelligence GPM to ship data products at scale.\n\n Write data contracts and requirements for ML teams, analysts and business lines.\n\n Own telemetry and attribution data quality across surfaces (client beacons, pixel, partner and advertiser postbacks).\n\n Craft We Look For \n\n Data-as-product thinking: you define consumers, quality bars, SLAs and contracts.\n\n Technical fluency: pipelines, batch vs streaming, schemas and storage trade-offs.\n\n Governance and privacy sense: consent, access and compliance built into the design.\n\n Boundary-setting: you can define who owns what across central and line teams.\n\n Ownership, infl"
+    },
+    {
+      "id": "gh-8410724",
+      "title": "Product Manager- Ad Supply Platform",
+      "level": "Engineering Manager",
+      "desc": "InMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences m...",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Abhay Singhal ( DSP Product Team )",
+      "source": "Official InMobi Greenhouse ATS Feed",
+      "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410724",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "23ed1203cc9a0ae8442f8201d615900c983df9acf33364a12c55eb028b9db882",
+      "competencies": [
+        "react",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "SQL"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "SQL"
+      ],
+      "responsibilities": [
+        "Own the roadmap for how we connect to and expand inventory partners, aligned with company strategy, and decide where to expand and what to drop.",
+        "Gather feedback from exchanges and supply partners and turn it into product improvements and features.",
+        "Define clear interfaces so every business line can use supply without custom work.",
+        "Set reach, quality and cost metrics with guardrails, so no line is over- or under-served, and track and evolve them over time.",
+        "Work closely with Engineering, Applied Sciences and fraud / quality teams on supply decisions, and drive timely delivery of high-quality products.",
+        "Work with analytics teams to analyse performance at deeper cuts and find areas for improvement and growth.",
+        "Run experiments and controlled rollouts, and turn the results into decisions.",
+        "Write clear PRDs and success metrics for every initiative."
+      ],
+      "requiredQualifications": [
+        "Balance yield against user experience and advertiser outcomes.",
+        "4+ years of Product Management.",
+        "Ad-tech experience (DSPs, exchanges, SSPs, mediation, SDK supply, programmatic, RTB mechanics, CTV), or adjacent experience such as martech or an in-house advertising team. Not a deal breaker, but a strong plus."
+      ],
+      "fullText": "Product Manager- Ad Supply Platform\n\nLocation: Bengaluru\nDepartment: Abhay Singhal ( DSP Product Team )\n\nInMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd.\n\n InMobi Advertising \n\n InMobi Advertising, part of global technology company InMobi, is an agentic advertising platform helping brands and merchants achieve their business outcomes. Through its proprietary intelligence, AI-led solutions, and vast consumer reach — including flagship consumer platform Glance — InMobi Advertising delivers the omnichannel performance defining what's next in advertising and commerce. Glance is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. To learn more, visit advertising.inmobi.com.\n\n Glance \n\n Glance is an intelligent shopping agent, redefining the commerce experience. Powered by proprietary agentic intelligence and generative AI, Glance delivers a hyper-personalized consumer experience across mobile and TV — shaping the new era of shopping. Glance is operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of global technology leader InMobi, and is backed by Mithril Capital, Google and Jio Platforms. To learn more, visit glance.com.\n\n About the Role \n\n We are building shared Platform engines that every business line in our stack plugs into. Supply, i.e. access to the user in the right environment, is one of them: which inventory we can reach, through which partners, at what quality, cost and experience, and how reliably every line can use it.\n\n We are looking for a platform product manager who can run this charter end to end, balancing specific business requirements, partner relationships, quality and economics. You do need strong platform product craft.\n\n What You Will Do \n\n Own the roadmap for how we connect to and expand inventory partners, aligned with company strategy, and decide where to expand and what to drop.\n\n Gather feedback from exchanges and supply partners and turn it into product improvements and features.\n\n Define clear interfaces so every business line can use supply without custom work.\n\n Set reach, quality and cost metrics with guardrails, so no line is over- or under-served, and track and evolve them over time.\n\n Work closely with Engineering, Applied Sciences and fraud / quality teams on supply decisions, and drive timely delivery of high-quality products.\n\n Work with analytics teams to analyse performance at deeper cuts and find areas for improvement and growth.\n\n Run experiments and controlled rollouts, and turn the results into decisions.\n\n Write clear PRDs and success metrics for every initiative.\n\n Own supply eligibility and policy: who can buy which inventory, with reserving supply for one demand type as a deliberate exception.\n\n Balance yield against user experience and advertiser outcomes.\n\n Evangelise improvements across the organisation to drive adoption and outcomes.\n\n Craft We Look For \n\n Platform thinking: you treat internal teams as customers and design for adoption and reus"
+    },
+    {
+      "id": "gh-8410755",
+      "title": "Senior Product Manager- Ad Experiences Platform",
+      "level": "Engineering Manager",
+      "desc": "InMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences m...",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Abhay Singhal ( DSP Product Team )",
+      "source": "Official InMobi Greenhouse ATS Feed",
+      "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410755",
+      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "55f734ad91143854338e972dbf6e475390ee3e51024bd7e56cce011b047dbf71",
+      "competencies": [
+        "react",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Figma"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Generative AI",
+        "Next.js",
+        "Figma"
+      ],
+      "responsibilities": [
+        "GenAI creative generation: turning feeds, product catalogs, brand assets and app-store pages into standard full-screen, native, feed, chat, AI ad and TV formats, with variants generated for testing.",
+        "Creative policy and trust: automated compliance with exchanges, OEM and telco distribution limits, the in-house content and user research teams, brand safety and advertiser sign-off, without making review the bottleneck.",
+        "Creative intelligence: tagging and scoring creative attributes, feeding them into optimisation, and closing the loop between creative choices and outcomes.",
+        "Format roadmap across product units such as commerce, app install and remarketing: dynamic product ads, playables and interactive end cards, shoppable video and CTV overlays.",
+        "Definitions of creative quality, advertiser outcomes and success metrics, including evaluation sets for generated assets.",
+        "Time from advertiser asset to live ad cut from days to minutes for standard and native formats.",
+        "A measurable performance lift from generated and optimised creatives versus advertiser-supplied baselines, shown in controlled tests.",
+        "A track record shipping creative tooling, dynamic creative optimisation, ad formats or content platforms in ad tech, social or commerce."
+      ],
+      "requiredQualifications": [
+        "Strategy and roadmap for the Ad Experiences Platform: the module, a single creative library synced with different types of campaigns and objectives, and an experience-backed learning system.",
+        "The vision for how Ad Experiences will use newer AI interfaces with the user.",
+        "Any new ad experience the business or customers need can be crafted, with quality, in a few hours.",
+        "Continuous improvement in user engagement on Ad Experiences.",
+        "6+ years in product management.",
+        "Hands-on experience productizing generative AI: prompt and pipeline design, evaluation, human-in-the-loop review and cost / latency trade-offs.",
+        "Prototype-first execution: partners react to working mockups and generated samples, not specs. You balance advertiser goals, user experience and partner contracts, and you make the call.",
+        "Experience with mobile game or app-install creatives (playables, end cards)."
+      ],
+      "fullText": "Senior Product Manager- Ad Experiences Platform\n\nLocation: Bengaluru\nDepartment: Abhay Singhal ( DSP Product Team )\n\nInMobi (Corporate) \n\n InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd.\n\n InMobi Advertising \n\n InMobi Advertising, part of global technology company InMobi, is an agentic advertising platform helping brands and merchants achieve their business outcomes. Through its proprietary intelligence, AI-led solutions, and vast consumer reach — including flagship consumer platform Glance — InMobi Advertising delivers the omnichannel performance defining what's next in advertising and commerce. Glance is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. To learn more, visit advertising.inmobi.com.\n\n Glance \n\n Glance is an intelligent shopping agent, redefining the commerce experience. Powered by proprietary agentic intelligence and generative AI, Glance delivers a hyper-personalized consumer experience across mobile and TV — shaping the new era of shopping. Glance is operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of global technology leader InMobi, and is backed by Mithril Capital, Google and Jio Platforms. To learn more, visit glance.com.\n\n About the Role \n\n Ad Experiences is the format layer of our stack. It turns any advertiser asset into the right experience on every surface, using a dynamic creative engine, templates, format adapters and generative AI, and it serves every business line’s formats together with the teams that manage creative assets.\n\n We are looking for a senior platform product manager to own this platform end to end: build it once, behind clear contracts, so each line can bring its own formats without rebuilding the pipeline. You do need strong platform product craft.\n\n What You Will Own \n\n Strategy and roadmap for the Ad Experiences Platform: the module, a single creative library synced with different types of campaigns and objectives, and an experience-backed learning system.\n\n The vision for how Ad Experiences will use newer AI interfaces with the user.\n\n GenAI creative generation: turning feeds, product catalogs, brand assets and app-store pages into standard full-screen, native, feed, chat, AI ad and TV formats, with variants generated for testing.\n\n Creative policy and trust: automated compliance with exchanges, OEM and telco distribution limits, the in-house content and user research teams, brand safety and advertiser sign-off, without making review the bottleneck.\n\n Creative intelligence: tagging and scoring creative attributes, feeding them into optimisation, and closing the loop between creative choices and outcomes.\n\n Format roadmap across product units such as commerce, app install and remarketing: dynamic product ads, playables and interactive end cards, shoppable video and CTV overlays.\n\n Definitions of creative quality, advertiser outcomes and success metrics, including evaluation sets for generated assets.\n\n What Success Looks Like in 12 Months \n\n Time from advertise"
     }
   ]
 }
