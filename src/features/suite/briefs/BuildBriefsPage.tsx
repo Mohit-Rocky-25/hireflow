@@ -49,6 +49,7 @@ import {
 } from './bundleBriefs';
 import { useProfile } from '../profile/ProfileContext';
 import { useAuthStore } from '../../auth/useAuthStore';
+import { usePlanToggle } from '../../my-space/useMySpaceStore';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './components/briefHelpers';
 import { BriefDetailModal } from './components/BriefDetailModal';
@@ -79,7 +80,7 @@ export function BuildBriefsPage() {
   const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(incomingQuery || !canPersonalise ? 'library' : 'bundle');
   const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [activeBrief,     setActiveBrief]     = useState<ProjectBrief | null>(null);
-  const [savedBriefIds,   setSavedBriefIds]   = useState<string[]>([]);
+  const plan = usePlanToggle('build_brief');
   const [copyStatus,      setCopyStatus]      = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -108,11 +109,9 @@ export function BuildBriefsPage() {
   }, []);
 
   const handleToggleSave = useCallback((id: string) => {
-    const updated = savedBriefIds.includes(id)
-      ? savedBriefIds.filter((x) => x !== id)
-      : [...savedBriefIds, id];
-    setSavedBriefIds(updated);
-  }, [savedBriefIds]);
+    const brief = ALL_PROJECT_BRIEFS.find((b) => b.id === id);
+    plan.toggle(id, brief?.title ?? id);
+  }, [plan]);
 
   const handleCopyBullet = useCallback((id: string, text: string) => {
     navigator.clipboard.writeText(text);
@@ -369,7 +368,7 @@ export function BuildBriefsPage() {
                 key={brief.id}
                 brief={brief}
                 index={idx}
-                isSaved={savedBriefIds.includes(brief.id)}
+                isSaved={plan.isInPlan(brief.id)}
                 coverageSkills={coverageInfo?.skillsCovered}
                 onOpen={() => setActiveBrief(brief)}
                 onToggleSave={handleToggleSave}
@@ -453,7 +452,7 @@ export function BuildBriefsPage() {
               <BriefCard
                 key={brief.id}
                 brief={brief}
-                isSaved={savedBriefIds.includes(brief.id)}
+                isSaved={plan.isInPlan(brief.id)}
                 onOpen={() => setActiveBrief(brief)}
                 onToggleSave={handleToggleSave}
                 onCopyBullet={handleCopyBullet}
@@ -479,7 +478,7 @@ export function BuildBriefsPage() {
         <BriefDetailModal
           brief={activeBrief}
           onClose={() => setActiveBrief(null)}
-          isSaved={savedBriefIds.includes(activeBrief.id)}
+          isSaved={plan.isInPlan(activeBrief.id)}
           onToggleSave={handleToggleSave}
         />
       )}

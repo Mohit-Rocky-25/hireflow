@@ -8,6 +8,7 @@
 // ============================================================
 
 import { PLATFORM_DATA_META } from '@/data/meta';
+import { usePlanToggle } from '../../../my-space/useMySpaceStore';
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -43,13 +44,9 @@ export function JobRoleProjectBridge({
   className = '',
 }: JobRoleProjectBridgeProps) {
   const [activeModalBrief, setActiveModalBrief] = useState<ProjectBrief | null>(null);
-  const [savedBriefIds, setSavedBriefIds] = useState<string[]>([]);
-
+  const plan = usePlanToggle('build_brief');
   const handleToggleSave = (id: string) => {
-    const next = savedBriefIds.includes(id)
-      ? savedBriefIds.filter((x) => x !== id)
-      : [...savedBriefIds, id];
-    setSavedBriefIds(next);
+    plan.toggle(id, activeModalBrief?.id === id ? activeModalBrief.title : id);
   };
 
   const matchResult: JobRoleProjectMatchResult = useMemo(() => {
@@ -349,7 +346,7 @@ export function JobRoleProjectBridge({
         <BriefDetailModal
           brief={activeModalBrief}
           onClose={() => setActiveModalBrief(null)}
-          isSaved={savedBriefIds.includes(activeModalBrief.id)}
+          isSaved={plan.isInPlan(activeModalBrief.id)}
           onToggleSave={handleToggleSave}
         />
       )}

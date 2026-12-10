@@ -30,7 +30,7 @@ import {
 import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
 import { DomainChips } from './DomainChips';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
-import { CredentialsStorage } from '../storage';
+import { CredentialsStorage, rememberOpportunityTitle } from '../storage';
 import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
 import { getEffectiveTrustBadge, isVerified, EFFECTIVE_TRUST_OPTIONS } from '../engine/trustBadge';
 import { TrustBadge } from './TrustBadge';
@@ -234,7 +234,8 @@ export function EventsTab({
     } else {
       const opp = eventOpportunities.find((c) => c.id === oppId);
       if (opp) {
-        CredentialsStorage.savePlanItem({
+        if (opp) rememberOpportunityTitle(oppId, opp.name);
+      CredentialsStorage.savePlanItem({
           opportunityId: opp.id,
           status: 'interested',
           targetTimeline: '30_day',

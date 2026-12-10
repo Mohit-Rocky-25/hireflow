@@ -95,6 +95,8 @@ export function LadderLevelExplorer({
     activeLadderLevels.find((lvl) => lvl.levelCode === selectedLevelCode) ||
     activeLadderLevels[0];
   const activeSourceQuality = classifyLadderSources(activeDetailLevel?.sources);
+  // Ladders HireFlow synthesized from job listings carry an internal placeholder source.
+  const isHireflowEstimate = (activeDetailLevel?.sources ?? []).some((s) => s.url.includes('hireflow.internal'));
 
   const handleSelectLevel = (lvl: CareerLevel) => {
     setSelectedLevelCode(lvl.levelCode);
@@ -311,7 +313,7 @@ export function LadderLevelExplorer({
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                        {CAREER_PATH_LABELS.needsRecheck}
+                        {isHireflowEstimate ? 'HireFlow estimate from job listings' : CAREER_PATH_LABELS.needsRecheck}
                       </span>
                     )}
                   </div>
@@ -637,7 +639,7 @@ export function LadderLevelExplorer({
                       <div className="px-4 pb-4 pt-2 border-t border-border space-y-3 text-xs">
                         <div className="flex items-center justify-between text-[11px] text-muted pb-1 border-b border-border/40 font-mono">
                           <span>Last checked: <strong className="text-foreground">{activeDetailLevel.lastVerified}</strong></span>
-                          <span>Source quality: <strong className="text-foreground">{activeSourceQuality === 'page-sourced' ? CAREER_PATH_LABELS.pageSourced : activeSourceQuality === 'crowdsourced-estimate' ? CAREER_PATH_LABELS.crowdsourcedEstimate : CAREER_PATH_LABELS.needsRecheck}</strong></span>
+                          <span>Source quality: <strong className="text-foreground">{activeSourceQuality === 'page-sourced' ? CAREER_PATH_LABELS.pageSourced : activeSourceQuality === 'crowdsourced-estimate' ? CAREER_PATH_LABELS.crowdsourcedEstimate : isHireflowEstimate ? 'HireFlow estimate from job listings (not a published ladder)' : CAREER_PATH_LABELS.needsRecheck}</strong></span>
                         </div>
                         <p className="text-secondary">
                           Salaries are crowdsourced estimates and may not reflect current offers. Links below that point to a site's
@@ -647,14 +649,18 @@ export function LadderLevelExplorer({
                           {activeDetailLevel.sources.map((s, sIdx) => (
                             <div key={sIdx} className="p-2.5 rounded bg-surface border border-border flex items-center justify-between">
                               <div>
-                                <a
-                                  href={sanitizeUrl(s.url)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="font-extrabold text-volt hover:underline flex items-center gap-1"
-                                >
-                                  {s.name} <ExternalLink className="w-3 h-3" />
-                                </a>
+                                {s.url.includes('hireflow.internal') ? (
+                                  <span className="font-extrabold text-amber-400">{s.name}</span>
+                                ) : (
+                                  <a
+                                    href={sanitizeUrl(s.url)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-extrabold text-volt hover:underline flex items-center gap-1"
+                                  >
+                                    {s.name} <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                )}
                                 <span className="text-[10px] text-muted block mt-0.5 font-mono">
                                   Extracted: {s.extractedFields.join(', ')} • Retrieved on {s.retrievedAt}
                                 </span>

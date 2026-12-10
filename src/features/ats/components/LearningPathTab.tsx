@@ -19,6 +19,7 @@ import { AtsEngineResult } from '../engine/types';
 import { ResumeRewritesSection } from './ResumeRewritesSection';
 import { generateActionabilityPlan } from '../../../data/curriculum/actionabilityEngine';
 import { ActionabilityPlanPanel } from '../../../components/common/ActionabilityPlanPanel';
+import { addToPlan, removeFromPlan, useMySpaceStore } from '../../my-space/useMySpaceStore';
 
 interface LearningPathTabProps {
   result: AtsEngineResult;
@@ -39,11 +40,28 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
   const [expandedId, setExpandedId] = useState<string | null>(
     learningPath.items.length > 0 ? learningPath.items[0].skillId : null
   );
-  const [completed, setCompleted] = useState<Record<string, boolean>>({});
+  // Learning items live in the shared My Space plan, so progress is kept and shows everywhere.
+  const planItems = useMySpaceStore((st) => st.planItems);
+  const learnRef = (skillId: string) => `learn:${skillId}`;
+  const planFor = (skillId: string) =>
+    Object.values(planItems).find((p) => p.kind === 'credential' && p.refId === learnRef(skillId));
+  const completed: Record<string, boolean> = Object.fromEntries(
+    learningPath.items.map((i) => [i.skillId, planFor(i.skillId)?.status === 'done']),
+  );
   const [copiedItem, setCopiedItem] = useState<string | null>(null);
 
+  const titleFor = (skillId: string) => {
+    const item = learningPath.items.find((i) => i.skillId === skillId);
+    return `Learn ${item?.canonical ?? skillId}`;
+  };
   const toggleComplete = (skillId: string) => {
-    setCompleted((prev) => ({ ...prev, [skillId]: !prev[skillId] }));
+    const existing = planFor(skillId);
+    if (!existing) addToPlan('credential', learnRef(skillId), titleFor(skillId), 'done');
+    else useMySpaceStore.getState().updatePlanItemStatus(existing.id, existing.status === 'done' ? 'planned' : 'done');
+  };
+  const togglePlan = (skillId: string) => {
+    if (planFor(skillId)) removeFromPlan('credential', learnRef(skillId));
+    else addToPlan('credential', learnRef(skillId), titleFor(skillId));
   };
 
   const copyToClipboard = (text: string, identifier: string) => {
@@ -182,6 +200,18 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                         </div>
                       </div>
 
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          togglePlan(item.skillId);
+                        }}
+                        className={`shrink-0 h-8 px-3 rounded-lg text-[12.5px] font-semibold border transition-colors cursor-pointer ${
+                          planFor(item.skillId) ? 'border-sky/40 bg-sky/10 text-sky' : 'border-charcoal text-white hover:border-volt/60 hover:text-volt'
+                        }`}
+                      >
+                        {planFor(item.skillId) ? 'In your plan' : 'Add to plan'}
+                      </button>
                       <div className="shrink-0 text-silver">
                         {isExpanded ? <ChevronUp className="w-4 h-4 stroke-[1.5px]" /> : <ChevronDown className="w-4 h-4 stroke-[1.5px]" />}
                       </div>

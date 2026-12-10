@@ -13,6 +13,26 @@ interface PlanSectionProps {
   planItems?: Record<string, PlanItem>;
 }
 
+/** Where each kind of plan item came from, in plain words. */
+export function planItemKindLabel(item: PlanItem): string {
+  if (item.kind === 'build_brief') return 'Project (Build Brief)';
+  if (item.refId.startsWith('learn:')) return 'Skill to learn (ATS Roaster)';
+  if (item.refId.startsWith('manual-')) return 'Added by you';
+  return 'Course or program (Opportunities)';
+}
+
+function planItemLink(item: PlanItem): string {
+  if (item.kind === 'build_brief') return `/tools/build-briefs?brief=${encodeURIComponent(item.refId)}`;
+  if (item.refId.startsWith('learn:')) return `/tools/credential-engine?q=${encodeURIComponent(item.title.replace(/^Learn /, ''))}`;
+  return `/tools/credential-engine?q=${encodeURIComponent(item.title)}`;
+}
+
+function planItemLinkLabel(item: PlanItem): string {
+  if (item.kind === 'build_brief') return 'Open brief';
+  if (item.refId.startsWith('learn:')) return 'Find a course';
+  return 'Open in Opportunities';
+}
+
 export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanItems }) => {
   const navigate = useNavigate();
   const storePlanItems = useMySpaceStore((s) => s.planItems);
@@ -210,18 +230,14 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                             <span className="font-semibold text-sm text-[var(--ms-ink)]">{item.title}</span>
                             <Link
-                              to={
-                                item.kind === 'build_brief'
-                                  ? `/tools/build-briefs?brief=${encodeURIComponent(item.refId)}`
-                                  : `/tools/credential-engine?q=${encodeURIComponent(item.title)}`
-                              }
+                              to={planItemLink(item)}
                               className="text-xs font-semibold text-[var(--ms-accent-text)] hover:underline"
                             >
-                              {item.kind === 'build_brief' ? 'Open brief' : 'Open in Opportunities'}
+                              {planItemLinkLabel(item)}
                             </Link>
                           </div>
                           <div className="text-xs text-[var(--ms-muted)] mt-0.5">
-                            {humanizeEnum(item.kind)}
+                            {planItemKindLabel(item)}
                             {item.linkedGapIds?.length
                               ? ` · Addresses ${item.linkedGapIds.length} ${item.linkedGapIds.length === 1 ? 'gap' : 'gaps'}`
                               : ''}

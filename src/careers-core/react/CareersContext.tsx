@@ -98,7 +98,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
         type="button"
         onClick={() => setShowPopover(!showPopover)}
         className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors ${badgeColor} hover:opacity-90`}
-        title={`Verified ${prov.lastVerified} · ${prov.sources?.length || 0} sources`}
+        title={`Last checked ${prov.lastVerified} · ${prov.sources?.length || 0} sources`}
       >
         {isHigh ? (
           <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" />
