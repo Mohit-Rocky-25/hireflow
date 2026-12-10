@@ -30,7 +30,7 @@ describe('Stage 10: Cross-Cutting Accessibility (A11y) Verification', () => {
 
     expect(content).toContain('role="dialog"');
     expect(content).toContain('aria-modal="true"');
-    expect(content).toContain('aria-label="Close panel"');
+    expect(content).toContain('closeLabel="Close panel"'); // DialogNav renders it as the close button's aria-label
   });
 
   it('ensures ConfirmDialog implements dialog semantics and focus trap', () => {

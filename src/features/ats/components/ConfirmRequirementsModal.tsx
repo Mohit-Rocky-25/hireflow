@@ -1,3 +1,4 @@
+import { DialogNav } from '../../../components/common/DialogNav';
 import React, { useState } from 'react';
 import {
   X,
@@ -148,13 +149,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               Check the requirements we pulled from the job description. Move or remove any that look wrong, then run the check.
             </p>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 text-silver hover:text-white hover:bg-hover-gray rounded transition-colors"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5 stroke-[1.5px]" />
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close modal" />
         </div>
 
         {/* Scrollable Body */}

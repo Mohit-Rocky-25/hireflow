@@ -637,3 +637,8 @@ svg.lucide:is(.w-3, .w-3\.5, .h-3, .h-3\.5, .w-2\.5, .h-2\.5):not([class*="lucid
   line-height: 1.72;
   color: #dcdcd6;
 }
+
+/* Page-change loader: the mark breathes gently while a route chunk loads. */
+.hf-route-mark { animation: hf-route-breathe 1.4s ease-in-out infinite; }
+@keyframes hf-route-breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hf-route-mark { animation: none; } }

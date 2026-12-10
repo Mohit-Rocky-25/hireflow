@@ -4,6 +4,7 @@
 // Stored in local feedback store for audit & governance.
 // ============================================================
 
+import { DialogNav } from './DialogNav';
 import React, { useState } from 'react';
 import { Flag, X, Check, AlertCircle, ShieldCheck } from 'lucide-react';
 import { useFeedbackStore } from '../../store/feedbackStore';
@@ -85,14 +86,7 @@ export function ReportErrorModal({
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="p-1 rounded text-silver hover:text-white hover:bg-hover-gray border border-transparent hover:border-charcoal transition-colors"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <DialogNav onClose={() => setIsOpen(false)} closeLabel="Close modal" />
             </div>
 
             {submitted ? (

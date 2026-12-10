@@ -5,6 +5,7 @@
 // Allows candidates to verify whether their actual resume was uploaded.
 // ============================================================
 
+import { DialogNav } from './DialogNav';
 import React, { useState, useMemo } from 'react';
 import {
   FileText,
@@ -162,14 +163,7 @@ export function ResumePreviewModal({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded bg-black hover:bg-hover-gray border border-charcoal flex items-center justify-center text-silver hover:text-white transition-colors cursor-pointer shrink-0"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <DialogNav onClose={() => setIsOpen(false)} closeLabel="Close modal" className="shrink-0" />
             </div>
 
             {/* Telemetry Bar & In-Resume Search */}

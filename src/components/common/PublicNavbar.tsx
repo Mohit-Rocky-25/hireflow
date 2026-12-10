@@ -1,18 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import {
-  LogOut,
-  ChevronDown,
-  LayoutGrid,
-  Menu,
-  X,
-  Trash2,
-  RefreshCw,
-  SlidersHorizontal,
-  Home,
-  ArrowLeft,
-  ArrowRight,
-} from 'lucide-react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { LogOut, ChevronDown, Menu, X, Trash2, Home, ArrowLeft } from 'lucide-react';
+import { HireFlowMark } from '@/components/brand/HireFlowLogo';
+import { PLATFORM_DATA_META } from '@/data/meta';
+import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
+
+const K = PLATFORM_DATA_META.catalogCounts;
+const C = PLATFORM_DATA_META.companyCounts;
+
+/** Every tool, in the order a candidate meets them. Used by the Tools menu (desktop and mobile). */
+const TOOL_MENU = [
+  { to: '/tools/resume-checker', name: 'ATS Roaster', note: 'Check your resume against one job' },
+  { to: '/demo', name: 'TalentLens', note: `How you fit ${C.totalPlatformListings} employers' roles` },
+  { to: '/tools/build-briefs', name: 'Build Briefs', note: `${K.buildBriefs} projects that close a gap` },
+  { to: '/tools/credential-engine', name: 'Opportunities', note: `${K.opportunities} courses and programs` },
+  { to: '/tools/career-path', name: 'Career Path', note: `Levels, pay and ${PATHWAYS_MANIFEST.totalPrograms} campus programs` },
+  { to: '/my-space', name: 'My Space', note: 'Your scans, library and plan' },
+];
+
+/** Back to the previous page inside HireFlow; on a direct visit there is none, so go home. */
+export function useSafeBack() {
+  const navigate = useNavigate();
+  return () => {
+    const idx = typeof window !== 'undefined' ? window.history.state?.idx : undefined;
+    if (typeof idx === 'number' && idx > 0) navigate(-1);
+    else navigate('/');
+  };
+}
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useCloudSyncStore } from '@/lib/cloud/useCloudSyncStore';
@@ -26,9 +41,19 @@ export function PublicNavbar() {
 
   const [chipMenuOpen, setChipMenuOpen] = useState(false);
   const [compactLinksOpen, setCompactLinksOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
 
   const chipRef = useRef<HTMLDivElement>(null);
   const compactRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const goBack = useSafeBack();
+  const onHome = location.pathname === '/';
+
+  useEffect(() => {
+    setToolsOpen(false);
+    setCompactLinksOpen(false);
+  }, [location.pathname]);
 
   const isAuthenticated = status === 'authenticated';
   const isMySpaceOpen =
@@ -56,9 +81,23 @@ export function PublicNavbar() {
       if (compactRef.current && !compactRef.current.contains(event.target as Node)) {
         setCompactLinksOpen(false);
       }
+      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) {
+        setToolsOpen(false);
+      }
+    }
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setToolsOpen(false);
+        setCompactLinksOpen(false);
+        setChipMenuOpen(false);
+      }
     }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
   }, []);
 
   const toggleMySpace = (e?: React.MouseEvent) => {
@@ -92,53 +131,107 @@ export function PublicNavbar() {
 
   return (
     <header className="fixed top-3.5 left-1/2 -translate-x-1/2 z-50 w-[min(1240px,94vw)] max-w-full h-[60px] max-md:h-[54px] max-md:top-2 flex items-center justify-between gap-4 px-3 sm:px-4 rounded-full border border-[#24241c] bg-[#0e0e0b]/85 backdrop-blur-md text-[#f1f1e8] shadow-lg">
-      {/* ── Left: Home, Back, Forward, Logo, and TOOLS HUB ── */}
-      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
-        <div className="flex items-center gap-1 sm:gap-1.5">
-          {/* Back button */}
+      {/* ── Left: Back and Home, then the logo ── */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
+        <div className="flex items-center rounded-full border border-[#2a2a22] bg-[#16160f]/80 p-0.5">
           <button
             type="button"
-            title="Go back"
+            title="Back to the previous page"
             aria-label="Go back"
-            onClick={() => navigate(-1)}
-            className="w-8 h-8 rounded-full border border-[#24241c] bg-[#16160f]/60 flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors focus-visible:outline-2 focus-visible:outline-[#faff69] cursor-pointer"
+            onClick={goBack}
+            className="h-8 pl-2.5 pr-3 max-sm:px-2 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
+            <span className="max-sm:hidden">Back</span>
           </button>
-
+          {!onHome && (
+            <>
+              <span className="h-4 w-px bg-[#2a2a22]" aria-hidden="true" />
+              <Link
+                to="/"
+                title="Go to the home page"
+                aria-label="Go to home"
+                className="h-8 pl-2.5 pr-3 max-sm:px-2 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky"
+              >
+                <Home className="w-4 h-4" />
+                <span className="max-sm:hidden">Home</span>
+              </Link>
+            </>
+          )}
         </div>
 
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 text-[17px] font-extrabold tracking-tight text-[#f1f1e8] hover:opacity-90 transition-opacity">
-          <span className="w-[30px] h-[30px] rounded-lg border border-[#24241c] bg-[#16160f] flex items-center justify-center text-sm font-black text-[#faff69]">
-            H
+        <Link to="/" aria-label="HireFlow home" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
+          <HireFlowMark size={30} />
+          <span className="max-md:hidden font-serif text-[18px] font-semibold tracking-[-0.01em] text-white">
+            Hire<span className="text-volt">Flow</span>
           </span>
-          <span className="max-sm:hidden tracking-wider text-[15px]">HireFlow</span>
-        </Link>
-
-        {/* Tools Hub Pill */}
-        <Link
-          to="/tools"
-          className="h-[36px] px-4 rounded-full bg-[#faff69] text-[#090907] font-semibold text-[13.5px] flex items-center gap-1.5 hover:bg-[#ebf059] transition-colors shadow-sm select-none shrink-0"
-        >
-          <span>All tools</span>
         </Link>
       </div>
 
-      {/* ── Center: Desktop Navigation Links (Visible >= 1100px) ── */}
-      <nav className="hidden min-[1100px]:flex items-center gap-7 text-[14px] font-medium text-[#f1f1e8]/85">
-        <Link to="/demo" className="hover:text-sky transition-colors">
-          TalentLens
-        </Link>
-        <Link to="/tools/resume-checker" className="hover:text-sky transition-colors">
-          ATS Roaster
-        </Link>
-        <Link to="/tools/career-path" className="hover:text-sky transition-colors">
-          Career Path
-        </Link>
-        <Link to="/tools/credential-engine" className="hover:text-sky transition-colors">
-          Opportunities
-        </Link>
+      {/* ── Center: Tools menu and the most-used tools (>= 1100px) ── */}
+      <nav className="hidden min-[1100px]:flex items-center gap-1 text-[14px] font-medium text-[#f1f1e8]/85" aria-label="Main">
+        <div className="relative" ref={toolsRef}>
+          <button
+            type="button"
+            aria-expanded={toolsOpen}
+            aria-haspopup="true"
+            onClick={() => setToolsOpen((v) => !v)}
+            className={`h-9 px-3.5 rounded-full flex items-center gap-1.5 transition-colors cursor-pointer ${toolsOpen ? 'bg-[#1d1d16] text-white' : 'hover:text-white hover:bg-[#16160f]'}`}
+          >
+            Tools
+            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${toolsOpen ? 'rotate-180 text-sky' : ''}`} />
+          </button>
+          <AnimatePresence>
+            {toolsOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute left-1/2 top-12 -translate-x-1/2 w-[560px] p-2 rounded-2xl border border-[#2a2a22] bg-[#0f0f0c]/98 backdrop-blur-md shadow-2xl"
+              >
+                <div className="grid grid-cols-2 gap-1">
+                  {TOOL_MENU.map((t) => {
+                    const active = location.pathname.startsWith(t.to);
+                    return (
+                      <Link
+                        key={t.to}
+                        to={t.to}
+                        className={`group rounded-xl px-4 py-3 transition-colors ${active ? 'bg-sky/10' : 'hover:bg-[#1a1a14]'}`}
+                      >
+                        <span className={`block text-[14.5px] font-semibold ${active ? 'text-sky' : 'text-white group-hover:text-volt'} transition-colors`}>{t.name}</span>
+                        <span className="block mt-0.5 text-[12.5px] font-normal text-[#9b9b8c]">{t.note}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+                <Link to="/tools" className="mt-1 flex items-center justify-between rounded-xl px-4 py-2.5 text-[13.5px] text-[#9b9b8c] hover:text-white hover:bg-[#1a1a14] transition-colors">
+                  <span>See every tool on one page</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        {[
+          ['/tools/resume-checker', 'ATS Roaster'],
+          ['/demo', 'TalentLens'],
+          ['/tools/build-briefs', 'Build Briefs'],
+          ['/tools/career-path', 'Career Path'],
+        ].map(([to, label]) => {
+          const active = location.pathname.startsWith(to);
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={active ? 'page' : undefined}
+              className={`relative h-9 px-3.5 rounded-full flex items-center transition-colors ${active ? 'text-white' : 'hover:text-white hover:bg-[#16160f]'}`}
+            >
+              {label}
+              {active && <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-[2px] rounded-full bg-sky" aria-hidden="true" />}
+            </Link>
+          );
+        })}
       </nav>
 
       {/* ── Right: Compact Nav Menu (under 1100px) + Sign In or My Space + Account Chip ── */}
@@ -147,7 +240,7 @@ export function PublicNavbar() {
         <div className="relative min-[1100px]:hidden" ref={compactRef}>
           <button
             type="button"
-            aria-label="Navigation menu"
+            aria-label="Open the tools menu"
             onClick={() => setCompactLinksOpen(!compactLinksOpen)}
             className="w-9 h-9 rounded-full border border-[#24241c] flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors"
           >
@@ -155,34 +248,23 @@ export function PublicNavbar() {
           </button>
 
           {compactLinksOpen && (
-            <div className="absolute right-0 top-12 w-48 py-2 rounded-xl border border-[#24241c] bg-[#10100d] shadow-xl text-xs font-semibold uppercase tracking-wider space-y-1 z-50">
-              <Link
-                to="/demo"
-                onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
-              >
-                TalentLens
+            <div className="absolute right-0 top-12 w-72 p-2 rounded-2xl border border-[#2a2a22] bg-[#0f0f0c] shadow-2xl z-50">
+              {TOOL_MENU.map((t) => (
+                <Link
+                  key={t.to}
+                  to={t.to}
+                  onClick={() => setCompactLinksOpen(false)}
+                  className="block rounded-xl px-3.5 py-2.5 hover:bg-[#1a1a14] transition-colors"
+                >
+                  <span className="block text-[14px] font-semibold text-white">{t.name}</span>
+                  <span className="block text-[12.5px] text-[#9b9b8c]">{t.note}</span>
+                </Link>
+              ))}
+              <Link to="/tools" onClick={() => setCompactLinksOpen(false)} className="block rounded-xl px-3.5 py-2.5 text-[13.5px] text-sky hover:bg-[#1a1a14]">
+                See every tool →
               </Link>
-              <Link
-                to="/tools/resume-checker"
-                onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
-              >
-                ATS Roaster
-              </Link>
-              <Link
-                to="/tools/career-path"
-                onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
-              >
-                Career Trajectory
-              </Link>
-              <Link
-                to="/tools/credential-engine"
-                onClick={() => setCompactLinksOpen(false)}
-                className="block px-4 py-2 text-[#9b9b8c] hover:text-sky hover:bg-[#16160f] transition-colors"
-              >
-                Opportunities
+              <Link to="/register" onClick={() => setCompactLinksOpen(false)} className="sm:hidden block rounded-xl px-3.5 py-2.5 text-[13.5px] text-volt hover:bg-[#1a1a14]">
+                Try Demo Mode
               </Link>
             </div>
           )}

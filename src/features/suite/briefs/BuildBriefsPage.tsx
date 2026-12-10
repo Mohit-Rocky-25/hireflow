@@ -48,6 +48,7 @@ import {
   getBriefHoursRange,
 } from './bundleBriefs';
 import { useProfile } from '../profile/ProfileContext';
+import { useAuthStore } from '../../auth/useAuthStore';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './components/briefHelpers';
 import { BriefDetailModal } from './components/BriefDetailModal';
@@ -57,6 +58,10 @@ import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 // ── Main Page ─────────────────────────────────────────────
 export function BuildBriefsPage() {
   const { profile } = useProfile();
+  // Suggestions are personal: they appear only for a signed-in user whose own scans gave us
+  // skills to work from. Everyone else sees the whole library, never a made-up "suggested" set.
+  const isSignedIn = useAuthStore((s) => s.status) === 'authenticated';
+  const canPersonalise = isSignedIn && !!profile && profile.skills.length > 0;
   const [searchParams, setSearchParams] = useSearchParams();
   // ?brief=<id> (from My Space "Continue") opens the library filtered to that brief by its title.
   const incomingBriefTitle = (() => {
@@ -71,7 +76,7 @@ export function BuildBriefsPage() {
   const [selectedDiff,    setSelectedDiff]    = useState('all');
   const [sortBy,          setSortBy]          = useState<'default' | 'title' | 'difficulty' | 'hours'>('default');
   const [searchQuery,     setSearchQuery]     = useState(incomingQuery);
-  const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(incomingQuery ? 'library' : 'bundle');
+  const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(incomingQuery || !canPersonalise ? 'library' : 'bundle');
   const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [activeBrief,     setActiveBrief]     = useState<ProjectBrief | null>(null);
   const [savedBriefIds,   setSavedBriefIds]   = useState<string[]>([]);
@@ -86,15 +91,15 @@ export function BuildBriefsPage() {
 
   const activeGaps = useMemo<string[]>(() => {
     if (gapMode === 'profile') {
-      if (profile && profile.skills.length > 0) {
+      if (canPersonalise && profile) {
         const low = profile.skills.filter((s) => s.evidenceLevel < 2).map((s) => s.displayName);
         if (low.length > 0) return low;
         return profile.skills.map((s) => s.displayName);
       }
-      return ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'];
+      return [];
     }
     return customGapsInput.split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
-  }, [gapMode, customGapsInput, profile]);
+  }, [gapMode, customGapsInput, profile, canPersonalise]);
 
   const bundleResult = useMemo(() => bundleBriefsForGaps(activeGaps, ALL_PROJECT_BRIEFS, 4), [activeGaps]);
 
@@ -240,6 +245,17 @@ export function BuildBriefsPage() {
         ))}
       </div>
 
+      {!canPersonalise && (
+        <div className="rounded-xl border border-charcoal bg-near-black px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-[14.5px] text-silver">
+            Showing all {ALL_PROJECT_BRIEFS.length} briefs. <span className="text-white">Sign in and scan your resume</span> to see the few projects that close your own gaps.
+          </p>
+          <Link to="/tools/resume-checker" className="text-[14px] font-semibold text-sky hover:underline shrink-0">Check my resume →</Link>
+        </div>
+      )}
+
+      {canPersonalise && (
+        <>
       {/* Gap Control Panel */}
       <div className="bg-near-black border border-charcoal rounded-lg p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -364,6 +380,9 @@ export function BuildBriefsPage() {
             );
           })}
         </div>
+      )}
+
+        </>
       )}
 
       {/* Tab: Library */}

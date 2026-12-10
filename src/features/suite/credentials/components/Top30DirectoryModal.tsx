@@ -3,6 +3,7 @@
 // Complete searchable table view of all 42 opportunities with INR pricing & links
 // ============================================================
 
+import { DialogNav } from '../../../../components/common/DialogNav';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   X,
@@ -102,15 +103,7 @@ export function Top30DirectoryModal({
               Curated, verified benchmark catalog of {ALL_OPPORTUNITIES.length} high-value certifications, Indian hackathons, and open-source programs.
             </p>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 sm:p-2.5 rounded-xl bg-surface-2 hover:bg-rose-500/10 hover:text-rose-600 border border-border hover:border-rose-500/30 text-text-secondary transition-all cursor-pointer shrink-0 shadow-xs flex items-center gap-1.5"
-            aria-label="Close modal"
-            title="Close directory (Esc)"
-          >
-            <X className="w-5 h-5" />
-            <span className="text-xs font-bold hidden sm:inline">Close</span>
-          </button>
+          <DialogNav onClose={onClose} closeLabel="Close modal" className="shrink-0" />
         </div>
 
         {/* Filter controls */}
