@@ -48,7 +48,7 @@ import {
   formatComputedInr,
   USD_TO_INR_EXCHANGE_RATE,
 } from '../types';
-import { CredentialsStorage } from '../storage';
+import { CredentialsStorage, rememberOpportunityTitle } from '../storage';
 import { getPerformativeEvidence, ResumeFormatItem } from '../engine/resumeEvidenceEngine';
 import { getVerifiedTimeline, computeOpportunityWindows } from '../engine/timelineEngine';
 import { getEffectiveTrustBadge, isVerified } from '../engine/trustBadge';
@@ -224,6 +224,7 @@ export function OpportunityDetailModal({
       CredentialsStorage.removePlanItem(opportunity.id);
       setCurrentStatus(null);
     } else {
+      rememberOpportunityTitle(opportunity.id, opportunity.name);
       CredentialsStorage.savePlanItem({
         opportunityId: opportunity.id,
         status,

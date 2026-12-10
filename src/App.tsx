@@ -30,6 +30,7 @@ const ResumeChecker = React.lazy(() => import('./pages/tools/ResumeChecker').the
 const CareerPathHub = React.lazy(() => import('./pages/tools/career-path/CareerPathHub').then((m) => ({ default: m.CareerPathHub })));
 const DreamJobRoadmapPage = React.lazy(() => import('./pages/tools/career-path/DreamJobRoadmapPage').then((m) => ({ default: m.DreamJobRoadmapPage })));
 const CompanyLevelsPage = React.lazy(() => import('./pages/tools/career-path/CompanyLevelsPage').then((m) => ({ default: m.CompanyLevelsPage })));
+const CareerTrajectoryPage = React.lazy(() => import('./pages/tools/career-path/CareerTrajectoryPage').then((m) => ({ default: m.CareerTrajectoryPage })));
 const TalentLens = React.lazy(() => import('./pages/tools/TalentLens').then((m) => ({ default: m.TalentLens })));
 const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then((m) => ({ default: m.ToolsHubPage })));
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
@@ -80,6 +81,10 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',
   '/tools/career-path/dream-job-roadmap': 'Dream Job Roadmap | HireFlow',
   '/tools/career-path/company-levels': 'Company Engineering Levels & Ladders | HireFlow',
+  '/tools/career-path/role-ladders': 'Role Ladders | HireFlow',
+  '/tools/career-path/company-ladders': 'Compare Company Ladders | HireFlow',
+  '/tools/career-path/my-trajectory': 'My Career Trajectory | HireFlow',
+  '/tools/career-path/switch-paths': 'Switch Paths Between Roles | HireFlow',
   '/tools/talent-lens': 'TalentLens Workspace | HireFlow',
   '/tools/credential-engine': 'Credential & Opportunity Engine | HireFlow',
   '/data': 'Data Management & Zero-Egress Privacy | HireFlow',
@@ -291,6 +296,10 @@ export default function App() {
               <Route path="/tools/career-path" element={<DesignGate spruce={SpruceCareerPathHubPage} default={CareerPathHub} />} />
             <Route path="/tools/career-path/dream-job-roadmap" element={<DreamJobRoadmapPage />} />
             <Route path="/tools/career-path/company-levels" element={<CompanyLevelsPage />} />
+            <Route path="/tools/career-path/role-ladders" element={<CareerTrajectoryPage view="role-ladders" />} />
+            <Route path="/tools/career-path/company-ladders" element={<CareerTrajectoryPage view="company-ladders" />} />
+            <Route path="/tools/career-path/my-trajectory" element={<CareerTrajectoryPage view="my-trajectory" />} />
+            <Route path="/tools/career-path/switch-paths" element={<CareerTrajectoryPage view="switch-paths" />} />
             <Route path="/tools/career-path/promotion-simulator" element={<Navigate to="/tools/career-path/dream-job-roadmap" replace />} />
             <Route path="/tools/career-path/company-ladder" element={<Navigate to="/tools/career-path/company-levels" replace />} />
             <Route path="/tools/career-path/simulator" element={<Navigate to="/tools/career-path/dream-job-roadmap" replace />} />

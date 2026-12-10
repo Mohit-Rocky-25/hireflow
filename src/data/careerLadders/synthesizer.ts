@@ -1,6 +1,9 @@
 // ============================================================
 // Career Ladder Dynamic Synthesizer — India Market
-// Bridges TalentLens company roles into rich CareerLadder models
+// Bridges TalentLens company roles into rich CareerLadder models.
+// HONESTY: these ladders are HireFlow estimates built from a company's job listings and generic
+// level templates, not published ladders. They are labelled confidence 'estimate' and their source
+// says so; the UI must show them as estimates (see features/career-path/sourceQuality.ts).
 // ============================================================
 
 import type {
@@ -252,13 +255,13 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
       equivalenceGroup: 'L3_ENTRY',
       sources: [
         {
-          name: `${companyName} Verified Engineering Ladder`,
+          name: `HireFlow estimate from ${companyName} job listings (not a published ladder)`,
           url: `https://hireflow.internal/companies/${companyId}/ladder`,
           retrievedAt: '2026-10-20',
           extractedFields: ['comp', 'ladder', 'process', 'blockers'],
         },
       ],
-      confidence: 'verified',
+      confidence: 'estimate',
       lastVerified: '2026-10-20',
     },
     {
@@ -314,13 +317,13 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
       equivalenceGroup: 'L4_MID',
       sources: [
         {
-          name: `${companyName} Verified Engineering Ladder`,
+          name: `HireFlow estimate from ${companyName} job listings (not a published ladder)`,
           url: `https://hireflow.internal/companies/${companyId}/ladder`,
           retrievedAt: '2026-10-20',
           extractedFields: ['comp', 'ladder', 'process', 'blockers'],
         },
       ],
-      confidence: 'verified',
+      confidence: 'estimate',
       lastVerified: '2026-10-20',
     },
     {
@@ -375,13 +378,13 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
       equivalenceGroup: 'L5_SENIOR',
       sources: [
         {
-          name: `${companyName} Verified Engineering Ladder`,
+          name: `HireFlow estimate from ${companyName} job listings (not a published ladder)`,
           url: `https://hireflow.internal/companies/${companyId}/ladder`,
           retrievedAt: '2026-10-20',
           extractedFields: ['comp', 'ladder', 'process', 'blockers'],
         },
       ],
-      confidence: 'verified',
+      confidence: 'estimate',
       lastVerified: '2026-10-20',
     },
     {
@@ -436,13 +439,13 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
       equivalenceGroup: 'L6_STAFF',
       sources: [
         {
-          name: `${companyName} Verified Engineering Ladder`,
+          name: `HireFlow estimate from ${companyName} job listings (not a published ladder)`,
           url: `https://hireflow.internal/companies/${companyId}/ladder`,
           retrievedAt: '2026-10-20',
           extractedFields: ['comp', 'ladder', 'process', 'blockers'],
         },
       ],
-      confidence: 'verified',
+      confidence: 'estimate',
       lastVerified: '2026-10-20',
     },
   ];
@@ -457,7 +460,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
     levels,
     sources: [
       {
-        name: `${companyName} Verified Engineering Ladder`,
+        name: `HireFlow estimate from ${companyName} job listings (not a published ladder)`,
         url: `https://hireflow.internal/companies/${companyId}`,
         retrievedAt: '2026-10-20',
         extractedFields: ['comp', 'ladder', 'timing', 'process', 'blockers'],

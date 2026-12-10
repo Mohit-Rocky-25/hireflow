@@ -41,7 +41,7 @@ import {
   OpportunityPlanTimeline,
   EngineeringBranch,
 } from '../types';
-import { CredentialsStorage } from '../storage';
+import { CredentialsStorage, rememberOpportunityTitle } from '../storage';
 import { useTalentLensStore } from '../../../../pages/demo/useTalentLensStore';
 import { useProfile } from '../../profile/ProfileContext';
 import { resolveCandidateTierStatus } from '../../integration/trajectory';
@@ -146,6 +146,7 @@ export function OpportunityPlanTab({
   };
 
   const handleAddRecommendationToPlan = (opp: OpportunityRecord, timeline: OpportunityPlanTimeline) => {
+    rememberOpportunityTitle(opp.id, opp.name);
     CredentialsStorage.savePlanItem({
       opportunityId: opp.id,
       status: 'in_progress',

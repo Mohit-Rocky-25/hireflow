@@ -27,6 +27,13 @@ import { resolveCandidateTierStatus } from '../../../features/suite/integration/
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 
+const TRAJECTORY_CARDS = [
+  { to: '/tools/career-path/role-ladders', title: 'Role ladders', body: 'Entry to staff in each kind of role: skills, years and pay at every step.' },
+  { to: '/tools/career-path/company-ladders', title: 'Company ladders', body: 'Compare level names and pay across up to four companies.' },
+  { to: '/tools/career-path/my-trajectory', title: 'My trajectory', body: 'Your next step, what your resume already shows, and what to build.' },
+  { to: '/tools/career-path/switch-paths', title: 'Switch paths', body: 'Moving roles? See what carries over and what you would need to add.' },
+];
+
 export function CareerPathHub() {
   const { profile, hasProfile } = useProfile();
   const tierStatus = resolveCandidateTierStatus(profile);
@@ -126,6 +133,28 @@ export function CareerPathHub() {
               <ChevronDown className="w-4 h-4" />
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* Career trajectory views */}
+      <section aria-labelledby="trajectory-heading" className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+        <h2 id="trajectory-heading" className="text-[26px] sm:text-[30px] text-white">Career trajectory</h2>
+        <p className="mt-2 max-w-2xl text-[15.5px] text-silver">Four ways to see where a career goes. Every pay figure shows its sources and date.</p>
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {TRAJECTORY_CARDS.map((c, i) => (
+            <Link
+              key={c.to}
+              to={c.to}
+              className="group relative overflow-hidden rounded-2xl border border-charcoal bg-near-black p-6 transition-colors hover:border-sky/50"
+            >
+              <span className={`font-mono text-[13px] ${i % 2 === 0 ? 'text-volt' : 'text-sky'}`}>0{i + 1}</span>
+              <h3 className="mt-3 text-[21px] text-white">{c.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-silver">{c.body}</p>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-sky">
+                Open <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

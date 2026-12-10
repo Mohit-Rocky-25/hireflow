@@ -279,3 +279,91 @@ export const useMySpaceStore = create<MySpaceStoreState>()((set, get) => ({
     set({ watchlist: {}, planItems: {} });
   },
 }));
+
+// ------------------------------------------------------------
+// One plan for everyone, kept between visits.
+// Signed-in users: the plan lives in the cloud (cloudHydrator fills the store on sign-in).
+// Guests: the plan is mirrored to this browser under the legacy guest key, which the sign-in
+// migration already knows how to move into the account (see lib/cloud/legacyMigration.ts).
+// Plan items hold tool names and titles only, never resume text or contact details.
+// ------------------------------------------------------------
+export const GUEST_MY_SPACE_KEY = 'hireflow:v5:guest:my-space';
+
+function isGuest(): boolean {
+  return useAuthStore.getState().status !== 'authenticated';
+}
+
+function guestStorage(): Storage | null {
+  try {
+    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+(function hydrateGuestPlan() {
+  const ls = guestStorage();
+  if (!ls || !isGuest()) return;
+  try {
+    const raw = ls.getItem(GUEST_MY_SPACE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw)?.state;
+    if (state && typeof state === 'object') {
+      useMySpaceStore.setState({
+        watchlist: state.watchlist && typeof state.watchlist === 'object' ? state.watchlist : {},
+        planItems: state.planItems && typeof state.planItems === 'object' ? state.planItems : {},
+      });
+    }
+  } catch {
+    /* unreadable guest data: start empty */
+  }
+})();
+
+useMySpaceStore.subscribe((s, prev) => {
+  if (s.planItems === prev.planItems && s.watchlist === prev.watchlist) return;
+  if (!isGuest()) return;
+  const ls = guestStorage();
+  if (!ls) return;
+  try {
+    ls.setItem(GUEST_MY_SPACE_KEY, JSON.stringify({ state: { watchlist: s.watchlist, planItems: s.planItems }, version: 1 }));
+  } catch {
+    /* quota or private mode: the plan still works for this visit */
+  }
+});
+
+/** Plan helpers shared by every "Add to plan" button. */
+export function findPlanItem(kind: PlanItem['kind'], refId: string): PlanItem | undefined {
+  return Object.values(useMySpaceStore.getState().planItems).find((p) => p.kind === kind && p.refId === refId);
+}
+
+export function addToPlan(kind: PlanItem['kind'], refId: string, title: string, status: PlanStatus = 'planned'): PlanItem {
+  const existing = findPlanItem(kind, refId);
+  if (existing) {
+    if (existing.status !== status && status !== 'planned') useMySpaceStore.getState().updatePlanItemStatus(existing.id, status);
+    return existing;
+  }
+  return useMySpaceStore.getState().addPlanItem({
+    kind,
+    refId,
+    title,
+    status,
+    linkedGapIds: [],
+    addedFromAuditId: null,
+  });
+}
+
+export function removeFromPlan(kind: PlanItem['kind'], refId: string): void {
+  const existing = findPlanItem(kind, refId);
+  if (existing) useMySpaceStore.getState().removePlanItem(existing.id);
+}
+
+/** React hook: which items of one kind are in the plan, and a toggle. */
+export function usePlanToggle(kind: PlanItem['kind']) {
+  const planItems = useMySpaceStore((s) => s.planItems);
+  const ids = new Set(Object.values(planItems).filter((p) => p.kind === kind).map((p) => p.refId));
+  return {
+    isInPlan: (refId: string) => ids.has(refId),
+    toggle: (refId: string, title: string) => (ids.has(refId) ? removeFromPlan(kind, refId) : addToPlan(kind, refId, title)),
+    count: ids.size,
+  };
+}
