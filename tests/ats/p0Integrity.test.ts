@@ -224,7 +224,7 @@ describe('HireFlow ATS Resume Roaster — Phase 02 P0 Integrity Suite', () => {
       expect(res.result.trace!.compositeDisplay).toBe(authoritativeScore);
     });
 
-    it('ensures audit entry overallScore equals the engine result score exactly', () => {
+    it('ensures audit entry overallScore equals the engine V6 Fit score exactly', () => {
       const res = runAtsEngine(BENCHMARK_B_RESUME, BENCHMARK_B_JD);
       const auditInput = atsToAuditInput({
         result: res.result,
@@ -233,7 +233,7 @@ describe('HireFlow ATS Resume Roaster — Phase 02 P0 Integrity Suite', () => {
         source: 'upload',
       });
 
-      expect(auditInput.overallScore).toBe(res.result.score);
+      expect(auditInput.overallScore).toBe(res.result.v6!.fit.value);
     });
   });
 

@@ -109,7 +109,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.2 Final Acceptance Suite', ()
       expect(extractedText).toContain('Data Engineer - Risk & Decisioning');
 
       // Overall Score
-      expect(extractedText).toContain(`${response.result.score}`);
+      expect(extractedText).toContain(`${response.result.v6!.fit.value}`);
 
       // Gate Shortfall & Ineligibility
       expect(extractedText).toContain('GATE SHORTFALL');

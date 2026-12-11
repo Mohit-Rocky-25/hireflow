@@ -1,3 +1,6 @@
+import type { RoasterReportV6 } from '@/features/ats/v6/types';
+import { gradeLabel } from '@/features/ats/v6/labels';
+import { v6HeadlineText } from './v6Content';
 import type { AuditEntry, Gap, IsoDate, JdOrigin, PlanItem, PlanKind, PlanStatus, Sha256, ToolKind, Uuid } from '@/domain/types';
 import { formatDelta } from '@/features/journal/deltaEngine';
 import { matchProjectsWithIntegrity } from '@/pages/demo/engine/projectMatcherIntegrity';
@@ -322,6 +325,8 @@ export interface DossierModel {
     identity_conflicts: string[];
   } | null;
   experimentalCompetencyIntelligence?: import('@/features/ats/v51/types').NormalizedCompetencyReport | null;
+  /** V6 Roaster report: present on ATS scans made since V6; the downloads render it in place of V5 layers 1-4. */
+  v6?: RoasterReportV6;
   appendix: { resumeText: string; jdText: string };
 }
 
@@ -530,16 +535,20 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     trend: tlCompany.trend || undefined,
   } : undefined;
 
+  // V6 report (ATS Roaster scans since V6). It is the only score source when present.
+  const v6: RoasterReportV6 | undefined =
+    entry.kind === 'ats_roast' ? ((rawFindings.v6 || atsResult?.v6) as RoasterReportV6 | undefined) : undefined;
+
   // Overall Headline
-  const score = entry.overallScore;
-  const band = scoreBand(score);
-  const readinessStatus =
+  const score = v6 ? v6.fit.value : entry.overallScore;
+  const band = v6 ? `Grade ${v6.fit.grade}` : scoreBand(score);
+  const readinessStatus = v6 ? gradeLabel(v6) :
     rawFindings.roleFitStatus ||
     tlResult?.readinessLabel ||
     atsResult?.band ||
     (score >= 75 ? 'Strong fit' : score >= 50 ? 'Developing fit' : 'Potential fit with evidence gaps');
 
-  const guidance =
+  const guidance = v6 ? v6.guidance :
     atsResult?.applicationGuidance ||
     rawFindings.authoritativeSnapshot?.scoring?.applicationGuidance ||
     rawFindings.applicationGuidance ||
@@ -1183,6 +1192,7 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     realityFactors,
     planned: (i.planItems || []).filter((p) => p.targetKey === entry.targetKey).map((p) => ({ title: p.title, kind: p.kind, status: p.status })),
     companyContext,
+    v6,
     appendix: { resumeText: i.resumeText, jdText: i.jdText },
   };
 
@@ -1212,7 +1222,14 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     ...model,
     identityProvenance,
     experimentalCompetencyIntelligence: sanitizedNormReport,
-    summary: executiveSummary(model, entry.kind),
+    summary: v6
+      ? [
+          `${model.candidate.name && model.candidate.name !== 'Unresolved Candidate' ? `${model.candidate.name}'s resume` : 'This resume'}: ${v6HeadlineText(v6)}`,
+          `${gradeLabel(v6)}. ${v6.summary}`,
+          `Next step: ${v6.guidance}.`,
+          `Resume quality score: ${v6.quality.value} / 100 (separate from the Fit score).`,
+        ]
+      : executiveSummary(model, entry.kind),
   };
   const sanitizedModel = sanitizeReportPlaceholders(fullModel);
   const { sanitizedReport } = validateReport(sanitizedModel);

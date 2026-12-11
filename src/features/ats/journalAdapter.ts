@@ -4,6 +4,7 @@ import type { Gap, EvidenceSpan, ScoreBreakdownItem, Uuid } from '@/domain/types
 import { makeGapId } from '@/domain/ids';
 import { ENGINE_VERSION } from '@/config/versions';
 import { createAuthoritativeReportSnapshot } from '@/features/ats/engine/authoritativeSnapshot';
+import { v6AuditParts } from '@/features/ats/v6/auditParts';
 
 export function detectTargetRoleTitle(jobText: string, queryCompanyId?: string | null): string {
   if (queryCompanyId) return `${queryCompanyId} Target Role`;
@@ -42,6 +43,9 @@ export function atsToAuditInput(input: AtsAuditAdapterInput): RecordAuditInput {
     targetRole,
     candidateName,
   } = input;
+
+  // V6 scans: the Fit score, per-group breakdown, gaps and strengths all come from the V6 report.
+  const v6Parts = result.v6 ? v6AuditParts(result.v6) : null;
 
   // 1. Build Breakdown from authoritative ScoreTrace / activeWeights (normalized 0-100 scores)
   const breakdown: ScoreBreakdownItem[] = result.trace?.pillars
@@ -218,8 +222,9 @@ export function atsToAuditInput(input: AtsAuditAdapterInput): RecordAuditInput {
 
   return {
     kind: 'ats_roast',
-    engineVersion: result.engineVersion || ENGINE_VERSION,
-    overallScore: Math.min(100, Math.max(0, Math.round(result.score))),
+    // V6 scans carry the V6 model version, so a re-scan is never treated as a duplicate of a saved V5 scan.
+    engineVersion: result.v6 ? `${result.engineVersion || ENGINE_VERSION}+v${result.v6.modelVersion}` : result.engineVersion || ENGINE_VERSION,
+    overallScore: v6Parts ? v6Parts.overallScore : Math.min(100, Math.max(0, Math.round(result.score))),
     resume: {
       workspaceId,
       versionId: resumeVersionId,
@@ -232,9 +237,9 @@ export function atsToAuditInput(input: AtsAuditAdapterInput): RecordAuditInput {
       company: targetCompany?.trim() || undefined,
       roleTitle: targetRole?.trim() || result.seniorityFit?.level || undefined,
     },
-    breakdown,
-    gaps,
-    strengths,
+    breakdown: v6Parts ? v6Parts.breakdown : breakdown,
+    gaps: v6Parts ? v6Parts.gaps : gaps,
+    strengths: v6Parts ? v6Parts.strengths : strengths,
     evidence,
     findings: {
       ...(result as unknown as Record<string, unknown>),

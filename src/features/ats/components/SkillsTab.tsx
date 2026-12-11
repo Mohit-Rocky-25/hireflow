@@ -3,6 +3,8 @@
 // Grounded skills inventory, filters, proficiency dots, verified quotes
 // ============================================================
 
+import { TAG_LABEL } from '../v6/labels';
+import type { ScoredTag } from '../v6/types';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -119,11 +121,19 @@ interface Props {
     sourceRole: string;
     reason: string;
   }>;
+  /** V6 tag for a skill row. When given, the importance column and filter use the job post's own groups. */
+  tagOf?: (skillId: string) => ScoredTag | undefined;
 }
 
 type FilterType = 'all' | 'missing' | 'must' | 'weak';
 
-export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) => {
+export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations, tagOf }) => {
+  const isRequired = (s: SkillResult) => (tagOf ? tagOf(s.skillId) === 'required' : s.required === 'must');
+  const importanceLabel = (s: SkillResult) => {
+    if (!tagOf) return s.required === 'must' ? 'Must-Have' : 'Nice-to-Have';
+    const t = tagOf(s.skillId);
+    return t ? TAG_LABEL[t] : 'Not scored';
+  };
   const [filter, setFilter] = useState<FilterType>('all');
   const [expandedSkillId, setExpandedSkillId] = useState<string | null>(null);
 
@@ -133,7 +143,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) 
 
   const filteredSkills = skills.filter(s => {
     if (filter === 'missing') return s.status === 'missing';
-    if (filter === 'must') return s.required === 'must';
+    if (filter === 'must') return isRequired(s);
     if (filter === 'weak') return s.status === 'weak';
     return true;
   });
@@ -197,7 +207,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) 
         {(
           [
             { id: 'all', label: `All Skills (${skills.length})` },
-            { id: 'must', label: `Must-Have Only (${skills.filter(s => s.required === 'must').length})` },
+            { id: 'must', label: `${tagOf ? 'Required' : 'Must-Have'} Only (${skills.filter(isRequired).length})` },
             { id: 'missing', label: `Missing (${missingCount})` },
             { id: 'weak', label: `Weak Evidence (${weakCount})` },
           ] as const
@@ -260,12 +270,12 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) 
                     <td className="py-4 px-4 align-top">
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-[1px] ${
-                          skill.required === 'must'
+                          isRequired(skill)
                             ? 'bg-black text-volt border border-volt/60'
                             : 'bg-black text-silver border border-charcoal'
                         }`}
                       >
-                        {skill.required === 'must' ? 'Must-Have' : 'Nice-to-Have'}
+                        {importanceLabel(skill)}
                       </span>
                     </td>
 
@@ -514,7 +524,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations }) 
             <h4 className="text-xs font-bold text-silver uppercase tracking-[1.4px]">
               Role-typical, not stated in this JD ({inferredRecommendations.length})
             </h4>
-            <span className="text-[11px] text-silver">Excluded from Target JD must-have coverage</span>
+            <span className="text-[11px] text-silver">{tagOf ? 'Not counted in the Fit score' : 'Excluded from Target JD must-have coverage'}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {inferredRecommendations.map((rec) => (

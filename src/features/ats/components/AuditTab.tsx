@@ -20,6 +20,7 @@ import {
   Hash,
 } from 'lucide-react';
 import { AtsEngineResult } from '../engine/types';
+import { V6QualityChecks } from './v6/V6Report';
 
 interface Props {
   result: AtsEngineResult;
@@ -48,6 +49,9 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
 
   return (
     <div className="space-y-6">
+      {/* V6: Resume quality checks (separate from the Fit score) */}
+      {result.v6 && <V6QualityChecks report={result.v6} variant="classic" />}
+
       {/* 1. "What the ATS Parsed" Counters */}
       <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
         <div>
@@ -201,7 +205,8 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
         </div>
       </div>
 
-      {/* 3. Ranked Screening Bottlenecks with Severity */}
+      {/* 3. Ranked Screening Bottlenecks with Severity (V5 point deductions; saved V5 scans only) */}
+      {!result.v6 && (
       <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
         <h3 className="text-[18px] sm:text-[20px] font-bold text-white uppercase tracking-tight flex items-center gap-2">
           <AlertCircle className="w-5 h-5 text-volt stroke-[1.5px]" /> Ranked Screening Bottlenecks
@@ -244,6 +249,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
           )}
         </div>
       </div>
+      )}
 
       {/* 4. Weak Bullets Breakdown */}
       <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">

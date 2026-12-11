@@ -68,3 +68,18 @@ export function countLevels(rows: RequirementRow[]): Record<ScoredTag, Record<Ev
   for (const r of rows) out[r.tag][r.level]++;
   return out;
 }
+
+/** Per-group share of credit (0-100) and the group's share of the Fit score, for breakdown displays. */
+export function groupScores(
+  rows: Array<Pick<RequirementRow, 'tag'> & { level: EvidenceLevel }>,
+  p: V6Params = V6_PARAMS
+): Array<{ tag: ScoredTag; score: number; weight: number; rows: number }> {
+  const w = tagWeights(p);
+  const present = (['required', 'preferred', 'duties'] as ScoredTag[]).filter((t) => rows.some((r) => r.tag === t) && w[t] > 0);
+  const den = present.reduce((s, t) => s + w[t], 0);
+  return present.map((tag) => {
+    const group = rows.filter((r) => r.tag === tag);
+    const avg = group.reduce((s, r) => s + levelCredit(r.level, p), 0) / group.length;
+    return { tag, score: Math.round(avg * 100), weight: den > 0 ? w[tag] / den : 0, rows: group.length };
+  });
+}

@@ -10,6 +10,22 @@ import type { AtsEngineResult, SkillResult } from '@/features/ats/engine/types';
 import { fixGapLabel } from '@/features/ats/reportLabels';
 import type { DossierModel } from './dossierModel';
 import { safePdfText } from './exportPdf';
+import { v6DocSections } from './v6Content';
+import {
+  ELIGIBILITY_LABEL,
+  ELIGIBILITY_STATUS_LABEL,
+  LEVEL_LABEL,
+  TAG_LABEL,
+  fitMethodLines,
+  gradeLabel,
+  provisionalText,
+  rangeText,
+} from '@/features/ats/v6/labels';
+import type { EvidenceLevel } from '@/features/ats/v6/types';
+
+function levelColor(l: EvidenceLevel): RGB {
+  return l === 'work' || l === 'project' ? GOOD : l === 'listed' ? WARN : BAD;
+}
 
 const A4: [number, number] = [595.28, 841.89];
 const M = 48; // page margin
@@ -176,7 +192,8 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     ital: await doc.embedFont(StandardFonts.HelveticaOblique),
   };
 
-  const score = r?.score ?? model.headline.score;
+  const v6 = model.v6 ?? r?.v6;
+  const score = v6 ? v6.fit.value : r?.score ?? model.headline.score;
   const role = model.target.roleTitle || r?.targetRoleTitle || 'Target role';
   const company = model.target.company || r?.employerName || '';
   const candidate = model.candidate.name || r?.candidateName || 'Candidate';
@@ -194,6 +211,14 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
 
   const boxW = (A4[0] - 2 * M - 30) / 4;
   ensure(c, 60);
+  if (v6) {
+    const req = v6.requirements.filter((x) => x.tag === 'required');
+    const shown = req.filter((x) => x.level === 'work' || x.level === 'project' || x.level === 'listed').length;
+    statBox(c, M, boxW, `Fit score - Grade ${v6.fit.grade}`, `${v6.fit.value}/100`, bandColor(v6.fit.value));
+    statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', rangeText(v6.fit));
+    statBox(c, M + 2 * (boxW + 10), boxW, 'Required items shown', req.length ? `${shown}/${req.length}` : '-');
+    statBox(c, M + 3 * (boxW + 10), boxW, 'Resume quality score', `${v6.quality.value}/100`);
+  } else {
   statBox(c, M, boxW, `Match score${r?.band ? ` - ${r.band}` : ''}`, `${score}/100`, bandColor(score));
   const mustInferred = must.filter((s) => s.status === 'inferred').length;
   statBox(
@@ -205,8 +230,33 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   );
   statBox(c, M + 2 * (boxW + 10), boxW, 'Job keywords not found', String(r?.missingKeywordsCount ?? skills.filter((s) => s.status === 'missing').length));
   statBox(c, M + 3 * (boxW + 10), boxW, 'Bullets with a number', r ? `${Math.round((r.audit.metricsRatio || 0) * 100)}%` : '-');
+  }
   c.y -= 58;
 
+  if (v6) {
+    text(c, `${gradeLabel(v6)}. ${v6.summary}`, { size: 11.5, font: c.bold, gap: 4 });
+    text(c, `Next step: ${v6.guidance}`, { size: 10, color: ACCENT, font: c.bold, gap: 4 });
+    const prov = provisionalText(v6);
+    if (prov) text(c, `${prov}: the score's values have not yet been checked against human screeners.`, { size: 9, color: MUTED, gap: 4 });
+    if (v6.eligibility.length) {
+      sub(c, 'Eligibility the post states');
+      table(c, [
+        { header: 'Condition', width: 85 },
+        { header: 'The post says', width: 170 },
+        { header: 'Your resume says', width: A4[0] - 2 * M - 345 },
+        { header: 'Result', width: 90 },
+      ], v6.eligibility.map((e) => [
+        { t: ELIGIBILITY_LABEL[e.kind], bold: true },
+        { t: e.jdQuote },
+        { t: e.resumeQuote ?? 'Not stated', color: MUTED },
+        { t: ELIGIBILITY_STATUS_LABEL[e.status], color: e.status === 'pass' ? GOOD : e.status === 'check' ? WARN : BAD },
+      ]));
+    }
+    if (v6.fixFirst.length) {
+      sub(c, 'Fix first');
+      v6.fixFirst.forEach((f, i) => text(c, `${i + 1}. ${f.text}`, { size: 9.5, gap: 2 }));
+    }
+  } else {
   const verdict = r?.quickRoast?.oneLineVerdict || r?.headline || model.headline.readinessStatus;
   if (verdict) text(c, verdict, { size: 11.5, font: c.bold, gap: 4 });
   if (r?.applicationGuidance) text(c, `Recommendation: ${r.applicationGuidance}`, { size: 10, color: ACCENT, font: c.bold, gap: 4 });
@@ -218,6 +268,8 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     r.fixFirst.slice(0, 3).forEach((f, i) => text(c, `${i + 1}. [${fixGapLabel(f.type)}] ${f.title}: ${f.reason}`, { size: 9.5, gap: 2 }));
   }
 
+  }
+
   const strengths = r?.quickRoast?.strengths ?? [];
   if (strengths.length) {
     sub(c, 'What already works');
@@ -225,7 +277,22 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   }
 
   // ---------- 1. Requirement match ----------
-  if (skills.length) {
+  if (v6) {
+    section(c, 1, 'Job requirement match', 'Every skill the job post asks for, grouped as the post groups it, with the resume line behind each level. Only listed means named in your skills or summary with no bullet using it.');
+    if (v6.requirements.length === 0) text(c, 'No skills were found in this job post.', { color: MUTED });
+    else
+      table(c, [
+        { header: 'Group', width: 60 },
+        { header: 'Skill', width: 105 },
+        { header: 'Evidence', width: 85 },
+        { header: 'Your resume line', width: A4[0] - 2 * M - 250 },
+      ], v6.requirements.map((row) => [
+        { t: TAG_LABEL[row.tag] },
+        { t: row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : ''), bold: true },
+        { t: LEVEL_LABEL[row.level] + (row.unsure ? ' (unsure)' : ''), color: levelColor(row.level) },
+        { t: row.resumeQuote ? `"${row.resumeQuote.slice(0, 180)}"` : (row.advice[0]?.text ?? '-'), color: MUTED },
+      ]));
+  } else if (skills.length) {
     section(c, 1, 'Job requirement match', 'Every skill the job description asks for, and whether your resume proves it. "Shown in your work" needs a bullet or project that uses the skill; a skills-list mention alone is "Listed only".');
     const order = { missing: 0, weak: 1, inferred: 2, verified: 3 } as const;
     const sorted = [...skills].sort((a, b) =>
@@ -309,7 +376,14 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   }
 
   // ---------- 3. Fix list ----------
-  if (r?.fixFirst?.length) {
+  if (v6) {
+    const qs = v6DocSections(v6).find((x) => x.id === 'quality');
+    section(c, 3, `Resume quality score: ${v6.quality.value}/100`, 'Average of the checks below. It is scored separately and never changes the Fit score.');
+    if (qs) {
+      table(c, [{ header: 'Check', width: 160 }, { header: 'Result', width: 55 }, { header: 'Detail', width: A4[0] - 2 * M - 215 }],
+        qs.tables[0].rows.map((row) => [{ t: row[0], bold: true }, { t: row[1], color: row[1] === 'Pass' || row[1] === '100%' ? GOOD : row[1] === 'Fix' ? BAD : WARN }, { t: row[2] }]));
+    }
+  } else if (r?.fixFirst?.length) {
     section(c, 3, 'Prioritised fixes', 'Ordered by how much each one moves your match. Point estimates are the engine\'s simulation, not a promise.');
     table(c, [
       { header: '#', width: 22 },
@@ -367,11 +441,13 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
 
   // ---------- 6. Learning plan ----------
   if (lp?.items?.length) {
-    section(c, 6, `Learning plan (${lp.items.length} skills)`, `Ordered so prerequisites come first: ${lp.mustHaveCount} must-have and ${lp.niceToHaveCount} preferred. Only add a skill to your resume after you have done the proof work.`);
+    section(c, 6, `Learning plan (${lp.items.length} skills)`, v6
+      ? `Prerequisites first, then Required gaps, then Preferred, then Duties: ${lp.mustHaveCount} Required and ${lp.niceToHaveCount} other. Only add a skill to your resume after you have done the proof work.`
+      : `Ordered so prerequisites come first: ${lp.mustHaveCount} must-have and ${lp.niceToHaveCount} preferred. Only add a skill to your resume after you have done the proof work.`);
     lp.items.forEach((it) => {
       ensure(c, 110);
       text(c, `${it.stageOrder}. ${it.canonical}`, { size: 11, font: c.bold, gap: 0 });
-      text(c, `${it.stage} - ${it.required === 'must' ? 'Must-have' : 'Preferred'} - ${it.status === 'missing' ? 'Not found' : 'Weak evidence'}${it.effort ? ` - Effort: ${it.effort}` : ''}`, { size: 8.5, color: ACCENT, gap: 2 });
+      text(c, `${it.stage} - ${v6 ? it.orderRationale.split(':')[0].replace(/\.$/, '') : it.required === 'must' ? 'Must-have' : 'Preferred'} - ${it.status === 'missing' ? 'Not found' : v6 ? 'Only listed' : 'Weak evidence'}${it.effort ? ` - Effort: ${it.effort}` : ''}`, { size: 8.5, color: ACCENT, gap: 2 });
       text(c, it.whyItMatters, { size: 9, gap: 1 });
       text(c, it.orderRationale, { size: 8.5, color: MUTED, gap: 2 });
       if (it.topics?.length) { text(c, 'Learn, in order:', { size: 9, font: c.bold }); bullets(c, it.topics, { size: 8.8 }); }
@@ -383,8 +459,15 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   }
 
   // ---------- 7. Score details ----------
-  const dims = model.atsDiagnostics.dimensions ?? [];
-  if (dims.length || r?.penalties?.length) {
+  const dims = v6 ? [] : model.atsDiagnostics.dimensions ?? [];
+  if (v6) {
+    section(c, 7, 'How the Fit score works', `Model ${v6.modelVersion}. The same rules apply to every candidate.`);
+    bullets(c, fitMethodLines(), { size: 8.8 });
+    if (v6.limits.length) {
+      sub(c, 'Limits of this report');
+      bullets(c, v6.limits, { size: 8.5, color: MUTED });
+    }
+  } else if (dims.length || r?.penalties?.length) {
     section(c, 7, 'How the score was calculated', 'Five weighted pillars, then deductions. Weights are fixed by the scoring specification and are the same for every candidate.');
     if (dims.length) {
       table(c, [
@@ -415,7 +498,8 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   text(c, aiUsed
     ? `Evidence source: AI reading (${r?.evidencePipeline?.model}) plus HireFlow's rule engine. The AI read your resume against every JD line; each quote it gave was checked word for word against your resume before it counted, skills it found only through your wording earn partial credit, and it can never remove evidence the rules found. The score itself is computed by HireFlow's fixed scoring rules, not written by the AI.`
     : 'Evidence source: HireFlow\'s rule engine only (no AI reading for this scan). The same inputs always give the same result.', { size: 8.8, color: MUTED });
-  text(c, 'The score is computed by HireFlow\'s scoring rules from the resume and job description you provided. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real employer ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
+  if (v6) text(c, 'The Fit score is computed by HireFlow\'s V6 rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
+  else text(c, 'The score is computed by HireFlow\'s scoring rules from the resume and job description you provided. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real employer ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
 
   // Footer on every page.
   const pages = doc.getPages();

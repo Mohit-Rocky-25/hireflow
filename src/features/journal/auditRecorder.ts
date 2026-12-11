@@ -81,8 +81,12 @@ export async function planAuditRecord(
   const gaps = dedupeGaps(input.gaps);
   const breakdown = input.breakdown.map((b) => ({ ...b, score: Math.min(100, Math.max(0, Math.round(b.score))) }));
 
+  // A change is only measured against a scan scored by the same model (V6 Fit score vs saved V5 score do not compare).
+  const scoreModel = (f: unknown) => (f && typeof f === 'object' && (f as { v6?: unknown }).v6 ? 'v6' : 'v5');
+  const currentModel = scoreModel(input.findings);
   const baseline = existing
     .filter((e) => e.kind === input.kind && e.targetKey === targetKey && e.runKey !== runKey && e.createdAt <= now)
+    .filter((e) => scoreModel(e.findingsJson) === currentModel)
     .sort((a, b) => (a.createdAt === b.createdAt ? b.id.localeCompare(a.id) : b.createdAt.localeCompare(a.createdAt)))[0];
 
   const entry: AuditEntry = {

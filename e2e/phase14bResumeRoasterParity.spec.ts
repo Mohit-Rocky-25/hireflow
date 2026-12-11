@@ -146,7 +146,7 @@ async function runThemeScenario(
 test.describe('Phase 14B.1 — Complete Default & Spruce Analytical Parity (5 Scenarios)', () => {
   test.setTimeout(120_000);
 
-  test('PARITY-01: Normal supported technical JD matches score, band, 7 dimensions, penalties, guidance & skills', async ({
+  test('PARITY-01: Normal supported technical JD matches Fit score, grade, summary, guidance & skills', async ({
     browser,
   }) => {
     const jd = `Backend Engineer
@@ -163,11 +163,17 @@ Preferred Qualifications:
     const spr = await runThemeScenario(browser, 'spruce', SAMPLE_RESUME, jd);
 
     expect(spr.score).toBe(def.score);
-    expect(spr.bandLabel).toBe(def.bandLabel);
     expect(spr.guidance).toBe(def.guidance);
-    for (const token of ['40 / 40', '16.5 / 25', '14.4 / 20', '15 / 15']) {
-      expect(def.bodyUpper).toContain(token);
-      expect(spr.bodyUpper).toContain(token);
+    // V6: same Fit score, grade and one-line summary in both designs; no pillar points anywhere.
+    const grade = (b: string) => b.match(/GRADE ([A-D])\b/)?.[1];
+    expect(grade(def.bodyUpper)).toBeTruthy();
+    expect(grade(spr.bodyUpper)).toBe(grade(def.bodyUpper));
+    const summary = (b: string) => b.match(/SHOWS \d+ OF \d+ REQUIRED ITEMS[^\n]*/)?.[0];
+    expect(summary(def.bodyUpper)).toBeTruthy();
+    expect(summary(spr.bodyUpper)).toBe(summary(def.bodyUpper));
+    for (const token of ['40 / 40', '16.5 / 25', ' PTS:']) {
+      expect(def.bodyUpper).not.toContain(token);
+      expect(spr.bodyUpper).not.toContain(token);
     }
     for (const skill of ['GO', 'POSTGRESQL', 'DOCKER', 'REST APIS', 'REDIS']) {
       expect(def.skillsBodyUpper).toContain(skill);
@@ -252,8 +258,13 @@ Required Qualifications:
       expect(def.skillsBodyUpper).toContain(token);
       expect(spr.skillsBodyUpper).toContain(token);
     }
-    expect(def.recommendationsUpper).toContain('STRENGTHEN WEAK BULLET WORDING');
-    expect(spr.recommendationsUpper).toContain('STRENGTHEN WEAK BULLET WORDING');
+    // Fix first is the same list, in the same rule order, in both designs.
+    const fixFirst = (b: string) => {
+      const i = b.indexOf('FIX FIRST');
+      return b.slice(i, i + 1500).split('\n').map((l) => l.trim()).filter((l) => l.length > 30 && /\.$/.test(l)).slice(0, 3);
+    };
+    expect(fixFirst(def.recommendationsUpper).length).toBeGreaterThan(0);
+    expect(fixFirst(spr.recommendationsUpper)).toEqual(fixFirst(def.recommendationsUpper));
     // Simulated point gains were removed: recommendations never promise an invented score change.
     expect(def.recommendationsUpper).not.toContain('PTS (SIM)');
     expect(spr.recommendationsUpper).not.toContain('PTS (SIM)');

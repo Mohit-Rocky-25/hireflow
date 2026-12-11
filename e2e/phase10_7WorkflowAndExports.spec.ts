@@ -106,7 +106,7 @@ async function runClassicScanViaInputs(page: Page, resumeText: string, jdText: s
   await expect(confirmModalHeading).toBeVisible();
   await page.getByRole('button', { name: /Run the check/i }).click();
 
-  await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 }
 
 async function downloadReportFormat(
@@ -162,53 +162,35 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByRole('heading', { name: /Confirm what this job requires/i })).toBeVisible();
     await page.getByRole('button', { name: /Run the check/i }).click();
 
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 
-    // 1. Capture authoritative UI Score, Band, Role Title, and 5 V5 pillars
-    const midpointText = await page.locator('text=/Midpoint:\\s*\\d+\\/100/').first().textContent();
-    const uiScoreMatch = midpointText?.match(/(\d+)\/100/);
-    expect(uiScoreMatch).toBeTruthy();
-    const uiScore = Number(uiScoreMatch![1]);
-    expect(uiScore).toBeGreaterThanOrEqual(60);
+    // 1. Capture the V6 Fit score, grade and role title
+    const uiScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)![0]);
+    expect(uiScore).toBeGreaterThanOrEqual(0);
+    expect(uiScore).toBeLessThanOrEqual(100);
+    const uiGrade = ((await page.getByTestId('v6-grade').first().innerText()) || '').match(/Grade\s+([A-D])/)![1];
+    await expect(page.getByTestId('v6-provisional').first()).toBeVisible();
 
     // Verify Role Title in summary & JobRoleProjectBridge
     await expect(page.getByText(new RegExp(CANDIDATE_A_ROLE, 'i')).first()).toBeVisible();
 
-    // Verify "Why this score" ScoreTrace drawer + mathematical reconciliation
-    await page.getByRole('button', { name: /Why this score/i }).click();
-    await expect(page.getByRole('heading', { name: /Why This Score\?/i })).toBeVisible();
-    await expect(page.getByText(new RegExp(`${uiScore}`)).first()).toBeVisible();
-    await page.getByRole('button', { name: /Close dialog/i }).click();
+    // "How the Fit score works" explains the formula with the live values
+    await page.getByText('How the Fit score works').first().click();
+    await expect(page.getByText(/Credit per level: used at work 1/).first()).toBeVisible();
 
-    // Verify 1. Overview: all 5 V5 pillars rendered with numeric scores & weights
+    // Verify 1. Overview: the V6 breakdown by job-post group (no pillar points)
     await page.getByRole('button', { name: /1\. Overview/i }).click();
-    // V5 canonical scoring (spec 3.0.0 / engine 5.0.0): 5 weighted pillars.
-    const overviewExpectedDimensions = [
-      'Requirement Coverage',
-      'Evidence Quality',
-      'Project & Practical Readiness',
-      'Parser-Friendliness',
-      'Experience & Seniority Fit',
-    ];
-    for (const dimLabel of overviewExpectedDimensions) {
-      await expect(page.getByText(dimLabel).first()).toBeVisible();
-    }
-
-    // Extract 5 pillar contributions & weights directly from Overview DOM
-    const uiDimMap: Record<string, { score: number; max: number }> = {};
-    for (const dimLabel of overviewExpectedDimensions) {
-      const rowText = await page
-        .locator('div', { hasText: dimLabel })
-        .filter({ hasText: /\/\s*\d+\s*pts/ })
-        .last()
-        .textContent();
-      const m = rowText?.match(/([\d.]+)\s*\/\s*(\d+)\s*pts/);
-      expect(m, `Expected numeric score/max for dimension "${dimLabel}", got "${rowText}"`).toBeTruthy();
-      uiDimMap[dimLabel] = { score: Number(m![1]), max: Number(m![2]) };
-    }
+    await expect(page.getByTestId('v6-level-breakdown')).toBeVisible();
+    await expect(page.getByTestId('v6-level-breakdown')).toContainText('Required');
+    await expect(page.getByTestId('v6-level-breakdown')).not.toContainText(/pts/);
 
     // 2. Verify 2. Skills tab: Competency Matches & Verbatim Evidence/Citations
     await page.getByRole('button', { name: /2\. Skills/i }).click();
+    const reqRows = page.getByTestId('v6-requirement-row');
+    expect(await reqRows.count()).toBeGreaterThan(0);
+    await page.getByTestId('v6-filter-required').click();
+    expect(await page.locator('[data-testid="v6-requirement-row"][data-tag="preferred"]').count()).toBe(0);
+    await page.getByTestId('v6-filter-all').click();
     await expect(page.getByText('Apache Airflow').first()).toBeVisible();
     await expect(page.getByText('Snowflake').first()).toBeVisible();
     await expect(page.getByText(/18 million records per day/i).first()).toBeVisible();
@@ -246,7 +228,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText(/Key Verified Strengths/i)).toBeVisible();
     await expect(page.getByText(/Top Priority Gaps/i)).toBeVisible();
     await expect(page.getByText(/Top Prioritized Action Items/i)).toBeVisible();
-    await expect(page.getByText(/Missing Terraform/i).first()).toBeVisible();
+    await expect(page.getByTestId('quick-fit-score')).toContainText(`${uiScore}`);
 
     // Switch back to Deep Roaster
     await page.getByRole('button', { name: /^Deep Roaster$/i }).click();
@@ -273,20 +255,13 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     expect(parsedPdf.fullText).not.toContain('Mohit');
     expect(parsedPdf.fullText).toContain(CANDIDATE_A_EMPLOYER);
     expect(parsedPdf.fullText).toContain(CANDIDATE_A_ROLE);
-    expect(parsedPdf.fullText).toContain(`${uiScore}`);
-    // Market-standard ATS Roaster PDF (50d02b9c): plain-language sections built from the V5 engine result.
-    expect(parsedPdf.fullText).toContain('Engine 5.0.0');
-    expect(parsedPdf.fullText).toContain('How the score was calculated');
+    // Market-standard ATS Roaster PDF built from the V6 report: same Fit score and grade as the screen.
+    expect(parsedPdf.fullText).toContain(`Fit score - Grade ${uiGrade}`);
+    expect(parsedPdf.fullText).toContain(`${uiScore}/100`);
+    expect(parsedPdf.fullText).toContain('How the Fit score works');
     expect(parsedPdf.fullText).toContain('Experience fit');
-    expect(parsedPdf.fullText).toContain('Shown in your work');
-    expect(parsedPdf.fullText).toContain('18 million records');
-
-    // Each pillar row: "<Pillar> <pillar score>/100 <weight>% <points added>" must match the Overview tab exactly.
-    const escapeRe = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    for (const [dimLabel, vals] of Object.entries(uiDimMap)) {
-      const rowRe = new RegExp(`${escapeRe(dimLabel)}\\s+\\d+/100\\s+${vals.max}%\\s+${vals.score.toFixed(1)}`);
-      expect(parsedPdf.fullText, `PDF pillar row for ${dimLabel}`).toMatch(rowRe);
-    }
+    expect(parsedPdf.fullText).toContain('Used at work');
+    expect(parsedPdf.fullText).not.toContain('How the score was calculated');
 
     // --- A8: Deep DOCX ZIP + XML Inspection ---
     const parsedDocx = await inspectDownloadedDocx(docxDownload.buffer);
@@ -298,48 +273,29 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     expect(parsedDocx.fullText).not.toContain('Mohit');
     expect(parsedDocx.fullText).toContain(CANDIDATE_A_EMPLOYER);
     expect(parsedDocx.fullText).toContain(CANDIDATE_A_ROLE);
-    expect(parsedDocx.fullText).toContain(`${uiScore} / 100`);
-    expect(parsedDocx.fullText).toContain('Mathematical Score Reconciliation:');
+    expect(parsedDocx.fullText).toContain(`Fit score: ${uiScore} / 100`);
+    expect(parsedDocx.fullText).toContain(`Grade ${uiGrade}`);
+    expect(parsedDocx.fullText).not.toContain('Mathematical Score Reconciliation');
     expect(parsedDocx.fullText).toContain('18 million records per day');
     // Ampersand in "Kafka | RabbitMQ ... & deterministic" must be XML-escaped in raw XML (&amp;)
     expect(parsedDocx.documentXml).toContain('&amp;');
-    for (const [dimLabel, vals] of Object.entries(uiDimMap)) {
-      expect(parsedDocx.fullText).toContain(`${dimLabel}: ${vals.score} / ${vals.max} pts (${vals.max}%)`);
-    }
 
     // --- A9: Deep Markdown Inspection + Cross-Channel Parity ---
     const mdText = mdDownload.buffer.toString('utf-8');
     expect(mdText).toContain(`- **Target Role**: ${CANDIDATE_A_ROLE} at ${CANDIDATE_A_EMPLOYER}`);
     expect(mdText).toContain(`- **Candidate**: ${CANDIDATE_A_NAME}`);
     expect(mdText).not.toContain('Mohit');
-    expect(mdText).toContain(`## Overall Benchmark Score: ${uiScore} / 100`);
-    expect(mdText).toContain('### Layer 1: 5-Pillar Weighted Subscores');
+    expect(mdText).toContain(`## Fit score: ${uiScore} / 100`);
+    expect(mdText).toContain(`Grade ${uiGrade}`);
+    expect(mdText).toContain('### Overview: Fit score and grade');
     expect(mdText).toContain('### Seniority & Eligibility Assessment');
-    expect(mdText).toContain('### Layer 2: High-Impact Fix These First');
-    expect(mdText).toContain('### Layer 3: Complete Skills Inventory');
-    expect(mdText).toContain('### Layer 4: Formatting, Structural & Bullet Audit');
+    expect(mdText).toContain('### Fix first');
+    expect(mdText).toContain('### Skills: requirements from the job post');
+    expect(mdText).toContain('### Resume audit: Resume quality score');
     expect(mdText).toContain('### Layer 5: Evidence Provenance & Citation Validation Ledger');
     expect(mdText).toContain('### Layer 5B: Quantified Impact & Outcome Metrics Ledger');
-
-    for (const [dimLabel, vals] of Object.entries(uiDimMap)) {
-      expect(mdText).toContain(`- **${dimLabel}**: ${vals.score} / ${vals.max} pts (${vals.max}%)`);
-    }
-
-    // Verify ScoreTrace arithmetic in Markdown reconciliation line
-    const reconMatch = mdText.match(
-      /Raw Subtotal ([\d.]+) pts \+ Bonuses ([\d.]+) pts - Deductions ([\d.]+) pts = ([\d.]+) pts -> Final Score: (\d+) \/ 100/
-    );
-    expect(reconMatch).toBeTruthy();
-    const rawSub = Number(reconMatch![1]);
-    const bonuses = Number(reconMatch![2]);
-    const deductions = Number(reconMatch![3]);
-    const preClamp = Number(reconMatch![4]);
-    const finalMdScore = Number(reconMatch![5]);
-    const dimSum = Math.round(Object.values(uiDimMap).reduce((acc, v) => acc + v.score, 0) * 10) / 10;
-    expect(rawSub).toBe(dimSum);
-    expect(Math.round((rawSub + bonuses - deductions) * 10) / 10).toBe(preClamp);
-    expect(finalMdScore).toBe(uiScore);
-    expect(Math.max(0, Math.min(100, Math.round(preClamp)))).toBe(finalMdScore);
+    expect(mdText).not.toContain('5-Pillar Weighted Subscores');
+    expect(mdText).not.toContain('Mathematical Score Reconciliation');
 
     // Verify Markdown tables are intact (unescaped pipe counts match header, pipe inside "Kafka \| RabbitMQ" escaped)
     const mdTables = extractMarkdownTables(mdText);
@@ -357,11 +313,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
       JSON.stringify({
         test: 'A1_A7_A9',
         uiScore,
-        rawSub,
-        bonuses,
-        deductions,
-        preClamp,
-        finalMdScore,
+        uiGrade,
         pdfPages: parsedPdf.pageCount,
         docxTables: parsedDocx.tableCount,
         mdTables: mdTables.length,
@@ -422,13 +374,13 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await jdBox.fill(CANDIDATE_B_JD);
     await page.getByRole('button', { name: /Check my resume/i }).click();
     await page.getByRole('button', { name: /Run the check/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_B_NAME);
 
     // Return to inputs
     await page.getByRole('button', { name: /Try Another Job/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
+    await expect(page.getByTestId('v6-fit-score')).toHaveCount(0);
 
     // 2. Valid .pdf upload via real <input type="file">
     const pdfPath = await writeTempFile(
@@ -444,7 +396,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_C_JD);
     await page.getByRole('button', { name: /Check my resume/i }).click();
     await page.getByRole('button', { name: /Run the check/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_C_NAME);
 
@@ -458,14 +410,14 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText(/Corrupt File Signature|invalid Microsoft Word archive/i)).toBeVisible();
     // Prior candidate's score/identity MUST NOT be shown when subsequent upload fails
-    await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
+    await expect(page.getByTestId('v6-fit-score')).toHaveCount(0);
     await expect(page.getByText(CANDIDATE_C_NAME)).toHaveCount(0);
 
     const oversizedPath = await writeTempFile(testInfo, 'oversized.txt', buildOversizedTxtBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(oversizedPath);
     await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText(/5 MB/i)).toBeVisible();
-    await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
+    await expect(page.getByTestId('v6-fit-score')).toHaveCount(0);
 
     // 4. Resume missing contact info: verify clean scan + Missing channels + zero fabricated contact/Mohit
     const noContactPath = await writeTempFile(testInfo, 'no-contact.txt', RESUME_MISSING_CONTACT);
@@ -474,7 +426,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_A_JD);
     await page.getByRole('button', { name: /Check my resume/i }).click();
     await page.getByRole('button', { name: /Run the check/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     const noContactPanel = await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent();
@@ -490,7 +442,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste the job description here/i).fill(JD_NO_EMPLOYER_NO_EXPERIENCE);
     await page.getByRole('button', { name: /Check my resume/i }).click();
     await page.getByRole('button', { name: /Run the check/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
     await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText('Neha Verma');
 
@@ -518,34 +470,25 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText(/PostgreSQL/i).first()).toBeVisible();
     await expect(page.getByText(/AWS/i).first()).toBeVisible();
     await expect(page.getByText(/Kubernetes/i).first()).toBeVisible();
-    // Verify Nice-to-Have vs Must-Have labels both appear
-    await expect(page.getByText('Must-Have').first()).toBeVisible();
-    await expect(page.getByText('Nice-to-Have').first()).toBeVisible();
+    // The post's own groups label each skill: Required and Preferred both appear
+    await expect(page.locator('[data-testid="v6-requirement-row"][data-tag="required"]').first()).toBeVisible();
+    await expect(page.locator('[data-testid="v6-requirement-row"][data-tag="preferred"]').first()).toBeVisible();
 
     // 2. Missing Employer & Missing Experience JD -> dynamic weight redistribution & Unspecified Employer in export
     await page.getByRole('button', { name: /Try Another Job/i }).click();
     await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, JD_NO_EMPLOYER_NO_EXPERIENCE);
 
+    // No stated experience requirement: no experience eligibility row, and no pillar weights anywhere.
     await page.getByRole('button', { name: /1\. Overview/i }).click();
-    await expect(page.getByText(/N\/A — Weight redistributed/i).first()).toBeVisible();
-    // No stated experience requirement -> V5 fresher profile weights (spec 3.0.0): 40 / 25 / 20 / 15 / 0.
-    const fresherWeights: Array<[string, number]> = [
-      ['Requirement Coverage', 40],
-      ['Evidence Quality', 25],
-      ['Project & Practical Readiness', 20],
-      ['Parser-Friendliness', 15],
-      ['Experience & Seniority Fit', 0],
-    ];
-    for (const [pillar, weight] of fresherWeights) {
-      const row = page.locator('div').filter({ hasText: pillar }).filter({ hasText: `(Weight: ${weight} pts)` }).last();
-      await expect(row, `${pillar} should carry ${weight} pts`).toBeVisible();
-    }
+    await expect(page.getByTestId('v6-level-breakdown')).toBeVisible();
+    await expect(page.getByText(/Weight redistributed/i)).toHaveCount(0);
 
     const mdNoEmp = await downloadReportFormat(page, /Markdown Report/i, '.md');
     const mdNoEmpText = mdNoEmp.buffer.toString('utf-8');
     expect(mdNoEmpText).toContain('Unspecified Employer');
     expect(mdNoEmpText).not.toContain('NovaPay');
-    expect(mdNoEmpText).toContain('N/A (Redistributed) (0%)');
+    expect(mdNoEmpText).toContain('## Fit score:');
+    expect(mdNoEmpText).not.toContain('N/A (Redistributed)');
 
     expect(telemetry.consoleErrors).toHaveLength(0);
     expect(telemetry.pageErrors).toHaveLength(0);
@@ -672,14 +615,14 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const corruptPath = await writeTempFile(testInfo, 'corrupt-isolation.docx', buildCorruptDocxBuffer());
     await page.locator('input[type="file"]').first().setInputFiles(corruptPath);
     await expect(page.getByText(/Couldn't read the file fully/i)).toBeVisible();
-    await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
+    await expect(page.getByTestId('v6-fit-score')).toHaveCount(0);
 
     // Navigate away to /tools and back to /tools/resume-checker
     await page.goto('/tools');
     await expect(page.locator('h1').first()).toBeVisible({ timeout: 15_000 });
     await page.goto('/tools/resume-checker');
     await expect(page.getByPlaceholder(/Paste your full resume here/i)).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText(/Resume Match Estimate/i)).toHaveCount(0);
+    await expect(page.getByTestId('v6-fit-score')).toHaveCount(0);
 
     expect(telemetry.consoleErrors).toHaveLength(0);
     expect(telemetry.pageErrors).toHaveLength(0);
@@ -688,35 +631,19 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
   // =========================================================================
   // A6: Classic vs Spruce Design Parity Check
   // =========================================================================
-  test('A6: Classic vs Spruce ResumeChecker authoritative score, dimensions & parity', async ({ page }) => {
+  test('A6: Classic vs Spruce ResumeChecker V6 Fit score, grade, rows & parity', async ({ page }) => {
     const telemetry = attachTelemetry(page);
 
     // 1. Run authoritative scan on Primary/Classic UI
     await initClassicPage(page);
     await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, CANDIDATE_A_JD);
 
-    const classicMidpoint = await page.locator('text=/Midpoint:\\s*\\d+\\/100/').first().textContent();
-    const classicScore = Number(classicMidpoint!.match(/(\d+)\/100/)![1]);
-
-    await page.getByRole('button', { name: /1\. Overview/i }).click();
-    const classicDims: Record<string, string> = {};
-    // V5 canonical pillars (spec 3.0.0 / engine 5.0.0); both designs render the engine trace labels.
-    const dimLabels = [
-      'Requirement Coverage',
-      'Evidence Quality',
-      'Project & Practical Readiness',
-      'Parser-Friendliness',
-      'Experience & Seniority Fit',
-    ];
-    for (const lbl of dimLabels) {
-      const txt = await page
-        .locator('div', { hasText: lbl })
-        .filter({ hasText: /\/\s*\d+\s*pts/ })
-        .last()
-        .textContent();
-      const m = txt!.match(/([\d.]+\s*\/\s*\d+)\s*pts/);
-      classicDims[lbl] = m![1].replace(/\s+/g, ' ');
-    }
+    const classicScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)![0]);
+    const classicGrade = (await page.getByTestId('v6-grade').first().innerText()).trim();
+    const classicSummary = (await page.getByTestId('v6-summary').first().innerText()).trim();
+    const classicQuality = (await page.getByTestId('v6-quality-score').first().innerText()).trim();
+    await page.getByRole('button', { name: /2\. Skills/i }).click();
+    const classicRows = await page.getByTestId('v6-requirement-row').allInnerTexts();
 
     // 2. Switch to Spruce design via localStorage ('hireflow:v4:design = spruce')
     await page.evaluate(() => {
@@ -732,29 +659,18 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste target job description and requirements here/i).fill(CANDIDATE_A_JD);
     await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
 
-    await expect(page.getByText('Overall ATS Score', { exact: true })).toBeVisible({ timeout: 15_000 });
-    const spruceScoreText =
-      (await page.getByText('Overall ATS Score', { exact: true }).locator('..').textContent()) || '';
-    const spruceUiScore = Number(spruceScoreText.match(/(\d+)%/)?.[1] ?? NaN);
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
+    const spruceUiScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)![0]);
     expect(spruceUiScore).toBe(classicScore);
-
-    // Collect all 5 Spruce SpecGrid pillar scores before checking strict parity
-    const spruceLabels = dimLabels.map((lbl) => ({ spruce: lbl, classic: lbl }));
-    const spruceDims: Record<string, string> = {};
-    for (const pair of spruceLabels) {
-      const cellText = await page
-        .locator('div', { hasText: pair.spruce })
-        .filter({ hasText: /\d+(?:\.\d+)?\s*\/\s*\d+/ })
-        .last()
-        .innerText();
-      const m = cellText?.match(/([\d.]+\s*\/\s*\d+)/);
-      spruceDims[pair.spruce] = m ? m[1].replace(/\s+/g, ' ') : `MISSING(${cellText?.trim() ?? 'null'})`;
-    }
+    expect((await page.getByTestId('v6-grade').first().innerText()).trim()).toBe(classicGrade);
+    expect((await page.getByTestId('v6-summary').first().innerText()).trim()).toBe(classicSummary);
+    expect((await page.getByTestId('v6-quality-score').first().innerText()).trim()).toBe(classicQuality);
 
     // Verify Spruce Skills & Gaps tab & Actionability Plan tab
     const skillsTabBtn = page.getByRole('tab', { name: /Skills & Gaps/i });
     await skillsTabBtn.click();
-    await expect(page.getByText('Requirement Skills Match')).toBeVisible();
+    expect(await page.getByTestId('v6-requirement-row').allInnerTexts()).toEqual(classicRows);
+    await expect(page.getByText('Evidence detail for each skill')).toBeVisible();
     await expect(page.getByText('Apache Airflow').first()).toBeVisible();
 
     await page.getByRole('tab', { name: /Actionability Plan/i }).click();
@@ -779,8 +695,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
         test: 'A6_CLASSIC_VS_SPRUCE',
         classicScore,
         spruceUiScore,
-        classicDims,
-        spruceDims,
+        classicGrade,
         spruceHasExportButton,
         spruceHasCandidateName,
         spruceHasDoubleMinus,
@@ -790,13 +705,6 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
       })
     );
 
-    // Strictly assert all 5 pillars match Classic authoritative values
-    for (const pair of spruceLabels) {
-      expect(
-        spruceDims[pair.spruce],
-        `Spruce "${pair.spruce}" must equal Classic "${pair.classic}"`
-      ).toBe(classicDims[pair.classic]);
-    }
 
     expect(telemetry.consoleErrors).toHaveLength(0);
     expect(telemetry.pageErrors).toHaveLength(0);
@@ -832,7 +740,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste the job description here/i).fill(CANDIDATE_A_JD);
     await page.getByRole('button', { name: /Check my resume/i }).click();
     await page.getByRole('button', { name: /Run the check/i }).click();
-    await expect(page.getByText(/Resume Match Estimate/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 
     // Return to inputs via "Modify Inputs", then upload a corrupt .docx WITHOUT clicking "Remove File"
     await page.getByRole('button', { name: /Change inputs/i }).click();
@@ -863,7 +771,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByPlaceholder(/Paste your raw text or Markdown resume content here/i).fill(CANDIDATE_A_RESUME);
     await page.getByPlaceholder(/Paste target job description and requirements here/i).fill(CANDIDATE_A_JD);
     await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
-    await expect(page.getByText(/Overall ATS Score/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 
     const spruceHasExportButton =
       (await page.getByRole('button', { name: /Download|Export|PDF|DOCX|Markdown/i }).count()) > 0;
@@ -872,16 +780,13 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     const spruceMdText = spruceMd.buffer.toString('utf-8');
     expect(spruceMdText).toContain(CANDIDATE_A_NAME);
     expect(spruceMdText).toContain(CANDIDATE_A_EMPLOYER);
-    // The exported score must equal the score Spruce shows on screen (V5 engine; not a hard-coded legacy value).
-    const spruceScoreLine =
-      (await page.getByText('Overall ATS Score', { exact: true }).locator('..').textContent()) || '';
-    const spruceOnScreenScore = Number(spruceScoreLine.match(/(\d+)%/)?.[1] ?? NaN);
+    // The exported Fit score must equal the one Spruce shows on screen.
+    const spruceOnScreenScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)?.[0] ?? NaN);
     expect(Number.isFinite(spruceOnScreenScore)).toBe(true);
-    expect(spruceMdText).toContain(`## Overall Benchmark Score: ${spruceOnScreenScore} / 100`);
-    expect(spruceMdText).toContain(`Final Score: ${spruceOnScreenScore} / 100`);
+    expect(spruceMdText).toContain(`## Fit score: ${spruceOnScreenScore} / 100`);
 
     await page.getByRole('button', { name: /^Clear$/i }).first().click();
-    const spruceScoreStillVisibleAfterClear = await page.getByText(/Overall ATS Score/i).isVisible();
+    const spruceScoreStillVisibleAfterClear = await page.getByTestId('v6-fit-score').isVisible();
 
     console.log(
       JSON.stringify({
