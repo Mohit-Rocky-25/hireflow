@@ -7,11 +7,53 @@
   "sector": "E-Commerce & Social Commerce",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.meesho.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 19,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 16,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "lever-1969c4c1-fbcc-455a-850b-092d1d83eb2b",
+      "title": "AM/M - Risk Analytics - User Lending",
+      "level": "Mid-Level",
+      "desc": "AM/M - Risk Analytics - User Lending at Meesho, Financial Services (Bangalore, Karnataka). The posting centres on Feature Engineering, MLOps, SQL and Big Data Technologies, plus 1 more skill. It asks for 8+ years of experience and a master's degree.",
+      "location": "Bangalore, Karnataka",
+      "workplaceType": "on-site",
+      "team": "Financial Services",
+      "department": "Financial Services",
+      "source": "Official Meesho Lever job board",
+      "sourceUrl": "https://jobs.lever.co/meesho/1969c4c1-fbcc-455a-850b-092d1d83eb2b",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "c5bd6a7bcf497514c789bb9a651f4b6df0ecd98e48f67f86b620bf4a30542c88",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "MLOps",
+        "SQL",
+        "Big Data Technologies",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "MLOps",
+        "SQL",
+        "Big Data Technologies",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Master’s degree",
+        "employment": "Full Time Employee"
+      }
+    },
     {
       "id": "lever-e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
       "title": "Automation Lead Engineer",
@@ -23,7 +65,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -48,35 +90,6 @@
       }
     },
     {
-      "id": "lever-ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
-      "title": "Cluster Head - Security & Investigation",
-      "level": "Mid-Level",
-      "desc": "Cluster Head - Security & Investigation at Meesho, Fulfilment (Hyderabad, Telangana). It asks for 8–12 years of experience.",
-      "location": "Hyderabad, Telangana",
-      "workplaceType": "on-site",
-      "team": "Fulfilment",
-      "department": "Fulfilment & Experience",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c23a474c2e7c1117e6abefd311831e20b4bda75dda339bb38c5e1219c95294a5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
-        "employment": "Full Time Employee"
-      }
-    },
-    {
       "id": "lever-489fe662-5d28-4305-953e-91ee21e8538c",
       "title": "Data Scientist III",
       "level": "Senior",
@@ -87,7 +100,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -140,7 +153,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -196,7 +209,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/64821526-2485-4a76-9198-610ee3938bb1",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -252,7 +265,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -320,7 +333,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -382,75 +395,6 @@
       }
     },
     {
-      "id": "lever-e403c75f-4646-41fc-9161-90d2899910ef",
-      "title": "Lead Copy",
-      "level": "Lead",
-      "desc": "Lead Copy at Meesho, Creative (Bangalore, Karnataka). The posting centres on Generative AI, Feature Engineering, Ansible and Statistical Analysis & A/B Testing. It asks for a bachelor's degree.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Creative",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/e403c75f-4646-41fc-9161-90d2899910ef",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "3b835ab307c790d80e3c006c90adf580b3aa68cca703b83e24d99035382f3ede",
-      "competencies": [
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Feature Engineering",
-        "Ansible",
-        "Statistical Analysis & A/B Testing"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Feature Engineering",
-        "Ansible",
-        "Statistical Analysis & A/B Testing"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "lever-00ce22b9-5185-4b21-a3c0-172a3fd74a30",
-      "title": "Manager - Branding",
-      "level": "Engineering Manager",
-      "desc": "Manager - Branding at Meesho, Creative (Bangalore, Karnataka). The posting centres on Cross-Functional Collaboration.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Creative",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/00ce22b9-5185-4b21-a3c0-172a3fd74a30",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "3c9e6d1ce516aa65205737251c88c67f4b27a6ad348174893f0e58c38853a215",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "employment": "Full Time Employee"
-      }
-    },
-    {
       "id": "lever-3d5bf582-493f-4298-b7de-e42a7d58a358",
       "title": "Principal Data Scientist",
       "level": "Principal",
@@ -461,7 +405,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -505,7 +449,7 @@
       "department": "Product & Design",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/b7a70580-e63c-4ea2-a6eb-d3a7053a86a6",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -540,7 +484,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -601,7 +545,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/9b5a5436-cdc3-4bcd-8e5e-b7294af185d5",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -661,7 +605,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -722,34 +666,6 @@
       }
     },
     {
-      "id": "lever-f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
-      "title": "Senior Copywriter",
-      "level": "Senior",
-      "desc": "Senior Copywriter at Meesho, Creative (Bangalore, Karnataka). It asks for 3–5 years of experience.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Creative",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "8c3fbafdb536568b12919c7a5fe6226a6a8df7c43c06aef262c86e09b98e2343",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5
-      }
-    },
-    {
       "id": "lever-3a980a2a-6ae4-4738-b06d-9c6483526992",
       "title": "Senior Manager - Commerce Platform",
       "level": "Engineering Manager",
@@ -760,7 +676,7 @@
       "department": "Commerce Platform",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/3a980a2a-6ae4-4738-b06d-9c6483526992",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -791,7 +707,7 @@
       "department": "Product & Design",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/97ce9e5a-a8bb-446d-a8db-9078603b106f",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -818,7 +734,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -891,7 +807,7 @@
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",

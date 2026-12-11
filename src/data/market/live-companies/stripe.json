@@ -7,187 +7,11 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 21,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-8401662",
-      "title": "Accounting Analyst",
-      "level": "Mid-Level",
-      "desc": "Accounting Analyst at Stripe India, 4203 BFin - Accounting (SDC) (Bengaluru). It asks for 3–6 years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "4203 BFin - Accounting (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8401662",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f2e8197bbbd592a4f400c5dbaf11d1aa3c52337d264469a53f3f722801b817d5",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "SQL",
-        "Python"
-      ],
-      "toolsAndTech": [
-        "SQL",
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 6
-      }
-    },
-    {
-      "id": "gh-8411217",
-      "title": "Accounts Payable Analyst",
-      "level": "Mid-Level",
-      "desc": "Accounts Payable Analyst at Stripe India, 4202 BFin - FinOps (SDC) (Bengaluru). The posting centres on Cloud Cost Optimization. It asks for 6–8 years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "4202 BFin - FinOps (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8411217",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "0e4e7364376e43472eb293c8f1f79d7f75cb2cc13fd4d6c3a9cf890a31aa06b8",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Cost Optimization"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cloud Cost Optimization"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 8
-      }
-    },
-    {
-      "id": "gh-8247127",
-      "title": "AR Analyst",
-      "level": "Mid-Level",
-      "desc": "AR Analyst at Stripe India, 4202 BFin - FinOps (SDC) (Bangalore). The posting centres on Cloud Cost Optimization. It asks for 3+ years of experience.",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "4202 BFin - FinOps (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8247127",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6e61db8c5b963b24e86db66f171977d15f80c062968dd1b1687da0dc32e03585",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Cost Optimization"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cloud Cost Optimization"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
-      "id": "gh-8273713",
-      "title": "Corporate Accounting Analyst (Bangalore)",
-      "level": "Mid-Level",
-      "desc": "Corporate Accounting Analyst (Bangalore) at Stripe India, 4203 BFin - Accounting (SDC) (Bengaluru). The posting centres on Cloud Cost Optimization and Generative AI. It asks for 4–6 years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "4203 BFin - Accounting (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8273713",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "2971f31b015d4d46b5ac3a5ce15a6bcb7501996f3bf038bceb2c0ec8baad3a9b",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Cost Optimization",
-        "Generative AI"
-      ],
-      "preferredSkills": [
-        "SQL"
-      ],
-      "toolsAndTech": [
-        "Cloud Cost Optimization",
-        "Generative AI",
-        "SQL"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 6
-      }
-    },
-    {
-      "id": "gh-8352145",
-      "title": "Data Insights Specialist",
-      "level": "Mid-Level",
-      "desc": "Data Insights Specialist at Stripe India, 1340 Customer Success Management (Bangalore). The posting centres on ETL Pipelines, Grafana and SQL. It asks for 3–8 years of experience and a bachelor's degree.",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "1340 Customer Success Management",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8352145",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "5d5f098574eaeb5aaf78c0fc8b7ba9da943f7b4242c286f0588d8e7f4f473029",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Grafana",
-        "SQL"
-      ],
-      "preferredSkills": [
-        "Python",
-        "Git"
-      ],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Grafana",
-        "SQL",
-        "Python",
-        "Git"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 8,
-        "degree": "Bachelor’s degree"
-      }
-    },
     {
       "id": "gh-7923653",
       "title": "Data Science Manager, Risk",
@@ -198,7 +22,7 @@
       "department": "7112 Data Science",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7923653",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -237,36 +61,6 @@
       }
     },
     {
-      "id": "gh-8234252",
-      "title": "Engineering Manager, Accounting Products",
-      "level": "Engineering Manager",
-      "desc": "Engineering Manager, Accounting Products at Stripe India, 8417 Accounting Products (Bengaluru, India). It asks for 5+ years of experience.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "8417 Accounting Products",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8234252",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a3f80aff258813b469079acee65f67d8aeb1ed2fd22e497c54dc44c7d61bb601",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "Distributed Systems"
-      ],
-      "toolsAndTech": [
-        "Distributed Systems"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
       "id": "gh-8386610",
       "title": "Engineering Manager, Core Infrastructure",
       "level": "Engineering Manager",
@@ -276,7 +70,7 @@
       "department": "8129 Global Networking",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8386610",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -329,7 +123,7 @@
       "department": "7420 Finance Systems",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8352150",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -352,102 +146,6 @@
       }
     },
     {
-      "id": "gh-8364868",
-      "title": "Finance and Strategy Data Analyst",
-      "level": "Mid-Level",
-      "desc": "Finance and Strategy Data Analyst at Stripe India, 6451 COE F&S (SDC) (Bengaluru). The posting centres on Grafana.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "6451 COE F&S (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8364868",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f5c3bf92a4997dba8a990704e4389eb16101b5689e7a2f9f5da9b369b33cad42",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Grafana"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8247120",
-      "title": "Monetization Operations Analyst",
-      "level": "Mid-Level",
-      "desc": "Monetization Operations Analyst at Stripe India, 4202 BFin - FinOps (SDC) (Bengaluru). The posting centres on Cloud Cost Optimization. It asks for 5+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "4202 BFin - FinOps (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8247120",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "86932bca08794c5c3ebdd2abf8b97811e38b3967575b04cc817fd36c7d60816e",
-      "competencies": [
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Cost Optimization"
-      ],
-      "preferredSkills": [
-        "SQL"
-      ],
-      "toolsAndTech": [
-        "Cloud Cost Optimization",
-        "SQL"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8324207",
-      "title": "Processing Cost Analyst",
-      "level": "Mid-Level",
-      "desc": "Processing Cost Analyst at Stripe India, 4203 BFin - Accounting (SDC) (IN-Bengaluru). It asks for 2–3 years of experience.",
-      "location": "IN-Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "4203 BFin - Accounting (SDC)",
-      "source": "Official Stripe India Greenhouse job board",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8324207",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "96f1b90834e3a07c40315f0a146382b3d44d6c69051811e63d79d5c9b53fa1d7",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "SQL",
-        "Python"
-      ],
-      "toolsAndTech": [
-        "SQL",
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3
-      }
-    },
-    {
       "id": "gh-7618977",
       "title": "Software Engineer, Core Technology",
       "level": "Mid-Level",
@@ -457,7 +155,7 @@
       "department": "8127 Core Infrastructure",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7618977",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -500,7 +198,7 @@
       "department": "7420 Finance Systems",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7543868",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -561,7 +259,7 @@
       "department": "5112 General University",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8130876",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -600,7 +298,7 @@
       "department": "8516 Payments Global",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8185012",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -656,7 +354,7 @@
       "department": "8122 Data Foundations",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8209970",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -690,7 +388,7 @@
       "department": "1153 Solutions Architecture (APAC)",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8042913",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -716,7 +414,7 @@
       "department": "8129 Global Networking",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8070949",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -778,7 +476,7 @@
       "department": "8121 Commerce Systems",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8222459",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -810,7 +508,7 @@
       "department": "4145 Support Products - Eng",
       "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8162185",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -841,6 +539,42 @@
         "Java"
       ],
       "facts": {}
+    },
+    {
+      "id": "gh-7813411",
+      "title": "Strategy and Analytics Business Partner",
+      "level": "Mid-Level",
+      "desc": "Strategy and Analytics Business Partner at Stripe India, 7420 Finance Systems (Bengaluru). The posting centres on Grafana, SQL and Computer Science Fundamentals. It asks for 4+ years of experience and a bachelor's degree.",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "7420 Finance Systems",
+      "source": "Official Stripe India Greenhouse job board",
+      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7813411",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "9f7a6a4d0e6451ed94b8d88213d39b0d817252c03d8510c6c75d4b24b7f1c2d4",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
     }
   ]
 }

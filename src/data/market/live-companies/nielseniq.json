@@ -7,41 +7,11 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 43,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 32,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-744000166520907",
-      "title": "Indirect Tax Senior Analyst",
-      "level": "Senior",
-      "desc": "Indirect Tax Senior Analyst at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Site Reliability Engineering. It asks for 5+ years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166520907",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b0ea4e3f74384106a65640ba9fe97c9964e53581debcaa8bd8109c6246071bc2",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-744000166460470",
       "title": "Senior Software Engineer - QA (Playwright, Python, BDD Framework, Pluto framework, CI/CD, API testing)",
@@ -51,7 +21,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166460470",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -114,7 +84,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166376773",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -145,7 +115,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166376719",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -204,7 +174,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166375070",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -258,6 +228,37 @@
       }
     },
     {
+      "id": "sr-744000166302571",
+      "title": "Digital Content & Learning Technology Specialist",
+      "level": "Mid-Level",
+      "desc": "Digital Content & Learning Technology Specialist at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Grafana. It asks for 1–3 years of experience.",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166302571",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "69c2890b8d4b869bc39346f9ccce509f5586ced51aa089599ecd44c91024b5c6",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
       "id": "sr-744000166301004",
       "title": "Learning Platform & Customer Education Administrator",
       "level": "Mid-Level",
@@ -266,7 +267,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166301004",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -290,6 +291,43 @@
       }
     },
     {
+      "id": "sr-744000166297570",
+      "title": "Learning Analytics & Adoption Consultant",
+      "level": "Mid-Level",
+      "desc": "Learning Analytics & Adoption Consultant at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Grafana and Root Cause Analysis & Debugging. It asks for 2–5 years of experience.",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166297570",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "65faaa30398856bd7c5db7e4db11724f7a5a682254418409fea8f8b94599b314",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "toolsAndTech": [
+        "Grafana",
+        "Root Cause Analysis & Debugging",
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
       "id": "sr-744000166249649",
       "title": "Principal Data Operations Analyst (Python and cloud Experience)",
       "level": "Principal",
@@ -298,7 +336,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166249649",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -335,7 +373,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166217952",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -392,7 +430,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166146869",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -422,38 +460,6 @@
       }
     },
     {
-      "id": "sr-744000166125569",
-      "title": "Sr. Customer Support Analyst",
-      "level": "Senior",
-      "desc": "Sr. Customer Support Analyst at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration and Root Cause Analysis & Debugging. It asks for 3+ years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166125569",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ef5ba725a5d87957cc183417eb826e4bf622aaba082b42b2d11b164b6479fc4d",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000166123474",
       "title": "Expert, NIQ One Platform",
       "level": "Mid-Level",
@@ -462,7 +468,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166123474",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -485,37 +491,6 @@
       }
     },
     {
-      "id": "sr-744000166065289",
-      "title": "Senior Analyst - Lease Accounting",
-      "level": "Senior",
-      "desc": "Senior Analyst - Lease Accounting at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration. It asks for 5–8 years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166065289",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "23c52932e7a627cbccd88b9bda95256323fcae06b4faa092ee8e26f7b8b47f0f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000165946459",
       "title": "Senior Software Engineer – Qlik Sense",
       "level": "Senior",
@@ -524,7 +499,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165946459",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -562,7 +537,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165801743",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -614,7 +589,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165802469",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -641,33 +616,6 @@
       }
     },
     {
-      "id": "sr-744000165687159",
-      "title": "Senior Research Analyst",
-      "level": "Senior",
-      "desc": "Senior Research Analyst at NielsenIQ India Private Limited (Mumbai, MH, India). It asks for 2–4 years of experience.",
-      "location": "Mumbai, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165687159",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b490f34f52b0d8e8f9cddae5791543621101e322075405b31adfd8ccf280b33a",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 4,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000165214959",
       "title": "Software Test Engineer (Automation, RCA, functional testing)",
       "level": "Mid-Level",
@@ -676,7 +624,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165214959",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -738,7 +686,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000165021209",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -791,7 +739,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164863204",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -839,7 +787,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164723729",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -888,7 +836,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164329170",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -929,111 +877,6 @@
       }
     },
     {
-      "id": "sr-744000164247047",
-      "title": "Research Analyst",
-      "level": "Mid-Level",
-      "desc": "Research Analyst at NielsenIQ India Private Limited (Mumbai, MH, India).",
-      "location": "Mumbai, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164247047",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "fa5a922100ed41f3a18b847c7002adcd5e4d83f96767bd35e68c9ddfc0d4c8e6",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164232339",
-      "title": "Senior Analyst",
-      "level": "Senior",
-      "desc": "Senior Analyst at NielsenIQ India Private Limited (remote, open to India).",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164232339",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "3aa17c822855fe7262841fd04f5a9d05868b9215296d9970ce6cc663088d5127",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164192784",
-      "title": "Research Analyst",
-      "level": "Mid-Level",
-      "desc": "Research Analyst at NielsenIQ India Private Limited (Mumbai, MH, India).",
-      "location": "Mumbai, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164192784",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6f0789873afc9a5781d56534262fb613743615ca85bf7a018c48a1c4f49b8dfa",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164125329",
-      "title": "Jr. Customer Support Analyst",
-      "level": "Entry / Fresher",
-      "desc": "Jr. Customer Support Analyst at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Root Cause Analysis & Debugging. It asks for a bachelor's degree.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164125329",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "2455425a8c4d2a0736d2abe9f6e2b61ca353a62d7605cec603fe7da7233f23b1",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000164042449",
       "title": "Senior Product Manager - Data Science & Measurement",
       "level": "Engineering Manager",
@@ -1042,7 +885,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164042449",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1076,7 +919,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000163835762",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1135,7 +978,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000163409339",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1183,38 +1026,6 @@
       }
     },
     {
-      "id": "sr-744000163216091",
-      "title": "Sr. Customer Support Analyst",
-      "level": "Senior",
-      "desc": "Sr. Customer Support Analyst at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration and Root Cause Analysis & Debugging. It asks for 3+ years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000163216091",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "55ad654df7e5303efe19688c0a71562f1a18dc71f0c87893c38b93b8c90a0820",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000163147769",
       "title": "Associate Data Scientist",
       "level": "Entry / Fresher",
@@ -1223,7 +1034,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000163147769",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1270,7 +1081,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000162762144",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1304,7 +1115,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000162730608",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1360,7 +1171,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000162481749",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1418,32 +1229,6 @@
       }
     },
     {
-      "id": "sr-744000161730769",
-      "title": "Senior Research Analyst",
-      "level": "Senior",
-      "desc": "Senior Research Analyst at NielsenIQ India Private Limited (Mumbai, MH, India). It asks for 2+ years of experience.",
-      "location": "Mumbai, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000161730769",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "0310f0c323a1a1a3f0845a6a2a2ea9672d6221d9e3e7a1156c6bade3fa789637",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "yearsMin": 2,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000161449395",
       "title": "Principal ML Engineer",
       "level": "Principal",
@@ -1452,7 +1237,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000161449395",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1509,121 +1294,6 @@
       }
     },
     {
-      "id": "sr-744000159828376",
-      "title": "Sr. Customer Support Analyst",
-      "level": "Senior",
-      "desc": "Sr. Customer Support Analyst at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration and Root Cause Analysis & Debugging. It asks for 3+ years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000159828376",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ce686d78aa43289a47eed32892cfc0435866473097d45d65dd2ee8b6ae4ac23d",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000159616179",
-      "title": "Expert (Azure Data Factory, Fabric and SQL preferred)",
-      "level": "Mid-Level",
-      "desc": "Expert (Azure Data Factory, Fabric and SQL preferred) at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Azure, SQL, SQL Server and ETL Pipelines, plus 4 more skills. It asks for 7–9 years of experience.",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000159616179",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "0578da7003b77735fa7eac1c7f6dfd4bf3b61fe41c843ae9a159b56d7bf435e1",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "SQL",
-        "SQL Server",
-        "ETL Pipelines",
-        "Distributed Systems",
-        "Data Warehousing",
-        "Grafana",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Python"
-      ],
-      "toolsAndTech": [
-        "Azure",
-        "SQL",
-        "SQL Server",
-        "ETL Pipelines",
-        "Distributed Systems",
-        "Data Warehousing",
-        "Grafana",
-        "Technical Leadership & Mentorship",
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 9,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000157671759",
-      "title": "Analyst – Global Income Tax",
-      "level": "Mid-Level",
-      "desc": "Analyst – Global Income Tax at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration. It asks for 2–5 years of experience.",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000157671759",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b6c42784ff0e0d6a1071edb9a271f93170952093356ad8ba2c10c235206c83ac",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000151336179",
       "title": "Principal ML Architect",
       "level": "Principal",
@@ -1632,7 +1302,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000151336179",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1683,7 +1353,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000143992750",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1726,7 +1396,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000141894289",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1751,7 +1421,7 @@
       "workplaceType": "hybrid",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000130362049",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -1791,7 +1461,7 @@
       "workplaceType": "unspecified",
       "source": "Official NielsenIQ India Private Limited SmartRecruiters job board",
       "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000130360309",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",

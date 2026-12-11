@@ -7,38 +7,11 @@
   "sector": "Professional Network & Distributed Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.linkedin.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "lever-5a4596c4-11c4-4852-821d-33dc3b529012",
-      "title": "Anirban jobReq 3 - public",
-      "level": "Mid-Level",
-      "desc": "Anirban jobReq 3 - public at LinkedIn, Applied Creativity (Bangalore).",
-      "location": "Bangalore",
-      "workplaceType": "on-site",
-      "team": "Applied Creativity",
-      "department": "AI & Research",
-      "source": "Official LinkedIn Lever job board",
-      "sourceUrl": "https://jobs.lever.co/linkedin/5a4596c4-11c4-4852-821d-33dc3b529012",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a5be9566e1ac3cfadd0088042ce9a333712e0789f4a724bee974ad3870d01453",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Contract"
-      }
-    },
     {
       "id": "lever-b6404bd8-ae9c-4902-b3bb-4c317463411e",
       "title": "Cloud Support Engineer - Raghav",
@@ -50,7 +23,7 @@
       "department": "IT",
       "source": "Official LinkedIn Lever job board",
       "sourceUrl": "https://jobs.lever.co/linkedin/b6404bd8-ae9c-4902-b3bb-4c317463411e",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -77,7 +50,7 @@
       "department": "AI & Research",
       "source": "Official LinkedIn Lever job board",
       "sourceUrl": "https://jobs.lever.co/linkedin/1fe1f765-099e-448d-90a2-7ebe692c185a",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -92,85 +65,6 @@
       "facts": {}
     },
     {
-      "id": "lever-a05fe7e8-683f-468a-a1b1-cd6c579478fa",
-      "title": "Rug Maker",
-      "level": "Mid-Level",
-      "desc": "Rug Maker at LinkedIn, Applied Creativity (Bangalore).",
-      "location": "Bangalore",
-      "workplaceType": "on-site",
-      "team": "Applied Creativity",
-      "department": "AI & Research",
-      "source": "Official LinkedIn Lever job board",
-      "sourceUrl": "https://jobs.lever.co/linkedin/a05fe7e8-683f-468a-a1b1-cd6c579478fa",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d7ee17b2500f42469321bd202ddbcaa0074ee925f9d30092b274588ea0aa8c43",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {}
-    },
-    {
-      "id": "lever-df9dab4d-bf83-4c07-a3da-043772cd5b9b",
-      "title": "sgupta13_test_job",
-      "level": "Mid-Level",
-      "desc": "sgupta13_test_job at LinkedIn, Backend (hybrid, Bangalore).",
-      "location": "Bangalore",
-      "workplaceType": "hybrid",
-      "team": "Backend",
-      "department": "Engineering",
-      "source": "Official LinkedIn Lever job board",
-      "sourceUrl": "https://jobs.lever.co/linkedin/df9dab4d-bf83-4c07-a3da-043772cd5b9b",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "198e686bb3b3eca536fc51032378d6ef083c597384456120415711cbbb337fe5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-b7b87288-4e5f-4193-8d51-67f8e985bdb4",
-      "title": "SJ_Test_Lever_Merge_Config",
-      "level": "Mid-Level",
-      "desc": "SJ_Test_Lever_Merge_Config at LinkedIn, Voice and Character (Bangalore).",
-      "location": "Bangalore",
-      "workplaceType": "on-site",
-      "team": "Voice and Character",
-      "department": "AI",
-      "source": "Official LinkedIn Lever job board",
-      "sourceUrl": "https://jobs.lever.co/linkedin/b7b87288-4e5f-4193-8d51-67f8e985bdb4",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e75554050bf450f9d8a9dc5c40a80f579273175d3ff9ed8c29fbc6054b2ce3f8",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full Time"
-      }
-    },
-    {
       "id": "lever-31cb9434-6fc3-4ab8-8998-e878d0742ad7",
       "title": "Software Engineer IV",
       "level": "Mid-Level",
@@ -181,7 +75,7 @@
       "department": "Design",
       "source": "Official LinkedIn Lever job board",
       "sourceUrl": "https://jobs.lever.co/linkedin/31cb9434-6fc3-4ab8-8998-e878d0742ad7",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
