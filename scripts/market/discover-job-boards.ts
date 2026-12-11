@@ -8,7 +8,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { COMPANIES } from '../../src/pages/demo/talentLensData';
-import { REGISTRY_PATH, fetchRawPostings, isIndiaLocation, isTechRole, type AtsKind, type FlagshipRegistryEntry } from './sync-live-jobs';
+import { REGISTRY_PATH, boardCompanyName, fetchRawPostings, isIndiaLocation, isTechRole, type AtsKind, type FlagshipRegistryEntry } from './sync-live-jobs';
 
 const norm = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 const STOP = /\b(india|technologies|technology|tech|labs|limited|ltd|private|pvt|inc|global|software|services|solutions|group|corporation|corp|co)\b/gi;
@@ -37,24 +37,18 @@ async function json(url: string): Promise<any | null> {
   }
 }
 
-/** Does this board belong to the employer? Board name match, or the employer named in most postings. */
-async function ownsBoard(ats: AtsKind, slug: string, companyName: string): Promise<boolean> {
+/** Does this board belong to the employer? Board name match where the provider gives one. */
+async function ownsBoard(ats: AtsKind, slug: string, companyName: string): Promise<boolean | null> {
   const key = norm(companyName.replace(/\(.*?\)/g, '').replace(STOP, ' '));
   if (!key) return false;
-  if (ats === 'greenhouse') {
-    const b = await json(`https://boards-api.greenhouse.io/v1/boards/${slug}`);
-    return !!b?.name && (norm(b.name).includes(key) || key.includes(norm(b.name)));
-  }
-  if (ats === 'smartrecruiters') {
-    const b = await json(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=5`);
-    const n = b?.content?.[0]?.company?.name;
-    return !!n && (norm(n).includes(key) || key.includes(norm(n)));
-  }
-  return true; // Lever and Ashby: checked against posting text below
+  const n = await boardCompanyName(ats, slug);
+  if (n === null) return null; // provider has no board name: decide from posting text
+  const nn = norm(n.replace(STOP, ' '));
+  return !!nn && (nn.includes(key) || key.includes(nn));
 }
 
 async function probe(entry: { id: string; name: string }): Promise<{ ats: AtsKind; slug: string; india: number } | null> {
-  const atsOrder: AtsKind[] = ['greenhouse', 'lever', 'ashby', 'smartrecruiters'];
+  const atsOrder: AtsKind[] = ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'recruitee'];
   for (const slug of candidateSlugs(entry.id, entry.name)) {
     for (const ats of atsOrder) {
       let posts;
@@ -64,11 +58,13 @@ async function probe(entry: { id: string; name: string }): Promise<{ ats: AtsKin
         continue;
       }
       if (!posts.length) continue;
-      if (!(await ownsBoard(ats, slug, entry.name))) continue;
-      if (ats === 'lever' || ats === 'ashby') {
-        const key = entry.name.replace(/\(.*?\)/g, '').replace(STOP, ' ').trim().split(' ')[0].toLowerCase();
+      const owned = await ownsBoard(ats, slug, entry.name);
+      if (owned === false) continue;
+      if (owned === null) {
+        // Need the full employer name (not just its first word) in most postings.
+        const key = entry.name.replace(/\(.*?\)/g, '').replace(STOP, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
         const mentions = posts.filter((p) => p.plain.toLowerCase().includes(key)).length;
-        if (key.length < 3 || mentions < Math.max(1, posts.length * 0.4)) continue;
+        if (key.length < 4 || mentions < Math.max(1, posts.length * 0.5)) continue;
       }
       const india = posts.filter((p) => isIndiaLocation(p.location) && isTechRole(p.title, `${p.team || ''} ${p.department || ''}`)).length;
       if (india > 0) return { ats, slug, india };

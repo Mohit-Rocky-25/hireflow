@@ -11,7 +11,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { extractRoleFacts, htmlToText, writeSummary, type RoleFacts } from './roleFacts';
 
-export type AtsKind = 'lever' | 'greenhouse' | 'ashby' | 'smartrecruiters';
+export type AtsKind = 'lever' | 'greenhouse' | 'ashby' | 'smartrecruiters' | 'workable' | 'recruitee';
 
 export interface FlagshipRegistryEntry {
   id: string;
@@ -98,9 +98,12 @@ export function isIndiaLocation(loc: string | null | undefined): boolean {
 }
 
 export function isTechRole(title: string, department?: string): boolean {
-  const t = `${title} ${department || ''}`.toLowerCase();
-  if (/\b(sales|account executive|recruit|marketing|legal|counsel|finance manager|accountant|payroll|customer success manager|business development)\b/.test(title.toLowerCase())) return false;
-  return /\b(software|engineer|engineering|developer|architect|backend|frontend|full[- ]?stack|platform|infra|infrastructure|cloud|devops|sre|site reliability|data|machine learning|ml|ai|deep learning|security|appsec|qa|quality|sdet|test automation|mobile|ios|android|firmware|embedded|distributed systems|tech lead|analyst)\b/.test(t);
+  const ti = title.toLowerCase();
+  if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive)\b/.test(ti)) return false;
+  // Titles alone decide most roles; the department only helps when the title is generic ("Lead", "Associate").
+  if (/\b(software|engineer|engineering|developer|programmer|architect|backend|back-end|frontend|front-end|full[- ]?stack|platform|infrastructure|cloud|devops|sre|site reliability|machine learning|\bml\b|\bai\b|deep learning|data scien|data engineer|data analyst|analytics engineer|bi developer|appsec|cyber|security engineer|security analyst|security researcher|\bqa\b|quality engineer|sdet|test automation|automation tester|mobile|\bios\b|android|firmware|embedded|distributed systems|tech lead|technical lead|sde\b|sde[- ]?\d|sde i)/.test(ti)) return true;
+  const t = `${ti} ${(department || '').toLowerCase()}`;
+  return /\b(data scientist|analytics)\b/.test(ti) || (/\b(lead|associate|specialist|consultant)\b/.test(ti) && /\b(engineering|technology|data science|r&d|product development)\b/.test(t));
 }
 
 export function extractSeniorityLevel(title: string): string {
@@ -237,14 +240,63 @@ async function rawSmartRecruiters(slug: string): Promise<RawPosting[]> {
   return out;
 }
 
+async function rawWorkable(slug: string): Promise<RawPosting[]> {
+  const data = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${slug}?details=true`, 30000);
+  if (!data) throw new Error('board not found');
+  return (data.jobs || []).map((j: any) => {
+    const places = (j.locations || []).map((l: any) => [l.city, l.region, l.country].filter(Boolean).join(', '));
+    const loc = places.find((p: string) => INDIA_RE.test(p)) || [j.city, j.state, j.country].filter(Boolean).join(', ');
+    return {
+      id: `wk-${j.shortcode}`,
+      title: j.title || '',
+      location: loc,
+      department: j.department || undefined,
+      url: j.url || j.shortlink,
+      plain: htmlToText(j.description || ''),
+      workplaceHint: j.telecommuting ? 'remote' : '',
+      employment: j.employment_type || undefined,
+    };
+  });
+}
+
+async function rawRecruitee(slug: string): Promise<RawPosting[]> {
+  const data = await getJson(`https://${slug}.recruitee.com/api/offers/`, 30000);
+  if (!data) throw new Error('board not found');
+  return (data.offers || []).map((o: any) => ({
+    id: `rc-${o.id}`,
+    title: o.title || '',
+    location: [o.city, o.country].filter(Boolean).join(', ') || o.location || '',
+    department: o.department || undefined,
+    url: o.careers_url,
+    plain: htmlToText(`${o.description || ''}\n${o.requirements || ''}`),
+    workplaceHint: o.remote ? 'remote' : o.hybrid ? 'hybrid' : '',
+    employment: o.employment_type_code || undefined,
+  }));
+}
+
+/** Board-level company name where the provider exposes one (used to confirm a discovered board). */
+export async function boardCompanyName(ats: AtsKind, slug: string): Promise<string | null> {
+  try {
+    if (ats === 'greenhouse') return (await getJson(`https://boards-api.greenhouse.io/v1/boards/${slug}`, 12000, 1))?.name ?? null;
+    if (ats === 'smartrecruiters') return (await getJson(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=5`, 12000, 1))?.content?.[0]?.company?.name ?? null;
+    if (ats === 'workable') return (await getJson(`https://apply.workable.com/api/v1/widget/accounts/${slug}`, 12000, 1))?.name ?? null;
+    if (ats === 'recruitee') return (await getJson(`https://${slug}.recruitee.com/api/offers/`, 12000, 1))?.offers?.[0]?.company_name ?? null;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export async function fetchRawPostings(ats: AtsKind, slug: string): Promise<RawPosting[]> {
   if (ats === 'greenhouse') return rawGreenhouse(slug);
   if (ats === 'lever') return rawLever(slug);
   if (ats === 'ashby') return rawAshby(slug);
+  if (ats === 'workable') return rawWorkable(slug);
+  if (ats === 'recruitee') return rawRecruitee(slug);
   return rawSmartRecruiters(slug);
 }
 
-const ATS_LABEL: Record<AtsKind, string> = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters' };
+const ATS_LABEL: Record<AtsKind, string> = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', workable: 'Workable', recruitee: 'Recruitee' };
 
 /** India tech postings from one board, as copyright-safe role facts. */
 export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string): Promise<LiveVerifiedRole[]> {

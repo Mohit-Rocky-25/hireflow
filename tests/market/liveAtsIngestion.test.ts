@@ -46,11 +46,11 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
       for (const role of companyData.roles) {
         totalCheckedRoles++;
         // Check role ID
-        expect(role.id).toMatch(/^(gh|lever)-/);
+        expect(role.id).toMatch(/^(gh|lever|ashby|sr)-/);
         // Check valid title
         expect(role.title.trim().length).toBeGreaterThan(0);
         // Check provenance source
-        expect(role.source).toMatch(/Official .* (Lever|Greenhouse) ATS Feed/);
+        expect(role.source).toMatch(/Official .* (Lever|Greenhouse|Ashby|SmartRecruiters) job board/);
         expect(role.sourceUrl).toMatch(/^https:\/\//);
         expect(role.confidence).toBe('high');
         expect(role.status).toBe('verified');
@@ -58,6 +58,11 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
         expect(role.contentHash).toMatch(/^[a-f0-9]{64}$/);
         // Check competencies
         expect(role.competencies.length).toBeGreaterThan(0);
+        // Copyright: only facts and HireFlow's own summary are stored, never the posting's text
+        expect(role.fullText).toBeUndefined();
+        expect(role.responsibilities).toBeUndefined();
+        expect(role.requiredQualifications).toBeUndefined();
+        expect(role.desc.length).toBeLessThan(400);
       }
     }
 
