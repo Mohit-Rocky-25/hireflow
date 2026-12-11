@@ -36012,12 +36012,11 @@
   "ats_weak_backend": {
     "success": true,
     "result": {
-      "score": 19,
+      "score": 21,
       "band": "Weak match",
-      "confidence": "Medium",
-      "confidenceReason": "Parse quality: Medium; Word count (104) outside recommended 250-1200 advisory range (no deduction)",
+      "confidence": "High",
+      "confidenceReason": "Word count (104) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
-        "Parse quality: Medium",
         "Word count (104) outside recommended 250-1200 advisory range (no deduction)"
       ],
       "headline": "Low must-have coverage (0/13 evidenced) · overall Weak match",
@@ -38217,12 +38216,12 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 19% fit score in the Weak match band with 0/13 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 21% fit score in the Weak match band with 0/13 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
         "requirement_coverage": 4.4,
         "evidence_quality": 1.2,
         "project_readiness": 0.5,
-        "parser_friendliness": 12.8,
+        "parser_friendliness": 15,
         "experience_fit": 0
       },
       "activeWeights": {
@@ -39341,7 +39340,7 @@
         ],
         "explanation": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts)."
       },
-      "parseQuality": "Medium",
+      "parseQuality": "High",
       "fixFirst": [
         {
           "title": "Add Verifiable Evidence for DSA",
@@ -40249,11 +40248,11 @@
             {
               "factor": "parser_friendliness",
               "factorLabel": "Parser-Friendliness",
-              "earned": 12.8,
+              "earned": 15,
               "max": 15,
-              "formula": "raw(85) * effectiveWeight(15.0%)",
+              "formula": "raw(100) * effectiveWeight(15.0%)",
               "inputs": {
-                "count": 12.8
+                "count": 15
               }
             },
             {
@@ -40267,12 +40266,12 @@
               }
             }
           ],
-          "totalEarned": 18.9,
+          "totalEarned": 21.1,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 18.9,
+          "preClampScore": 21.1,
           "wasClamped": false,
-          "roundedScore": 19
+          "roundedScore": 21
         },
         "penalties": [],
         "fixes": [
@@ -40953,7 +40952,7 @@
         "verdict": {
           "band": "Weak match",
           "headline": "Low must-have coverage (0/13 evidenced) · overall Weak match",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 19% fit score in the Weak match band."
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 21% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -40961,7 +40960,7 @@
           "levelSourceQuote": "Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
           "tier": "top_product",
           "domain": "Software Engineering",
-          "parseQuality": "Medium",
+          "parseQuality": "High",
           "engineVersion": "2.5.0",
           "warnings": []
         },
@@ -41035,8 +41034,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 19,
-        "oneLineVerdict": "Weak match (19%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/13 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 21,
+        "oneLineVerdict": "Weak match (21%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/13 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -41074,7 +41073,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps",
-            "score": 19
+            "score": 21
           }
         ],
         "strongestEvidence": [],
@@ -41121,9 +41120,7 @@
           "projects",
           "skills"
         ],
-        "missingStandardSections": [
-          "experience"
-        ],
+        "missingStandardSections": [],
         "weakBulletsCount": 5,
         "metricsRatio": 0,
         "stuffedSkills": [
@@ -42814,22 +42811,22 @@
             "applicable": true,
             "rawInputs": {
               "sectionsDetectedCount": 5,
-              "missingStandardSectionsCount": 1,
+              "missingStandardSectionsCount": 0,
               "parseFlagsCount": 0,
               "detectedWordCount": 104,
               "hasRegionalAdvisories": false
             },
-            "rawScore": 85,
+            "rawScore": 100,
             "nominalWeight": 15,
             "effectiveWeight": 0.15,
-            "contribution": 12.8,
+            "contribution": 15,
             "subScores": [
               {
                 "id": "sub_standard_section_structure",
                 "label": "Standard Section Hierarchy",
-                "score": 75,
+                "score": 100,
                 "weight": 60,
-                "contribution": 45
+                "contribution": 60
               },
               {
                 "id": "sub_layout_cleanliness",
@@ -42846,9 +42843,7 @@
                 "contribution": 0
               }
             ],
-            "flags": [
-              "Missing standard section(s): experience."
-            ]
+            "flags": []
           },
           {
             "id": "experience_fit",
@@ -42868,34 +42863,34 @@
           }
         ],
         "adjustments": [],
-        "composite": 19,
-        "compositeDisplay": 19,
+        "composite": 21,
+        "compositeDisplay": 21,
         "band": {
-          "low": 15,
+          "low": 19,
           "high": 23,
-          "width": 8,
-          "label": "Moderate"
+          "width": 4,
+          "label": "Stable"
         },
-        "confidence": 0.72,
+        "confidence": 0.9,
         "warnings": [
           "Low mandatory coverage: 0 of 13 required skills evidenced"
         ],
         "advisories": [
           "Word count (104) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 18.9,
+        "rawSubtotal": 21.1,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 18.9,
+        "preClampScore": 21.1,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 15,
+        "low": 19,
         "high": 23,
-        "width": 8,
-        "label": "Moderate"
+        "width": 4,
+        "label": "Stable"
       },
       "specVersion": "3.0.0",
       "engineVersion": "5.0.0",
