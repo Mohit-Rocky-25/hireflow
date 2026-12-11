@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
 import { STATUS_CONFIG, formatCompetencyName, roleJdText } from '../talentLensEngine';
+import { TalentLensAiPanel } from './TalentLensAiPanel';
 import { buildSkillStates, extractResumeParseSummary, type SkillState } from '../engine/skillStateEngine';
 import { matchProjectsWithIntegrity } from '../engine/projectMatcherIntegrity';
 import { ExplainScorePanel } from './ExplainScorePanel';
@@ -725,6 +726,8 @@ export function AnalysisResultView({
           </span>
         </div>
       </div>
+
+      {!isInvalid && resumeText && <TalentLensAiPanel resumeText={resumeText} jdText={effectiveJdText} roleTitle={selectedRole.title} />}
 
       {/* Company context */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-5">

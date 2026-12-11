@@ -7,6 +7,7 @@
 
 import { redactPii } from '../lib/ai/piiRedaction';
 import { AI_PIPELINE } from '../config/aiPipeline';
+import { reserveAiCall, type QuotaEnv } from './aiQuota';
 import {
   AI_EXTRACTION_PROMPT_VERSION,
   AI_EXTRACTION_RESPONSE_SCHEMA,
@@ -44,9 +45,11 @@ export type AtsExtractResponse =
   | { available: false; reason: ExtractUnavailableReason; message: string }
   | { available: false; reason: 'bad_request'; message: string };
 
-export interface AtsExtractEnv {
+export interface AtsExtractEnv extends QuotaEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  /** Anonymous per-visitor key (salted hash of the IP and day), set by the transport layer. */
+  VISITOR_KEY?: string | null;
   /** Wait before the single retry after a 503/500 (tests set 0). */
   GEMINI_RETRY_DELAY_MS?: string | number;
 }
@@ -173,6 +176,9 @@ export async function handleAtsExtract(
   if (!takeCallSlot(Date.now(), AI_PIPELINE.serverCallsPerMinute)) {
     return unavailable('rate_limited', 'HireFlow AI is busy right now, so this scan used the rule engine alone. Try again in a minute.');
   }
+  // Daily cap shared by every server (Upstash Redis). Cached answers above never count against it.
+  const quota = await reserveAiCall(env, env.VISITOR_KEY ?? null, fetchImpl);
+  if (!quota.allowed) return unavailable('rate_limited', quota.message);
 
   let response: Response;
   try {

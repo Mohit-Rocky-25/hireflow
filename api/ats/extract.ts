@@ -5,7 +5,9 @@
 // variables (server-side only; never a VITE_ variable).
 // ============================================================
 
+import { createHash } from 'node:crypto';
 import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from '../../src/server/atsExtractHandler';
+import { utcDay } from '../../src/server/aiQuota';
 
 const DANGEROUS_JSON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -65,9 +67,20 @@ export default async function handler(req: any, res: any): Promise<void> {
   }
 
   try {
+    // Anonymous visitor key for the per-visitor daily cap: a salted hash of IP + day, never the IP.
+    const ip = headerValue(req.headers || {}, 'x-forwarded-for').split(',')[0].trim() || headerValue(req.headers || {}, 'x-real-ip');
+    const salt = process.env.AI_VISITOR_SALT || process.env.VERCEL_PROJECT_ID || 'hireflow';
+    const visitorKey = ip ? createHash('sha256').update(`${salt}|${utcDay()}|${ip}`).digest('hex').slice(0, 24) : null;
     const result = await handleAtsExtract(body, {
       GEMINI_API_KEY: process.env.GEMINI_API_KEY,
       GEMINI_MODEL: process.env.GEMINI_MODEL,
+      UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+      UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+      KV_REST_API_URL: process.env.KV_REST_API_URL,
+      KV_REST_API_TOKEN: process.env.KV_REST_API_TOKEN,
+      AI_DAILY_LIMIT: process.env.AI_DAILY_LIMIT,
+      AI_DAILY_LIMIT_PER_VISITOR: process.env.AI_DAILY_LIMIT_PER_VISITOR,
+      VISITOR_KEY: visitorKey,
     });
     send(res, result.status, result.body);
   } catch {

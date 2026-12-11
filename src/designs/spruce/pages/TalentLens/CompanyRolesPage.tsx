@@ -15,7 +15,8 @@ import {
   MintPanel,
 } from '../../ui';
 import { findCompanyBySlug, type Role } from '../../../../pages/demo/talentLensData';
-import { analyzeRoleMatch, AnalysisResult, requiredYearsForRole, detectProgressionSignals } from '../../../../pages/demo/talentLensEngine';
+import { analyzeRoleMatch, AnalysisResult, requiredYearsForRole, detectProgressionSignals, roleJdText } from '../../../../pages/demo/talentLensEngine';
+import { TalentLensAiPanel } from '../../../../pages/demo/components/TalentLensAiPanel';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../../pages/demo/useTalentLensStore';
 import { ArrowLeft, Play, Sparkles, CheckCircle2, ShieldCheck, ChevronRight } from 'lucide-react';
 
@@ -209,6 +210,10 @@ export function SpruceCompanyRolesPage() {
                 These results use HireFlow&rsquo;s built-in sample resume because you have not added yours yet.
                 Go back to TalentLens and paste or upload your resume to see your own fit.
               </div>
+            )}
+
+            {resumeText?.trim() && selectedRole && (
+              <TalentLensAiPanel variant="spruce" resumeText={resumeText} jdText={selectedRole.fullText || roleJdText(selectedRole, company.name)} roleTitle={selectedRole.title} />
             )}
 
             {/* Six evaluation views, all computed from the analysis result */}
