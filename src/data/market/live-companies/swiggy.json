@@ -7,35 +7,9 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "sr-6000000001637127",
-      "title": "Executive - SLP & Security",
-      "level": "Mid-Level",
-      "desc": "Executive - SLP & Security at Swiggy (Lucknow, UP, India).",
-      "location": "Lucknow, UP, India",
-      "workplaceType": "unspecified",
-      "source": "Official Swiggy SmartRecruiters job board",
-      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001637127",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "10aed2e45cfcc312d02af1b55a6587909635572492454d8e8998781cec7a1011",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    }
-  ]
+  "roles": []
 }

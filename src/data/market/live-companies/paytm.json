@@ -7,11 +7,60 @@
   "sector": "FinTech & Digital Payments",
   "headquarters": "Noida, Uttar Pradesh",
   "website": "https://paytm.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 16,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 14,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "lever-4c41d1d2-ed6b-4726-95b8-beb76999ee26",
+      "title": "Analytics Lead- User Growth I Exp- 8- 10 Years",
+      "level": "Lead",
+      "desc": "Analytics Lead- User Growth I Exp- 8- 10 Years at Paytm, User Growth (Noida, Uttar Pradesh). The posting centres on Grafana, SQL, Database Indexing & Query Tuning and Big Data Technologies, plus 4 more skills. It asks for 8–10 years of experience.",
+      "location": "Noida, Uttar Pradesh",
+      "workplaceType": "on-site",
+      "team": "User Growth",
+      "department": "Growth",
+      "source": "Official Paytm Lever job board",
+      "sourceUrl": "https://jobs.lever.co/paytm/4c41d1d2-ed6b-4726-95b8-beb76999ee26",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5f7e298a5d1e2f6454d5f0a08c20fc497349c4a2118c356cc20146286fdc1862",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Database Indexing & Query Tuning",
+        "Big Data Technologies",
+        "Python",
+        "Pandas",
+        "Snowflake",
+        "Data Structures"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "SQL",
+        "Database Indexing & Query Tuning",
+        "Big Data Technologies",
+        "Python",
+        "Pandas",
+        "Snowflake",
+        "Data Structures"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "employment": "Full-time Employment"
+      }
+    },
     {
       "id": "lever-8c290eb7-2f7a-40e3-9fae-f4e9b752dd85",
       "title": "Area Collection Manager - Manager - Lending Collections ( Frontend)",
@@ -23,7 +72,7 @@
       "department": "Business",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/8c290eb7-2f7a-40e3-9fae-f4e9b752dd85",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -51,7 +100,7 @@
       "department": "Business",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/cf8e7e47-2871-405f-8e19-aa95fa5e6996",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -72,100 +121,21 @@
       }
     },
     {
-      "id": "lever-f860267a-efbe-4b99-917c-68131e65b562",
-      "title": "Business Analyst | Bangalore | Paytm Money",
+      "id": "lever-ab166330-5876-488e-b90c-749df6e871b1",
+      "title": "Business Analytics- Paytm Gold | Experience : 5-7 yrs",
       "level": "Mid-Level",
-      "desc": "Business Analyst | Bangalore | Paytm Money at Paytm, Paytm Money (Bangalore, Karnataka). The posting centres on Performance & Load Testing, Grafana and SQL.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Paytm Money",
-      "department": "Analytics",
-      "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/f860267a-efbe-4b99-917c-68131e65b562",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "62cec0e4679b45dde9372dca972759d88dc37bac652dd8199ef393ab0bfcb681",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Performance & Load Testing",
-        "Grafana",
-        "SQL"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Performance & Load Testing",
-        "Grafana",
-        "SQL"
-      ],
-      "facts": {
-        "employment": "On-roll"
-      }
-    },
-    {
-      "id": "lever-ad781ae8-cd4a-44c1-a74b-2822118b7c3d",
-      "title": "Credit Risk Analyst",
-      "level": "Mid-Level",
-      "desc": "Credit Risk Analyst at Paytm, Lending (Noida, Uttar Pradesh). The posting centres on Performance & Load Testing, SQL, Python and Apache Spark, plus 2 more skills.",
+      "desc": "Business Analytics- Paytm Gold | Experience : 5-7 yrs at Paytm, Gold (Noida, Uttar Pradesh). The posting centres on Feature Engineering, Grafana, SQL and Database Indexing & Query Tuning, plus 5 more skills.",
       "location": "Noida, Uttar Pradesh",
       "workplaceType": "on-site",
-      "team": "Lending",
+      "team": "Gold",
       "department": "Business",
       "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/ad781ae8-cd4a-44c1-a74b-2822118b7c3d",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "sourceUrl": "https://jobs.lever.co/paytm/ab166330-5876-488e-b90c-749df6e871b1",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "5217dc88ceda5a240669085256f11e3211acfac412b2572323b898b4dec6815c",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Performance & Load Testing",
-        "SQL",
-        "Python",
-        "Apache Spark",
-        "Machine Learning",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Performance & Load Testing",
-        "SQL",
-        "Python",
-        "Apache Spark",
-        "Machine Learning",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "employment": "On-roll"
-      }
-    },
-    {
-      "id": "lever-c6d3b167-4763-4710-921c-3c6c197742f8",
-      "title": "Data Analyst- Finance",
-      "level": "Mid-Level",
-      "desc": "Data Analyst- Finance at Paytm, Business Finance (Bangalore, Karnataka). The posting centres on Grafana, SQL and Python. It asks for a bachelor's degree.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Business Finance",
-      "department": "Finance",
-      "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/c6d3b167-4763-4710-921c-3c6c197742f8",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d404cad76dd900111a21b084aa0b604cae9440264d386755a0bbf9a540bccaa2",
+      "contentHash": "540ca710d0e5b92c76321da559854f2cec8ab80d8d1e35840ef6d3491939a0c9",
       "competencies": [
         "python",
         "databases",
@@ -173,70 +143,30 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "Feature Engineering",
         "Grafana",
         "SQL",
-        "Python"
+        "Database Indexing & Query Tuning",
+        "Big Data Technologies",
+        "Python",
+        "Pandas",
+        "Snowflake",
+        "Data Structures"
       ],
       "preferredSkills": [],
       "toolsAndTech": [
+        "Feature Engineering",
         "Grafana",
         "SQL",
-        "Python"
+        "Database Indexing & Query Tuning",
+        "Big Data Technologies",
+        "Python",
+        "Pandas",
+        "Snowflake",
+        "Data Structures"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "On-roll"
-      }
-    },
-    {
-      "id": "lever-f6cf73fc-27e3-4a51-a25d-df54bbe47fab",
-      "title": "Deputy General Manager - Product Analyst Lead",
-      "level": "Engineering Manager",
-      "desc": "Deputy General Manager - Product Analyst Lead at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
-      "location": "Noida, Uttar Pradesh",
-      "workplaceType": "on-site",
-      "team": "UPI Product",
-      "department": "Product",
-      "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/f6cf73fc-27e3-4a51-a25d-df54bbe47fab",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "48abdd427ea72208c30037dfd410711f30bafbc320dc53d843cf248ae000ff26",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Statistical Analysis & A/B Testing",
-        "OAuth2 & JWT",
-        "Site Reliability Engineering",
-        "Grafana",
-        "Ansible",
-        "SQL",
-        "Python",
-        "R"
-      ],
-      "preferredSkills": [
-        "Data Warehousing"
-      ],
-      "toolsAndTech": [
-        "Statistical Analysis & A/B Testing",
-        "OAuth2 & JWT",
-        "Site Reliability Engineering",
-        "Grafana",
-        "Ansible",
-        "SQL",
-        "Python",
-        "R",
-        "Data Warehousing"
-      ],
-      "facts": {
-        "employment": "On-roll"
+        "employment": "Full-time Employment"
       }
     },
     {
@@ -250,7 +180,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/fcd36805-3d64-47dd-b72e-a7b96f9d794a",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
@@ -315,7 +245,7 @@
       "department": "Sales",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/e5145511-6cbd-4168-a5ad-24bc925487db",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -343,45 +273,6 @@
       }
     },
     {
-      "id": "lever-4e9fab80-dd1f-42c1-a163-8737291e6004",
-      "title": "Financial Analyst - AM - Lending",
-      "level": "Mid-Level",
-      "desc": "Financial Analyst - AM - Lending at Paytm, Lending (Noida, Uttar Pradesh). The posting centres on Grafana and SQL. It asks for 4+ years of experience.",
-      "location": "Noida, Uttar Pradesh",
-      "workplaceType": "on-site",
-      "team": "Lending",
-      "department": "Business",
-      "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/4e9fab80-dd1f-42c1-a163-8737291e6004",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "05bd8ff853149ebe95a416cb2a49c275b075049156211520e0de57ab1974fdda",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "SQL"
-      ],
-      "preferredSkills": [
-        "Python"
-      ],
-      "toolsAndTech": [
-        "Grafana",
-        "SQL",
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "employment": "Full-time Employment"
-      }
-    },
-    {
       "id": "lever-7e33e30e-af1e-4f21-ae0c-b91881731bb7",
       "title": "Forward Deployed Engineer",
       "level": "Mid-Level",
@@ -392,7 +283,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/7e33e30e-af1e-4f21-ae0c-b91881731bb7",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -409,6 +300,46 @@
       }
     },
     {
+      "id": "lever-36be80ec-3701-4d0f-8048-7571e3bd3a56",
+      "title": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years",
+      "level": "Mid-Level",
+      "desc": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years at Paytm, Bill Payments (Noida, Uttar Pradesh). The posting centres on SQL, Big Data Technologies, Data Modeling and Python, plus 1 more skill.",
+      "location": "Noida, Uttar Pradesh",
+      "workplaceType": "on-site",
+      "team": "Bill Payments",
+      "department": "Growth",
+      "source": "Official Paytm Lever job board",
+      "sourceUrl": "https://jobs.lever.co/paytm/36be80ec-3701-4d0f-8048-7571e3bd3a56",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "584c736377969c8f874ab5069879bd928954de78f1ff66d0f95bc7f28ca3426c",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Big Data Technologies",
+        "Data Modeling",
+        "Python",
+        "Pandas"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "SQL",
+        "Big Data Technologies",
+        "Data Modeling",
+        "Python",
+        "Pandas"
+      ],
+      "facts": {
+        "employment": "Full-time Employment"
+      }
+    },
+    {
       "id": "lever-36c5d486-c953-401f-a5eb-5689ad86f373",
       "title": "Lead DevOps Engineer",
       "level": "Lead",
@@ -419,7 +350,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/36c5d486-c953-401f-a5eb-5689ad86f373",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -490,7 +421,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/1b0de79c-1e07-4719-8afc-e0a3d117753e",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -526,7 +457,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/4a5c3f39-94d6-4581-9b73-65a2895cb03d",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -579,6 +510,57 @@
       }
     },
     {
+      "id": "lever-2dacc825-d862-41d0-bba5-0c2136727b5f",
+      "title": "Product Analytics - UPI Product | Experience : 3-5 yrs",
+      "level": "Mid-Level",
+      "desc": "Product Analytics - UPI Product | Experience : 3-5 yrs at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
+      "location": "Noida, Uttar Pradesh",
+      "workplaceType": "on-site",
+      "team": "UPI Product",
+      "department": "Product",
+      "source": "Official Paytm Lever job board",
+      "sourceUrl": "https://jobs.lever.co/paytm/2dacc825-d862-41d0-bba5-0c2136727b5f",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "7800f32b8a3bb567a05181c7d037bfd032dfc07e9d3bde7c453d50b733adc03d",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "OAuth2 & JWT",
+        "Site Reliability Engineering",
+        "Grafana",
+        "Ansible",
+        "SQL",
+        "Python",
+        "R"
+      ],
+      "preferredSkills": [
+        "Data Warehousing"
+      ],
+      "toolsAndTech": [
+        "Statistical Analysis & A/B Testing",
+        "OAuth2 & JWT",
+        "Site Reliability Engineering",
+        "Grafana",
+        "Ansible",
+        "SQL",
+        "Python",
+        "R",
+        "Data Warehousing"
+      ],
+      "facts": {
+        "employment": "Full-time Employment"
+      }
+    },
+    {
       "id": "lever-e09a1fc4-47e2-4c49-b17e-6993b958d6ef",
       "title": "Product Management - AI Payments",
       "level": "Mid-Level",
@@ -589,7 +571,7 @@
       "department": "Product",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/e09a1fc4-47e2-4c49-b17e-6993b958d6ef",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -612,52 +594,6 @@
       }
     },
     {
-      "id": "lever-26a6a342-55db-4262-8e75-648bd8338fd0",
-      "title": "Product Management - Data Product | Experience : 5-8 yrs",
-      "level": "Mid-Level",
-      "desc": "Product Management - Data Product | Experience : 5-8 yrs at Paytm, Data Product (Bengaluru, Karnataka). The posting centres on AWS, Big Data Technologies, SQL and ETL Pipelines, plus 3 more skills. It asks for 5+ years of experience.",
-      "location": "Bengaluru, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Data Product",
-      "department": "Product",
-      "source": "Official Paytm Lever job board",
-      "sourceUrl": "https://jobs.lever.co/paytm/26a6a342-55db-4262-8e75-648bd8338fd0",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a9d7d48b307f86d49517967328e94bb000751c6bbe4d1e962fa80abaab2c690a",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Big Data Technologies",
-        "SQL",
-        "ETL Pipelines",
-        "Data Warehousing",
-        "Machine Learning",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Big Data Technologies",
-        "SQL",
-        "ETL Pipelines",
-        "Data Warehousing",
-        "Machine Learning",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full-time Employment"
-      }
-    },
-    {
       "id": "lever-bc432411-71ae-499e-a1c1-2f96c33c93c5",
       "title": "Senior Data Engineer",
       "level": "Senior",
@@ -668,7 +604,7 @@
       "department": "Technology",
       "source": "Official Paytm Lever job board",
       "sourceUrl": "https://jobs.lever.co/paytm/bc432411-71ae-499e-a1c1-2f96c33c93c5",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",

@@ -7,46 +7,11 @@
   "sector": "Global Travel & Marketplace Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.airbnb.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-8220091",
-      "title": "Senior Manager, Quality",
-      "level": "Engineering Manager",
-      "desc": "Senior Manager, Quality at Airbnb, CS (Gurugram, India). The posting centres on Grafana, Feature Engineering and Machine Learning. It asks for a bachelor's or master's degree.",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "department": "CS",
-      "source": "Official Airbnb Greenhouse job board",
-      "sourceUrl": "https://careers.airbnb.com/positions/8220091?gh_jid=8220091",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "8759c46b6eeb2c2787b49b54b3a75b33bbc9905150b5890e53074b8416fadc8f",
-      "competencies": [
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Feature Engineering",
-        "Machine Learning"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Grafana",
-        "Feature Engineering",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
     {
       "id": "gh-7525479",
       "title": "Senior Staff Software Engineer, Payments",
@@ -57,7 +22,7 @@
       "department": "Engineering",
       "source": "Official Airbnb Greenhouse job board",
       "sourceUrl": "https://careers.airbnb.com/positions/7525479?gh_jid=7525479",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -87,7 +52,7 @@
       "department": "Engineering",
       "source": "Official Airbnb Greenhouse job board",
       "sourceUrl": "https://careers.airbnb.com/positions/8312713?gh_jid=8312713",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",

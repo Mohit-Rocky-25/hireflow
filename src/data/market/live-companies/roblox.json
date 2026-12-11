@@ -7,39 +7,11 @@
   "sector": "Immersive Virtual Worlds & Real-Time Engine",
   "headquarters": "Remote - India",
   "website": "https://www.roblox.com",
-  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-8338120",
-      "title": "Quality Analyst",
-      "level": "Mid-Level",
-      "desc": "Quality Analyst at Roblox, Safety Operations (Non-Tech) (Gurugram, Haryana, India). The posting centres on OAuth2 & JWT.",
-      "location": "Gurugram, Haryana, India",
-      "workplaceType": "unspecified",
-      "department": "Safety Operations (Non-Tech)",
-      "source": "Official Roblox Greenhouse job board",
-      "sourceUrl": "https://careers.roblox.com/jobs/8338120?gh_jid=8338120",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "42555d7cf4015470b9d8a0b7b0dae963d68fafe7f2d6de10a67d70f8d89d6bd3",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT"
-      ],
-      "facts": {}
-    },
     {
       "id": "gh-7856888",
       "title": "Senior Data Analyst- Scaled Moderation",
@@ -50,7 +22,7 @@
       "department": "Business Operations (BizOps)",
       "source": "Official Roblox Greenhouse job board",
       "sourceUrl": "https://careers.roblox.com/jobs/7856888?gh_jid=7856888",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -81,51 +53,6 @@
       ],
       "facts": {
         "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8354724",
-      "title": "Senior Security Auditor",
-      "level": "Senior",
-      "desc": "Senior Security Auditor at Roblox, Finance (Gurugram, Haryana, India). The posting centres on Cybersecurity, Security Compliance, SQL and Python, plus 3 more skills. It asks for 5+ years of experience and a bachelor's degree.",
-      "location": "Gurugram, Haryana, India",
-      "workplaceType": "unspecified",
-      "department": "Finance",
-      "source": "Official Roblox Greenhouse job board",
-      "sourceUrl": "https://careers.roblox.com/jobs/8354724?gh_jid=8354724",
-      "lastVerified": "2026-12-11T02:27:35.612Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e6e944a021e09bfb4a84d72302c3d0a9f312fafdb90a173b59a08ee363254063",
-      "competencies": [
-        "python",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Security Compliance",
-        "SQL",
-        "Python",
-        "Shell Scripting",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cybersecurity",
-        "Security Compliance",
-        "SQL",
-        "Python",
-        "Shell Scripting",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree"
       }
     }
   ]
