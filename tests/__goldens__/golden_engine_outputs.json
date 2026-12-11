@@ -8176,8 +8176,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps",
-            "score": 53
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 8/12",
+            "score": 42
           }
         ],
         "strongestEvidence": [
@@ -8193,8 +8193,8 @@
           "Linux"
         ],
         "missingCompetencies": [
-          "Microservices Architecture",
           "DSA",
+          "Caching Strategies",
           "MySQL",
           "Stakeholder Management & Communication"
         ],
@@ -8203,9 +8203,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-          "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-          "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet."
+          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
+          "You used PostgreSQL. Say in a bullet how it carries over to MySQL.",
+          "Only listed. Add one work or project bullet that shows where you used Redis."
         ]
       },
       "audit": {
@@ -8392,63 +8392,16 @@
             "effort": "Small"
           },
           {
-            "skillId": "microservices",
-            "canonical": "Microservices Architecture",
-            "category": "backend",
-            "stage": "Core Role Skills",
-            "stageOrder": 4,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-            "orderRationale": "Builds on REST APIs, Docker.",
-            "prerequisitesNeeded": [
-              "rest_apis",
-              "docker"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-              }
-            ],
-            "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-            "evidenceOfDone": [
-              "Repository showcasing distinct microservices with separate dependency manifests.",
-              "Circuit breaker and retry logic mitigating downstream service outages.",
-              "Centralized health check endpoints enabling container orchestration monitoring."
-            ],
-            "resources": [
-              {
-                "title": "roadmap.sh: Backend",
-                "url": "https://roadmap.sh/backend"
-              }
-            ],
-            "effort": "Medium"
-          },
-          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 5,
+            "stageOrder": 4,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8493,12 +8446,12 @@
             "canonical": "MySQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 6,
+            "stageOrder": 5,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8542,12 +8495,12 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 6,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8592,12 +8545,12 @@
             "canonical": "Stakeholder Management & Communication",
             "category": "product_analytics",
             "stage": "Core Role Skills",
-            "stageOrder": 8,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8628,6 +8581,53 @@
               "Turning findings into a recommendation"
             ],
             "resources": [],
+            "effort": "Medium"
+          },
+          {
+            "skillId": "microservices",
+            "canonical": "Microservices Architecture",
+            "category": "backend",
+            "stage": "Differentiators",
+            "stageOrder": 8,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+            "orderRationale": "Builds on REST APIs, Docker.",
+            "prerequisitesNeeded": [
+              "rest_apis",
+              "docker"
+            ],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+              }
+            ],
+            "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+            "evidenceOfDone": [
+              "Repository showcasing distinct microservices with separate dependency manifests.",
+              "Circuit breaker and retry logic mitigating downstream service outages.",
+              "Centralized health check endpoints enabling container orchestration monitoring."
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
             "effort": "Medium"
           }
         ],
@@ -8786,63 +8786,16 @@
           ],
           "core": [
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 4,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "caching_strategies",
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 4,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8887,12 +8840,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 6,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8936,12 +8889,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8986,12 +8939,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9025,11 +8978,59 @@
               "effort": "Medium"
             }
           ],
-          "differentiators": []
+          "differentiators": [
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 8,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            }
+          ]
         },
         "totalSkillsToAcquire": 8,
-        "mustHaveCount": 8,
-        "niceToHaveCount": 0,
+        "mustHaveCount": 7,
+        "niceToHaveCount": 1,
         "rewrites": [
           {
             "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
@@ -9148,6 +9149,7 @@
           "grade": "C",
           "notEligible": false
         },
+        "guidance": "Significant gaps to address",
         "quality": {
           "value": 87,
           "low": 87,
@@ -9631,63 +9633,16 @@
               "effort": "Small"
             },
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 4,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "caching_strategies",
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 4,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9732,12 +9687,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 6,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9781,12 +9736,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9831,12 +9786,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9867,6 +9822,53 @@
                 "Turning findings into a recommendation"
               ],
               "resources": [],
+              "effort": "Medium"
+            },
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 8,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
               "effort": "Medium"
             }
           ],
@@ -10025,63 +10027,16 @@
             ],
             "core": [
               {
-                "skillId": "microservices",
-                "canonical": "Microservices Architecture",
-                "category": "backend",
-                "stage": "Core Role Skills",
-                "stageOrder": 4,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-                "orderRationale": "Builds on REST APIs, Docker.",
-                "prerequisitesNeeded": [
-                  "rest_apis",
-                  "docker"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                  }
-                ],
-                "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-                "evidenceOfDone": [
-                  "Repository showcasing distinct microservices with separate dependency manifests.",
-                  "Circuit breaker and retry logic mitigating downstream service outages.",
-                  "Centralized health check endpoints enabling container orchestration monitoring."
-                ],
-                "resources": [
-                  {
-                    "title": "roadmap.sh: Backend",
-                    "url": "https://roadmap.sh/backend"
-                  }
-                ],
-                "effort": "Medium"
-              },
-              {
                 "skillId": "caching_strategies",
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 5,
+                "stageOrder": 4,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -10126,12 +10081,12 @@
                 "canonical": "MySQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 6,
+                "stageOrder": 5,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -10175,12 +10130,12 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 7,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -10225,12 +10180,12 @@
                 "canonical": "Stakeholder Management & Communication",
                 "category": "product_analytics",
                 "stage": "Core Role Skills",
-                "stageOrder": 8,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -10264,11 +10219,59 @@
                 "effort": "Medium"
               }
             ],
-            "differentiators": []
+            "differentiators": [
+              {
+                "skillId": "microservices",
+                "canonical": "Microservices Architecture",
+                "category": "backend",
+                "stage": "Differentiators",
+                "stageOrder": 8,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+                "orderRationale": "Builds on REST APIs, Docker.",
+                "prerequisitesNeeded": [
+                  "rest_apis",
+                  "docker"
+                ],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                  }
+                ],
+                "exampleBullet": "[What you did] with Microservices Architecture in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+                "evidenceOfDone": [
+                  "Repository showcasing distinct microservices with separate dependency manifests.",
+                  "Circuit breaker and retry logic mitigating downstream service outages.",
+                  "Centralized health check endpoints enabling container orchestration monitoring."
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              }
+            ]
           },
           "totalSkillsToAcquire": 8,
-          "mustHaveCount": 8,
-          "niceToHaveCount": 0,
+          "mustHaveCount": 7,
+          "niceToHaveCount": 1,
           "rewrites": [
             {
               "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
@@ -19347,12 +19350,12 @@
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Potential fit with evidence gaps",
+        "overallStatus": "Low current fit",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps",
-            "score": 31
+            "fitStatus": "Low current fit · Grade D · Required shown 5/10",
+            "score": 32
           }
         ],
         "strongestEvidence": [
@@ -19366,19 +19369,19 @@
           "JavaScript"
         ],
         "missingCompetencies": [
-          "Design Systems",
-          "Accessibility",
-          "Zustand",
-          "Testing Library"
+          "JavaScript",
+          "Testing Library",
+          "Caching Strategies",
+          "RESTful APIs"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
-          "Missing requirement: Accessibility. Add a concrete project or work experience bullet.",
-          "Missing requirement: Design Systems. Add a concrete project or work experience bullet.",
-          "Missing requirement: GraphQL. Add a concrete project or work experience bullet."
+          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
+          "Only listed. Add one work or project bullet that shows where you used CSS3.",
+          "JavaScript is missing. Open its Project Brief to build proof you can show."
         ]
       },
       "audit": {
@@ -19668,66 +19671,16 @@
             "effort": "Small"
           },
           {
-            "skillId": "accessibility",
-            "canonical": "Accessibility",
-            "category": "frontend",
-            "stage": "Core Role Skills",
-            "stageOrder": 6,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
-              }
-            ],
-            "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
-            "evidenceOfDone": [
-              "Live link and public repository with a README and screenshots.",
-              "A Lighthouse or accessibility report you can show."
-            ],
-            "topics": [
-              "Core ideas and syntax of Accessibility",
-              "State and data flow between components",
-              "Fetching API data with loading and error states",
-              "Responsive layout and basic accessibility",
-              "Testing one component"
-            ],
-            "resources": [
-              {
-                "title": "web.dev: Learn Accessibility",
-                "url": "https://web.dev/learn/accessibility"
-              }
-            ],
-            "effort": "Medium"
-          },
-          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 6,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19768,54 +19721,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "design_systems",
-            "canonical": "Design Systems",
-            "category": "design_ux",
-            "stage": "Core Role Skills",
-            "stageOrder": 8,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
-              }
-            ],
-            "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
-            "evidenceOfDone": [
-              "Portfolio case study with before/after and test notes."
-            ],
-            "topics": [
-              "Core practice of Design Systems",
-              "Research and problem framing",
-              "Iterating from low to high fidelity",
-              "Testing with users and presenting decisions"
-            ],
-            "resources": [],
-            "effort": "Medium"
-          },
-          {
             "skillId": "graphql",
             "canonical": "GraphQL",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -19867,12 +19777,12 @@
             "canonical": "Tailwind CSS",
             "category": "frontend",
             "stage": "Core Role Skills",
-            "stageOrder": 10,
+            "stageOrder": 8,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Tailwind CSS, not the name in a skills list.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19917,12 +19827,12 @@
             "canonical": "Testing Library",
             "category": "frontend",
             "stage": "Core Role Skills",
-            "stageOrder": 11,
+            "stageOrder": 9,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Tested code is a hiring signal, and the posting names Testing Library.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19963,16 +19873,109 @@
             "effort": "Small"
           },
           {
+            "skillId": "accessibility",
+            "canonical": "Accessibility",
+            "category": "frontend",
+            "stage": "Differentiators",
+            "stageOrder": 10,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
+            "orderRationale": "Part of the duties in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+              }
+            ],
+            "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+            "evidenceOfDone": [
+              "Live link and public repository with a README and screenshots.",
+              "A Lighthouse or accessibility report you can show."
+            ],
+            "topics": [
+              "Core ideas and syntax of Accessibility",
+              "State and data flow between components",
+              "Fetching API data with loading and error states",
+              "Responsive layout and basic accessibility",
+              "Testing one component"
+            ],
+            "resources": [
+              {
+                "title": "web.dev: Learn Accessibility",
+                "url": "https://web.dev/learn/accessibility"
+              }
+            ],
+            "effort": "Medium"
+          },
+          {
+            "skillId": "design_systems",
+            "canonical": "Design Systems",
+            "category": "design_ux",
+            "stage": "Differentiators",
+            "stageOrder": 11,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
+            "orderRationale": "Part of the duties in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
+              }
+            ],
+            "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
+            "evidenceOfDone": [
+              "Portfolio case study with before/after and test notes."
+            ],
+            "topics": [
+              "Core practice of Design Systems",
+              "Research and problem framing",
+              "Iterating from low to high fidelity",
+              "Testing with users and presenting decisions"
+            ],
+            "resources": [],
+            "effort": "Medium"
+          },
+          {
             "skillId": "zustand",
             "canonical": "Zustand",
             "category": "frontend",
-            "stage": "Core Role Skills",
+            "stage": "Differentiators",
             "stageOrder": 12,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Zustand, not the name in a skills list.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Part of the duties in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -20269,66 +20272,16 @@
               "effort": "Small"
             },
             {
-              "skillId": "accessibility",
-              "canonical": "Accessibility",
-              "category": "frontend",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
-                }
-              ],
-              "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
-              "evidenceOfDone": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
-              ],
-              "topics": [
-                "Core ideas and syntax of Accessibility",
-                "State and data flow between components",
-                "Fetching API data with loading and error states",
-                "Responsive layout and basic accessibility",
-                "Testing one component"
-              ],
-              "resources": [
-                {
-                  "title": "web.dev: Learn Accessibility",
-                  "url": "https://web.dev/learn/accessibility"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "caching_strategies",
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20369,54 +20322,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "design_systems",
-              "canonical": "Design Systems",
-              "category": "design_ux",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
-                }
-              ],
-              "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
-              "evidenceOfDone": [
-                "Portfolio case study with before/after and test notes."
-              ],
-              "topics": [
-                "Core practice of Design Systems",
-                "Research and problem framing",
-                "Iterating from low to high fidelity",
-                "Testing with users and presenting decisions"
-              ],
-              "resources": [],
-              "effort": "Medium"
-            },
-            {
               "skillId": "graphql",
               "canonical": "GraphQL",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20468,12 +20378,12 @@
               "canonical": "Tailwind CSS",
               "category": "frontend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 8,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Tailwind CSS, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20518,12 +20428,12 @@
               "canonical": "Testing Library",
               "category": "frontend",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Tested code is a hiring signal, and the posting names Testing Library.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20562,18 +20472,113 @@
                 }
               ],
               "effort": "Small"
+            }
+          ],
+          "differentiators": [
+            {
+              "skillId": "accessibility",
+              "canonical": "Accessibility",
+              "category": "frontend",
+              "stage": "Differentiators",
+              "stageOrder": 10,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
+              "orderRationale": "Part of the duties in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                }
+              ],
+              "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+              "evidenceOfDone": [
+                "Live link and public repository with a README and screenshots.",
+                "A Lighthouse or accessibility report you can show."
+              ],
+              "topics": [
+                "Core ideas and syntax of Accessibility",
+                "State and data flow between components",
+                "Fetching API data with loading and error states",
+                "Responsive layout and basic accessibility",
+                "Testing one component"
+              ],
+              "resources": [
+                {
+                  "title": "web.dev: Learn Accessibility",
+                  "url": "https://web.dev/learn/accessibility"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
+              "skillId": "design_systems",
+              "canonical": "Design Systems",
+              "category": "design_ux",
+              "stage": "Differentiators",
+              "stageOrder": 11,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
+              "orderRationale": "Part of the duties in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
+                }
+              ],
+              "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
+              "evidenceOfDone": [
+                "Portfolio case study with before/after and test notes."
+              ],
+              "topics": [
+                "Core practice of Design Systems",
+                "Research and problem framing",
+                "Iterating from low to high fidelity",
+                "Testing with users and presenting decisions"
+              ],
+              "resources": [],
+              "effort": "Medium"
             },
             {
               "skillId": "zustand",
               "canonical": "Zustand",
               "category": "frontend",
-              "stage": "Core Role Skills",
+              "stage": "Differentiators",
               "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Zustand, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Part of the duties in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20613,12 +20618,11 @@
               ],
               "effort": "Medium"
             }
-          ],
-          "differentiators": []
+          ]
         },
         "totalSkillsToAcquire": 12,
-        "mustHaveCount": 12,
-        "niceToHaveCount": 0,
+        "mustHaveCount": 9,
+        "niceToHaveCount": 3,
         "rewrites": [
           {
             "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
@@ -20748,6 +20752,7 @@
           "grade": "D",
           "notEligible": true
         },
+        "guidance": "Significant gaps to address",
         "quality": {
           "value": 90,
           "low": 90,
@@ -21347,66 +21352,16 @@
               "effort": "Small"
             },
             {
-              "skillId": "accessibility",
-              "canonical": "Accessibility",
-              "category": "frontend",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
-                }
-              ],
-              "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
-              "evidenceOfDone": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
-              ],
-              "topics": [
-                "Core ideas and syntax of Accessibility",
-                "State and data flow between components",
-                "Fetching API data with loading and error states",
-                "Responsive layout and basic accessibility",
-                "Testing one component"
-              ],
-              "resources": [
-                {
-                  "title": "web.dev: Learn Accessibility",
-                  "url": "https://web.dev/learn/accessibility"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "caching_strategies",
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -21447,54 +21402,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "design_systems",
-              "canonical": "Design Systems",
-              "category": "design_ux",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
-                }
-              ],
-              "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
-              "evidenceOfDone": [
-                "Portfolio case study with before/after and test notes."
-              ],
-              "topics": [
-                "Core practice of Design Systems",
-                "Research and problem framing",
-                "Iterating from low to high fidelity",
-                "Testing with users and presenting decisions"
-              ],
-              "resources": [],
-              "effort": "Medium"
-            },
-            {
               "skillId": "graphql",
               "canonical": "GraphQL",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -21546,12 +21458,12 @@
               "canonical": "Tailwind CSS",
               "category": "frontend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 8,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Tailwind CSS, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -21596,12 +21508,12 @@
               "canonical": "Testing Library",
               "category": "frontend",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Tested code is a hiring signal, and the posting names Testing Library.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -21642,16 +21554,109 @@
               "effort": "Small"
             },
             {
+              "skillId": "accessibility",
+              "canonical": "Accessibility",
+              "category": "frontend",
+              "stage": "Differentiators",
+              "stageOrder": 10,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
+              "orderRationale": "Part of the duties in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                }
+              ],
+              "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+              "evidenceOfDone": [
+                "Live link and public repository with a README and screenshots.",
+                "A Lighthouse or accessibility report you can show."
+              ],
+              "topics": [
+                "Core ideas and syntax of Accessibility",
+                "State and data flow between components",
+                "Fetching API data with loading and error states",
+                "Responsive layout and basic accessibility",
+                "Testing one component"
+              ],
+              "resources": [
+                {
+                  "title": "web.dev: Learn Accessibility",
+                  "url": "https://web.dev/learn/accessibility"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
+              "skillId": "design_systems",
+              "canonical": "Design Systems",
+              "category": "design_ux",
+              "stage": "Differentiators",
+              "stageOrder": 11,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
+              "orderRationale": "Part of the duties in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
+                }
+              ],
+              "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
+              "evidenceOfDone": [
+                "Portfolio case study with before/after and test notes."
+              ],
+              "topics": [
+                "Core practice of Design Systems",
+                "Research and problem framing",
+                "Iterating from low to high fidelity",
+                "Testing with users and presenting decisions"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "zustand",
               "canonical": "Zustand",
               "category": "frontend",
-              "stage": "Core Role Skills",
+              "stage": "Differentiators",
               "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Zustand, not the name in a skills list.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Part of the duties in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -21948,66 +21953,16 @@
                 "effort": "Small"
               },
               {
-                "skillId": "accessibility",
-                "canonical": "Accessibility",
-                "category": "frontend",
-                "stage": "Core Role Skills",
-                "stageOrder": 6,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
-                  }
-                ],
-                "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
-                "evidenceOfDone": [
-                  "Live link and public repository with a README and screenshots.",
-                  "A Lighthouse or accessibility report you can show."
-                ],
-                "topics": [
-                  "Core ideas and syntax of Accessibility",
-                  "State and data flow between components",
-                  "Fetching API data with loading and error states",
-                  "Responsive layout and basic accessibility",
-                  "Testing one component"
-                ],
-                "resources": [
-                  {
-                    "title": "web.dev: Learn Accessibility",
-                    "url": "https://web.dev/learn/accessibility"
-                  }
-                ],
-                "effort": "Medium"
-              },
-              {
                 "skillId": "caching_strategies",
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 7,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -22048,54 +22003,11 @@
                 "effort": "Small"
               },
               {
-                "skillId": "design_systems",
-                "canonical": "Design Systems",
-                "category": "design_ux",
-                "stage": "Core Role Skills",
-                "stageOrder": 8,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
-                  }
-                ],
-                "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
-                "evidenceOfDone": [
-                  "Portfolio case study with before/after and test notes."
-                ],
-                "topics": [
-                  "Core practice of Design Systems",
-                  "Research and problem framing",
-                  "Iterating from low to high fidelity",
-                  "Testing with users and presenting decisions"
-                ],
-                "resources": [],
-                "effort": "Medium"
-              },
-              {
                 "skillId": "graphql",
                 "canonical": "GraphQL",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -22147,12 +22059,12 @@
                 "canonical": "Tailwind CSS",
                 "category": "frontend",
                 "stage": "Core Role Skills",
-                "stageOrder": 10,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Tailwind CSS, not the name in a skills list.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -22197,12 +22109,12 @@
                 "canonical": "Testing Library",
                 "category": "frontend",
                 "stage": "Core Role Skills",
-                "stageOrder": 11,
+                "stageOrder": 9,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Tested code is a hiring signal, and the posting names Testing Library.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -22241,18 +22153,113 @@
                   }
                 ],
                 "effort": "Small"
+              }
+            ],
+            "differentiators": [
+              {
+                "skillId": "accessibility",
+                "canonical": "Accessibility",
+                "category": "frontend",
+                "stage": "Differentiators",
+                "stageOrder": 10,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
+                "orderRationale": "Part of the duties in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                  }
+                ],
+                "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+                "evidenceOfDone": [
+                  "Live link and public repository with a README and screenshots.",
+                  "A Lighthouse or accessibility report you can show."
+                ],
+                "topics": [
+                  "Core ideas and syntax of Accessibility",
+                  "State and data flow between components",
+                  "Fetching API data with loading and error states",
+                  "Responsive layout and basic accessibility",
+                  "Testing one component"
+                ],
+                "resources": [
+                  {
+                    "title": "web.dev: Learn Accessibility",
+                    "url": "https://web.dev/learn/accessibility"
+                  }
+                ],
+                "effort": "Medium"
+              },
+              {
+                "skillId": "design_systems",
+                "canonical": "Design Systems",
+                "category": "design_ux",
+                "stage": "Differentiators",
+                "stageOrder": 11,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "Design roles judge Design Systems by your portfolio: the problem, your process and the result.",
+                "orderRationale": "Part of the duties in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn Design Systems through a full case study: problem, research, iterations, testing and outcome."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Redesign one real flow using Design Systems, test it with at least three users, and publish it as a portfolio case study."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
+                  }
+                ],
+                "exampleBullet": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]",
+                "evidenceOfDone": [
+                  "Portfolio case study with before/after and test notes."
+                ],
+                "topics": [
+                  "Core practice of Design Systems",
+                  "Research and problem framing",
+                  "Iterating from low to high fidelity",
+                  "Testing with users and presenting decisions"
+                ],
+                "resources": [],
+                "effort": "Medium"
               },
               {
                 "skillId": "zustand",
                 "canonical": "Zustand",
                 "category": "frontend",
-                "stage": "Core Role Skills",
+                "stage": "Differentiators",
                 "stageOrder": 12,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Zustand, not the name in a skills list.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Part of the duties in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -22292,12 +22299,11 @@
                 ],
                 "effort": "Medium"
               }
-            ],
-            "differentiators": []
+            ]
           },
           "totalSkillsToAcquire": 12,
-          "mustHaveCount": 12,
-          "niceToHaveCount": 0,
+          "mustHaveCount": 9,
+          "niceToHaveCount": 3,
           "rewrites": [
             {
               "originalBullet": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
@@ -37164,12 +37170,12 @@
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Potential fit with evidence gaps",
+        "overallStatus": "Low current fit",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps",
-            "score": 22
+            "fitStatus": "Low current fit · Grade D · Required shown 9/12",
+            "score": 27
           }
         ],
         "strongestEvidence": [],
@@ -37180,6 +37186,8 @@
           "Redis"
         ],
         "missingCompetencies": [
+          "SQL",
+          "Caching Strategies",
           "Stakeholder Management & Communication"
         ],
         "bestFitCompanyGroups": [
@@ -37187,9 +37195,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Stakeholder Management & Communication",
         "threeNextActions": [
-          "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-          "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
-          "Skill \"Caching Strategies\" is mentioned but lacks depth or metric evidence."
+          "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
+          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
+          "Only listed. Add one work or project bullet that shows where you used Java."
         ]
       },
       "audit": {
@@ -37583,58 +37591,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "microservices",
-            "canonical": "Microservices Architecture",
-            "category": "backend",
-            "stage": "Core Role Skills",
-            "stageOrder": 8,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-            "orderRationale": "Builds on REST APIs, Docker.",
-            "prerequisitesNeeded": [
-              "rest_apis",
-              "docker"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Show what you already did",
-                "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-              },
-              {
-                "stepNumber": 2,
-                "title": "If you have not used it yet",
-                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-              }
-            ],
-            "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-            "evidenceOfDone": [
-              "Repository showcasing distinct microservices with separate dependency manifests.",
-              "Circuit breaker and retry logic mitigating downstream service outages.",
-              "Centralized health check endpoints enabling container orchestration monitoring."
-            ],
-            "resources": [
-              {
-                "title": "roadmap.sh: Backend",
-                "url": "https://roadmap.sh/backend"
-              }
-            ],
-            "effort": "Small"
-          },
-          {
             "skillId": "postgresql",
             "canonical": "PostgreSQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 8,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -37680,12 +37641,12 @@
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 10,
+            "stageOrder": 9,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -37730,12 +37691,12 @@
             "canonical": "MySQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 11,
+            "stageOrder": 10,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -37779,12 +37740,12 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 12,
+            "stageOrder": 11,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -37829,12 +37790,12 @@
             "canonical": "Stakeholder Management & Communication",
             "category": "product_analytics",
             "stage": "Core Role Skills",
-            "stageOrder": 13,
+            "stageOrder": 12,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -37866,6 +37827,53 @@
             ],
             "resources": [],
             "effort": "Medium"
+          },
+          {
+            "skillId": "microservices",
+            "canonical": "Microservices Architecture",
+            "category": "backend",
+            "stage": "Differentiators",
+            "stageOrder": 13,
+            "required": "must",
+            "status": "weak",
+            "weight": 4,
+            "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+            "orderRationale": "Builds on REST APIs, Docker.",
+            "prerequisitesNeeded": [
+              "rest_apis",
+              "docker"
+            ],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Show what you already did",
+                "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+              },
+              {
+                "stepNumber": 2,
+                "title": "If you have not used it yet",
+                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+              }
+            ],
+            "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+            "evidenceOfDone": [
+              "Repository showcasing distinct microservices with separate dependency manifests.",
+              "Circuit breaker and retry logic mitigating downstream service outages.",
+              "Centralized health check endpoints enabling container orchestration monitoring."
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
+            "effort": "Small"
           }
         ],
         "byStage": {
@@ -38221,58 +38229,11 @@
           ],
           "core": [
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Small"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -38318,12 +38279,12 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -38368,12 +38329,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -38417,12 +38378,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 12,
+              "stageOrder": 11,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -38467,12 +38428,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 13,
+              "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -38506,11 +38467,59 @@
               "effort": "Medium"
             }
           ],
-          "differentiators": []
+          "differentiators": [
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 13,
+              "required": "must",
+              "status": "weak",
+              "weight": 4,
+              "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Show what you already did",
+                  "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "If you have not used it yet",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Small"
+            }
+          ]
         },
         "totalSkillsToAcquire": 13,
-        "mustHaveCount": 13,
-        "niceToHaveCount": 0,
+        "mustHaveCount": 12,
+        "niceToHaveCount": 1,
         "rewrites": [
           {
             "originalBullet": "Attended 2-day workshop on Cloud Computing.",
@@ -38581,6 +38590,7 @@
           "grade": "D",
           "notEligible": false
         },
+        "guidance": "Significant gaps to address",
         "quality": {
           "value": 54,
           "low": 54,
@@ -39265,58 +39275,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Small"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -39362,12 +39325,12 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -39412,12 +39375,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -39461,12 +39424,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 12,
+              "stageOrder": 11,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -39511,12 +39474,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 13,
+              "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -39548,6 +39511,53 @@
               ],
               "resources": [],
               "effort": "Medium"
+            },
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 13,
+              "required": "must",
+              "status": "weak",
+              "weight": 4,
+              "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Show what you already did",
+                  "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "If you have not used it yet",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Small"
             }
           ],
           "byStage": {
@@ -39903,58 +39913,11 @@
             ],
             "core": [
               {
-                "skillId": "microservices",
-                "canonical": "Microservices Architecture",
-                "category": "backend",
-                "stage": "Core Role Skills",
-                "stageOrder": 8,
-                "required": "must",
-                "status": "weak",
-                "weight": 4,
-                "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-                "orderRationale": "Builds on REST APIs, Docker.",
-                "prerequisitesNeeded": [
-                  "rest_apis",
-                  "docker"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Show what you already did",
-                    "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "If you have not used it yet",
-                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                  }
-                ],
-                "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-                "evidenceOfDone": [
-                  "Repository showcasing distinct microservices with separate dependency manifests.",
-                  "Circuit breaker and retry logic mitigating downstream service outages.",
-                  "Centralized health check endpoints enabling container orchestration monitoring."
-                ],
-                "resources": [
-                  {
-                    "title": "roadmap.sh: Backend",
-                    "url": "https://roadmap.sh/backend"
-                  }
-                ],
-                "effort": "Small"
-              },
-              {
                 "skillId": "postgresql",
                 "canonical": "PostgreSQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -40000,12 +39963,12 @@
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 10,
+                "stageOrder": 9,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -40050,12 +40013,12 @@
                 "canonical": "MySQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 11,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -40099,12 +40062,12 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 12,
+                "stageOrder": 11,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -40149,12 +40112,12 @@
                 "canonical": "Stakeholder Management & Communication",
                 "category": "product_analytics",
                 "stage": "Core Role Skills",
-                "stageOrder": 13,
+                "stageOrder": 12,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -40188,11 +40151,59 @@
                 "effort": "Medium"
               }
             ],
-            "differentiators": []
+            "differentiators": [
+              {
+                "skillId": "microservices",
+                "canonical": "Microservices Architecture",
+                "category": "backend",
+                "stage": "Differentiators",
+                "stageOrder": 13,
+                "required": "must",
+                "status": "weak",
+                "weight": 4,
+                "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+                "orderRationale": "Builds on REST APIs, Docker.",
+                "prerequisitesNeeded": [
+                  "rest_apis",
+                  "docker"
+                ],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Show what you already did",
+                    "action": "If you have used Microservices Architecture at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "If you have not used it yet",
+                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                  }
+                ],
+                "exampleBullet": "[What you did] with Microservices Architecture in project \"Technical Project\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+                "evidenceOfDone": [
+                  "Repository showcasing distinct microservices with separate dependency manifests.",
+                  "Circuit breaker and retry logic mitigating downstream service outages.",
+                  "Centralized health check endpoints enabling container orchestration monitoring."
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Small"
+              }
+            ]
           },
           "totalSkillsToAcquire": 13,
-          "mustHaveCount": 13,
-          "niceToHaveCount": 0,
+          "mustHaveCount": 12,
+          "niceToHaveCount": 1,
           "rewrites": [
             {
               "originalBullet": "Attended 2-day workshop on Cloud Computing.",
@@ -45704,12 +45715,12 @@
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Potential fit with evidence gaps",
+        "overallStatus": "Low current fit",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps",
-            "score": 21
+            "fitStatus": "Low current fit · Grade D · Required shown 3/12",
+            "score": 8
           }
         ],
         "strongestEvidence": [],
@@ -45720,19 +45731,19 @@
           "MySQL"
         ],
         "missingCompetencies": [
-          "Microservices Architecture",
           "PostgreSQL",
           "Redis",
-          "DSA"
+          "DSA",
+          "SQL"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Missing requirement: DSA. Add a concrete project or work experience bullet.",
-          "Missing requirement: Caching Strategies. Add a concrete project or work experience bullet.",
-          "Missing requirement: Docker. Add a concrete project or work experience bullet."
+          "You used MySQL. Say in a bullet how it carries over to PostgreSQL.",
+          "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
+          "Only listed. Add one work or project bullet that shows where you used Java."
         ]
       },
       "audit": {
@@ -46117,58 +46128,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "microservices",
-            "canonical": "Microservices Architecture",
-            "category": "backend",
-            "stage": "Core Role Skills",
-            "stageOrder": 8,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-            "orderRationale": "Builds on REST APIs, Docker.",
-            "prerequisitesNeeded": [
-              "rest_apis",
-              "docker"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-              }
-            ],
-            "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-            "evidenceOfDone": [
-              "Repository showcasing distinct microservices with separate dependency manifests.",
-              "Circuit breaker and retry logic mitigating downstream service outages.",
-              "Centralized health check endpoints enabling container orchestration monitoring."
-            ],
-            "resources": [
-              {
-                "title": "roadmap.sh: Backend",
-                "url": "https://roadmap.sh/backend"
-              }
-            ],
-            "effort": "Medium"
-          },
-          {
             "skillId": "postgresql",
             "canonical": "PostgreSQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 8,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -46214,12 +46178,12 @@
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 10,
+            "stageOrder": 9,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -46264,12 +46228,12 @@
             "canonical": "MySQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 11,
+            "stageOrder": 10,
             "required": "must",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -46313,12 +46277,12 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 12,
+            "stageOrder": 11,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -46363,12 +46327,12 @@
             "canonical": "Stakeholder Management & Communication",
             "category": "product_analytics",
             "stage": "Core Role Skills",
-            "stageOrder": 13,
+            "stageOrder": 12,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -46399,6 +46363,53 @@
               "Turning findings into a recommendation"
             ],
             "resources": [],
+            "effort": "Medium"
+          },
+          {
+            "skillId": "microservices",
+            "canonical": "Microservices Architecture",
+            "category": "backend",
+            "stage": "Differentiators",
+            "stageOrder": 13,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+            "orderRationale": "Builds on REST APIs, Docker.",
+            "prerequisitesNeeded": [
+              "rest_apis",
+              "docker"
+            ],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+              }
+            ],
+            "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+            "evidenceOfDone": [
+              "Repository showcasing distinct microservices with separate dependency manifests.",
+              "Circuit breaker and retry logic mitigating downstream service outages.",
+              "Centralized health check endpoints enabling container orchestration monitoring."
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
             "effort": "Medium"
           }
         ],
@@ -46755,58 +46766,11 @@
           ],
           "core": [
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -46852,12 +46816,12 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -46902,12 +46866,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -46951,12 +46915,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 12,
+              "stageOrder": 11,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -47001,12 +46965,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 13,
+              "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -47040,11 +47004,59 @@
               "effort": "Medium"
             }
           ],
-          "differentiators": []
+          "differentiators": [
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 13,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            }
+          ]
         },
         "totalSkillsToAcquire": 13,
-        "mustHaveCount": 13,
-        "niceToHaveCount": 0,
+        "mustHaveCount": 12,
+        "niceToHaveCount": 1,
         "rewrites": [
           {
             "originalBullet": "Handled database connections and worked on forms.",
@@ -47175,6 +47187,7 @@
           "grade": "D",
           "notEligible": false
         },
+        "guidance": "Significant gaps to address",
         "quality": {
           "value": 50,
           "low": 50,
@@ -47859,58 +47872,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 8,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -47956,12 +47922,12 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -48006,12 +47972,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 11,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -48055,12 +48021,12 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 12,
+              "stageOrder": 11,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -48105,12 +48071,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 13,
+              "stageOrder": 12,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -48141,6 +48107,53 @@
                 "Turning findings into a recommendation"
               ],
               "resources": [],
+              "effort": "Medium"
+            },
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 13,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
               "effort": "Medium"
             }
           ],
@@ -48497,58 +48510,11 @@
             ],
             "core": [
               {
-                "skillId": "microservices",
-                "canonical": "Microservices Architecture",
-                "category": "backend",
-                "stage": "Core Role Skills",
-                "stageOrder": 8,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-                "orderRationale": "Builds on REST APIs, Docker.",
-                "prerequisitesNeeded": [
-                  "rest_apis",
-                  "docker"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                  }
-                ],
-                "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-                "evidenceOfDone": [
-                  "Repository showcasing distinct microservices with separate dependency manifests.",
-                  "Circuit breaker and retry logic mitigating downstream service outages.",
-                  "Centralized health check endpoints enabling container orchestration monitoring."
-                ],
-                "resources": [
-                  {
-                    "title": "roadmap.sh: Backend",
-                    "url": "https://roadmap.sh/backend"
-                  }
-                ],
-                "effort": "Medium"
-              },
-              {
                 "skillId": "postgresql",
                 "canonical": "PostgreSQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -48594,12 +48560,12 @@
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 10,
+                "stageOrder": 9,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -48644,12 +48610,12 @@
                 "canonical": "MySQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 11,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list MySQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -48693,12 +48659,12 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 12,
+                "stageOrder": 11,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -48743,12 +48709,12 @@
                 "canonical": "Stakeholder Management & Communication",
                 "category": "product_analytics",
                 "stage": "Core Role Skills",
-                "stageOrder": 13,
+                "stageOrder": 12,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -48782,11 +48748,59 @@
                 "effort": "Medium"
               }
             ],
-            "differentiators": []
+            "differentiators": [
+              {
+                "skillId": "microservices",
+                "canonical": "Microservices Architecture",
+                "category": "backend",
+                "stage": "Differentiators",
+                "stageOrder": 13,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+                "orderRationale": "Builds on REST APIs, Docker.",
+                "prerequisitesNeeded": [
+                  "rest_apis",
+                  "docker"
+                ],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                  }
+                ],
+                "exampleBullet": "[What you did] with Microservices Architecture in project \"Library Management System\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+                "evidenceOfDone": [
+                  "Repository showcasing distinct microservices with separate dependency manifests.",
+                  "Circuit breaker and retry logic mitigating downstream service outages.",
+                  "Centralized health check endpoints enabling container orchestration monitoring."
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              }
+            ]
           },
           "totalSkillsToAcquire": 13,
-          "mustHaveCount": 13,
-          "niceToHaveCount": 0,
+          "mustHaveCount": 12,
+          "niceToHaveCount": 1,
           "rewrites": [
             {
               "originalBullet": "Handled database connections and worked on forms.",
@@ -57060,8 +57074,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps",
-            "score": 53
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 9/12",
+            "score": 40
           }
         ],
         "strongestEvidence": [
@@ -57077,7 +57091,7 @@
           "Git"
         ],
         "missingCompetencies": [
-          "Microservices Architecture",
+          "Caching Strategies",
           "MySQL",
           "Stakeholder Management & Communication"
         ],
@@ -57086,9 +57100,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
-          "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-          "Skill \"DSA\" is mentioned but lacks depth or metric evidence."
+          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
+          "You used PostgreSQL. Say in a bullet how it carries over to MySQL.",
+          "Only listed. Add one work or project bullet that shows where you used DSA."
         ]
       },
       "audit": {
@@ -57375,58 +57389,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "microservices",
-            "canonical": "Microservices Architecture",
-            "category": "backend",
-            "stage": "Core Role Skills",
-            "stageOrder": 6,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-            "orderRationale": "Builds on REST APIs, Docker.",
-            "prerequisitesNeeded": [
-              "rest_apis",
-              "docker"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-              }
-            ],
-            "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-            "evidenceOfDone": [
-              "Repository showcasing distinct microservices with separate dependency manifests.",
-              "Circuit breaker and retry logic mitigating downstream service outages.",
-              "Centralized health check endpoints enabling container orchestration monitoring."
-            ],
-            "resources": [
-              {
-                "title": "roadmap.sh: Backend",
-                "url": "https://roadmap.sh/backend"
-              }
-            ],
-            "effort": "Medium"
-          },
-          {
             "skillId": "postgresql",
             "canonical": "PostgreSQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 6,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -57472,12 +57439,12 @@
             "canonical": "MySQL",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 8,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -57521,12 +57488,12 @@
             "canonical": "Stakeholder Management & Communication",
             "category": "product_analytics",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 8,
             "required": "must",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -57557,6 +57524,53 @@
               "Turning findings into a recommendation"
             ],
             "resources": [],
+            "effort": "Medium"
+          },
+          {
+            "skillId": "microservices",
+            "canonical": "Microservices Architecture",
+            "category": "backend",
+            "stage": "Differentiators",
+            "stageOrder": 9,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+            "orderRationale": "Builds on REST APIs, Docker.",
+            "prerequisitesNeeded": [
+              "rest_apis",
+              "docker"
+            ],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+              }
+            ],
+            "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+            "evidenceOfDone": [
+              "Repository showcasing distinct microservices with separate dependency manifests.",
+              "Circuit breaker and retry logic mitigating downstream service outages.",
+              "Centralized health check endpoints enabling container orchestration monitoring."
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
             "effort": "Medium"
           }
         ],
@@ -57813,58 +57827,11 @@
           ],
           "core": [
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -57910,12 +57877,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -57959,12 +57926,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -57998,11 +57965,59 @@
               "effort": "Medium"
             }
           ],
-          "differentiators": []
+          "differentiators": [
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            }
+          ]
         },
         "totalSkillsToAcquire": 9,
-        "mustHaveCount": 9,
-        "niceToHaveCount": 0,
+        "mustHaveCount": 8,
+        "niceToHaveCount": 1,
         "rewrites": [
           {
             "originalBullet": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
@@ -58096,6 +58111,7 @@
           "grade": "C",
           "notEligible": false
         },
+        "guidance": "Significant gaps to address",
         "quality": {
           "value": 87,
           "low": 87,
@@ -58677,58 +58693,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "microservices",
-              "canonical": "Microservices Architecture",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-              "orderRationale": "Builds on REST APIs, Docker.",
-              "prerequisitesNeeded": [
-                "rest_apis",
-                "docker"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                }
-              ],
-              "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-              "evidenceOfDone": [
-                "Repository showcasing distinct microservices with separate dependency manifests.",
-                "Circuit breaker and retry logic mitigating downstream service outages.",
-                "Centralized health check endpoints enabling container orchestration monitoring."
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "postgresql",
               "canonical": "PostgreSQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -58774,12 +58743,12 @@
               "canonical": "MySQL",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -58823,12 +58792,12 @@
               "canonical": "Stakeholder Management & Communication",
               "category": "product_analytics",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -58859,6 +58828,53 @@
                 "Turning findings into a recommendation"
               ],
               "resources": [],
+              "effort": "Medium"
+            },
+            {
+              "skillId": "microservices",
+              "canonical": "Microservices Architecture",
+              "category": "backend",
+              "stage": "Differentiators",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+              "orderRationale": "Builds on REST APIs, Docker.",
+              "prerequisitesNeeded": [
+                "rest_apis",
+                "docker"
+              ],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                }
+              ],
+              "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+              "evidenceOfDone": [
+                "Repository showcasing distinct microservices with separate dependency manifests.",
+                "Circuit breaker and retry logic mitigating downstream service outages.",
+                "Centralized health check endpoints enabling container orchestration monitoring."
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
               "effort": "Medium"
             }
           ],
@@ -59115,58 +59131,11 @@
             ],
             "core": [
               {
-                "skillId": "microservices",
-                "canonical": "Microservices Architecture",
-                "category": "backend",
-                "stage": "Core Role Skills",
-                "stageOrder": 6,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
-                "orderRationale": "Builds on REST APIs, Docker.",
-                "prerequisitesNeeded": [
-                  "rest_apis",
-                  "docker"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
-                  }
-                ],
-                "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
-                "evidenceOfDone": [
-                  "Repository showcasing distinct microservices with separate dependency manifests.",
-                  "Circuit breaker and retry logic mitigating downstream service outages.",
-                  "Centralized health check endpoints enabling container orchestration monitoring."
-                ],
-                "resources": [
-                  {
-                    "title": "roadmap.sh: Backend",
-                    "url": "https://roadmap.sh/backend"
-                  }
-                ],
-                "effort": "Medium"
-              },
-              {
                 "skillId": "postgresql",
                 "canonical": "PostgreSQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 7,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -59212,12 +59181,12 @@
                 "canonical": "MySQL",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 8,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Almost every role touches data; interviewers ask you to design a schema and write queries in MySQL.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -59261,12 +59230,12 @@
                 "canonical": "Stakeholder Management & Communication",
                 "category": "product_analytics",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -59300,11 +59269,59 @@
                 "effort": "Medium"
               }
             ],
-            "differentiators": []
+            "differentiators": [
+              {
+                "skillId": "microservices",
+                "canonical": "Microservices Architecture",
+                "category": "backend",
+                "stage": "Differentiators",
+                "stageOrder": 9,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
+                "orderRationale": "Builds on REST APIs, Docker.",
+                "prerequisitesNeeded": [
+                  "rest_apis",
+                  "docker"
+                ],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Master API contracts, service discovery, inter-service gRPC/REST communication, and circuit breaker resiliency patterns."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Build two independent microservices communicating via asynchronous events with graceful degradation policies."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
+                  }
+                ],
+                "exampleBullet": "[What you did] with Microservices Architecture in project \"High-Throughput Distributed Cache\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+                "evidenceOfDone": [
+                  "Repository showcasing distinct microservices with separate dependency manifests.",
+                  "Circuit breaker and retry logic mitigating downstream service outages.",
+                  "Centralized health check endpoints enabling container orchestration monitoring."
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              }
+            ]
           },
           "totalSkillsToAcquire": 9,
-          "mustHaveCount": 9,
-          "niceToHaveCount": 0,
+          "mustHaveCount": 8,
+          "niceToHaveCount": 1,
           "rewrites": [
             {
               "originalBullet": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",

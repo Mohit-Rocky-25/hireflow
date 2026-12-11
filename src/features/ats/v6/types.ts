@@ -6,7 +6,7 @@
 
 import type { ReqTag } from '../engine/jdTagger';
 import type { EligibilityCheck } from '../engine/eligibilityExtractor';
-import type { LearningPathResult } from '../engine/types';
+import type { ApplicationGuidance, LearningPathResult } from '../engine/types';
 
 export type { ReqTag } from '../engine/jdTagger';
 export type { EligibilityCheck, EligibilityKind } from '../engine/eligibilityExtractor';
@@ -77,6 +77,8 @@ export interface RoasterReportV6 {
   /** False until parameters fitted to human screeners ship. The report says "provisional". */
   calibrated: boolean;
   fit: ScoreWithRange & { grade: Grade; notEligible: boolean };
+  /** What to do next, from the grade. The evidence layer's "Insufficient evidence to evaluate" is kept. */
+  guidance: ApplicationGuidance;
   quality: ScoreWithRange;
   counts: Record<ScoredTag, Record<EvidenceLevel, number>>;
   eligibility: EligibilityCheck[];

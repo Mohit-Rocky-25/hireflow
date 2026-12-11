@@ -3,9 +3,10 @@
 // Pure function over the V5 evidence result: no scoring numbers live anywhere else.
 // ============================================================
 
-import type { AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
+import type { ApplicationGuidance, AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
+import { orderLearningByTag } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows } from './requirements';
 import { countLevels, fitWithRange, gradeFor } from './score';
@@ -26,7 +27,27 @@ export interface BuildReportInput {
   candidateYears: number;
   requiredYears?: number;
   usedAi: boolean;
+  /** The evidence layer's read-quality verdict; "Insufficient evidence to evaluate" is kept as is. */
+  evidenceGuidance?: ApplicationGuidance;
+  /** Experimental or unsupported domains never get "Ready to apply". */
+  domainTier?: 'supported' | 'experimental' | 'unsupported' | string;
   params?: V6Params;
+}
+
+/** Application guidance from the V6 grade. Readiness needs Required items in the post and a supported domain. */
+export function guidanceFromGrade(
+  grade: RoasterReportV6['fit']['grade'],
+  notEligible: boolean,
+  hasRequired: boolean,
+  evidenceGuidance?: ApplicationGuidance,
+  domainTier?: string
+): ApplicationGuidance {
+  if (evidenceGuidance === 'Insufficient evidence to evaluate') return evidenceGuidance;
+  if (notEligible) return 'Significant gaps to address';
+  const capped = !hasRequired || domainTier === 'experimental';
+  if (grade === 'A') return capped ? 'Apply after high-priority fixes' : 'Ready to apply';
+  if (grade === 'B') return 'Apply after high-priority fixes';
+  return 'Significant gaps to address';
 }
 
 const MAX_FIX_FIRST = 3;
@@ -104,10 +125,13 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
   if (rows.filter((r) => r.tag === 'required').length === 0) limits.push('No Required skills were found in the post.');
   limits.push('Real screening is done by people; this report shows what your resume makes easy or hard for them to see.');
 
+  const grade = gradeFor(fitRange.value, notEligible, p);
+  const hasRequired = rows.some((r) => r.tag === 'required');
   return {
     modelVersion: p.modelVersion,
     calibrated: p.calibrated,
-    fit: { ...fitRange, grade: gradeFor(fitRange.value, notEligible, p), notEligible },
+    fit: { ...fitRange, grade, notEligible },
+    guidance: guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier),
     quality: qualityScore(checks),
     counts: countLevels(rows),
     eligibility,
@@ -115,7 +139,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     qualityChecks: checks,
     fixFirst: orderFixFirst(rows, eligibility, checks),
     summary: summaryLine(rows),
-    learning: input.learning,
+    learning: orderLearningByTag(input.learning, rows),
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
@@ -124,3 +148,36 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
 }
 
 export const SCORED_TAGS: ScoredTag[] = ['required', 'preferred', 'duties'];
+
+/** TalentLens readiness for a V6 scan: status and score come from the V6 grade and Fit score. */
+export function readinessFromV6(
+  base: import('../engine/types').TalentLensReadiness,
+  v6: RoasterReportV6
+): import('../engine/types').TalentLensReadiness {
+  if (base.overallStatus === 'Insufficient evidence') {
+    return { ...base, bestFitRoles: base.bestFitRoles.map((r) => ({ ...r, score: v6.fit.value })) };
+  }
+  const byGrade = {
+    A: 'Strong fit',
+    B: 'Developing fit',
+    C: 'Potential fit with evidence gaps',
+    D: 'Low current fit',
+  } as const;
+  const status = byGrade[v6.fit.grade];
+  const req = v6.requirements.filter((r) => r.tag === 'required');
+  const shown = req.filter((r) => r.level !== 'missing' && r.level !== 'contradicted').length;
+  return {
+    ...base,
+    overallStatus: status,
+    bestFitRoles: base.bestFitRoles.map((r) => ({
+      ...r,
+      fitStatus: `${status} · Grade ${v6.fit.grade} · Required shown ${shown}/${req.length}`,
+      score: v6.fit.value,
+    })),
+    missingCompetencies: v6.requirements
+      .filter((r) => r.tag === 'required' && (r.level === 'missing' || r.level === 'contradicted'))
+      .map((r) => r.label)
+      .slice(0, 4),
+    threeNextActions: v6.fixFirst.map((f) => f.text).slice(0, 3),
+  };
+}
