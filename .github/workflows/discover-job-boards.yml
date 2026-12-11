@@ -1,0 +1,48 @@
+name: Discover employer job boards
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 1st of every month, 03:30 UTC
+    - cron: '30 3 1 * *'
+  push:
+    branches: ['data/**']
+
+concurrency:
+  group: discover-job-boards-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    name: Find public job boards and sync their India tech roles
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+      - run: npm ci
+      - name: Discover boards for employers not yet synced
+        run: npx tsx scripts/market/discover-job-boards.ts
+      - name: Sync every registered board
+        run: npm run market:sync
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Commit registry and role data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/market/registry/ src/data/market/live-companies/
+          if git diff --staged --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "data(market): discover job boards and sync live roles [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          fi

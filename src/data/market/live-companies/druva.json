@@ -16,11 +16,11 @@
       "id": "gh-8857583002",
       "title": "Sales Engineer",
       "level": "Mid-Level",
-      "desc": "About Druva: \nDruva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises...",
+      "desc": "Sales Engineer at Druva, Sales Engineering (Pune, Maharashtra, India). The posting centres on SQL, Azure, Operating Systems and Linux, plus 2 more skills.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Sales Engineering",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8857583002/?gh_jid=8857583002",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -38,9 +38,7 @@
         "Operating Systems",
         "Linux",
         "OAuth2 & JWT",
-        "Networking Protocols",
-        "AWS",
-        "Cybersecurity"
+        "Networking Protocols"
       ],
       "toolsAndTech": [
         "SQL",
@@ -48,30 +46,27 @@
         "Operating Systems",
         "Linux",
         "OAuth2 & JWT",
-        "Networking Protocols",
-        "AWS",
-        "Cybersecurity"
+        "Networking Protocols"
       ],
-      "responsibilities": [],
-      "requiredQualifications": [],
-      "fullText": "Sales Engineer\n\nLocation: Pune, Maharashtra, India\nDepartment: Sales Engineering\n\nAbout Druva: \nDruva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\n Trusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world.\nVisit druva.com and follow us on LinkedIn, X and Facebook.\n\n Position Summary \nDruva is seeking to hire a Sales Engineer with a focus on Data Protection with AI &amp;amp;Data Security. As a Sales Engineer, you will provide technical direction and business guidance to the regional sales teams. We are looking for a motivated and proactive\nindividual to help exceed sales targets by driving innovative technical programs, conducting customer demonstrations, POCs, and overseeing daily technical solutioning activities. You will be responsible for evangelizing, positioning, and\narchitecting Druva’s Data Protection, AI &amp;amp; Data Security Solutions to a mix of new &amp;amp; existing customer accounts in the region.\n\n Key Responsibilities \n• Demonstrates technical leadership and subject matter expertise on fully managed cloud-native SaaS, Endpoint &amp;amp; Server Data Protection, AI &amp;amp; Data Security, and Cyber Resiliency\n\n • Provides technical leadership and direction to customers and internal staff in the development of Druva solutions, supporting pre-sales activities within the assigned region\n\n • Leverage technical discovery and qualification fundamentals to establish rapport as a trusted advisor to develop and propose solutions that meet the technology and business requirements of prospective &amp;amp; existing customer accounts in the region\n\n • Meet business objectives by collaborating with Sales Executives in the region\n• Assist in delivering technical enablement to the Druva Channel Partner ecosystem\n\n Requirements \n\n• 5 to 8 years in technical customer-facing roles with at least 2+ years as a sales engineer working with enterprise software solutions\n\n • Intermediate-level knowledge of enterprise server backup technologies\n• Intermediate-level knowledge of Virtualization Platforms VMWare, HyperV, Nutanix &amp;amp; ProxMox.\n\n • Intermediate-level knowledge of Databases such as MS-SQL, Oracle, Azure SQL.\n• Working knowledge &amp;amp; understanding of AI concepts and tools. Hands on knowledge of Claude, Copilot would be added advantage.\n• Intermediate level knowledge of operating systems, including MS Windows, Linux,&amp; amp; macOS.\n• Experience with Active Directory, Entra ID, SSO, MFA, SCCM, and automated deployment tools.\n\n • Intermediate level of knowledge of industry AI.\n• Basic understanding of network technologies and protocols – TCP/IP, VLAN, DNS, switches, firewalls, routers, and proxies\n\n • Entrepreneurial - willing to go the extra mile, strong work ethic, resourceful, “get it\ndone” attitude\n\n • A highly energetic drive to meet goals with a strong hands-on, “can-do” approach\n• Strives in "
+      "preferredSkills": [],
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8814777002",
       "title": "Senior Staff Engineer, Product Security",
       "level": "Staff",
-      "desc": "About Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises,...",
+      "desc": "Senior Staff Engineer, Product Security at Druva, Engineering Product Security (Pune, Maharashtra, India). The posting centres on DevSecOps, Vulnerability Scanning, CI/CD Pipelines and Cybersecurity, plus 7 more skills. It asks for 6–10 years of experience.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Engineering Product Security",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "a1cd40c57bf7a002da9b1451c0f478008cefd42c1d4eba29368c0e68069a4835",
       "competencies": [
-        "java",
         "python",
         "golang",
         "typescript",
@@ -105,33 +100,22 @@
         "Data Encryption & SSL/TLS",
         "OAuth2 & JWT"
       ],
-      "responsibilities": [
-        "AI-First SDLC &amp; Shift-Left Automation: Architect and embed AI-driven security controls (SAST, DAST, SCA, Container, Secrets Detection) directly into CI/CD build pipelines and developer workflows, establishing an intelligent, highly automated AI-first SDLC.",
-        "Operational &amp; Strategic AI Security: Leverage AI tooling operationally (e.g., auto-triage, threat-model drafting, fix generation) while strategizing security controls for product-facing AI features.",
-        "AI &amp; Emerging Tech Threat Modeling: Assess risks specific to Generative and Agentic AI architectures, including MCP integrations, autonomous agents, tool-calling interfaces, multi-agent communication, prompt injections, and memory/context poisoning (OWASP Top 10 for LLMs / Agentic Apps).",
-        "Developer Guidance &amp; Vulnerability Remediation: Review code (Python, Go, Javascript, etc), triage findings, and partner with engineering to implement robust short and long-term security fixes.",
-        "Supply Chain &amp; Software Integrity: Manage third-party open-source risks, open-source dependency tracking, Software Bills of Materials (SBOMs), and secure MCP/agent server ecosystems.",
-        "Enablement &amp; Champions Program: Conduct secure coding workshops, train developers on secure AI usage, and help grow an active Security Champions network.",
-        "AppSec Fundamentals: Deep expertise in OWASP Top 10, CWE 25, threat modeling, cryptography, container security, and secure SDLC frameworks (SAMM, Microsoft SDL).",
-        "AI Security &amp; AI-First SDLC Expertise: Strong hands-on expertise with AI-first SDLC methodologies and reviewing AI security risks specifically around Agentic AI systems, MCP security (authorization, tool poisoning, confused deputy risks), and LLM security controls."
-      ],
-      "requiredQualifications": [
-        "Experience: 6–10 years of product security engineering experience in a SaaS environment, with a proven track record of technical leadership.",
-        "Operational AI Use-Cases: Experience using AI tools to optimize security engineering workflows (e.g., automating root-cause analysis, threat modeling assistance, automated policy generation).",
-        "Programming &amp; Tooling: Proficient in code review and scripting with Python, Go, or Javascript (hands-on development experience is a major plus). Hands-on with tools like Burp Suite, Snyk, OWASP ZAP, and CI/CD security scanners.",
-        "Education &amp; Certifications: Bachelor’s degree in CS/IT or equivalent. Relevant certifications (OSCP, OSWE, CSSLP, GIAC) or active community contributions (OWASP, BSides, NullCon, Black Hat, etc) are a plus."
-      ],
-      "fullText": "Senior Staff Engineer, Product Security\n\nLocation: Pune, Maharashtra, India\nDepartment: Engineering Product Security\n\nAbout Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world. \n\n Visit druva.com and follow us on LinkedIn , X and Facebook .\n\n Experience Level: 6–10 Years\n Domain: Product Security / AppSec / DevSecOps / AI Security / AI-First SDLC\n\n Role Summary \n We are looking for a hands-on Senior Staff Product Security Engineer to join and lead initiatives across our product security landscape. In this role, you will redefine modern Product Security by architecting an AI-first SDLC seamlessly integrating traditional AppSec with advanced AI security practices, automating shift-left pipelines, conducting rigorous threat models for core services and complex AI architectures, and leveraging cutting-edge AI tools to accelerate vulnerability remediation. You will partner directly with engineering leadership, Information Security, GRC, BuildOps, and DevOps teams to secure our SaaS products and safely enable cutting-edge agentic features.\n\n Role &amp; Responsibilities \n \n AI-First SDLC &amp; Shift-Left Automation: Architect and embed AI-driven security controls (SAST, DAST, SCA, Container, Secrets Detection) directly into CI/CD build pipelines and developer workflows, establishing an intelligent, highly automated AI-first SDLC.\n\n Operational &amp; Strategic AI Security: Leverage AI tooling operationally (e.g., auto-triage, threat-model drafting, fix generation) while strategizing security controls for product-facing AI features.\n\n AI &amp; Emerging Tech Threat Modeling: Assess risks specific to Generative and Agentic AI architectures, including MCP integrations, autonomous agents, tool-calling interfaces, multi-agent communication, prompt injections, and memory/context poisoning (OWASP Top 10 for LLMs / Agentic Apps).\n\n Developer Guidance &amp; Vulnerability Remediation: Review code (Python, Go, Javascript, etc), triage findings, and partner with engineering to implement robust short and long-term security fixes.\n\n Supply Chain &amp; Software Integrity: Manage third-party open-source risks, open-source dependency tracking, Software Bills of Materials (SBOMs), and secure MCP/agent server ecosystems.\n\n Enablement &amp; Champions Program: Conduct secure coding workshops, train developers on secure AI usage, and help grow an active Security Champions network.\n\n Skills &amp; Qualifications \n \n Experience: 6–10 years of product security engineering experience in a SaaS environment, with a proven track record of technical leadership.\n\n AppSec Fundamentals: Deep expertise in OWASP Top 10, CWE 25, threat modeling, cryptography, container security, and secure SDLC frameworks (SAMM, Microsoft SDL).\n\n AI Security &amp; AI-First SDLC Expertise: Strong hands-on exp"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8720275002",
       "title": "Senior Staff Software Engineer",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer \n\n About Druva:\n\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protect...",
+      "desc": "Senior Staff Software Engineer at Druva, CloudApps (Hyderabad, Andhra Pradesh, India). The posting centres on Go, Python, C++ and Java, plus 8 more skills. It asks for 6–9 years of experience.",
       "location": "Hyderabad, Andhra Pradesh, India",
       "workplaceType": "unspecified",
       "department": "CloudApps",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002",
       "lastVerified": "2026-12-01T18:55:41.170Z",
       "confidence": "high",
@@ -143,6 +127,7 @@
         "golang",
         "aws",
         "kubernetes",
+        "ml",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -156,9 +141,8 @@
         "AWS",
         "Azure",
         "Generative AI",
-        "Jira & Agile",
         "Kubernetes",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
       ],
       "toolsAndTech": [
         "Go",
@@ -171,41 +155,25 @@
         "AWS",
         "Azure",
         "Generative AI",
-        "Jira & Agile",
         "Kubernetes",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
       ],
-      "responsibilities": [
-        "Excellent programming skills along with Data structures, Algorithms, Design Concepts",
-        "Excellent written and verbal communication skills",
-        "The Engineer's role is to be the technical leader in building enterprise grade scalable, performant systems which deliver the required functionality to the customers delight.",
-        "Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product.",
-        "Suggest and propose solutions to complex design problems.",
-        "Identify areas of engineering improvements to the product and work with product architects and the team to address them.",
-        "Should be able to technically guide junior engineers with feature design and review design and implementation done by junior engineers.",
-        "Should be able to generate detailed Specs for development via GenAI."
-      ],
-      "requiredQualifications": [
-        "6 – 9 years of experience, preferably in a product company.",
-        "Extensive hands-on experience in Go/Python/C/C++/Java or any other Object-Oriented Language",
-        "Strong experience in working with SoA (Service oriented Architecture)",
-        "Experience in Cloud Technologies (AWS/Azure).",
-        "Experience with third party API integrations at scale (preferred).",
-        "Hands-on experience with at least one of the GenAI based development. (Cursor/Claude/Co-pilot/Windsurf/etc).",
-        "Familiar with Agile methodologies like Scrum etc.",
-        "Knowledge of the Backup and Recovery domain will be an advantage."
-      ],
-      "fullText": "Senior Staff Software Engineer\n\nLocation: Hyderabad, Andhra Pradesh, India\nDepartment: CloudApps\n\nSenior Staff Software Engineer \n\n About Druva:\n\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world.\n\n Visit druva.com and follow us on LinkedIn , X and Facebook .\n\n About Role: \n\n This role will be with Cloud Apps Org in Hyderabad, responsible for building key SaaS and Identity workloads. This team is responsible for providing architectural components for supporting core operations of multiple SaaSApps workloads. \n\n As a Senior Staff Software Engineer in the platform team, you will be responsible for the design and implementation of software modules owned by a team. Your primary focus will be on the development of all backend server-side components and ensuring high performance and responsiveness from the front end. You will guide and mentor junior team members by reviewing their code and designs to ensure that they are writing well designed and high-quality code. This role requires excellent communication skills as you will need to collaborate across teams.\n\n Key Skills \n\n 6 – 9 years of experience, preferably in a product company.\n\n Extensive hands-on experience in Go/Python/C/C++/Java or any other Object-Oriented Language\n\n Excellent programming skills along with Data structures, Algorithms, Design Concepts\n\n Strong experience in working with SoA (Service oriented Architecture)\n\n Experience in Cloud Technologies (AWS/Azure).\n\n Experience with third party API integrations at scale (preferred).\n\n Hands-on experience with at least one of the GenAI based development. (Cursor/Claude/Co-pilot/Windsurf/etc).\n\n Desirable Skills: \n\n Excellent written and verbal communication skills\n\n Familiar with Agile methodologies like Scrum etc.\n\n Knowledge of the Backup and Recovery domain will be an advantage.\n\n Working knowledge of Dockers and Kubernetes will be an advantage.\n\n Knowledge of CRM platforms such as Salesforce or Microsoft Dynamics 365, or identity providers such as Microsoft Entra ID, Okta, and Active Directory, will be an advantage.\n\n Role and Responsibilities: \n\n The Engineer's role is to be the technical leader in building enterprise grade scalable, performant systems which deliver the required functionality to the customers delight.\n\n Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product.\n\n Suggest and propose solutions to complex design problems.\n\n Identify areas of engineering improvements to the product and work with product architects and the team to address them.\n\n Should be able to technically guide junior engineers with feature design and review design and implementation done by junior engineers.\n\n Should be able to generate detailed Specs for development via GenAI.\n\n Shoul"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9
+      },
+      "firstSeen": "2026-12-01T18:55:41.170Z"
     },
     {
       "id": "gh-7892681002",
       "title": "Senior Staff Software Engineer (DataLake) ",
       "level": "Staff",
-      "desc": "About Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises,...",
+      "desc": "Senior Staff Software Engineer (DataLake)  at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on AWS, Generative AI, Python and C++, plus 6 more skills. It asks for 5–7 years of experience.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7892681002/?gh_jid=7892681002",
       "lastVerified": "2026-11-28T09:59:25.516Z",
       "confidence": "high",
@@ -214,9 +182,9 @@
       "competencies": [
         "java",
         "python",
-        "golang",
         "aws",
         "kubernetes",
+        "ml",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -229,8 +197,7 @@
         "Data Structures",
         "Algorithms",
         "System Design",
-        "Kubernetes",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
       "toolsAndTech": [
         "AWS",
@@ -242,37 +209,24 @@
         "Data Structures",
         "Algorithms",
         "System Design",
-        "Kubernetes",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
-      "responsibilities": [
-        "Nice to have: Data modelling for OLAP workloads, Scalability design and query optimisations",
-        "Excellent written and verbal communication skills",
-        "The Sr. Software Engineer's role is to be the technical leader in building enterprise-grade scalable, performant systems which deliver the required functionality to the customers and delight them",
-        "Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product.",
-        "Suggest and propose solutions to complex design problems.",
-        "Identify areas of engineering improvements to the product and work with product architects and the team to address them.",
-        "Should be able to technically guide junior engineers with feature design and implementation.",
-        "Review design and implementation done by junior engineers."
-      ],
-      "requiredQualifications": [
-        "AI first mindset to software development, having experience using genAI during various phases of software development lifecycle from design to code to test using tools like 'cursor'",
-        "5-7 years of experience, preferably in a product company, building global scale distributed SaaS applications that handle petabytes of data.",
-        "Hands-on experience in the design and development of complex products",
-        "Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.",
-        "Working knowledge of Dockers and Kubernetes will be an advantage"
-      ],
-      "fullText": "Senior Staff Software Engineer (DataLake) \n\nLocation: Pune, Maharashtra, India\nDepartment: Foundation Technology\n\nAbout Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world. \n\n Visit druva.com and follow us on LinkedIn , X and Facebook \n\n Profile – Senior Staff Software Engineer\n\n Druva delivers Data Protection and Management for the cloud era. Druva Cloud Platform is built on AWS and offered as-a-Service; customers drive down costs by up to 50 percent by freeing themselves from the burden of unnecessary hardware, capacity planning, and software management. Druva is trusted worldwide by over 4,000 companies at the forefront of embracing the cloud. Druva is a privately held company headquartered in Sunnyvale, California, and is funded by Sequoia Capital, Viking Global Investors, Tenaya Capital, Riverwood Capital, and Nexus Partners.\n\n Please do visit us at:\n\n https://www.linkedin.com/company/druva/mycompany/ \n\n https://www.druva.com/about/ \n\n https://www.druva.com/blog/ \n\n The Data team within Foundation processes data at scale. It builds and operates tools that scan petabytes of data to extract insights. The team builds indices and views for semi-structured data to facilitate analytics, using both in-house and off-the-shelf tools. \n\n . The team diligently keeps track of newer services, storage tiers, and various aspects of existing AWS services to take advantage of the continuous evolution of services and use them effectively in the background.\n\n As a Sr. Software Engineer, you will be providing technical leadership to create high-quality software by owning low level , design and implementation of services within a product. This role will require excellent communication skills as you will collaborate with Product Management to refine requirements, product architects to propose design changes, and other product owners to drive features to completion with good quality. \n\n Key Skill \n\n AI first mindset to software development, having experience using genAI during various phases of software development lifecycle from design to code to test using tools like 'cursor'\n\n 5-7 years of experience, preferably in a product company, building global scale distributed SaaS applications that handle petabytes of data.\n\n Hands-on experience in the design and development of complex products\n\n Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.\n\n A strong understanding of complex concepts related to computer architecture, data structures, algorithms, design concepts, and programming practices. \n\n Nice to have: Data modelling for OLAP workloads, Scalability design and query optimisations\n\n Desirable Skills: \n\n Excellent written and verbal communication skills\n\n Working knowledge of Dockers and Kubernetes will be an advantage\n\n Role and Respo"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7
+      },
+      "firstSeen": "2026-11-28T09:59:25.516Z"
     },
     {
       "id": "gh-8207141002",
       "title": "Senior Staff Software Engineer, Distributed Systems",
       "level": "Staff",
-      "desc": "About Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises,...",
+      "desc": "Senior Staff Software Engineer, Distributed Systems at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on Distributed Systems, AWS, Generative AI and Python, plus 7 more skills. It asks for 5–7 years of experience.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002",
       "lastVerified": "2026-11-28T09:59:25.516Z",
       "confidence": "high",
@@ -281,9 +235,10 @@
       "competencies": [
         "java",
         "python",
-        "golang",
         "aws",
         "kubernetes",
+        "ml",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -297,8 +252,7 @@
         "Data Structures",
         "Algorithms",
         "System Design",
-        "Kubernetes",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
       "toolsAndTech": [
         "Distributed Systems",
@@ -311,37 +265,24 @@
         "Data Structures",
         "Algorithms",
         "System Design",
-        "Kubernetes",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
-      "responsibilities": [
-        "Nice to have: Data modelling for OLAP workloads, Scalability design and query optimisations",
-        "Excellent written and verbal communication skills",
-        "The Sr. Software Engineer's role is to be the technical leader in building enterprise-grade scalable, performant systems which deliver the required functionality to the customers and delight them",
-        "Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product.",
-        "Suggest and propose solutions to complex design problems.",
-        "Identify areas of engineering improvements to the product and work with product architects and the team to address them.",
-        "Should be able to technically guide junior engineers with feature design and implementation.",
-        "Review design and implementation done by junior engineers."
-      ],
-      "requiredQualifications": [
-        "AI first mindset to software development, having experience using genAI during various phases of software development lifecycle from design to code to test using tools like 'cursor'",
-        "5-7 years of experience, preferably in a product company, building global scale distributed SaaS applications that handle petabytes of data.",
-        "Hands-on experience in the design and development of complex products",
-        "Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.",
-        "Working knowledge of Dockers and Kubernetes will be an advantage"
-      ],
-      "fullText": "Senior Staff Software Engineer, Distributed Systems\n\nLocation: Pune, Maharashtra, India\nDepartment: Foundation Technology\n\nAbout Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world. \n\n Visit druva.com and follow us on LinkedIn , X and Facebook .\n\n The Data team within Foundation processes data at scale. It builds and operates tools that scan petabytes of data to extract insights. The team builds indices and views for semi-structured data to facilitate analytics, using both in-house and off-the-shelf tools. \n\n . The team diligently keeps track of newer services, storage tiers, and various aspects of existing AWS services to take advantage of the continuous evolution of services and use them effectively in the background.\n\n As a Sr. Software Engineer, you will be providing technical leadership to create high-quality software by owning low level , design and implementation of services within a product. This role will require excellent communication skills as you will collaborate with Product Management to refine requirements, product architects to propose design changes, and other product owners to drive features to completion with good quality. \n\n Key Skill \n\n AI first mindset to software development, having experience using genAI during various phases of software development lifecycle from design to code to test using tools like 'cursor'\n\n 5-7 years of experience, preferably in a product company, building global scale distributed SaaS applications that handle petabytes of data.\n\n Hands-on experience in the design and development of complex products\n\n Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.\n\n A strong understanding of complex concepts related to computer architecture, data structures, algorithms, design concepts, and programming practices. \n\n Nice to have: Data modelling for OLAP workloads, Scalability design and query optimisations\n\n Desirable Skills: \n\n Excellent written and verbal communication skills\n\n Working knowledge of Dockers and Kubernetes will be an advantage\n\n Role and Responsibilities: \n\n The Sr. Software Engineer's role is to be the technical leader in building enterprise-grade scalable, performant systems which deliver the required functionality to the customers and delight them\n\n Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product.\n\n Suggest and propose solutions to complex design problems.\n\n Identify areas of engineering improvements to the product and work with product architects and the team to address them.\n\n Should be able to technically guide junior engineers with feature design and implementation.\n\n Review design and implementation done by junior engineers.\n\n Should be able to independently handle complex escalat"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7
+      },
+      "firstSeen": "2026-11-28T09:59:25.516Z"
     },
     {
       "id": "gh-8192672002",
       "title": "Senior Staff Software Engineer - Engineering Escalations ",
       "level": "Staff",
-      "desc": "About Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises,...",
+      "desc": "Senior Staff Software Engineer - Engineering Escalations  at Druva, Engineering Escalations (Pune, Maharashtra, India). The posting centres on Python, Linux, Data Structures and Algorithms, plus 4 more skills. It asks for 6–9 years of experience.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Engineering Escalations",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8192672002/?gh_jid=8192672002",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -351,6 +292,7 @@
         "python",
         "golang",
         "aws",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -361,8 +303,7 @@
         "Go",
         "Distributed Systems",
         "AWS",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
       ],
       "toolsAndTech": [
         "Python",
@@ -372,39 +313,24 @@
         "Go",
         "Distributed Systems",
         "AWS",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
       ],
-      "responsibilities": [
-        "Excellent programming skills along with Data structures, Algorithms, and Design Concepts.",
-        "Strong problem-solving skills and demonstrated ability to articulate and present technical solutions.",
-        "Strong interpersonal and communication skills, both written and verbal, with the ability to develop and maintain working relationships at all levels, both with customers and internal stakeholders.",
-        "Exposure to specific technologies around Office 365/VMWare/HyperV/Nutanix/FS/NAS",
-        "Suggest and propose solutions to complex design problems for respective technology/workload.",
-        "Fix Product Bugs and deliver code changes to Production.",
-        "Work closely with the Sales/Tech Support/Customer Success/Professional Services team assisting them on their POCs and Implementation Projects.",
-        "Own and drive the Cloud Production issues for investigation and RCA, delivering a solution and working with the extended development teams."
-      ],
-      "requiredQualifications": [
-        "6 -9 years of experience in a combination of Development and Sustenance roles.",
-        "Extensive hands-on experience in Go/Python on Unix/Linux or Windows platform.",
-        "Experience in enterprise software, deep knowledge of software development including threading, network, and disk IO, data transformations, data integrity, systems management, systems administration, and monitoring.",
-        "6+ years of software development experience in Python/Golang",
-        "Experience in the development of complex, scale-out, distributed systems based on Service Oriented Architecture/Micro services",
-        "Experience in Cloud Technologies (preferably AWS)",
-        "Knowledge of the Backup or Storage domain will be an advantage."
-      ],
-      "fullText": "Senior Staff Software Engineer - Engineering Escalations \n\nLocation: Pune, Maharashtra, India\nDepartment: Engineering Escalations\n\nAbout Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world. \n\n Visit druva.com and follow us on LinkedIn , X and Facebook .\n\n As a Senior Staff Software Engineer - Escalations, you will be responsible for fixing product bugs and delivering code changes to the Production part of product reliability, resiliency, stability &amp; sustenance for all Druva SaaS Customers.\n\n This role will require excellent communication skills as you will collaborate with Product Management, CloudOps, Development &amp; Customer-Facing Teams to refine requirements, product architects to propose architectural changes, and other product owners to drive features for usability/supportability/quality. \n\n Key Skills: \n\n 6 -9 years of experience in a combination of Development and Sustenance roles.\n\n Extensive hands-on experience in Go/Python on Unix/Linux or Windows platform.\n\n Excellent programming skills along with Data structures, Algorithms, and Design Concepts.\n\n Strong problem-solving skills and demonstrated ability to articulate and present technical solutions.\n\n Strong interpersonal and communication skills, both written and verbal, with the ability to develop and maintain working relationships at all levels, both with customers and internal stakeholders.\n\n Experience in enterprise software, deep knowledge of software development including threading, network, and disk IO, data transformations, data integrity, systems management, systems administration, and monitoring.\n\n Desirable Skills: \n\n Exposure to specific technologies around Office 365/VMWare/HyperV/Nutanix/FS/NAS\n\n 6+ years of software development experience in Python/Golang\n\n Experience in the development of complex, scale-out, distributed systems based on Service Oriented Architecture/Micro services\n\n Experience in Cloud Technologies (preferably AWS)\n\n Knowledge of the Backup or Storage domain will be an advantage. \n\n Role and Responsibilities: \n\n Suggest and propose solutions to complex design problems for respective technology/workload.\n\n Fix Product Bugs and deliver code changes to Production.\n\n Work closely with the Sales/Tech Support/Customer Success/Professional Services team assisting them on their POCs and Implementation Projects. \n\n Own and drive the Cloud Production issues for investigation and RCA, delivering a solution and working with the extended development teams.\n\n Drive validation of future releases in a staging environment for customer use cases, a gatekeeper for product release and quality assurance.\n\n Partner with respective scrum teams and Product Management for feature design &amp; product improvements.\n\n Ensure communication flows well cross-functionally for "
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-7775798002",
       "title": "Senior Staff Software Engineer (Distributed Filesystem)",
       "level": "Staff",
-      "desc": "About Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises,...",
+      "desc": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 7 more skills. It asks for 6+ years of experience.",
       "location": "Pune",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse ATS Feed",
+      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7775798002/?gh_jid=7775798002",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -413,9 +339,9 @@
       "competencies": [
         "java",
         "python",
-        "golang",
         "aws",
         "kubernetes",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -427,12 +353,9 @@
         "C++",
         "Java",
         "Linux",
-        "Data Structures",
         "Microservices",
         "Docker",
-        "Kubernetes",
-        "Generative AI",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
       "toolsAndTech": [
         "AWS",
@@ -443,34 +366,15 @@
         "C++",
         "Java",
         "Linux",
-        "Data Structures",
         "Microservices",
         "Docker",
-        "Kubernetes",
-        "Generative AI",
-        "Computer Science Fundamentals"
+        "Kubernetes"
       ],
-      "responsibilities": [
-        "Improving resiliency of the filesystem with periodic incremental consistency checks, both for petabytes of metadata and hundreds of petabytes of data residing in the cloud. Metadata versioning and change tracking.",
-        "Third-party secondary storage appliance integration for data centre data protection.",
-        "Extend the filesystem to store a variety of workloads beyond files/folders, e.g., emails and messages",
-        "Optimise the filesystem for cost using strategies and algorithms to reduce cloud cost (eg. leveraging cheaper cloud storage tiers and reducing IO requests)",
-        "Develop tools that help debug production issues more efficiently",
-        "Excellent written and verbal communication skills",
-        "The Sr. Software Engineer's role is to be the technical owner in building enterprise-grade, scalable, performant systems which deliver the required functionality",
-        "Should be able to design and implement sufficiently large and complex features and/or architectural improvements to the product."
-      ],
-      "requiredQualifications": [
-        "6+ years of experience, preferably in a product company with exposure to storage architectures.",
-        "Strong demonstrable experience in systems programming, especially in multithreading, synchronization, fault tolerance and data consistency at scale.",
-        "Hands-on experience in the design and development of complex products.",
-        "Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.",
-        "Experience in working with SoA (Service-oriented Architecture), especially in the service’s backend.",
-        "Experience in Cloud Technologies (preferably AWS) will be advantageous",
-        "Working knowledge of Docker and Kubernetes will be an advantage",
-        "Working knowledge of storage and file systems, including file system consistency checks."
-      ],
-      "fullText": "Senior Staff Software Engineer (Distributed Filesystem)\n\nLocation: Pune\nDepartment: Foundation Technology\n\nAbout Druva\n Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.\n\nTrusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world. \n\n Visit druva.com and follow us on LinkedIn , X and Facebook .\n\n The Foundation team at Druva is responsible for designing a highly performant and scalable cloud file system on the Druva cloud in AWS. This file system is used to back up billions of files per day, translating to millions of metadata requests per second across regions. To build this petabyte-scale, distributed, services-oriented cloud file system, various key concepts like file system metadata, versioning, and eventual consistency are used along with leveraging various AWS services like S3, DDB, and Kinesis. A purpose-built key-value store is used for managing these metadata requests. While the core file storage engine provides the backup storage for all the Druva products, allied components like the indexing engine, key-value store, and big data pipeline provide scalable search, analytics, and compliance services. The team diligently keeps track of newer services, storage tiers, and various aspects of existing AWS services to take advantage of the continuous evolution of services and use them effectively in the background.\n\n As a Sr. Software Engineer in the filesystem team, you will be providing technical ownership to create high-quality software by owning the design and implementation of features within the filesystem. This role will require excellent communication skills as you will collaborate with architects and other senior engineers to refine requirements, and other product owners to drive features to completion with good quality. \n\n Some of the key areas the team is working on \n\n Improving resiliency of the filesystem with periodic incremental consistency checks, both for petabytes of metadata and hundreds of petabytes of data residing in the cloud. Metadata versioning and change tracking.\n\n Third-party secondary storage appliance integration for data centre data protection.\n\n Extend the filesystem to store a variety of workloads beyond files/folders, e.g., emails and messages\n\n Optimise the filesystem for cost using strategies and algorithms to reduce cloud cost (eg. leveraging cheaper cloud storage tiers and reducing IO requests)\n\n Develop tools that help debug production issues more efficiently\n\n Key Skill \n\n 6+ years of experience, preferably in a product company with exposure to storage architectures.\n\n Strong demonstrable experience in systems programming, especially in multithreading, synchronization, fault tolerance and data consistency at scale.\n\n Hands-on experience in the design and development of complex products. \n\n Extensive hands-on experience in Go/Python/C/C++/Java on Unix/Linux platforms.\n\n "
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 6
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     }
   ]
 }

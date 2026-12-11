@@ -15,77 +15,53 @@
     {
       "id": "gh-7781659",
       "title": "Applications Engineer 2",
-      "level": "Mid-Level (L2/SDE-2)",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "level": "Mid-Level",
+      "desc": "Applications Engineer 2 at Twilio India, Sales Operations (remote, open to India). The posting centres on JavaScript, SQL, Python and Snowflake, plus 1 more skill. It asks for 3+ years of experience and a bachelor's degree.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Sales Operations",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7781659",
       "lastVerified": "2026-12-07T11:13:03.027Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "219255f7db1269a9a4ac3550b659d74cecfd5434d091d3adbe2da33e9e2289fd",
       "competencies": [
-        "java",
         "python",
-        "react",
         "typescript",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "JavaScript",
-        "CI/CD Pipelines",
-        "System Design",
-        "Root Cause Analysis & Debugging",
         "SQL",
         "Python",
-        "Snowflake"
+        "Snowflake",
+        "Root Cause Analysis & Debugging"
       ],
       "toolsAndTech": [
-        "Next.js",
         "JavaScript",
-        "CI/CD Pipelines",
-        "System Design",
-        "Root Cause Analysis & Debugging",
         "SQL",
         "Python",
-        "Snowflake"
+        "Snowflake",
+        "Root Cause Analysis & Debugging"
       ],
-      "responsibilities": [
-        "Work with the GTM Automation Systems team on evolving a Salesforce data model that is technically scalable, easily reportable, and functionally intuitive for end users.",
-        "Utilize SOQL API’s, Apex controllers, Apex Web Services, Apex callouts, and other development tools to build custom functionality that tailors our sales systems to our unique business and operating model.",
-        "Participate in technical analysis activities together and document requirements for application Integration and also involved in integration design activities working with architects and other stakeholders.",
-        "Review and assure quality in all code entering our codebase.",
-        "Continually evaluate and refactor our existing codebase for increased extensibility.",
-        "Ability to learn new technologies depending on project requirements.",
-        "Advanced flow development",
-        "API integrations (ETL, marketing tools, ERP, analytics)"
-      ],
-      "requiredQualifications": [
-        "3+ years experience with Apex, LWC, SOQL , Javascript with Agile development practices",
-        "Comprehensive experience on debugging and troubleshooting in Salesforce",
-        "Experience in identifying common blind spots and bugs in Salesforce",
-        "Experience in working with and optimizing millions of rows of data",
-        "Proficiency in developing unit tests with assertions for core functionality",
-        "Experience in AgentForce, Einstein, AI tools/technologies",
-        "Experience in SQL, Python, Data Cloud, Snowflake",
-        "Experience developing and deploying through Heroku"
-      ],
-      "fullText": "Applications Engineer 2\n\nLocation: Remote - India\nDepartment: Sales Operations\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Applications Engineer 2 \n\n About the job \n\n Twilio is looking for a Salesforce Developer to join the GTM Automation team. This is a great role for an experienced Salesforce developer looking to work more closely with the business, apply their mastery on the Salesforce platform to deliver impact, and expand the breadth of exposure beyond Salesforce. You will be in the unique position of joining a growing development team that you can learn with and help shape. \n\n You are right for this role if you excel at solving multi-faceted problems, managing large volumes of data, and building world-class tools that drive impact. The ideal candidate is able to deeply understand the core business problem being addressed, balance speed and quality, and provide solution alternatives. You are a results-oriented individual who is motivated to tackle complex problems, has a \"can do\" attitude, and is comfortable asking questions.\n\n Responsibilities \n\n In this role, you’ll:\n\n Work with the GTM Automation Systems team on evolving a Salesforce data model that is technically scalable, easily reportable, and functionally intuitive for end users.\n\n Utilize SOQL API’s, Apex controllers, Apex Web Services, Apex callouts, and other development tools to build custom functionality that tailors our sales systems to our unique business and operating model.\n\n Participate in technical analysis activities together and document requirements for application Integration and also involved in integration design activities working with architects and other stakeholders.\n\n Review and assure quality in all code entering our codebase.\n\n Continually evaluate and refactor our existing codebase for increased extensibility.\n\n Ability to learn new technologies depending on project requirements.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 3+ years experience with Apex, LWC, SOQL , Javascript with Agile development practices\n\n Advanced flow development\n\n API integrations (ETL, marketing tools, ERP, analytics)\n\n Data architecture support\n\n Performance o"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      },
+      "firstSeen": "2026-12-07T11:13:03.027Z"
     },
     {
       "id": "gh-8258587",
       "title": "Machine Learning Engineer (L3)",
       "level": "Mid-Level",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 3 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -93,114 +69,75 @@
       "contentHash": "5258a511ca4a48451c666457bf944b7fae723ceb4eb3d5ae6fea43d1e4b97df5",
       "competencies": [
         "python",
-        "golang",
-        "react",
         "aws",
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms",
-        "Natural Language Processing"
+        "Algorithms"
       ],
       "toolsAndTech": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms",
-        "Natural Language Processing"
+        "Algorithms"
       ],
-      "responsibilities": [
-        "Build out new functionality within a fast moving product seeing rapid adoption.",
-        "Take a nebulous idea, design a rigorous experiment, and execute it within weeks.",
-        "Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.",
-        "Build ML systems that hold up at Twilio scale.",
-        "Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.",
-        "Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.",
-        "Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.",
-        "Deep expertise in the design, architecture, and deployment of production-grade ML/AI systems, including LLM orchestration, embedding models, and vector stores."
-      ],
-      "requiredQualifications": [
-        "5+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.",
-        "Proficiency in Python programming language.",
-        "Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.",
-        "Experience in building cloud-based services using AWS, GCP, or Azure.",
-        "Prior experience building autonomous agents that handle multi-turn conversations and maintain long-term context/consistency.",
-        "Prior experience working in a globally distributed team."
-      ],
-      "fullText": "Machine Learning Engineer (L3)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Machine Learning Engineer.\n\n About the job \n\n This position is needed to build the foundational AI/ML capabilities that power intelligent engagement experiences for Twilio customers - letting any application, human or AI agent, or channel know who a customer is, what they have done, and how best to reach them. This role requires a builder and curious mindset, someone who can bridge the gap across theoretical research, production-grade experimentation and enterprise quality software and lead rapid research cycles to solve complex problems regarding contextual intelligence and large scale ML problems ensuring every interaction feels seamless and personalized.\n\n Responsibilities \n\n In this role, you’ll:\n\n Build out new functionality within a fast moving product seeing rapid adoption. \n\n Take a nebulous idea, design a rigorous experiment, and execute it within weeks.\n\n Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.\n\n Build ML systems that hold up at Twilio scale. \n\n Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.\n\n Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 5+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.\n\n Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.\n\n Proficiency in Python programming language.\n\n Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.\n\n Deep expertise in the design, architecture, and deployment of production-grade ML/AI systems, including LLM orchestration, embedding models, and vector stores.\n\n Strong fundamentals of statistical machine learning algorithms, transformer models"
+      "preferredSkills": [],
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8213730",
       "title": "Personalized Support Engineer",
       "level": "Mid-Level",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Personalized Support Engineer at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging, Jira and Jira & Agile. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8213730",
       "lastVerified": "2026-12-01T18:55:41.170Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "2e4dc6703fff586b43c90513b5cea29c0d69628bfa1c815bb24cb94fd938dd05",
       "competencies": [
-        "react",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Next.js",
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
       ],
-      "responsibilities": [
-        "BE AN OWNER: Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams.",
-        "WEAR THE CUSTOMER SHOES: Work with our customers' and partners' developers, architects, and support personnel to resolve problems with potentially very costly and far-reaching consequences.",
-        "EMPOWER OTHERS: Collaborate with your teammates, the Twilio Product and Engineering teams including filing JIRAs to report reproducible bugs.",
-        "RUTHLESSLY PRIORITIZE: Be ready to assist our customers when they need us. This position may require working an irregular shift, including the weekend/holidays (Shifts are subject to change based on evolving team and customer needs).",
-        "Fluent in English language (both oral and written)",
-        "Supporting customers with service level agreements (SLAs) of 3 hours or less, utilizing a ticket system such as Zendesk.",
-        "Excellence in task prioritization and evaluation of situational urgency.",
-        "Enthusiasm for interacting and collaborating with other departments within Twilio in your search for the solutions our customers need."
-      ],
-      "requiredQualifications": [
-        "2+ years’ experience in a client-facing technical role, preferably in supporting REST API and ability to understand and troubleshoot issues with cloud solutions.",
-        "Experience working with top tier customers.",
-        "Advanced time management skills and proficiency at developing workflows to increase troubleshooting efficiency while still following standard processes and procedures.",
-        "Ability to stand in the customer’s shoes and demonstrated dedication to the customer experience.",
-        "Previous exposure or knowledge of Twilio products",
-        "Experience working with JIRA, Confluence, Airtable and other project tools.",
-        "Prior telecom (Carrier, SIP, PBX) including reviewing PCAPs/using Wireshark or messaging platform experience"
-      ],
-      "fullText": "Personalized Support Engineer\n\nLocation: Remote - India\nDepartment: Customer Support\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as our next Personalized Support Engineer \n\n About the job \n\n The Personalized Support Engineer (PSE) is a member of the Global Personalized support team supporting our top tier customers. They are responsible for handling a variety of Twilio products while also working and collaborating with the Technical Account Managers (TAMs.) The Global PSE team advocates for our TAMs’ customers as if they are their own while providing 24x7x365 coverage, managing specializations and guarding the queue.\n\n This position requires working in a shift, EMEA - 1300-2200 IST. We work 5 days a week, and could include one or both weekend days. (Tue-Sat, Sun-Thur, Mon-Fri etc)\n\n Responsibilities \n\n In this role, you’ll:\n\n BE AN OWNER: Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams.\n\n WEAR THE CUSTOMER SHOES: Work with our customers' and partners' developers, architects, and support personnel to resolve problems with potentially very costly and far-reaching consequences.\n\n EMPOWER OTHERS: Collaborate with your teammates, the Twilio Product and Engineering teams including filing JIRAs to report reproducible bugs.\n\n RUTHLESSLY PRIORITIZE: Be ready to assist our customers when they need us. This position may require working an irregular shift, including the weekend/holidays (Shifts are subject to change based on evolving team and customer needs).\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Fluent in English language (both oral and written)\n\n 2+ years’ experience in a client-facing technical role, preferably in supporting REST API and ability to understand and troubleshoot issues with cloud solutions.\n\n Experience working with top tier customers.\n\n Supporting customers with service level agreements (SLAs) of 3 hours or less, utilizing a ticket system such as Zendesk.\n\n Excellence in task prioritization and evaluation of situational urgency.\n\n Advanced time management skills and proficiency at developing workflows to increase troubleshooting "
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 2
+      },
+      "firstSeen": "2026-12-01T18:55:41.170Z"
     },
     {
       "id": "gh-8319388",
       "title": "Principal Engineer (L5)",
       "level": "Principal",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Principal Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on ETL Pipelines, Design Systems, Distributed Systems and Natural Language Processing, plus 10 more skills. It asks for 12+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8319388",
       "lastVerified": "2026-12-01T18:55:41.170Z",
       "confidence": "high",
@@ -208,19 +145,19 @@
       "contentHash": "68612d0a4adfd43944260595f0b68587a28f859b25eab6ec708c9f7c81f47afc",
       "competencies": [
         "golang",
-        "react",
         "aws",
         "kubernetes",
         "ml",
         "devops",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "ETL Pipelines",
         "Design Systems",
         "Distributed Systems",
         "Natural Language Processing",
+        "Machine Learning",
         "Go",
         "Generative AI",
         "Docker",
@@ -229,15 +166,14 @@
         "Prometheus",
         "Scalable Logging & Monitoring",
         "Grafana",
-        "Machine Learning",
         "AWS"
       ],
       "toolsAndTech": [
-        "Next.js",
         "ETL Pipelines",
         "Design Systems",
         "Distributed Systems",
         "Natural Language Processing",
+        "Machine Learning",
         "Go",
         "Generative AI",
         "Docker",
@@ -246,40 +182,23 @@
         "Prometheus",
         "Scalable Logging & Monitoring",
         "Grafana",
-        "Machine Learning",
         "AWS"
       ],
-      "responsibilities": [
-        "Design and pioneer always-available, fault-tolerant distributed systems in cloud environments, using past system failures to design out-of-the-box resilience.",
-        "Lead through technical influence, masterfully guiding high-stakes design decisions and articulating the precise trade-offs between cost, performance, and reliability to both engineers and executives.",
-        "Translate complex technical strategies into clear, elegant, and actionable blueprints that align diverse stakeholders, including Product Managers, Architects, and engineering teams.",
-        "Actively prototype and experiment, bringing an inquisitive mindset to the platform by identifying where emerging AI technologies and LLMs can solve systemic data processing challenges.",
-        "Mastery of high-level service design, with a proven ability to model complex interfaces and internals in a properly modular, composable, and extensible way.",
-        "Profound technical depth in distributed systems, high-scale ingestion, and cutting-edge cloud-native architecture.",
-        "Superb communication and problem-solving skills, with a natural inclination to mentor others and a relentless drive for operational excellence",
-        "Deep familiarity with broader AI/ML infrastructure and data workflows."
-      ],
-      "requiredQualifications": [
-        "Own the technical north star and deliver robust, highly composable routing experiences for the core Data platform and pipelines at Twilio Segment.",
-        "Bachelor’s or Master’s degree in Computer Science, Engineering, or a related technical field.",
-        "12+ years of programming experience. Deep battle-tested experience with high-scale messaging/streaming systems and distributed processing engines (handling several thousand events/sec minimum).",
-        "Expert programming experience in Go or similar concurrent, object-oriented languages, with a sharp eye for performance bottlenecks.",
-        "An active \"AI story\"—demonstrated, hands-on experience identifying, prototyping, and deploying GenAI/LLM solutions to solve real-world engineering or data processing challenges.",
-        "Advanced proficiency with high-throughput datastores, distributed caching layers, and container orchestrators (Docker/Kubernetes).",
-        "Experience with modern CI/CD pipelines and robust observability frameworks (Datadog, Grafana, Prometheus) to predict and diagnose failures.",
-        "Hands-on experience managing, optimizing, and operating large-scale AWS cloud infrastructure."
-      ],
-      "fullText": "Principal Engineer (L5)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as our next Principal engineer (L5) on Twilio’s Segment, Data Pipelines team.\n\n About the job \n\n As a Principal Engineer on the Twilio Segment Data platform/pipelines team, you won’t just design systems—you will be the design anchor for data platforms that processes hundreds of thousands of data points per second. We are looking for a visionary, deeply inquisitive engineer who has built 0-1 architectures, scaled them to global proportions, and collected the battle scars that come from pushing cloud-native systems to their absolute limits. You will guide our engineering organization through complex distributed design choices, ensuring reliability, performance, and cost-efficiency while querying petabytes of data for the world's leading Customer Data Platform (CDP). If you are naturally curious, obsessed with knowing exactly how systems break under intense load, and eager to pioneer the integration of AI into real-world data processing, this is your ultimate playground.\n\n Responsibilities \n\n In this role, you’ll:\n\n Own the technical north star and deliver robust, highly composable routing experiences for the core Data platform and pipelines at Twilio Segment.\n\n Design and pioneer always-available, fault-tolerant distributed systems in cloud environments, using past system failures to design out-of-the-box resilience.\n\n Lead through technical influence, masterfully guiding high-stakes design decisions and articulating the precise trade-offs between cost, performance, and reliability to both engineers and executives.\n\n Translate complex technical strategies into clear, elegant, and actionable blueprints that align diverse stakeholders, including Product Managers, Architects, and engineering teams.\n\n Actively prototype and experiment, bringing an inquisitive mindset to the platform by identifying where emerging AI technologies and LLMs can solve systemic data processing challenges.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Bachelor’s or Master’s degree in Computer Science, Engineering, or a related technical field.\n\n 12+ year"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 12
+      },
+      "firstSeen": "2026-12-01T18:55:41.170Z"
     },
     {
       "id": "gh-8258597",
       "title": "Principal, Machine Learning Engineer (L5)",
       "level": "Principal",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 3 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -287,63 +206,41 @@
       "contentHash": "be7a7d6e46e6a3a11b5cb2d890d4773f6cc9f37f7aec553d4dcf75aceac23e7b",
       "competencies": [
         "python",
-        "golang",
-        "react",
         "aws",
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms",
-        "Natural Language Processing"
+        "Algorithms"
       ],
       "toolsAndTech": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms",
-        "Natural Language Processing"
+        "Algorithms"
       ],
-      "responsibilities": [
-        "Build out new functionality within a fast moving product seeing rapid adoption.",
-        "Take a nebulous idea, design a rigorous experiment, and execute it within weeks.",
-        "Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.",
-        "Build ML systems that hold up at Twilio scale.",
-        "Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.",
-        "Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.",
-        "Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.",
-        "Deep expertise in the design, architecture, and deployment of production-grade ML/AI systems, including LLM orchestration, embedding models, and vector stores."
-      ],
-      "requiredQualifications": [
-        "10+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.",
-        "Proficiency in Python programming language.",
-        "Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.",
-        "Experience in building cloud-based services using AWS, GCP, or Azure.",
-        "Prior experience building autonomous agents that handle multi-turn conversations and maintain long-term context/consistency.",
-        "Prior experience working in a globally distributed team."
-      ],
-      "fullText": "Principal, Machine Learning Engineer (L5)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Principal Machine Learning Engineer.\n\n About the job \n\n This position is needed to build the foundational AI/ML capabilities that power intelligent engagement experiences for Twilio customers - letting any application, human or AI agent, or channel know who a customer is, what they have done, and how best to reach them. It requires a builder and curious mindset, someone who can bridge the gap across theoretical research, production-grade experimentation and enterprise quality software and lead rapid research cycles to solve complex problems regarding contextual intelligence and large scale ML problems ensuring every interaction feels seamless and personalized.\n\n Responsibilities \n\n In this role, you’ll:\n\n Build out new functionality within a fast moving product seeing rapid adoption. \n\n Take a nebulous idea, design a rigorous experiment, and execute it within weeks.\n\n Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.\n\n Build ML systems that hold up at Twilio scale. \n\n Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.\n\n Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 10+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.\n\n Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.\n\n Proficiency in Python programming language.\n\n Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.\n\n Deep expertise in the design, architecture, and deployment of production-grade ML/AI systems, including LLM orchestration, embedding models, and vector stores.\n\n Strong fundamentals of statistical machine learning algorithms, tra"
+      "preferredSkills": [],
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8001804",
       "title": "Senior Engineering Manager (L5)",
       "level": "Engineering Manager",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Senior Engineering Manager (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Distributed Systems and CI/CD Pipelines. It asks for 14+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8001804",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -351,72 +248,44 @@
       "contentHash": "4b0850786f08e30fa5122eaf52ba6ba0de3c288fa8229a3c2cff7766a4144aa6",
       "competencies": [
         "golang",
-        "react",
-        "aws",
         "kubernetes",
         "ml",
         "devops",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "Distributed Systems",
-        "CI/CD Pipelines",
-        "Generative AI",
-        "Go",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Machine Learning",
-        "AWS"
+        "CI/CD Pipelines"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Distributed Systems",
         "CI/CD Pipelines",
         "Generative AI",
         "Go",
         "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Machine Learning",
-        "AWS"
+        "Kubernetes"
       ],
-      "responsibilities": [
-        "Champion team growth and success, prioritizing mentorship and individual development.",
-        "Architect and operate always-available, complex distributed systems in cloud environments.",
-        "Guide technical decisions, articulating trade-offs between cost, performance, and reliability.",
-        "Advocate for agile processes, continuous integration, and robust automation.",
-        "Translate complex technical strategies into actionable plans for diverse stakeholders, including Product Managers and Architects.",
-        "Demonstrated commitment to driving an AI-centric engineering mindset and providing mentorship on leveraging AI-enabled development platforms.",
-        "Technical depth in distributed systems, high-scale ingestion, and cloud-native architecture.",
-        "Excellent communication, problem-solving, and operational excellence skills."
+      "preferredSkills": [
+        "Generative AI",
+        "Go",
+        "Docker",
+        "Kubernetes"
       ],
-      "requiredQualifications": [
-        "Own and deliver robust, high-scale routing experiences for Data platforms &amp; pipelines for Twilio Segment.",
-        "14+ years of engineering experience with a 5+ year proven track record managing software teams.",
-        "Bachelor’s or Master’s degree in Computer Science, Engineering, or related field.",
-        "Proven experience managing multiple workstreams within the team.",
-        "Hands-on experience with high-scale messaging/streaming systems and processing engines (several thousand events/sec).",
-        "Demonstrated experience identifying, prototyping, and deploying GenAI/LLM solutions to solve real-world engineering or data processing challenges.",
-        "Expert programming experience in Go or similar object-oriented languages.",
-        "Proficiency with datastores, distributed caching, and container technologies (Docker/Kubernetes)."
-      ],
-      "fullText": "Senior Engineering Manager (L5)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Senior, Engineering Manager\n\n About the job \n\n This position is needed to lead Twilio Segment’s Data Platform and Pipelines team in building high-scale systems that ingest, route, and process customer data globally. You'll build and scale systems that process several hundred thousands of data points per second. You will lead the development of high-scale ingestion and data processing systems You'll guide the team in designing, operating and maintaining complex distributed systems, ensuring reliability, performance, and cost-efficiency while querying petabytes of data for our customer data platform (CDP).\n\n Responsibilities \n\n In this role, you’ll:\n\n Own and deliver robust, high-scale routing experiences for Data platforms &amp; pipelines for Twilio Segment.\n\n Champion team growth and success, prioritizing mentorship and individual development.\n\n Architect and operate always-available, complex distributed systems in cloud environments.\n\n Guide technical decisions, articulating trade-offs between cost, performance, and reliability.\n\n Advocate for agile processes, continuous integration, and robust automation.\n\n Translate complex technical strategies into actionable plans for diverse stakeholders, including Product Managers and Architects.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 14+ years of engineering experience with a 5+ year proven track record managing software teams.\n\n Bachelor’s or Master’s degree in Computer Science, Engineering, or related field.\n\n Proven experience managing multiple workstreams within the team.\n\n Demonstrated commitment to driving an AI-centric engineering mindset and providing mentorship on leveraging AI-enabled development platforms.\n\n Technical depth in distributed systems, high-scale ingestion, and cloud-native architecture.\n\n Hands-on experience with high-scale messaging/streaming systems and processing engines (several thousand events/sec). \n\n Excellent communication, problem-solving, and operational excellence skills.\n\n Desired: \n\n Demonstrated experience identify"
+      "facts": {
+        "yearsMin": 14
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8065032",
       "title": "Software Engineer (L3)",
       "level": "Mid-Level",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Software Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Distributed Systems, Microservices and Java, plus 8 more skills. It asks for 5+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8065032",
       "lastVerified": "2026-11-24T06:18:52.608Z",
       "confidence": "high",
@@ -426,18 +295,16 @@
         "java",
         "python",
         "golang",
-        "react",
         "aws",
         "ml",
         "databases",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "Machine Learning",
         "Distributed Systems",
         "Microservices",
-        "Technical Leadership & Mentorship",
         "Java",
         "Python",
         "Ruby",
@@ -445,14 +312,13 @@
         "Redis",
         "Distributed Cache Invalidation",
         "Cloud Architecture",
-        "AWS"
+        "AWS",
+        "Technical Leadership & Mentorship"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Machine Learning",
         "Distributed Systems",
         "Microservices",
-        "Technical Leadership & Mentorship",
         "Java",
         "Python",
         "Ruby",
@@ -460,37 +326,24 @@
         "Redis",
         "Distributed Cache Invalidation",
         "Cloud Architecture",
-        "AWS"
+        "AWS",
+        "Technical Leadership & Mentorship"
       ],
-      "responsibilities": [
-        "Write clean, efficient, and maintainable code for our distributed systems and microservices, utilizing asynchronous communication patterns for optimal performance. Contribute to the design and implementation of highly scalable architectures, prioritizing reliability, performance, and future-proof growth.",
-        "Learn and grow with your colleagues, actively participating in code reviews, knowledge-sharing initiatives.",
-        "Partner effectively with cross-functional teams, bridging the gap between technical vision and business goals. Excellent communication and collaboration skills, able to articulate complex technical concepts to both technical and non-technical audiences. Create clear and concise technical documentation, including design decisions, architecture diagrams, and best practices, for future reference and knowledge sharing.",
-        "Participate in an on-call rotation and ensure timely response to production incidents and system outages.",
-        "Strong communication skills: able to communicate effectively with technical and non technical stakeholders in english",
-        "Passion for new technologies and proven capability in analysis and problem-solving",
-        "Track record as a full-stack engineer"
-      ],
-      "requiredQualifications": [
-        "Collaborate in defining and monitoring key Service Level Objectives (SLOs) and Service Level Indicators (SLIs) to ensure our systems deliver exceptional user experiences.",
-        "5+ years experience in designing, building and operating high-scale, mission critical cloud based production systems",
-        "5+ years of experience with at least two programming languages such as Java, Scala, Python, Ruby or Go",
-        "2+ years of experience leading teams of engineers in an agile environment.",
-        "2+ years of Experience with distributed caching systems such as Redis or Memcached understanding common use cases and performance pitfalls",
-        "Proficient in concepts such as DDD, SOLID, Cloud Native Patterns, distributed systems and architecture. Capable of understanding pitfalls and anticipating common failure modes of a microservice environment",
-        "Experience with AWS related technologies"
-      ],
-      "fullText": "Software Engineer (L3)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Software Engineer (L3)\n\n About the job \n\n This position is needed to scope, design, and deploy machine learning systems into the real world to ensure that communication across Twilio platforms remains legal, safe and wanted. \n\n As a Staff Software oftware Engineer, you will work in the design and implementation phases of Cloud-based distributed systems built to seamlessly scale to several million transactions per day and automating processes. You will partner with Architects, Product Managers and Operational Leaders for developing anti-fraud/ anti-abuse systems for our customers.\n\n Responsibilities \n\n In this role, you’ll:\n\n Write clean, efficient, and maintainable code for our distributed systems and microservices, utilizing asynchronous communication patterns for optimal performance. Contribute to the design and implementation of highly scalable architectures, prioritizing reliability, performance, and future-proof growth.\n\n Collaborate in defining and monitoring key Service Level Objectives (SLOs) and Service Level Indicators (SLIs) to ensure our systems deliver exceptional user experiences.\n\n Learn and grow with your colleagues, actively participating in code reviews, knowledge-sharing initiatives.\n\n Partner effectively with cross-functional teams, bridging the gap between technical vision and business goals. Excellent communication and collaboration skills, able to articulate complex technical concepts to both technical and non-technical audiences. Create clear and concise technical documentation, including design decisions, architecture diagrams, and best practices, for future reference and knowledge sharing.\n\n Participate in an on-call rotation and ensure timely response to production incidents and system outages.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 5+ years experience in designing, building and operating high-scale, mission critical cloud based production systems\n\n 5+ years of experience with at least two programming languages such as Java, Scala, Python, Ruby or Go\n\n 2+ years of experience "
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 5
+      },
+      "firstSeen": "2026-11-24T06:18:52.608Z"
     },
     {
       "id": "gh-8258593",
       "title": "Staff Machine Learning Engineer (L4)",
       "level": "Staff",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -498,15 +351,12 @@
       "contentHash": "fcf1240b2dd6a6f2e6b3b722af7b1307526dc5ef5e67752e7f50ff390c4b1acf",
       "competencies": [
         "python",
-        "golang",
-        "react",
         "aws",
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
@@ -517,7 +367,6 @@
       ],
       "toolsAndTech": [
         "Machine Learning",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Python",
         "AWS",
@@ -526,35 +375,19 @@
         "Algorithms",
         "Natural Language Processing"
       ],
-      "responsibilities": [
-        "Build out new functionality within a fast moving product seeing rapid adoption.",
-        "Take a nebulous idea, design a rigorous experiment, and execute it within weeks.",
-        "Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.",
-        "Build ML systems that hold up at Twilio scale.",
-        "Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.",
-        "Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.",
-        "Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.",
-        "Strong fundamentals of statistical machine learning algorithms, transformer models, LLMs"
-      ],
-      "requiredQualifications": [
-        "8+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.",
-        "Proficiency in Python programming language.",
-        "Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.",
-        "Experience in building cloud-based services using AWS, GCP, or Azure.",
-        "Prior experience building autonomous agents that handle multi-turn conversations and maintain long-term context/consistency.",
-        "Prior experience working in a globally distributed team."
-      ],
-      "fullText": "Staff Machine Learning Engineer (L4)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Staff Machine Learning Engineer.\n\n About the job \n\n This position is needed to build the foundational AI/ML capabilities that power intelligent engagement experiences for Twilio customers - letting any application, human or AI agent, or channel know who a customer is, what they have done, and how best to reach them. This role requires a builder and curious mindset, someone who can bridge the gap across theoretical research, production-grade experimentation and enterprise quality software and lead rapid research cycles to solve complex problems regarding contextual intelligence and large scale ML problems ensuring every interaction feels seamless and personalised.\n\n Responsibilities \n\n In this role, you’ll:\n\n Build out new functionality within a fast moving product seeing rapid adoption. \n\n Take a nebulous idea, design a rigorous experiment, and execute it within weeks.\n\n Conduct deep-dive research into state-of-the-art LLM orchestration, retrieval strategies, and data-driven personalization.\n\n Build ML systems that hold up at Twilio scale. \n\n Rapidly acquire new technical skills and knowledge in a fast-paced, high-delivery environment.\n\n Proactively leverage and integrate the latest AI development stacks to bypass boilerplate engineering and focus on core differentiation.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n 8+ years applied ML/AI experience with a track record of owning technically ambitious systems end to end rather than contributing to someone else's design.\n\n Comfort operating in a 0-to-1 setting with ambiguous requirements and a strong bias for action.\n\n Proficiency in Python programming language.\n\n Experience building cloud-based services on AWS, GCP, or Azure, with high-volume data, streaming or real-time inference paths, and a range of data stores.\n\n Strong fundamentals of statistical machine learning algorithms, transformer models, LLMs\n\n Ability to raise the technical bar of a team through mentorship, design review, and standards, without formal management authority.\n\n Experie"
+      "preferredSkills": [],
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8319434",
       "title": "Staff, Software Engineer (L4)",
       "level": "Staff",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Staff, Software Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on ETL Pipelines, Distributed Systems, High Availability & Fault Tolerance and Go, plus 8 more skills. It asks for 8+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8319434",
       "lastVerified": "2026-11-28T09:59:25.516Z",
       "confidence": "high",
@@ -563,18 +396,15 @@
       "competencies": [
         "java",
         "golang",
-        "react",
         "aws",
-        "kubernetes",
-        "devops",
+        "databases",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "ETL Pipelines",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
-        "Technical Leadership & Mentorship",
         "Go",
         "Java",
         "Linux",
@@ -583,15 +413,12 @@
         "Kafka",
         "Real-Time Analytics",
         "Big Data Technologies",
-        "Kubernetes",
-        "EKS"
+        "Technical Leadership & Mentorship"
       ],
       "toolsAndTech": [
-        "Next.js",
         "ETL Pipelines",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
-        "Technical Leadership & Mentorship",
         "Go",
         "Java",
         "Linux",
@@ -600,40 +427,23 @@
         "Kafka",
         "Real-Time Analytics",
         "Big Data Technologies",
-        "Kubernetes",
-        "EKS"
+        "Technical Leadership & Mentorship"
       ],
-      "responsibilities": [
-        "Ship features that opt for high availability and throughput with eventual consistency",
-        "Collaborate with engineering and product leads, as well as teams across Twilio Segment",
-        "Support the reliability and security of the platform",
-        "Build and optimize globally available and highly scalable distributed systems",
-        "Be able to act as a team Tech Lead as needed",
-        "Mentor other engineers on the team in technical architecture and design",
-        "Partner with application teams to deliver end to end customer success.",
-        "Well-versed in concurrent programming, along with a solid grasp of Linux systems and networking concepts."
-      ],
-      "requiredQualifications": [
-        "Design and deliver robust, high-scale routing experiences for the Data platform/ pipelines team for Twilio Segment.",
-        "Bachelor’s or Master’s degree in Computer Science, Engineering, or related field.",
-        "Hands-on experience with high-scale messaging/streaming systems (several thousand events/sec) and processing engines ( 1M+ events/sec).",
-        "8+ years of experience writing production-grade code in a modern programming language",
-        "Strong theoretical fundamentals and hands-on experience designing and implementing highly available and performant fault-tolerant distributed systems.",
-        "Experience programming in one or more of the following: Go, Java, Scala, or similar languages",
-        "Experience operating large-scale, distributed systems on top of cloud infrastructure such as Amazon Web Services (AWS) or Google Cloud Platform (GCP)",
-        "Experience in message passing systems (e.g., Kafka, AWS Kinesis) and/or modern stream processing systems (e.g., Spark, Flink)."
-      ],
-      "fullText": "Staff, Software Engineer (L4)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as our next Staff engineer (L4) on Twilio’s Segment, Data Pipelines team.\n\n About the job \n\n As a Staff Engineer on the Twilio Segment Data platform/ pipelines team, you’ll build and scale systems that process several hundred thousands of data points per second. You will lead the development of high-scale ingestion and data processing systems You'll be designing, operating and maintaining complex distributed systems, ensuring reliability, performance, and cost-efficiency while querying petabytes of data for our customer data platform (CDP).\n\n Responsibilities \n\n In this role, you’ll:\n\n Design and deliver robust, high-scale routing experiences for the Data platform/ pipelines team for Twilio Segment.\n\n Ship features that opt for high availability and throughput with eventual consistency\n\n Collaborate with engineering and product leads, as well as teams across Twilio Segment\n\n Support the reliability and security of the platform\n\n Build and optimize globally available and highly scalable distributed systems\n\n Be able to act as a team Tech Lead as needed\n\n Mentor other engineers on the team in technical architecture and design\n\n Partner with application teams to deliver end to end customer success.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Bachelor’s or Master’s degree in Computer Science, Engineering, or related field.\n\n Hands-on experience with high-scale messaging/streaming systems (several thousand events/sec) and processing engines ( 1M+ events/sec).\n\n 8+ years of experience writing production-grade code in a modern programming language\n\n Strong theoretical fundamentals and hands-on experience designing and implementing highly available and performant fault-tolerant distributed systems.\n\n Experience programming in one or more of the following: Go, Java, Scala, or similar languages\n\n Well-versed in concurrent programming, along with a solid grasp of Linux systems and networking concepts.\n\n Experience operating large-scale, distributed systems on top of cloud infrastructure such as Amazon Web Services (AWS) or Goog"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 8
+      },
+      "firstSeen": "2026-11-28T09:59:25.516Z"
     },
     {
       "id": "gh-7966928",
       "title": "Tech Lead /Sr. Principal Engineer (L6)",
       "level": "Principal",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, SQL and Natural Language Processing, plus 11 more skills. It asks for 12+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -648,13 +458,14 @@
         "aws",
         "ml",
         "databases",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Technical Leadership & Mentorship",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Machine Learning",
+        "SQL",
+        "Natural Language Processing",
         "JavaScript",
         "Python",
         "Java",
@@ -662,16 +473,16 @@
         "Angular",
         "Node.js",
         "Spring Boot",
-        "SQL",
-        "Natural Language Processing",
         "Cloud Architecture",
-        "AWS"
+        "AWS",
+        "Azure",
+        "Distributed Systems"
       ],
       "toolsAndTech": [
-        "Technical Leadership & Mentorship",
-        "Next.js",
         "Statistical Analysis & A/B Testing",
         "Machine Learning",
+        "SQL",
+        "Natural Language Processing",
         "JavaScript",
         "Python",
         "Java",
@@ -679,40 +490,26 @@
         "Angular",
         "Node.js",
         "Spring Boot",
-        "SQL",
-        "Natural Language Processing",
         "Cloud Architecture",
-        "AWS"
+        "AWS",
+        "Azure",
+        "Distributed Systems"
       ],
-      "responsibilities": [
-        "Architect &amp; Deliver: Design, develop, and own the end-to-end implementation of high-stakes prototypes and robust, production-ready solutions.",
-        "Spearhead AI R&amp;D: Drive the technical direction and collaborate with cross-functional teams to experiment with, validate, and integrate AI, machine learning, and frontier technologies.",
-        "Champion Engineering Excellence: Establish governance for code reviews and pioneer continuous improvements to engineering standards, mentoring peers to elevate overall code quality.",
-        "Influence &amp; Evangelize: Articulate complex technical concepts, architectural decisions, and project velocity clearly to executive stakeholders and engineering peers alike.",
-        "Drive Agility: Navigate ambiguity and rapidly pivot technical strategies in response to shifting requirements, user feedback, and fast-paced market dynamics.",
-        "Data Architecture: Solid understanding of database technologies, including both SQL and NoSQL paradigms and when to select them.",
-        "Next-Gen Workflow: Mastery of an agentic coding operating model; highly effective at leveraging advanced dev tools, Model Context Protocol (MCP), and LLMs to drastically accelerate AI-assisted development.",
-        "Strong problem-solving skills and a collaborative mindset with effective communication skills for technical discussions."
-      ],
-      "requiredQualifications": [
-        "Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.",
-        "12+ years of professional software development experience.",
-        "Proficiency across modern programming languages such as JavaScript, Python, Java or Go with the ability to select the right tool for the job.",
-        "Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.",
-        "Cloud Architecture: Deep knowledge of cloud-based platforms (AWS, Azure) and the design principles of distributed systems.",
-        "Experience working in remote or globally distributed teams."
-      ],
-      "fullText": "Tech Lead /Sr. Principal Engineer (L6)\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio's next Tech Lead/Sr. Principal Engineer (L6) in Emerging Technologies.\n\n About the job \n\n This position is needed to contribute hands-on technical expertise, collaborate on rapid prototyping, and develop innovative solutions as part of Twilio’s incubation team.\n\n As a Tech Lead, you’ll work closely with cross-functional partners to design and build new product ideas, leveraging modern technologies and your problem-solving abilities. This is a high-impact opportunity for growth and learning, helping Twilio experiment and stay ahead in the evolving tech landscape. You will be accountable for enabling rapid experimentation in partnership with the ETI tech lead.\n\n Welcome to Twilio Forward, the incubation lab where we push boundaries, unlock next-era growth, and turn the once-unimagined into reality.\n\n As part of our Emerging Tech team, you will pioneer Horizon-3 initiatives that fundamentally redefine how humanity interacts with artificial intelligence.\n\n From launching Ola, the world’s first agent-native communication channel, to engineering the ground-breaking Agent-to-Human (A2H) protocol, we are actively building the control room for the autonomous future. If you are a builder driven to disrupt the status quo, reimagine what’s possible, and engineer what comes next, your journey starts here.\n\n Responsibilities \n\n In this role, you’ll:\n\n Architect &amp; Deliver: Design, develop, and own the end-to-end implementation of high-stakes prototypes and robust, production-ready solutions.\n\n Spearhead AI R&amp;D: Drive the technical direction and collaborate with cross-functional teams to experiment with, validate, and integrate AI, machine learning, and frontier technologies.\n\n Champion Engineering Excellence: Establish governance for code reviews and pioneer continuous improvements to engineering standards, mentoring peers to elevate overall code quality.\n\n Influence &amp; Evangelize: Articulate complex technical concepts, architectural decisions, and project velocity clearly to executive stakeholders and engineering peers alike.\n\n Drive Agility: Navigate ambiguity and rapidly pivot technical strategies in response to shifting requirements, user feedback, and fast-paced market dynamics.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifi"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 12
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8414242",
       "title": "Technical Support Engineer 2",
-      "level": "Mid-Level (L2/SDE-2)",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "level": "Mid-Level",
+      "desc": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Services",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -728,192 +525,118 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
-        "Root Cause Analysis & Debugging",
         "JavaScript",
         "Node.js",
         "C#",
         "Java",
         "Python",
-        "React",
         "Object-Oriented Programming",
         "SQL",
-        "Data Encryption & SSL/TLS",
-        "Serverless"
+        "React",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
       ],
       "toolsAndTech": [
-        "Next.js",
-        "Root Cause Analysis & Debugging",
         "JavaScript",
         "Node.js",
         "C#",
         "Java",
         "Python",
-        "React",
         "Object-Oriented Programming",
         "SQL",
-        "Data Encryption & SSL/TLS",
-        "Serverless"
+        "React",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
       ],
-      "responsibilities": [
-        "Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams.",
-        "Work with our customers' and partners' developers, architects, and support personnel to resolve complex problems with potentially very costly and far-reaching consequences.",
-        "Collaborate with your teammates and the Twilio Product and Engineering teams via Slack as well as filing JIRAs to report reproducible bugs.",
-        "Review internal knowledge to stay current on industry shifts and standards.",
-        "Assist your manager in process improvements by surfacing customer pain points to assist in process improvement.",
-        "This position will also require supporting our customers on holidays to ensure that our customer’s needs are met",
-        "A good understanding of Object-Oriented Programming (OOP) concepts",
-        "Basic understanding of SQL and query-writing skills"
-      ],
-      "requiredQualifications": [
-        "Leverage your experience with troubleshooting and resolving Quality of Service (QoS) issues.",
-        "2+ years of Technical Support Experience or similar relevant experience",
-        "Full-Stack Javascript Tech Support experience with capabilities to troubleshoot server-side code (bonus would be either of: Node.js, C# or Java or python) and client-side code (JavaScript). React.js is a bonus.",
-        "Experience troubleshooting SIP, VoIP, and IP telephony issues.",
-        "Ability to stand in the customer’s shoes and demonstrate dedication to the customer experience.",
-        "Serverless (Lambda) experience.",
-        "Having related experience in troubleshooting contact center products",
-        "Good knowledge of RESTful technology, previous work with APIs and ability to understand and troubleshoot issues with cloud solutions."
-      ],
-      "fullText": "Technical Support Engineer 2\n\nLocation: Remote - India\nDepartment: Services\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio. \n\n Join the team as our next Technical Support Engineer 2 (APJ) on Twilio’s Voice, Platform Application &amp; Segment teams\n\n About the job \n\n This position is needed to support our customers’ use of the Twilio platform, and help customers get the best experience from Twilio’s products. You will function as the voice of Twilio to our customers and partners, and operate as a subject matter expert for Twilio’s APIs and SDKs.\n\nThis role reports to a Manager, Technical Support, who will be based in our Bengaluru office. This position requires working in a shift. The current shift timings for shift based roles supporting our APJ &amp; EMEA customers are 6:30 AM - 3:30 PM, 12 :30 PM - 9:30 PM, 1 PM - 10 PM &amp; 1:30 PM - 10:30 PM (IST) Shifts. \n\n This position also includes rostering. Rosters will be of a 5 day work week, and could include one or both weekend days. \n\n Responsibilities \n\n In this role, you will:\n\n Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams. \n\n Work with our customers' and partners' developers, architects, and support personnel to resolve complex problems with potentially very costly and far-reaching consequences.\n\n Leverage your experience with troubleshooting and resolving Quality of Service (QoS) issues.\n\n Collaborate with your teammates and the Twilio Product and Engineering teams via Slack as well as filing JIRAs to report reproducible bugs. \n\n Review internal knowledge to stay current on industry shifts and standards. \n\n Assist your manager in process improvements by surfacing customer pain points to assist in process improvement. \n\n This position will also require supporting our customers on holidays to ensure that our customer’s needs are met \n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n Required \n\n 2+ years of Technical Support Experience or similar relevant experience\n\n Full-Stack Javascript Tech Support experience with capabilities to troubleshoot server-side code (bonus would be either of: Node.js, C# or Java or python) and cli"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 2
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8406761",
       "title": "Personalized Support Engineer 2",
-      "level": "Mid-Level (L2/SDE-2)",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "level": "Mid-Level",
+      "desc": "Personalized Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging, Jira and Jira & Agile. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406761",
       "lastVerified": "2026-12-01T18:55:41.170Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "1bf7046251b819de207a40817ac2abbc969f63c87ea0d711845fd7ee6e255a91",
       "competencies": [
-        "react",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Next.js",
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
       ],
-      "responsibilities": [
-        "BE AN OWNER: Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams.",
-        "WEAR THE CUSTOMER SHOES: Work with our customers' and partners' developers, architects, and support personnel to resolve problems with potentially very costly and far-reaching consequences.",
-        "EMPOWER OTHERS: Collaborate with your teammates, the Twilio Product and Engineering teams including filing JIRAs to report reproducible bugs.",
-        "RUTHLESSLY PRIORITIZE: Be ready to assist our customers when they need us. This position may require working an irregular shift, including the weekend/holidays (Shifts are subject to change based on evolving team and customer needs).",
-        "Fluent in English language (both oral and written)",
-        "Supporting customers with service level agreements (SLAs) of 3 hours or less, utilizing a ticket system such as Zendesk.",
-        "Excellence in task prioritization and evaluation of situational urgency.",
-        "Enthusiasm for interacting and collaborating with other departments within Twilio in your search for the solutions our customers need."
-      ],
-      "requiredQualifications": [
-        "2+ years’ experience in a client-facing technical role, preferably in supporting REST API and ability to understand and troubleshoot issues with cloud solutions.",
-        "Experience working with top tier customers.",
-        "Advanced time management skills and proficiency at developing workflows to increase troubleshooting efficiency while still following standard processes and procedures.",
-        "Ability to stand in the customer’s shoes and demonstrated dedication to the customer experience.",
-        "Previous exposure or knowledge of Twilio products",
-        "Experience working with JIRA, Confluence, Airtable and other project tools.",
-        "Prior telecom (Carrier, SIP, PBX) including reviewing PCAPs/using Wireshark or messaging platform experience"
-      ],
-      "fullText": "Personalized Support Engineer 2\n\nLocation: Remote - India\nDepartment: Customer Support\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as our next Personalized Support Engineer 2\n\n About the job \n\n The Personalized Support Engineer (PSE) is a member of the Global Personalized support team supporting our top tier customers. They are responsible for handling a variety of Twilio products while also working and collaborating with the Technical Account Managers (TAMs.) The Global PSE team advocates for our TAMs’ customers as if they are their own while providing 24x7x365 coverage, managing specializations and guarding the queue.\n\n This position requires working in a shift, EMEA - 1300-2200 IST. We work 5 days a week, and could include one or both weekend days. (Tue-Sat, Sun-Thur, Mon-Fri etc)\n\n Responsibilities \n\n In this role, you’ll:\n\n BE AN OWNER: Use your strong technical and diplomatic skills to address customer issues and provide customer feedback to Twilio’s Product and Engineering teams.\n\n WEAR THE CUSTOMER SHOES: Work with our customers' and partners' developers, architects, and support personnel to resolve problems with potentially very costly and far-reaching consequences.\n\n EMPOWER OTHERS: Collaborate with your teammates, the Twilio Product and Engineering teams including filing JIRAs to report reproducible bugs.\n\n RUTHLESSLY PRIORITIZE: Be ready to assist our customers when they need us. This position may require working an irregular shift, including the weekend/holidays (Shifts are subject to change based on evolving team and customer needs).\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Fluent in English language (both oral and written)\n\n 2+ years’ experience in a client-facing technical role, preferably in supporting REST API and ability to understand and troubleshoot issues with cloud solutions.\n\n Experience working with top tier customers.\n\n Supporting customers with service level agreements (SLAs) of 3 hours or less, utilizing a ticket system such as Zendesk.\n\n Excellence in task prioritization and evaluation of situational urgency.\n\n Advanced time management skills and proficiency at developing workflows to increase troubleshooti"
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 2
+      },
+      "firstSeen": "2026-12-01T18:55:41.170Z"
     },
     {
       "id": "gh-8406767",
       "title": "Senior Manager, Software Engineering (L5)",
       "level": "Engineering Manager",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Site Reliability Engineering, Feature Engineering and Jira & Agile, plus 2 more skills. It asks for 15+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
       "contentHash": "aa32ed9624eddd0926bc42c0d52627d465e7e4a485d22355ea3093cd333403ce",
       "competencies": [
-        "react",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Next.js",
         "Natural Language Processing",
-        "Distributed Systems",
-        "AWS",
-        "EKS",
-        "DynamoDB",
-        "Kafka",
-        "Microservices",
-        "Kubernetes",
-        "Terraform",
+        "Site Reliability Engineering",
+        "Feature Engineering",
         "Jira & Agile",
         "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging",
-        "Site Reliability Engineering",
-        "Feature Engineering"
+        "Root Cause Analysis & Debugging"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Natural Language Processing",
-        "Distributed Systems",
-        "AWS",
-        "EKS",
-        "DynamoDB",
-        "Kafka",
-        "Microservices",
-        "Kubernetes",
-        "Terraform",
+        "Site Reliability Engineering",
+        "Feature Engineering",
         "Jira & Agile",
         "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging",
-        "Site Reliability Engineering",
-        "Feature Engineering"
+        "Root Cause Analysis & Debugging"
       ],
-      "responsibilities": [
-        "DRAW THE OWL: Own the delivery roadmap for the Compliance Domain, including customer-facing compliance services, internal platform APIs, and Ops Tooling. Partner with Principal and Staff Engineers to translate long-term technical strategy into executable quarterly plans and measurable outcomes.",
-        "ACCELERATE WITH AI: Drive the adoption of AI coding assistants (GitHub Copilot, Anthropic Claude, or internal LLMs) within your team. Set expectations for AI-augmented workflows, measure the impact on team velocity, and create the psychological safety for engineers to experiment with new tools.",
-        "BE AN OWNER: Take full accountability for your team’s operational excellence, including system reliability, incident response, on-call health, and security posture. Make high-judgment calls that balance speed, quality, and risk.",
-        "WEAR THE CUSTOMER’S SHOES: Serve two customer bases with equal rigor. For external customers, partner with Product Management to ensure compliance workflows are seamless and developer-friendly. For internal customers, proactively engage with dependent engineering teams to understand their needs, gather feedback on your team’s APIs and Ops Tooling, and ensure your platform enables them to move faster. Ground every decision in customer data and feedback from both audiences.",
-        "EMPOWER OTHERS: Recruit, develop, and retain a world-class engineering team. Build a culture of psychological safety, candid feedback, and career growth. Coach your engineers-from mid-level to staff-to reach their full potential and take on increasing ownership. Champion diversity, equity, and inclusion in every hiring and development decision.",
-        "RUTHLESSLY PRIORITIZE: Navigate competing priorities across external product features, internal platform needs, and Ops Tooling investments. Balance requests from multiple stakeholders-Product Management, internal engineering teams, and operations-with a clear framework for saying “no” to protect focus. Ensure resources are aligned to the highest-impact work across all three pillars.",
-        "WRITE IT DOWN: Communicate team strategy, progress, and risks clearly and consistently to engineering leadership and cross-functional partners. Author team plans, post-mortems, and decision documents that create transparency and alignment.",
-        "BUILD BRIDGES: Act as the primary point of contact between the Compliance Domain and its stakeholders. Manage relationships with Product Management, external-facing teams, and internal engineering teams that depend on your compliance services and Ops Tooling. Proactively communicate roadmap plans, surface trade-offs, negotiate priorities, and ensure stakeholders have clear visibility into what your team is delivering and why."
-      ],
-      "requiredQualifications": [
-        "15+ years of software engineering experience with at least 5+ years in engineering management, leading a team of 10+ engineers and directly managing individual contributors.",
-        "AI-Forward Mindset: Demonstrated experience driving AI tool adoption within your engineering team. You should be able to articulate a clear vision for how AI accelerates your team’s delivery and quality.",
-        "Delivery Excellence: Proven track record of shipping complex software products on time and at high quality. Experience with agile methodologies and a data-driven approach to measuring team health and productivity.",
-        "People Leadership: A track record of building diverse, inclusive, high-performing engineering teams. Experience with career frameworks, performance management, and growing engineers from mid-level to staff-plus.",
-        "Stakeholder Management: Proven ability to manage relationships across multiple stakeholder groups with competing needs. Experience balancing external customer commitments with internal platform obligations and communicating trade-offs transparently.",
-        "Operational Rigor: Experience owning system reliability for mission-critical services, including incident management, on-call rotations, and SLO-driven operational improvements.",
-        "Platform &amp; Tooling Leadership: Experience leading a team that builds internal platforms or operational tooling serving other engineering teams, with a product mindset toward internal customers.",
-        "Team Scaling: Experience growing and evolving a team through periods of change, including onboarding new engineers, reshaping team processes, and managing through ambiguity."
-      ],
-      "fullText": "Senior Manager, Software Engineering (L5)\n\nLocation: Bengaluru, India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio’s next Senior Engineering Manager.\n\n About the job \n\n This position is needed to lead the Know Your Customer (KYC) engineering team within Compliance Experiences as it builds out Twilio’s new Compliance Domain. Your team owns Trust Hub, Twilio’s KYC Platform and the gateway to accessing all of Twilio’s communication APIs. It serves two distinct customer bases: external customers—Twilio’s customers who depend on seamless regulatory compliance to provision and manage phone numbers globally—and internal customers—engineering teams across Twilio who rely on your team’s compliance APIs, services, and Ops Tooling to operate efficiently. You will own the people strategy, delivery execution, and stakeholder relationships for a team processing millions of requests daily.\nYou will be expected to champion AI-driven development practices, ensuring your engineers adopt LLMs and agentic tools to accelerate delivery, improve quality, and stay at the forefront of modern software engineering. Your mission is to build a high-performing team that consistently ships reliable, customer-obsessed products—while balancing the competing demands of external product commitments, internal platform obligations, and operational tooling investments.\n\n Responsibilities \n\n In this role, you’ll:\n\n DRAW THE OWL: Own the delivery roadmap for the Compliance Domain, including customer-facing compliance services, internal platform APIs, and Ops Tooling. Partner with Principal and Staff Engineers to translate long-term technical strategy into executable quarterly plans and measurable outcomes.\n\n ACCELERATE WITH AI: Drive the adoption of AI coding assistants (GitHub Copilot, Anthropic Claude, or internal LLMs) within your team. Set expectations for AI-augmented workflows, measure the impact on team velocity, and create the psychological safety for engineers to experiment with new tools.\n\n BE AN OWNER: Take full accountability for your team’s operational excellence, including system reliability, incident response, on-call health, and security posture. Make high-judgment calls that balance speed, quality, and risk.\n\n WEAR THE CUSTOMER’S SHOES: Serve two customer bases with equal rigor. For external customers, partner with Product Management to ensure compliance workflows are seamless and developer-friendly. For internal customers, proactively engage with "
+      "preferredSkills": [],
+      "facts": {
+        "yearsMin": 15
+      },
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8007449",
       "title": "Senior/Staff Applied Research Software Engineer",
       "level": "Staff",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Senior/Staff Applied Research Software Engineer at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, JavaScript, Python and Java, plus 7 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8007449",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -928,12 +651,11 @@
         "aws",
         "ml",
         "databases",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
         "Machine Learning",
-        "Technical Leadership & Mentorship",
         "JavaScript",
         "Python",
         "Java",
@@ -943,14 +665,10 @@
         "Spring Boot",
         "SQL",
         "Natural Language Processing",
-        "AWS",
-        "Azure",
-        "Distributed Systems"
+        "Technical Leadership & Mentorship"
       ],
       "toolsAndTech": [
-        "Next.js",
         "Machine Learning",
-        "Technical Leadership & Mentorship",
         "JavaScript",
         "Python",
         "Java",
@@ -960,39 +678,28 @@
         "Spring Boot",
         "SQL",
         "Natural Language Processing",
+        "Technical Leadership & Mentorship",
         "AWS",
         "Azure",
         "Distributed Systems"
       ],
-      "responsibilities": [
-        "Design, develop, and implement prototypes and production-ready solutions.",
-        "Collaborate with team members to experiment with AI, machine learning, and emerging technologies.",
-        "Participate in code reviews and contribute to continuous improvement of engineering best practices.",
-        "Communicate progress and technical concepts to stakeholders and peers.",
-        "Adapt quickly to feedback and changing requirements in a fast-paced environment.",
-        "Solid understanding of database technologies (SQL or NoSQL).",
-        "Strong problem-solving skills and a collaborative mindset.",
-        "Effective communication skills for technical discussions."
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "Distributed Systems"
       ],
-      "requiredQualifications": [
-        "Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.",
-        "5+ years of professional full stack software development experience.",
-        "Proficiency across modern programming languages such as JavaScript, Python, or Java.",
-        "Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.",
-        "Knowledge of cloud-based platforms (AWS, Azure) and distributed systems.",
-        "Experience working in remote or globally distributed teams."
-      ],
-      "fullText": "Senior/Staff Applied Research Software Engineer\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio's next Staff Applied Software Research Engineer for Emerging Technologies.\n\n About the job \n\n This position is needed to contribute hands-on technical expertise, collaborate on rapid prototyping, and develop innovative solutions as part of Twilio’s incubation team. As a Staff Applied Software Research Engineer, you’ll work closely with cross-functional partners to design and build new product ideas, leveraging modern technologies and your problem-solving abilities. This is a high-impact opportunity for growth and learning, helping Twilio experiment and stay ahead in the evolving tech landscape.\n\n Responsibilities \n\n In this role, you’ll:\n\n Design, develop, and implement prototypes and production-ready solutions.\n\n Collaborate with team members to experiment with AI, machine learning, and emerging technologies.\n\n Participate in code reviews and contribute to continuous improvement of engineering best practices.\n\n Communicate progress and technical concepts to stakeholders and peers.\n\n Adapt quickly to feedback and changing requirements in a fast-paced environment.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience.\n\n 5+ years of professional full stack software development experience.\n\n Proficiency across modern programming languages such as JavaScript, Python, or Java.\n\n Experience building applications using front-end (React, Angular) and/or back-end (Node.js, Springboot) frameworks.\n\n Solid understanding of database technologies (SQL or NoSQL).\n\n Strong problem-solving skills and a collaborative mindset.\n\n Effective communication skills for technical discussions.\n\n Next-Gen Workflow: Mastery of an agentic coding operating model; highly effective at leveraging advanced dev tools, Model Context Protocol (MCP), and LLMs to drastically accelerate AI-assisted development.\n\n Ability to deal with ambiguity and solve the problems vs. need constant support to unblock execution\n\n Desired: \n\n Exposure to AI or"
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     },
     {
       "id": "gh-8003041",
       "title": "Software Engineer (L2), Applied Search",
       "level": "Mid-Level",
-      "desc": "Who we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong cultu...",
+      "desc": "Software Engineer (L2), Applied Search at Twilio India, Engineering (remote, open to India). The posting centres on JavaScript, Python, Go and Java, plus 2 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse ATS Feed",
+      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8003041",
       "lastVerified": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
@@ -1002,53 +709,37 @@
         "java",
         "python",
         "golang",
-        "react",
         "typescript",
         "ml",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
-        "Technical Leadership & Mentorship",
         "JavaScript",
         "Python",
         "Go",
         "Java",
         "Natural Language Processing",
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "SQL"
+        "Technical Leadership & Mentorship"
       ],
       "toolsAndTech": [
-        "Next.js",
-        "Technical Leadership & Mentorship",
         "JavaScript",
         "Python",
         "Go",
         "Java",
         "Natural Language Processing",
+        "Technical Leadership & Mentorship",
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
         "SQL"
       ],
-      "responsibilities": [
-        "Write, test, and debug code for prototypes and new product features.",
-        "Assist team members in implementing and iterating on ideas.",
-        "Participate in team meetings, code reviews, and documentation.",
-        "Learn and apply new programming languages, tools, and best practices.",
-        "Support the team in adapting to evolving project goals.",
-        "Exposure to front-end or back-end frameworks.",
-        "Ability to learn quickly and contribute to team projects.",
-        "Good written and verbal communication skills."
+      "preferredSkills": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "SQL"
       ],
-      "requiredQualifications": [
-        "Bachelor’s degree in Computer Science, Engineering, or equivalent practical experience.",
-        "2+ years of professional or internship software development experience.",
-        "Working knowledge of at least one programming language (such as JavaScript, Python, Golang, or Java).",
-        "Experience with academic, internship, or side projects related to software engineering."
-      ],
-      "fullText": "Software Engineer (L2), Applied Search\n\nLocation: Remote - India\nDepartment: Engineering\n\nWho we are \n\n At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\n Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n . \n\n Hiring and how we work \n\n We use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions! \n\n Also, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n . \n\n See yourself at Twilio \n\n Join the team as Twilio's next Software Engineer (L2)\n\n About the job \n\n This position is needed to provide hands-on coding, learning, and support for the Twilio incubation team’s experimental and prototype development efforts.\n\n As a Software Development Engineer 2, you’ll gain valuable experience working with a range of technologies. This is an excellent early-career role for someone passionate about learning, contributing ideas, and building the foundation for a great engineering career in a supportive, innovative environment and truly building something.\n\n Responsibilities \n\n In this role, you’ll:\n\n Write, test, and debug code for prototypes and new product features.\n\n Assist team members in implementing and iterating on ideas.\n\n Participate in team meetings, code reviews, and documentation.\n\n Learn and apply new programming languages, tools, and best practices.\n\n Support the team in adapting to evolving project goals.\n\n Qualifications \n\n Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n *Required: \n\n Bachelor’s degree in Computer Science, Engineering, or equivalent practical experience.\n\n 2+ years of professional or internship software development experience.\n\n Working knowledge of at least one programming language (such as JavaScript, Python, Golang, or Java).\n\n Exposure to front-end or back-end frameworks.\n\n Ability to learn quickly and contribute to team projects.\n\n Good written and verbal communication skills.\n\n Have an agentic coding operating model that is effective at leveraging skills/ MCP/ LLMs to be able to do ai-assisted coding\n\n Ability to deal with ambiguity and solve the problems vs. need constant support to unblock execution\n\n Desired: \n\n Interest in AI, machine learning, or experimentation projects.\n\n Ability to ramp up on new technologies, solution against well defined problems and to be iterative about building.\n\n Familiarity with databases (SQL or NoSQL).\n\n Curiosity about new technologies and eagerness to learn.\n\n Experience with academic, internship, or side projects related to software engineering.\n\n Enthusiasm for working in a collab"
+      "facts": {},
+      "firstSeen": "2026-12-10T16:36:54.549Z"
     }
   ]
 }

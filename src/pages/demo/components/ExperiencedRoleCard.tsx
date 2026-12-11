@@ -61,7 +61,7 @@ export function ExperiencedRoleCard({
               )}
               {role.isLiveVerified && (
                 <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/50 flex items-center gap-1">
-                  ATS Catalog (Oct 2026)
+                  Live opening · {String(role.lastVerified || '').slice(0, 10)}
                 </span>
               )}
             </div>
@@ -97,8 +97,10 @@ export function ExperiencedRoleCard({
         </div>
       </button>
 
+      {isSelected && role.isLiveVerified && <LivePostingFacts role={role} company={company} />}
+
       {/* Expanded JD Details */}
-      {isSelected && (role as any).fullText && (
+      {isSelected && !role.isLiveVerified && (role as any).fullText && (
         <div
           className="mt-2.5 p-5 sm:p-6 bg-black rounded-xl border border-charcoal animate-fade-in cursor-default text-left"
           onClick={(e) => e.stopPropagation()}
@@ -243,6 +245,55 @@ export function ExperiencedRoleCard({
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * A live opening: HireFlow shows only facts read from the posting and its own summary.
+ * The employer's full wording stays on their job board, one click away.
+ */
+function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
+  const lines: string[] = (role as any).requiredQualifications || [];
+  return (
+    <div className="mt-2.5 p-5 sm:p-6 bg-black rounded-xl border border-charcoal animate-fade-in text-left" onClick={(e) => e.stopPropagation()}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-charcoal pb-3">
+        <h4 className="text-[15px] font-semibold text-white">What the posting asks for</h4>
+        <div className="flex flex-wrap gap-2">
+          {role.sourceUrl && (
+            <a
+              href={role.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded border border-sky/50 text-sky text-xs font-semibold hover:bg-sky/10 transition-colors"
+            >
+              Read the full posting on {company.name}&apos;s site
+            </a>
+          )}
+          <Link
+            to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(role.title)}`}
+            className="px-3.5 py-1.5 bg-volt rounded text-xs font-semibold !text-black"
+          >
+            Scan in ATS Roaster
+          </Link>
+        </div>
+      </div>
+      {lines.length > 0 ? (
+        <ul className="mt-4 space-y-2 text-sm text-neutral-200">
+          {lines.map((l) => (
+            <li key={l} className="flex gap-2.5">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
+              {l}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-4 text-sm text-neutral-300">Skills and requirements are listed on the original posting.</p>
+      )}
+      {(role as any).team && <p className="mt-4 text-sm text-neutral-400">Team: {(role as any).team}</p>}
+      <p className="mt-4 border-t border-charcoal pt-3 text-xs text-neutral-400">
+        Facts read from {company.name}&apos;s public job board, last seen open {String(role.lastVerified || '').slice(0, 10)}. The summary above is written by HireFlow; the posting&apos;s own text is on {company.name}&apos;s site.
+      </p>
     </div>
   );
 }
