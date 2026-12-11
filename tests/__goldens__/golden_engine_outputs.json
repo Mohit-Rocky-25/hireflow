@@ -9458,7 +9458,8 @@
             "detail": "5 of 8 are used in a work or project bullet.",
             "examples": [
               "Redis",
-              "Git"
+              "Git",
+              "Linux"
             ]
           }
         ],
@@ -38592,9 +38593,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 54,
-          "low": 54,
-          "high": 54
+          "value": 63,
+          "low": 63,
+          "high": 63
         },
         "counts": {
           "required": {
@@ -38876,12 +38877,9 @@
             "id": "action_verbs",
             "label": "Bullets that start with an action verb",
             "kind": "ratio",
-            "score": 0.33333333333333337,
-            "detail": "1 of 3 bullets.",
-            "examples": [
-              "Submitted college assignment in Python.",
-              "Attended 2-day workshop on Cloud Computing."
-            ]
+            "score": 1,
+            "detail": "3 of 3 bullets.",
+            "examples": []
           },
           {
             "id": "measured_results",
@@ -38902,7 +38900,13 @@
             "detail": "0 of 10 are used in a work or project bullet.",
             "examples": [
               "Java",
-              "PostgreSQL"
+              "PostgreSQL",
+              "Redis",
+              "Java",
+              "DSA",
+              "MySQL",
+              "Git",
+              "Docker"
             ]
           }
         ],
@@ -47189,9 +47193,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 50,
-          "low": 50,
-          "high": 50
+          "value": 60,
+          "low": 60,
+          "high": 60
         },
         "counts": {
           "required": {
@@ -47473,11 +47477,10 @@
             "id": "action_verbs",
             "label": "Bullets that start with an action verb",
             "kind": "ratio",
-            "score": 0,
-            "detail": "0 of 5 bullets.",
+            "score": 0.8,
+            "detail": "4 of 5 bullets.",
             "examples": [
-              "Responsible for doing the frontend part of the website.",
-              "Handled database connections and worked on forms."
+              "Responsible for doing the frontend part of the website."
             ]
           },
           {
@@ -47499,7 +47502,8 @@
             "detail": "0 of 3 are used in a work or project bullet.",
             "examples": [
               "Java",
-              "Java"
+              "Java",
+              "MySQL"
             ]
           }
         ],
@@ -58420,7 +58424,10 @@
             "detail": "4 of 9 are used in a work or project bullet.",
             "examples": [
               "DSA",
-              "SQL"
+              "SQL",
+              "Git",
+              "Docker",
+              "Linux"
             ]
           }
         ],

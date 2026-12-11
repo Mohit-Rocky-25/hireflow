@@ -6,6 +6,7 @@
 
 import type { BulletAnalysis, ContactInfo } from '../engine/types';
 import { V6_LENGTH_WORDS } from './params';
+import { startsWithActionVerb } from '../engine/learningPath';
 import type { QualityCheck, RequirementRow, ScoreWithRange } from './types';
 
 export interface QualityInput {
@@ -72,7 +73,8 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
   });
 
   if (q.bullets.length > 0) {
-    const weak = q.bullets.filter((b) => !b.hasStrongVerb);
+    // Any opening verb counts (Built, Reworked, Designed...), not only the short strong-verb list.
+    const weak = q.bullets.filter((b) => !b.hasStrongVerb && !startsWithActionVerb(b.rawText));
     checks.push({
       id: 'action_verbs',
       label: 'Bullets that start with an action verb',
@@ -102,7 +104,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
       kind: 'ratio',
       score: 1 - listedOnly.length / shown.length,
       detail: `${shown.length - listedOnly.length} of ${shown.length} are used in a work or project bullet.`,
-      examples: pick(listedOnly.map((r) => r.label)),
+      examples: listedOnly.map((r) => r.label).slice(0, 8),
     });
   }
   return checks;

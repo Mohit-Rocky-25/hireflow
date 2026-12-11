@@ -100,7 +100,7 @@ function stripWeakPrefix(text: string): string {
 const ASSISTED_PHRASE = /\b(?:assisted|helped|shadowed|contributed\s+to|participated\s+in|supported)\b/i;
 
 /** True when the bullet opens with a verb (strong, weak, or any regular past tense). */
-function startsWithActionVerb(text: string): boolean {
+export function startsWithActionVerb(text: string): boolean {
   const first = (text.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z-]/g, '');
   if (!first) return false;
   if (isStrongVerb(first.toLowerCase()) || isActionVerbToken(first)) return true;

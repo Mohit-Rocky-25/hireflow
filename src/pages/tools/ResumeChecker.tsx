@@ -35,7 +35,7 @@ import {
 import { runAtsEngine, AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../lib/ats';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
-import { V6FitHeader, V6FixFirst, V6LevelBreakdown, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
+import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
 import { gradeLabel, provisionalText, rangeText } from '../../features/ats/v6/labels';
 import { tagIndex } from '../../features/ats/v6/learning';
@@ -1143,7 +1143,12 @@ export function ResumeChecker() {
 
                   {/* Tab Content Panes */}
                   <div className="min-h-[450px]">
-                    {activeTab === 'overview' && (v6 ? <V6LevelBreakdown report={v6} variant="classic" /> : <OverviewTab result={engineResult} />)}
+                    {activeTab === 'overview' && (v6 ? (
+                      <div className="space-y-6">
+                        <V6ChangesPanel report={v6} variant="classic" onShowAll={(tab) => handleTabChange(tab)} />
+                        <V6LevelBreakdown report={v6} variant="classic" />
+                      </div>
+                    ) : <OverviewTab result={engineResult} />)}
                     {activeTab === 'skills' && (
                       <div className="space-y-6">
                         {v6 && <V6RequirementTable report={v6} variant="classic" />}
