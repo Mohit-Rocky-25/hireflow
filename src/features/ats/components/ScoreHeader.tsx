@@ -60,7 +60,8 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
 
     const verifiedMust = (result.skillResults || []).filter((s) => s.required === 'must' && s.status === 'verified');
     if (verifiedMust.length > 0) {
-      const mustPillar = trace?.pillars?.find((p) => p.id === 'mustHaveCoverage');
+      // V5 calls this pillar requirement_coverage; scans saved under the retired V4 scorer used mustHaveCoverage.
+      const mustPillar = trace?.pillars?.find((p) => p.id === 'requirement_coverage' || p.id === 'mustHaveCoverage');
       reasons.push({
         label: `Evidenced in bullets: ${verifiedMust.slice(0, 2).map((m) => m.canonical || m.skillId).join(', ')}`,
         impact: mustPillar

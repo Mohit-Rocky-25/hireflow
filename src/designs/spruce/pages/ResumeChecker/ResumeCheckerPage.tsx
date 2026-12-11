@@ -717,7 +717,7 @@ export function SpruceResumeCheckerPage() {
                       data={[
                         { check: 'Single-Column Text Stream', severity: 'High', pass: engineResult.parseQuality !== 'Poor' },
                         { check: 'Standard Section Headers', severity: 'Critical', pass: (engineResult.audit?.missingStandardSections?.length ?? 0) === 0 },
-                        { check: 'Quantified Metrics in Bullets', severity: 'High', pass: (engineResult.subscores.evidenceDepth ?? 0) >= 10 },
+                        { check: 'Quantified Metrics in Bullets', severity: 'High', pass: (engineResult.audit?.metricsRatio ?? 0) > 0 },
                         { check: 'Zero Keyword Stuffing Detected', severity: 'Medium', pass: (engineResult.audit?.stuffedSkills?.length ?? 0) === 0 },
                       ]}
                       keyExtractor={(r) => r.check}
