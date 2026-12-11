@@ -726,6 +726,8 @@ export function seoBuildPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // Vercel Web Analytics only exists on Vercel deployments; elsewhere its script would 404.
+  define: { 'import.meta.env.VITE_ON_VERCEL': JSON.stringify(process.env.VERCEL ? '1' : '') },
   plugins: [react(), tailwindcss(), seoBuildPlugin(), atsApiPlugin(), portBridgePlugin(), cspDevPlugin(), cspBuildPlugin(), pwaBuildPlugin()],
   resolve: {
     alias: {

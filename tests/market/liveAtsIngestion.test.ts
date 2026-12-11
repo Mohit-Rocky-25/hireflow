@@ -1,3 +1,4 @@
+import FLAGSHIP_REGISTRY from '../../src/data/market/registry/flagshipRegistry.json';
 // ============================================================
 // HireFlow — Live ATS Market Ingestion & Provenance Tests
 // Verifies 3-day dynamic live ATS ingestion pipeline and data integrity
@@ -19,12 +20,13 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
     expect(LIVE_MARKET_INDEX).toBeDefined();
     expect(LIVE_MARKET_INDEX.cadence).toBe('3-days');
     expect(LIVE_MARKET_INDEX.totalLiveRoles).toBeGreaterThan(100);
-    expect(LIVE_MARKET_INDEX.companyCount).toBe(33);
-    expect(LIVE_MARKET_INDEX.companies.length).toBe(33);
+    // One index entry per job board in the sync registry.
+    expect(LIVE_MARKET_INDEX.companyCount).toBe(FLAGSHIP_REGISTRY.length);
+    expect(LIVE_MARKET_INDEX.companies.length).toBe(FLAGSHIP_REGISTRY.length);
 
     const stats = getLiveFeedSummaryStats();
     expect(stats.totalLiveRoles).toBe(LIVE_MARKET_INDEX.totalLiveRoles);
-    expect(stats.companyCount).toBe(33);
+    expect(stats.companyCount).toBe(FLAGSHIP_REGISTRY.length);
     expect(stats.cadence).toBe('3-days');
   });
 

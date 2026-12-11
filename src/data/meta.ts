@@ -16,10 +16,10 @@ export const PLATFORM_DATA_META = {
     totalPlatformListings: 231, // every employer in the catalogue
     fullProfiles: 226, // employers with a full profile page (not a directory-only listing)
     basicListings: 5, // directory records only (name, sector, careers link)
-    sourcedProfiles: 150, // checked against public sources (sourced, live-verified, campus-verified)
-    legacyProfiles: 81, // legacy profiles still waiting for a manual source check
-    employersWithRoles: 218, // employers that list at least one role
-    totalRoles: 2072, // role listings across all employers (refresh when the live-company sync changes job counts)
+    sourcedProfiles: 152, // checked against public sources (sourced, live-verified, campus-verified)
+    legacyProfiles: 79, // legacy profiles still waiting for a manual source check
+    employersWithRoles: 219, // employers that list at least one role
+    totalRoles: 2160, // role listings across all employers (refresh when the live-company sync changes job counts)
   },
   // Sizes of the other catalogues the landing page names. tests/unit/catalogCounts.test.ts recomputes
   // them from the data, so a stale number fails the build instead of reaching users.

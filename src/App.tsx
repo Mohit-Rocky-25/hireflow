@@ -2,8 +2,9 @@
 // HireFlow v3 — Candidate Career Decision Suite (Client-Side)
 // ============================================================
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Analytics } from '@vercel/analytics/react';
 import { reportError } from './lib/monitoring/errorReporter';
+// Loaded only on Vercel production builds, so dev servers and other hosts never request it.
+const VercelAnalytics = React.lazy(() => import('@vercel/analytics/react').then((m) => ({ default: m.Analytics })));
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { useStore } from './store/useStore';
 import { CinematicLoader } from './components/Loader/CinematicLoader';
@@ -263,7 +264,11 @@ export default function App() {
       <ProfileProvider>
         <BrowserRouter>
           {/* Cookieless page counts (Vercel Web Analytics). Query strings are dropped before sending. */}
-          {import.meta.env.PROD && <Analytics beforeSend={(e) => ({ ...e, url: e.url.split('?')[0].split('#')[0] })} />}
+          {import.meta.env.PROD && import.meta.env.VITE_ON_VERCEL && (
+            <Suspense fallback={null}>
+              <VercelAnalytics beforeSend={(e) => ({ ...e, url: e.url.split('?')[0].split('#')[0] })} />
+            </Suspense>
+          )}
           <CloudSyncBanner />
           <RouteChangeHandler />
           <Suspense fallback={<RouteFallback />}>

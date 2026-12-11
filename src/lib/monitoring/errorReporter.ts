@@ -32,10 +32,8 @@ export function reportError(error: unknown, source: 'window' | 'promise' | 'reac
     release: (import.meta.env.VITE_RELEASE as string | undefined) || 'web',
   });
   try {
-    const blob = new Blob([payload], { type: 'application/json' });
-    if (!navigator.sendBeacon?.('/api/log-error', blob)) {
-      void fetch('/api/log-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true });
-    }
+    // Same-origin only; keepalive lets the report finish if the page is closing.
+    void fetch('/api/log-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
   } catch {
     /* reporting must never break the page */
   }
