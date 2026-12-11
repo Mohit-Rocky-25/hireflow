@@ -328,5 +328,135 @@
     "sector": "Payroll, Benefits & HR Cloud Technology",
     "headquarters": "Remote - India",
     "website": "https://gusto.com"
+  },
+  {
+    "id": "swiggy",
+    "name": "Swiggy",
+    "ats": "smartrecruiters",
+    "slug": "swiggy",
+    "tier": "Unicorn",
+    "sector": "Food Tech",
+    "headquarters": "Bangalore",
+    "website": "https://swiggy.com/careers"
+  },
+  {
+    "id": "freshworks",
+    "name": "Freshworks",
+    "ats": "smartrecruiters",
+    "slug": "freshworks",
+    "tier": "Unicorn",
+    "sector": "SaaS / CRM",
+    "headquarters": "Chennai",
+    "website": ""
+  },
+  {
+    "id": "safe_security",
+    "name": "Safe Security",
+    "ats": "lever",
+    "slug": "safe",
+    "tier": "Unicorn",
+    "sector": "Cyber Risk Quantification",
+    "headquarters": "Bengaluru, India",
+    "website": ""
+  },
+  {
+    "id": "alphagrep",
+    "name": "AlphaGrep Securities Private Limited",
+    "ats": "greenhouse",
+    "slug": "alphagrepsecurities",
+    "tier": "Unicorn",
+    "sector": "Quantitative Trading & Algorithmic Market Making",
+    "headquarters": "Mumbai / Bengaluru",
+    "website": ""
+  },
+  {
+    "id": "worldquant_india",
+    "name": "WorldQuant Research (India) Private Limited",
+    "ats": "greenhouse",
+    "slug": "worldquant",
+    "tier": "Product MNC",
+    "sector": "Quantitative Investment Management & Alpha Research",
+    "headquarters": "Mumbai, Maharashtra",
+    "website": ""
+  },
+  {
+    "id": "smarsh",
+    "name": "Smarsh India Private Limited",
+    "ats": "lever",
+    "slug": "smarsh",
+    "tier": "GCC",
+    "sector": "RegTech & Digital Communications Compliance SaaS",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
+  },
+  {
+    "id": "nielseniq",
+    "name": "NielsenIQ India Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "nielseniq",
+    "tier": "GCC",
+    "sector": "Consumer Intelligence & Retail Measurement Analytics",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
+  },
+  {
+    "id": "sgs_india",
+    "name": "SGS India Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "sgs",
+    "tier": "GCC",
+    "sector": "Inspection, Verification, Testing & Certification Tech",
+    "headquarters": "Mumbai, Maharashtra",
+    "website": ""
+  },
+  {
+    "id": "continental_automotive",
+    "name": "Continental Automotive Components (India) Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "continental",
+    "tier": "Product MNC",
+    "sector": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
+  },
+  {
+    "id": "kla_india",
+    "name": "KLA-Tencor Software India Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "kla-tencor",
+    "tier": "Product MNC",
+    "sector": "Semiconductor Metrology, Defect Inspection & Optical Systems",
+    "headquarters": "Chennai, Tamil Nadu",
+    "website": ""
+  },
+  {
+    "id": "sigmoid",
+    "name": "Sigmoid Analytics Private Limited",
+    "ats": "greenhouse",
+    "slug": "sigmoid",
+    "tier": "Product MNC",
+    "sector": "Data Engineering, Real-Time Analytics & Generative AI",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
+  },
+  {
+    "id": "scaler_tech",
+    "name": "InterviewBit Software Services Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "interviewbit",
+    "tier": "Unicorn",
+    "sector": "Tech Career Education & Software Engineering Upskilling",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
+  },
+  {
+    "id": "renesas_india",
+    "name": "Renesas Electronics India Private Limited",
+    "ats": "smartrecruiters",
+    "slug": "renesaselectronics",
+    "tier": "Product MNC",
+    "sector": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
+    "headquarters": "Bengaluru, Karnataka",
+    "website": ""
   }
 ]

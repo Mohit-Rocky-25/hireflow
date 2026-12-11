@@ -2,8 +2,10 @@
 import type { LiveCompanyData } from '../../../../scripts/market/sync-live-jobs';
 import c_affirm from './affirm.json';
 import c_airbnb from './airbnb.json';
+import c_alphagrep from './alphagrep.json';
 import c_anthropic from './anthropic.json';
 import c_coinbase from './coinbase.json';
+import c_continental_automotive from './continental_automotive.json';
 import c_cred from './cred.json';
 import c_cyware from './cyware.json';
 import c_databricks from './databricks.json';
@@ -11,34 +13,47 @@ import c_datadog from './datadog.json';
 import c_discord from './discord.json';
 import c_druva from './druva.json';
 import c_elastic from './elastic.json';
+import c_freshworks from './freshworks.json';
 import c_gitlab from './gitlab.json';
 import c_glance from './glance.json';
 import c_groww from './groww.json';
 import c_gusto from './gusto.json';
 import c_inmobi from './inmobi.json';
 import c_instacart from './instacart.json';
+import c_kla_india from './kla_india.json';
 import c_linkedin from './linkedin.json';
 import c_meesho from './meesho.json';
 import c_mongodb from './mongodb.json';
+import c_nielseniq from './nielseniq.json';
 import c_okta from './okta.json';
 import c_pagerduty from './pagerduty.json';
 import c_paytm from './paytm.json';
 import c_pinterest from './pinterest.json';
 import c_reddit from './reddit.json';
+import c_renesas_india from './renesas_india.json';
 import c_roblox from './roblox.json';
 import c_rubrik from './rubrik.json';
+import c_safe_security from './safe_security.json';
+import c_scaler_tech from './scaler_tech.json';
+import c_sgs_india from './sgs_india.json';
+import c_sigmoid from './sigmoid.json';
 import c_slice from './slice.json';
+import c_smarsh from './smarsh.json';
 import c_spotify from './spotify.json';
 import c_stripe from './stripe.json';
+import c_swiggy from './swiggy.json';
 import c_twilio from './twilio.json';
+import c_worldquant_india from './worldquant_india.json';
 import c_zeta from './zeta.json';
 import c_zscaler_india from './zscaler_india.json';
 
 export const LIVE_COMPANY_FILES: Record<string, LiveCompanyData> = {
   "affirm": c_affirm as unknown as LiveCompanyData,
   "airbnb": c_airbnb as unknown as LiveCompanyData,
+  "alphagrep": c_alphagrep as unknown as LiveCompanyData,
   "anthropic": c_anthropic as unknown as LiveCompanyData,
   "coinbase": c_coinbase as unknown as LiveCompanyData,
+  "continental_automotive": c_continental_automotive as unknown as LiveCompanyData,
   "cred": c_cred as unknown as LiveCompanyData,
   "cyware": c_cyware as unknown as LiveCompanyData,
   "databricks": c_databricks as unknown as LiveCompanyData,
@@ -46,26 +61,37 @@ export const LIVE_COMPANY_FILES: Record<string, LiveCompanyData> = {
   "discord": c_discord as unknown as LiveCompanyData,
   "druva": c_druva as unknown as LiveCompanyData,
   "elastic": c_elastic as unknown as LiveCompanyData,
+  "freshworks": c_freshworks as unknown as LiveCompanyData,
   "gitlab": c_gitlab as unknown as LiveCompanyData,
   "glance": c_glance as unknown as LiveCompanyData,
   "groww": c_groww as unknown as LiveCompanyData,
   "gusto": c_gusto as unknown as LiveCompanyData,
   "inmobi": c_inmobi as unknown as LiveCompanyData,
   "instacart": c_instacart as unknown as LiveCompanyData,
+  "kla_india": c_kla_india as unknown as LiveCompanyData,
   "linkedin": c_linkedin as unknown as LiveCompanyData,
   "meesho": c_meesho as unknown as LiveCompanyData,
   "mongodb": c_mongodb as unknown as LiveCompanyData,
+  "nielseniq": c_nielseniq as unknown as LiveCompanyData,
   "okta": c_okta as unknown as LiveCompanyData,
   "pagerduty": c_pagerduty as unknown as LiveCompanyData,
   "paytm": c_paytm as unknown as LiveCompanyData,
   "pinterest": c_pinterest as unknown as LiveCompanyData,
   "reddit": c_reddit as unknown as LiveCompanyData,
+  "renesas_india": c_renesas_india as unknown as LiveCompanyData,
   "roblox": c_roblox as unknown as LiveCompanyData,
   "rubrik": c_rubrik as unknown as LiveCompanyData,
+  "safe_security": c_safe_security as unknown as LiveCompanyData,
+  "scaler_tech": c_scaler_tech as unknown as LiveCompanyData,
+  "sgs_india": c_sgs_india as unknown as LiveCompanyData,
+  "sigmoid": c_sigmoid as unknown as LiveCompanyData,
   "slice": c_slice as unknown as LiveCompanyData,
+  "smarsh": c_smarsh as unknown as LiveCompanyData,
   "spotify": c_spotify as unknown as LiveCompanyData,
   "stripe": c_stripe as unknown as LiveCompanyData,
+  "swiggy": c_swiggy as unknown as LiveCompanyData,
   "twilio": c_twilio as unknown as LiveCompanyData,
+  "worldquant_india": c_worldquant_india as unknown as LiveCompanyData,
   "zeta": c_zeta as unknown as LiveCompanyData,
   "zscaler_india": c_zscaler_india as unknown as LiveCompanyData,
 };

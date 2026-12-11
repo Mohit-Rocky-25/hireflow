@@ -7,7 +7,7 @@
   "sector": "AI Safety & Foundation Model Research",
   "headquarters": "Remote - India",
   "website": "https://www.anthropic.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -16,88 +16,125 @@
       "id": "gh-5424310008",
       "title": "Applied AI Architect",
       "level": "Staff",
-      "desc": "Applied AI Architect at Anthropic, Applied AI (Mumbai, India). The posting centres on Python, Machine Learning, Computer Science Fundamentals and Feature Engineering. It asks for 10+ years of experience.",
+      "desc": "Applied AI Architect at Anthropic, Applied AI (Mumbai, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Applied AI",
       "source": "Official Anthropic Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5424310008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "2241ec2215f20ed90ef04ee141e7c02ccb8f147ac4594d76ca61defae0f5edc0",
+      "contentHash": "28b45bd37b94665bb165be4e51a21503d61f539f1fd2a917f5209df819cc14c0",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Machine Learning",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Machine Learning",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5486776008",
+      "title": "Applied AI Architect, Beneficial Deployment",
+      "level": "Staff",
+      "desc": "Applied AI Architect, Beneficial Deployment at Anthropic, Applied AI (Bangalore, India). The posting centres on Feature Engineering and Computer Science Fundamentals. It asks for a bachelor's degree.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Applied AI",
+      "source": "Official Anthropic Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "018ae3298da6ec1aa4400494f901e5585ce60448045b6dbffaa707278dd201ff",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Python",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "toolsAndTech": [
-        "Python",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
       "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
       "facts": {
-        "yearsMin": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "Bachelor’s degree"
+      }
     },
     {
       "id": "gh-5461252008",
       "title": "Applied AI Architect ( Global Customers)",
       "level": "Staff",
-      "desc": "Applied AI Architect ( Global Customers) at Anthropic, Applied AI (Bangalore, India). The posting centres on Python, Machine Learning, Computer Science Fundamentals and Feature Engineering. It asks for 10+ years of experience.",
+      "desc": "Applied AI Architect ( Global Customers) at Anthropic, Applied AI (Bangalore, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Applied AI",
       "source": "Official Anthropic Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5461252008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "df29c0441224b3cdd8a6fadeb3cea9014563804bc602259fa7021fad76c5cc7e",
+      "contentHash": "25ce6181cae57a1b7b85d3b8afa9deefcf969c75846a4f6db6c0cab294e67a70",
       "competencies": [
-        "systemdesign",
-        "dsa"
+        "python",
+        "ml",
+        "systemdesign"
       ],
       "requiredSkills": [
         "Python",
         "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Python",
         "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
       "facts": {
-        "yearsMin": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
     },
     {
       "id": "gh-5447368008",
       "title": "Applied AI Architect, Partnerships",
       "level": "Staff",
-      "desc": "Applied AI Architect, Partnerships at Anthropic, Applied AI (Bangalore, India). The posting centres on Generative AI, Machine Learning and Root Cause Analysis & Debugging. It asks for 10+ years of experience.",
+      "desc": "Applied AI Architect, Partnerships at Anthropic, Applied AI (Bangalore, India). The posting centres on Generative AI, Machine Learning, Feature Engineering and Root Cause Analysis & Debugging, plus 1 more skill. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Applied AI",
       "source": "Official Anthropic Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5447368008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "db125ba5d678cb66bb6831eb46e2d30e7d973960eb0d5c74d88b72f367911a3d",
+      "contentHash": "103ec0b1a3c22b7d184e0d5311378235eedf4111192c99aa36d2a2d4d1b2cddf",
       "competencies": [
         "ml",
         "systemdesign"
@@ -105,50 +142,22 @@
       "requiredSkills": [
         "Generative AI",
         "Machine Learning",
-        "Root Cause Analysis & Debugging"
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Generative AI",
         "Machine Learning",
-        "Root Cause Analysis & Debugging"
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
       "facts": {
-        "yearsMin": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-5486776008",
-      "title": "Applied AI Architect, Beneficial Deployment",
-      "level": "Staff",
-      "desc": "Applied AI Architect, Beneficial Deployment at Anthropic, Applied AI (Bangalore, India). The posting centres on Next.js, Computer Science Fundamentals and Feature Engineering.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Applied AI",
-      "source": "Official Anthropic Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a8a74ea747fa7832405e65d58f3609e74db2ec327982ee2517eabe6885f2f343",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Next.js",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "toolsAndTech": [
-        "Next.js",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
     }
   ]
 }

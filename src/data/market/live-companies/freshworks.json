@@ -1,0 +1,486 @@
+{
+  "companyId": "freshworks",
+  "companyName": "Freshworks",
+  "ats": "smartrecruiters",
+  "slug": "freshworks",
+  "tier": "Unicorn",
+  "sector": "SaaS / CRM",
+  "headquarters": "Chennai",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 9,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000163994059",
+      "title": "Senior Engineering Manager - Billing Platform",
+      "level": "Engineering Manager",
+      "desc": "Senior Engineering Manager - Billing Platform at Freshworks (Bengaluru, KA, India). The posting centres on Feature Engineering, High Availability & Fault Tolerance, Distributed Systems and Microservices.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000163994059",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "73b78c4c954c3994e83f4b8bb32b5313e3867724859cd9d805e62e1bd172ee23",
+      "competencies": [
+        "aws",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Prometheus"
+      ],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "Distributed Systems",
+        "Microservices",
+        "AWS",
+        "GCP",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163810609",
+      "title": "Senior Staff Engineer - Site Reliability",
+      "level": "Staff",
+      "desc": "Senior Staff Engineer - Site Reliability at Freshworks (Hyderabad, TS, India). The posting centres on Feature Engineering, System Design, Site Reliability Engineering and Linux, plus 11 more skills. It asks for 10–15 years of experience.",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000163810609",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "bec81bda1b5d5c0ab8bd0cbda20169891d836cf48fb1829c3eee534e98c4a8f0",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "System Design",
+        "Site Reliability Engineering",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Cloud Architecture",
+        "AWS",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Elasticsearch",
+        "Prometheus",
+        "Distributed Tracing"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "System Design",
+        "Site Reliability Engineering",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Cloud Architecture",
+        "AWS",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Elasticsearch",
+        "Prometheus",
+        "Distributed Tracing"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154351019",
+      "title": "Staff Engineer - Full Stack",
+      "level": "Staff",
+      "desc": "Staff Engineer - Full Stack at Freshworks (Chennai, India). The posting centres on Microservices, REST APIs, Data Modeling and High Availability & Fault Tolerance, plus 11 more skills. It asks for 10+ years of experience.",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000154351019",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "2e0d3be7645bc0ec4bcaf3c13b5666fd69ee5ca3327b7af307b24680152e0670",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "REST APIs",
+        "Data Modeling",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "Memory Profiling & Optimization",
+        "Object-Oriented Programming",
+        "Data Structures & Algorithms",
+        "Object-Oriented Design",
+        "System Design",
+        "DBMS",
+        "Caching Strategies",
+        "State Management",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Microservices",
+        "REST APIs",
+        "Data Modeling",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "Memory Profiling & Optimization",
+        "Object-Oriented Programming",
+        "Data Structures & Algorithms",
+        "Object-Oriented Design",
+        "System Design",
+        "DBMS",
+        "Caching Strategies",
+        "State Management",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000150608630",
+      "title": "Lead Software Engineer - Full Stack",
+      "level": "Lead",
+      "desc": "Lead Software Engineer - Full Stack at Freshworks (Chennai, India). The posting centres on Microservices, System Design, Object-Oriented Programming and Site Reliability Engineering, plus 11 more skills. It asks for 5–8 years of experience.",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000150608630",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3736ae084cc4b73923a2787cbbd16938882d55e15d50bda65583fc9fea1845c7",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "System Design",
+        "Object-Oriented Programming",
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "REST APIs",
+        "Data Structures",
+        "Algorithms",
+        "Data Structures & Algorithms",
+        "Data Modeling",
+        "DBMS",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Microservices",
+        "System Design",
+        "Object-Oriented Programming",
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "REST APIs",
+        "Data Structures",
+        "Algorithms",
+        "Data Structures & Algorithms",
+        "Data Modeling",
+        "DBMS",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145701049",
+      "title": "Lead - Solution Engineer",
+      "level": "Lead",
+      "desc": "Lead - Solution Engineer at Freshworks (Bengaluru, KA, India). The posting centres on Natural Language Processing, Generative AI, LlamaIndex and Machine Learning, plus 4 more skills.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000145701049",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "eb256b9c6dba7e8132636eb7ac4f65c681584223466af628fb1b48e6f23fb45c",
+      "competencies": [
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Generative AI",
+        "LlamaIndex",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Natural Language Processing",
+        "Generative AI",
+        "LlamaIndex",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Jira"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145700849",
+      "title": "Lead - Solution Engineer",
+      "level": "Lead",
+      "desc": "Lead - Solution Engineer at Freshworks (Chennai, India). The posting centres on Natural Language Processing, Generative AI, LlamaIndex and Machine Learning, plus 4 more skills.",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000145700849",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "eb256b9c6dba7e8132636eb7ac4f65c681584223466af628fb1b48e6f23fb45c",
+      "competencies": [
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Generative AI",
+        "LlamaIndex",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Natural Language Processing",
+        "Generative AI",
+        "LlamaIndex",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Jira"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000142843669",
+      "title": "Solution Architect",
+      "level": "Staff",
+      "desc": "Solution Architect at Freshworks (Chennai, India). The posting centres on JavaScript and Node.js. It asks for 10+ years of experience.",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000142843669",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "d357b94b873e64611775f6ec66b3f8ac6ef3da20fae6c6dce90ea770cb3f0742",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000137424679",
+      "title": "Lead Software Engineer - Full Stack",
+      "level": "Lead",
+      "desc": "Lead Software Engineer - Full Stack at Freshworks (Hyderabad, India). The posting centres on Microservices, System Design, Object-Oriented Programming and Site Reliability Engineering, plus 11 more skills. It asks for 5–8 years of experience.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000137424679",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3736ae084cc4b73923a2787cbbd16938882d55e15d50bda65583fc9fea1845c7",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "System Design",
+        "Object-Oriented Programming",
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "REST APIs",
+        "Data Structures",
+        "Algorithms",
+        "Data Structures & Algorithms",
+        "Data Modeling",
+        "DBMS",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Microservices",
+        "System Design",
+        "Object-Oriented Programming",
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "REST APIs",
+        "Data Structures",
+        "Algorithms",
+        "Data Structures & Algorithms",
+        "Data Modeling",
+        "DBMS",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000134600399",
+      "title": "Staff Engineer - Full Stack",
+      "level": "Staff",
+      "desc": "Staff Engineer - Full Stack at Freshworks (Hyderabad, India). The posting centres on Microservices, REST APIs, Data Modeling and High Availability & Fault Tolerance, plus 11 more skills. It asks for 10+ years of experience.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Freshworks SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/freshworks/744000134600399",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "2e0d3be7645bc0ec4bcaf3c13b5666fd69ee5ca3327b7af307b24680152e0670",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "REST APIs",
+        "Data Modeling",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "Memory Profiling & Optimization",
+        "Object-Oriented Programming",
+        "Data Structures & Algorithms",
+        "Object-Oriented Design",
+        "System Design",
+        "DBMS",
+        "Caching Strategies",
+        "State Management",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Microservices",
+        "REST APIs",
+        "Data Modeling",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Prometheus",
+        "Memory Profiling & Optimization",
+        "Object-Oriented Programming",
+        "Data Structures & Algorithms",
+        "Object-Oriented Design",
+        "System Design",
+        "DBMS",
+        "Caching Strategies",
+        "State Management",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

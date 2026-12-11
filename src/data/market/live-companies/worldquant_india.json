@@ -1,0 +1,166 @@
+{
+  "companyId": "worldquant_india",
+  "companyName": "WorldQuant Research (India) Private Limited",
+  "ats": "greenhouse",
+  "slug": "worldquant",
+  "tier": "Product MNC",
+  "sector": "Quantitative Investment Management & Alpha Research",
+  "headquarters": "Mumbai, Maharashtra",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 4,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4709490006",
+      "title": "Analyst - Portfolio and Treasury Services",
+      "level": "Mid-Level",
+      "desc": "Analyst - Portfolio and Treasury Services at WorldQuant Research (India) Private Limited, Portfolio and Treasury Services (Mumbai). The posting centres on SQL.",
+      "location": "Mumbai",
+      "workplaceType": "unspecified",
+      "department": "Portfolio and Treasury Services",
+      "source": "Official WorldQuant Research (India) Private Limited Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4709490006",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "ae79ca9d7699ae4682456f1699feeacf7278edf006db9099b55c62249ac8cbe2",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "SQL"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4703128006",
+      "title": "Data  Scientist",
+      "level": "Mid-Level",
+      "desc": "Data  Scientist at WorldQuant Research (India) Private Limited, Research (New Delhi). The posting centres on Deep Learning, Machine Learning and C++.",
+      "location": "New Delhi",
+      "workplaceType": "unspecified",
+      "department": "Research",
+      "source": "Official WorldQuant Research (India) Private Limited Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4703128006",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a7a0cbec8c44554720c83fe91850bf1ce2a2a7398ddf1e84144d38877587fab0",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Deep Learning",
+        "Machine Learning",
+        "C++"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Deep Learning",
+        "Machine Learning",
+        "C++"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4730267006",
+      "title": "Reference Data Operations Analyst",
+      "level": "Mid-Level",
+      "desc": "Reference Data Operations Analyst at WorldQuant Research (India) Private Limited, Technology Division (Mumbai). The posting centres on Grafana and SQL. It asks for a master's degree.",
+      "location": "Mumbai",
+      "workplaceType": "unspecified",
+      "department": "Technology Division",
+      "source": "Official WorldQuant Research (India) Private Limited Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4730267006",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "27f134180a73b0886aec7a3e39e71da8de628fb0c2f1367d8ca1175ffffb8a68",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "SQL"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-4704097006",
+      "title": "Senior Engineer",
+      "level": "Senior",
+      "desc": "Senior Engineer at WorldQuant Research (India) Private Limited, Investment Operations (New Delhi). The posting centres on Data Governance & Quality, Git, Python and C, plus 9 more skills. It asks for 5+ years of experience.",
+      "location": "New Delhi",
+      "workplaceType": "unspecified",
+      "department": "Investment Operations",
+      "source": "Official WorldQuant Research (India) Private Limited Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4704097006",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f971ac5e9d8116401cd578025b8a7b417909895eeac9bed8771ba556ba76da00",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Git",
+        "Python",
+        "C",
+        "C++",
+        "Linux",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Docker",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Data Governance & Quality",
+        "Git",
+        "Python",
+        "C",
+        "C++",
+        "Linux",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Docker",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

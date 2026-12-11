@@ -1,0 +1,2752 @@
+{
+  "companyId": "renesas_india",
+  "companyName": "Renesas Electronics India Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "renesaselectronics",
+  "tier": "Product MNC",
+  "sector": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 81,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000166266140",
+      "title": "Principal Firmware/Middleware Architect",
+      "level": "Principal",
+      "desc": "Principal Firmware/Middleware Architect at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Algorithms, Grafana, OAuth2 & JWT and C, plus 1 more skill. It asks for a phd.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166266140",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "fc73285e897a1e7cb7e2300069a54ec9c6297a47c280e09ba15e19cf1048c77e",
+      "competencies": [
+        "python",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Grafana",
+        "OAuth2 & JWT",
+        "C",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Algorithms",
+        "Grafana",
+        "OAuth2 & JWT",
+        "C",
+        "Python"
+      ],
+      "facts": {
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166243856",
+      "title": "Sr. Director Chip Engineering",
+      "level": "Director / Leadership",
+      "desc": "Sr. Director Chip Engineering at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Cross-Functional Collaboration. It asks for 20+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166243856",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "fa0dca4163bdd5d6d857ed08db497c17cf71f9dde844b27dae474bd758870e23",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 20,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166244789",
+      "title": "Principal Engineer- Custom Layout (High-Speed Interface IP)",
+      "level": "Principal",
+      "desc": "Principal Engineer- Custom Layout (High-Speed Interface IP) at Renesas Electronics India Private Limited (Bengaluru, KA, India). It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166244789",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5d9c8a2f7c88f2dc3981d7550daa9533bfa611f9a978f290a25f7e8ae26394ad",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166189349",
+      "title": "Principal Engineer- Analog Design (High-Speed Interfaces)",
+      "level": "Principal",
+      "desc": "Principal Engineer- Analog Design (High-Speed Interfaces) at Renesas Electronics India Private Limited (Bengaluru, KA, India). It asks for 15+ years of experience and a master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166189349",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0ea4330bc1e7eb39d0a6c30f871530e62778fa57ca1f1f4b214b3146d27ab8c2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164807130",
+      "title": "Senior Staff/Principal Engineer, Analog Design (Power & Analog ICs)",
+      "level": "Principal",
+      "desc": "Senior Staff/Principal Engineer, Analog Design (Power & Analog ICs) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Cross-Functional Collaboration and Root Cause Analysis & Debugging. It asks for 10+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164807130",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "9bf079681ed6f8cbe1b9e330f6d7973ccd2a057dc4cb8f948039cafdc457f9aa",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164026754",
+      "title": "Senior Product Engineer",
+      "level": "Senior",
+      "desc": "Senior Product Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python and Cross-Functional Collaboration.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164026754",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "fd62741eb11439455e97ed31ce48d5d1143cdec9e5d1cdd89ac0266696d325b8",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164026939",
+      "title": "Senior Test Engineer",
+      "level": "Senior",
+      "desc": "Senior Test Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Feature Engineering, C++ and Python. It asks for 3–6 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164026939",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4a7cbd2a323df65d670a564e4548eb5c02b4a0741a18c73b82dcfa1a1ee9efc7",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "C++",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "C++",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163606719",
+      "title": "Staff DevOps Engineer",
+      "level": "Staff",
+      "desc": "Staff DevOps Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on AWS, Serverless, API Gateway and DynamoDB, plus 11 more skills. It asks for 8+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163606719",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b92f9ae5e30bb9a250de8547bd7d36fca29833eb04a319b7c768e781e786d4f6",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Serverless",
+        "API Gateway",
+        "DynamoDB",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Python",
+        "Shell Scripting",
+        "Grafana",
+        "System Design",
+        "Go",
+        "Git",
+        "Docker",
+        "Elastic Container Service",
+        "EKS"
+      ],
+      "preferredSkills": [
+        "Security Compliance",
+        "Cloud Cost Optimization"
+      ],
+      "toolsAndTech": [
+        "AWS",
+        "Serverless",
+        "API Gateway",
+        "DynamoDB",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Python",
+        "Shell Scripting",
+        "Grafana",
+        "System Design",
+        "Go",
+        "Git",
+        "Docker",
+        "Elastic Container Service",
+        "EKS"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163146280",
+      "title": "Senior Principal Engineer- Design Verification",
+      "level": "Principal",
+      "desc": "Senior Principal Engineer- Design Verification at Renesas Electronics India Private Limited (Bengaluru, KA, India). It asks for 18+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163146280",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "2fe254045bd482948aea3667ce262679aa302621eb9cee0b51dbedacfc922baf",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 18,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163146439",
+      "title": "Senior Principal Engineer- Digital Design",
+      "level": "Principal",
+      "desc": "Senior Principal Engineer- Digital Design at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on System Design. It asks for 15+ years of experience and a phd.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163146439",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "37acdeef27171d60f41a42c073ca4e0baaaee4f86622c16aa2115f4e40f3d0ea",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "toolsAndTech": [
+        "System Design",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163135439",
+      "title": "Staff/Senior Staff/Principal Application Engineer",
+      "level": "Principal",
+      "desc": "Staff/Senior Staff/Principal Application Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python, C and Technical Leadership & Mentorship. It asks for 12+ years of experience and a master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163135439",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "6cbbc35933d7217b3fc355e3cfcc05a47124dc28cad68d63e2468b89f0eb69f5",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "C",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163134724",
+      "title": "Staff/Senior Staff/Principal Engineer - System Architect (Power & Analog IC's)",
+      "level": "Principal",
+      "desc": "Staff/Senior Staff/Principal Engineer - System Architect (Power & Analog IC's) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Distributed Systems and System Design.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163134724",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "52d31e4d0114a0ee2613fe8a78dd8449cec0aa655e018eca5bebf8498a2c8845",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Distributed Systems",
+        "System Design"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162487589",
+      "title": "Principal Engineer - UA Link Switch Architecture",
+      "level": "Principal",
+      "desc": "Principal Engineer - UA Link Switch Architecture at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on System Design. It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162487589",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "d0b5237ed9795dbd7a9dfacac3ba62567ade2008b07879c84a8a7d638e46d832",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162462611",
+      "title": "Staff / Senior Staff Engineer, Design Verification (Power & Analog IC's)",
+      "level": "Staff",
+      "desc": "Staff / Senior Staff Engineer, Design Verification (Power & Analog IC's) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python and C++. It asks for 6+ years of experience and a bachelor's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162462611",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "8211247e13b6826b8f04bcd05782ea4597d46e197cf48e76f8c7b2a5ad7c4ab9",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "C++"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162447569",
+      "title": "Engineer/Senior Engineer, DFT",
+      "level": "Senior",
+      "desc": "Engineer/Senior Engineer, DFT at Renesas Electronics India Private Limited (Bengaluru, KA, India). It asks for 2–5 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162447569",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "fd2baf7ea33a9fe7caa6fdb6083d88ca9f5eec49b70063544c9bdb5e8fe1646b",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python",
+        "Shell Scripting"
+      ],
+      "toolsAndTech": [
+        "Python",
+        "Shell Scripting"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162369219",
+      "title": "Senior Backend Engineer - NodeJS",
+      "level": "Senior",
+      "desc": "Senior Backend Engineer - NodeJS at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Node.js, Python, Microservices and JavaScript, plus 11 more skills.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162369219",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "1b5707d6e518bca8ed42a6989308d029680c60d72cf2e58945e65db2a479bbd4",
+      "competencies": [
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Node.js",
+        "Python",
+        "Microservices",
+        "JavaScript",
+        "SQL",
+        "CI/CD Pipelines",
+        "TypeScript",
+        "Distributed Systems",
+        "WebSockets",
+        "MongoDB",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Git",
+        "AWS"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Node.js",
+        "Python",
+        "Microservices",
+        "JavaScript",
+        "SQL",
+        "CI/CD Pipelines",
+        "TypeScript",
+        "Distributed Systems",
+        "WebSockets",
+        "MongoDB",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Git",
+        "AWS"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162367454",
+      "title": "Sr Staff Engineer/Principal – Analog Design Engineer",
+      "level": "Principal",
+      "desc": "Sr Staff Engineer/Principal – Analog Design Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162367454",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a4db27f816912e651b55fdab243714ee6494d7926fa47359690109c065f89b92",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161739489",
+      "title": "Senior Staff Engineer - Design Automation (CAD / EDA)",
+      "level": "Staff",
+      "desc": "Senior Staff Engineer - Design Automation (CAD / EDA) at Renesas Electronics India Private Limited (Hyderabad, TS, India). The posting centres on Machine Learning, Feature Engineering, Generative AI and Python, plus 1 more skill. It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161739489",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "47558d3a7b532e4586b3d332aaec791ebd6f9d8c651f445a95a4fe0d7d6fce0e",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Feature Engineering",
+        "Generative AI",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Feature Engineering",
+        "Generative AI",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161447042",
+      "title": "Senior /Staff – Analog Design Engineer",
+      "level": "Staff",
+      "desc": "Senior /Staff – Analog Design Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161447042",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "7dafa99b69f35eddf930657cf4f4fdd212389a21a1ac571b8a693d82b03b1d5b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161284909",
+      "title": "Director, SoC Design Verification and Virtual Platform Quality",
+      "level": "Director / Leadership",
+      "desc": "Director, SoC Design Verification and Virtual Platform Quality at Renesas Electronics India Private Limited (Hyderabad, India). The posting centres on Python, C++, CI/CD Pipelines and Computer Science Fundamentals. It asks for 15+ years of experience.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161284909",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a27837ac9584e2c1c525106f2eb7023e8696e988eb8942ada7eb164f7fefcdb2",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "C++",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161284049",
+      "title": "Senior Director, SystemC & Virtual Platform Engineering",
+      "level": "Director / Leadership",
+      "desc": "Senior Director, SystemC & Virtual Platform Engineering at Renesas Electronics India Private Limited (Hyderabad, India). The posting centres on Computer Science Fundamentals. It asks for 20+ years of experience.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161284049",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "73d75acf13955f53275c12547755bc12471598187588e69af4ab60eecf7ff8a8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 20,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160126599",
+      "title": "Staff PDK Engineer",
+      "level": "Staff",
+      "desc": "Staff PDK Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python, Shell Scripting and Root Cause Analysis & Debugging. It asks for 8+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000160126599",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "e105b6ce421b189643f496e66e8539d504ef572769b6ed1b6bd0bc61f4651d0c",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159856829",
+      "title": "Staff CAD Layout Automation and Methodology Engineer",
+      "level": "Staff",
+      "desc": "Staff CAD Layout Automation and Methodology Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux, Shell Scripting and Python.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000159856829",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "84cda6d150f7bda8a4e9c31c96917a2b8b08c23ea457ba47d397419a32af58cd",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Shell Scripting",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Linux",
+        "Shell Scripting",
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159548049",
+      "title": "Staff Mask Design Engineer",
+      "level": "Staff",
+      "desc": "Staff Mask Design Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000159548049",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5c2272fbb73783065ada8b7c76ac11cc20cfbd4e15e8e53fc9b00485a4cab012",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158713594",
+      "title": "Sr Staff Verification Engineer",
+      "level": "Staff",
+      "desc": "Sr Staff Verification Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). It asks for 11–15 years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158713594",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "91e4d7e7b23a70d654898ef48e0b884bf322dcf1870429b668257f66b9ef98ed",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 11,
+        "yearsMax": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158459699",
+      "title": "Principal Engineer - Design Automation (EDA / CAD)",
+      "level": "Principal",
+      "desc": "Principal Engineer - Design Automation (EDA / CAD) at Renesas Electronics India Private Limited (Hyderabad and Bangalore, India). The posting centres on Machine Learning, Generative AI, Feature Engineering and Python, plus 1 more skill. It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad and Bangalore, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158459699",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "e5200cdaac281e71e3383e085416ce1e52822e7cae0f9ce94a4bb9d0d9067ef3",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Feature Engineering",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Generative AI",
+        "Feature Engineering",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158450239",
+      "title": "Senior Staff Engineer - Design Automation (CAD / EDA)",
+      "level": "Staff",
+      "desc": "Senior Staff Engineer - Design Automation (CAD / EDA) at Renesas Electronics India Private Limited (Hyderabad and Bangalore, India). The posting centres on Machine Learning, Feature Engineering, Generative AI and Python, plus 1 more skill. It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad and Bangalore, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158450239",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "47558d3a7b532e4586b3d332aaec791ebd6f9d8c651f445a95a4fe0d7d6fce0e",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Feature Engineering",
+        "Generative AI",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Feature Engineering",
+        "Generative AI",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158237480",
+      "title": "Principal Engineer, SoC Architect",
+      "level": "Principal",
+      "desc": "Principal Engineer, SoC Architect at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Computer Vision. It asks for 12+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158237480",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "2b6fad466e1ac0daadb5a4d19807ba3ece4aa3b47a4ef4aa0361ced40ce24735",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Computer Vision"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Computer Vision"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158212489",
+      "title": "Principal Validation Engineer",
+      "level": "Principal",
+      "desc": "Principal Validation Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Grafana, Feature Engineering, Python and C++, plus 1 more skill. It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158212489",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a18fedf147f5bedb1bf2b7d6f3e9cdd0f8e5f7b049295146d9fe02a64420d8f2",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Feature Engineering",
+        "Python",
+        "C++",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "Feature Engineering",
+        "Python",
+        "C++",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158016390",
+      "title": "Principal DFT Engineer",
+      "level": "Principal",
+      "desc": "Principal DFT Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158016390",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "7059088f40a36ae8f89f42a168868df3f9da49454ff33cd2811054038adb2229",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157990089",
+      "title": "Validation Engineer",
+      "level": "Mid-Level",
+      "desc": "Validation Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000157990089",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "8c0d639c784f04a5cc4084b7dff80bfc776fc1c0cf4a7ef6231eb5c2e096d596",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157040169",
+      "title": "Staff/ Senior Staff Engineer, STA",
+      "level": "Staff",
+      "desc": "Staff/ Senior Staff Engineer, STA at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000157040169",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "7aa562828710e68324fbef68e82ce293aacecac82b7dc9d8c8fa11ea4cba6d95",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157039359",
+      "title": "Senior Staff Engineer, Physical Design",
+      "level": "Staff",
+      "desc": "Senior Staff Engineer, Physical Design at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Distributed Systems, Python and Cross-Functional Collaboration. It asks for 7+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000157039359",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "ffc3fe8f57a4695bac78eb10d499131d26b3f60e66c54e4b5740b582c69e514f",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Distributed Systems",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155962299",
+      "title": "Senior Staff ATE Test Engineer",
+      "level": "Staff",
+      "desc": "Senior Staff ATE Test Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Feature Engineering, C++, Python and Computer Science Fundamentals, plus 1 more skill. It asks for 10–12 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155962299",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "8103f8a2ae639cb4f1a4234c943d23b69d4216e4b67025ab652eb23417358e74",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "C++",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "C++",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155938750",
+      "title": "Senior Staff Digital Design Engineer",
+      "level": "Staff",
+      "desc": "Senior Staff Digital Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155938750",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "05a23ea2d6a054c51b0e41f24d1ef01da4e0bcff41b9c7825ddf1307c76d211a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155919499",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "desc": "Senior Software Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python, System Design, Unit Testing and REST APIs, plus 6 more skills. It asks for 5+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155919499",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "139a97ea76f62ef9fcf69bb9cf5c5d24ae2d8fb9316829991bfc63e76b531a30",
+      "competencies": [
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "System Design",
+        "Unit Testing",
+        "REST APIs",
+        "HTML5",
+        "JavaScript",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "System Design",
+        "Unit Testing",
+        "REST APIs",
+        "HTML5",
+        "JavaScript",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155911659",
+      "title": "Staff Digital Verification Engineer",
+      "level": "Staff",
+      "desc": "Staff Digital Verification Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Grafana, Linux, Python and Shell Scripting, plus 1 more skill. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155911659",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "17666ac7114c0501a17e793f2a6a41068970a9c9d7baa6669210a3cfd5541fa4",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155420575",
+      "title": "Senior Engineer, Design Verification (MCU)",
+      "level": "Senior",
+      "desc": "Senior Engineer, Design Verification (MCU) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Machine Learning, C++ and Shell Scripting.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155420575",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "15345d64cc57369027fd04f87da28507dc408008b9c38ba9162bd407d710a705",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "C++",
+        "Shell Scripting"
+      ],
+      "preferredSkills": [
+        "Python",
+        "C"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "C++",
+        "Shell Scripting",
+        "Python",
+        "C"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155249219",
+      "title": "Sr Mgr, Quality Assurance",
+      "level": "Senior",
+      "desc": "Sr Mgr, Quality Assurance at Renesas Electronics India Private Limited (Sanand, GJ, India). It asks for 10+ years of experience and a bachelor's degree.",
+      "location": "Sanand, GJ, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155249219",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f806a23596e11a69aa70b61a331df314fefe17bf04af95d8e59cbeaf4e20938d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154942389",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "desc": "Staff Software Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Java, Kotlin, Python and Spring Boot, plus 3 more skills. It asks for 9+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154942389",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "767ef65da644fa31b95149b3997b889d1ea6d97e382c78432ff00099c118b317",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kotlin",
+        "Python",
+        "Spring Boot",
+        "System Design",
+        "Unit Testing",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "JavaScript",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "toolsAndTech": [
+        "Java",
+        "Kotlin",
+        "Python",
+        "Spring Boot",
+        "System Design",
+        "Unit Testing",
+        "Technical Leadership & Mentorship",
+        "JavaScript",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154940809",
+      "title": "Mgr, Software Engineering",
+      "level": "Mid-Level",
+      "desc": "Mgr, Software Engineering at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Java, Kotlin, Python and CI/CD Pipelines. It asks for 12+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154940809",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "110cca4144402e74527f29850a651700b62a655745bffa281041e56ddc96bf7e",
+      "competencies": [
+        "java",
+        "python",
+        "devops",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kotlin",
+        "Python",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Jira",
+        "Jira & Agile"
+      ],
+      "toolsAndTech": [
+        "Java",
+        "Kotlin",
+        "Python",
+        "CI/CD Pipelines",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154416319",
+      "title": "Staff Test Engineer",
+      "level": "Staff",
+      "desc": "Staff Test Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux Kernel & Systems Programming. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154416319",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "c73abf6f5e4b1d197e228af6131c29d990eed367cea8235d84a5931f7857a2d1",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Linux Kernel & Systems Programming"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154042759",
+      "title": "Staff Package Design Engineer",
+      "level": "Staff",
+      "desc": "Staff Package Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Git.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154042759",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "ec1d08ead8ec7c8733e8b4da5c265e989f5ac35526678e096ee77b295f1992cc",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Git"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Git"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000153699479",
+      "title": "Sr. Staff Engineer - Physical Design",
+      "level": "Staff",
+      "desc": "Sr. Staff Engineer - Physical Design at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python, Distributed Systems and Cross-Functional Collaboration. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153699479",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "65757e5a492ea90f142576ccdfad7b974e574dc8e4b32398af2fc6d79c33b382",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Distributed Systems",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Distributed Systems",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000153694619",
+      "title": "Senior Staff Product Engineer",
+      "level": "Staff",
+      "desc": "Senior Staff Product Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python and Cross-Functional Collaboration. It asks for 10+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153694619",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3daa55dc5965ddc6b9fbe181b3826a3c1d58cd472a1dff2fc670f8ec6dd818a9",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000153658256",
+      "title": "Sr Staff Engineer, AI/ML Applications",
+      "level": "Staff",
+      "desc": "Sr Staff Engineer, AI/ML Applications at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Machine Learning, React, Natural Language Processing and Generative AI, plus 10 more skills. It asks for 10+ years of experience and a master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153658256",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "851e319d65cc0a067719dedbb1815f90f235fa94c91d900d34040da9db6be004",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "React",
+        "Natural Language Processing",
+        "Generative AI",
+        "ETL Pipelines",
+        "TypeScript",
+        "Grafana",
+        "Azure",
+        "Python",
+        "HTML5",
+        "REST APIs",
+        "Microservices",
+        "Distributed Systems",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "NoSQL Architecture",
+        "Docker"
+      ],
+      "toolsAndTech": [
+        "Machine Learning",
+        "React",
+        "Natural Language Processing",
+        "Generative AI",
+        "ETL Pipelines",
+        "TypeScript",
+        "Grafana",
+        "Azure",
+        "Python",
+        "HTML5",
+        "REST APIs",
+        "Microservices",
+        "Distributed Systems",
+        "Technical Leadership & Mentorship",
+        "NoSQL Architecture"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000153658409",
+      "title": "Senior Principal Engineer, Silicon Photonics Architect",
+      "level": "Principal",
+      "desc": "Senior Principal Engineer, Silicon Photonics Architect at Renesas Electronics India Private Limited (Hyderabad, India). The posting centres on Grafana. It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153658409",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "fa1b78529aa7c291f524ecc1fb9a23366d5f3cb3169a128769fcbfbb32e006a7",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152831319",
+      "title": "Senior Staff AMS Design Verification Engineer",
+      "level": "Staff",
+      "desc": "Senior Staff AMS Design Verification Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Object-Oriented Programming, Shell Scripting and Computer Science Fundamentals.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152831319",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0239418ab6c9e6f570716d5261d708dcd284395fb0f96412be83151bc75e8872",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Programming",
+        "Shell Scripting",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Object-Oriented Programming",
+        "Shell Scripting",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152587831",
+      "title": "Principal Engineer. Virtual Prototype Modeling",
+      "level": "Principal",
+      "desc": "Principal Engineer. Virtual Prototype Modeling at Renesas Electronics India Private Limited (Hyderabad, India). The posting centres on C, C++, Data Structures and Algorithms, plus 1 more skill. It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152587831",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "01a60486df5e2587b5d516166c3356e8141b8b73db4f184b4e463e1026c7b0a3",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C",
+        "C++",
+        "Data Structures",
+        "Algorithms",
+        "Linux"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "C",
+        "C++",
+        "Data Structures",
+        "Algorithms",
+        "Linux"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152334742",
+      "title": "Sr Software Engineer",
+      "level": "Senior",
+      "desc": "Sr Software Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python, Git and Jira. It asks for 3–7 years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152334742",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f369df8739171544b71ad9c817f952067e787a7d90b3cc756e1e934bc24c26c1",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Git",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Git",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000151425519",
+      "title": "Principal Test Engineer",
+      "level": "Principal",
+      "desc": "Principal Test Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux Kernel & Systems Programming and Python. It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000151425519",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "344d2d8a1b14c83622a70f5627d2da67707b5d64523368f1acb5ea3324a24579",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Linux Kernel & Systems Programming",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000151424354",
+      "title": "Principal Product Engineer",
+      "level": "Principal",
+      "desc": "Principal Product Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Root Cause Analysis & Debugging. It asks for 15+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000151424354",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "9d5ba67304d21caa8e54b5b074775f9da2e93e7cfb7aac92019f483fbdc80f81",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149772959",
+      "title": "Senior Staff Engineer, Layout Design (Power & Analog ICs)",
+      "level": "Staff",
+      "desc": "Senior Staff Engineer, Layout Design (Power & Analog ICs) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python and Technical Leadership & Mentorship. It asks for 10+ years of experience and a master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000149772959",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f885bfc24639625efda9a9d212ce2ed64e4f8ce344e7b60b41a947112d916910",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149524299",
+      "title": "Senior Staff/Principal Engineer, Digital Design (Power & Analog ICs)",
+      "level": "Principal",
+      "desc": "Senior Staff/Principal Engineer, Digital Design (Power & Analog ICs) at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python. It asks for 10+ years of experience and a master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000149524299",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0279255ab247540691f036f1f387a4313852a7103e812800ec68f775b3e0b179",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148982019",
+      "title": "AWS Network Engineer",
+      "level": "Mid-Level",
+      "desc": "AWS Network Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on AWS, Load Balancing, Cloud Architecture and Terraform, plus 5 more skills. It asks for a bachelor's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000148982019",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4d5047395d763e6b1ef8bfe81705935a443a7afe502eb92c65d963729dd84041",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Load Balancing",
+        "Cloud Architecture",
+        "Terraform",
+        "Scalable Logging & Monitoring",
+        "Cybersecurity",
+        "Prometheus",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "AWS",
+        "Load Balancing",
+        "Cloud Architecture",
+        "Terraform",
+        "Scalable Logging & Monitoring",
+        "Cybersecurity",
+        "Prometheus",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148719169",
+      "title": "Senior IT Analyst",
+      "level": "Senior",
+      "desc": "Senior IT Analyst at Renesas Electronics India Private Limited (Pune, MH, India). The posting centres on Root Cause Analysis & Debugging.",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000148719169",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b594f1c573de66fc5185b9a37d4597455fa7e56cee50162c168350198e2aa6aa",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148673159",
+      "title": "Staff Engineer, STA and Synthesis",
+      "level": "Staff",
+      "desc": "Staff Engineer, STA and Synthesis at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Python. It asks for 7–10 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000148673159",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4b1c6de78b43c1b8814a8b152301339963617d96dabfa7679b8cb22b62939a47",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "toolsAndTech": [
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000147220889",
+      "title": "Signal and Power Integrity Engineer",
+      "level": "Mid-Level",
+      "desc": "Signal and Power Integrity Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000147220889",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "09ea79f5d3d612c2de3f2a93eb706f1d637cb5af6e8628516ce4a704ab383370",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145302199",
+      "title": "Principal Digital Engineer (DFT Design)",
+      "level": "Principal",
+      "desc": "Principal Digital Engineer (DFT Design) at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Distributed Systems. It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000145302199",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f60c9d99002e2c675012307fa2afb2008a64a33780d572e4d95a44e8bca9bfc0",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145188149",
+      "title": "Principal ATE Test Engineer",
+      "level": "Principal",
+      "desc": "Principal ATE Test Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Feature Engineering, System Design, C++ and Python. It asks for 12+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000145188149",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "d1f57fd0c87ae450bab5b2751abcfb62b754b1de8176e3011600d18f6bfba4dc",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "System Design",
+        "C++",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "System Design",
+        "C++",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000144457489",
+      "title": "Staff Engineer, Analog Design",
+      "level": "Staff",
+      "desc": "Staff Engineer, Analog Design at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). It asks for 8+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000144457489",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "48c28f5bedc66e9a492e147e446f41e9c77a7cbdc76d6a7682aa1ec00f1804b0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000144024885",
+      "title": "Sr. Engineer, Compliance",
+      "level": "Senior",
+      "desc": "Sr. Engineer, Compliance at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Cross-Functional Collaboration. It asks for 6–10 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000144024885",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "50abce76b92ede62b3f104f04b5ee9ba9170c79bd891855b3f9219ee8acddd08",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143768819",
+      "title": "Staff Engineer, Analog Design",
+      "level": "Staff",
+      "desc": "Staff Engineer, Analog Design at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000143768819",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "6d00281690a88b64358c433458070e63034c772e906f3ffe957df3ca6d95667d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143124658",
+      "title": "Principal Digital Engineer (DFT Design)",
+      "level": "Principal",
+      "desc": "Principal Digital Engineer (DFT Design) at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Distributed Systems. It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000143124658",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f60c9d99002e2c675012307fa2afb2008a64a33780d572e4d95a44e8bca9bfc0",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000138146634",
+      "title": "Staff Engineer, Physical Design",
+      "level": "Staff",
+      "desc": "Staff Engineer, Physical Design at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Distributed Systems and Python. It asks for 7+ years of experience and a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138146634",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "36031fcf7dacabf7c27b9972ae033d1fa3cc63fb39982c9d3e44ca1ca7811692",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Distributed Systems",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000138036019",
+      "title": "Staff Board Package Design Engineer",
+      "level": "Staff",
+      "desc": "Staff Board Package Design Engineer at Renesas Electronics India Private Limited (Hyderabad, India). It asks for a bachelor's or master's degree.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138036019",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "7fcefcbf34120876cc70c501bd76434e9882625502eba865373b7a7ca895392a",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000138026972",
+      "title": "Staff Test Engineer",
+      "level": "Staff",
+      "desc": "Staff Test Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Feature Engineering, C++, Python and Computer Science Fundamentals, plus 1 more skill. It asks for 8–12 years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138026972",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "c52a804b74c3d677cbb99ddc80f03759f51117cb064f7e37bcdc874e72aea944",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "C++",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "C++",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000134709571",
+      "title": "Online Field Applications Engineer",
+      "level": "Mid-Level",
+      "desc": "Online Field Applications Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux Kernel & Systems Programming, C, Operating Systems and Azure, plus 1 more skill. It asks for a bachelor's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000134709571",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0b3bd9f2961915e2e7625a0bc39f11312f5e0d903967aa1b2b28374d34ce7484",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming",
+        "C",
+        "Operating Systems",
+        "Azure",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Linux Kernel & Systems Programming",
+        "C",
+        "Operating Systems",
+        "Azure",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000134399439",
+      "title": "Engineer, Performance Modelling",
+      "level": "Mid-Level",
+      "desc": "Engineer, Performance Modelling at Renesas Electronics India Private Limited (Noida, UP, India). It asks for 10+ years of experience and a bachelor's or master's degree.",
+      "location": "Noida, UP, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000134399439",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "147ff83e273a3a16b6d71a862f3a5d1cd7ea6d807478e1c232bd6bf4f894dc59",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000133511174",
+      "title": "Staff Analog Design Engineer",
+      "level": "Staff",
+      "desc": "Staff Analog Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). It asks for 7+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000133511174",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5ed57e4e31d80d3a8fd76d1e6c98edd9038fe4cae03aa6c7ae064b508f5caad9",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000133342109",
+      "title": "Staff Engineer, QNX Driver and middleware, SoC Automotive Embedded SW",
+      "level": "Staff",
+      "desc": "Staff Engineer, QNX Driver and middleware, SoC Automotive Embedded SW at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Git, Linux and Android Development. It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000133342109",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "d568ffb57683156ea48aad529556133109e5cad7de2bcd4b95bed452aebfc4a4",
+      "competencies": [
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Git",
+        "Linux",
+        "Android Development"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Git",
+        "Linux",
+        "Android Development"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000128544120",
+      "title": "Staff Product Engineer",
+      "level": "Staff",
+      "desc": "Staff Product Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). It asks for a bachelor's or master's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000128544120",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3c93aac880388d8d22bd61d73a622740ec8860e1d3cd77289c121f929673c1e7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000124556494",
+      "title": "Sr. Engineer, Design Enablement",
+      "level": "Senior",
+      "desc": "Sr. Engineer, Design Enablement at Renesas Electronics India Private Limited (Noida, India). The posting centres on Shell Scripting and Python.",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000124556494",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4cafb96a95f8914125cfcd767b267fbf028b2953f109c8b5588c84fe9bdedf4c",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Shell Scripting",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Shell Scripting",
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000124555759",
+      "title": "Senior Engineer, Analog Layout",
+      "level": "Senior",
+      "desc": "Senior Engineer, Analog Layout at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). It asks for 3+ years of experience.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000124555759",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "988969cb36c2495f30cd4cb6e148effa8033777c09e966e26dcff8e34e08e9ea",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000118844822",
+      "title": "Sr Engineer, Design Enablement",
+      "level": "Senior",
+      "desc": "Sr Engineer, Design Enablement at Renesas Electronics India Private Limited (hybrid, Noida, India). The posting centres on Python. It asks for a phd.",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000118844822",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "49d487b94caec726a738b809553a361ec60288a6a437dd269d4b293112fdd0f7",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000114673788",
+      "title": "Sr Mask Design Engineer",
+      "level": "Senior",
+      "desc": "Sr Mask Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). It asks for a bachelor's degree.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000114673788",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "db8866882374bbb35e2e0f6203d3ee00a079da7be3c5e42f0d409f128839bfe0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000113699980",
+      "title": "Sr Engineer, Design Enablement",
+      "level": "Senior",
+      "desc": "Sr Engineer, Design Enablement at Renesas Electronics India Private Limited (Hyderabad, India). The posting centres on Python. It asks for a phd.",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000113699980",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5ec3b76a50f2a6f3c79968c3d6407f007c4d937fdb5d64a1b484916e734da534",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000113319407",
+      "title": "Staff/ Sr Staff Engineer, Physical Design",
+      "level": "Staff",
+      "desc": "Staff/ Sr Staff Engineer, Physical Design at Renesas Electronics India Private Limited (Noida, India). The posting centres on Python.",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000113319407",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "cc81848ffa11f7f6b1caf1d9a26ce926f7fe26c0a9ef288f3fe50204a6615118",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000101974916",
+      "title": "Senior Engineer, Analog Circuit Design",
+      "level": "Senior",
+      "desc": "Senior Engineer, Analog Circuit Design at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India).",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000101974916",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f56aba35cd073aa4a5c1b40f4c66e9206e77fdaae71f7b079981f329d4480a0e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000064498005",
+      "title": "Principal Engineer, Performance Modelling",
+      "level": "Principal",
+      "desc": "Principal Engineer, Performance Modelling at Renesas Electronics India Private Limited (Noida, India). It asks for 15+ years of experience and a bachelor's or master's degree.",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000064498005",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4d5decefa347832ba48a8a2842199ee3b378a677d7eb107870fddd117667dd3f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000046050815",
+      "title": "Principal Engineer",
+      "level": "Principal",
+      "desc": "Principal Engineer at Renesas Electronics India Private Limited (Noida, India). The posting centres on C++, Shell Scripting and Python. It asks for 4+ years of experience and a bachelor's or master's degree.",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "source": "Official Renesas Electronics India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000046050815",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "9320e9029d41ffa633d905ec9a55c44f2c3c7edea205678296c86b521c3c6a60",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Shell Scripting",
+        "Python"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "C++",
+        "Shell Scripting",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

@@ -7,44 +7,9 @@
   "sector": "Cloud Observability & Distributed Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.datadoghq.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "gh-8326311",
-      "title": "Commercial Sales Engineer",
-      "level": "Mid-Level",
-      "desc": "Commercial Sales Engineer at Datadog India, Commercial & Mid-Market Sales Engineering (Bangalore, India). The posting centres on Scalable Logging & Monitoring, Site Reliability Engineering, Linux and Prometheus.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Commercial & Mid-Market Sales Engineering",
-      "source": "Official Datadog India Greenhouse job board",
-      "sourceUrl": "https://careers.datadoghq.com/detail/8326311/?gh_jid=8326311",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "5855e6096760b80ba262485aa05c4663e197be773d7caf4e1a9e9a8a9e5499ec",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Scalable Logging & Monitoring",
-        "Site Reliability Engineering",
-        "Linux",
-        "Prometheus"
-      ],
-      "toolsAndTech": [
-        "Scalable Logging & Monitoring",
-        "Site Reliability Engineering",
-        "Linux",
-        "Prometheus"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    }
-  ]
+  "roles": []
 }

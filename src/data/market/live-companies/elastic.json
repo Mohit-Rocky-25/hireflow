@@ -7,61 +7,26 @@
   "sector": "Search AI & Enterprise Observability",
   "headquarters": "Bengaluru / Pune",
   "website": "https://www.elastic.co",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 8,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-8314336",
-      "title": "AI Tool Admin",
-      "level": "Mid-Level",
-      "desc": "AI Tool Admin at Elastic India, Marketing Operations (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Generative AI.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Marketing Operations",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8314336&gh_jid=8314336",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "cde7c7f73ed9983c57598a11c227ddb3516e9b7a84cc14e499dff2dfc845b3b3",
-      "competencies": [
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Ansible",
-        "Generative AI"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus",
-        "Ansible",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
       "id": "gh-7447246",
       "title": "Consulting Architect - Observability",
       "level": "Staff",
-      "desc": "Consulting Architect - Observability at Elastic India, Consulting - Global - COE (India). The posting centres on Prometheus, Elasticsearch, Data Modeling and Feature Engineering, plus 1 more skill.",
+      "desc": "Consulting Architect - Observability at Elastic India, Consulting - Global - COE (India). The posting centres on Prometheus, Elasticsearch, Data Modeling and Feature Engineering, plus 11 more skills.",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Consulting - Global - COE",
       "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "88429515328262c2037c62646551a39bb58ba5ab8a671f1fbbbb4db98dff4cdc",
+      "contentHash": "588551bb4aa657431807644b1df2e5627e6d9340b4dbb798750ddbda07964c9e",
       "competencies": [
         "python",
         "golang",
@@ -78,7 +43,21 @@
         "Elasticsearch",
         "Data Modeling",
         "Feature Engineering",
-        "System Design"
+        "System Design",
+        "Distributed Tracing",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "JavaScript",
+        "Go"
+      ],
+      "preferredSkills": [
+        "Ansible",
+        "Terraform"
       ],
       "toolsAndTech": [
         "Prometheus",
@@ -97,35 +76,23 @@
         "JavaScript",
         "Go"
       ],
-      "preferredSkills": [
-        "Distributed Tracing",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Linux",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "JavaScript",
-        "Go"
-      ],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-7447426",
       "title": "Consulting Architect - Platform",
       "level": "Staff",
-      "desc": "Consulting Architect - Platform at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, High Availability & Fault Tolerance and Operating Systems, plus 1 more skill.",
+      "desc": "Consulting Architect - Platform at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, High Availability & Fault Tolerance and Operating Systems, plus 2 more skills.",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Consulting - Global - COE",
       "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "e312d37813956a45c9e815ebf8d90e78cec75081bf798726727b95b7c2ab902b",
+      "contentHash": "a75408e1adde206935ed4230d0209ccae49239fe51bf550512adb3e5bf93ed5d",
       "competencies": [
         "databases",
         "devops",
@@ -136,33 +103,35 @@
         "Prometheus",
         "High Availability & Fault Tolerance",
         "Operating Systems",
+        "Linux",
         "Root Cause Analysis & Debugging"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
         "High Availability & Fault Tolerance",
         "Operating Systems",
+        "Linux",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-7447236",
       "title": "Consulting Architect - Search",
       "level": "Staff",
-      "desc": "Consulting Architect - Search at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 11 more skills.",
+      "desc": "Consulting Architect - Search at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 11 more skills. It asks for a master's degree.",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Consulting - Global - COE",
       "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "3e090863a5a1fbafe15de66ecbc33a8fd257aadc10fbd192e9b65f9b9a0967f6",
+      "contentHash": "b2db3e3582c15f28aaa5c34541c9c6553f0ab07d67230ac1b603d8ed63aea9e9",
       "competencies": [
         "python",
         "golang",
@@ -179,7 +148,6 @@
         "Prometheus",
         "Data Modeling",
         "Feature Engineering",
-        "Machine Learning",
         "Performance & Load Testing",
         "Generative AI",
         "AWS",
@@ -189,14 +157,17 @@
         "Docker",
         "Kubernetes",
         "Python",
-        "JavaScript"
+        "JavaScript",
+        "Go"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
       ],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
         "Data Modeling",
         "Feature Engineering",
-        "Machine Learning",
         "Performance & Load Testing",
         "Generative AI",
         "AWS",
@@ -206,28 +177,29 @@
         "Docker",
         "Kubernetes",
         "Python",
-        "JavaScript"
+        "JavaScript",
+        "Go"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {
+        "degree": "Master’s degree"
+      }
     },
     {
-      "id": "gh-8138062",
-      "title": "Lead Salesforce Full Stack AI Engineer",
-      "level": "Lead",
-      "desc": "Lead Salesforce Full Stack AI Engineer at Elastic India, IT (Bangalore, India). The posting centres on Elasticsearch, Prometheus, REST APIs and CI/CD Pipelines, plus 11 more skills. It asks for a bachelor's degree.",
-      "location": "Bangalore, India",
+      "id": "gh-8414808",
+      "title": "Manager, Salesforce Revenue Cloud",
+      "level": "Engineering Manager",
+      "desc": "Manager, Salesforce Revenue Cloud at Elastic India, IT (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 3 more skills. It asks for 10+ years of experience.",
+      "location": "India",
       "workplaceType": "unspecified",
       "department": "IT",
       "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8414808&gh_jid=8414808",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "ec51a591a49c97f25c502ff32a6ae71ff35e72a24f872a08c465d1c1741a1662",
+      "contentHash": "58afeb18361f6f71eda9bae7f6e046ee383539341cf396eb76bb83b71fcecb72",
       "competencies": [
-        "typescript",
         "databases",
         "devops",
         "systemdesign"
@@ -235,130 +207,41 @@
       "requiredSkills": [
         "Elasticsearch",
         "Prometheus",
-        "REST APIs",
-        "CI/CD Pipelines",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "Object-Oriented Programming",
-        "SQL",
         "Data Modeling",
-        "Object-Oriented Design",
-        "Git",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
+        "Feature Engineering",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
-        "REST APIs",
-        "CI/CD Pipelines",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "Object-Oriented Programming",
-        "SQL",
         "Data Modeling",
-        "Object-Oriented Design",
-        "Git",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
+        "Feature Engineering",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
       ],
-      "preferredSkills": [],
       "facts": {
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8265123",
-      "title": "Marketing AI Engineer",
-      "level": "Mid-Level",
-      "desc": "Marketing AI Engineer at Elastic India, Marketing Operations (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Natural Language Processing and OAuth2 & JWT, plus 1 more skill.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Marketing Operations",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "270821b69431ab7355b49b39899db350b103464a085070c33c445d11655af996",
-      "competencies": [
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Natural Language Processing",
-        "OAuth2 & JWT",
-        "Generative AI"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus",
-        "Natural Language Processing",
-        "OAuth2 & JWT",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-7621743",
-      "title": "Principal Solutions Architect",
-      "level": "Principal",
-      "desc": "Principal Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch, Prometheus and Cybersecurity.",
-      "location": "Delhi, India",
-      "workplaceType": "unspecified",
-      "department": "SA - APJ - Management and Support",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d3f4e2dfd4e03106bf11de700a19b59b419c0820ca12e15610f5defa3b9e9255",
-      "competencies": [
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Cybersecurity"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus",
-        "Cybersecurity"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-8226083",
       "title": "Senior Partner Solutions Architect",
       "level": "Staff",
-      "desc": "Senior Partner Solutions Architect at Elastic India, SA - APJ - India (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Data Encryption & SSL/TLS, plus 6 more skills.",
+      "desc": "Senior Partner Solutions Architect at Elastic India, SA - APJ - India (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Data Encryption & SSL/TLS, plus 8 more skills.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "SA - APJ - India",
       "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "3ec79b53905ee28ffa4c07a937f5a4c6719fcd3c33ac183ab8f14e6814b4aa4c",
+      "contentHash": "ed408283e74582a9f61ce59e27386dd3e2d9a503580630e3bd53fb2669a6f104",
       "competencies": [
         "aws",
         "ml",
@@ -373,114 +256,30 @@
         "Ansible",
         "Data Encryption & SSL/TLS",
         "Cybersecurity",
+        "Site Reliability Engineering",
+        "DevSecOps",
         "Vector Search & Embeddings",
         "Generative AI",
         "Natural Language Processing",
         "AWS",
         "Azure"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
         "Ansible",
         "Data Encryption & SSL/TLS",
         "Cybersecurity",
+        "Site Reliability Engineering",
+        "DevSecOps",
         "Vector Search & Embeddings",
         "Generative AI",
         "Natural Language Processing",
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8111756",
-      "title": "Senior Solutions Architect- Mumbai, India",
-      "level": "Staff",
-      "desc": "Senior Solutions Architect- Mumbai, India at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "SA - APJ - Management and Support",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d2e0dc7836afaae3f8ddf3ebcbac51eeea24360721b8f06b1667d5716d15724c",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8237463",
-      "title": "UX Engineer",
-      "level": "Mid-Level",
-      "desc": "UX Engineer at Elastic India, IT (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Generative AI and Figma, plus 9 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6425d1acd5b3393df3abff5387dcc363a6697a4dfa2fa20d7bfc9bf4b3bd5908",
-      "competencies": [
-        "react",
-        "typescript",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Generative AI",
-        "Figma",
-        "React",
-        "TypeScript",
-        "State Management",
-        "Design Systems",
-        "Web Accessibility",
-        "WebSockets",
-        "GraphQL",
-        "Web Performance Optimization",
-        "Cross-Browser Compatibility"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus",
-        "Generative AI",
-        "Figma",
-        "React",
-        "TypeScript",
-        "State Management",
-        "Design Systems",
-        "Web Accessibility",
-        "WebSockets",
-        "GraphQL",
-        "Web Performance Optimization",
-        "Cross-Browser Compatibility"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
+      "facts": {}
     },
     {
       "id": "gh-8111756",
@@ -492,10 +291,11 @@
       "department": "SA - APJ - Management and Support",
       "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "d866fe17a744f044534e9e23a1d518ff1b267a5a5c1744a60b33a809b62d50eb",
+      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
       "competencies": [
         "databases",
         "devops",
@@ -505,78 +305,61 @@
         "Elasticsearch",
         "Prometheus"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
-      "id": "gh-8362973",
-      "title": "Senior Support Engineer",
+      "id": "gh-7621743",
+      "title": "Senior Solutions Architect",
+      "level": "Staff",
+      "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "department": "SA - APJ - Management and Support",
+      "source": "Official Elastic India Greenhouse job board",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-11-07T08:33:13.906Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Elasticsearch",
+        "Prometheus"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Elasticsearch",
+        "Prometheus"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8034945",
+      "title": "Sr Analyst, FP&A",
       "level": "Senior",
-      "desc": "Senior Support Engineer at Elastic India, Support (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Distributed Systems and Site Reliability Engineering, plus 4 more skills. It asks for 5+ years of experience and a master's degree.",
+      "desc": "Sr Analyst, FP&A at Elastic India, Finance Team (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Grafana and Generative AI.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
-      "department": "Support",
+      "department": "Finance Team",
       "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8362973&gh_jid=8362973",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8034945&gh_jid=8034945",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "b842df16408691ea6f529d7c1402d4db8762fcf0808c614468b0ca5a4c1cb7e9",
+      "contentHash": "f080ee204f9ff30cdeac44b47a9e62fb8150e1e5363dd0fd7879ddcece7f673b",
       "competencies": [
-        "java",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Distributed Systems",
-        "Site Reliability Engineering",
-        "Java",
-        "Linux",
-        "Nginx",
-        "OAuth2 & JWT"
-      ],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus",
-        "Distributed Systems",
-        "Site Reliability Engineering",
-        "Java",
-        "Linux",
-        "Nginx",
-        "OAuth2 & JWT"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Master’s degree"
-      },
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
-      "id": "gh-8414808",
-      "title": "Manager, Salesforce Revenue Cloud",
-      "level": "Engineering Manager",
-      "desc": "Manager, Salesforce Revenue Cloud at Elastic India, IT (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 2 more skills. It asks for 10+ years of experience.",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8414808&gh_jid=8414808",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "856b6afe9b30be16621c1fe959f8d4e3df9aa39bc5e3ff598f4a39952598388d",
-      "competencies": [
+        "ml",
         "databases",
         "devops",
         "systemdesign"
@@ -584,24 +367,17 @@
       "requiredSkills": [
         "Elasticsearch",
         "Prometheus",
-        "Data Modeling",
-        "Feature Engineering",
-        "Data Structures",
-        "Technical Leadership & Mentorship"
+        "Grafana",
+        "Generative AI"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
-        "Data Modeling",
-        "Feature Engineering",
-        "Data Structures",
-        "Technical Leadership & Mentorship"
+        "Grafana",
+        "Generative AI"
       ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     }
   ]
 }

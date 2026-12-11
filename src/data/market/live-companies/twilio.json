@@ -7,66 +7,26 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 15,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-7781659",
-      "title": "Applications Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Applications Engineer 2 at Twilio India, Sales Operations (remote, open to India). The posting centres on JavaScript, SQL, Python and Snowflake, plus 1 more skill. It asks for 3+ years of experience and a bachelor's degree.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Sales Operations",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7781659",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "219255f7db1269a9a4ac3550b659d74cecfd5434d091d3adbe2da33e9e2289fd",
-      "competencies": [
-        "python",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "JavaScript",
-        "SQL",
-        "Python",
-        "Snowflake",
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "JavaScript",
-        "SQL",
-        "Python",
-        "Snowflake",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
       "id": "gh-8258587",
       "title": "Machine Learning Engineer (L3)",
       "level": "Mid-Level",
-      "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 3 more skills.",
+      "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "5258a511ca4a48451c666457bf944b7fae723ceb4eb3d5ae6fea43d1e4b97df5",
+      "contentHash": "bf1bc4e4fe67cc5bb30d3eb7494ab5a881e54b2481666b4c28e8a43d1f962e6f",
       "competencies": [
         "python",
         "aws",
@@ -80,8 +40,10 @@
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms"
+        "Algorithms",
+        "Natural Language Processing"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
@@ -89,121 +51,26 @@
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms"
+        "Algorithms",
+        "Natural Language Processing"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8213730",
-      "title": "Personalized Support Engineer",
-      "level": "Mid-Level",
-      "desc": "Personalized Support Engineer at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging, Jira and Jira & Agile. It asks for 2+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8213730",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "2e4dc6703fff586b43c90513b5cea29c0d69628bfa1c815bb24cb94fd938dd05",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2
-      },
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8319388",
-      "title": "Principal Engineer (L5)",
-      "level": "Principal",
-      "desc": "Principal Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on ETL Pipelines, Design Systems, Distributed Systems and Natural Language Processing, plus 10 more skills. It asks for 12+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8319388",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "68612d0a4adfd43944260595f0b68587a28f859b25eab6ec708c9f7c81f47afc",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Design Systems",
-        "Distributed Systems",
-        "Natural Language Processing",
-        "Machine Learning",
-        "Go",
-        "Generative AI",
-        "Docker",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "AWS"
-      ],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Design Systems",
-        "Distributed Systems",
-        "Natural Language Processing",
-        "Machine Learning",
-        "Go",
-        "Generative AI",
-        "Docker",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "AWS"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 12
-      },
-      "firstSeen": "2026-12-01T18:55:41.170Z"
+      "facts": {}
     },
     {
       "id": "gh-8258597",
       "title": "Principal, Machine Learning Engineer (L5)",
       "level": "Principal",
-      "desc": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 3 more skills.",
+      "desc": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "be7a7d6e46e6a3a11b5cb2d890d4773f6cc9f37f7aec553d4dcf75aceac23e7b",
+      "contentHash": "80382e841dc84f2c2dc922a459d5f9f98583c1bd14af73b19da135b2ddc12fa1",
       "competencies": [
         "python",
         "aws",
@@ -217,8 +84,10 @@
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms"
+        "Algorithms",
+        "Natural Language Processing"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
@@ -226,11 +95,10 @@
         "AWS",
         "GCP",
         "Azure",
-        "Algorithms"
+        "Algorithms",
+        "Natural Language Processing"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-8001804",
@@ -242,12 +110,14 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8001804",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "4b0850786f08e30fa5122eaf52ba6ba0de3c288fa8229a3c2cff7766a4144aa6",
+      "contentHash": "d1e4eea8aecad1e060d7e1311cb3e0299995c01f4ca4136d04f67c7690a53033",
       "competencies": [
         "golang",
+        "aws",
         "kubernetes",
         "ml",
         "devops",
@@ -258,375 +128,94 @@
         "Distributed Systems",
         "CI/CD Pipelines"
       ],
+      "preferredSkills": [
+        "Generative AI",
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Machine Learning",
+        "AWS"
+      ],
       "toolsAndTech": [
         "Distributed Systems",
         "CI/CD Pipelines",
         "Generative AI",
         "Go",
         "Docker",
-        "Kubernetes"
-      ],
-      "preferredSkills": [
-        "Generative AI",
-        "Go",
-        "Docker",
-        "Kubernetes"
+        "Kubernetes",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Machine Learning",
+        "AWS"
       ],
       "facts": {
         "yearsMin": 14
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8065032",
-      "title": "Software Engineer (L3)",
-      "level": "Mid-Level",
-      "desc": "Software Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Distributed Systems, Microservices and Java, plus 8 more skills. It asks for 5+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8065032",
-      "lastVerified": "2026-11-24T06:18:52.608Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f2b7be50256cbaa9bc621708aa6164142bc2c6eeced4326be19fd23862d89e58",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Distributed Systems",
-        "Microservices",
-        "Java",
-        "Python",
-        "Ruby",
-        "Go",
-        "Redis",
-        "Distributed Cache Invalidation",
-        "Cloud Architecture",
-        "AWS",
-        "Technical Leadership & Mentorship"
-      ],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Distributed Systems",
-        "Microservices",
-        "Java",
-        "Python",
-        "Ruby",
-        "Go",
-        "Redis",
-        "Distributed Cache Invalidation",
-        "Cloud Architecture",
-        "AWS",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 5
-      },
-      "firstSeen": "2026-11-24T06:18:52.608Z"
-    },
-    {
-      "id": "gh-8258593",
-      "title": "Staff Machine Learning Engineer (L4)",
-      "level": "Staff",
-      "desc": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "fcf1240b2dd6a6f2e6b3b722af7b1307526dc5ef5e67752e7f50ff390c4b1acf",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Algorithms",
-        "Natural Language Processing"
-      ],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Algorithms",
-        "Natural Language Processing"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8319434",
-      "title": "Staff, Software Engineer (L4)",
-      "level": "Staff",
-      "desc": "Staff, Software Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on ETL Pipelines, Distributed Systems, High Availability & Fault Tolerance and Go, plus 8 more skills. It asks for 8+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8319434",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b3e181f8f0439294915f95d9e853c357a8e7c0e7947ce3aaa6301f4cb9f05295",
-      "competencies": [
-        "java",
-        "golang",
-        "aws",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Go",
-        "Java",
-        "Linux",
-        "AWS",
-        "GCP",
-        "Kafka",
-        "Real-Time Analytics",
-        "Big Data Technologies",
-        "Technical Leadership & Mentorship"
-      ],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Go",
-        "Java",
-        "Linux",
-        "AWS",
-        "GCP",
-        "Kafka",
-        "Real-Time Analytics",
-        "Big Data Technologies",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 8
-      },
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    },
-    {
-      "id": "gh-7966928",
-      "title": "Tech Lead /Sr. Principal Engineer (L6)",
-      "level": "Principal",
-      "desc": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, SQL and Natural Language Processing, plus 11 more skills. It asks for 12+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e77013bf0a06959516da8150322b565eaebfa45a73baad629e6085b7eb08992e",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Statistical Analysis & A/B Testing",
-        "Machine Learning",
-        "SQL",
-        "Natural Language Processing",
-        "JavaScript",
-        "Python",
-        "Java",
-        "React",
-        "Angular",
-        "Node.js",
-        "Spring Boot",
-        "Cloud Architecture",
-        "AWS",
-        "Azure",
-        "Distributed Systems"
-      ],
-      "toolsAndTech": [
-        "Statistical Analysis & A/B Testing",
-        "Machine Learning",
-        "SQL",
-        "Natural Language Processing",
-        "JavaScript",
-        "Python",
-        "Java",
-        "React",
-        "Angular",
-        "Node.js",
-        "Spring Boot",
-        "Cloud Architecture",
-        "AWS",
-        "Azure",
-        "Distributed Systems"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 12
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8414242",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Services",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "33f5573b2dd70579c21542fbdb018125fb158ffd2b2637b9a6cf57b3f1941bad",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "Object-Oriented Programming",
-        "SQL",
-        "React",
-        "Serverless",
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "Object-Oriented Programming",
-        "SQL",
-        "React",
-        "Serverless",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8406761",
-      "title": "Personalized Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Personalized Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging, Jira and Jira & Agile. It asks for 2+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406761",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "1bf7046251b819de207a40817ac2abbc969f63c87ea0d711845fd7ee6e255a91",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2
-      },
-      "firstSeen": "2026-12-01T18:55:41.170Z"
+      }
     },
     {
       "id": "gh-8406767",
       "title": "Senior Manager, Software Engineering (L5)",
       "level": "Engineering Manager",
-      "desc": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Site Reliability Engineering, Feature Engineering and Jira & Agile, plus 2 more skills. It asks for 15+ years of experience.",
+      "desc": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Distributed Systems, AWS and EKS, plus 9 more skills. It asks for 15+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "aa32ed9624eddd0926bc42c0d52627d465e7e4a485d22355ea3093cd333403ce",
+      "contentHash": "ee6cc703b7256d302390b6c0f06fafba29e36d84b8bdb93f9872ab2711ef65f4",
       "competencies": [
-        "systemdesign",
-        "dsa"
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
       ],
       "requiredSkills": [
         "Natural Language Processing",
+        "Distributed Systems",
+        "AWS",
+        "EKS",
+        "DynamoDB",
+        "Kafka",
+        "Microservices",
+        "Kubernetes",
+        "Terraform",
         "Site Reliability Engineering",
-        "Feature Engineering",
         "Jira & Agile",
         "Cross-Functional Collaboration",
         "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Feature Engineering"
       ],
       "toolsAndTech": [
         "Natural Language Processing",
+        "Distributed Systems",
+        "AWS",
+        "EKS",
+        "DynamoDB",
+        "Kafka",
+        "Microservices",
+        "Kubernetes",
+        "Terraform",
         "Site Reliability Engineering",
-        "Feature Engineering",
         "Jira & Agile",
         "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
+        "Root Cause Analysis & Debugging",
+        "Feature Engineering"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 15
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-8007449",
@@ -638,10 +227,11 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8007449",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "a497a23010aee6d519ca9283c6a61cc454c73715df75e16fa4f0ce56de071649",
+      "contentHash": "e705a284b68308ee7c12db1a8a82bf6162012c7e1c4510c07de1dcbf318b8b3a",
       "competencies": [
         "java",
         "python",
@@ -667,6 +257,11 @@
         "Natural Language Processing",
         "Technical Leadership & Mentorship"
       ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "Distributed Systems"
+      ],
       "toolsAndTech": [
         "Machine Learning",
         "JavaScript",
@@ -683,13 +278,7 @@
         "Azure",
         "Distributed Systems"
       ],
-      "preferredSkills": [
-        "AWS",
-        "Azure",
-        "Distributed Systems"
-      ],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-8003041",
@@ -701,10 +290,11 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8003041",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "4e4296fc296dae0222bf67accf6d8e0121a00aab5b189ea13379c9ed3951d049",
+      "contentHash": "ba9e00131e5fe65cca8a7ae710ad70ba941eb5c76263ac3b9946ff349f3a0986",
       "competencies": [
         "java",
         "python",
@@ -722,6 +312,11 @@
         "Natural Language Processing",
         "Technical Leadership & Mentorship"
       ],
+      "preferredSkills": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "SQL"
+      ],
       "toolsAndTech": [
         "JavaScript",
         "Python",
@@ -733,13 +328,175 @@
         "Statistical Analysis & A/B Testing",
         "SQL"
       ],
-      "preferredSkills": [
+      "facts": {}
+    },
+    {
+      "id": "gh-8258593",
+      "title": "Staff Machine Learning Engineer (L4)",
+      "level": "Staff",
+      "desc": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "81c7679709757d4fa6bf9af1f6b7889ad1411541faa08047bf770dba5dee36ea",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
-        "SQL"
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Algorithms",
+        "Natural Language Processing"
       ],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Algorithms",
+        "Natural Language Processing"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7966928",
+      "title": "Tech Lead /Sr. Principal Engineer (L6)",
+      "level": "Principal",
+      "desc": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, JavaScript and Python, plus 8 more skills. It asks for 12+ years of experience.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "6c07b258eaf4c41844ca1182fac9afb3f5956f578e01e8a4ccc9448edfea076f",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Machine Learning",
+        "JavaScript",
+        "Python",
+        "Java",
+        "React",
+        "Angular",
+        "Node.js",
+        "Spring Boot",
+        "SQL",
+        "Natural Language Processing",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Cloud Architecture",
+        "AWS",
+        "Azure",
+        "Distributed Systems"
+      ],
+      "toolsAndTech": [
+        "Statistical Analysis & A/B Testing",
+        "Machine Learning",
+        "JavaScript",
+        "Python",
+        "Java",
+        "React",
+        "Angular",
+        "Node.js",
+        "Spring Boot",
+        "SQL",
+        "Natural Language Processing",
+        "Technical Leadership & Mentorship",
+        "Cloud Architecture",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8414242",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "desc": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Services",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "73374accb2e0177f7f9100ed6d32d93b9b43eeda3acd3e5afc6907e6c61eec84",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Node.js",
+        "C#",
+        "Java",
+        "Python",
+        "React",
+        "Object-Oriented Programming",
+        "SQL",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Serverless"
+      ],
+      "toolsAndTech": [
+        "JavaScript",
+        "Node.js",
+        "C#",
+        "Java",
+        "Python",
+        "React",
+        "Object-Oriented Programming",
+        "SQL",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging",
+        "Serverless"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
     }
   ]
 }
