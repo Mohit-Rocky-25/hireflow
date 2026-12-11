@@ -7,26 +7,91 @@
   "sector": "E-Commerce & Social Commerce",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.meesho.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 29,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 19,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
+      "id": "lever-e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
+      "title": "Automation Lead Engineer",
+      "level": "Lead",
+      "desc": "Automation Lead Engineer at Meesho, Hardware (Bangalore, Karnataka). The posting centres on Grafana and Cross-Functional Collaboration. It asks for 6–10 years of experience.",
+      "location": "Bangalore, Karnataka",
+      "workplaceType": "on-site",
+      "team": "Hardware",
+      "department": "Tech",
+      "source": "Official Meesho Lever job board",
+      "sourceUrl": "https://jobs.lever.co/meesho/e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "64ef98bbf12205e29c7ca733a27e53b8d1e0b344a36fc0020efd4315fa8205ec",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Grafana",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "employment": "Full Time Employee"
+      }
+    },
+    {
+      "id": "lever-ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
+      "title": "Cluster Head - Security & Investigation",
+      "level": "Mid-Level",
+      "desc": "Cluster Head - Security & Investigation at Meesho, Fulfilment (Hyderabad, Telangana). It asks for 8–12 years of experience.",
+      "location": "Hyderabad, Telangana",
+      "workplaceType": "on-site",
+      "team": "Fulfilment",
+      "department": "Fulfilment & Experience",
+      "source": "Official Meesho Lever job board",
+      "sourceUrl": "https://jobs.lever.co/meesho/ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "c23a474c2e7c1117e6abefd311831e20b4bda75dda339bb38c5e1219c95294a5",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full Time Employee"
+      }
+    },
+    {
       "id": "lever-489fe662-5d28-4305-953e-91ee21e8538c",
       "title": "Data Scientist III",
       "level": "Senior",
-      "desc": "Data Scientist III at Meesho, Data Science (Bangalore, Karnataka). The posting centres on Site Reliability Engineering, Deep Learning, Machine Learning and SQL, plus 5 more skills. It asks for 4–7 years of experience and a bachelor's or master's degree.",
+      "desc": "Data Scientist III at Meesho, Data Science (Bangalore, Karnataka). The posting centres on Site Reliability Engineering, Deep Learning, Machine Learning and SQL, plus 3 more skills. It asks for 4–7 years of experience and a bachelor's or master's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Data Science",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "ea0ddc301b483dfaeb768ee749cbe132845da8ef32cee5d79112f8518cc1bf8d",
+      "contentHash": "5f79c8ca6577b5a0cde23df33e8216b31c510269b43b034c86765d2626a93998",
       "competencies": [
         "python",
         "ml",
@@ -40,7 +105,9 @@
         "SQL",
         "R",
         "Python",
-        "Algorithms",
+        "Algorithms"
+      ],
+      "preferredSkills": [
         "Apache Spark",
         "Big Data Technologies"
       ],
@@ -55,13 +122,12 @@
         "Apache Spark",
         "Big Data Technologies"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 7,
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-9c642a77-5b07-40a2-a7f0-0c396b2b97c5",
@@ -69,16 +135,18 @@
       "level": "Senior",
       "desc": "Data Scientist III (Team- Valmo) at Meesho, Data Science (Bangalore, Karnataka). The posting centres on Machine Learning, Python, SQL and Apache Spark, plus 4 more skills. It asks for 5–8 years of experience and a bachelor's or master's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Data Science",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "ba3076f2623aeebacd5c5277181c4131987c066e5e5eb88c51788839873432f5",
+      "contentHash": "54dad53074effbf0f8850eb9380e55e5ca8af8d981c969704265d5dd97438e57",
       "competencies": [
+        "java",
         "python",
         "ml",
         "databases",
@@ -94,6 +162,10 @@
         "Deep Learning",
         "Computer Science Fundamentals"
       ],
+      "preferredSkills": [
+        "C++",
+        "Java"
+      ],
       "toolsAndTech": [
         "Machine Learning",
         "Python",
@@ -102,47 +174,16 @@
         "Object-Oriented Design",
         "Git",
         "Deep Learning",
-        "Computer Science Fundamentals"
+        "Computer Science Fundamentals",
+        "C++",
+        "Java"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-122c2edd-ea44-41fd-a06f-ecc79588f6c6",
-      "title": "Director – Sales, Meesho AI Services (MAS) | North India",
-      "level": "Director / Leadership",
-      "desc": "Director – Sales, Meesho AI Services (MAS) | North India at Meesho, AI Services (Delhi NCR). The posting centres on Ansible. It asks for 10–15 years of experience.",
-      "location": "Delhi NCR",
-      "workplaceType": "unspecified",
-      "team": "AI Services",
-      "department": "AI Services",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/122c2edd-ea44-41fd-a06f-ecc79588f6c6",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6dd6f87807b646ac69a8a3a4f578528f203a0661ec329f593251790d843dac27",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Ansible"
-      ],
-      "toolsAndTech": [
-        "Ansible"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 15
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-64821526-2485-4a76-9198-610ee3938bb1",
@@ -150,15 +191,16 @@
       "level": "Director / Leadership",
       "desc": "Director Data Science at Meesho, Data Science (Bangalore, Karnataka). The posting centres on Machine Learning, System Design, Statistical Analysis & A/B Testing and Prometheus, plus 7 more skills. It asks for 10+ years of experience and a phd.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Data Science",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/64821526-2485-4a76-9198-610ee3938bb1",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "df061dca367f96d3faab4bc54f3694f551c5a55b027e2765609a0c009a9a8399",
+      "contentHash": "cab8a15f4e312aadd9b5620a2b997af47c37c772681f03b5b10d2049a1b67ab5",
       "competencies": [
         "python",
         "ml",
@@ -179,6 +221,7 @@
         "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "System Design",
@@ -192,12 +235,11 @@
         "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 10,
-        "degree": "PhD"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "PhD",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-cb16706c-296f-4567-a41f-86206a54ee29",
@@ -205,17 +247,19 @@
       "level": "Engineering Manager",
       "desc": "Engineering Manager -Backend at Meesho, Supply & Fulfilment (Bangalore, Karnataka). The posting centres on Microservices, Java, Go and Kafka, plus 9 more skills. It asks for 7+ years of experience and a bachelor's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Supply & Fulfilment",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "b24b83b58889bcf56c9773acdba15d16b96fb56f98ccbd29fbd35fac6b455340",
+      "contentHash": "c6bb44d23f6eefb3bc607c4a7e5519035fca4dfc62c69e0438ea9c1c512edd18",
       "competencies": [
         "java",
+        "python",
         "golang",
         "aws",
         "databases",
@@ -237,6 +281,11 @@
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals"
       ],
+      "preferredSkills": [
+        "ETL Pipelines",
+        "Distributed Systems",
+        "Python"
+      ],
       "toolsAndTech": [
         "Microservices",
         "Java",
@@ -251,80 +300,14 @@
         "AWS",
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals",
-        "ETL Pipelines"
-      ],
-      "preferredSkills": [
-        "ETL Pipelines"
+        "ETL Pipelines",
+        "Distributed Systems"
       ],
       "facts": {
         "yearsMin": 7,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-a1cc7ad9-a233-4ba6-b53b-e56116f6ac27",
-      "title": "Engineering Manager – AI Engineering",
-      "level": "Engineering Manager",
-      "desc": "Engineering Manager – AI Engineering at Meesho, Demand (Bangalore, Karnataka). The posting centres on Feature Engineering, Cloud Architecture, Algorithms and MLOps, plus 11 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "Demand",
-      "department": "Tech",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/a1cc7ad9-a233-4ba6-b53b-e56116f6ac27",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f17805ac3287257b9b3f7e2bb1ce9326eb541ebb2fa64cb4088efd42a3d22159",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Feature Engineering",
-        "Cloud Architecture",
-        "Algorithms",
-        "MLOps",
-        "Machine Learning",
-        "PyTorch",
-        "Kubernetes",
-        "GCP",
-        "Apache Spark",
-        "Big Data Technologies",
-        "Python",
-        "C++",
-        "Rust",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
-      ],
-      "toolsAndTech": [
-        "Feature Engineering",
-        "Cloud Architecture",
-        "Algorithms",
-        "MLOps",
-        "Machine Learning",
-        "PyTorch",
-        "Kubernetes",
-        "GCP",
-        "Apache Spark",
-        "Big Data Technologies",
-        "Python",
-        "C++",
-        "Rust",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 9,
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-c428c9f1-d06c-47a3-aa61-7bd445401816",
@@ -332,15 +315,16 @@
       "level": "Engineering Manager",
       "desc": "Engineering Manager- Platform at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on System Design, Site Reliability Engineering, Feature Engineering and Prometheus, plus 11 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Infrastructure",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "3086f3b3caddc2cdb68125d4f72854f4b72bd5d7359a7dae78ad920f0315d45c",
+      "contentHash": "33b86bbf8171aef5776267e3085bc9f806c9e541a338693a66eac5e8609aefa6",
       "competencies": [
         "java",
         "python",
@@ -368,6 +352,13 @@
         "GCP",
         "Jira & Agile"
       ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Terraform",
+        "CI/CD Pipelines",
+        "ETL Pipelines",
+        "Kafka"
+      ],
       "toolsAndTech": [
         "System Design",
         "Site Reliability Engineering",
@@ -385,15 +376,10 @@
         "GCP",
         "Jira & Agile"
       ],
-      "preferredSkills": [
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines"
-      ],
       "facts": {
-        "yearsMin": 8
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "yearsMin": 8,
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-e403c75f-4646-41fc-9161-90d2899910ef",
@@ -401,15 +387,16 @@
       "level": "Lead",
       "desc": "Lead Copy at Meesho, Creative (Bangalore, Karnataka). The posting centres on Generative AI, Feature Engineering, Ansible and Statistical Analysis & A/B Testing. It asks for a bachelor's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Creative",
       "department": "Commerce Platform",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/e403c75f-4646-41fc-9161-90d2899910ef",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "47b1ff7e1d6c4bbcf731bb9b0a3805f2b66196e9869f5d41a424c4b02166e47d",
+      "contentHash": "3b835ab307c790d80e3c006c90adf580b3aa68cca703b83e24d99035382f3ede",
       "competencies": [
         "ml",
         "devops",
@@ -421,17 +408,16 @@
         "Ansible",
         "Statistical Analysis & A/B Testing"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Generative AI",
         "Feature Engineering",
         "Ansible",
         "Statistical Analysis & A/B Testing"
       ],
-      "preferredSkills": [],
       "facts": {
         "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "lever-00ce22b9-5185-4b21-a3c0-172a3fd74a30",
@@ -439,15 +425,16 @@
       "level": "Engineering Manager",
       "desc": "Manager - Branding at Meesho, Creative (Bangalore, Karnataka). The posting centres on Cross-Functional Collaboration.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Creative",
       "department": "Commerce Platform",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/00ce22b9-5185-4b21-a3c0-172a3fd74a30",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "79a4ec652026cc0067a799aff8297b6ebc7179039d6a325a3c545bd52fcd0e72",
+      "contentHash": "3c9e6d1ce516aa65205737251c88c67f4b27a6ad348174893f0e58c38853a215",
       "competencies": [
         "systemdesign",
         "dsa"
@@ -455,46 +442,13 @@
       "requiredSkills": [
         "Cross-Functional Collaboration"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-9401d014-8199-4861-8f65-42fda8160e0c",
-      "title": "Manager – GTM & Sales Strategy, Meesho AI Services (MAS)",
-      "level": "Engineering Manager",
-      "desc": "Manager – GTM & Sales Strategy, Meesho AI Services (MAS) at Meesho, AI Services (Mumbai, Maharashtra). The posting centres on Next.js and Ansible. It asks for 4–7 years of experience.",
-      "location": "Mumbai, Maharashtra",
-      "workplaceType": "unspecified",
-      "team": "AI Services",
-      "department": "AI Services",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c4151cc0fa80de7f6d3e8f20e5ac67d28492f40f2f77c2bbed9495fa6caa80c5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Next.js",
-        "Ansible"
-      ],
-      "toolsAndTech": [
-        "Next.js",
-        "Ansible"
-      ],
-      "preferredSkills": [],
       "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7
-      },
-      "firstSeen": "2026-12-07T11:13:03.027Z"
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-3d5bf582-493f-4298-b7de-e42a7d58a358",
@@ -502,15 +456,16 @@
       "level": "Principal",
       "desc": "Principal Data Scientist at Meesho, Data Science (Bangalore, Karnataka). The posting centres on Machine Learning, Algorithms, PyTorch and TensorFlow, plus 2 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Data Science",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "6df70df6d20bc4b0a965f7f75ef54e8a62e4332ef7727a25d9a1be54861cfd46",
+      "contentHash": "4b1f15bc04cb7d09d2dde6cbbcf57682909424ba220aa917e96d3b8a5c730832",
       "competencies": [
         "python",
         "ml",
@@ -524,6 +479,7 @@
         "Python",
         "Big Data Technologies"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "Algorithms",
@@ -532,12 +488,46 @@
         "Python",
         "Big Data Technologies"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 6,
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full Time Employee"
+      }
+    },
+    {
+      "id": "lever-b7a70580-e63c-4ea2-a6eb-d3a7053a86a6",
+      "title": "Product Manager II - Voice AI",
+      "level": "Engineering Manager",
+      "desc": "Product Manager II - Voice AI at Meesho, Product (Bangalore, Karnataka). The posting centres on Generative AI, Statistical Analysis & A/B Testing and Cross-Functional Collaboration.",
+      "location": "Bangalore, Karnataka",
+      "workplaceType": "on-site",
+      "team": "Product",
+      "department": "Product & Design",
+      "source": "Official Meesho Lever job board",
+      "sourceUrl": "https://jobs.lever.co/meesho/b7a70580-e63c-4ea2-a6eb-d3a7053a86a6",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "378d317d88320a9d35337b3f52c7d462b57d76188ca27fc1090981c265b86c0a",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Statistical Analysis & A/B Testing",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Generative AI",
+        "Statistical Analysis & A/B Testing",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-f2de8c5f-1636-428d-aaea-af1400142975",
@@ -545,15 +535,16 @@
       "level": "Staff",
       "desc": "Security Architect - AI-Powered Security Engineering at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on DevSecOps, Natural Language Processing, Machine Learning and System Design, plus 9 more skills.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Infrastructure",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "693374c3eb9c982349d944e2a0d7da618e9dc9545bfa36bb79f3726400d333be",
+      "contentHash": "0b0bf2a45f5a7440b986a0d0c4cd5bb5002279fff233c466434519aa201a5803",
       "competencies": [
         "java",
         "python",
@@ -579,6 +570,7 @@
         "Cybersecurity",
         "Technical Leadership & Mentorship"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "DevSecOps",
         "Natural Language Processing",
@@ -594,25 +586,26 @@
         "Cybersecurity",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-9b5a5436-cdc3-4bcd-8e5e-b7294af185d5",
       "title": "Security Engineer III - Infra Security",
       "level": "Senior",
-      "desc": "Security Engineer III - Infra Security at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on GCP, AWS, Kubernetes and CI/CD Pipelines, plus 8 more skills.",
+      "desc": "Security Engineer III - Infra Security at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on GCP, AWS, Kubernetes and CI/CD Pipelines, plus 9 more skills. It asks for a bachelor's or master's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Infrastructure",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/9b5a5436-cdc3-4bcd-8e5e-b7294af185d5",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "7f24b7693fcc417495379074b79cc3fd6d678491951c8317135f546723a79285",
+      "contentHash": "cbdd057539ddfc98104fcf8951ec2a494cdc5679027e748d1b2376bab3261692",
       "competencies": [
         "python",
         "aws",
@@ -627,31 +620,35 @@
         "Kubernetes",
         "CI/CD Pipelines",
         "Cloud Architecture",
-        "Azure",
-        "OAuth2 & JWT",
         "Cybersecurity",
+        "OAuth2 & JWT",
         "Terraform",
-        "Python",
         "Grafana",
+        "Site Reliability Engineering",
+        "Azure",
+        "Python",
         "Linux"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "GCP",
         "AWS",
         "Kubernetes",
         "CI/CD Pipelines",
         "Cloud Architecture",
-        "Azure",
-        "OAuth2 & JWT",
         "Cybersecurity",
+        "OAuth2 & JWT",
         "Terraform",
-        "Python",
         "Grafana",
+        "Site Reliability Engineering",
+        "Azure",
+        "Python",
         "Linux"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
@@ -659,15 +656,16 @@
       "level": "Mid-Level",
       "desc": "Security Engineer IV at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on Cybersecurity, Vulnerability Scanning, CI/CD Pipelines and Web Security & OWASP, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Infrastructure",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "252a3af2a85c9b0a00f8351048ee103df61a43e315da863498a4460a93deb208",
+      "contentHash": "55f019d10d82172c72160661f9aa0e07c39c2ec94ed1a9cbb0e9d81d7b6b94ab",
       "competencies": [
         "java",
         "python",
@@ -697,6 +695,9 @@
         "GCP",
         "Docker"
       ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
       "toolsAndTech": [
         "Cybersecurity",
         "Vulnerability Scanning",
@@ -714,46 +715,11 @@
         "GCP",
         "Docker"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 7,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-19d34992-cc3d-4066-9de4-69c17f952ba1",
-      "title": "Senior Associate - Performance Marketing",
-      "level": "Senior",
-      "desc": "Senior Associate - Performance Marketing at Meesho, Creator Acquisition & Activation (Bangalore, Karnataka). The posting centres on Feature Engineering and Ansible. It asks for 3–4 years of experience.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "Creator Acquisition & Activation",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/19d34992-cc3d-4066-9de4-69c17f952ba1",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b8a9ce662c43584fb843e99121493e398d474149f900fa9a76b0e321d10a8e41",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Feature Engineering",
-        "Ansible"
-      ],
-      "toolsAndTech": [
-        "Feature Engineering",
-        "Ansible"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 4
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
@@ -761,27 +727,58 @@
       "level": "Senior",
       "desc": "Senior Copywriter at Meesho, Creative (Bangalore, Karnataka). It asks for 3–5 years of experience.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Creative",
       "department": "Commerce Platform",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "678d64551d7b169295104cdaa688cef578ad2554bf545afd94364c698a588bc2",
+      "contentHash": "8c3fbafdb536568b12919c7a5fe6226a6a8df7c43c06aef262c86e09b98e2343",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [],
-      "toolsAndTech": [],
       "preferredSkills": [],
+      "toolsAndTech": [],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
+    },
+    {
+      "id": "lever-3a980a2a-6ae4-4738-b06d-9c6483526992",
+      "title": "Senior Manager - Commerce Platform",
+      "level": "Engineering Manager",
+      "desc": "Senior Manager - Commerce Platform at Meesho, All Teams (Bangalore, Karnataka). The posting centres on Cross-Functional Collaboration.",
+      "location": "Bangalore, Karnataka",
+      "workplaceType": "on-site",
+      "team": "All Teams",
+      "department": "Commerce Platform",
+      "source": "Official Meesho Lever job board",
+      "sourceUrl": "https://jobs.lever.co/meesho/3a980a2a-6ae4-4738-b06d-9c6483526992",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b7dfb17d3b3a7fe7be5080747d867c360aeaeeeaf86912f32b8a8b36c2583c4f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-97ce9e5a-a8bb-446d-a8db-9078603b106f",
@@ -789,24 +786,26 @@
       "level": "Engineering Manager",
       "desc": "Senior Product Manager - Data & Analytics Platform at Meesho, Product (Bangalore, Karnataka).",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Product",
       "department": "Product & Design",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/97ce9e5a-a8bb-446d-a8db-9078603b106f",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "baec60c4099db23e5b525e291b4ac97bcbcfdfb4bcd77f7432e2defc31e42f66",
+      "contentHash": "89c6cd9f64ebc23349ebbaf2d71891e4a7bcfd552a5e0f90b8e32742bf6ed560",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [],
-      "toolsAndTech": [],
       "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-7bb1de7e-8756-412b-8c71-0ba40863edc8",
@@ -814,18 +813,20 @@
       "level": "Senior",
       "desc": "Software Development Engineer III Data at Meesho, Data Engineering (Bangalore, Karnataka). The posting centres on API Gateway, Spring Boot, Microservices and DBMS, plus 11 more skills. It asks for 5–8 years of experience.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "Data Engineering",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "f0153a7b22427724a0dd42c04de42c42e8caf533256d9cf3f9d221e58741521d",
+      "contentHash": "978a15800cdbe5011500052cc203bccb958da89a9f1ed7b9020ee63ecf45ff40",
       "competencies": [
         "java",
         "python",
+        "kubernetes",
         "ml",
         "databases",
         "devops",
@@ -849,6 +850,13 @@
         "SQL",
         "Data Lake Architecture"
       ],
+      "preferredSkills": [
+        "Data Modeling",
+        "Scalable Logging & Monitoring",
+        "Elasticsearch",
+        "Redis",
+        "MySQL"
+      ],
       "toolsAndTech": [
         "API Gateway",
         "Spring Boot",
@@ -866,260 +874,28 @@
         "SQL",
         "Data Lake Architecture"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5,
-        "yearsMax": 8
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
-      "title": "Cluster Head - Security & Investigation",
-      "level": "Mid-Level",
-      "desc": "Cluster Head - Security & Investigation at Meesho, Fulfilment (Hyderabad, Telangana). The posting centres on Next.js.",
-      "location": "Hyderabad, Telangana",
-      "workplaceType": "unspecified",
-      "team": "Fulfilment",
-      "department": "Fulfilment & Experience",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "020064e8687757fb9cbd8921c36c8b7561c0b0ee9f8329e676dd221057e9595e",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Next.js"
-      ],
-      "toolsAndTech": [
-        "Next.js"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-b5ae6036-5129-439e-b133-9aefa609eedd",
-      "title": "Software Development Engineer II",
-      "level": "Mid-Level",
-      "desc": "Software Development Engineer II at Meesho, AI Services (Bangalore, Karnataka). The posting centres on Natural Language Processing, Grafana, Python and Go, plus 11 more skills. It asks for 1–3 years of experience and a bachelor's degree.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "AI Services",
-      "department": "AI Services",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/b5ae6036-5129-439e-b133-9aefa609eedd",
-      "lastVerified": "2026-11-24T06:18:52.608Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "0274edcdb764d5da9b52a48b8a8bafac2ab868b89d0d7a78efbf20b27f6ea390",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing",
-        "Grafana",
-        "Python",
-        "Go",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Kafka",
-        "Redis",
-        "GCP",
-        "AWS",
-        "Docker"
-      ],
-      "toolsAndTech": [
-        "Natural Language Processing",
-        "Grafana",
-        "Python",
-        "Go",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Kafka",
-        "Redis",
-        "GCP",
-        "AWS",
-        "Docker"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-11-24T06:18:52.608Z"
-    },
-    {
-      "id": "lever-6175b1de-5749-4a29-9016-5c387aee5e32",
-      "title": "Graphic Designer",
-      "level": "Mid-Level",
-      "desc": "Graphic Designer at Meesho, User Growth & Retention (Bangalore, Karnataka). It asks for 2+ years of experience and a bachelor's degree.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "User Growth & Retention",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/6175b1de-5749-4a29-9016-5c387aee5e32",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e4c79141f918e1846db20f940f714ec3a79bfff2ad78d96a643c62622e4bf1b3",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "toolsAndTech": [],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "lever-3a980a2a-6ae4-4738-b06d-9c6483526992",
-      "title": "Senior Manager - Commerce Platform",
-      "level": "Engineering Manager",
-      "desc": "Senior Manager - Commerce Platform at Meesho, All Teams (Bangalore, Karnataka).",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "All Teams",
-      "department": "Commerce Platform",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/3a980a2a-6ae4-4738-b06d-9c6483526992",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "8a8db6496b34ff8eefba165c593aa3f345fd432a1016c9348cc582505c8bb9f5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "toolsAndTech": [],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-1d628f96-a365-441f-967d-11e647d2f587",
-      "title": "Senior Software Engineer - Backend (Kirana Club)",
-      "level": "Senior",
-      "desc": "Senior Software Engineer - Backend (Kirana Club) at Meesho, All teams (Bangalore, Karnataka).",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "All teams",
-      "department": "Kirana Club",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/1d628f96-a365-441f-967d-11e647d2f587",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "df3aad3529d4581e036672dcf14054ea5a4f2d55296c379115ff0efc960b3add",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "toolsAndTech": [],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "lever-73db1822-f3de-4f9f-a2b3-944ea0b03702",
-      "title": "Software Engineer I - Backend  (Kirana Club)",
-      "level": "Entry / Fresher",
-      "desc": "Software Engineer I - Backend  (Kirana Club) at Meesho, All teams (Bangalore, Karnataka). The posting centres on Natural Language Processing.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "All teams",
-      "department": "Kirana Club",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/73db1822-f3de-4f9f-a2b3-944ea0b03702",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ac99573465a50046a8c4c1fa8fd3ef47f47bf1a9ac097986a21a1942f8d03436",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing"
-      ],
-      "toolsAndTech": [
-        "Natural Language Processing"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    },
-    {
-      "id": "lever-9ae5ca62-3b5f-4bc4-9986-5c475f597223",
-      "title": "Software Engineer II — Backend (Kirana Club)",
-      "level": "Mid-Level",
-      "desc": "Software Engineer II — Backend (Kirana Club) at Meesho, All teams (Bangalore, Karnataka). The posting centres on Natural Language Processing.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "All teams",
-      "department": "Kirana Club",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/9ae5ca62-3b5f-4bc4-9986-5c475f597223",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "7e1221b4bbb2ed8fb53f411d78ecf564f8559799e2b331ae30541312d9458d0a",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing"
-      ],
-      "toolsAndTech": [
-        "Natural Language Processing"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-28T09:59:25.516Z"
+        "yearsMax": 8,
+        "employment": "Full Time Employee"
+      }
     },
     {
       "id": "lever-60e0d986-abe8-42ee-b172-0d9aecb307b7",
       "title": "Software Development Engineer III DevOps",
       "level": "Senior",
-      "desc": "Software Development Engineer III DevOps at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on System Design, Terraform, High Availability & Fault Tolerance and Linux, plus 7 more skills. It asks for a bachelor's or master's degree.",
+      "desc": "Software Development Engineer III DevOps at Meesho, Infrastructure (hybrid, Bangalore, Karnataka). The posting centres on System Design, Terraform, High Availability & Fault Tolerance and Linux, plus 7 more skills. It asks for a bachelor's or master's degree.",
       "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
+      "workplaceType": "hybrid",
       "team": "Infrastructure",
       "department": "Tech",
       "source": "Official Meesho Lever job board",
       "sourceUrl": "https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "19485e6938fb11f160ed01566f6018c2c0ba9237015a3ef2a92a28eb9954e1fa",
+      "contentHash": "4e82d2e913e8f65a840b0513f8f214ca30608a724ccc647d8daaefc72fbac7fd",
       "competencies": [
         "python",
         "golang",
@@ -1141,6 +917,7 @@
         "EKS",
         "GCP"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "System Design",
         "Terraform",
@@ -1154,112 +931,10 @@
         "EKS",
         "GCP"
       ],
-      "preferredSkills": [],
       "facts": {
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
-      "title": "Automation Lead Engineer",
-      "level": "Lead",
-      "desc": "Automation Lead Engineer at Meesho, Hardware (Bangalore, Karnataka). The posting centres on Grafana and Cross-Functional Collaboration. It asks for 6–10 years of experience.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "Hardware",
-      "department": "Tech",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "359f420d7be92819471c19d53a55deb54cf52612ceb4e5f47d4091c7201a69b4",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Cross-Functional Collaboration"
-      ],
-      "toolsAndTech": [
-        "Grafana",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-9401d014-8199-4861-8f65-42fda8160e0c",
-      "title": "Manager – GTM & Sales, Meesho AI Services (MAS)",
-      "level": "Engineering Manager",
-      "desc": "Manager – GTM & Sales, Meesho AI Services (MAS) at Meesho, AI Services (Mumbai, Maharashtra). The posting centres on Next.js and Ansible. It asks for 4–7 years of experience.",
-      "location": "Mumbai, Maharashtra",
-      "workplaceType": "unspecified",
-      "team": "AI Services",
-      "department": "AI Services",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f7ad3d075c6799b669229d73b4cd151678168414302431eb2d902d9966805e95",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Next.js",
-        "Ansible"
-      ],
-      "toolsAndTech": [
-        "Next.js",
-        "Ansible"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-b7a70580-e63c-4ea2-a6eb-d3a7053a86a6",
-      "title": "Product Manager II - Voice AI",
-      "level": "Engineering Manager",
-      "desc": "Product Manager II - Voice AI at Meesho, Product (Bangalore, Karnataka). The posting centres on Generative AI, Statistical Analysis & A/B Testing and Cross-Functional Collaboration.",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "unspecified",
-      "team": "Product",
-      "department": "Product & Design",
-      "source": "Official Meesho Lever job board",
-      "sourceUrl": "https://jobs.lever.co/meesho/b7a70580-e63c-4ea2-a6eb-d3a7053a86a6",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "344e42e950b7060ff683c9256d4e7dddc744a2a1a72936244da6c822930e01cd",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Statistical Analysis & A/B Testing",
-        "Cross-Functional Collaboration"
-      ],
-      "toolsAndTech": [
-        "Generative AI",
-        "Statistical Analysis & A/B Testing",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full Time Employee"
+      }
     }
   ]
 }

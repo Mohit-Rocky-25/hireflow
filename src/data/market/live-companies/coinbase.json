@@ -7,73 +7,29 @@
   "sector": "Web3 & Global Crypto Infrastructure",
   "headquarters": "Hyderabad / Remote India",
   "website": "https://www.coinbase.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
   "liveRoleCount": 8,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-7985187",
-      "title": "Machine Learning Engineer",
-      "level": "Mid-Level",
-      "desc": "Machine Learning Engineer at Coinbase India, Machine Learning (remote, open to India). The posting centres on Machine Learning, Python, System Design and Natural Language Processing, plus 4 more skills. It asks for 2+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Machine Learning",
-      "source": "Official Coinbase India Greenhouse job board",
-      "sourceUrl": "https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187",
-      "lastVerified": "2026-12-04T13:40:21.159Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "5d4bc973f0620d1944618681f16adb1a0d04e386aea7a40865ae830c9acbed34",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "System Design",
-        "Natural Language Processing",
-        "Deep Learning",
-        "AWS",
-        "Computer Vision",
-        "Generative AI"
-      ],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Python",
-        "System Design",
-        "Natural Language Processing",
-        "Deep Learning",
-        "AWS",
-        "Computer Vision",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2
-      },
-      "firstSeen": "2026-12-04T13:40:21.159Z"
-    },
-    {
       "id": "gh-8265918",
       "title": "Senior Engineering Manager",
       "level": "Engineering Manager",
-      "desc": "Senior Engineering Manager at Coinbase India, Engineering - Managers (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Distributed Systems, Generative AI and Technical Leadership & Mentorship, plus 1 more skill. It asks for 7+ years of experience.",
+      "desc": "Senior Engineering Manager at Coinbase India, Engineering - Managers (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Distributed Systems, Generative AI and Security Compliance, plus 2 more skills. It asks for 7+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering - Managers",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8265918?gh_jid=8265918",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "3dfb01df33e5edaccdfa6b3bba6bc0f18a86076f4f9106cf7baf7f1bbd58738a",
+      "contentHash": "1e395ba107878ad1ff11cab86d0d1ea1cfcc865aaacb94824abcd3e202e7975b",
       "competencies": [
         "ml",
+        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -81,40 +37,43 @@
         "Statistical Analysis & A/B Testing",
         "Distributed Systems",
         "Generative AI",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "Statistical Analysis & A/B Testing",
-        "Distributed Systems",
-        "Generative AI",
+        "Security Compliance",
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [],
+      "toolsAndTech": [
+        "Statistical Analysis & A/B Testing",
+        "Distributed Systems",
+        "Generative AI",
+        "Security Compliance",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
       "facts": {
         "yearsMin": 7
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-8054055",
       "title": "Senior IT Automation Engineer",
       "level": "Senior",
-      "desc": "Senior IT Automation Engineer at Coinbase India, IT (remote, open to India). The posting centres on Airflow, AWS, Git and CI/CD Pipelines, plus 2 more skills. It asks for 5+ years of experience.",
+      "desc": "Senior IT Automation Engineer at Coinbase India, IT (remote, open to India). The posting centres on Airflow, AWS, Git and CI/CD Pipelines, plus 3 more skills. It asks for 5+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "IT",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "0878b10e1c7b83b9b5a5d920d672351c9d6d56d716451f99026a2f23342fe2d4",
+      "contentHash": "93d75ee1b5aa71e22c9ae981e475a19fb180afef570ebb8b3a83c79153365432",
       "competencies": [
         "aws",
         "ml",
         "devops",
+        "security",
         "databases",
         "systemdesign"
       ],
@@ -124,40 +83,43 @@
         "Git",
         "CI/CD Pipelines",
         "Generative AI",
+        "Security Compliance",
         "Jira"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Airflow",
         "AWS",
         "Git",
         "CI/CD Pipelines",
         "Generative AI",
+        "Security Compliance",
         "Jira"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-7739592",
       "title": "Senior Machine Learning Engineer",
       "level": "Senior",
-      "desc": "Senior Machine Learning Engineer at Coinbase India, Enterprise Applications (remote, open to India). The posting centres on Machine Learning, Python, System Design and Natural Language Processing, plus 4 more skills. It asks for 5+ years of experience.",
+      "desc": "Senior Machine Learning Engineer at Coinbase India, Enterprise Applications (remote, open to India). The posting centres on Machine Learning, Python, System Design and Natural Language Processing, plus 5 more skills. It asks for 5+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Enterprise Applications",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "384180c9cd2212f4b10fa5f53a49f8a5266bb40afb00b8a3e83e839ba9bb63ee",
+      "contentHash": "14c3cb45be517cf7e103b81bfaf8da555d409c1f46d5b4d6e6fd6707e21ecc23",
       "competencies": [
         "python",
         "aws",
         "ml",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -168,8 +130,10 @@
         "Deep Learning",
         "Generative AI",
         "AWS",
-        "Computer Vision"
+        "Computer Vision",
+        "Security Compliance"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "Python",
@@ -178,28 +142,28 @@
         "Deep Learning",
         "Generative AI",
         "AWS",
-        "Computer Vision"
+        "Computer Vision",
+        "Security Compliance"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-8325213",
       "title": "Senior Software Engineer - Data Platform",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Data Platform at Coinbase India, Engineering - Data (remote, open to India). The posting centres on Machine Learning, Airflow, ETL Pipelines and Apache Spark, plus 8 more skills. It asks for 5+ years of experience.",
+      "desc": "Senior Software Engineer - Data Platform at Coinbase India, Engineering - Data (remote, open to India). The posting centres on Machine Learning, Airflow, ETL Pipelines and Apache Spark, plus 9 more skills. It asks for 5+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering - Data",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8325213?gh_jid=8325213",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "bd14975b707f3726e3a8d0507f9d0e9b9b1e84a8c1531f5e20c7670bd097fcdc",
+      "contentHash": "1a39bbbbecb9375eaa71d9443c5ca35fb7cc98e19c538a61babcfc38ff5c4c6d",
       "competencies": [
         "java",
         "python",
@@ -207,6 +171,7 @@
         "ml",
         "databases",
         "devops",
+        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -222,8 +187,10 @@
         "Go",
         "Java",
         "Object-Oriented Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "Airflow",
@@ -236,32 +203,33 @@
         "Go",
         "Java",
         "Object-Oriented Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-8165441",
       "title": "Software Engineer, Security Platform",
       "level": "Mid-Level",
-      "desc": "Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 1 more skill. It asks for 3+ years of experience.",
+      "desc": "Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 3+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Security & Privacy",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "53c4573419d1738ed22d9df1cc6dce5c64c73f2d8af925c93e43e4d75b4f90bf",
+      "contentHash": "329ef72be389080da20e49b94debe60babebdeab2535f1823a895236784c6ee0",
       "competencies": [
         "java",
         "golang",
         "ml",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -269,20 +237,70 @@
         "Java",
         "Feature Engineering",
         "System Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Go",
         "Java",
         "Feature Engineering",
         "System Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 3
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
+    },
+    {
+      "id": "gh-8122777",
+      "title": "Specialist, CSIRT",
+      "level": "Mid-Level",
+      "desc": "Specialist, CSIRT at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Feature Engineering, Kubernetes, Python and Shell Scripting, plus 6 more skills.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Security & Privacy",
+      "source": "Official Coinbase India Greenhouse job board",
+      "sourceUrl": "https://www.coinbase.com/careers/positions/8122777?gh_jid=8122777",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "09e00b099b4bd31c27f0d7fb1b7f3c7f7fc1dc870cc963986878f3e6a7e3faa4",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Kubernetes",
+        "Python",
+        "Shell Scripting",
+        "Operating Systems",
+        "Linux",
+        "Cybersecurity",
+        "Generative AI",
+        "Security Compliance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "Kubernetes",
+        "Python",
+        "Shell Scripting",
+        "Operating Systems",
+        "Linux",
+        "Cybersecurity",
+        "Generative AI",
+        "Security Compliance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8054153",
@@ -294,10 +312,11 @@
       "department": "Enterprise Applications",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8054153?gh_jid=8054153",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "c50a4cca638d816930b019e7fee4cdbfe9fe5afec778a6ab352b7725c1c67b62",
+      "contentHash": "d4209e8afe2f8df9af542809620c347a227995d700916075745ff6c3dba76aaa",
       "competencies": [
         "python",
         "golang",
@@ -306,6 +325,7 @@
         "ml",
         "databases",
         "devops",
+        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -316,7 +336,6 @@
         "gRPC",
         "GraphQL",
         "Microservices",
-        "Generative AI",
         "AWS",
         "Kubernetes",
         "Terraform",
@@ -324,8 +343,10 @@
         "Kafka",
         "Redis",
         "Distributed Cache Invalidation",
-        "SQL"
+        "SQL",
+        "Generative AI"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Site Reliability Engineering",
         "Prometheus",
@@ -333,7 +354,6 @@
         "gRPC",
         "GraphQL",
         "Microservices",
-        "Generative AI",
         "AWS",
         "Kubernetes",
         "Terraform",
@@ -341,30 +361,31 @@
         "Kafka",
         "Redis",
         "Distributed Cache Invalidation",
-        "SQL"
+        "SQL",
+        "Generative AI"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-8167571",
       "title": "Staff Software Engineer, Security Platform",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 1 more skill. It asks for 8+ years of experience.",
+      "desc": "Staff Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 8+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Security & Privacy",
       "source": "Official Coinbase India Greenhouse job board",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "09bd102c73d67b75f8dc2aaf5c0e59428fea9d5f9ebab56a53bfa22175f25a14",
+      "contentHash": "2b02a5ffb4037fac2c0e4abd8e1def86104c449b5996d008bd29b672a7b87391",
       "competencies": [
         "java",
         "golang",
         "ml",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -372,20 +393,21 @@
         "Java",
         "Feature Engineering",
         "System Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Go",
         "Java",
         "Feature Engineering",
         "System Design",
-        "Generative AI"
+        "Generative AI",
+        "Security Compliance"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 8
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     }
   ]
 }

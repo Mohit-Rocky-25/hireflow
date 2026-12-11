@@ -7,238 +7,84 @@
   "sector": "The DevSecOps Platform",
   "headquarters": "Remote - India",
   "website": "https://about.gitlab.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 34,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 12,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-8799044002",
-      "title": "Engineering Manager",
+      "id": "gh-8478405002",
+      "title": "Engineering Manager, SSCS: Supply Chain",
       "level": "Engineering Manager",
-      "desc": "Engineering Manager at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, Grafana and Site Reliability Engineering, plus 3 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Platforms Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8799044002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "4bce41d0baad09aa503317c6c806bebeeebfd7e71158b3b322fb07e09308da49",
-      "competencies": [
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Prometheus",
-        "Grafana",
-        "Site Reliability Engineering",
-        "System Design",
-        "Distributed Tracing",
-        "Elasticsearch"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Prometheus",
-        "Grafana",
-        "Site Reliability Engineering",
-        "System Design",
-        "Distributed Tracing",
-        "Elasticsearch"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
-      "id": "gh-8905402002",
-      "title": "Intermediate Backend Engineer, Authorization",
-      "level": "Mid-Level",
-      "desc": "Intermediate Backend Engineer, Authorization at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and GraphQL, plus 5 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
+      "desc": "Engineering Manager, SSCS: Supply Chain at GitLab India, Sec Engineering (remote, open to India). The posting centres on DevSecOps, CI/CD Pipelines and Feature Engineering. It asks for 3+ years of experience.",
+      "location": "Bangalore, India; Remote Ireland; Remote, Canada; Remote, Israel; Remote, United Kingdom; Remote, United States",
+      "workplaceType": "remote",
       "department": "Sec Engineering",
       "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8905402002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "df76abd95a2abcd332bdba657004bbd6f6986ccdac6e44a449688e0d52027503",
+      "contentHash": "ca2c4ffe7ea9948d25a8cd2daa2faa485c6fa3b2b7be4ce4810268ac023fe066",
       "competencies": [
-        "golang",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "GraphQL",
-        "gRPC",
-        "PostgreSQL",
-        "Rust",
-        "Go",
-        "Microservices"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "GraphQL",
-        "gRPC",
-        "PostgreSQL",
-        "Rust",
-        "Go",
-        "Microservices"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8775507002",
-      "title": "Intermediate Backend Engineer, India",
-      "level": "Mid-Level",
-      "desc": "Intermediate Backend Engineer, India at GitLab India, Engineering (Bangalore, India). The posting centres on DevSecOps, Ruby and Go.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8775507002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c51f309fc87e7f656f2c53c98f1f895f2c2aaa10223bfc54b9e727c895993e8a",
-      "competencies": [
-        "golang",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Ruby",
-        "Go"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Ruby",
-        "Go"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8890971002",
-      "title": "Intermediate Backend Engineer , Security Factory",
-      "level": "Mid-Level",
-      "desc": "Intermediate Backend Engineer , Security Factory at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, Vulnerability Scanning and Rust, plus 5 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Sec Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8890971002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "36662868ba0fd767c989e58d352daf26c4b3eb12654ca23d0934098f8e98e692",
-      "competencies": [
-        "golang",
-        "kubernetes",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "DevSecOps",
-        "Web Security & OWASP",
-        "Vulnerability Scanning",
-        "Rust",
-        "Go",
-        "Ruby",
-        "Docker",
         "CI/CD Pipelines",
-        "Continuous Delivery"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Web Security & OWASP",
-        "Vulnerability Scanning",
-        "Rust",
-        "Go",
-        "Ruby",
-        "Docker",
-        "CI/CD Pipelines",
-        "Continuous Delivery"
+        "Feature Engineering"
       ],
       "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
+      "toolsAndTech": [
+        "DevSecOps",
+        "CI/CD Pipelines",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
     },
     {
-      "id": "gh-8924923002",
-      "title": "Intermediate Data Engineer",
+      "id": "gh-8940982002",
+      "title": "Enterprise Applications Developer, Enterprise AI",
       "level": "Mid-Level",
-      "desc": "Intermediate Data Engineer at GitLab India, Data (Bangalore, India). The posting centres on DevSecOps, Snowflake, Airflow and Kubernetes, plus 11 more skills.",
+      "desc": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and REST APIs.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
-      "department": "Data",
+      "department": "Enterprise Applications",
       "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8924923002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "d1f9b89cf4c52dbb662ba8920825541cd537495710289d73a39b104b0bec0dfa",
+      "contentHash": "efda29eeac2f2b55e60a4a02b52a855292a096b831b9e716b995a6af35fb954d",
       "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "DevSecOps",
-        "Snowflake",
-        "Airflow",
-        "Kubernetes",
-        "Python",
         "SQL",
-        "OAuth2 & JWT",
-        "ETL Pipelines",
-        "Data Warehousing",
         "Data Modeling",
-        "Git",
+        "REST APIs"
+      ],
+      "preferredSkills": [
         "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Docker",
-        "GCP"
+        "Snowflake"
       ],
       "toolsAndTech": [
         "DevSecOps",
-        "Snowflake",
-        "Airflow",
-        "Kubernetes",
-        "Python",
         "SQL",
-        "OAuth2 & JWT",
-        "ETL Pipelines",
-        "Data Warehousing",
         "Data Modeling",
-        "Git",
+        "REST APIs",
         "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Docker",
-        "GCP"
+        "Snowflake"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
+      "facts": {}
     },
     {
       "id": "gh-8861748002",
@@ -250,10 +96,11 @@
       "department": "People Technology",
       "source": "Official GitLab India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8861748002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "dd5418cf4cf6f3afe6a27035b7b166a0005a9f7c3f7168f8ee7e40129be72754",
+      "contentHash": "32c6793f88379dc60e862b287be1227f84acdf099d172024f33cf9fe7fab2402",
       "competencies": [
         "python",
         "typescript",
@@ -277,6 +124,7 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "DevSecOps",
         "GCP",
@@ -292,1008 +140,82 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
-      "id": "gh-8918853002",
-      "title": "Senior Assigned Support Engineer-(Designated / Premier Support)",
-      "level": "Senior",
-      "desc": "Senior Assigned Support Engineer-(Designated / Premier Support) at GitLab India, ASE (Bangalore, India). The posting centres on DevSecOps, Linux, CI/CD Pipelines and Continuous Delivery, plus 2 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "ASE",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8918853002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c3132ee1b53d90db3c86346993ae6efd7dc4557b567041beb67d1feaf080e93b",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Linux",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Ruby",
-        "Shell Scripting"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Linux",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Ruby",
-        "Shell Scripting"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8800507002",
-      "title": "Senior Backend Engineer, Cloud Cost & Capacity ",
-      "level": "Senior",
-      "desc": "Senior Backend Engineer, Cloud Cost & Capacity  at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, ETL Pipelines, Grafana and Kubernetes, plus 4 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Platforms Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8800507002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "9f99ec38a26b553208323bb1bf8ec2670b12b9335660d2e37d34739833b93101",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "ETL Pipelines",
-        "Grafana",
-        "Kubernetes",
-        "SQL",
-        "Go",
-        "Python",
-        "Ruby"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "ETL Pipelines",
-        "Grafana",
-        "Kubernetes",
-        "SQL",
-        "Go",
-        "Python",
-        "Ruby"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8928675002",
-      "title": "Senior Backend Engineer, Development Health",
-      "level": "Senior",
-      "desc": "Senior Backend Engineer, Development Health at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Grafana, CI/CD Pipelines and Continuous Delivery, plus 2 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Platforms Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8928675002",
-      "lastVerified": "2026-11-25T11:00:20.813Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d87c06ecc8cec2b4dc62f4076a9be5eea0585d2fad4f248cffc57ebe2f9ef808",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Grafana",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Ruby",
-        "ETL Pipelines"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Grafana",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Ruby",
-        "ETL Pipelines"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-25T11:00:20.813Z"
-    },
-    {
-      "id": "gh-8716143002",
-      "title": "Senior Backend Engineer, India",
-      "level": "Senior",
-      "desc": "Senior Backend Engineer, India at GitLab India, Engineering (Bangalore, India). The posting centres on DevSecOps, Generative AI, Distributed Systems and Kubernetes.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e15f4e04e5907f82aa0fa6cd5c8d5bfb30681321b00f7fcb96b84378797b5a4a",
-      "competencies": [
-        "kubernetes",
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Generative AI",
-        "Distributed Systems",
-        "Kubernetes"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Generative AI",
-        "Distributed Systems",
-        "Kubernetes"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8826920002",
-      "title": "Senior Frontend Engineer",
-      "level": "Senior",
-      "desc": "Senior Frontend Engineer at GitLab India, DevOps Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, OAuth2 & JWT and Continuous Delivery, plus 11 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "DevOps Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8826920002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6f1206d5f6741d0380aff4404531de696e72b802d3cb309f7f32b1380448abef",
-      "competencies": [
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Prometheus",
-        "OAuth2 & JWT",
-        "Continuous Delivery",
-        "Vue.js",
-        "React",
-        "Angular",
-        "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
-        "Redis",
-        "GraphQL",
-        "Kubernetes",
-        "Docker",
-        "GCP"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Prometheus",
-        "OAuth2 & JWT",
-        "Continuous Delivery",
-        "Vue.js",
-        "React",
-        "Angular",
-        "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
-        "Redis",
-        "GraphQL",
-        "Kubernetes",
-        "Docker",
-        "GCP"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8905040002",
-      "title": "Senior Product Manager - Data Integrations",
-      "level": "Engineering Manager",
-      "desc": "Senior Product Manager - Data Integrations at GitLab India, Core DevOps (Bangalore, India). The posting centres on DevSecOps, Grafana and Prometheus.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Core DevOps",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8905040002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "1edf8b2e372815aa38db3cf406e51d67cd799aa3ba5634ee07349407f53212ac",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Grafana",
-        "Prometheus"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Grafana",
-        "Prometheus"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8730125002",
-      "title": "Senior Release Engineer",
-      "level": "Senior",
-      "desc": "Senior Release Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, CI/CD Pipelines, GitLab CI and Python, plus 6 more skills. It asks for 7+ years of experience.",
+      "id": "gh-8970804002",
+      "title": "Quality Assurance Engineer",
+      "level": "Mid-Level",
+      "desc": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and Integration Testing.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Enterprise Applications",
       "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8730125002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8970804002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "fa4d5a1b4e8c255e251530ccf42baf09ec158c1831d105d7f936d68c79fc83fb",
-      "competencies": [
-        "python",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "CI/CD Pipelines",
-        "GitLab CI",
-        "Python",
-        "Ansible",
-        "Prometheus",
-        "Grafana",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "CI/CD Pipelines",
-        "GitLab CI",
-        "Python",
-        "Ansible",
-        "Prometheus",
-        "Grafana",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 7
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8878486002",
-      "title": "Senior Software Engineer, SSCS : Authentication",
-      "level": "Senior",
-      "desc": "Senior Software Engineer, SSCS : Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and Feature Engineering.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Sec Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8878486002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "3770fff453adf9a730d090f8d4ea3b7231b0bb15572c465d4c4de13f229a6657",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "Feature Engineering"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "Feature Engineering"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8731996002",
-      "title": "Senior Solutions Architect",
-      "level": "Staff",
-      "desc": "Senior Solutions Architect at GitLab India, SA (Bangalore, India). The posting centres on DevSecOps and CI/CD Pipelines.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "SA",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8731996002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ce301bab6562c784e345627939e17df852a8ad0943c2d9f1c138e5becb95291d",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
-      "id": "gh-8692874002",
-      "title": "Senior Support Engineer",
-      "level": "Senior",
-      "desc": "Senior Support Engineer at GitLab India, Customer Support (Bangalore, India). The posting centres on DevSecOps, Linux, Ruby and Git, plus 3 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Customer Support",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8692874002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "93b8bc16811da255be220fa93634a1500cfd80fbc8c3316d1ba837f4dbbee8d2",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Linux",
-        "Ruby",
-        "Git",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Linux",
-        "Ruby",
-        "Git",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8916232002",
-      "title": "Software Engineer, Delivery : Release",
-      "level": "Mid-Level",
-      "desc": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Ruby, plus 2 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Platforms Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "2feffbaac0c74efbaf7ccdceea991415866426d9e284291a86d5ba374e914926",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Release Management",
-        "Prometheus",
-        "Ruby",
-        "Continuous Delivery",
-        "CI/CD Pipelines"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Release Management",
-        "Prometheus",
-        "Ruby",
-        "Continuous Delivery",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8775136002",
-      "title": "Staff Backend Engineer, India",
-      "level": "Staff",
-      "desc": "Staff Backend Engineer, India at GitLab India, Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, Feature Engineering and Clean Architecture.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8775136002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f201989198bce29607cd97a3708998b9184ec540eef66f96b9dde2065f9f4545",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Prometheus",
-        "Feature Engineering",
-        "Clean Architecture"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Prometheus",
-        "Feature Engineering",
-        "Clean Architecture"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8827370002",
-      "title": "Staff Data Analyst",
-      "level": "Staff",
-      "desc": "Staff Data Analyst at GitLab India, Customer Support (Bangalore, India). The posting centres on DevSecOps, Grafana, Data Modeling and SQL, plus 1 more skill.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Customer Support",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8827370002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "61d3179cb35fe0394ba691fdd108bc961f1ed600855257fb8c7596e8e04ae15d",
-      "competencies": [
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Grafana",
-        "Data Modeling",
-        "SQL",
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Grafana",
-        "Data Modeling",
-        "SQL",
-        "Machine Learning"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8826965002",
-      "title": "Staff Frontend Engineer",
-      "level": "Staff",
-      "desc": "Staff Frontend Engineer at GitLab India, DevOps Engineering (Bangalore, India). The posting centres on DevSecOps, System Design, Prometheus and Feature Engineering, plus 11 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "DevOps Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8826965002",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "8e784d1c0ff6796818695df92f7e9c48f419345bb4e800b209a7a497522b7d3b",
-      "competencies": [
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "System Design",
-        "Prometheus",
-        "Feature Engineering",
-        "Vue.js",
-        "React",
-        "Angular",
-        "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
-        "Redis",
-        "GraphQL",
-        "Kubernetes",
-        "Docker",
-        "GCP"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "System Design",
-        "Prometheus",
-        "Feature Engineering",
-        "Vue.js",
-        "React",
-        "Angular",
-        "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
-        "Redis",
-        "GraphQL",
-        "Kubernetes",
-        "Docker",
-        "GCP"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "gh-8800489002",
-      "title": "Staff Site Reliability Engineer, Environment Automation ",
-      "level": "Staff",
-      "desc": "Staff Site Reliability Engineer, Environment Automation  at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Site Reliability Engineering, Terraform and Ansible, plus 11 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Platforms Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8800489002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "584ef2b92efde057d67e8af84f42b401b5512fd856cbee32f2c5538fc1e95568",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Site Reliability Engineering",
-        "Terraform",
-        "Ansible",
-        "Kubernetes",
-        "Helm",
-        "GCP",
-        "AWS",
-        "Microservices",
-        "Prometheus",
-        "Elasticsearch",
-        "Distributed Systems",
-        "State Management",
-        "Go",
-        "Ruby"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Site Reliability Engineering",
-        "Terraform",
-        "Ansible",
-        "Kubernetes",
-        "Helm",
-        "GCP",
-        "AWS",
-        "Microservices",
-        "Prometheus",
-        "Elasticsearch",
-        "Distributed Systems",
-        "State Management",
-        "Go",
-        "Ruby"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
-      "id": "gh-8615268002",
-      "title": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)   ",
-      "level": "Staff",
-      "desc": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)    at GitLab India, Data Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, Grafana and Machine Learning, plus 2 more skills.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Data Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8615268002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "30a796e0b92e294ab01c4bd0b797d678be72ff0b09ea8f02ccdf9cfd3473745f",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "Prometheus",
-        "Grafana",
-        "Machine Learning",
-        "Ruby",
-        "Python"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Prometheus",
-        "Grafana",
-        "Machine Learning",
-        "Ruby",
-        "Python"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8781299002",
-      "title": "Staff Software Engineer - NLP",
-      "level": "Staff",
-      "desc": "Staff Software Engineer - NLP at GitLab India, Architecture Engineering (Bangalore, India). The posting centres on Natural Language Processing, DevSecOps, Prometheus and Feature Engineering, plus 1 more skill.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Architecture Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8781299002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b526ad408972536104ab5503db418bbbb4aeec7b262093d23ff89e693d936461",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing",
-        "DevSecOps",
-        "Prometheus",
-        "Feature Engineering",
-        "Clean Architecture"
-      ],
-      "toolsAndTech": [
-        "Natural Language Processing",
-        "DevSecOps",
-        "Prometheus",
-        "Feature Engineering",
-        "Clean Architecture"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-8632446002",
-      "title": "Staff Software Engineer, Security Foundations",
-      "level": "Staff",
-      "desc": "Staff Software Engineer, Security Foundations at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, PostgreSQL, Ruby and Rust.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Sec Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8632446002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "15c5c639e8cc265738fd36e87c3f1f80ef7d758619396490018b41a78f0ceb11",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "PostgreSQL",
-        "Ruby",
-        "Rust"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "PostgreSQL",
-        "Ruby",
-        "Rust"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8940982002",
-      "title": "Applied AI Engineer, Enterprise AI",
-      "level": "Mid-Level",
-      "desc": "Applied AI Engineer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and CI/CD Pipelines.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Applications",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c373eab849ac6e6759dc503c7ef69315eaee792dfacb5acb992b11c6c4c4dfe0",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    },
-    {
-      "id": "gh-8926443002",
-      "title": "Customer Success Engineer, India",
-      "level": "Mid-Level",
-      "desc": "Customer Success Engineer, India at GitLab India, Customer Success (remote, open to India). The posting centres on DevSecOps and CI/CD Pipelines.",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Customer Success",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8926443002",
-      "lastVerified": "2026-12-04T13:40:21.159Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "c4b01e973f65321eaf5ed9446153de4817fc88b88b17dd88a19a994ff17241c4",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-04T13:40:21.159Z"
-    },
-    {
-      "id": "gh-8929723002",
-      "title": "Engineering Manager, Security Platform: Authentication",
-      "level": "Engineering Manager",
-      "desc": "Engineering Manager, Security Platform: Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps and Ruby.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Sec Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8929723002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f209531ce52ba49725734d92cce1c41da397e0139c2dc09534ce705c845ec724",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
-    },
-    {
-      "id": "gh-8478405002",
-      "title": "Engineering Manager, SSCS: Supply Chain",
-      "level": "Engineering Manager",
-      "desc": "Engineering Manager, SSCS: Supply Chain at GitLab India, Sec Engineering (remote, open to India). The posting centres on DevSecOps. It asks for 3+ years of experience.",
-      "location": "Bangalore, India; Remote Ireland; Remote, Canada; Remote, Israel; Remote, United Kingdom; Remote, United States",
-      "workplaceType": "remote",
-      "department": "Sec Engineering",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a940aa620bec189608b19b1bf7236a487f483d985f0bd647a02ba5529ae16ef1",
+      "contentHash": "82d81c7b0d7fe7e3ebcf92b59f9369ba1845363362d51c9cf2726c7f0d4144f5",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "DevSecOps"
-      ],
-      "toolsAndTech": [
-        "DevSecOps"
+        "DevSecOps",
+        "Integration Testing"
       ],
       "preferredSkills": [],
-      "facts": {
-        "yearsMin": 3
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8730125002",
-      "title": "Release Engineer, Salesforce",
-      "level": "Mid-Level",
-      "desc": "Release Engineer, Salesforce at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, CI/CD Pipelines, GitLab CI and Python, plus 6 more skills. It asks for 7+ years of experience.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Applications",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8730125002",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "8e2afcd725ff00f30bb7da494f703efdf505410a5056e1083b4afe5278cc86cf",
-      "competencies": [
-        "python",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "DevSecOps",
-        "CI/CD Pipelines",
-        "GitLab CI",
-        "Python",
-        "Ansible",
-        "Prometheus",
-        "Grafana",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
-      ],
       "toolsAndTech": [
         "DevSecOps",
-        "CI/CD Pipelines",
-        "GitLab CI",
-        "Python",
-        "Ansible",
-        "Prometheus",
-        "Grafana",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
+        "Integration Testing"
       ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 7
-      },
-      "firstSeen": "2026-12-07T11:13:03.027Z"
+      "facts": {}
     },
     {
-      "id": "gh-8930224002",
-      "title": "Staff Software Engineer, Security Platform: Authentication",
-      "level": "Staff",
-      "desc": "Staff Software Engineer, Security Platform: Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and Continuous Documentation, plus 3 more skills.",
+      "id": "gh-8918853002",
+      "title": "Senior Assigned Support Engineer-(Designated / Premier Support)",
+      "level": "Senior",
+      "desc": "Senior Assigned Support Engineer-(Designated / Premier Support) at GitLab India, ASE (Bangalore, India). The posting centres on DevSecOps, Linux, CI/CD Pipelines and Continuous Delivery, plus 5 more skills.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
-      "department": "Sec Engineering",
+      "department": "ASE",
       "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8930224002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8918853002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "fece89678a2ca4089aaa61c6176f93024122c948fcc0d282573b69b1047b9738",
+      "contentHash": "88d435a2754a84074b1f472c9f192ee78cbb4ef16d775c2e794a6645edcc9461",
       "competencies": [
-        "golang",
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "Continuous Documentation",
-        "Continuous Delivery",
-        "Go",
-        "Cloud Architecture"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "DevSecOps",
-        "Ruby",
-        "Continuous Documentation",
-        "Continuous Delivery",
-        "Go",
-        "Cloud Architecture"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8940982002",
-      "title": "Enterprise Applications Developer, Enterprise AI",
-      "level": "Mid-Level",
-      "desc": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and CI/CD Pipelines, plus 1 more skill.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Applications",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "110127ffdc9869afc913896509967271600f09e4bbba9d935daca7a38de10ba2",
-      "competencies": [
-        "databases",
+        "kubernetes",
         "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "DevSecOps",
-        "SQL",
-        "Data Modeling",
+        "Linux",
         "CI/CD Pipelines",
-        "Snowflake"
-      ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "SQL",
-        "Data Modeling",
-        "CI/CD Pipelines",
-        "Snowflake"
+        "Continuous Delivery",
+        "Ruby",
+        "Shell Scripting",
+        "Kubernetes",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "toolsAndTech": [
+        "DevSecOps",
+        "Linux",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Ruby",
+        "Shell Scripting",
+        "Kubernetes",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8829837002",
@@ -1305,10 +227,11 @@
       "department": "SA",
       "source": "Official GitLab India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8829837002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "a1f57c19fbada2e23b650665df2ec415d94ccfd764e4dcfa3eaa9932987109b0",
+      "contentHash": "1590b7d639657af3b4c3e3bf1acea641b6f08337ef05b7e1c69070cbad319dc8",
       "competencies": [
         "devops",
         "systemdesign"
@@ -1317,31 +240,246 @@
         "DevSecOps",
         "CI/CD Pipelines"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "DevSecOps",
         "CI/CD Pipelines"
       ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8692874002",
+      "title": "Senior Support Engineer",
+      "level": "Senior",
+      "desc": "Senior Support Engineer at GitLab India, Customer Support (Bangalore, India). The posting centres on DevSecOps, Linux, Ruby and Git, plus 5 more skills.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8692874002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b37d928f013f91275c6d8127bfa79ef7c97e5c7a52f17be16b9e40fe8e3145c5",
+      "competencies": [
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Linux",
+        "Ruby",
+        "Git",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Kubernetes",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
+      ],
       "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "toolsAndTech": [
+        "DevSecOps",
+        "Linux",
+        "Ruby",
+        "Git",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Kubernetes",
+        "Serverless",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8916232002",
+      "title": "Software Engineer, Delivery : Release",
+      "level": "Mid-Level",
+      "desc": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Grafana, plus 5 more skills.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Platforms Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3fa73a8701d55d6efd76eb1a38cd471ca1e8785ba8c73f4e8b74ebdc3a30489f",
+      "competencies": [
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Release Management",
+        "Prometheus",
+        "Grafana",
+        "Ruby",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Docker",
+        "Terraform"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "DevSecOps",
+        "Release Management",
+        "Prometheus",
+        "Grafana",
+        "Ruby",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Docker",
+        "Terraform"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8615268002",
+      "title": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)",
+      "level": "Staff",
+      "desc": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization) at GitLab India, Data Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, Grafana and Machine Learning, plus 5 more skills.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Data Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8615268002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0a95c1144e24e4906ca3b8e4e67145ff93c3e5cf8b8d2f0c2a19d7e7117a72ce",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Ruby",
+        "Distributed Tracing",
+        "Real-Time Analytics",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "DevSecOps",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Ruby",
+        "Distributed Tracing",
+        "Real-Time Analytics",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8632446002",
+      "title": "Staff Software Engineer, Security Foundations",
+      "level": "Staff",
+      "desc": "Staff Software Engineer, Security Foundations at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, PostgreSQL, Ruby and Rust.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Sec Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8632446002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "1c7b4a1d43458fd6ca508c68cbdef41e3cde4bb67bb06cc9da174e104194e557",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "PostgreSQL",
+        "Ruby",
+        "Rust"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "DevSecOps",
+        "PostgreSQL",
+        "Ruby",
+        "Rust"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8930224002",
+      "title": "Staff Software Engineer, Security Platform: Authentication",
+      "level": "Staff",
+      "desc": "Staff Software Engineer, Security Platform: Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and Continuous Documentation, plus 3 more skills.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Sec Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8930224002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "0292639ba5db541c2d994079cb22aad934b388304a394f6fcfeccc7550e6c505",
+      "competencies": [
+        "golang",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "DevSecOps",
+        "Ruby",
+        "Continuous Documentation",
+        "Continuous Delivery",
+        "Go",
+        "Cloud Architecture"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "OAuth2 & JWT",
+        "DevSecOps",
+        "Ruby",
+        "Continuous Documentation",
+        "Continuous Delivery",
+        "Go",
+        "Cloud Architecture"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8867649002",
       "title": "Threat Research Engineer",
       "level": "Mid-Level",
-      "desc": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 2 more skills.",
+      "desc": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 7 more skills.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Sec Engineering",
       "source": "Official GitLab India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8867649002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "cf7017232b0376e7fda546ae5afc489d6c6e29222e5c75041e683c426113922d",
+      "contentHash": "5a416485066fdb34404c6e6a80b095b0815737e0f20d433405596f056be4bd72",
       "competencies": [
         "python",
         "golang",
+        "aws",
+        "devops",
         "security",
         "systemdesign"
       ],
@@ -1351,47 +489,28 @@
         "LangChain",
         "Go",
         "Python",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "GCP",
+        "Terraform",
+        "ETL Pipelines",
         "Vulnerability Scanning"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "DevSecOps",
         "Web Security & OWASP",
         "LangChain",
         "Go",
         "Python",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "GCP",
+        "Terraform",
+        "ETL Pipelines",
         "Vulnerability Scanning"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8970804002",
-      "title": "Quality Assurance Engineer",
-      "level": "Mid-Level",
-      "desc": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps.",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Applications",
-      "source": "Official GitLab India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8970804002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "621bf12000ff263292afde0b52aa0fc92dcb446d2fa3112c35503d3063c9e390",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "DevSecOps"
-      ],
-      "toolsAndTech": [
-        "DevSecOps"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     }
   ]
 }

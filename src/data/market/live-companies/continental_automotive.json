@@ -1,0 +1,264 @@
+{
+  "companyId": "continental_automotive",
+  "companyName": "Continental Automotive Components (India) Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "continental",
+  "tier": "Product MNC",
+  "sector": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 7,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000155161549",
+      "title": "Digital Service Engineer",
+      "level": "Mid-Level",
+      "desc": "Digital Service Engineer at Continental Automotive Components (India) Private Limited (Meerut, UttarPradesh, India). The posting centres on Cybersecurity. It asks for 5+ years of experience and a bachelor's degree.",
+      "location": "Meerut, UttarPradesh, India",
+      "workplaceType": "unspecified",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000155161549",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "106e68753f9a878478bef4c740fe9b7c4f786544ee6664b3d6ead19e5937b661",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154002299",
+      "title": "Java Full Stack Developer",
+      "level": "Mid-Level",
+      "desc": "Java Full Stack Developer at Continental Automotive Components (India) Private Limited (hybrid, Electronic City, Bengaluru, Karnataka, India). The posting centres on Java, Spring Boot and Cross-Functional Collaboration. It asks for 4+ years of experience and a bachelor's degree.",
+      "location": "Electronic City, Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000154002299",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f1de502e17f7abda25cafe8464b540b634e7240988808f4f37696c9fd5e0710e",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Java",
+        "Spring Boot",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152599925",
+      "title": "Salesforce DevOps Engineer",
+      "level": "Mid-Level",
+      "desc": "Salesforce DevOps Engineer at Continental Automotive Components (India) Private Limited (hybrid, Mysuru, KA, India). The posting centres on CI/CD Pipelines, Release Management, Azure and Git, plus 4 more skills.",
+      "location": "Mysuru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000152599925",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "9ea00180f63637ab48867faeb1ce94aa2264b4a45c22f407037d52767c17e4eb",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Release Management",
+        "Azure",
+        "Git",
+        "Shell Scripting",
+        "Python",
+        "OAuth2 & JWT",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "CI/CD Pipelines",
+        "Release Management",
+        "Azure",
+        "Git",
+        "Shell Scripting",
+        "Python",
+        "OAuth2 & JWT",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148716589",
+      "title": "IT B2B/EDI Developer",
+      "level": "Mid-Level",
+      "desc": "IT B2B/EDI Developer at Continental Automotive Components (India) Private Limited (hybrid, Bengaluru, Karnataka, India). The posting centres on Data Encryption & SSL/TLS. It asks for 5+ years of experience.",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000148716589",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5a7a2433fe345768768190fac5128adc14a616e4a7e7d5a5c7fe5bae50f84fce",
+      "competencies": [
+        "python",
+        "typescript",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Encryption & SSL/TLS"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "JavaScript",
+        "Python",
+        "OAuth2 & JWT"
+      ],
+      "toolsAndTech": [
+        "Data Encryption & SSL/TLS",
+        "Linux",
+        "JavaScript",
+        "Python",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000126457769",
+      "title": "SAP QM/MM ABAP Developer/Techno-Functional Consultant",
+      "level": "Mid-Level",
+      "desc": "SAP QM/MM ABAP Developer/Techno-Functional Consultant at Continental Automotive Components (India) Private Limited (hybrid, Electronic City, Bengaluru, Karnataka, India). It asks for 3–6 years of experience.",
+      "location": "Electronic City, Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000126457769",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a3bf1b10c8f3394237dea71239f6df9fb2f891219fb51e41b689415601ff8ae5",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000048934665",
+      "title": "L3 Network Engineer (Access Services) (m/f/d)",
+      "level": "Mid-Level",
+      "desc": "L3 Network Engineer (Access Services) (m/f/d) at Continental Automotive Components (India) Private Limited (Bengaluru, Karnataka, India). The posting centres on Ansible, Terraform and Cross-Functional Collaboration. It asks for 2+ years of experience.",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000048934665",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "b16bc1815fff213acf0e3731c91a1238d2e376295eaa6c52331a1444213c3820",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Terraform",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Ansible",
+        "Terraform",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000047118282",
+      "title": "L3 Network Engineer (m/f/d)",
+      "level": "Mid-Level",
+      "desc": "L3 Network Engineer (m/f/d) at Continental Automotive Components (India) Private Limited (Bengaluru, Karnataka , India). The posting centres on Ansible, Terraform and Cross-Functional Collaboration. It asks for 2+ years of experience.",
+      "location": "Bengaluru, Karnataka , India",
+      "workplaceType": "unspecified",
+      "source": "Official Continental Automotive Components (India) Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000047118282",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "5d0e5b97a47514bbe12d802b21cd2c4debec3ac4fe375edc2504db54f65fcc70",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Terraform",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Ansible",
+        "Terraform",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   "sector": "Immersive Virtual Worlds & Real-Time Engine",
   "headquarters": "Remote - India",
   "website": "https://www.roblox.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -22,42 +22,44 @@
       "department": "Safety Operations (Non-Tech)",
       "source": "Official Roblox Greenhouse job board",
       "sourceUrl": "https://careers.roblox.com/jobs/8338120?gh_jid=8338120",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "30a7ddaf02377a0c30500961e6bbceff7b2f037105029f2b67451335aabefd63",
+      "contentHash": "42555d7cf4015470b9d8a0b7b0dae963d68fafe7f2d6de10a67d70f8d89d6bd3",
       "competencies": [
-        "systemdesign",
-        "dsa"
+        "security",
+        "systemdesign"
       ],
       "requiredSkills": [
         "OAuth2 & JWT"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "OAuth2 & JWT"
       ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      "facts": {}
     },
     {
       "id": "gh-7856888",
       "title": "Senior Data Analyst- Scaled Moderation",
       "level": "Senior",
-      "desc": "Senior Data Analyst- Scaled Moderation at Roblox, Business Operations (BizOps) (Gurugram, Haryana, India). The posting centres on Grafana, SQL, Git and Python, plus 1 more skill. It asks for 7+ years of experience.",
+      "desc": "Senior Data Analyst- Scaled Moderation at Roblox, Business Operations (BizOps) (Gurugram, Haryana, India). The posting centres on Grafana, SQL, Git and Python, plus 2 more skills. It asks for 7+ years of experience.",
       "location": "Gurugram, Haryana, India",
       "workplaceType": "unspecified",
       "department": "Business Operations (BizOps)",
       "source": "Official Roblox Greenhouse job board",
       "sourceUrl": "https://careers.roblox.com/jobs/7856888?gh_jid=7856888",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "06f3e676135db413ee8b30eaf2241860bf97a56ab901f3fb0fd2849c2d1c0bc4",
+      "contentHash": "71e3da292f188f7ae517af5a71d00ba026dac6486bcf0b0d3309f9dfa808f104",
       "competencies": [
         "python",
         "databases",
         "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -65,35 +67,37 @@
         "SQL",
         "Git",
         "Python",
+        "OAuth2 & JWT",
         "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Grafana",
         "SQL",
         "Git",
         "Python",
+        "OAuth2 & JWT",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 7
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-8354724",
       "title": "Senior Security Auditor",
       "level": "Senior",
-      "desc": "Senior Security Auditor at Roblox, Finance (Gurugram, Haryana, India). The posting centres on Cybersecurity, Security Compliance, SQL and Python, plus 2 more skills. It asks for 5+ years of experience and a bachelor's degree.",
+      "desc": "Senior Security Auditor at Roblox, Finance (Gurugram, Haryana, India). The posting centres on Cybersecurity, Security Compliance, SQL and Python, plus 3 more skills. It asks for 5+ years of experience and a bachelor's degree.",
       "location": "Gurugram, Haryana, India",
       "workplaceType": "unspecified",
       "department": "Finance",
       "source": "Official Roblox Greenhouse job board",
       "sourceUrl": "https://careers.roblox.com/jobs/8354724?gh_jid=8354724",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "0892adc2e8f0de71596a3fbf9a176a6a2a2c5cf015161d996ec76a62f3d52bae",
+      "contentHash": "e6e944a021e09bfb4a84d72302c3d0a9f312fafdb90a173b59a08ee363254063",
       "competencies": [
         "python",
         "databases",
@@ -106,22 +110,23 @@
         "SQL",
         "Python",
         "Shell Scripting",
+        "OAuth2 & JWT",
         "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Cybersecurity",
         "Security Compliance",
         "SQL",
         "Python",
         "Shell Scripting",
+        "OAuth2 & JWT",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     }
   ]
 }

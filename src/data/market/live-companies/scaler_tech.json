@@ -1,0 +1,41 @@
+{
+  "companyId": "scaler_tech",
+  "companyName": "InterviewBit Software Services Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "interviewbit",
+  "tier": "Unicorn",
+  "sector": "Tech Career Education & Software Engineering Upskilling",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 1,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-108121718",
+      "title": "Software Engineer",
+      "level": "Mid-Level",
+      "desc": "Software Engineer at InterviewBit Software Services Private Limited (Pune, MH, India).",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "source": "Official InterviewBit Software Services Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/interviewbit/108121718",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "c967d57468ef2874db9eb11a73aebacd20a23892cbc20f746dde34c4c3e5252b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

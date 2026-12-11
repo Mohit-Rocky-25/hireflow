@@ -7,51 +7,11 @@
   "sector": "Cloud Data Protection & Cyber Resiliency",
   "headquarters": "Pune, Maharashtra",
   "website": "https://www.druva.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-8857583002",
-      "title": "Sales Engineer",
-      "level": "Mid-Level",
-      "desc": "Sales Engineer at Druva, Sales Engineering (Pune, Maharashtra, India). The posting centres on SQL, Azure, Operating Systems and Linux, plus 2 more skills.",
-      "location": "Pune, Maharashtra, India",
-      "workplaceType": "unspecified",
-      "department": "Sales Engineering",
-      "source": "Official Druva Greenhouse job board",
-      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8857583002/?gh_jid=8857583002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6fedc4e83fa1850078bdc59bc13735ea4065283abd808cb13e06d26816532cbd",
-      "competencies": [
-        "aws",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Azure",
-        "Operating Systems",
-        "Linux",
-        "OAuth2 & JWT",
-        "Networking Protocols"
-      ],
-      "toolsAndTech": [
-        "SQL",
-        "Azure",
-        "Operating Systems",
-        "Linux",
-        "OAuth2 & JWT",
-        "Networking Protocols"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
     {
       "id": "gh-8814777002",
       "title": "Senior Staff Engineer, Product Security",
@@ -62,10 +22,11 @@
       "department": "Engineering Product Security",
       "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "a1cd40c57bf7a002da9b1451c0f478008cefd42c1d4eba29368c0e68069a4835",
+      "contentHash": "bd23935b9c59d360370196cbb17ae34433a666c857f8708c8eadb01f4e9f55cb",
       "competencies": [
         "python",
         "golang",
@@ -87,6 +48,7 @@
         "Data Encryption & SSL/TLS",
         "OAuth2 & JWT"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "DevSecOps",
         "Vulnerability Scanning",
@@ -100,247 +62,32 @@
         "Data Encryption & SSL/TLS",
         "OAuth2 & JWT"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "gh-8720275002",
-      "title": "Senior Staff Software Engineer",
-      "level": "Staff",
-      "desc": "Senior Staff Software Engineer at Druva, CloudApps (Hyderabad, Andhra Pradesh, India). The posting centres on Go, Python, C++ and Java, plus 8 more skills. It asks for 6–9 years of experience.",
-      "location": "Hyderabad, Andhra Pradesh, India",
-      "workplaceType": "unspecified",
-      "department": "CloudApps",
-      "source": "Official Druva Greenhouse job board",
-      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002",
-      "lastVerified": "2026-12-01T18:55:41.170Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "71f3504d9812fe3186fdef28342de256581268e60cac8030f133d421a73c9315",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Go",
-        "Python",
-        "C++",
-        "Java",
-        "Data Structures",
-        "Algorithms",
-        "Microservices",
-        "AWS",
-        "Azure",
-        "Generative AI",
-        "Kubernetes",
-        "Jira & Agile"
-      ],
-      "toolsAndTech": [
-        "Go",
-        "Python",
-        "C++",
-        "Java",
-        "Data Structures",
-        "Algorithms",
-        "Microservices",
-        "AWS",
-        "Azure",
-        "Generative AI",
-        "Kubernetes",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 9
-      },
-      "firstSeen": "2026-12-01T18:55:41.170Z"
-    },
-    {
-      "id": "gh-7892681002",
-      "title": "Senior Staff Software Engineer (DataLake) ",
-      "level": "Staff",
-      "desc": "Senior Staff Software Engineer (DataLake)  at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on AWS, Generative AI, Python and C++, plus 6 more skills. It asks for 5–7 years of experience.",
-      "location": "Pune, Maharashtra, India",
-      "workplaceType": "unspecified",
-      "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse job board",
-      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7892681002/?gh_jid=7892681002",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "323e28bb62c83fe29b73d1920ef73f675eb41d81764fffee2209d7306a56a86b",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Generative AI",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Kubernetes"
-      ],
-      "toolsAndTech": [
-        "AWS",
-        "Generative AI",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Kubernetes"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 7
-      },
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    },
-    {
-      "id": "gh-8207141002",
-      "title": "Senior Staff Software Engineer, Distributed Systems",
-      "level": "Staff",
-      "desc": "Senior Staff Software Engineer, Distributed Systems at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on Distributed Systems, AWS, Generative AI and Python, plus 7 more skills. It asks for 5–7 years of experience.",
-      "location": "Pune, Maharashtra, India",
-      "workplaceType": "unspecified",
-      "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse job board",
-      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002",
-      "lastVerified": "2026-11-28T09:59:25.516Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "1e942f63a4d903908723977032ec49c8d1dcc2b69330dcb88adebe2649c9dff2",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "AWS",
-        "Generative AI",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Kubernetes"
-      ],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "AWS",
-        "Generative AI",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Kubernetes"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 7
-      },
-      "firstSeen": "2026-11-28T09:59:25.516Z"
-    },
-    {
-      "id": "gh-8192672002",
-      "title": "Senior Staff Software Engineer - Engineering Escalations ",
-      "level": "Staff",
-      "desc": "Senior Staff Software Engineer - Engineering Escalations  at Druva, Engineering Escalations (Pune, Maharashtra, India). The posting centres on Python, Linux, Data Structures and Algorithms, plus 4 more skills. It asks for 6–9 years of experience.",
-      "location": "Pune, Maharashtra, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering Escalations",
-      "source": "Official Druva Greenhouse job board",
-      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8192672002/?gh_jid=8192672002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "9c58d29b99af2b72c3576d0f52473d613d48ceee53d50175fc9b0e266082b3fa",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "Go",
-        "Distributed Systems",
-        "AWS",
-        "Jira & Agile"
-      ],
-      "toolsAndTech": [
-        "Python",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "Go",
-        "Distributed Systems",
-        "AWS",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 9
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+      }
     },
     {
       "id": "gh-7775798002",
       "title": "Senior Staff Software Engineer (Distributed Filesystem)",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 7 more skills. It asks for 6+ years of experience.",
+      "desc": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 10 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
       "location": "Pune",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
       "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7775798002/?gh_jid=7775798002",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "ed21f4c974bd7ba14167d75cbdf1d4d3e378f81998b32a95858a89a5c85fecad",
+      "contentHash": "8bd55bdde6eb2621d74100f9be23536e322aa8e9e878bc3a0038c6a47c2625b3",
       "competencies": [
         "java",
         "python",
         "aws",
         "kubernetes",
+        "ml",
         "concurrency",
         "systemdesign"
       ],
@@ -353,10 +100,14 @@
         "C++",
         "Java",
         "Linux",
+        "Data Structures",
         "Microservices",
         "Docker",
-        "Kubernetes"
+        "Kubernetes",
+        "Generative AI",
+        "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "AWS",
         "Distributed Systems",
@@ -366,15 +117,68 @@
         "C++",
         "Java",
         "Linux",
+        "Data Structures",
         "Microservices",
         "Docker",
-        "Kubernetes"
+        "Kubernetes",
+        "Generative AI",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8192672002",
+      "title": "Senior Staff Software Engineer - Engineering Escalations",
+      "level": "Staff",
+      "desc": "Senior Staff Software Engineer - Engineering Escalations at Druva, Engineering Escalations (Pune, Maharashtra, India). The posting centres on Python, Linux, Data Structures and Algorithms, plus 5 more skills. It asks for 6–9 years of experience and a bachelor's or master's degree.",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering Escalations",
+      "source": "Official Druva Greenhouse job board",
+      "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8192672002/?gh_jid=8192672002",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "1654a4015928e4291779a7d209ce6ee6fddece9b44bcdd3ae5b53ecea51a310f",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Linux",
+        "Data Structures",
+        "Algorithms",
+        "Go",
+        "Distributed Systems",
+        "AWS",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
       ],
       "preferredSkills": [],
+      "toolsAndTech": [
+        "Python",
+        "Linux",
+        "Data Structures",
+        "Algorithms",
+        "Go",
+        "Distributed Systems",
+        "AWS",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
       "facts": {
-        "yearsMin": 6
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Bachelor’s or Master’s degree"
+      }
     }
   ]
 }

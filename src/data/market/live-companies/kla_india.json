@@ -1,0 +1,52 @@
+{
+  "companyId": "kla_india",
+  "companyName": "KLA-Tencor Software India Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "kla-tencor",
+  "tier": "Product MNC",
+  "sector": "Semiconductor Metrology, Defect Inspection & Optical Systems",
+  "headquarters": "Chennai, Tamil Nadu",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 1,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-743999666738362",
+      "title": "Software Engineer",
+      "level": "Mid-Level",
+      "desc": "Software Engineer at KLA-Tencor Software India Private Limited (Chennai, Tamilnadu, India). The posting centres on Unit Testing, C++, .NET and C#. It asks for a bachelor's degree.",
+      "location": "Chennai, Tamilnadu, India",
+      "workplaceType": "unspecified",
+      "source": "Official KLA-Tencor Software India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/kla-tencor/743999666738362",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "8358818b343f741622cee26a4c77c1df247803299c7cd9dc5299bb942f24d31c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "C++",
+        ".NET",
+        "C#"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Unit Testing",
+        "C++",
+        ".NET",
+        "C#"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

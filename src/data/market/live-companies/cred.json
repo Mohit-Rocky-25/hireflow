@@ -7,137 +7,27 @@
   "sector": "FinTech",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://cred.club",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-11T02:27:35.612Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "lever-9a746e68-0858-4190-9144-54b19a2cbf2c",
-      "title": "cloud security engineer",
-      "level": "Mid-Level",
-      "desc": "cloud security engineer at CRED, cloud and data security (bengaluru). The posting centres on AWS, Computer Networks, Operating Systems and Linux, plus 9 more skills. It asks for 2–6 years of experience.",
-      "location": "bengaluru",
-      "workplaceType": "unspecified",
-      "team": "cloud and data security",
-      "department": "security & enterprise it",
-      "source": "Official CRED Lever job board",
-      "sourceUrl": "https://jobs.lever.co/cred/9a746e68-0858-4190-9144-54b19a2cbf2c",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "af87650a1d7d83c57f458ae67c3a537c2aa77f09b7a6da77e5a2d3010c71e35d",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Computer Networks",
-        "Operating Systems",
-        "Linux",
-        "Docker",
-        "Cloud Architecture",
-        "Python",
-        "Shell Scripting",
-        "GCP",
-        "Azure",
-        "Microservices",
-        "CI/CD Pipelines",
-        "Natural Language Processing"
-      ],
-      "toolsAndTech": [
-        "AWS",
-        "Computer Networks",
-        "Operating Systems",
-        "Linux",
-        "Docker",
-        "Cloud Architecture",
-        "Python",
-        "Shell Scripting",
-        "GCP",
-        "Azure",
-        "Microservices",
-        "CI/CD Pipelines",
-        "Natural Language Processing"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 6
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
-    {
-      "id": "lever-b3da0ae4-d0a8-45ce-a1e5-73be12b4bfe3",
-      "title": "threat detection engineer",
-      "level": "Mid-Level",
-      "desc": "threat detection engineer at CRED, cloud and data security (bengaluru). The posting centres on Grafana, Ansible, AWS and Linux, plus 5 more skills. It asks for 2–6 years of experience.",
-      "location": "bengaluru",
-      "workplaceType": "unspecified",
-      "team": "cloud and data security",
-      "department": "security & enterprise it",
-      "source": "Official CRED Lever job board",
-      "sourceUrl": "https://jobs.lever.co/cred/b3da0ae4-d0a8-45ce-a1e5-73be12b4bfe3",
-      "lastVerified": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "08d1e57de9a66753021c4efbe29ee6553cf769659b1322b183c84b695dcf1013",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Ansible",
-        "AWS",
-        "Linux",
-        "Cybersecurity",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "Python",
-        "Shell Scripting"
-      ],
-      "toolsAndTech": [
-        "Grafana",
-        "Ansible",
-        "AWS",
-        "Linux",
-        "Cybersecurity",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "Python",
-        "Shell Scripting"
-      ],
-      "preferredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 6
-      },
-      "firstSeen": "2026-11-07T08:33:13.906Z"
-    },
     {
       "id": "lever-913a6616-78c9-4ca3-8c92-67ddea8a80df",
       "title": "fraud analytics engineer",
       "level": "Mid-Level",
       "desc": "fraud analytics engineer at CRED, lending (bengaluru). The posting centres on Machine Learning, SQL and Python. It asks for 1–2 years of experience and a bachelor's degree.",
       "location": "bengaluru",
-      "workplaceType": "unspecified",
+      "workplaceType": "on-site",
       "team": "lending",
       "department": "data science",
       "source": "Official CRED Lever job board",
       "sourceUrl": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:27:35.612Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "e351eceb0e0fcf7115910ea6993db09a65b061325bfd7274cb81a61e4a0543da",
+      "contentHash": "27e14c311fd91ba510f16bfbdc3c665ef842a6ce7461a018f4d4d479de11b334",
       "competencies": [
         "python",
         "ml",
@@ -149,47 +39,18 @@
         "SQL",
         "Python"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Machine Learning",
         "SQL",
         "Python"
       ],
-      "preferredSkills": [],
       "facts": {
         "yearsMin": 1,
         "yearsMax": 2,
-        "degree": "Bachelor’s degree"
-      },
-      "firstSeen": "2026-12-10T16:36:54.549Z"
-    },
-    {
-      "id": "lever-9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
-      "title": "contact centre platform specialist",
-      "level": "Mid-Level",
-      "desc": "contact centre platform specialist at CRED, operations excellence (bengaluru). The posting centres on Root Cause Analysis & Debugging.",
-      "location": "bengaluru",
-      "workplaceType": "unspecified",
-      "team": "operations excellence",
-      "department": "operations",
-      "source": "Official CRED Lever job board",
-      "sourceUrl": "https://jobs.lever.co/cred/9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
-      "lastVerified": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d8be1bf0f3a274d6c07574e6c94b0a27fd5e869b39b74ddaf91e9763aa0e0e88",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "facts": {},
-      "firstSeen": "2026-12-07T11:13:03.027Z"
+        "degree": "Bachelor’s degree",
+        "employment": "full time"
+      }
     }
   ]
 }
