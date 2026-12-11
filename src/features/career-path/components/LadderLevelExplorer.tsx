@@ -48,6 +48,7 @@ import type {
 } from '../../../data/careerLadders/types';
 import { formatINR, formatINRRange } from '../../../lib/careerEngine';
 import { PromotionBlockersChecklist } from './PromotionBlockersChecklist';
+import { useUrlState } from '../../../lib/useUrlState';
 import { ServicesToProductChecklist } from './ServicesToProductChecklist';
 
 export interface LadderLevelExplorerProps {
@@ -63,9 +64,13 @@ export function LadderLevelExplorer({
   initialSegment = 'ALL',
   onLevelSelect,
 }: LadderLevelExplorerProps) {
-  const [selectedTrack, setSelectedTrack] = useState<CareerTrack>(initialTrack);
-  const [selectedSegment, setSelectedSegment] = useState<MarketSegment | 'ALL'>(initialSegment);
-  const [selectedCompanyId, setSelectedCompanyId] = useState<string>(initialCompanyId);
+  // Company, level, track and segment live in the URL so Back steps out of each choice.
+  const url = useUrlState();
+  const selectedTrack = url.get('track', initialTrack) as CareerTrack;
+  const selectedSegment = url.get('segment', initialSegment) as MarketSegment | 'ALL';
+  const selectedCompanyId = url.get('company', initialCompanyId);
+  const setSelectedSegment = (seg: MarketSegment | 'ALL') =>
+    url.set({ segment: seg === initialSegment ? null : seg }, { replace: true });
   const [isSourcesOpen, setIsSourcesOpen] = useState(false);
   const [detailTab, setDetailTab] = useState<'comp' | 'requirements' | 'process'>('comp');
   const [viewMode, setViewMode] = useState<'tabbed' | 'all'>('tabbed');
@@ -87,9 +92,7 @@ export function LadderLevelExplorer({
     selectedTrack
   );
 
-  const [selectedLevelCode, setSelectedLevelCode] = useState<string>(
-    activeLadderLevels[0]?.levelCode || ''
-  );
+  const selectedLevelCode = url.get('level', activeLadderLevels[0]?.levelCode || '');
 
   const activeDetailLevel: CareerLevel | undefined =
     activeLadderLevels.find((lvl) => lvl.levelCode === selectedLevelCode) ||
@@ -99,7 +102,7 @@ export function LadderLevelExplorer({
   const isHireflowEstimate = (activeDetailLevel?.sources ?? []).some((s) => s.url.includes('hireflow.internal'));
 
   const handleSelectLevel = (lvl: CareerLevel) => {
-    setSelectedLevelCode(lvl.levelCode);
+    url.set({ level: lvl.levelCode });
     onLevelSelect?.(lvl, activeCompanyLadder);
   };
 
@@ -129,9 +132,8 @@ export function LadderLevelExplorer({
                 value={selectedTrack}
                 onChange={(val) => {
                   const newTrack = val as CareerTrack;
-                  setSelectedTrack(newTrack);
                   const firstLvl = getLevelsForCompanyAndTrack(selectedCompanyId, newTrack)[0];
-                  if (firstLvl) setSelectedLevelCode(firstLvl.levelCode);
+                  url.set({ track: newTrack === initialTrack ? null : newTrack, level: firstLvl?.levelCode ?? null });
                 }}
                 options={[
                   { value: 'SWE', label: 'Software Engineering (SWE)', sublabel: 'IC Engineering track' },
@@ -183,9 +185,8 @@ export function LadderLevelExplorer({
               searchable={true}
               value={selectedCompanyId}
               onChange={(val) => {
-                setSelectedCompanyId(val);
                 const firstLvl = getLevelsForCompanyAndTrack(val, selectedTrack)[0];
-                if (firstLvl) setSelectedLevelCode(firstLvl.levelCode);
+                url.set({ company: val, level: firstLvl?.levelCode ?? null });
               }}
               options={filteredCompanies.map((c) => ({
                 value: c.id,
@@ -221,7 +222,17 @@ export function LadderLevelExplorer({
               return (
                 <div
                   key={lvl.levelCode}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  aria-label={`Show level ${lvl.levelCode}, ${lvl.title}`}
                   onClick={() => handleSelectLevel(lvl)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectLevel(lvl);
+                    }
+                  }}
                   className={`group relative p-3.5 rounded border transition-all cursor-pointer flex items-center justify-between ${
                     isSelected
                       ? 'bg-surface-2 border-volt shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] ring-1 ring-volt/40'

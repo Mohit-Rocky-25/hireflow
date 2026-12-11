@@ -8,6 +8,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PublicNavbar } from '@/components/common/PublicNavbar';
+import { useUrlState } from '@/lib/useUrlState';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { usePlanToggle } from '@/features/my-space/useMySpaceStore';
 import {
@@ -209,7 +210,7 @@ function RoleLadders() {
     <section>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a role">
         {FAMILIES.map((f) => (
-          <Chip key={f.id} on={f.id === family} onClick={() => setParams({ role: f.id }, { replace: true })}>
+          <Chip key={f.id} on={f.id === family} onClick={() => setParams({ role: f.id })}>
             {f.short}
           </Chip>
         ))}
@@ -273,9 +274,14 @@ function RoleLadders() {
 const DEFAULT_COMPANIES = ['google', 'flipkart', 'tcs'];
 
 function CompanyLadders() {
-  const [picked, setPicked] = useState<string[]>(() =>
-    DEFAULT_COMPANIES.map((d) => LADDER_COMPANIES.find((c) => c.id.toLowerCase() === d || c.id.toLowerCase().startsWith(d))?.id).filter(Boolean) as string[],
+  const url = useUrlState();
+  const defaults = useMemo(
+    () => DEFAULT_COMPANIES.map((d) => LADDER_COMPANIES.find((c) => c.id.toLowerCase() === d || c.id.toLowerCase().startsWith(d))?.id).filter(Boolean) as string[],
+    [],
   );
+  const fromUrl = url.params.get('companies');
+  const picked = (fromUrl === null ? defaults : fromUrl.split(',').filter(Boolean)).filter((id) => LADDER_COMPANIES.some((c) => c.id === id));
+  const setPicked = (ids: string[]) => url.set({ companies: ids.join(',') || 'none' });
   const [query, setQuery] = useState('');
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -417,8 +423,11 @@ function MyTrajectory() {
     [entries],
   );
   const guessed = latest ? familyFromTitle(latest.jd.roleTitle || '') : null;
-  const [family, setFamily] = useState<string>(guessed ?? 'sde-product');
-  const [step, setStep] = useState<StepIndex>(0);
+  const url = useUrlState();
+  const family = familyMeta(url.get('role')) ? url.get('role') : guessed ?? 'sde-product';
+  const step = Math.min(2, Math.max(0, Number(url.get('step', '0')) || 0)) as StepIndex;
+  const setFamily = (id: string) => url.set({ role: id });
+  const setStep = (i: StepIndex) => url.set({ step: i || null });
   const briefPlan = usePlanToggle('build_brief');
   const skillPlan = usePlanToggle('credential');
 
@@ -558,12 +567,12 @@ function MyTrajectory() {
 // ---- 4. Switch paths ------------------------------------------------------------------------
 
 function SwitchPaths() {
-  const [from, setFrom] = useState('qa-test');
-  const [to, setTo] = useState('sde-product');
-  const pickFrom = (id: string) => {
-    setFrom(id);
-    if (id === to) setTo(FAMILIES.find((f) => f.id !== id)!.id);
-  };
+  const url = useUrlState();
+  const from = familyMeta(url.get('from')) ? url.get('from') : 'qa-test';
+  const rawTo = familyMeta(url.get('to')) ? url.get('to') : 'sde-product';
+  const to = rawTo === from ? FAMILIES.find((f) => f.id !== from)!.id : rawTo;
+  const pickFrom = (id: string) => url.set({ from: id, to: id === to ? FAMILIES.find((f) => f.id !== id)!.id : to });
+  const setTo = (id: string) => url.set({ to: id });
   const path = useMemo(() => switchPath(from, to), [from, to]);
   const skillPlan = usePlanToggle('credential');
 

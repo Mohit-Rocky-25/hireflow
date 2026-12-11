@@ -3,8 +3,8 @@
 // ============================================================
 
 import React from 'react';
-import { CareerPathSimulator } from '../../../features/career-path/CareerPathSimulator';
+import { DreamJobRoadmap } from '../../../features/career-path/dream/DreamJobRoadmap';
 
 export function DreamJobRoadmapPage() {
-  return <CareerPathSimulator fixedTab="simulator" />;
+  return <DreamJobRoadmap />;
 }
