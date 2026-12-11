@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { runAtsEngine } from '../../../src/features/ats/engine';
 import {
+  V6ChangesPanel,
   V6FitHeader,
   V6FixFirst,
   V6LevelBreakdown,
@@ -66,6 +67,24 @@ describe('V6 report screens', () => {
     }
   });
 
+  it.each(['classic', 'spruce'] as const)('%s: Overview lists the concrete changes: rewrites, skills to show, format fixes', (variant) => {
+    const out = html(<V6ChangesPanel report={v6} variant={variant} />);
+    const rewrites = v6.learning.rewrites;
+    const gaps = v6.requirements.filter((r) => ['missing', 'listed', 'contradicted'].includes(r.level) || r.advice.length > 0);
+    expect(out).toContain('What to change in your resume');
+    expect((out.match(/data-testid="v6-change-rewrite"/g) || []).length).toBe(Math.min(3, rewrites.length));
+    expect((out.match(/data-testid="v6-change-skill"/g) || []).length).toBe(Math.min(6, gaps.length));
+    if (rewrites.length > 0) {
+      const worst = [...rewrites].sort((a, b) => a.score - b.score)[0];
+      const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+      expect(out).toContain(esc(worst.originalBullet));
+      expect(out).toContain(esc(worst.structuredRewrite || worst.templateRewrite));
+    }
+    const listed = v6.requirements.find((r) => r.level === 'listed' && r.resumeQuote);
+    if (listed) expect(out).toContain('Your resume only says');
+    expect(out).not.toMatch(/\bpts\b/);
+  });
+
   it('Spruce classes use theme tokens only and never pair bg-white with sp-* ink', () => {
     const all = JSON.stringify(V6_STYLES.spruce);
     expect(all).not.toMatch(/bg-white|text-white|volt|charcoal|#[0-9a-f]{3,6}/i);
@@ -113,10 +132,11 @@ describe('V6 numbers are the same on screen, in saved scans and in downloads', (
     const md = generateMarkdownDossier(model);
     expect(md).toContain(`Fit score: ${v6.fit.value} / 100`);
     expect(md).toContain('### Skills: requirements from the job post');
+    expect(md).toContain('### What to change in your resume');
     expect(md).toContain(`Resume quality score ${v6.quality.value} / 100`);
     expect(md).not.toContain('5-Pillar Weighted Subscores');
     expect(md).not.toMatch(/Deductions & Scoring Penalties/);
-    expect(v6DocSections(v6).map((s) => s.id)).toEqual(['fit', 'fix_first', 'requirements', 'quality', 'method']);
+    expect(v6DocSections(v6).map((s) => s.id)).toEqual(['fit', 'fix_first', 'changes', 'requirements', 'quality', 'method']);
     expect(v6Markdown(v6).join('\n')).toContain(String(v6.fit.value));
   });
 });

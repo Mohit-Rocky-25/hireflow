@@ -27,7 +27,7 @@ import { AiEvidencePanel } from '../../../../features/ats/components/AiEvidenceP
 import { AiReadingToggle } from '../../../../features/ats/components/AiReadingToggle';
 import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
 import { bandLabel } from '../../../../features/ats/engine/bandLabel';
-import { V6FitHeader, V6FixFirst, V6LevelBreakdown, V6QualityChecks, V6RequirementTable } from '../../../../features/ats/components/v6/V6Report';
+import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6QualityChecks, V6RequirementTable } from '../../../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../../../features/ats/components/v6/RoasterNotices';
 import { TAG_LABEL } from '../../../../features/ats/v6/labels';
 import { tagIndex } from '../../../../features/ats/v6/learning';
@@ -744,7 +744,10 @@ export function SpruceResumeCheckerPage() {
 
                 {/* 5. Tab Content: Overview / Verbatim Quotes */}
                 {activeTab === 'overview' && engineResult.v6 && (
-                  <V6LevelBreakdown report={engineResult.v6} variant="spruce" />
+                  <>
+                    <V6ChangesPanel report={engineResult.v6} variant="spruce" onShowAll={(tab) => setActiveTab(tab as any)} />
+                    <V6LevelBreakdown report={engineResult.v6} variant="spruce" />
+                  </>
                 )}
                 {activeTab === 'overview' && (
                   <Card className="p-6 space-y-6">

@@ -10,6 +10,7 @@ import {
   FIT_SCORE_NAME,
   LEVEL_LABEL,
   LEVEL_ORDER,
+  QUALITY_FIX,
   QUALITY_SCORE_NAME,
   TAG_LABEL,
   TAG_ORDER,
@@ -27,7 +28,7 @@ export interface V6DocTable {
 }
 
 export interface V6DocSection {
-  id: 'fit' | 'fix_first' | 'requirements' | 'quality' | 'method';
+  id: 'fit' | 'fix_first' | 'changes' | 'requirements' | 'quality' | 'method';
   title: string;
   subtitle?: string;
   paragraphs: string[];
@@ -84,6 +85,36 @@ export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
     paragraphs: v6.fixFirst.length === 0 ? ['Nothing urgent to fix for this post.'] : [],
     tables: [],
     bullets: v6.fixFirst.map((f, i) => `${i + 1}. ${f.text}`),
+  });
+
+  // What to change in the resume: the same list the Overview tab shows.
+  const rewrites = [...(v6.learning.rewrites ?? [])].sort((a, b) => a.score - b.score).slice(0, 3);
+  const exampleFor = new Map(v6.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
+  const toShow = v6.requirements.filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted');
+  const changeBullets: string[] = [];
+  for (const rw of rewrites) {
+    changeBullets.push(`Rewrite: "${rw.originalBullet}" -> ${rw.structuredRewrite || rw.templateRewrite}`);
+  }
+  for (const r of toShow.slice(0, 6)) {
+    const ex = r.skillIds.map((id) => exampleFor.get(id)).find(Boolean);
+    changeBullets.push(
+      r.level === 'listed'
+        ? `Show ${r.label} (${TAG_LABEL[r.tag]}) in a work or project bullet${ex ? `, e.g. ${ex}` : ''}.`
+        : r.level === 'contradicted'
+        ? `${r.label} (${TAG_LABEL[r.tag]}): your resume says you have not used it yet; build proof before claiming it.`
+        : `${r.label} (${TAG_LABEL[r.tag]}) is missing: add a bullet if you have used it, or build proof with its Project Brief.`
+    );
+  }
+  for (const c of v6.qualityChecks.filter((q) => q.score < 1)) {
+    changeBullets.push(`${c.label} (${c.detail}): ${QUALITY_FIX[c.id].action}`);
+  }
+  out.push({
+    id: 'changes',
+    title: 'What to change in your resume',
+    subtitle: '[Brackets] mark facts only you know: fill them in truthfully or delete them',
+    paragraphs: changeBullets.length === 0 ? ['Nothing to change for this post.'] : [],
+    tables: [],
+    bullets: changeBullets,
   });
 
   out.push({

@@ -13,6 +13,7 @@ import {
   LEVEL_HINT,
   LEVEL_LABEL,
   LEVEL_ORDER,
+  QUALITY_FIX,
   QUALITY_SCORE_NAME,
   TAG_HINT,
   TAG_LABEL,
@@ -349,13 +350,230 @@ export const V6QualityChecks: React.FC<BaseProps> = ({ report, variant }) => {
                 <div className={s.bar} style={{ width: `${pct}%` }} />
               </div>
               <p className={s.muted}>{c.detail}</p>
-              {c.examples.slice(0, 2).map((e, i) => (
-                <p key={i} className={s.quote}>&ldquo;{e}&rdquo;</p>
-              ))}
+              {c.score < 1 && <p className={s.body}>{QUALITY_FIX[c.id].action}</p>}
+              {c.score < 1 && c.id === 'skills_used' && c.examples.length > 0 ? (
+                <p className={s.muted}>{QUALITY_FIX[c.id].examplesLabel}: {c.examples.join(', ')}</p>
+              ) : (
+                c.score < 1 &&
+                c.examples.slice(0, 2).map((e, i) => (
+                  <p key={i} className={s.quote}>{QUALITY_FIX[c.id].examplesLabel}: &ldquo;{e}&rdquo;</p>
+                ))
+              )}
             </li>
           );
         })}
       </ul>
+    </section>
+  );
+};
+
+// ── What to change in your resume (Overview) ──
+// Concrete edits, in order: rewrite weak bullets, show skills the post asks for, fix format, state eligibility.
+// Every suggestion is built from the candidate's own lines; [brackets] mark what only they can fill in.
+
+const MAX_REWRITES = 3;
+const MAX_SKILL_CHANGES = 6;
+
+function CopyButton({ text, variant }: { text: string; variant: V6Variant }) {
+  const s = V6_STYLES[variant];
+  const [done, setDone] = React.useState(false);
+  return (
+    <button
+      type="button"
+      className={s.chip}
+      onClick={() => {
+        try {
+          void navigator.clipboard?.writeText(text);
+          setDone(true);
+          setTimeout(() => setDone(false), 1500);
+        } catch {
+          /* clipboard unavailable */
+        }
+      }}
+    >
+      {done ? 'Copied' : 'Copy'}
+    </button>
+  );
+}
+
+export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' | 'audit' | 'learning_path') => void }> = ({
+  report,
+  variant,
+  onShowAll,
+}) => {
+  const s = V6_STYLES[variant];
+  const rewrites = [...(report.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
+  const exampleFor = new Map(report.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
+  const tagRank: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
+  const levelRank: Record<EvidenceLevel, number> = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 };
+  const skillChanges = report.requirements
+    .filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted' || r.advice.length > 0)
+    .sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || levelRank[a.level] - levelRank[b.level]);
+  const formatFixes = report.qualityChecks.filter((c) => c.score < 1).sort((a, b) => a.score - b.score);
+  const toState = report.eligibility.filter((e) => e.status !== 'pass');
+
+  const total = Math.min(rewrites.length, MAX_REWRITES) + skillChanges.length + formatFixes.length + toState.length;
+
+  return (
+    <section className={s.card} data-testid="v6-changes" aria-label="What to change in your resume">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className={s.title}>What to change in your resume</h3>
+        <span className={s.muted} data-testid="v6-changes-count">
+          {rewrites.length} bullet{rewrites.length === 1 ? '' : 's'} to rewrite · {skillChanges.length} skill
+          {skillChanges.length === 1 ? '' : 's'} to show · {formatFixes.length} format fix{formatFixes.length === 1 ? '' : 'es'}
+        </span>
+      </div>
+      {total === 0 && <p className={s.body}>Nothing to change for this post: every item it asks for is shown in a work or project bullet.</p>}
+
+      {rewrites.length > 0 && (
+        <div className="space-y-3" data-testid="v6-changes-rewrites">
+          <div className={s.eyebrow}>1. Rewrite these bullets</div>
+          {rewrites.slice(0, MAX_REWRITES).map((rw, i) => {
+            const after = rw.structuredRewrite || rw.templateRewrite;
+            const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2);
+            return (
+              <div key={i} className={`${s.inset} space-y-2`} data-testid="v6-change-rewrite">
+                <div>
+                  <span className={s.eyebrow}>Now</span>
+                  <p className={s.quote}>&ldquo;{rw.originalBullet}&rdquo;</p>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={s.eyebrow}>Change to</span>
+                    <CopyButton text={after} variant={variant} />
+                  </div>
+                  <p className={s.heading}>{after}</p>
+                </div>
+                {rw.rewriteIfTrue && rw.rewriteIfTrue !== after && (
+                  <p className={s.muted}>Stronger, only if you did this yourself: {rw.rewriteIfTrue}</p>
+                )}
+                {issues.length > 0 && (
+                  <ul className={`${s.muted} list-disc pl-5 space-y-0.5`}>
+                    {issues.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                )}
+                {rw.keywordSwaps && rw.keywordSwaps.length > 0 && (
+                  <p className={s.muted}>
+                    Use the post&apos;s words: {rw.keywordSwaps.map((k) => `${k.from} → ${k.to}`).join(', ')}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+          <p className={s.muted}>
+            [Brackets] mark facts only you know. Fill them in truthfully or delete them; never add a number you did not measure.
+            {rewrites.length > MAX_REWRITES && onShowAll && (
+              <>
+                {' '}
+                <button type="button" className={s.link} onClick={() => onShowAll('learning_path')}>
+                  See all {rewrites.length} rewrites
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+
+      {skillChanges.length > 0 && (
+        <div className="space-y-3" data-testid="v6-changes-skills">
+          <div className={s.eyebrow}>2. Show what the post asks for</div>
+          {skillChanges.slice(0, MAX_SKILL_CHANGES).map((r) => {
+            const example =
+              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ??
+              `[What you built] with ${r.label} [how you used it], [result: e.g. [N] users or [X%] faster, only if measured]`;
+            const needsProof = r.level === 'missing' || r.level === 'contradicted';
+            return (
+              <div key={r.id} className={`${s.inset} space-y-1.5`} data-testid="v6-change-skill">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className={s.heading}>
+                    {r.label} <span className={s.muted}>· {TAG_LABEL[r.tag]}</span>
+                  </span>
+                  <span className={s.level[r.level]}>{LEVEL_LABEL[r.level]}</span>
+                </div>
+                {r.level === 'listed' && r.resumeQuote && (
+                  <p className={s.quote}>Your resume only says: &ldquo;{r.resumeQuote}&rdquo;</p>
+                )}
+                <p className={s.body}>
+                  {r.level === 'listed'
+                    ? `Add one bullet under a job or project where you used ${r.label}: what you built, how, and the result.`
+                    : r.level === 'contradicted'
+                    ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.`
+                    : r.advice[0]
+                    ? r.advice[0].text
+                    : `${r.label} is not on your resume. If you have used it, add a bullet; if not, build proof first.`}
+                </p>
+                {example && !needsProof && (
+                  <div className="flex items-start justify-between gap-2">
+                    <p className={s.muted}>Line to adapt: {example}</p>
+                    <CopyButton text={example} variant={variant} />
+                  </div>
+                )}
+                {needsProof && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    {example && <p className={s.muted}>Resume line once it is true: {example}</p>}
+                    <Link to={briefHref(r.label)} className={s.link}>
+                      Project Brief for {r.label}
+                    </Link>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {skillChanges.length > MAX_SKILL_CHANGES && onShowAll && (
+            <button type="button" className={s.link} onClick={() => onShowAll('skills')}>
+              See all {skillChanges.length} in Skills
+            </button>
+          )}
+        </div>
+      )}
+
+      {formatFixes.length > 0 && (
+        <div className="space-y-2" data-testid="v6-changes-format">
+          <div className={s.eyebrow}>3. Fix the format</div>
+          <ul className="space-y-2">
+            {formatFixes.map((c) => (
+              <li key={c.id} className={s.inset}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className={s.heading}>{c.label}</span>
+                  <span className={s.muted}>{c.detail}</span>
+                </div>
+                <p className={s.body}>{QUALITY_FIX[c.id].action}</p>
+                {c.examples.length > 0 &&
+                  (c.id === 'skills_used' ? (
+                    <p className={s.muted}>
+                      {QUALITY_FIX[c.id].examplesLabel}: {c.examples.join(', ')}
+                    </p>
+                  ) : (
+                    c.examples.map((e) => (
+                      <p key={e} className={s.quote}>
+                        {QUALITY_FIX[c.id].examplesLabel}: &ldquo;{e}&rdquo;
+                      </p>
+                    ))
+                  ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {toState.length > 0 && (
+        <div className="space-y-2" data-testid="v6-changes-eligibility">
+          <div className={s.eyebrow}>4. State these clearly</div>
+          <ul className="space-y-2">
+            {toState.map((e, i) => (
+              <li key={`${e.kind}-${i}`} className={s.inset}>
+                <span className={s.heading}>
+                  {ELIGIBILITY_LABEL[e.kind]}: {ELIGIBILITY_STATUS_LABEL[e.status]}
+                </span>
+                <p className={s.muted}>The post says: &ldquo;{e.jdQuote}&rdquo;</p>
+                {e.note && <p className={s.body}>{e.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 };

@@ -86,3 +86,15 @@ export function fitMethodLines(): string[] {
     'Resume quality score is separate: the average of eight checks on contact details, headings, layout, length and bullets. It never changes the Fit score.',
   ];
 }
+
+/** What to do about a quality check that is not passing, and how to label its example lines. */
+export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action: string; examplesLabel: string }> = {
+  contact: { action: 'Put your email and phone number in the header, as plain text.', examplesLabel: 'Missing' },
+  sections: { action: 'Use standard headings an ATS recognises: Education, Experience, Projects, Skills.', examplesLabel: 'Missing' },
+  extractable: { action: 'Write experience as one bullet per line so it can be read line by line.', examplesLabel: 'Example' },
+  layout: { action: 'Use one column, no tables or text boxes, and export a text-based PDF.', examplesLabel: 'Example' },
+  length: { action: 'Trim or expand to the suggested length; cut lines that do not support this job.', examplesLabel: 'Example' },
+  action_verbs: { action: 'Start each of these with what you did: Built, Designed, Reduced, Led.', examplesLabel: 'Starts weakly' },
+  measured_results: { action: 'Add a number you actually measured: time saved, users, records, % change. Skip it if you did not measure one.', examplesLabel: 'No number yet' },
+  skills_used: { action: 'Move these skills into a work or project bullet that shows where you used them.', examplesLabel: 'Only in your skills list' },
+};
