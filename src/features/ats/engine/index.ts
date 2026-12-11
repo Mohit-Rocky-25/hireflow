@@ -14,7 +14,6 @@ import { evaluateSenioritySignals, normalizeSeniorityLevel } from './senioritySi
 import { analyzeJobDescription } from './jdAnalyzer';
 import { matchRequiredSkills } from './skillMatcher';
 import { computeAtsScore } from './scorer';
-import { computeAtsScore as computeAtsScoreLegacyV4 } from './legacy/scorerV4';
 import { generateLearningPath } from './learningPath';
 import { augmentJdWithAi, mergeAiEvidence, rulesOnlyReport, scoreSoftSkills, type AiEvidenceInput, type EvidencePipelineReport } from './aiEvidenceMerge';
 import { rankFixes } from '../../suite/engine/simulateFix';
@@ -27,8 +26,8 @@ import {
   SkillResult,
   TargetTierId,
   ExperienceLevelId,
+  TalentLensReadiness,
 } from './types';
-import type { CanonicalAnalysis } from '../../../lib/ats/canonicalAnalysis';
 import type { MetricEvidence } from './metricModel';
 import type { SeniorityMatchResult } from './seniorityMatcher';
 import { extractEmployerFromJd } from './companyExtractor';
@@ -93,7 +92,7 @@ export {
 } from './scorer';
 export { generateLearningPath } from './learningPath';
 
-export type AtsScoringEngineMode = 'pillar_v5' | 'legacy_v4';
+export type AtsScoringEngineMode = 'pillar_v5';
 export const DEFAULT_ATS_SCORING_ENGINE: AtsScoringEngineMode = 'pillar_v5';
 
 export interface AtsEngineOptions {
@@ -149,7 +148,7 @@ function buildPresentationProjections(input: {
 }): {
   quickRoast: QuickRoastProjection;
   applicationGuidance: ApplicationGuidance;
-  talentLensReadiness: NonNullable<CanonicalAnalysis['talentLensReadiness']>;
+  talentLensReadiness: TalentLensReadiness;
 } {
   const {
     finalScore,
@@ -369,7 +368,7 @@ function buildPresentationProjections(input: {
   }
 
   // 6. TalentLens Readiness projection
-  let overallStatus: NonNullable<CanonicalAnalysis['talentLensReadiness']>['overallStatus'];
+  let overallStatus: TalentLensReadiness['overallStatus'];
   if (applicationGuidance === 'Insufficient evidence to evaluate') {
     overallStatus = 'Insufficient evidence';
   } else if (finalScore >= 80 && missingMusts.length === 0 && contradictedMusts.length === 0 && isSeniorityEligible) {
@@ -393,7 +392,7 @@ function buildPresentationProjections(input: {
       ? `${weakBulletsCount} bullet point(s) hide your action or show no measured result`
       : `Minor alignment refinements for ${roleTitle}`;
 
-  const talentLensReadiness: NonNullable<CanonicalAnalysis['talentLensReadiness']> = {
+  const talentLensReadiness: TalentLensReadiness = {
     overallStatus,
     bestFitRoles: [
       {
@@ -694,7 +693,7 @@ export function runAtsEngine(
     ? seniorityMatchResult.demonstratedYears
     : seniority.professionalYears;
 
-  // 8. Deterministic Scoring (v5 canonical 5-pillar default, or explicit legacy_v4)
+  // 8. Deterministic Scoring (V5 canonical 5-pillar, the only live authority)
   const engineMode: AtsScoringEngineMode = options?.scoringEngine || DEFAULT_ATS_SCORING_ENGINE;
   const scorerPayload = {
     resumeText,
@@ -713,7 +712,7 @@ export function runAtsEngine(
     roleFamily: options?.roleFamily as any,
   };
   // Soft skills the JD asks for (AI-read): a small capped bonus line on top of the unchanged V5 pillars.
-  const softPoints = ai && engineMode !== 'legacy_v4' ? scoreSoftSkills(evidencePipeline) : 0;
+  const softPoints = ai ? scoreSoftSkills(evidencePipeline) : 0;
   if (softPoints > 0) {
     (scorerPayload as { bonuses?: unknown[] }).bonuses = [
       {
@@ -725,10 +724,7 @@ export function runAtsEngine(
       },
     ];
   }
-  const scoring =
-    engineMode === 'legacy_v4'
-      ? computeAtsScoreLegacyV4(scorerPayload)
-      : computeAtsScore(scorerPayload);
+  const scoring = computeAtsScore(scorerPayload);
 
   const learningPath = generateLearningPath({
     skillResults,

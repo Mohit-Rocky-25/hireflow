@@ -10,6 +10,14 @@ import { buildScoringContext } from '../../src/scoring/core/context';
 import { ResumeScoringInput } from '../../src/scoring/core/calculators';
 import { parseJobDescription } from '../../src/scoring/core/jdParser';
 
+// The old analyzeDeterministic hybrid scorer was retired: these invariants now run on the live V5 engine.
+async function v5(resume: string, jd: string) {
+  const { runAtsEngine } = await import('../../src/features/ats/engine');
+  const res = runAtsEngine(resume, jd);
+  if (!res.success) throw new Error(`V5 could not read the resume: ${res.message}`);
+  return res.result;
+}
+
 describe('Stage 7.3: Metamorphic & Monotonic Invariant Suite', () => {
   const sampleJd = `
     Backend Engineer
@@ -213,8 +221,7 @@ describe('Stage 1 — End-to-End ATS Engine Metamorphic Invariants', () => {
   `;
 
   it('Metamorphic 6: Adding missing required technology monotonically increases or maintains finalScore', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
-    const baseResult = analyzeDeterministic(baseResumeText, jdText);
+    const baseResult = await v5(baseResumeText, jdText);
 
     const enhancedResume = `
     Alex Developer
@@ -238,18 +245,17 @@ describe('Stage 1 — End-to-End ATS Engine Metamorphic Invariants', () => {
     B.Tech in Computer Science, 2022
     `;
 
-    const enhancedResult = analyzeDeterministic(enhancedResume, jdText);
+    const enhancedResult = await v5(enhancedResume, jdText);
 
-    expect(enhancedResult.scoreBreakdown.finalScore).toBeGreaterThanOrEqual(
-      baseResult.scoreBreakdown.finalScore
+    expect(enhancedResult.score).toBeGreaterThanOrEqual(
+      baseResult.score
     );
-    expect(enhancedResult.scoreBreakdown.mustHaveCoverageScore).toBeGreaterThanOrEqual(
-      baseResult.scoreBreakdown.mustHaveCoverageScore
+    expect(enhancedResult.subscores.requirement_coverage!).toBeGreaterThanOrEqual(
+      baseResult.subscores.requirement_coverage!
     );
   });
 
   it('Metamorphic 7: Eliminating unevidenced skills clears keyword-stuffing penalty and increases score', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
     // Stuffed resume: lists 25 skills, only 2 evidenced
     const stuffedResume = `
     Alex Developer
@@ -268,32 +274,30 @@ describe('Stage 1 — End-to-End ATS Engine Metamorphic Invariants', () => {
     B.Tech in Computer Science, 2022
     `;
 
-    const stuffedResult = analyzeDeterministic(stuffedResume, jdText);
-    const cleanedResult = analyzeDeterministic(baseResumeText, jdText);
+    const stuffedResult = await v5(stuffedResume, jdText);
+    const cleanedResult = await v5(baseResumeText, jdText);
 
-    expect(cleanedResult.scoreBreakdown.finalScore).toBeGreaterThanOrEqual(
-      stuffedResult.scoreBreakdown.finalScore
+    expect(cleanedResult.score).toBeGreaterThanOrEqual(
+      stuffedResult.score
     );
-    expect(cleanedResult.scoreBreakdown.isStuffingFlagged).toBe(false);
+    expect(cleanedResult.penalties.some((p) => p.id === 'keyword_stuffing')).toBe(false);
   });
 
   it('Metamorphic 8: Strengthening weak verbs monotonically increases evidenceQualityScore', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
     const weakResume = baseResumeText;
     const strongResume = baseResumeText
       .replace('Assisted with backend service maintenance in Java.', 'Architected scalable backend services in Java.')
       .replace('Worked on database queries using SQL.', 'Engineered optimized database queries using SQL.');
 
-    const weakResult = analyzeDeterministic(weakResume, jdText);
-    const strongResult = analyzeDeterministic(strongResume, jdText);
+    const weakResult = await v5(weakResume, jdText);
+    const strongResult = await v5(strongResume, jdText);
 
-    expect(strongResult.scoreBreakdown.evidenceQualityScore).toBeGreaterThanOrEqual(
-      weakResult.scoreBreakdown.evidenceQualityScore
+    expect(strongResult.subscores.evidence_quality!).toBeGreaterThanOrEqual(
+      weakResult.subscores.evidence_quality!
     );
   });
 
   it('Metamorphic 9: Adding quantifiable metrics monotonically increases evidenceQualityScore', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
     const withoutMetrics = baseResumeText;
     const withMetrics = baseResumeText
       .replace(
@@ -305,16 +309,15 @@ describe('Stage 1 — End-to-End ATS Engine Metamorphic Invariants', () => {
         'Optimized SQL queries, decreasing p95 latency by 35ms across 10M records.'
       );
 
-    const resultWithout = analyzeDeterministic(withoutMetrics, jdText);
-    const resultWith = analyzeDeterministic(withMetrics, jdText);
+    const resultWithout = await v5(withoutMetrics, jdText);
+    const resultWith = await v5(withMetrics, jdText);
 
-    expect(resultWith.scoreBreakdown.evidenceQualityScore).toBeGreaterThanOrEqual(
-      resultWithout.scoreBreakdown.evidenceQualityScore
+    expect(resultWith.subscores.evidence_quality!).toBeGreaterThanOrEqual(
+      resultWithout.subscores.evidence_quality!
     );
   });
 
   it('Metamorphic 10: Zero mandatory skills match strictly caps final score at 35', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
     // Resume with zero of Java, Python, SQL, Docker, Kubernetes
     const zeroMandatoryResume = `
     Candidate
@@ -332,22 +335,21 @@ describe('Stage 1 — End-to-End ATS Engine Metamorphic Invariants', () => {
     B.A. in Graphic Design, 2022
     `;
 
-    const result = analyzeDeterministic(zeroMandatoryResume, jdText);
-    expect(result.scoreBreakdown.mustHaveCoverageScore).toBe(0);
-    expect(result.scoreBreakdown.finalScore).toBeLessThanOrEqual(35);
+    const result = await v5(zeroMandatoryResume, jdText);
+    expect(result.subscores.requirement_coverage!).toBe(0);
+    expect(result.score).toBeLessThanOrEqual(35);
   });
 
   it('Metamorphic 11: All pillar subscores and finalScore strictly bounded in [0, 100]', async () => {
-    const { analyzeDeterministic } = await import('../../src/lib/ats/index');
-    const result = analyzeDeterministic(baseResumeText, jdText);
+    const result = await v5(baseResumeText, jdText);
 
-    expect(result.scoreBreakdown.finalScore).toBeGreaterThanOrEqual(0);
-    expect(result.scoreBreakdown.finalScore).toBeLessThanOrEqual(100);
-    expect(result.scoreBreakdown.mustHaveCoverageScore).toBeGreaterThanOrEqual(0);
-    expect(result.scoreBreakdown.mustHaveCoverageScore).toBeLessThanOrEqual(100);
-    expect(result.scoreBreakdown.evidenceQualityScore).toBeGreaterThanOrEqual(0);
-    expect(result.scoreBreakdown.evidenceQualityScore).toBeLessThanOrEqual(100);
-    expect(result.scoreBreakdown.formatSafetyScore).toBeGreaterThanOrEqual(0);
-    expect(result.scoreBreakdown.formatSafetyScore).toBeLessThanOrEqual(100);
+    expect(result.score).toBeGreaterThanOrEqual(0);
+    expect(result.score).toBeLessThanOrEqual(100);
+    expect(result.subscores.requirement_coverage!).toBeGreaterThanOrEqual(0);
+    expect(result.subscores.requirement_coverage!).toBeLessThanOrEqual(100);
+    expect(result.subscores.evidence_quality!).toBeGreaterThanOrEqual(0);
+    expect(result.subscores.evidence_quality!).toBeLessThanOrEqual(100);
+    expect(result.subscores.parser_friendliness!).toBeGreaterThanOrEqual(0);
+    expect(result.subscores.parser_friendliness!).toBeLessThanOrEqual(100);
   });
 });

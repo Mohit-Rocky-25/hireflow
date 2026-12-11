@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { buildReportState, assertReportConsistency, getVerdictBand } from '@/features/ats/engine/reportState';
 import {
   createAuthoritativeReportSnapshot,

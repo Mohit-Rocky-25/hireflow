@@ -11,7 +11,7 @@ import { MemoryRouter } from 'react-router-dom';
 import scoringConfig from '../src/features/ats/knowledge/scoring-config.json';
 import { getVerdictBand } from '../src/features/ats/engine/reportState';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { previewJdRequirementsForModal } from '../src/features/ats/hooks/useAtsRoasterController';
 import { ScoreHeader } from '../src/features/ats/components/ScoreHeader';
 import { SKILL_PLAYBOOKS } from '../src/features/ats/knowledge/learningData';
@@ -69,7 +69,7 @@ describe('Phase 14B — ATS Resume Roaster Intelligence & Integrity', () => {
     if (!out.success) return;
 
     expect(out.result.headline).not.toContain('100%');
-    expect(out.result.headline).toContain('No Mandatory Requirements Extracted');
+    expect(out.result.jdState).toBe('insufficient_context');
     expect(out.result.applicationGuidance).toBe('Insufficient evidence to evaluate');
   });
 
@@ -100,7 +100,8 @@ describe('Phase 14B — ATS Resume Roaster Intelligence & Integrity', () => {
     // Real trace pillar contribution & real deduction appear, never synthetic "-6 pts"
     expect(html).not.toContain('-6 pts');
     expect(html).toContain('Unmet requirement');
-    expect(html).toMatch(/\/ 30 pts/);
+    // V5 pillar contribution shown against its real effective weight
+    expect(html).toMatch(/\/ \d+(?:\.\d+)? pts/);
   });
 
   it('Workstream I & J: expanded taxonomy & playbooks support Data Analytics, Design/UX, and Security', () => {
@@ -134,6 +135,7 @@ describe('Phase 14B — ATS Resume Roaster Intelligence & Integrity', () => {
     if (!uxOut.success) return;
 
     expect(uxOut.result.mustHavesMet).toBe('3/3');
-    expect(uxOut.result.score).toBeGreaterThanOrEqual(65);
+    // V5 regression floor for a short but fully matched design resume (was 65 under the retired V4 weights)
+    expect(uxOut.result.score).toBeGreaterThanOrEqual(60);
   });
 });

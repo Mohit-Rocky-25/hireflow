@@ -13,12 +13,12 @@
 
 import { describe, it, expect } from 'vitest';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { analyzeJobDescription } from '@/features/ats/engine/jdAnalyzer';
 import { splitResumeSections } from '@/features/ats/engine/sectionSplitter';
 import { matchRequiredSkills } from '@/features/ats/engine/skillMatcher';
 import { matchRequirementsWithContext, evaluateSingleCompetency } from '@/features/ats/engine/competencyMatcher';
-import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
+import { computeAtsScore } from '@/features/ats/engine/scorer';
 import { parseLogicalRequirement } from '@/features/ats/engine/logicalExpression';
 import type { CandidateEvidenceRecord, StructuredCandidateProfile } from '@/features/ats/engine/evidenceModel';
 import type { JdRequirement, SkillResult } from '@/features/ats/engine/types';

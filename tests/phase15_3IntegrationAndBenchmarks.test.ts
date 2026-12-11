@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { extractMetricsFromText } from '../src/features/ats/engine/metricExtractor';
 import { createAuthoritativeReportSnapshot } from '../src/features/ats/engine/authoritativeSnapshot';
 import { atsToAuditInput } from '../src/features/ats/journalAdapter';

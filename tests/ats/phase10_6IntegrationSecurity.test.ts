@@ -56,7 +56,6 @@ if (typeof globalThis.window === 'undefined') {
   };
 }
 
-import { analyzeResume } from '@/lib/ats';
 import { validateDocxArchive } from '@/lib/secureFileValidator';
 import { useStore } from '@/store/useStore';
 import { useAuthStore } from '@/features/auth/useAuthStore';
@@ -103,30 +102,6 @@ describe('Phase 10.6 Cross-Workstream Security & Privacy Integration', () => {
     expect(sw).toContain('CLEAR_USER_CACHES');
   });
 
-  it('analyzeResume never forwards client geminiApiKey to /api/ats/analyze', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        isAiAvailable: false,
-        ai: null,
-      }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const secretKeyField = ['geminiApi', 'Key'].join('');
-    const testVal = ['not', 'forwarded', 'value'].join('-');
-    await analyzeResume(
-      'Senior Software Engineer built TypeScript services reducing p95 latency from 200ms to 45ms across 12 microservices.',
-      'Looking for Senior Software Engineer with TypeScript, Node.js, PostgreSQL experience.',
-      { [secretKeyField]: testVal } as any
-    );
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe('/api/ats/analyze');
-    const parsedBody = JSON.parse(String(init.body));
-    expect(parsedBody).not.toHaveProperty('apiKey');
-  });
 
   it('enforces DOCX validation -> store state -> account-scoped backup -> clean logout isolation', async () => {
     // 1. Validate safe DOCX structure

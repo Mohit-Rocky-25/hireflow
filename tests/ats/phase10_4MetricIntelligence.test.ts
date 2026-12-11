@@ -11,7 +11,7 @@ import {
   analyzeBullet,
    runAtsEngine as _runAtsEngineBase,
  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import {
   BENCHMARK_A_V2_PAYTECH_RESUME,
   BENCHMARK_A_JD,
@@ -395,7 +395,11 @@ describe('Phase 10.4 — Workstream B: Metric Polarity, Locale, Exclusions & Bul
       expect(res.success).toBe(true);
       if (!res.success) return;
 
-      expect(res.result.subscores.impactMetrics).toBe(0);
+      // V5: no quantified bullet is credited and neither measured-results nor outcome-impact earns credit
+      expect(res.result.audit.metricsRatio).toBe(0);
+      const subs = res.result.trace?.pillars.flatMap((p) => p.subScores) ?? [];
+      expect(subs.find((x) => x.id === 'sub_measured_results')?.score ?? 0).toBe(0);
+      expect(subs.find((x) => x.id === 'sub_outcome_impact')?.score ?? 0).toBe(0);
     });
 
     it('preserves Benchmark A plural cost nouns ("cutting query response times by 68%") and score=90 / impactMetrics=15', () => {

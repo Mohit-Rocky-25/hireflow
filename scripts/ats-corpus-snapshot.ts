@@ -2,20 +2,20 @@ import fs from 'fs';
 import path from 'path';
 import { createServer } from 'vite';
 
-type EngineChoice = 'legacy_v4' | 'pillar_v5';
+type EngineChoice = 'pillar_v5';
 
 function parseArgs(): { engine: EngineChoice; out: string } {
   const args = process.argv.slice(2);
-  let engine: EngineChoice = 'legacy_v4';
+  let engine: EngineChoice = 'pillar_v5';
   let out = '';
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--engine' && args[i + 1]) {
       const val = args[i + 1];
-      if (val === 'legacy_v4' || val === 'pillar_v5') {
+      if (val === 'pillar_v5') {
         engine = val;
       } else {
-        throw new Error(`Invalid --engine value: ${val}. Expected legacy_v4 | pillar_v5`);
+        throw new Error(`Invalid --engine value: ${val}. Expected pillar_v5 (the retired legacy_v4 scorer was removed)`);
       }
       i++;
     } else if (args[i] === '--out' && args[i + 1]) {
@@ -25,10 +25,7 @@ function parseArgs(): { engine: EngineChoice; out: string } {
   }
 
   if (!out) {
-    out =
-      engine === 'legacy_v4'
-        ? 'tests/ats/baselines/legacy-v4.json'
-        : 'tests/ats/baselines/post-v5.json';
+    out = 'tests/ats/baselines/post-v5.json';
   }
 
   return { engine, out };

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import fixtures from './fixtures/phase16_1/benchmarkFixtures.json';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { extractMetricsFromText, evaluateResumeImpact } from '../src/features/ats/engine/metricExtractor';
 import { analyzeStatement } from '../src/features/ats/engine/statementExtractor';
 import { createAuthoritativeReportSnapshot } from '../src/features/ats/engine/authoritativeSnapshot';
@@ -355,7 +355,7 @@ Docker, PostgreSQL, Redis`;
   });
 
   it('I & J: verifies JUnit (25 & 12 tests), Git provenance, contact penalty policy, and Markdown name stripping', () => {
-    // Contact policy: email+phone => 0 contact penalty; email-only / phone-only / neither => -5 contact penalty
+    // V5 contact policy: any one of email, phone or LinkedIn is enough; only a resume with none is penalised
     const makeContactResume = (contactLine: string) => `# RIYA SHARMA
 ${contactLine}
 Experience
@@ -381,8 +381,8 @@ Java, Spring Boot, PostgreSQL, Docker, JUnit, Git`;
       r.penalties.some((p) => /contact|phone|email/i.test(p.reason));
 
     expect(hasContactPenalty(both.result)).toBe(false);
-    expect(hasContactPenalty(emailOnly.result)).toBe(true);
-    expect(hasContactPenalty(phoneOnly.result)).toBe(true);
+    expect(hasContactPenalty(emailOnly.result)).toBe(false);
+    expect(hasContactPenalty(phoneOnly.result)).toBe(false);
     expect(hasContactPenalty(neither.result)).toBe(true);
 
     // Git & JUnit in ServiceA

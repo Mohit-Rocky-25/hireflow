@@ -6,8 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { runAtsEngine as _runAtsEngineBase } from '../src/features/ats/engine';
-import { computeAtsScore } from '../src/features/ats/engine/legacy/scorerV4';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+import { computeAtsScore } from '../src/features/ats/engine/scorer';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { analyzeJobDescription } from '../src/features/ats/engine/jdAnalyzer';
 import { parseLogicalRequirement } from '../src/features/ats/engine/logicalExpression';
 import { extractFromFile, extractTextFromFile } from '../src/lib/ats/fileExtractor';

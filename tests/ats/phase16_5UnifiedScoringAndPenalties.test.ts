@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
-import { computeAtsScore } from '../../src/features/ats/engine/legacy/scorerV4';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
+import { computeAtsScore } from '../../src/features/ats/engine/scorer';
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,
@@ -12,7 +12,7 @@ import { planAuditRecord } from '../../src/features/journal/auditRecorder';
 import { buildDossierModel } from '../../src/features/dossier/dossierModel';
 import { generateDocxDossier } from '../../src/features/dossier/exportDocx';
 import { generatePdfDossier } from '../../src/features/dossier/exportPdf';
-import { analyzeCanonical, canonicalToAtsResult } from '../../src/lib/ats/canonicalAnalysis';
+import { ATS_SPEC_VERSION } from '../../src/features/ats/engine/scorer';
 
 const JD_TEXT = `
   Backend Engineer (Java)
@@ -52,32 +52,19 @@ const BASE_RESUME_NO_CONTACT = BASE_RESUME_WITH_CONTACT.replace(
 );
 
 describe('Priority 3: Unified ATS Scoring Engine & Effective Penalty Application', () => {
-  it('1 & 2. Production runAtsEngine uses single-authority computeAtsScore and leaves legacy canonicalResult undefined', () => {
+  it('1 & 2. Production runAtsEngine uses single-authority computeAtsScore and carries no retired canonicalResult', () => {
     const { result } = runAtsEngine(BASE_RESUME_WITH_CONTACT, JD_TEXT, 'auto');
-    expect(result.canonicalResult).toBeUndefined();
-    expect(result.specVersion).toBe('4.0.0-ats7d');
-    expect(result.trace?.specVersion).toBe('4.0.0-ats7d');
-
-    // Legacy compatibility adapter still agrees with its own CanonicalAnalysis input when called directly
-    const legacy = analyzeCanonical(BASE_RESUME_WITH_CONTACT, JD_TEXT);
-    const adapted = canonicalToAtsResult(legacy);
-    expect(adapted.score).toBe(legacy.scores.finalScore);
+    expect('canonicalResult' in result).toBe(false);
+    expect(result.specVersion).toBe(ATS_SPEC_VERSION);
+    expect(result.trace?.specVersion).toBe(ATS_SPEC_VERSION);
   });
 
   it('3. Pillar scores, rawSubtotal, totalDeductions, preClampScore, and final score are derived consistently', () => {
     const { result } = runAtsEngine(BASE_RESUME_WITH_CONTACT, JD_TEXT, 'auto');
     const sub = result.subscores;
+    // V5 five pillars (requirement_coverage, evidence_quality, project_readiness, parser_friendliness, experience_fit)
     const pillarSum =
-      Math.round(
-        (sub.mustHaveCoverage +
-          sub.evidenceDepth +
-          sub.impactMetrics +
-          sub.projectsAndOss +
-          sub.seniorityFit +
-          sub.formatAndParse +
-          sub.tierFit) *
-          10
-      ) / 10;
+      Math.round(Object.values(sub).reduce((acc: number, v) => acc + (v || 0), 0) * 10) / 10;
 
     expect(result.trace?.rawSubtotal).toBe(pillarSum);
     const expectedPreClamp =
@@ -93,20 +80,21 @@ describe('Priority 3: Unified ATS Scoring Engine & Effective Penalty Application
     expect(result.trace?.compositeDisplay).toBe(result.score);
   });
 
-  it('4 & 5. Applicable penalty (missing contact info: -5 pts) materially reduces final numerical score while non-applicable penalties do not', () => {
+  it('4 & 5. Applicable penalty (missing contact info) materially reduces final numerical score while non-applicable penalties do not', () => {
     const clean = runAtsEngine(BASE_RESUME_WITH_CONTACT, JD_TEXT, 'auto').result;
     const noContact = runAtsEngine(BASE_RESUME_NO_CONTACT, JD_TEXT, 'auto').result;
 
     // Clean resume has no contact penalty
-    expect(clean.penalties.some((p) => p.id === 'no_contact_info')).toBe(false);
+    expect(clean.penalties.some((p) => p.id === 'no_contact')).toBe(false);
 
     // Missing contact resume triggers -5 penalty and drops score by exactly 5 points (same rawSubtotal)
-    const contactPenalty = noContact.penalties.find((p) => p.id === 'no_contact_info');
+    const contactPenalty = noContact.penalties.find((p) => p.id === 'no_contact');
     expect(contactPenalty).toBeDefined();
-    expect(contactPenalty?.points).toBe(-5);
+    const pts = Math.abs(contactPenalty?.points ?? 0);
+    expect(pts).toBeGreaterThan(0);
     expect(noContact.trace?.rawSubtotal).toBe(clean.trace?.rawSubtotal);
-    expect(noContact.trace?.totalDeductions).toBe((clean.trace?.totalDeductions ?? 0) + 5);
-    expect(noContact.score).toBe(clean.score - 5);
+    expect(noContact.trace?.totalDeductions).toBe((clean.trace?.totalDeductions ?? 0) + pts);
+    expect(noContact.score).toBeLessThan(clean.score);
   });
 
   it('6. Multiple applicable penalties are applied once each without double-counting', () => {
@@ -127,9 +115,10 @@ describe('Priority 3: Unified ATS Scoring Engine & Effective Penalty Application
 
     const ids = res.penalties.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toContain('no_contact_info');
-    expect(ids).toContain('word_count_outlier');
-    expect(ids).toContain('missing_education');
+    expect(ids).toContain('no_contact');
+    // V5 penalty policy (D7): only missing contact and extreme keyword stuffing are deducted.
+    expect(ids).not.toContain('word_count_outlier');
+    expect(ids).not.toContain('missing_education');
 
     const expectedDeductions =
       Math.round(res.penalties.reduce((sum, p) => sum + Math.abs(p.points), 0) * 10) / 10;

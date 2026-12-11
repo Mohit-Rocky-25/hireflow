@@ -14,8 +14,8 @@ import {
   evaluateSeniorityFit,
   analyzeBullet,
  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
-import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
+import { computeAtsScore } from '@/features/ats/engine/scorer';
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,

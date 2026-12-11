@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { analyzeJobDescription } from '../src/features/ats/engine/jdAnalyzer';
 import { parseWrittenCardinal, parseNumericExpression } from '../src/features/ats/engine/numberParser';
 import { extractMetricsFromText } from '../src/features/ats/engine/metricExtractor';

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
 import { ingestRawText } from '../../src/engine/ingestion/index';
-import { analyzeDeterministic } from '../../src/lib/ats/analyzeDeterministic';
+import { runAtsEngine } from '../../src/features/ats/engine';
 import { bundleBriefsForGaps } from '../../src/features/suite/briefs/bundleBriefs';
 
 describe('HireFlow v4: End-to-End Synthetic Pipeline & Candidate Flow', () => {
@@ -34,26 +34,29 @@ describe('HireFlow v4: End-to-End Synthetic Pipeline & Candidate Flow', () => {
     expect(ingest.sections.length).toBeGreaterThan(0);
     expect(ingest.entities.degrees.length).toBeGreaterThan(0);
 
-    // 2. ATS Deterministic Analysis
-    const result1 = analyzeDeterministic(resume1, jd1);
-    expect(result1.scoreBreakdown.finalScore).toBeGreaterThanOrEqual(0);
-    expect(result1.scoreBreakdown.finalScore).toBeLessThanOrEqual(100);
-    expect(result1.scoreBreakdown.scoreBand).toBeDefined();
-    expect(result1.scoreBreakdown.uncertaintyInterval).toHaveLength(2);
-    expect(result1.scoreBreakdown.uncertaintyInterval[0]).toBeLessThanOrEqual(result1.scoreBreakdown.finalScore);
-    expect(result1.scoreBreakdown.uncertaintyInterval[1]).toBeGreaterThanOrEqual(result1.scoreBreakdown.finalScore);
+    // 2. ATS analysis (live V5 engine)
+    const res1 = runAtsEngine(resume1, jd1);
+    expect(res1.success).toBe(true);
+    if (!res1.success) return;
+    const result1 = res1.result;
+    expect(result1.score).toBeGreaterThanOrEqual(0);
+    expect(result1.score).toBeLessThanOrEqual(100);
+    expect(result1.band).toBeDefined();
 
-    // 3. Repeat to verify strict mathematical determinism
-    const result2 = analyzeDeterministic(resume1, jd1);
-    expect(result2.scoreBreakdown.finalScore).toBe(result1.scoreBreakdown.finalScore);
-    expect(result2.scoreBreakdown.scoreBand).toBe(result1.scoreBreakdown.scoreBand);
-    expect(result2.scoreBreakdown.uncertaintyInterval).toEqual(result1.scoreBreakdown.uncertaintyInterval);
-    expect(result2.skillMatches).toEqual(result1.skillMatches);
+    // 3. Repeat to verify strict determinism
+    const res2 = runAtsEngine(resume1, jd1);
+    expect(res2.success).toBe(true);
+    if (!res2.success) return;
+    expect(res2.result.score).toBe(result1.score);
+    expect(res2.result.band).toBe(result1.band);
+    expect(res2.result.skillResults.map((s) => [s.skillId, s.status])).toEqual(
+      result1.skillResults.map((s) => [s.skillId, s.status])
+    );
 
     // 4. Gaps & Briefs Bundler
-    const missingSkills = result1.skillMatches
+    const missingSkills = result1.skillResults
       .filter((m) => m.status === 'missing')
-      .map((m) => m.skill);
+      .map((m) => m.canonical);
     const bundle = bundleBriefsForGaps(missingSkills.length > 0 ? missingSkills : ['react', 'docker']);
     expect(bundle.totalEstimatedHours).toBeGreaterThanOrEqual(0);
 

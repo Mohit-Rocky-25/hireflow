@@ -14,9 +14,9 @@ import crypto from 'crypto';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { evaluateSeniorityFit } from '@/features/ats/engine/seniorityMatcher';
-import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
+import { computeAtsScore } from '@/features/ats/engine/scorer';
 import {
   createAuthoritativeReportSnapshot,
   serializeSnapshot,

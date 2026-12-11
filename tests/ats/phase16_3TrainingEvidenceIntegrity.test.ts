@@ -1,11 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { detectEmploymentType } from '../../src/features/ats/engine/experienceParser';
 import { analyzeStatement } from '../../src/features/ats/engine/statementExtractor';
-import { computeAtsScore } from '../../src/features/ats/engine/legacy/scorerV4';
 import { calculateTenure } from '../../src/features/ats/engine/tenureCalculator';
 import { estimateCandidateExperience } from '../../src/features/ats/engine/experienceEstimator';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import type { CandidateEvidenceRecord } from '../../src/features/ats/engine/evidenceModel';
 import type { ExperienceEntry } from '../../src/features/ats/engine/types';
 
@@ -113,21 +112,7 @@ describe('Phase 16.3: Trainee & Apprenticeship Evidence Integrity', () => {
         expect(rec.environmentMaturity).toBe('UNKNOWN');
       }
 
-      const expMetrics = (result.metricEvidences || []).filter((m) => m.entryId === role.id);
-      expect(expMetrics.length).toBeGreaterThanOrEqual(1);
-      for (const m of expMetrics) {
-        expect(m.sourceType).toBe('UNKNOWN');
-        expect(m.environmentMaturity).toBe('UNKNOWN');
-      }
-
-      const expTraces = (result.impactTrace || []).filter((t) =>
-        expMetrics.some((m) => m.id === t.metricId)
-      );
-      expect(expTraces.length).toBeGreaterThanOrEqual(1);
-      for (const t of expTraces) {
-        expect(t.sourceType).toBe('UNKNOWN');
-        expect(t.environmentMaturity).toBe('UNKNOWN');
-      }
+      // (Per-metric impactTrace checks covered the retired V4 scorer's fallback path; V5 scores impact in pillarAdapter.)
     });
 
     it('classifies Apprenticeship as APPRENTICESHIP while keeping evidence sourceType UNKNOWN and preserving explicit production', () => {
@@ -160,150 +145,6 @@ describe('Phase 16.3: Trainee & Apprenticeship Evidence Integrity', () => {
       expect(prodRec?.sourceType).toBe('UNKNOWN');
       expect(prodRec?.environmentMaturity).toBe('PRODUCTION');
 
-      const nonProdTrace = (result.impactTrace || []).find((t) =>
-        t.sourceQuote.includes('20%')
-      );
-      const prodTrace = (result.impactTrace || []).find((t) =>
-        t.sourceQuote.includes('35%')
-      );
-      expect(nonProdTrace?.sourceType).toBe('UNKNOWN');
-      expect(nonProdTrace?.environmentMaturity).toBe('UNKNOWN');
-      expect(prodTrace?.sourceType).toBe('UNKNOWN');
-      expect(prodTrace?.environmentMaturity).toBe('PRODUCTION');
-    });
-  });
-
-  describe('D. Impact-scoring fallback', () => {
-    it('retains UNKNOWN sourceType and UNKNOWN environmentMaturity from matching evidence when metricEvidences is empty', () => {
-      const bulletText = 'Built Java REST APIs reducing latency by 30%';
-      const evidenceRecord: CandidateEvidenceRecord = {
-        id: 'ev_1',
-        originalText: bulletText,
-        sourceSection: 'experience',
-        sourceType: 'UNKNOWN',
-        sectionId: 'experience',
-        entryId: 'exp_1',
-        statementId: 'stmt_1',
-        competencyIds: ['java'],
-        matchedTerminology: ['Java'],
-        candidateContribution: 'DIRECT_IMPLEMENTATION',
-        environmentMaturity: 'UNKNOWN',
-        verificationStatus: 'RESUME_SUPPORTED',
-        negationSentiment: 'POSITIVE_USAGE',
-        isNegated: false,
-        competencySentiments: {},
-        metricsReferences: ['30%'],
-        metricEvidences: [],
-        hasMetric: true,
-        evidenceStrength: 'strong',
-        extractionConfidence: 0.95,
-      };
-
-      const experienceEntry: ExperienceEntry = {
-        id: 'exp_1',
-        company: 'CloudMock',
-        title: 'Graduate Engineer Trainee',
-        dateRangeStr: 'Jan 2024 - Dec 2024',
-        isCurrent: false,
-        employmentType: 'UNKNOWN',
-        bullets: [
-          {
-            rawText: bulletText,
-            wordCount: 8,
-            hasStrongVerb: true,
-            hasWeakPhrase: false,
-            hasMetric: true,
-            hasTechMention: true,
-            score: 85,
-            issues: [],
-            metricEvidences: [], // Force fallback extraction in computeAtsScore
-          },
-        ],
-        charStart: 0,
-        charEnd: 100,
-        evidenceRecords: [evidenceRecord],
-      };
-
-      const scored = computeAtsScore({
-        wordCount: 250,
-        skillResults: [],
-        experience: [experienceEntry],
-        projects: [],
-        contactInfo: { name: 'Test', email: 'test@example.com' },
-        sections: [{ type: 'experience', title: 'EXPERIENCE', content: bulletText, charStart: 0, charEnd: 100 }],
-        candidateYears: 0,
-        targetTier: 'standard_product',
-      });
-
-      expect(scored.impactTrace.length).toBeGreaterThanOrEqual(1);
-      expect(scored.impactTrace[0].sourceType).toBe('UNKNOWN');
-      expect(scored.impactTrace[0].environmentMaturity).toBe('UNKNOWN');
-    });
-
-    it('preserves explicit PRODUCTION maturity when structured evidence confirms production deployment for a trainee', () => {
-      const bulletText = 'Deployed Java payment service to production reducing failures by 40%';
-      const evidenceRecord: CandidateEvidenceRecord = {
-        id: 'ev_2',
-        originalText: bulletText,
-        sourceSection: 'experience',
-        sourceType: 'UNKNOWN',
-        sectionId: 'experience',
-        entryId: 'exp_2',
-        statementId: 'stmt_2',
-        competencyIds: ['java'],
-        matchedTerminology: ['Java'],
-        candidateContribution: 'DIRECT_IMPLEMENTATION',
-        environmentMaturity: 'PRODUCTION',
-        verificationStatus: 'SOURCE_VALIDATED',
-        negationSentiment: 'POSITIVE_USAGE',
-        isNegated: false,
-        competencySentiments: {},
-        metricsReferences: ['40%'],
-        metricEvidences: [],
-        hasMetric: true,
-        evidenceStrength: 'strong',
-        extractionConfidence: 0.95,
-      };
-
-      const experienceEntry: ExperienceEntry = {
-        id: 'exp_2',
-        company: 'CloudMock',
-        title: 'Graduate Engineer Trainee',
-        dateRangeStr: 'Jan 2024 - Dec 2024',
-        isCurrent: false,
-        employmentType: 'UNKNOWN',
-        bullets: [
-          {
-            rawText: bulletText,
-            wordCount: 10,
-            hasStrongVerb: true,
-            hasWeakPhrase: false,
-            hasMetric: true,
-            hasTechMention: true,
-            score: 90,
-            issues: [],
-            metricEvidences: [],
-          },
-        ],
-        charStart: 0,
-        charEnd: 100,
-        evidenceRecords: [evidenceRecord],
-      };
-
-      const scored = computeAtsScore({
-        wordCount: 250,
-        skillResults: [],
-        experience: [experienceEntry],
-        projects: [],
-        contactInfo: { name: 'Test', email: 'test@example.com' },
-        sections: [{ type: 'experience', title: 'EXPERIENCE', content: bulletText, charStart: 0, charEnd: 100 }],
-        candidateYears: 0,
-        targetTier: 'standard_product',
-      });
-
-      expect(scored.impactTrace.length).toBeGreaterThanOrEqual(1);
-      expect(scored.impactTrace[0].sourceType).toBe('UNKNOWN');
-      expect(scored.impactTrace[0].environmentMaturity).toBe('PRODUCTION');
     });
   });
 
