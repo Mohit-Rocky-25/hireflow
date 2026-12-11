@@ -28,7 +28,7 @@ import {
 
 const SKILLS_LEARNING_ONLY_REGEX =
   // A learning statement, not a skill name: "Machine Learning" / "Deep Learning" must never match.
-  /^\s*(?:i\s+am\s+|i'm\s+)?(?:currently\s+|now\s+|presently\s+)?(?:learning|studying)\s+(?!\s*,)|\b(?:currently|now|presently)\s+(?:learning|studying)\b|\b(?:planning|looking)\s+to\s+learn\b|\bbeginner\s+in\b/i;
+  /^\s*(?:i\s+am\s+|i'm\s+)?(?:currently\s+|now\s+|presently\s+)?(?:learning|studying)\s+(?!\s*,)|\b(?:currently|now|presently)\s+(?:learning|studying)\b|\b(?:planning|looking|seeking|hoping|wanting|want)\s+to\s+learn\b|\bbeginner\s+in\b/i;
 import { resolveCompetency, ONTOLOGY_BY_ID } from '../knowledge/ontology';
 import { SKILL_BY_ID, IMPLIES_MAP } from '../knowledge/taxonomy';
 import { isTrainingRole } from './trainingRoleUtils';

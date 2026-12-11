@@ -398,6 +398,23 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
   const creditedProjQuotes = projectImpactEval.impactTrace
     .filter((t) => t.credited && t.sourceQuote)
     .map((t) => t.sourceQuote.toLowerCase());
+  // Metrics the extractor read and refused (negated, learning, planned, regressive) must not
+  // count as business impact through the keyword fallback either.
+  const refusedQuotes = [...experienceImpactEval.impactTrace, ...projectImpactEval.impactTrace]
+    .filter((t) => !t.credited && t.sourceQuote)
+    .map((t) => t.sourceQuote.toLowerCase());
+
+  const isNotRealImpact = (raw: string, lower: string): boolean => {
+    const polarity = detectStatementPolarity(raw);
+    if (
+      polarity.isNegated ||
+      polarity.negationSentiment === 'LEARNING' ||
+      polarity.negationSentiment === 'ASPIRATIONAL'
+    ) {
+      return true;
+    }
+    return refusedQuotes.some((q) => lower.includes(q));
+  };
 
   const buildResolvedBullet = (
     b: (typeof allBullets)[number],
@@ -415,7 +432,7 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
       creditedMetricType: isCredited ? 'outcome' : 'none',
       provenance,
       hasTechInContext: hasSkillInBullet && !b.hasWeakPhrase,
-      hasBusinessImpact: isCredited || BUSINESS_IMPACT_REGEX.test(b.rawText),
+      hasBusinessImpact: isCredited || (BUSINESS_IMPACT_REGEX.test(b.rawText) && !isNotRealImpact(b.rawText, lower)),
     };
   };
 

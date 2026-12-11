@@ -58,7 +58,7 @@ function escapeRegex(str: string): string {
 }
 
 import { scanSkillMentions } from './jdSpecification';
-import { isNegatedUsageText } from './statementExtractor';
+import { isNegatedUsageText, analyzeStatement } from './statementExtractor';
 import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 
 function buildAliasRegex(alias: string): RegExp {
@@ -1230,9 +1230,17 @@ export function matchRequiredSkills(
         result.claimSupport = 'CONTRADICTED';
         result.validatedCitations = [];
       } else if (match.status === 'NOT_DEMONSTRATED') {
+        // A quote that only says the candidate is learning, plans to learn, or has not used the
+        // skill is not evidence of it, whichever matcher produced the quote.
+        const quotesAreNotUsage =
+          result.evidence.length > 0 &&
+          result.evidence.every((e) => {
+            const st = analyzeStatement(e.quote as never);
+            return st.isNegated || st.negationSentiment === 'LEARNING' || st.negationSentiment === 'ASPIRATIONAL';
+          });
         const isLearningOrAspirational =
-          match.matchMethod === 'SEMANTIC' &&
-          /learning|aspirational/i.test(match.explanation || '');
+          quotesAreNotUsage ||
+          (match.matchMethod === 'SEMANTIC' && /learning|aspirational/i.test(match.explanation || ''));
         if (!result.found || result.evidence.length === 0 || isLearningOrAspirational) {
           result.found = false;
           result.status = 'missing';
