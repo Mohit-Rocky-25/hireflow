@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { analyzeJobDescription } from '../src/features/ats/engine/jdAnalyzer';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { extractClausePolarities } from '../src/features/ats/engine/statementExtractor';
 import { extractMetricsFromText } from '../src/features/ats/engine/metricExtractor';
 
@@ -289,46 +289,6 @@ Selenium, Playwright, Automated Testing`;
 });
 
 describe('Phase 15.1 — Workstream F: Scoring Design Corrections', () => {
-  it('gives 1 substantial JD-relevant quantified project a higher projectsAndOss score than 2 trivial unrelated projects', () => {
-    const substantialResume = `Rohan Sharma
-rohan@example.com | +91 9876543210 | github.com/rohan-dev
-Summary
-Backend engineer focused on Python, PostgreSQL, and Docker systems.
-Education
-B.Tech Computer Science, NIT, 2024
-Projects
-Personal Project: Distributed Task Queue
-- Built a Python and PostgreSQL task queue service deployed with Docker.
-- Reduced job processing latency by 40% using connection pooling and indexed queries.
-- Implemented automated retry policies and dead-letter queues with Prometheus metrics.
-Skills
-Python, PostgreSQL, Docker`;
-
-    const trivialTwoResume = `Rohan Sharma
-rohan@example.com | +91 9876543210 | github.com/rohan-dev
-Summary
-Backend engineer focused on Python, PostgreSQL, and Docker systems.
-Education
-B.Tech Computer Science, NIT, 2024
-Projects
-Personal Project: Static Portfolio Page
-- Created a basic HTML page with CSS styling.
-Personal Project: Calculator Script
-- Wrote a simple CLI calculator script.
-Skills
-Python, PostgreSQL, Docker`;
-
-    const jd = `Backend Engineer\nRequired Qualifications:\n- Python\n- PostgreSQL\n- Docker`;
-    const resSub = runAtsEngine(substantialResume, jd);
-    const resTriv = runAtsEngine(trivialTwoResume, jd);
-    expect(resSub.success).toBe(true);
-    expect(resTriv.success).toBe(true);
-    if (!resSub.success || !resTriv.success) return;
-
-    expect(resSub.result.subscores.projectsAndOss).toBeGreaterThan(
-      resTriv.result.subscores.projectsAndOss
-    );
-  });
 
   it('prevents duplicate identical projects from inflating projectsAndOss', () => {
     const oneProjResume = `Rohan Sharma
@@ -365,31 +325,4 @@ Python`;
     expect(r2.result.subscores.projectsAndOss).toBe(r1.result.subscores.projectsAndOss);
   });
 
-  it('separates mustHaveCoverage from nice-to-have skills', () => {
-    const resume = `Rohan Sharma
-rohan@example.com | +91 9876543210 | github.com/rohan-dev
-Summary
-Backend engineer experienced in Python and PostgreSQL.
-Education
-B.Tech Computer Science, NIT, 2022
-Experience
-Backend Engineer | Acme Corp | 2022 - 2024
-- Built backend APIs in Python with PostgreSQL.
-Skills
-Python, PostgreSQL`;
-
-    const jd = `Backend Engineer
-Required Qualifications:
-- Python
-- PostgreSQL
-Preferred Qualifications:
-- Kubernetes
-- Terraform
-- GraphQL`;
-    const res = runAtsEngine(resume, jd);
-    expect(res.success).toBe(true);
-    if (!res.success) return;
-    expect(res.result.mustHavesMet).toBe('2/2');
-    expect(res.result.subscores.mustHaveCoverage).toBe(30);
-  });
 });

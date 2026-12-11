@@ -681,6 +681,13 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
     tierFit: 5,
   };
   const isPillarV5 = sub.mustHaveCoverage === undefined && (params.scoring.trace?.pillars?.length ?? 0) > 0;
+  // Findings link to a ledger line. V5 names its pillars differently from the retired V4 dimensions.
+  const V5_FACTOR: Record<string, string> = {
+    mustHaveCoverage: 'requirement_coverage',
+    impactMetrics: 'evidence_quality',
+    formatAndParse: 'parser_friendliness',
+  };
+  const ledgerFactor = (v4Id: string) => (isPillarV5 ? V5_FACTOR[v4Id] ?? v4Id : v4Id);
   const ledgerLines: ReportScoreLedgerLine[] = isPillarV5
     ? (params.scoring.trace!.pillars || []).map((p: any) => {
         const earned = Math.round((p.contribution ?? 0) * 10) / 10;
@@ -905,7 +912,7 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
           st.status === 'missing'
             ? `Target role requires "${st.canonicalName}". No matching keyword or project bullet was detected.`
             : `Skill "${st.canonicalName}" is listed in skills section but lacks concrete project or work experience bullet citations.`,
-        linkedLedgerFactor: 'mustHaveCoverage',
+        linkedLedgerFactor: ledgerFactor('mustHaveCoverage'),
         linkedEvidenceIds: st.evidence.map((e) => e.snippet.slice(0, 20)),
         ruleOrSkillId: st.skillId,
       });
@@ -921,7 +928,7 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
         confidence: 'verified',
         title: `Underperforming Bullet (${b.score}/100)`,
         explanation: (b.issues && b.issues[0]) || 'Bullet lacks strong action verbs or quantifiable impact metrics.',
-        linkedLedgerFactor: 'impactMetrics',
+        linkedLedgerFactor: ledgerFactor('impactMetrics'),
         ruleOrSkillId: b.id,
       });
     }
@@ -935,7 +942,7 @@ export function buildReportState(params: BuildReportStateParams): ReportState {
       confidence: 'verified',
       title: pen.label,
       explanation: pen.reason,
-      linkedLedgerFactor: 'formatAndParse',
+      linkedLedgerFactor: ledgerFactor('formatAndParse'),
       ruleOrSkillId: pen.id,
     });
   }

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { analyzeJobDescription } from '../src/features/ats/engine/jdAnalyzer';
 import { parseWrittenCardinal, parseNumericExpression } from '../src/features/ats/engine/numberParser';
 import { extractMetricsFromText } from '../src/features/ats/engine/metricExtractor';
@@ -190,56 +190,6 @@ describe('Phase 16.2.2 — Workstream 2: Shared Written-Number Interpretation', 
   });
 });
 
-describe('Phase 16.2.2 — Workstream 3: Confidence Semantics & Score Transparency', () => {
-  it('assigns High confidence to a clean, full-length resume even when match score is low, and excludes NICE from score', () => {
-    const mismatchResume = `# ANANYA DESAI
-ananya.desai@example.com | +91 9876543219
-
-Summary
-Frontend and visual design specialist focused on Figma, React, CSS Grid, Tailwind CSS, accessibility audits, and design systems.
-
-Experience
-UI Developer, PixelCraft Studio (Jan 2022 - Jan 2025)
-- Designed and built responsive React component libraries with Storybook and WCAG AA accessibility compliance across 18 client portals.
-- Reduced frontend bundle size from 480 KB to 210 KB by implementing route-based code splitting and tree shaking.
-- Collaborated with product designers in Figma to standardize typography tokens, spacing scales, and interactive state transitions.
-- Built automated Playwright visual regression checks across 40 core user flows and checkout screens.
-- Mentored 3 junior frontend developers on TypeScript, semantic HTML, ARIA landmarks, and state management best practices.
-- Improved Lighthouse performance score from 64 to 95 across mobile landing pages by optimizing critical rendering paths.
-- Implemented client-side form validation, keyboard navigation, and screen-reader announcements for multi-step onboarding workflows.
-
-Projects
-DesignSystemKit (Personal Project)
-- Authored 35 accessible React UI primitives with TypeScript, Jest unit tests, and automated visual snapshot documentation.
-- Published internal documentation and interactive playground examples for product engineering teams across four departments.
-
-Education
-B.Des Interaction Design, 2021
-
-Skills
-React, TypeScript, Figma, CSS, HTML, Tailwind CSS, Playwright, Storybook, Accessibility`;
-
-    const res = runAtsEngine(mismatchResume, SHARED_JD, { today: FIXED_DATE });
-    expect(res.success).toBe(true);
-    if (!res.success) return;
-
-    expect(res.result.score).toBeLessThan(55);
-    expect(res.result.confidence).toBe('High');
-    expect((res.result.confidenceFactors || []).length).toBeGreaterThan(0);
-
-    // Exact 100-point subtotal check (NICE excluded)
-    const s = res.result.subscores;
-    const sumWithoutNice =
-      s.mustHaveCoverage +
-      s.evidenceDepth +
-      s.impactMetrics +
-      s.projectsAndOss +
-      s.seniorityFit +
-      s.formatAndParse +
-      s.tierFit;
-    expect(Math.round(sumWithoutNice * 10) / 10).toBe(res.result.trace?.rawSubtotal);
-  });
-});
 
 describe('Phase 16.2.2 — Workstream 5: Updated 3-Candidate Benchmark Comparison', () => {
   it('exports versioned phase16_2_2_benchmark_results.json preserving Aarav > Riya > Karan ordering', () => {

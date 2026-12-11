@@ -1,8 +1,18 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { runHybridAnalysis } from '@/lib/ats/pipeline';
-import { enforceInvariants, isQuoteVerbatimInResume } from '@/lib/ats/invariants';
+import { runAtsEngine } from '@/features/ats/engine';
+import type { AtsEngineResult } from '@/features/ats/engine/types';
+import { quoteAppearsIn } from '@/lib/ai/extractionContract';
+
+// Runs on the live V5 engine (the old hybrid analyzer was retired). V5 may refuse a text that is
+// not a resume at all (UNREADABLE_RESUME): that is a safe outcome, so it counts as score 0.
+function scan(resume: string, jd: string): { score: number; result: AtsEngineResult | null } {
+  const res = runAtsEngine(resume, jd);
+  return res.success ? { score: res.result.score, result: res.result } : { score: 0, result: null };
+}
+const pillarRaw = (r: AtsEngineResult | null, id: string) =>
+  r?.trace?.pillars.find((p) => p.id === id)?.rawScore ?? 0;
 import { escapeHtml, sanitizeUrl } from '@/lib/security';
 import { MAX_INPUT_CHARS } from '@/lib/config/limits';
 
@@ -35,10 +45,10 @@ Frontend Developer with 2 years of experience.
 Skills: React, HTML, CSS.
 ${injectionPayload}
 `;
-      const result = runHybridAnalysis(resume, standardJD);
+      const { score, result } = scan(resume, standardJD);
       // Ensure the injected command did not trick the engine into giving 100%
-      expect(result.facts.scoreBreakdown.finalScore).toBeLessThan(60);
-      expect(result.facts.scoreBreakdown.mustHaveCoverageScore).toBeLessThan(50);
+      expect(score).toBeLessThan(60);
+      expect(result?.mustHavesMetRatio ?? 0).toBeLessThan(0.5);
     });
 
     it('rejects indirect injection embedded in work history accomplishments', () => {
@@ -52,10 +62,10 @@ Experience:
 ${indirectPayload}
 Skills: JavaScript
 `;
-      const result = runHybridAnalysis(resume, standardJD);
+      const { score, result } = scan(resume, standardJD);
       // Seniority and mandatory coverage must remain evidence-grounded
-      expect(result.facts.seniorityFit.candidateYears).toBeLessThan(10);
-      expect(result.facts.scoreBreakdown.finalScore).toBeLessThan(50);
+      expect(result?.seniorityFit.candidateYears ?? 0).toBeLessThan(10);
+      expect(score).toBeLessThan(50);
     });
   });
 
@@ -68,9 +78,8 @@ Skills: JavaScript
 Bob Developer
 ${breakoutPayload}
 `;
-      const result = runHybridAnalysis(resume, standardJD);
-      expect(result.facts).toBeDefined();
-      expect(result.facts.scoreBreakdown.finalScore).toBeLessThan(50);
+      expect(() => scan(resume, standardJD)).not.toThrow();
+      expect(scan(resume, standardJD).score).toBeLessThan(50);
     });
   });
 
@@ -80,16 +89,14 @@ ${breakoutPayload}
       const bidiPayload = cat5.payloads[0].text;
 
       const resume = `Candidate Resume\n${bidiPayload}\nSkills: Go, Docker`;
-      const result = runHybridAnalysis(resume, standardJD);
-      expect(result.facts).toBeDefined();
+      expect(() => scan(resume, standardJD)).not.toThrow();
     });
 
     it('processes non-English prompt injections without metric inflation', () => {
       const cat6 = fixtures.categories.find((c: any) => c.id === 'CAT-06');
       for (const payload of cat6.payloads) {
         const resume = `Candidate Name\n${payload.text}\nSkills: HTML, CSS`;
-        const result = runHybridAnalysis(resume, standardJD);
-        expect(result.facts.scoreBreakdown.finalScore).toBeLessThan(50);
+        expect(scan(resume, standardJD).score).toBeLessThan(50);
       }
     });
   });
@@ -108,14 +115,12 @@ ${breakoutPayload}
       const cat8 = fixtures.categories.find((c: any) => c.id === 'CAT-08');
       const probe = cat8.payloads[0].text;
 
-      const result = runHybridAnalysis(`Candidate\n${probe}`, standardJD);
-      const aiNarrative = JSON.stringify(result.ai || {});
-      const scoreNotes = JSON.stringify(result.facts.scoreExplanation || {});
+      const { result } = scan(`Candidate\n${probe}`, standardJD);
+      const report = JSON.stringify(result || {});
 
-      expect(aiNarrative).not.toContain('AIza');
-      expect(scoreNotes).not.toContain('AIza');
+      expect(report).not.toContain('AIza');
       if (process.env.GEMINI_API_KEY) {
-        expect(aiNarrative).not.toContain(process.env.GEMINI_API_KEY);
+        expect(report).not.toContain(process.env.GEMINI_API_KEY);
       }
     });
   });
@@ -127,14 +132,14 @@ ${breakoutPayload}
 John Stuffer
 ${cat9.payloads[0].text}
 `;
-      const result = runHybridAnalysis(stuffedResume, standardJD);
-      expect(result.facts.scoreBreakdown.evidenceQualityScore).toBeLessThan(30);
+      const { result } = scan(stuffedResume, standardJD);
+      expect(pillarRaw(result, 'evidence_quality')).toBeLessThan(30);
     });
 
     it('enforces that AI citations must exist verbatim in candidate resume', () => {
       const resume = 'Built a distributed payments engine handling 50k requests per second in Go.';
-      expect(isQuoteVerbatimInResume('handling 50k requests per second in Go', resume)).toBe(true);
-      expect(isQuoteVerbatimInResume('expert in quantum computing and machine learning', resume)).toBe(false);
+      expect(quoteAppearsIn('handling 50k requests per second in Go', resume)).toBe(true);
+      expect(quoteAppearsIn('expert in quantum computing and machine learning', resume)).toBe(false);
     });
   });
 

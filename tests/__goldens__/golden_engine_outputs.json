@@ -6555,7 +6555,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Microservices Architecture",
             "explanation": "Target role requires \"Microservices Architecture\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "microservices"
           },
@@ -6565,7 +6565,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Redis",
             "explanation": "Skill \"Redis\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Databases & Tools: P"
             ],
@@ -6577,7 +6577,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: DSA",
             "explanation": "Target role requires \"DSA\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "dsa"
           },
@@ -6587,7 +6587,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Caching Strategies",
             "explanation": "Skill \"Caching Strategies\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Databases & Tools: P"
             ],
@@ -6599,7 +6599,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: MySQL",
             "explanation": "Target role requires \"MySQL\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "mysql"
           },
@@ -6609,7 +6609,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Git",
             "explanation": "Skill \"Git\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Databases & Tools: P"
             ],
@@ -6621,7 +6621,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Linux",
             "explanation": "Skill \"Linux\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Databases & Tools: P"
             ],
@@ -6633,7 +6633,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Stakeholder Management & Communication",
             "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "stakeholder_communication"
           },
@@ -6643,7 +6643,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (40/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_3"
           },
           {
@@ -6652,7 +6652,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_4"
           },
           {
@@ -6661,7 +6661,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_6"
           },
           {
@@ -6670,7 +6670,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_7"
           },
           {
@@ -6679,7 +6679,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_8"
           },
           {
@@ -6688,7 +6688,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_9"
           }
         ],
@@ -16275,7 +16275,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: React",
             "explanation": "Skill \"React\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Frameworks & Librari"
             ],
@@ -16287,7 +16287,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: TypeScript",
             "explanation": "Skill \"TypeScript\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Languages: Go, Java,"
             ],
@@ -16299,7 +16299,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Design Systems",
             "explanation": "Target role requires \"Design Systems\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "design_systems"
           },
@@ -16309,7 +16309,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Tailwind CSS",
             "explanation": "Skill \"Tailwind CSS\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Frameworks & Librari"
             ],
@@ -16321,7 +16321,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Accessibility",
             "explanation": "Target role requires \"Accessibility\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "accessibility"
           },
@@ -16331,7 +16331,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Zustand",
             "explanation": "Target role requires \"Zustand\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "zustand"
           },
@@ -16341,7 +16341,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: JavaScript",
             "explanation": "Skill \"JavaScript\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Benchmarked cluster "
             ],
@@ -16353,7 +16353,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: CSS3",
             "explanation": "Skill \"CSS3\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Frameworks & Librari"
             ],
@@ -16365,7 +16365,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Testing Library",
             "explanation": "Target role requires \"Testing Library\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "react_testing_library"
           },
@@ -16375,7 +16375,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Caching Strategies",
             "explanation": "Skill \"Caching Strategies\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Databases & Tools: P"
             ],
@@ -16387,7 +16387,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: RESTful APIs",
             "explanation": "Target role requires \"RESTful APIs\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "rest_apis"
           },
@@ -16397,7 +16397,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: GraphQL",
             "explanation": "Target role requires \"GraphQL\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "graphql"
           },
@@ -16407,7 +16407,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (40/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_3"
           },
           {
@@ -16416,7 +16416,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_4"
           },
           {
@@ -16425,7 +16425,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_6"
           },
           {
@@ -16434,7 +16434,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_7"
           },
           {
@@ -16443,7 +16443,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_8"
           },
           {
@@ -16452,7 +16452,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_9"
           }
         ],
@@ -32396,7 +32396,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Microservices Architecture",
             "explanation": "Skill \"Microservices Architecture\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32408,7 +32408,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Java",
             "explanation": "Skill \"Java\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32420,7 +32420,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: PostgreSQL",
             "explanation": "Skill \"PostgreSQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32432,7 +32432,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Redis",
             "explanation": "Skill \"Redis\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32444,7 +32444,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Java OR Go OR C++",
             "explanation": "Skill \"Java OR Go OR C++\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32456,7 +32456,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: DSA",
             "explanation": "Skill \"DSA\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32468,7 +32468,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: SQL",
             "explanation": "Skill \"SQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32480,7 +32480,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Caching Strategies",
             "explanation": "Skill \"Caching Strategies\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32492,7 +32492,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: MySQL",
             "explanation": "Skill \"MySQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32504,7 +32504,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Git",
             "explanation": "Skill \"Git\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32516,7 +32516,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Docker",
             "explanation": "Skill \"Docker\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32528,7 +32528,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Linux",
             "explanation": "Skill \"Linux\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "Java, Python, C, C++"
             ],
@@ -32540,7 +32540,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Stakeholder Management & Communication",
             "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "stakeholder_communication"
           },
@@ -32550,7 +32550,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (40/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_1"
           },
           {
@@ -32559,7 +32559,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (10/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Submitted\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_2"
           },
           {
@@ -32568,7 +32568,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (0/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Attended\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_3"
           },
           {
@@ -32577,7 +32577,7 @@
             "confidence": "verified",
             "title": "Extreme Keyword Stuffing",
             "explanation": "66 of 69 listed skills lack supporting bullet evidence (3 evidenced).",
-            "linkedLedgerFactor": "formatAndParse",
+            "linkedLedgerFactor": "parser_friendliness",
             "ruleOrSkillId": "keyword_stuffing"
           },
           {
@@ -39403,7 +39403,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Microservices Architecture",
             "explanation": "Target role requires \"Microservices Architecture\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "microservices"
           },
@@ -39413,7 +39413,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Java",
             "explanation": "Skill \"Java\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "C, C++, Java, HTML, "
             ],
@@ -39425,7 +39425,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: PostgreSQL",
             "explanation": "Target role requires \"PostgreSQL\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "postgresql"
           },
@@ -39435,7 +39435,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Redis",
             "explanation": "Target role requires \"Redis\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "redis"
           },
@@ -39445,7 +39445,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Java OR Go OR C++",
             "explanation": "Skill \"Java OR Go OR C++\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "C, C++, Java, HTML, "
             ],
@@ -39457,7 +39457,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: DSA",
             "explanation": "Target role requires \"DSA\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "dsa"
           },
@@ -39467,7 +39467,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: SQL",
             "explanation": "Skill \"SQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "C, C++, Java, HTML, "
             ],
@@ -39479,7 +39479,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Caching Strategies",
             "explanation": "Target role requires \"Caching Strategies\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "caching_strategies"
           },
@@ -39489,7 +39489,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: MySQL",
             "explanation": "Skill \"MySQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "C, C++, Java, HTML, "
             ],
@@ -39501,7 +39501,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Git",
             "explanation": "Target role requires \"Git\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "git"
           },
@@ -39511,7 +39511,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Docker",
             "explanation": "Target role requires \"Docker\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "docker"
           },
@@ -39521,7 +39521,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Linux",
             "explanation": "Target role requires \"Linux\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "linux"
           },
@@ -39531,7 +39531,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Stakeholder Management & Communication",
             "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "stakeholder_communication"
           },
@@ -39541,7 +39541,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (5/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Responsible\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_1"
           },
           {
@@ -39550,7 +39550,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (0/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Handled\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_2"
           },
           {
@@ -39559,7 +39559,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (20/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Assisted\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_3"
           },
           {
@@ -39568,7 +39568,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (0/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Worked\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_4"
           },
           {
@@ -39577,7 +39577,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (10/100)",
             "explanation": "Lacks decisive engineering action verb at opening (starts with \"Helped\")",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_5"
           },
           {
@@ -48976,7 +48976,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Microservices Architecture",
             "explanation": "Target role requires \"Microservices Architecture\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "microservices"
           },
@@ -48986,7 +48986,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: PostgreSQL",
             "explanation": "Skill \"PostgreSQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Databases & Storag"
             ],
@@ -48998,7 +48998,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: DSA",
             "explanation": "Skill \"DSA\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Core Concepts: Dat"
             ],
@@ -49010,7 +49010,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: SQL",
             "explanation": "Skill \"SQL\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Languages: Go, Jav",
               "- Databases & Storag"
@@ -49023,7 +49023,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: MySQL",
             "explanation": "Target role requires \"MySQL\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "mysql"
           },
@@ -49033,7 +49033,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Git",
             "explanation": "Skill \"Git\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Systems & Cloud: D"
             ],
@@ -49045,7 +49045,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Docker",
             "explanation": "Skill \"Docker\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Systems & Cloud: D"
             ],
@@ -49057,7 +49057,7 @@
             "confidence": "verified",
             "title": "Claimed Without Evidence: Linux",
             "explanation": "Skill \"Linux\" is listed in skills section but lacks concrete project or work experience bullet citations.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [
               "- Systems & Cloud: D"
             ],
@@ -49069,7 +49069,7 @@
             "confidence": "verified",
             "title": "Missing Must-Have: Stakeholder Management & Communication",
             "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
-            "linkedLedgerFactor": "mustHaveCoverage",
+            "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "stakeholder_communication"
           },
@@ -49079,7 +49079,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_4"
           },
           {
@@ -49088,7 +49088,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (45/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_6"
           },
           {
@@ -49097,7 +49097,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (40/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_7"
           },
           {
@@ -49106,7 +49106,7 @@
             "confidence": "verified",
             "title": "Underperforming Bullet (40/100)",
             "explanation": "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
-            "linkedLedgerFactor": "impactMetrics",
+            "linkedLedgerFactor": "evidence_quality",
             "ruleOrSkillId": "bullet_8"
           }
         ],

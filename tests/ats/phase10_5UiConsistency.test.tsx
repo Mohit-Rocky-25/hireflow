@@ -10,12 +10,9 @@ import { ScoreHeader } from '../../src/features/ats/components/ScoreHeader';
 import { OverviewTab } from '../../src/features/ats/components/OverviewTab';
 import { SkillsTab, findMatchingCitation } from '../../src/features/ats/components/SkillsTab';
 import { StaleVersionBanner } from '../../src/components/scoring/StaleVersionBanner';
-import {
-  ATS_SEVEN_DIMENSION_FINGERPRINT,
-  ATS_SEVEN_DIMENSION_SPEC_VERSION,
-} from '../../src/features/ats/engine/legacy/scorerV4';
+import { ATS_SPEC_VERSION } from '../../src/features/ats/engine/scorer';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import type { AtsEngineResult, SkillResult } from '../../src/features/ats/engine/types';
 import {
   ResumeChecker,
@@ -72,14 +69,11 @@ function buildFresherEngineResult(): AtsEngineResult {
 
 describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integrity', () => {
   describe('1. ScoreHeader & StaleVersionBanner', () => {
-    it('does NOT show stale version banner for 4.0.0-ats7d with matching fingerprint', () => {
+    it('does NOT show the stale version banner for a fresh V5 result', () => {
       const result = buildFresherEngineResult();
       const html = renderToString(React.createElement(ScoreHeader, { result }));
-
-      // v5 ScoreHeader checks current spec 3.0.0; verify legacy 4.0.0-ats7d IS flagged stale
-      expect(html).toContain('Scoring Spec Updated');
-      expect(result.specVersion).toBe('4.0.0-ats7d');
-      expect(result.specFingerprint).toBe(ATS_SEVEN_DIMENSION_FINGERPRINT);
+      expect(result.specVersion).toBe('3.0.0');
+      expect(html).not.toContain('Scoring Spec Updated');
     });
 
     it('DOES show stale version banner when specVersion is outdated (e.g. 2.4.0) or fingerprint mismatches', () => {
@@ -102,7 +96,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
         React.createElement(ScoreHeader, {
           result: {
             ...base,
-            specVersion: ATS_SEVEN_DIMENSION_SPEC_VERSION,
+            specVersion: ATS_SPEC_VERSION,
             specFingerprint: 'mismatched-fingerprint',
           },
         })
@@ -422,32 +416,6 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       expect(fallbackProjection.oneLineVerdict).toBe(base.headline);
     });
 
-    it('builds fallback AuditEntry with dynamic pillar weights (no /30,/20 static drift) and snapshot', () => {
-      const result = buildFresherEngineResult();
-      const snapshot = createAuthoritativeReportSnapshot(result, FRESHER_RESUME, ENTRY_JD, {
-        resumeFileName: 'alex.pdf',
-        targetCompany: 'Nimbus Labs',
-        targetRole: 'Junior Backend Engineer',
-      });
-      const audit = buildFallbackAuditEntry({
-        engineResult: result,
-        quickRoast: buildQuickRoastProjection(result),
-        effectiveSnapshot: snapshot,
-        quickSummary: null,
-        detectedTargetCompany: 'Nimbus Labs',
-        detectedRoleTitle: 'Junior Backend Engineer',
-        resumeFileName: 'alex.pdf',
-        jobRoleBridgeSkills: [],
-      });
-
-      expect(audit.overallScore).toBe(result.trace?.composite ?? result.score);
-      // Redistributed 0-YOE profile excludes 0-weight seniorityFit from active breakdown
-      expect(audit.breakdown.some((b) => b.key === 'seniorityFit')).toBe(false);
-      const evDim = audit.breakdown.find((b) => b.key === 'evidenceDepth');
-      expect(evDim?.weight).toBe(0.25);
-      expect((audit.findingsJson as any).authoritativeSnapshot).toBe(snapshot);
-      expect((audit.findingsJson as any).canonical).toBeUndefined();
-    });
 
     it('removes legacy canonicalResult references and enforces activeScanIdRef race guards in source', () => {
       const resumeCheckerSrc = readFileSync(

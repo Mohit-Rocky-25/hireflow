@@ -1,11 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { scoreBullet } from '../../../src/lib/ats/evidenceScorer';
 import { analyzeBullet } from '../../../src/features/ats/engine/bulletAnalyzer';
-import { calculateContinuousSeniorityScore, seniorityFit } from '../../../src/lib/ats/seniorityFit';
-import { getCacheKey, computeSha256CacheKey, ENGINE_VERSION, TAXONOMY_VERSION, PROMPT_VERSION } from '../../../src/lib/ats/pipeline';
 import implicationGraphData from '../../../src/data/ats/implication-graph.json';
 import { matchSkills } from '../../../src/lib/ats/matchSkills';
-import { scoreAggregator } from '../../../src/lib/ats/scoreAggregator';
 import { ParsedResume, ParsedJD } from '../../../src/lib/ats/types';
 
 describe('Stage 2: Scoring Validity & Mathematical Integrity', () => {
@@ -44,95 +41,7 @@ describe('Stage 2: Scoring Validity & Mathematical Integrity', () => {
     });
   });
 
-  describe('2A. Seniority & Experience Fit (Piecewise Continuous, Zero Gaps)', () => {
-    it('guarantees continuity with no gaps at every boundary (diff = 0, 1, 2, 3)', () => {
-      // Test at exact integer boundaries and epsilon perturbations
-      const boundaries = [0.0, 1.0, 2.0, 3.0, 4.0];
-      const epsilon = 0.0001;
 
-      for (const b of boundaries) {
-        const atB = calculateContinuousSeniorityScore(0, b);
-        const justBelow = calculateContinuousSeniorityScore(0, Math.max(0, b - epsilon));
-        const justAbove = calculateContinuousSeniorityScore(0, b + epsilon);
-
-        // Difference must be infinitesimal (C0 continuity)
-        expect(Math.abs(atB - justBelow)).toBeLessThan(0.01);
-        expect(Math.abs(atB - justAbove)).toBeLessThan(0.01);
-      }
-    });
-
-    it('verifies that no hidden whole-score cap is applied, providing visible gap notice', () => {
-      const mockResume: ParsedResume = {
-        rawText: 'Junior engineer with 1 year experience.',
-        totalYearsEstimate: 1,
-        careerLevel: 'junior',
-        sections: { experience: [], projects: [], skills: [] },
-        bullets: [],
-        formatRisks: [],
-      };
-      const mockJD: ParsedJD = {
-        rawText: 'Looking for 5 years experience.',
-        roleTitle: 'Senior Engineer',
-        seniority: 'senior',
-        yearsRequired: 5,
-        mustHaves: [],
-        niceToHaves: [],
-        responsibilities: [],
-        toolsMentioned: [],
-        domainKeywords: [],
-      };
-
-      const underqualifiedFit = seniorityFit(mockResume, mockJD);
-      expect(underqualifiedFit.status).toBe('underqualified');
-      expect(underqualifiedFit.score).toBeGreaterThan(0);
-      expect(underqualifiedFit.score).toBeLessThan(40);
-      expect(underqualifiedFit.reasoning).toContain('Experience gap');
-    });
-  });
-
-  describe('2A. Skills-Evidence Rule & Anti-Gaming', () => {
-    it('flags keyword stuffing strictly when listedOnly > 60% of listed skills AND listed skills >= 15', () => {
-      const mockSkills = ['React', 'Node.js', 'SQL', 'Docker', 'AWS', 'Python', 'Java', 'Go', 'Rust', 'C++', 'C#', 'Kotlin', 'Swift', 'Ruby', 'PHP', 'GraphQL', 'Redis'];
-      const mockResume: ParsedResume = {
-        rawText: `Skills: ${mockSkills.join(', ')}. Projects: Built a web app using React and Node.js.`,
-        totalYearsEstimate: 1,
-        careerLevel: 'fresher',
-        sections: {
-          skills: [mockSkills.join(', ')],
-          projects: ['Built a web app using React and Node.js.'],
-          experience: [],
-        },
-        bullets: ['Built a web app using React and Node.js.'],
-        formatRisks: [],
-      };
-
-      const mockJD: ParsedJD = {
-        rawText: 'Looking for a developer with React, Node.js, and SQL.',
-        roleTitle: 'Software Engineer',
-        seniority: 'fresher',
-        yearsRequired: 0,
-        mustHaves: ['React', 'Node.js'],
-        niceToHaves: ['SQL'],
-        responsibilities: [],
-        toolsMentioned: [],
-        domainKeywords: [],
-      };
-
-      const matches = matchSkills(mockSkills, mockJD.mustHaves, mockJD.niceToHaves, mockResume.rawText);
-      const agg = scoreAggregator(
-        mockResume,
-        mockJD,
-        matches,
-        [],
-        { score: 100, status: 'calibrated', reasoning: '' },
-        []
-      );
-
-      // 17 skills listed, only React and Node have bullet evidence -> > 60% unevidenced -> stuffing flagged
-      expect(agg.isStuffingFlagged).toBe(true);
-      expect(agg.scoreExplanation?.format.some(e => e.includes('Keyword stuffing flagged'))).toBe(true);
-    });
-  });
 
   describe('2B. Evidence-Tiered Must-Have Credit', () => {
     it('awards 1.0 for evidenced in bullets, max 0.5 for listed only, 0.5 for STRONG implication, and 0 for WEAK', () => {
@@ -177,72 +86,5 @@ describe('Stage 2: Scoring Validity & Mathematical Integrity', () => {
     });
   });
 
-  describe('2E. Cache & Identity Invalidation (F11)', () => {
-    it('generates different cache keys when engineVersion, taxonomyVersion, or promptVersion bumps', async () => {
-      const resume = 'Software engineer with React and Node.js';
-      const jd = 'Need fullstack React Node developer';
 
-      const baseKey = getCacheKey(resume, jd, {}, { engineVersion: '2.4.0', taxonomyVersion: '1.2.0', promptVersion: '1.1.0' });
-      const bumpedEngine = getCacheKey(resume, jd, {}, { engineVersion: '2.5.0', taxonomyVersion: '1.2.0', promptVersion: '1.1.0' });
-      const bumpedTaxonomy = getCacheKey(resume, jd, {}, { engineVersion: '2.4.0', taxonomyVersion: '1.3.0', promptVersion: '1.1.0' });
-      const bumpedPrompt = getCacheKey(resume, jd, {}, { engineVersion: '2.4.0', taxonomyVersion: '1.2.0', promptVersion: '1.2.0' });
-
-      expect(baseKey).not.toBe(bumpedEngine);
-      expect(baseKey).not.toBe(bumpedTaxonomy);
-      expect(baseKey).not.toBe(bumpedPrompt);
-    });
-
-    it('produces identical deterministic cache keys for identical inputs', () => {
-      const resume = 'Fresher graduate with Python and SQL.';
-      const jd = 'Backend role with Python.';
-
-      const key1 = getCacheKey(resume, jd);
-      const key2 = getCacheKey(resume, jd);
-      expect(key1).toBe(key2);
-    });
-  });
-
-  describe('2A / F19. Constant-Pillar Rule for Fresher Profiles', () => {
-    it('excludes seniority pillar for fresher applicant with entry-level JD, avoiding unearned free points', () => {
-      const fresherSkills = ['React', 'SQL'];
-      const fresherResume: ParsedResume = {
-        rawText: 'Fresher student with strong React and SQL projects. Projects: Built React application with SQL backend.',
-        totalYearsEstimate: 0,
-        careerLevel: 'student',
-        sections: {
-          skills: ['React, SQL'],
-          projects: ['Built React application with SQL backend.'],
-          experience: [],
-        },
-        bullets: ['Built React application with SQL backend.'],
-        formatRisks: [],
-      };
-
-      const entryJD: ParsedJD = {
-        rawText: 'Entry-level fresher position. Looking for React and SQL.',
-        roleTitle: 'Software Engineer (Fresher)',
-        seniority: 'fresher',
-        yearsRequired: 0,
-        mustHaves: ['React'],
-        niceToHaves: ['SQL'],
-        responsibilities: [],
-        toolsMentioned: [],
-        domainKeywords: [],
-      };
-
-      const matches = matchSkills(fresherSkills, entryJD.mustHaves, entryJD.niceToHaves, fresherResume.rawText);
-      const agg = scoreAggregator(
-        fresherResume,
-        entryJD,
-        matches,
-        [],
-        { score: 100, status: 'calibrated', reasoning: '' },
-        []
-      );
-
-      expect(agg.isSeniorityConstant).toBe(true);
-      expect(agg.effectiveWeights.seniority).toBe(0);
-      expect(agg.scoreExplanation.seniority.some(e => e.includes('Not applicable: Seniority Fit'))).toBe(true);
-    });
-  });
 });

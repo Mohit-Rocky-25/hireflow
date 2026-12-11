@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { analyzeJobDescription } from '../../src/features/ats/engine/jdAnalyzer';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { previewJdRequirementsForModal } from '../../src/features/ats/hooks/useAtsRoasterController';
 
 const CANDIDATE_JAVA_SQL_RESUME = `
@@ -119,7 +119,7 @@ describe('Priority 4: Eliminate Role-Archetype Hallucination & Unsupported JD Se
 
     expect(result.mustHavesMet).toBe('2/2');
     expect(result.mustHavesMetRatio).toBe(1);
-    expect(result.subscores.mustHaveCoverage).toBe(30);
+    expect(result.subscores.requirement_coverage).toBeGreaterThan(0);
 
     const mustResults = result.skillResults.filter((s) => s.required === 'must');
     expect(mustResults.map((s) => s.skillId).sort()).toEqual(['java', 'sql']);
@@ -130,6 +130,6 @@ describe('Priority 4: Eliminate Role-Archetype Hallucination & Unsupported JD Se
     expect(springResult?.required).toBe('nice');
     expect(result.skillResults.map((s) => s.skillId).sort()).toEqual(['java', 'spring_boot', 'sql']);
     expect(result.fixFirst.every((f) => !f.skillId || f.skillId === 'spring_boot')).toBe(true);
-    expect(result.headline).toContain('Must-Have Requirements (2/2)');
+    expect(result.headline).toContain('2/2');
   });
 });

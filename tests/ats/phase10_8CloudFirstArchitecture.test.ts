@@ -58,7 +58,7 @@ import { useSavedJdStore } from '@/store/savedJdStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 
 const ROOT = path.resolve(__dirname, '../..');
 
@@ -424,7 +424,7 @@ describe('Phase 10.8: Cloud-First Architecture, Auth, RLS, Storage & Legacy Impo
       const response = runAtsEngine(resume, jd, { tier: 'top_product' });
       expect(response.success).toBe(true);
       if (response.success) {
-        expect(response.result.specVersion).toBe('4.0.0-ats7d');
+        expect(response.result.specVersion).toBe('3.0.0'); // V5 CANONICAL_SCORING_SPEC
         expect(response.result.score).toBeGreaterThan(0);
         expect(response.result.trace?.pillars?.length).toBeGreaterThan(0);
       }

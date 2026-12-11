@@ -15,7 +15,7 @@ import { splitResumeSections } from '@/features/ats/engine/sectionSplitter';
 import { parseExperienceSection } from '@/features/ats/engine/experienceParser';
 import { parseProjectSection } from '@/features/ats/engine/projectParser';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { TEST_CORPUS } from '../corpus/corpusData';
 
 describe('Phase 10.2 — Workstream B: JD Logical Expressions & Resume Structure', () => {
@@ -238,7 +238,11 @@ Requirements:
       expect(engineRes.success).toBe(true);
       if (engineRes.success) {
         expect(engineRes.result.audit.experienceEntriesCount).toBe(2);
-        expect(engineRes.result.audit.missingStandardSections).toEqual([]);
+        // Experience, education and skills are all recognised. (V5 also lists "projects" as expected
+        // for experienced candidates; this resume has none, so that one may appear.)
+        for (const core of ['experience', 'education', 'skills']) {
+          expect(engineRes.result.audit.missingStandardSections).not.toContain(core);
+        }
       }
     });
 

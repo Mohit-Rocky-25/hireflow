@@ -13,7 +13,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { splitResumeSections } from '@/features/ats/engine/sectionSplitter';
 import { parseExperienceSection } from '@/features/ats/engine/experienceParser';
 import { parseProjectSection } from '@/features/ats/engine/projectParser';
@@ -562,7 +562,11 @@ Python, PostgreSQL, Docker
       expect(res.success).toBe(true);
       if (!res.success) return;
 
-      expect(res.result.subscores.impactMetrics).toBe(0);
+      // V5: no quantified bullet is credited and neither measured-results nor outcome-impact earns credit
+      expect(res.result.audit.metricsRatio).toBe(0);
+      const subs = res.result.trace?.pillars.flatMap((p) => p.subScores) ?? [];
+      expect(subs.find((x) => x.id === 'sub_measured_results')?.score ?? 0).toBe(0);
+      expect(subs.find((x) => x.id === 'sub_outcome_impact')?.score ?? 0).toBe(0);
     });
 
     it('bounds team-qualified observer and assisted-activity experience bullets below DIRECTLY_SUPPORTED', () => {

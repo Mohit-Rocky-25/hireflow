@@ -230,14 +230,7 @@ describe('Phase 17.2 — Checks A, B, C, D Verification Suite', () => {
     expect(analyzeJobDescription('Associate Software Engineer\n0-1 years\nRequirements:\n- Python').detectedLevel).toBe('entry');
     expect(analyzeJobDescription('Staff Software Engineer\nLevel: Mid\nExperience: 2-4 years\nRequirements:\n- Go').detectedLevel).toBe('mid');
 
-    // Benchmark B preservation (legacy_v4 exact 88, v5 Strong band >= 80)
-    const benchBLegacy = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, { today: new Date(2024, 10, 24), scoringEngine: 'legacy_v4' });
-    expect(benchBLegacy.success).toBe(true);
-    if (benchBLegacy.success) {
-      expect(benchBLegacy.result.score).toBe(88);
-      expect(benchBLegacy.result.band).toBe('Strong');
-      expect(benchBLegacy.result.seniorityFit.requiredYears).toBe(3);
-    }
+    // Benchmark B preservation (V5 Strong band >= 80; the retired legacy_v4 scorer pinned it at exactly 88)
     const benchB = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, { today: new Date(2024, 10, 24) });
     expect(benchB.success).toBe(true);
     if (benchB.success) {

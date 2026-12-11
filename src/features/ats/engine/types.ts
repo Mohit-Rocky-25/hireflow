@@ -227,7 +227,8 @@ export interface Subscores {
   project_readiness?: number;
   parser_friendliness?: number;
   experience_fit?: number;
-  // Legacy v4 subscore fields (optional; only populated by legacy_v4)
+  // Older 7-dimension field names. The retired V4 scorer filled these; V5 never does.
+  // Kept optional so results saved before V5 still render through the fallback views.
   mustHaveCoverage?: number;
   evidenceDepth?: number;
   impactMetrics?: number;
@@ -357,14 +358,12 @@ export interface AtsEngineResult {
   /** Where the skill evidence came from: one checked AI reading plus the rules, or rules alone. */
   evidencePipeline?: import('./aiEvidenceMerge').EvidencePipelineReport;
   reportState?: import('./reportState').ReportState;
-  /** @deprecated Legacy canonical analysis is retired from live runAtsEngine execution. */
-  canonicalResult?: import('../../../lib/ats/canonicalAnalysis').CanonicalAnalysis;
   quickRoast?: QuickRoastProjection;
   applicationGuidance?: ApplicationGuidance;
   jdState?: JdInputState;
   domainCapability?: DomainCapability;
   contradictionDetected?: boolean;
-  talentLensReadiness?: import('../../../lib/ats/canonicalAnalysis').CanonicalAnalysis['talentLensReadiness'];
+  talentLensReadiness?: TalentLensReadiness;
   activeWeights?: Record<string, number>;
   scanIdentity?: import('./scanIdentity').ScanIdentity;
   employerName?: string | null;
@@ -451,3 +450,20 @@ export interface LearningPathResult {
 }
 
 
+
+/** TalentLens readiness projection derived from the authoritative V5 result. */
+export interface TalentLensReadiness {
+  overallStatus:
+    | 'Strong fit'
+    | 'Developing fit'
+    | 'Potential fit with evidence gaps'
+    | 'Low current fit'
+    | 'Insufficient evidence';
+  bestFitRoles: Array<{ title: string; fitStatus: string; score: number }>;
+  strongestEvidence: string[];
+  partialCompetencies: string[];
+  missingCompetencies: string[];
+  bestFitCompanyGroups: string[];
+  mainRisk: string;
+  threeNextActions: string[];
+}

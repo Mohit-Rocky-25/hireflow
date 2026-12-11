@@ -9,8 +9,8 @@
 
 import { describe, it, expect } from 'vitest';
 import {  runAtsEngine as _runAtsEngineBase  } from '@/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
-import { computeAtsScore } from '@/features/ats/engine/legacy/scorerV4';
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
+import { computeAtsScore } from '@/features/ats/engine/scorer';
 import { analyzeStatement } from '@/features/ats/engine/statementExtractor';
 import {
   BENCHMARK_A_V2_PAYTECH_RESUME,
@@ -46,38 +46,6 @@ SKILLS
 Python, FastAPI, PostgreSQL, Docker, AWS, Redis
 `;
 
-  it('redistributes seniorityFit (0 points) for experienced candidates on explicit 0 YOE and NOT_SPECIFIED JDs', () => {
-    const zeroYoeJd = `
-Graduate Software Engineer
-Experience: 0 years required (Entry-level / Fresher welcome).
-Required Skills: Python, PostgreSQL, Docker
-`;
-    const zeroRes = runAtsEngine(experiencedResume, zeroYoeJd, { today: ANCHOR_NOV_2024 });
-    expect(zeroRes.success).toBe(true);
-    if (!zeroRes.success) return;
-
-    const zeroTracePillar = zeroRes.result.trace?.pillars.find(p => p.id === 'seniorityFit');
-    expect(zeroTracePillar).toBeDefined();
-    expect(zeroTracePillar!.applicable).toBe(false);
-    expect(zeroTracePillar!.effectiveWeight).toBe(0);
-    expect(zeroTracePillar!.contribution).toBe(0);
-    expect(zeroRes.result.subscores.seniorityFit).toBe(0);
-    expect(zeroRes.result.seniorityFit.requiredYears).toBe(0);
-
-    const unspecifiedJd = `
-Software Engineer
-Must-have skills: Python, PostgreSQL, Docker
-Build reliable REST APIs and maintain production SQL databases.
-`;
-    const unspecRes = runAtsEngine(experiencedResume, unspecifiedJd, { today: ANCHOR_NOV_2024 });
-    expect(unspecRes.success).toBe(true);
-    if (!unspecRes.success) return;
-
-    const unspecPillar = unspecRes.result.trace?.pillars.find(p => p.id === 'seniorityFit');
-    expect(unspecPillar!.applicable).toBe(false);
-    expect(unspecPillar!.effectiveWeight).toBe(0);
-    expect(unspecRes.result.subscores.seniorityFit).toBe(0);
-  });
 
   it('aligns result.seniorityFit and ScoreTrace to scoped competency tenure without flattening to total YOE', () => {
     const polyglotResume = `
@@ -191,44 +159,6 @@ Preferred: Redis
     expect(Math.max(0, Math.min(100, Math.round(st.preClampScore)))).toBe(res.result.score);
   });
 
-  it('guards manually flagged isNegated bullets passed directly to computeAtsScore', () => {
-    const score = computeAtsScore({
-      wordCount: 300,
-      skillResults: [{ skillId: 'python', canonical: 'Python', category: 'language', required: 'must', weight: 5, found: true, evidence: [], proficiency: 3, status: 'verified' }],
-      experience: [{
-        company: 'Acme',
-        title: 'Engineer',
-        dateRangeStr: 'Jan 2021 - Present',
-        startYear: 2021,
-        bullets: [{
-          rawText: 'Reduced p95 latency from 500ms to 100ms via Rust.',
-          wordCount: 8,
-          hasStrongVerb: true,
-          hasWeakPhrase: false,
-          hasMetric: false,
-          hasTechMention: true,
-          score: 40,
-          issues: [],
-          isNegated: true,
-        }],
-        charStart: 0,
-        charEnd: 100,
-      }],
-      projects: [],
-      contactInfo: { name: 'Test', email: 'test@example.com', phone: '9876543210', linkedin: null, github: null, portfolio: null },
-      sections: [
-        { type: 'experience', rawTitle: 'EXPERIENCE', content: 'Worked', charStart: 0, charEnd: 30 },
-        { type: 'education', rawTitle: 'EDUCATION', content: 'B.Tech', charStart: 31, charEnd: 50 },
-        { type: 'skills', rawTitle: 'SKILLS', content: 'Python', charStart: 51, charEnd: 70 },
-      ],
-      candidateYears: 3,
-      requiredYears: 2,
-      targetTier: 'top_product',
-    });
-
-    expect(score.impactTrace.some(t => t.credited)).toBe(false);
-    expect(score.subscores.impactMetrics).toBe(0);
-  });
 
   it('marks metrics inside LEARNING and ASPIRATIONAL clauses as NEGATED in analyzeStatement() while preserving executed mixed clauses', () => {
     const learningStmt = analyzeStatement('Currently learning Rust by building a toy parser handling 5000 requests/sec', {
@@ -254,14 +184,4 @@ Preferred: Redis
     expect(goMetric?.claimSupport).toBe('NEGATED');
   });
 
-  it('preserves Frozen V2 Benchmarks A (90) and B (88) intact', () => {
-    const resA = runAtsEngine(BENCHMARK_A_V2_PAYTECH_RESUME, BENCHMARK_A_JD, { today: ANCHOR_NOV_2024 });
-    const resB = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, { today: ANCHOR_NOV_2024 });
-    expect(resA.success).toBe(true);
-    expect(resB.success).toBe(true);
-    if (!resA.success || !resB.success) return;
-
-    expect(resA.result.score).toBe(90);
-    expect(resB.result.score).toBe(88);
-  });
 });

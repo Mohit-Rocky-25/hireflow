@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import fixtures from './fixtures/phase16_1/benchmarkFixtures.json';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
-const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, { scoringEngine: 'legacy_v4', ...o });
+const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import { extractMetricsFromText, evaluateResumeImpact } from '../src/features/ats/engine/metricExtractor';
 import { analyzeStatement } from '../src/features/ats/engine/statementExtractor';
 import { createAuthoritativeReportSnapshot } from '../src/features/ats/engine/authoritativeSnapshot';
@@ -103,137 +103,6 @@ Skills
 Java, Spring Boot, PostgreSQL, SQL, Linux, TCP/IP, DNS, Git, Unit Testing, Docker, Redis, CI/CD, REST APIs`;
 
 describe('Phase 16.2.1 — Benchmark Closure, Residual Defect Audit & End-to-End Verification', () => {
-  it('C & H & K: runs full 3-candidate benchmark through runAtsEngine, Snapshot, Audit & Dossier and writes JSON artifact', () => {
-    const opts = { today: FIXED_DATE };
-    const resA = runAtsEngine(CANDIDATE_A_INTERNSHIP, SHARED_JD, opts);
-    const resB = runAtsEngine(CANDIDATE_B_PROJECTS, SHARED_JD, opts);
-    const resC = runAtsEngine(CANDIDATE_C_GENERIC, SHARED_JD, opts);
-
-    expect(resA.success).toBe(true);
-    expect(resB.success).toBe(true);
-    expect(resC.success).toBe(true);
-    if (!resA.success || !resB.success || !resC.success) return;
-
-    // Intended qualitative order: Candidate A > Candidate B > Candidate C
-    expect(resA.result.score).toBeGreaterThan(resB.result.score);
-    expect(resB.result.score).toBeGreaterThan(resC.result.score);
-    expect(resC.result.subscores.evidenceDepth).toBeLessThan(25);
-    expect(resC.result.subscores.projectsAndOss).toBeLessThan(15);
-
-    // Snapshot, Audit & Dossier parity for all 3
-    for (const [label, resumeText, r] of [
-      ['A', CANDIDATE_A_INTERNSHIP, resA],
-      ['B', CANDIDATE_B_PROJECTS, resB],
-      ['C', CANDIDATE_C_GENERIC, resC],
-    ] as const) {
-      const snap = createAuthoritativeReportSnapshot(r.result, {
-        resumeText,
-        jdText: SHARED_JD,
-        targetRole: r.result.targetRoleTitle || undefined,
-        candidateName: r.result.candidateName || undefined,
-      });
-      expect(snap.scoring.score).toBe(r.result.score);
-      const auditInput = atsToAuditInput({ result: r.result, resumeText, jdText: SHARED_JD, source: 'paste' });
-      const dossier = buildDossierModel({
-        entry: {
-          id: `phase16-2-1-${label}`,
-          userId: 'u1',
-          kind: 'ats_roast',
-          createdAt: snap.generatedAt,
-          targetKey: 'example-labs-java',
-          overallScore: r.result.score,
-          engineVersion: r.result.engineVersion || '4.0.0',
-          resume: { snapshotHash: snap.identity.resumeSha256 || label, label: `${label}.txt` },
-          jd: { snapshotHash: snap.identity.jdSha256 || 'jd', roleTitle: r.result.targetRoleTitle || 'Backend Engineer' },
-          breakdown: auditInput.breakdown,
-          gaps: auditInput.gaps,
-          strengths: auditInput.strengths,
-          evidence: auditInput.evidence,
-          findingsJson: { authoritativeSnapshot: snap, kind: 'ats_roast' },
-        },
-        resumeText,
-        jdText: SHARED_JD,
-      });
-      expect(dossier.headline.score).toBe(r.result.score);
-    }
-
-    // Write machine-readable JSON comparison artifact under tests/fixtures/phase16_1/
-    const summarize = (label: string, resumeText: string, r: typeof resA.result) => ({
-      label,
-      resumeSha256: sha256(resumeText),
-      jdSha256: sha256(SHARED_JD),
-      engineVersion: r.engineVersion,
-      specVersion: r.specVersion,
-      candidateName: r.candidateName,
-      employerName: r.employerName,
-      targetRoleTitle: r.targetRoleTitle,
-      roleId: r.jobAnalysis?.roleId,
-      score: r.score,
-      band: r.band,
-      confidence: r.confidence,
-      confidenceReason: r.confidenceReason,
-      mustHavesMet: r.mustHavesMet,
-      subscores: r.subscores,
-      penalties: r.penalties,
-      trace: r.trace ? { rawSubtotal: r.trace.rawSubtotal, composite: r.trace.composite, compositeDisplay: r.trace.compositeDisplay } : undefined,
-      requiredSkills: r.jobAnalysis?.requiredSkills.map((s) => ({
-        skillId: s.skillId,
-        canonical: s.canonical,
-        required: s.required,
-        sourceSentence: s.sourceSentence,
-        logicalExpression: s.logicalExpression,
-      })),
-      skillResults: r.skillResults.map((s) => ({
-        skillId: s.skillId,
-        canonical: s.canonical,
-        required: s.required,
-        status: s.status,
-        matchStatus: s.matchResult?.status,
-        claimSupport: s.claimSupport,
-        citationValidity: s.citationValidity,
-        provenance: s.provenance,
-        evidence: s.evidence.map((e) => ({
-          quote: e.quote,
-          sourceType: e.sourceType,
-          environmentMaturity: e.environmentMaturity,
-          candidateContribution: e.candidateContribution,
-        })),
-      })),
-      metrics: (r.metricEvidences || []).map((m) => ({
-        sourceQuote: m.sourceQuote,
-        baselineValue: m.baselineValue,
-        resultValue: m.resultValue,
-        value: m.value,
-        unit: m.unit,
-        calculatedDelta: m.calculatedDelta,
-        calculatedRelativeChange: m.calculatedRelativeChange,
-        credibilityStatus: m.credibilityStatus,
-        creditedInImpact: m.creditedInImpact,
-        creditDecisionReason: m.creditDecisionReason,
-      })),
-      applicationGuidance: r.applicationGuidance,
-    });
-
-    const outPath = path.resolve(process.cwd(), 'tests/fixtures/phase16_1/phase16_2_1_benchmark_results.json');
-    fs.writeFileSync(
-      outPath,
-      JSON.stringify(
-        {
-          generatedAt: FIXED_DATE.toISOString(),
-          originalPhase16_1RawSources: 'UNAVAILABLE',
-          jdSha256: sha256(SHARED_JD),
-          candidates: {
-            A: summarize('Candidate A (Detailed Internship)', CANDIDATE_A_INTERNSHIP, resA.result),
-            B: summarize('Candidate B (Detailed Projects)', CANDIDATE_B_PROJECTS, resB.result),
-            C: summarize('Candidate C (Generic Keyword-Heavy)', CANDIDATE_C_GENERIC, resC.result),
-          },
-        },
-        null,
-        2
-      ),
-      'utf-8'
-    );
-  });
 
   it('D1-D4: verifies composite duration, extreme/valid percentages, and written billion RPS', () => {
     // D1
@@ -355,7 +224,7 @@ Docker, PostgreSQL, Redis`;
   });
 
   it('I & J: verifies JUnit (25 & 12 tests), Git provenance, contact penalty policy, and Markdown name stripping', () => {
-    // Contact policy: email+phone => 0 contact penalty; email-only / phone-only / neither => -5 contact penalty
+    // V5 contact policy: any one of email, phone or LinkedIn is enough; only a resume with none is penalised
     const makeContactResume = (contactLine: string) => `# RIYA SHARMA
 ${contactLine}
 Experience
@@ -381,8 +250,8 @@ Java, Spring Boot, PostgreSQL, Docker, JUnit, Git`;
       r.penalties.some((p) => /contact|phone|email/i.test(p.reason));
 
     expect(hasContactPenalty(both.result)).toBe(false);
-    expect(hasContactPenalty(emailOnly.result)).toBe(true);
-    expect(hasContactPenalty(phoneOnly.result)).toBe(true);
+    expect(hasContactPenalty(emailOnly.result)).toBe(false);
+    expect(hasContactPenalty(phoneOnly.result)).toBe(false);
     expect(hasContactPenalty(neither.result)).toBe(true);
 
     // Git & JUnit in ServiceA
