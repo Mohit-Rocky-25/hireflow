@@ -2,6 +2,9 @@
 // HireFlow v3 — Candidate Career Decision Suite (Client-Side)
 // ============================================================
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { reportError } from './lib/monitoring/errorReporter';
+// Loaded only on Vercel production builds, so dev servers and other hosts never request it.
+const VercelAnalytics = React.lazy(() => import('@vercel/analytics/react').then((m) => ({ default: m.Analytics })));
 import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { useStore } from './store/useStore';
 import { CinematicLoader } from './components/Loader/CinematicLoader';
@@ -36,6 +39,8 @@ const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then(
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
 const CredentialOpportunityEnginePage = React.lazy(() => import('./features/suite/credentials/CredentialOpportunityEnginePage').then((m) => ({ default: m.CredentialOpportunityEnginePage })));
 const CareersDataExplorer = React.lazy(() => import('./careers-core/dev/CareersDataExplorer').then((m) => ({ default: m.CareersDataExplorer })));
+const PrivacyPage = React.lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = React.lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.TermsPage })));
 const YourDataPage = React.lazy(() => import('./pages/data/YourDataPage').then((m) => ({ default: m.YourDataPage })));
 const ScanHistoryPage = React.lazy(() => import('./pages/history/ScanHistoryPage').then((m) => ({ default: m.ScanHistoryPage })));
 const SavedJdLibraryPage = React.lazy(() => import('./pages/jd-library/SavedJdLibraryPage').then((m) => ({ default: m.SavedJdLibraryPage })));
@@ -76,6 +81,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'HireFlow — Free Candidate-Side Career Toolkit',
   '/demo': 'TalentLens — Role Benchmark & Fit Evaluation | HireFlow',
   '/tools': 'Central Tools Hub | HireFlow',
+  '/privacy': 'Privacy Policy | HireFlow',
+  '/terms': 'Terms of Use | HireFlow',
   '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
   '/tools/build-briefs': 'Project Briefs — Production Portfolio Engine | HireFlow',
   '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',
@@ -178,6 +185,7 @@ class ToolErrorBoundary extends React.Component<{ children: React.ReactNode }, E
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('HireFlow Error Boundary caught an exception:', error, errorInfo);
+    reportError(error, 'react');
   }
 
   render() {
@@ -255,6 +263,12 @@ export default function App() {
       <AuthProvider>
       <ProfileProvider>
         <BrowserRouter>
+          {/* Cookieless page counts (Vercel Web Analytics). Query strings are dropped before sending. */}
+          {import.meta.env.PROD && import.meta.env.VITE_ON_VERCEL && (
+            <Suspense fallback={null}>
+              <VercelAnalytics beforeSend={(e) => ({ ...e, url: e.url.split('?')[0].split('#')[0] })} />
+            </Suspense>
+          )}
           <CloudSyncBanner />
           <RouteChangeHandler />
           <Suspense fallback={<RouteFallback />}>
@@ -326,6 +340,8 @@ export default function App() {
             <Route path="/tools/checker" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             {import.meta.env.DEV && <Route path="/dev/careers-data" element={<CareersDataExplorer />} />}
             <Route path="/data" element={<YourDataPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/settings" element={<RedirectWithSearch to="/data" />} />
             <Route path="/history" element={<ScanHistoryPage />} />
             <Route path="/jd-library" element={<SavedJdLibraryPage />} />

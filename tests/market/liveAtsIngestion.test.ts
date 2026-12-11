@@ -1,3 +1,4 @@
+import FLAGSHIP_REGISTRY from '../../src/data/market/registry/flagshipRegistry.json';
 // ============================================================
 // HireFlow — Live ATS Market Ingestion & Provenance Tests
 // Verifies 3-day dynamic live ATS ingestion pipeline and data integrity
@@ -19,12 +20,13 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
     expect(LIVE_MARKET_INDEX).toBeDefined();
     expect(LIVE_MARKET_INDEX.cadence).toBe('3-days');
     expect(LIVE_MARKET_INDEX.totalLiveRoles).toBeGreaterThan(100);
-    expect(LIVE_MARKET_INDEX.companyCount).toBe(33);
-    expect(LIVE_MARKET_INDEX.companies.length).toBe(33);
+    // One index entry per job board in the sync registry.
+    expect(LIVE_MARKET_INDEX.companyCount).toBe(FLAGSHIP_REGISTRY.length);
+    expect(LIVE_MARKET_INDEX.companies.length).toBe(FLAGSHIP_REGISTRY.length);
 
     const stats = getLiveFeedSummaryStats();
     expect(stats.totalLiveRoles).toBe(LIVE_MARKET_INDEX.totalLiveRoles);
-    expect(stats.companyCount).toBe(33);
+    expect(stats.companyCount).toBe(FLAGSHIP_REGISTRY.length);
     expect(stats.cadence).toBe('3-days');
   });
 
@@ -46,11 +48,11 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
       for (const role of companyData.roles) {
         totalCheckedRoles++;
         // Check role ID
-        expect(role.id).toMatch(/^(gh|lever)-/);
+        expect(role.id).toMatch(/^(gh|lever|ashby|sr)-/);
         // Check valid title
         expect(role.title.trim().length).toBeGreaterThan(0);
         // Check provenance source
-        expect(role.source).toMatch(/Official .* (Lever|Greenhouse) ATS Feed/);
+        expect(role.source).toMatch(/Official .* (Lever|Greenhouse|Ashby|SmartRecruiters) job board/);
         expect(role.sourceUrl).toMatch(/^https:\/\//);
         expect(role.confidence).toBe('high');
         expect(role.status).toBe('verified');
@@ -58,6 +60,11 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
         expect(role.contentHash).toMatch(/^[a-f0-9]{64}$/);
         // Check competencies
         expect(role.competencies.length).toBeGreaterThan(0);
+        // Copyright: only facts and HireFlow's own summary are stored, never the posting's text
+        expect(role.fullText).toBeUndefined();
+        expect(role.responsibilities).toBeUndefined();
+        expect(role.requiredQualifications).toBeUndefined();
+        expect(role.desc.length).toBeLessThan(400);
       }
     }
 

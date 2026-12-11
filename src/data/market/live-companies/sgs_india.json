@@ -1,0 +1,74 @@
+{
+  "companyId": "sgs_india",
+  "companyName": "SGS India Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "sgs",
+  "tier": "GCC",
+  "sector": "Inspection, Verification, Testing & Certification Tech",
+  "headquarters": "Mumbai, Maharashtra",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 2,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-743999942422153",
+      "title": "Inspection Engineer- Mechanical (location Baroda)",
+      "level": "Mid-Level",
+      "desc": "Inspection Engineer- Mechanical (location Baroda) at SGS India Private Limited, Inspection and Field Testing (Vadodara, India). The posting centres on AWS. It asks for 5+ years of experience and a bachelor's degree.",
+      "location": "Vadodara, India",
+      "workplaceType": "unspecified",
+      "department": "Inspection and Field Testing",
+      "source": "Official SGS India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/sgs/743999942422153",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "e4832444aff602179d1d8e7e15289f8447334ef33b7048924393929118886132",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Contract"
+      }
+    },
+    {
+      "id": "sr-743999923537193",
+      "title": "Senior Architect (Lothal Gujarat)",
+      "level": "Staff",
+      "desc": "Senior Architect (Lothal Gujarat) at SGS India Private Limited, Certification, Consulting, Training and Other Services (Ahmedabad, GJ, India).",
+      "location": "Ahmedabad, GJ, India",
+      "workplaceType": "unspecified",
+      "department": "Certification, Consulting, Training and Other Services",
+      "source": "Official SGS India Private Limited SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/sgs/743999923537193",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "3d33f4a446d2d97f59523771a34a2ffc7d8667e03438cd0add4640b26c84f74b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "toolsAndTech": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

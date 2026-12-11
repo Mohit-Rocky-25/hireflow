@@ -1847,3 +1847,22 @@ export const findCompanyBySlug = (slug: string, companyCatalog: Company[] = []):
     );
   });
 };
+
+/**
+ * The job text TalentLens analyses for a role. Live openings carry facts, not the posting's prose,
+ * so the text is assembled from title, summary, requirement facts and skills.
+ */
+export function roleJdText(role: Role, companyName: string): string {
+  const skills = Array.from(new Set([...(role.requiredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean), ...(role.toolsAndTech || [])]));
+  return [
+    `${role.title} at ${companyName}${role.level ? ` (${role.level})` : ''}`,
+    role.desc,
+    role.aboutRole,
+    ...(role.responsibilities || []),
+    ...(role.requiredQualifications || []),
+    skills.length ? `Skills: ${skills.join(', ')}` : '',
+    role.competencies?.length ? `Competencies: ${role.competencies.join(', ')}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}

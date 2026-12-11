@@ -155336,8 +155336,9 @@ import { enrichCompanyWithLiveFeed, getStandaloneLiveCompanies } from '../../dat
 import { enrichCompanyWithCampusPrograms } from '../../data/market/campusProgramsLoader';
 import { enrichCompanyWithBigTechGrounding } from '../../data/market/bigTechGroundingLoader';
 import { normalizeTier } from './engine/skillStateEngine';
+import { rewriteTemplatedRoles } from './roleProfileWriter';
 
-export const COMPANIES: Company[] = deduplicateCompanies<Company>(
+export const COMPANIES: Company[] = rewriteTemplatedRoles(deduplicateCompanies<Company>(
   attachProvenance([
     ...getStandaloneLiveCompanies(),
     ...RAW_COMPANIES,
@@ -155350,7 +155351,7 @@ export const COMPANIES: Company[] = deduplicateCompanies<Company>(
   const withLive = enrichCompanyWithLiveFeed(c);
   const withCampus = enrichCompanyWithCampusPrograms(withLive);
   return enrichCompanyWithBigTechGrounding(withCampus);
-});
+}));
 
 // TALENTLENS™ AI ENGINE v7 — 6-Layer Anti-Gaming Analysis
 // ════════════════════════════════════════════════════════════

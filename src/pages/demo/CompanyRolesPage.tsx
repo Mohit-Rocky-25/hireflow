@@ -15,6 +15,7 @@ import {
   generateImprovementPlan,
   runMarketIntelligenceEngine,
   analyzeRoleMatch,
+  roleJdText,
 } from './talentLensEngine';
 import { COMPANIES, findCompanyBySlug, type Company, type Role } from './talentLensData';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME, setCompaniesResolver } from './useTalentLensStore';
@@ -295,7 +296,7 @@ export function CompanyRolesPage() {
         // Record in Candidate OS Audit Journal
         void (async () => {
           try {
-            const jdRawText = selectedRole.desc || selectedRole.fullText || `${selectedRole.title} at ${company.name}. Competencies: ${selectedRole.competencies?.join(', ') || ''}`;
+            const jdRawText = selectedRole.fullText || roleJdText(selectedRole, company.name);
             const auditInput = talentlensToAuditInput({
               result: analysisResult,
               resumeText,
@@ -711,7 +712,7 @@ export function CompanyRolesPage() {
               company={company}
               audit={latestTlAuditEntry}
               resumeText={resumeText}
-              jdText={selectedRole?.desc || selectedRole?.fullText || `${selectedRole?.title} at ${company.name}`}
+              jdText={selectedRole ? selectedRole.fullText || roleJdText(selectedRole, company.name) : undefined}
               onBackToRoles={handleBackToRoles}
               onChangeCompany={handleChangeCompany}
               onNewResume={handleNewResume}

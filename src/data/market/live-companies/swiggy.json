@@ -1,0 +1,15 @@
+{
+  "companyId": "swiggy",
+  "companyName": "Swiggy",
+  "ats": "smartrecruiters",
+  "slug": "swiggy",
+  "tier": "Unicorn",
+  "sector": "Food Tech",
+  "headquarters": "Bangalore",
+  "website": "https://swiggy.com/careers",
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 0,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

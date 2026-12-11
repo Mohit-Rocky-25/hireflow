@@ -30,7 +30,13 @@ export function Footer() {
               Methodology
             </Link>
             <Link to="/data" className="hover:text-sp-primary-text transition-colors">
-              Your Data & Privacy
+              Your Data
+            </Link>
+            <Link to="/privacy" className="hover:text-sp-primary-text transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-sp-primary-text transition-colors">
+              Terms
             </Link>
           </nav>
         </div>

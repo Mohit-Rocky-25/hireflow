@@ -30,4 +30,8 @@ export const AI_PIPELINE = {
   /** Server: Gemini calls allowed per minute per instance, under the free tier's limit, so a burst of
    *  users gets a clear "busy, rules used" answer instead of a provider error for everyone. */
   serverCallsPerMinute: 12,
+  /** Shared across all servers (Upstash Redis): AI calls per UTC day for the whole site. Override with AI_DAILY_LIMIT. */
+  dailyCallLimit: 400,
+  /** Shared across all servers: AI calls per visitor per UTC day. Override with AI_DAILY_LIMIT_PER_VISITOR. */
+  dailyCallLimitPerVisitor: 25,
 } as const;

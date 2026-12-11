@@ -749,8 +749,9 @@ async function runVerification() {
     {
       label: 'CRED Benchmark (CRED)',
       companyId: 'cred',
-      roleTitle: 'cloud security engineer',
-      roleLevel: 'Mid-Level',
+      // A catalogue role, not a live posting: live postings close and drop out of the sync.
+      roleTitle: 'Security Engineer',
+      roleLevel: 'Senior',
       resume: ARCHETYPES.average,
     },
   ];
@@ -1656,10 +1657,10 @@ async function runVerification() {
   // Stage 2: Attribution That Attributes (Assertions A19, A29, A30)
   console.log('\n=== SECTION: SINGLE-RULE TOGGLE ATTRIBUTION ===');
 
-  // Subsection: Independence Proof on Fixed Pair (CRED Cloud Security Engineer)
+  // Subsection: Independence Proof on Fixed Pair (CRED Security Engineer, a stable catalogue role)
   console.log('\n--- Independence Proof on Fixed Pair ---');
   const fixedCompany = COMPANIES.find((c) => c.id === 'cred');
-  const fixedRole = fixedCompany?.roles.find((r) => r.title === 'cloud security engineer' && r.level === 'Mid-Level');
+  const fixedRole = fixedCompany?.roles.find((r) => r.title === 'Security Engineer' && r.level === 'Senior');
   const fixedResume = allResumes[0].text;
 
   const credBaseMatch = matchProjectsWithIntegrity({

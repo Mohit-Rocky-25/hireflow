@@ -7,7 +7,7 @@
   "sector": "AI Safety & Foundation Model Research",
   "headquarters": "Remote - India",
   "website": "https://www.anthropic.com",
-  "lastSyncedAt": "2026-12-10T16:36:54.549Z",
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,17 @@
       "id": "gh-5424310008",
       "title": "Applied AI Architect",
       "level": "Staff",
-      "desc": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
+      "desc": "Applied AI Architect at Anthropic, Applied AI (Mumbai, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Applied AI",
-      "source": "Official Anthropic Greenhouse ATS Feed",
+      "source": "Official Anthropic Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5424310008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "2241ec2215f20ed90ef04ee141e7c02ccb8f147ac4594d76ca61defae0f5edc0",
+      "contentHash": "28b45bd37b94665bb165be4e51a21503d61f539f1fd2a917f5209df819cc14c0",
       "competencies": [
         "python",
         "ml",
@@ -34,174 +35,129 @@
       "requiredSkills": [
         "Python",
         "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
         "Python",
         "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
-      "responsibilities": [
-        "Partner with account executives to deeply understand customer requirements and translate them into technical solutions, ensuring alignment between business objectives and technical implementation",
-        "Serve as the primary technical advisor to enterprise customers throughout their Claude adoption journey, from discovery to initial evaluation through deployment. You will need to coordinate internally across multiple teams &amp; stakeholders to drive customer success",
-        "Support customers building with both the Claude API and Claude for Work",
-        "Create and deliver compelling technical content tailored to different audiences. You will need to be able to spread the gamut from technical deep dives for engineering &amp; development teams up to business value focused conversations with executives",
-        "Guide technical architecture decisions and help customers integrate Claude effectively into their existing technology stack",
-        "Help customers develop evaluation frameworks to measure Claude's performance for their specific use cases",
-        "Identify common integration patterns and contribute insights back to our Product and Engineering teams",
-        "Travel occasionally within India and the APAC region to customer sites for workshops, technical deep dives, and relationship building"
-      ],
-      "requiredQualifications": [
-        "Maintain strong knowledge of the latest developments in LLM capabilities and implementation patterns",
-        "10+ years of experience in technical customer-facing roles such as Solutions Architect, Sales Engineer, or Technical Account Manager",
-        "Experience working with enterprise customers in India or the APAC region, navigating complex buying cycles involving multiple stakeholders",
-        "Experience designing scalable cloud architectures and integrating with enterprise systems"
-      ],
-      "fullText": "Applied AI Architect\n\nLocation: Mumbai, India\nDepartment: Applied AI\n\nAbout Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n\n About the role \n As an Applied AI team member at Anthropic India, you will be a Pre-Sales architect focused on becoming a trusted technical advisor helping large enterprises across India and the Asia-Pacific region understand the value of Claude and paint the vision on how they can successfully integrate and deploy Claude into their technology stack. You'll combine your deep technical expertise with customer-facing skills to architect innovative LLM solutions that address complex business challenges while maintaining our high standards for safety and reliability.\n\n Working closely with our Sales, Product, and Engineering teams, you'll guide customers from initial technical discovery through successful deployment. You'll leverage your expertise to help customers understand Claude's capabilities, develop evals, and design scalable architectures that maximize the value of our AI systems.\n\n Responsibilities: \n\n Partner with account executives to deeply understand customer requirements and translate them into technical solutions, ensuring alignment between business objectives and technical implementation\n\n Serve as the primary technical advisor to enterprise customers throughout their Claude adoption journey, from discovery to initial evaluation through deployment. You will need to coordinate internally across multiple teams &amp; stakeholders to drive customer success\n\n Support customers building with both the Claude API and Claude for Work\n\n Create and deliver compelling technical content tailored to different audiences. You will need to be able to spread the gamut from technical deep dives for engineering &amp; development teams up to business value focused conversations with executives\n\n Guide technical architecture decisions and help customers integrate Claude effectively into their existing technology stack\n\n Help customers develop evaluation frameworks to measure Claude's performance for their specific use cases\n\n Identify common integration patterns and contribute insights back to our Product and Engineering teams\n\n Travel occasionally within India and the APAC region to customer sites for workshops, technical deep dives, and relationship building\n\n Maintain strong knowledge of the latest developments in LLM capabilities and implementation patterns\n\n Collaborate across time zones with global teams while serving as the technical expert for the India market\n\n You may be a good fit if you have: \n\n 10+ years of experience in technical customer-facing roles such as Solutions Architect, Sales Engineer, or Technical Account Manager\n\n Experience working with enterprise customers in India or the APAC region, navigating complex buying cycles involving multiple stakeholders\n\n Exceptional ability to build relationships with and communicate technical concepts to diverse stakeholders to include C-suite executives, engineering &amp; IT teams, and more\n\n Strong technical communication skills with the ability to translate customer requirements between technical and business stakeholders\n\n Experience designing scalable cloud architectures and inte"
-    },
-    {
-      "id": "gh-5461252008",
-      "title": "Applied AI Architect ( Global Customers)",
-      "level": "Staff",
-      "desc": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Applied AI",
-      "source": "Official Anthropic Greenhouse ATS Feed",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5461252008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "df29c0441224b3cdd8a6fadeb3cea9014563804bc602259fa7021fad76c5cc7e",
-      "competencies": [
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "toolsAndTech": [
-        "Python",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "responsibilities": [
-        "Partner with account executives to deeply understand customer requirements and translate them into technical solutions, ensuring alignment between business objectives and technical implementation",
-        "Serve as the primary technical advisor to enterprise customers throughout their Claude adoption journey, from discovery to initial evaluation through deployment. You will need to coordinate internally across multiple teams &amp; stakeholders to drive customer success",
-        "Support customers building with both the Claude API and Claude for Work",
-        "Create and deliver compelling technical content tailored to different audiences. You will need to be able to spread the gamut from technical deep dives for engineering &amp; development teams up to business value focused conversations with executives",
-        "Guide technical architecture decisions and help customers integrate Claude effectively into their existing technology stack",
-        "Help customers develop evaluation frameworks to measure Claude's performance for their specific use cases",
-        "Identify common integration patterns and contribute insights back to our Product and Engineering teams",
-        "Travel occasionally within India and the APAC region to customer sites for workshops, technical deep dives, and relationship building"
-      ],
-      "requiredQualifications": [
-        "Maintain strong knowledge of the latest developments in LLM capabilities and implementation patterns",
-        "10+ years of experience in technical customer-facing roles such as Solutions Architect, Sales Engineer, or Technical Account Manager",
-        "Experience working with enterprise customers in India or the APAC region, navigating complex buying cycles involving multiple stakeholders",
-        "Experience designing scalable cloud architectures and integrating with enterprise systems"
-      ],
-      "fullText": "Applied AI Architect ( Global Customers)\n\nLocation: Bangalore, India\nDepartment: Applied AI\n\nAbout Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n\n About the role \n As an Applied AI team member at Anthropic India, you will be a Pre-Sales architect focused on becoming a trusted technical advisor helping large enterprises across India and the Asia-Pacific region understand the value of Claude and paint the vision on how they can successfully integrate and deploy Claude into their technology stack. You'll combine your deep technical expertise with customer-facing skills to architect innovative LLM solutions that address complex business challenges while maintaining our high standards for safety and reliability.\n\n Working closely with our Sales, Product, and Engineering teams, you'll guide customers from initial technical discovery through successful deployment. You'll leverage your expertise to help customers understand Claude's capabilities, develop evals, and design scalable architectures that maximize the value of our AI systems.\n\n Responsibilities: \n\n Partner with account executives to deeply understand customer requirements and translate them into technical solutions, ensuring alignment between business objectives and technical implementation\n\n Serve as the primary technical advisor to enterprise customers throughout their Claude adoption journey, from discovery to initial evaluation through deployment. You will need to coordinate internally across multiple teams &amp; stakeholders to drive customer success\n\n Support customers building with both the Claude API and Claude for Work\n\n Create and deliver compelling technical content tailored to different audiences. You will need to be able to spread the gamut from technical deep dives for engineering &amp; development teams up to business value focused conversations with executives\n\n Guide technical architecture decisions and help customers integrate Claude effectively into their existing technology stack\n\n Help customers develop evaluation frameworks to measure Claude's performance for their specific use cases\n\n Identify common integration patterns and contribute insights back to our Product and Engineering teams\n\n Travel occasionally within India and the APAC region to customer sites for workshops, technical deep dives, and relationship building\n\n Maintain strong knowledge of the latest developments in LLM capabilities and implementation patterns\n\n Collaborate across time zones with global teams while serving as the technical expert for the India market\n\n You may be a good fit if you have: \n\n 10+ years of experience in technical customer-facing roles such as Solutions Architect, Sales Engineer, or Technical Account Manager\n\n Experience working with enterprise customers in India or the APAC region, navigating complex buying cycles involving multiple stakeholders\n\n Exceptional ability to build relationships with and communicate technical concepts to diverse stakeholders to include C-suite executives, engineering &amp; IT teams, and more\n\n Strong technical communication skills with the ability to translate customer requirements between technical and business stakeholders\n\n Experience designing scalable cloud"
-    },
-    {
-      "id": "gh-5447368008",
-      "title": "Applied AI Architect, Partnerships",
-      "level": "Staff",
-      "desc": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Applied AI",
-      "source": "Official Anthropic Greenhouse ATS Feed",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5447368008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "db125ba5d678cb66bb6831eb46e2d30e7d973960eb0d5c74d88b72f367911a3d",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Generative AI",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging",
-        "Generative AI",
-        "Machine Learning",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
-      ],
-      "responsibilities": [
-        "Strategic Technical Partnership : Be a technical thought partner to the Anthropic GTM partnerships team, providing technical expertise to better understand the partner landscape, driving key strategic programs, and identifying opportunities to deepen partner technical capabilities. Embed with GSI and cloud partner technical teams to enable their AI practices, support troubleshooting, evangelize Anthropic in their developer communities, and serve as an escalation point for complex technical issues.",
-        "Joint Solution Development: Collaborate with partners to identify high value industry-specific GenAI applications, develop joint solutions and codify reference architectures / best practices to accelerate time to deployment",
-        "Customer Deal Support: Intervene directly to unblock strategic customer deals where partners are the primary delivery vehicle, providing deep technical expertise and solution architecture guidance.",
-        "Partner Ecosystem &amp; Events : Represent Anthropic at partner events such as GSI customer workshops, summits, and industry conferences. Lead or support partner-specific developer events, hackathons, and technical enablement sessions, especially for technically native communities.",
-        "Product Feedback: Validate and gather feedback on Anthropic's products and offerings, especially as they relate to partner use cases and deployment patterns, and deliver this feedback to relevant Anthropic teams to inform product roadmap and partner strategy.",
-        "Track record of successfully partnering with GSIs and/or cloud providers to solve complex technical challenges, from initial solution design through customer delivery",
-        "Exceptional ability to build relationships with and communicate technical concepts to diverse stakeholders to include C-suite executives, engineering &amp; IT teams, and more",
-        "Strong presentation &amp; technical communication skills with the ability to translate requirements between technical and business stakeholders"
-      ],
-      "requiredQualifications": [
-        "10+ years of experience in technical customer-facing/partner-facing roles such as Solutions Architect, Sales Engineer, Partner Sales Engineer",
-        "Experience designing scalable cloud architectures and integrating with enterprise systems"
-      ],
-      "fullText": "Applied AI Architect, Partnerships\n\nLocation: Bangalore, India\nDepartment: Applied AI\n\nAbout Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n\n About the role \n As a Partners Solutions Architect on the Applied AI team at Anthropic, you will be a Pre-Sales architect focused on cultivating technical relationships with our Global and Regional System Integrators (GSIs/RSIs), and our cloud partners . You will strengthen our relationships with key partners to accelerate indirect revenue, enable their AI practices, and execute on long-term GTM strategy.\n\n Responsibilities: \n\n Strategic Technical Partnership : Be a technical thought partner to the Anthropic GTM partnerships team, providing technical expertise to better understand the partner landscape, driving key strategic programs, and identifying opportunities to deepen partner technical capabilities. Embed with GSI and cloud partner technical teams to enable their AI practices, support troubleshooting, evangelize Anthropic in their developer communities, and serve as an escalation point for complex technical issues.\n\n Joint Solution Development: Collaborate with partners to identify high value industry-specific GenAI applications, develop joint solutions and codify reference architectures / best practices to accelerate time to deployment\n\n Customer Deal Support: Intervene directly to unblock strategic customer deals where partners are the primary delivery vehicle, providing deep technical expertise and solution architecture guidance.\n\n Partner Ecosystem &amp; Events : Represent Anthropic at partner events such as GSI customer workshops, summits, and industry conferences. Lead or support partner-specific developer events, hackathons, and technical enablement sessions, especially for technically native communities.\n\n Product Feedback: Validate and gather feedback on Anthropic's products and offerings, especially as they relate to partner use cases and deployment patterns, and deliver this feedback to relevant Anthropic teams to inform product roadmap and partner strategy.\n\n You may be a good fit if you have: \n\n 10+ years of experience in technical customer-facing/partner-facing roles such as Solutions Architect, Sales Engineer, Partner Sales Engineer\n\n Track record of successfully partnering with GSIs and/or cloud providers to solve complex technical challenges, from initial solution design through customer delivery\n\n Exceptional ability to build relationships with and communicate technical concepts to diverse stakeholders to include C-suite executives, engineering &amp; IT teams, and more\n\n Strong presentation &amp; technical communication skills with the ability to translate requirements between technical and business stakeholders\n\n Experience designing scalable cloud architectures and integrating with enterprise systems\n\n Familiarity with common LLM frameworks and tools or a background in machine learning or data science\n\n Excitement for engaging in cross-organizational collaboration, working through trade-offs, and balancing competing priorities\n\n A love of teaching, mentoring, and helping others succeed\n\n Passion for thinking creatively about how to use technology in a way that is safe and beneficial, and ul"
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
     },
     {
       "id": "gh-5486776008",
       "title": "Applied AI Architect, Beneficial Deployment",
       "level": "Staff",
-      "desc": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build ben...",
+      "desc": "Applied AI Architect, Beneficial Deployment at Anthropic, Applied AI (Bangalore, India). The posting centres on Feature Engineering and Computer Science Fundamentals. It asks for a bachelor's degree.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Applied AI",
-      "source": "Official Anthropic Greenhouse ATS Feed",
+      "source": "Official Anthropic Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
-      "lastVerified": "2026-12-10T16:36:54.549Z",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "a8a74ea747fa7832405e65d58f3609e74db2ec327982ee2517eabe6885f2f343",
+      "contentHash": "018ae3298da6ec1aa4400494f901e5585ce60448045b6dbffaa707278dd201ff",
       "competencies": [
-        "react",
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5461252008",
+      "title": "Applied AI Architect ( Global Customers)",
+      "level": "Staff",
+      "desc": "Applied AI Architect ( Global Customers) at Anthropic, Applied AI (Bangalore, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Applied AI",
+      "source": "Official Anthropic Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5461252008",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "25ce6181cae57a1b7b85d3b8afa9deefcf969c75846a4f6db6c0cab294e67a70",
+      "competencies": [
+        "python",
+        "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Next.js",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Python",
+        "Machine Learning",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
+      "preferredSkills": [],
       "toolsAndTech": [
-        "Next.js",
-        "Computer Science Fundamentals",
-        "Feature Engineering"
+        "Python",
+        "Machine Learning",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
       ],
-      "responsibilities": [
-        "Serve as the primary technical advisor to priority partners from discovery through deployment, turning their priorities into scoped use cases with clear measures of success.",
-        "Design and demo solutions with Claude, the API and Claude Code across education, health and economic mobility.",
-        "Support a portfolio of scaled accounts through learning sessions and enablement.",
-        "Guide partners through security review, data governance and procurement.",
-        "Run workshops and trainings that build AI fluency across partner teams.",
-        "Build reusable assets (reference designs, connectors, prompt and eval templates) so one partner's work helps the next.",
-        "Spot patterns across partners, bring field insight back to Product and Research, and help partners measure what changed.",
-        "Travel regularly to partner sites for workshops, technical deep dives and relationship building."
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5447368008",
+      "title": "Applied AI Architect, Partnerships",
+      "level": "Staff",
+      "desc": "Applied AI Architect, Partnerships at Anthropic, Applied AI (Bangalore, India). The posting centres on Generative AI, Machine Learning, Feature Engineering and Root Cause Analysis & Debugging, plus 1 more skill. It asks for 10+ years of experience and a bachelor's degree.",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Applied AI",
+      "source": "Official Anthropic Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5447368008",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "103ec0b1a3c22b7d184e0d5311378235eedf4111192c99aa36d2a2d4d1b2cddf",
+      "competencies": [
+        "ml",
+        "systemdesign"
       ],
-      "requiredQualifications": [
-        "7-10 years in customer-facing technical roles such as solutions architecture, sales engineering, research, forward-deployed engineering or technical consulting.",
-        "Experience working with nonprofits, research organizations or public institutions in India, including how they buy, adopt, and govern technology.",
-        "Hands-on experience building with LLM APIs: you have built and evaluated working prototypes or agents, and can guide a partner's own engineers on architecture and evals."
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
       ],
-      "fullText": "Applied AI Architect, Beneficial Deployment\n\nLocation: Bangalore, India\nDepartment: Applied AI\n\nAbout Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n\n About Beneficial Deployments \n Beneficial Deployments ensures AI reaches and benefits the communities that need it most. We partner with nonprofits, foundations, and mission-driven organizations to deploy Claude in education, global health, economic mobility, and life sciences — focusing on raising the floor for those who need it most.\n\n About the Role \n We're looking for an Applied AI Architect to join Beneficial Deployments in India. You'll be the technical lead for nonprofits, research organizations and public institutions across education, health and economic mobility. You'll run discovery with partners, build alongside their teams, support a wider portfolio of accounts through learning sessions, and show what's possible. What works in India can become a model for the rest of the world.\n\n Responsibilities \n \n Serve as the primary technical advisor to priority partners from discovery through deployment, turning their priorities into scoped use cases with clear measures of success.\n\n Design and demo solutions with Claude, the API and Claude Code across education, health and economic mobility.\n\n Support a portfolio of scaled accounts through learning sessions and enablement.\n\n Guide partners through security review, data governance and procurement.\n\n Run workshops and trainings that build AI fluency across partner teams.\n\n Build reusable assets (reference designs, connectors, prompt and eval templates) so one partner's work helps the next.\n\n Spot patterns across partners, bring field insight back to Product and Research, and help partners measure what changed.\n\n Travel regularly to partner sites for workshops, technical deep dives and relationship building.\n\n You Might Be a Good Fit If You Have \n \n 7-10 years in customer-facing technical roles such as solutions architecture, sales engineering, research, forward-deployed engineering or technical consulting.\n\n Experience working with nonprofits, research organizations or public institutions in India, including how they buy, adopt, and govern technology.\n\n A track record of making technology stick inside organizations with many stakeholders.\n\n Hands-on experience building with LLM APIs: you have built and evaluated working prototypes or agents, and can guide a partner's own engineers on architecture and evals. \n\n Clear written and spoken communication across a broad audience. The ability to explain technical tradeoffs to program leads, field teams and executives.\n\n Patience with long partnership cycles, a knack for knowing how to make them go smoothly, and real care for public benefit.\n\n Comfort operating in ambiguity: you bring clarity to fuzzy problems, wear multiple hats and do whatever it takes to further the mission.\n\n Bonus if you work in Indian languages or have built multilingual products.\n\n Logistics \n Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience\n\n Required field of study: A field relevant to the role as demonstrated through coursework, training, or professional experience\n\n Minimum years"
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Generative AI",
+        "Machine Learning",
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
     }
   ]
 }

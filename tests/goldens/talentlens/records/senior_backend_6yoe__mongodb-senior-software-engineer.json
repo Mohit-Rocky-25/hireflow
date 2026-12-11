@@ -1,17 +1,11 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 48,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
       "id": "java",
-      "status": "mentioned",
-      "confidenceTag": "Low",
-      "score": 40
-    },
-    {
-      "id": "golang",
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
@@ -47,6 +41,12 @@
       "score": 40
     },
     {
+      "id": "concurrency",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
       "id": "systemdesign",
       "status": "demonstrated",
       "confidenceTag": "High",
@@ -66,29 +66,44 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fullstack-ecommerce",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "React",
-        "TypeScript"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.3
+      "relevance": 0.43
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "React",
-        "TypeScript"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 48,
-      "afterScore": 48,
+      "beforeScore": 47,
+      "afterScore": 47,
       "delta": 0
+    },
+    {
+      "skills": [
+        "React"
+      ],
+      "beforeScore": 47,
+      "afterScore": 49,
+      "delta": 2
     }
   ],
   "first3Rewrites": [
     {
-      "input": "// Intent: 6 YoE Senior Backend Engineer with distributed systems expertise, architecture ownership, Golang, and high scale.",
-      "output": "// Intent: 6 YoE Senior Backend Engineer with distributed systems expertise, architecture ownership, Golang, and high scale, with [add: measured metric, if available]."
+      "input": "Architecture: Distributed Systems, High Availability, Microservices, System Design, DSA, Algorithms, Concurrency, Raft Consensus, Security",
+      "output": "Architecture: Distributed Systems, High Availability, Microservices, System Design, DSA, Algorithms, Concurrency, Raft Consensus, Security"
     },
     {
       "input": "DevOps & Cloud: Kubernetes, Docker, AWS, Terraform, Prometheus, CI/CD, Linux, Git",

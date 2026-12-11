@@ -1,0 +1,73 @@
+{
+  "companyId": "worldquant_india",
+  "companyName": "WorldQuant Research (India) Private Limited",
+  "ats": "greenhouse",
+  "slug": "worldquant",
+  "tier": "Product MNC",
+  "sector": "Quantitative Investment Management & Alpha Research",
+  "headquarters": "Mumbai, Maharashtra",
+  "website": "",
+  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "liveRoleCount": 1,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4704097006",
+      "title": "Senior Engineer",
+      "level": "Senior",
+      "desc": "Senior Engineer at WorldQuant Research (India) Private Limited, Investment Operations (New Delhi). The posting centres on Data Governance & Quality, Git, Python and C, plus 9 more skills. It asks for 5+ years of experience.",
+      "location": "New Delhi",
+      "workplaceType": "unspecified",
+      "department": "Investment Operations",
+      "source": "Official WorldQuant Research (India) Private Limited Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4704097006",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "f971ac5e9d8116401cd578025b8a7b417909895eeac9bed8771ba556ba76da00",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Git",
+        "Python",
+        "C",
+        "C++",
+        "Linux",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Docker",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Data Governance & Quality",
+        "Git",
+        "Python",
+        "C",
+        "C++",
+        "Linux",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Docker",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

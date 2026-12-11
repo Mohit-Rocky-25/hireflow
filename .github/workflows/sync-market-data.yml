@@ -45,7 +45,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
           # Stage live market data changes
-          git add src/data/market/live-companies/
+          git add src/data/market/live-companies/ src/data/market/registry/
           
           # Check if there are changes to commit
           if git diff --staged --quiet; then

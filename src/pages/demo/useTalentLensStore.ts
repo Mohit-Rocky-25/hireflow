@@ -163,11 +163,33 @@ export const useTalentLensStore = create<TalentLensState>()(
     }),
     {
       name: 'hireflow_talentlens_session_v1',
-      storage: createJSONStorage(() => ({
-        getItem: () => null,
-        setItem: () => {},
-        removeItem: () => {},
-      })),
+      // Session-only (cleared when the tab closes): a refresh keeps your resume, filters, company, role
+      // and result. Whole company objects are not stored; they are looked up again by id.
+      storage: createJSONStorage(() => {
+        try {
+          return window.sessionStorage;
+        } catch {
+          return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+        }
+      }),
+      partialize: (s) => ({
+        resumeText: s.resumeText,
+        resumeFileName: s.resumeFileName,
+        uploadMode: s.uploadMode,
+        companySearch: s.companySearch,
+        industryFilter: s.industryFilter,
+        tierFilter: s.tierFilter,
+        depthFilter: s.depthFilter,
+        selectedCompanyId: s.selectedCompanyId,
+        selectedRoleTitle: s.selectedRoleTitle,
+        result: s.result,
+        step: s.step,
+      }),
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        // A result without its role can't be shown; fall back to choosing the role again.
+        if (state.step === 3 && (!state.result || !state.selectedRoleTitle)) state.step = state.selectedCompanyId ? 2 : 1;
+      },
     }
   )
 );

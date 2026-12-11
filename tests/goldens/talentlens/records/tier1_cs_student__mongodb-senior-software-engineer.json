@@ -1,17 +1,11 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 53,
-  "band": "Moderate",
+  "score": 48,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "java",
-      "status": "demonstrated",
-      "confidenceTag": "High",
-      "score": 85
-    },
-    {
-      "id": "golang",
       "status": "demonstrated",
       "confidenceTag": "High",
       "score": 85
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 70
+    },
+    {
       "id": "systemdesign",
       "status": "demonstrated",
       "confidenceTag": "High",
@@ -55,8 +55,8 @@
   ],
   "strengths": [
     "java",
-    "golang",
     "databases",
+    "concurrency",
     "systemdesign"
   ],
   "parseSummary": {
@@ -67,12 +67,12 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fullstack-ecommerce",
+      "id": "brief-nextjs-ecommerce-webhook",
       "closes": [
         "React",
         "TypeScript"
       ],
-      "relevance": 0.22
+      "relevance": 0.43
     }
   ],
   "scorePathSteps": [
@@ -81,24 +81,24 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 53,
-      "afterScore": 54,
-      "delta": 1
+      "beforeScore": 48,
+      "afterScore": 52,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 54,
-      "afterScore": 54,
+      "beforeScore": 52,
+      "afterScore": 52,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 54,
-      "afterScore": 56,
+      "beforeScore": 52,
+      "afterScore": 54,
       "delta": 2
     }
   ],

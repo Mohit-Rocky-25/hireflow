@@ -3,6 +3,7 @@
 // Token-driven, dark, flat high-contrast input system
 // ============================================================
 
+import { Link } from 'react-router-dom';
 import React, { useMemo } from 'react';
 import { AiReadingToggle } from './AiReadingToggle';
 import { FileText, Search, ScanLine, AlertCircle, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -337,6 +338,10 @@ export const AtsInputSection: React.FC<Props> = ({
                 Every verdict quotes your resume. Nothing is invented.
               </p>
             )}
+            <p className="text-[12.5px] text-silver/80 text-center">
+              By checking you agree to the <Link to="/terms" className="text-sky hover:underline">terms</Link>. How your resume is handled:{' '}
+              <Link to="/privacy" className="text-sky hover:underline">privacy policy</Link>.
+            </p>
           </>
         )}
       </div>

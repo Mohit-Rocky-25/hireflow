@@ -2,7 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
-import { STATUS_CONFIG, formatCompetencyName } from '../talentLensEngine';
+import { STATUS_CONFIG, formatCompetencyName, roleJdText } from '../talentLensEngine';
+import { TalentLensAiPanel } from './TalentLensAiPanel';
 import { buildSkillStates, extractResumeParseSummary, type SkillState } from '../engine/skillStateEngine';
 import { matchProjectsWithIntegrity } from '../engine/projectMatcherIntegrity';
 import { ExplainScorePanel } from './ExplainScorePanel';
@@ -118,7 +119,7 @@ export function AnalysisResultView({
     ? 'bg-black text-pale-yellow border-pale-yellow/40'
     : 'bg-black text-danger border-danger/50';
 
-  const effectiveJdText = jdText || selectedRole.desc || selectedRole.fullText || `${selectedRole.title} at ${company.name}. Competencies: ${selectedRole.competencies?.join(', ') || ''}`;
+  const effectiveJdText = jdText || selectedRole.fullText || roleJdText(selectedRole, company.name);
   const effectiveAudit: AuditEntry = audit || {
     schemaVersion: 1,
     id: 'tl-audit-' + Date.now(),
@@ -725,6 +726,8 @@ export function AnalysisResultView({
           </span>
         </div>
       </div>
+
+      {!isInvalid && resumeText && <TalentLensAiPanel resumeText={resumeText} jdText={effectiveJdText} roleTitle={selectedRole.title} />}
 
       {/* Company context */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-5">
