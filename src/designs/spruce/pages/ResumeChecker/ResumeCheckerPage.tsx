@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { fixGapLabel } from '@/features/ats/reportLabels';
 import { SpruceRewrites, SpruceLearningPlan } from './RoasterPlanSections';
 import React, { useState } from 'react';
@@ -346,6 +347,10 @@ export function SpruceResumeCheckerPage() {
                   <span>{isScanning ? 'Scanning Profile...' : 'Scan & Roast Resume'}</span>
                   {!isScanning && <ArrowRight className="w-4 h-4 ml-1" />}
                 </Button>
+                <p className="sp-caption text-sp-muted text-center">
+                  By scanning you agree to the <Link to="/terms" className="text-sp-link hover:underline">terms</Link>. How your resume is handled:{' '}
+                  <Link to="/privacy" className="text-sp-link hover:underline">privacy policy</Link>.
+                </p>
 
                 {isScanning && (
                   <div className="mt-4 space-y-2">

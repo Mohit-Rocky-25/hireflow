@@ -104,6 +104,7 @@
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@fontsource/inconsolata": "^5.3.0",
     "@supabase/supabase-js": "^2.118.0",
+    "@vercel/analytics": "^2.0.1",
     "docx": "^9.9.0",
     "lucide-react": "^1.47.0",
     "mammoth": "^1.13.0",

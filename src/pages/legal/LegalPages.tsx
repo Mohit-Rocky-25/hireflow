@@ -1,0 +1,166 @@
+// ============================================================
+// Privacy policy (/privacy) and terms of use (/terms).
+// Written to match what the code actually does: rule-based scoring in the browser, optional AI reading
+// through HireFlow's server, optional account sync, Vercel Analytics and an error log without resume text.
+// Drafts for the owner's review; not legal advice.
+// ============================================================
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
+import { LEGAL } from '../../config/legal';
+
+function Contact() {
+  return LEGAL.contactEmail ? (
+    <a href={`mailto:${LEGAL.contactEmail}`} className="text-sky hover:underline">
+      {LEGAL.contactEmail}
+    </a>
+  ) : (
+    <span className="text-silver">the contact email shown here (being added before public launch)</span>
+  );
+}
+
+function Layout({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <PublicNavbar />
+      <main className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6">
+        <p className="text-[14px] text-sky">Effective {LEGAL.effectiveDate}</p>
+        <h1 className="mt-2 text-[40px] leading-tight text-white sm:text-[52px]">{title}</h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-silver">{lead}</p>
+        <div className="legal-prose mt-12 space-y-10 text-[16px] leading-[1.75] text-neutral-200">{children}</div>
+        <p className="mt-16 border-t border-charcoal pt-6 text-[14px] text-silver">
+          See also: <Link to="/privacy" className="text-sky hover:underline">Privacy policy</Link> ·{' '}
+          <Link to="/terms" className="text-sky hover:underline">Terms of use</Link> ·{' '}
+          <Link to="/data" className="text-sky hover:underline">Your data on this device</Link>
+        </p>
+      </main>
+    </div>
+  );
+}
+
+function S({ h, children }: { h: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="text-[26px] leading-snug text-white">{h}</h2>
+      <div className="mt-3 space-y-3">{children}</div>
+    </section>
+  );
+}
+
+const ul = 'list-disc space-y-1.5 pl-5 marker:text-sky';
+
+export function PrivacyPage() {
+  return (
+    <Layout title="Privacy policy" lead="HireFlow is built so that your resume stays with you. This page explains what we handle, where it goes, and how to remove it.">
+      <S h="The short version">
+        <ul className={ul}>
+          <li>Resume scoring runs in your browser. Without an account, your resume and results stay on your device.</li>
+          <li>AI reading is optional. When you turn it on, your resume (with name, email, phone and links removed) and the job text are sent to Google Gemini through our server.</li>
+          <li>If you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
+          <li>We don&apos;t sell your data or use it for advertising.</li>
+        </ul>
+      </S>
+
+      <S h="What we handle and why">
+        <ul className={ul}>
+          <li>
+            <strong className="text-white">Resume and job text you paste or upload.</strong> Used only to score and explain the match you asked for. Without an account it is kept in your browser&apos;s storage on this device.
+          </li>
+          <li>
+            <strong className="text-white">Account details</strong> (only if you sign in): your email and sign-in provider, plus the scans, plans and files you choose to save. Stored with our database provider, Supabase, in your private account; other users can&apos;t see it.
+          </li>
+          <li>
+            <strong className="text-white">Usage counts:</strong> page visits and basic device information through Vercel Web Analytics, which doesn&apos;t use cookies or identify you.
+          </li>
+          <li>
+            <strong className="text-white">Error reports:</strong> when something breaks, the page address, error message and browser type. Error reports never include resume or job text.
+          </li>
+          <li>
+            <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per visitor per day using a scrambled code made from your IP address and the date. The IP itself isn&apos;t stored, and the count is deleted after two days.
+          </li>
+        </ul>
+      </S>
+
+      <S h="Optional AI reading">
+        <p>
+          When you choose AI reading in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to Google&apos;s Gemini API. Every quote the AI returns is checked word for word against your resume before we show it. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
+        </p>
+        <p>
+          Google processes this text under its Gemini API terms. On Google&apos;s free tier, Google may use submitted content to improve its products. If you don&apos;t want that, leave AI reading off: everything else works without it.
+        </p>
+      </S>
+
+      <S h="Job and company information">
+        <p>
+          Openings in TalentLens come from employers&apos; public job boards. We keep facts (title, level, location, skills, years asked for) and a link to the original posting; the employer&apos;s own wording stays on their site.
+        </p>
+      </S>
+
+      <S h="How long we keep it">
+        <ul className={ul}>
+          <li>Without an account: until you clear it on the <Link to="/data" className="text-sky hover:underline">Your data</Link> page or clear your browser data. Session data is cleared when you close the tab.</li>
+          <li>With an account: until you delete the item or ask us to delete your account.</li>
+          <li>Analytics and error reports: kept by Vercel for its standard retention period.</li>
+        </ul>
+      </S>
+
+      <S h="Your rights">
+        <p>
+          Under India&apos;s Digital Personal Data Protection Act, 2023, you can ask to see, correct or erase the personal data we hold about you, withdraw consent, and raise a grievance. Write to <Contact />. We aim to reply within 30 days.
+        </p>
+        <p>If you are under 18, please use HireFlow with a parent&apos;s or guardian&apos;s permission.</p>
+      </S>
+
+      <S h="Security">
+        <p>
+          Connections are encrypted (HTTPS). Account data is protected by row-level security so each account can only read its own records. Our AI key stays on the server and is never sent to your browser.
+        </p>
+      </S>
+
+      <S h="Changes">
+        <p>If we change how we handle data, we&apos;ll update this page and its effective date. Significant changes will be shown in the app.</p>
+      </S>
+    </Layout>
+  );
+}
+
+export function TermsPage() {
+  return (
+    <Layout title="Terms of use" lead="The rules for using HireFlow. Plain language, kept short.">
+      <S h="What HireFlow is">
+        <p>
+          HireFlow offers free career tools: resume checks against a job post, role and company comparisons, project ideas, courses and career-path information for the Indian job market. It is run by {LEGAL.operator} in {LEGAL.country}.
+        </p>
+      </S>
+      <S h="Guidance, not a guarantee">
+        <ul className={ul}>
+          <li>Scores, matches, timelines and pay figures are estimates built from rules and public data. They are not job offers, hiring decisions or professional advice.</li>
+          <li>Pay data shows its sources; where a number is an estimate, we say so. Always check important details with the employer.</li>
+          <li>HireFlow is not affiliated with the employers it lists. Company names and logos belong to their owners and are used only to identify them.</li>
+        </ul>
+      </S>
+      <S h="Your content">
+        <p>
+          You keep all rights to the resume and text you add. You give HireFlow permission to process it only to provide the features you use. Only upload content you have the right to use, and don&apos;t upload other people&apos;s personal data without their permission.
+        </p>
+      </S>
+      <S h="Fair use">
+        <ul className={ul}>
+          <li>Don&apos;t try to break, overload or scrape the service, get around limits on AI readings, or access other users&apos; data.</li>
+          <li>Don&apos;t use HireFlow to create false or misleading resumes. Our rewrite tools are built not to invent experience; please don&apos;t either.</li>
+        </ul>
+      </S>
+      <S h="Accounts">
+        <p>Keep your sign-in secure. You can stop using HireFlow and ask us to delete your account at any time by writing to <Contact />.</p>
+      </S>
+      <S h="Availability and liability">
+        <p>
+          HireFlow is provided free and as is. Features can change or pause, and AI reading can be unavailable when daily limits are reached. To the extent the law allows, we aren&apos;t liable for decisions made on the basis of HireFlow&apos;s estimates or for losses from the service being unavailable.
+        </p>
+      </S>
+      <S h="Law and contact">
+        <p>These terms are governed by the laws of India. Questions or complaints: <Contact />.</p>
+      </S>
+    </Layout>
+  );
+}

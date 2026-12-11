@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv, Plugin } from 'vite'
+import { PLATFORM_DATA_META } from './src/data/meta'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import crypto from 'node:crypto'
@@ -683,8 +684,49 @@ export function pwaBuildPlugin(): Plugin {
   };
 }
 
+
+/** Public site URL for share tags, robots.txt and the sitemap (Vercel sets VERCEL_PROJECT_PRODUCTION_URL). */
+function siteUrl(): string {
+  const raw = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+  return raw.replace(/\/+$/, '');
+}
+
+export const SITEMAP_ROUTES = [
+  '/', '/tools', '/tools/resume-checker', '/demo', '/tools/build-briefs', '/tools/credential-engine',
+  '/tools/career-path', '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels',
+  '/tools/career-path/role-ladders', '/tools/career-path/company-ladders', '/tools/career-path/switch-paths',
+  '/methodology', '/privacy', '/terms',
+];
+
+export function applySiteUrlToHtml(html: string, base: string): string {
+  html = html.split('%EMPLOYERS%').join(String(PLATFORM_DATA_META.companyCounts.totalPlatformListings));
+  if (base) return html.split('%SITE_URL%').join(base);
+  // No known domain: share image falls back to a relative path; tags that need an absolute URL are dropped.
+  return html
+    .replace(/\s*<meta property="og:url"[^>]*>/, '')
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .split('%SITE_URL%').join('');
+}
+
+export function seoBuildPlugin(): Plugin {
+  return {
+    name: 'seo-files',
+    transformIndexHtml: { order: 'pre', handler: (html) => applySiteUrlToHtml(html, siteUrl()) },
+    generateBundle() {
+      const base = siteUrl();
+      const robots = ['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /my-space', ...(base ? [`Sitemap: ${base}/sitemap.xml`] : [])].join('\n') + '\n';
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
+      if (base) {
+        const today = new Date().toISOString().slice(0, 10);
+        const urls = SITEMAP_ROUTES.map((r) => `  <url><loc>${base}${r}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), atsApiPlugin(), portBridgePlugin(), cspDevPlugin(), cspBuildPlugin(), pwaBuildPlugin()],
+  plugins: [react(), tailwindcss(), seoBuildPlugin(), atsApiPlugin(), portBridgePlugin(), cspDevPlugin(), cspBuildPlugin(), pwaBuildPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
