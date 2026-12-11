@@ -1,0 +1,116 @@
+// ============================================================
+// ATS Resume Roaster V6 — requirement rows.
+// One row per requirement the job post states (a skill, or an OR group the post writes),
+// tagged by where the post puts it and levelled by what the resume shows.
+// ============================================================
+
+import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
+import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
+import { scanSkillMentions } from '../engine/jdSpecification';
+import { levelForSkill, type DirectMention } from './levels';
+import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
+
+function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
+  switch (level) {
+    case 'missing':
+      return tag === 'duties'
+        ? `Not on your resume. If you have used ${label}, mention it; it helps but is not required.`
+        : `Not on your resume. If you have used ${label}, add a bullet; if not, open its Project Brief.`;
+    case 'contradicted':
+      return `Your resume says you have not used ${label} yet. Build it through its Project Brief before claiming it.`;
+    case 'listed':
+      return `Only listed. Add one work or project bullet that shows where you used ${label}.`;
+    default:
+      return null;
+  }
+}
+
+/** Every resume line that names a taxonomy skill directly, keyed by skill id. */
+export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
+  const out = new Map<string, DirectMention[]>();
+  for (const sec of sections) {
+    for (const raw of (sec.content || '').split(/\r?\n/)) {
+      const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
+      if (line.length < 2) continue;
+      for (const m of scanSkillMentions(line)) {
+        const list = out.get(m.skill.id) ?? [];
+        if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line });
+        out.set(m.skill.id, list);
+      }
+    }
+  }
+  return out;
+}
+
+export function buildRequirementRows(
+  skillResults: SkillResult[],
+  jd: JdAnalysis,
+  lines: TaggedLine[],
+  sections: ParsedSection[] = []
+): RequirementRow[] {
+  const mentionIndex = indexResumeMentions(sections);
+  const sourceById = new Map<string, JdAnalysis['requiredSkills'][number]>();
+  for (const r of jd.requiredSkills) {
+    if (!sourceById.has(r.skillId)) sourceById.set(r.skillId, r);
+  }
+
+  // OR groups the post writes ("Kafka or RabbitMQ"): their members never also appear as single rows
+  // from the same line.
+  const groupMembers = new Map<string, string>(); // skillId -> group's jd line
+  for (const sr of skillResults) {
+    if (sr.orAlternatives && sr.orAlternatives.length > 0) {
+      const line = sourceById.get(sr.skillId)?.sourceSentence ?? '';
+      for (const id of [sr.skillId, ...sr.orAlternatives]) groupMembers.set(id, line);
+    }
+  }
+
+  const rows: RequirementRow[] = [];
+  const seen = new Set<string>();
+  for (const sr of skillResults) {
+    const ids = [sr.skillId, ...(sr.orAlternatives ?? [])];
+    const src = sourceById.get(sr.skillId);
+    const isGroup = ids.length > 1;
+    if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
+      continue;
+    }
+    const { tag, jdQuote } = tagForSkills(ids, lines, src?.sourceSentence, [sr.canonical]);
+    if (tag === 'eligibility' || tag === 'context') continue;
+
+    const key = `${tag}:${[...ids].sort().join('|')}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const mentions = ids.flatMap((id) => mentionIndex.get(id) ?? []);
+    const lv = levelForSkill(sr, mentions);
+    const label = sr.satisfiedByCanonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : sr.canonical;
+    rows.push({
+      id: key,
+      tag,
+      jdQuote,
+      skillIds: ids,
+      label,
+      level: lv.level,
+      resumeQuote: lv.quote,
+      source: lv.source,
+      unsure: lv.unsure,
+      advice: lv.advice,
+      fix: fixFor(lv.level, tag, label),
+    });
+  }
+
+  // A single skill written inside an OR group on the same line is part of that group, not a second row.
+  const RANKS: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+  const groups = rows.filter((r) => r.skillIds.length > 1);
+  const merged = rows.filter((r) => {
+    if (r.skillIds.length > 1) return true;
+    const g = groups.find((g) => g.tag === r.tag && g.jdQuote === r.jdQuote && g.skillIds.includes(r.skillIds[0]));
+    if (!g) return true;
+    if (RANKS[r.level] > RANKS[g.level]) {
+      Object.assign(g, { level: r.level, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, label: r.label, fix: fixFor(r.level, g.tag, r.label) });
+    }
+    return false;
+  });
+
+  const tagOrder: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
+  return merged.sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag]);
+}

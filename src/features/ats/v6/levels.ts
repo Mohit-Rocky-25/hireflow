@@ -1,0 +1,132 @@
+// ============================================================
+// ATS Resume Roaster V6 — evidence level for one V5 skill result.
+// work > project > listed > missing; contradicted when the only mentions say the skill was not
+// used, is being learned, or is planned. Implied and substitute matches never raise a level:
+// they become advice rows instead.
+// ============================================================
+
+import type { SkillResult, EvidenceQuote } from '../engine/types';
+import { analyzeStatement } from '../engine/statementExtractor';
+import type { EvidenceLevel, RequirementAdvice } from './types';
+
+const WORK_SECTIONS = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
+const PROJECT_SECTIONS = new Set(['projects', 'project', 'achievements', 'research', 'publications']);
+const RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+
+export interface LevelResult {
+  level: EvidenceLevel;
+  quote: string | null;
+  source: 'rules' | 'ai_verified';
+  unsure: boolean;
+  advice: RequirementAdvice[];
+}
+
+function levelOfQuote(q: EvidenceQuote): EvidenceLevel {
+  return levelOfSection(q.section);
+}
+
+function levelOfSection(section: string): EvidenceLevel {
+  const sec = (section || '').toLowerCase();
+  if (WORK_SECTIONS.has(sec)) return 'work';
+  if (PROJECT_SECTIONS.has(sec)) return 'project';
+  return 'listed';
+}
+
+// "Power BI learning path | In progress", "no professional Power BI deployment yet".
+const LEARNING_LINE_REGEX =
+  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b)/i;
+
+function isNotUsage(quote: string): boolean {
+  if (LEARNING_LINE_REGEX.test(quote)) return true;
+  const st = analyzeStatement(quote as never);
+  return st.isNegated || st.negationSentiment === 'LEARNING' || st.negationSentiment === 'ASPIRATIONAL';
+}
+
+const IMPLIED_METHODS = new Set(['ONTOLOGY_RELATIONSHIP', 'INFERRED']);
+const TRANSFERABLE_METHODS = new Set(['TRANSFERABLE']);
+
+/** A line of the resume that names the skill (or an alias) directly, with its section. */
+export interface DirectMention {
+  section: string;
+  line: string;
+}
+
+export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = []): LevelResult {
+  const advice: RequirementAdvice[] = [];
+  const method = sr.matchResult?.matchMethod ?? null;
+  const isGroup = (sr.orAlternatives?.length ?? 0) > 0;
+  // An OR group's own alternatives satisfy it ("PostgreSQL or MySQL"); only real substitutes don't.
+  const substitute = !isGroup && (sr.isSubstituteMatch === true || (method !== null && TRANSFERABLE_METHODS.has(method)));
+
+  // The resume names the skill itself: that line decides, whatever the V5 matcher attached.
+  const named = mentions.filter((m) => !isNotUsage(m.line));
+  const namedBest = named.reduce<DirectMention | null>(
+    (best, m) => (!best || RANK[levelOfSection(m.section)] > RANK[levelOfSection(best.section)] ? m : best),
+    null
+  );
+
+  const directQuotes = isGroup ? sr.evidence : sr.evidence.filter((q) => !q.isSubstitute);
+  if (namedBest && !substitute) {
+    const fromV5 = directQuotes.filter((q) => !isNotUsage(q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)));
+    const v5Best = fromV5.reduce<EvidenceQuote | null>((b, q) => (!b || RANK[levelOfQuote(q)] > RANK[levelOfQuote(b)] ? q : b), null);
+    if (!v5Best || RANK[levelOfSection(namedBest.section)] >= RANK[levelOfQuote(v5Best)]) {
+      return { level: levelOfSection(namedBest.section), quote: namedBest.line, source: 'rules', unsure: false, advice };
+    }
+  }
+
+  // Substitutes never satisfy: "you used MySQL; say how it maps to PostgreSQL".
+  if (substitute) {
+    const via = sr.substituteSkillName || sr.evidence.find((q) => q.isSubstitute)?.substituteFor || 'a related tool';
+    advice.push({ kind: 'transferable', text: `You used ${via}. Say in a bullet how it carries over to ${sr.canonical}.` });
+  }
+
+  // Implied by another skill: advice only.
+  const impliedOnly = method !== null && IMPLIED_METHODS.has(method) && directQuotes.every((q) => q.sourceType !== 'AI_READ');
+  if (impliedOnly && sr.status !== 'missing') {
+    advice.push({
+      kind: 'implied',
+      text: `Your resume suggests ${sr.canonical} but never names it. Name it in the bullet where you used it.`,
+    });
+    return { level: 'missing', quote: null, source: 'rules', unsure: true, advice };
+  }
+
+  if (sr.status === 'missing' || directQuotes.length === 0 || substitute) {
+    const contradicted =
+      sr.matchResult?.status === 'CONTRADICTED' ||
+      (sr.evidence.length > 0 && sr.evidence.every((q) => isNotUsage(q.quote)));
+    return {
+      level: contradicted ? 'contradicted' : 'missing',
+      quote: contradicted ? sr.evidence[0]?.quote ?? null : null,
+      source: 'rules',
+      unsure: substitute,
+      advice,
+    };
+  }
+
+  const usable = directQuotes.filter((q) => !isNotUsage(q.quote));
+  if (usable.length === 0) {
+    return { level: 'contradicted', quote: directQuotes[0].quote, source: 'rules', unsure: false, advice };
+  }
+
+  let best = usable[0];
+  for (const q of usable) if (RANK[levelOfQuote(q)] > RANK[levelOfQuote(best)]) best = q;
+  const level = levelOfQuote(best);
+  const ai = best.sourceType === 'AI_READ';
+  const status = sr.matchResult?.status;
+  const unsure =
+    ai ||
+    method === 'SEMANTIC' ||
+    status === 'AMBIGUOUS' ||
+    status === 'PARTIALLY_SATISFIED' ||
+    status === 'RELATED_BUT_NOT_EQUIVALENT';
+
+  return { level, quote: best.quote, source: ai ? 'ai_verified' : 'rules', unsure, advice };
+}
+
+/** One level step for the score range. */
+export function stepLevel(level: EvidenceLevel, dir: 1 | -1): EvidenceLevel {
+  const order: EvidenceLevel[] = ['missing', 'listed', 'project', 'work'];
+  if (level === 'contradicted') return dir === 1 ? 'listed' : 'contradicted';
+  const i = order.indexOf(level);
+  return order[Math.max(0, Math.min(order.length - 1, i + dir))];
+}

@@ -17,11 +17,15 @@ except where this file overrides them.
 - Never delete local-only branches or stashes without inspecting their diffs.
 
 ## Scoring
-- V5 `CANONICAL_SCORING_SPEC` (spec `3.0.0` / engine `5.0.0`) is the only live numeric scoring authority.
-  Do not change its weights, penalties, caps, bands or Model A/B coefficients without an approved V6 milestone.
-- `src/features/ats/v51/` is opt-in and shadow-only. It must never override or pose as V5 output.
+- V6 (`src/features/ats/v6/`, parameters in `V6_PARAMS`, model `6.0.0-start`) is the only live scoring authority:
+  Fit score (0-100) from evidence levels per job-post tag, A-D grade, score range, separate Resume quality score.
+  Approved by the owner on 11 Dec 2026 (plan: "ATS Resume Roaster evaluation redesign plan").
+- Change `V6_PARAMS` only with calibration results from `scripts/v6/fit-params.ts` on the labelled set, or owner approval.
+- The V5 engine (`src/features/ats/engine/`) is the evidence layer: parsing, taxonomy, negation, quote checks, AI merge.
+  Its `score`/`band`/pillar numbers remain for old saved scans and internal comparison only; never show them for new scans.
+- `src/features/ats/v51/` is opt-in and shadow-only. It must never override or pose as V6 output.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.
-  Label heuristic/local estimates as such.
+  Label provisional or heuristic estimates as such.
 
 ## Data
 - `supabase/migrations/0001..0004` is the schema source of truth; `sql/0001_candidate_os.sql` is stale.

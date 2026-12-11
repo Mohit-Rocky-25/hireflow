@@ -355,6 +355,8 @@ export interface AtsEngineResult {
     stuffedSkills: string[];
   };
   learningPath: LearningPathResult;
+  /** V6 report (Fit score, grade, quality, requirement rows). Absent on scans saved before V6. */
+  v6?: import('../v6/types').RoasterReportV6;
   /** Where the skill evidence came from: one checked AI reading plus the rules, or rules alone. */
   evidencePipeline?: import('./aiEvidenceMerge').EvidencePipelineReport;
   reportState?: import('./reportState').ReportState;
