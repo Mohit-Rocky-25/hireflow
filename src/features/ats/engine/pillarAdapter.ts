@@ -662,9 +662,11 @@ export function buildPillarInputsFromRoaster(input: PillarAdapterInput): PillarA
 
   // Section & parse flags (keep candidate-based isCandidateFresher ONLY for form checks per D2)
   const sectionTypes = sections.map((s) => s.type);
+  // Freshers are judged on projects (experience is optional for them); experienced candidates on
+  // experience (a projects section is optional for them).
   const expectedSections = isCandidateFresher
-    ? ['experience', 'education', 'skills']
-    : ['experience', 'education', 'projects', 'skills'];
+    ? ['education', 'projects', 'skills']
+    : ['experience', 'education', 'skills'];
   const missingStandardSections = expectedSections.filter((sec) => !sectionTypes.includes(sec as any));
 
   const hasContactInfo = Boolean(contactInfo.email || contactInfo.phone || contactInfo.linkedin);

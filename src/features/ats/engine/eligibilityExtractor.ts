@@ -1,0 +1,238 @@
+// ============================================================
+// ATS Resume Roaster — eligibility checks (V6)
+// The hard conditions a job post states (years, degree, branch, CGPA, backlogs, batch,
+// location, work authorisation), each compared with what the resume states:
+//   pass  = the resume states it and meets it
+//   fail  = the resume states it and does not meet it
+//   check = the post asks for it but the resume does not say, or it needs a person's judgement
+// A condition the post does not state is never shown.
+// ============================================================
+
+export type EligibilityKind =
+  | 'years'
+  | 'degree'
+  | 'branch'
+  | 'cgpa'
+  | 'backlogs'
+  | 'batch'
+  | 'location'
+  | 'work_auth';
+
+export interface EligibilityCheck {
+  kind: EligibilityKind;
+  jdQuote: string;
+  status: 'pass' | 'check' | 'fail';
+  resumeQuote: string | null;
+  note: string;
+}
+
+export interface EligibilityInput {
+  jdText: string;
+  resumeText: string;
+  /** Minimum years the post asks for (from the JD analysis), if any. */
+  requiredYears?: number;
+  /** Professional years the engine counted on the resume. */
+  candidateYears?: number;
+}
+
+const lines = (t: string) => t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const findLine = (all: string[], re: RegExp) => all.find((l) => re.test(l)) ?? null;
+
+// ---------------- degree ----------------
+type DegreeLevel = 'diploma' | 'bachelor' | 'master' | 'phd';
+const DEGREE_PATTERNS: Array<{ re: RegExp; level: DegreeLevel; label: string }> = [
+  { re: /\bph\.?\s?d\b|\bdoctorate\b/i, level: 'phd', label: 'PhD' },
+  { re: /\bm\.?\s?tech\b|\bm\.?\s?e\.?(?=[\s,(/]|$)|\bmca\b|\bm\.?\s?sc\b|\bmba\b|\bmaster'?s?\b|\bms\s+in\b|\bpost[\s-]?graduat/i, level: 'master', label: 'Master’s' },
+  { re: /\bb\.?\s?tech\b|\bb\.?\s?e\.?(?=[\s,(/]|$)|\bbca\b|\bb\.?\s?sc\b|\bb\.?\s?com\b|\bbba\b|\bbachelor'?s?\b|\bgraduat(?:e|ion)\b|\bundergraduate\b|\bbs\s+in\b/i, level: 'bachelor', label: 'Bachelor’s' },
+  { re: /\bdiploma\b/i, level: 'diploma', label: 'Diploma' },
+];
+const LEVEL_RANK: Record<DegreeLevel, number> = { diploma: 1, bachelor: 2, master: 3, phd: 4 };
+const JD_DEGREE_CUE = /\b(?:degree|b\.?\s?tech|b\.?\s?e\b|bca|mca|m\.?\s?tech|bachelor|master|graduat|diploma|ph\.?\s?d)/i;
+
+function highestDegree(text: string): { level: DegreeLevel; line: string } | null {
+  let best: { level: DegreeLevel; line: string } | null = null;
+  for (const l of lines(text)) {
+    for (const d of DEGREE_PATTERNS) {
+      if (d.re.test(l) && (!best || LEVEL_RANK[d.level] > LEVEL_RANK[best.level])) best = { level: d.level, line: l };
+    }
+  }
+  return best;
+}
+function lowestAcceptedDegree(jdLine: string): DegreeLevel | null {
+  // "B.Tech / M.Tech" or "Bachelor's or Master's" accepts the lower one.
+  let lowest: DegreeLevel | null = null;
+  for (const d of DEGREE_PATTERNS) {
+    if (d.re.test(jdLine) && (!lowest || LEVEL_RANK[d.level] < LEVEL_RANK[lowest])) lowest = d.level;
+  }
+  return lowest;
+}
+
+// ---------------- branch ----------------
+const BRANCHES: Array<{ id: string; re: RegExp }> = [
+  { id: 'cse', re: /\bcse\b|\bcomputer\s+science\b|\bcomputer\s+engineering\b|\bcs\b(?!\s*go)/i },
+  { id: 'it', re: /\binformation\s+technology\b|\b(?:b\.?\s?tech|be|b\.?e\.?)\s*(?:\(|in\s+|-\s*)?it\b|\bit\s+(?:branch|engineering)\b|\bcse\s*\/\s*it\b/i },
+  { id: 'ece', re: /\bece\b|\belectronics\s+(?:and|&)\s+communication/i },
+  { id: 'eee', re: /\beee\b|\belectrical\s+(?:and|&)\s+electronics/i },
+  { id: 'ee', re: /\belectrical\s+engineering\b/i },
+  { id: 'mech', re: /\bmechanical\b/i },
+  { id: 'civil', re: /\bcivil\s+engineering\b/i },
+  { id: 'ai_ds', re: /\b(?:ai\s*(?:&|and)\s*(?:ds|ml)|data\s+science|artificial\s+intelligence)\b/i },
+];
+const BRANCH_CUE = /\b(?:branch|stream|cse|ece|eee|computer\s+science|information\s+technology|electronics|mechanical|civil)\b/i;
+const branchesIn = (t: string) => BRANCHES.filter((b) => b.re.test(t)).map((b) => b.id);
+
+// ---------------- CGPA / percentage ----------------
+const JD_CGPA_RE =
+  /(?:cgpa|gpa|cpi)\s*(?:of|:|>=|≥|above|minimum|min\.?|at\s+least)?\s*(\d{1,2}(?:\.\d{1,2})?)|(\d{1,2}(?:\.\d{1,2})?)\s*(?:\+|or\s+above|and\s+above)?\s*(?:cgpa|gpa|cpi)\b/i;
+const JD_PERCENT_RE = /(\d{2}(?:\.\d+)?)\s*%\s*(?:or\s+above\s*)?(?:aggregate|throughout|in\s+(?:10th|12th|graduation|all)|marks|and\s+above|or\s+above)/i;
+const RESUME_CGPA_RE =
+  /(?:cgpa|gpa|cpi|sgpa)\s*[:\-–]?\s*(\d{1,2}(?:\.\d{1,2})?)(?:\s*\/\s*10)?|(\d{1,2}(?:\.\d{1,2})?)\s*\/\s*10\b|(\d{1,2}(?:\.\d{1,2})?)\s*(?:cgpa|gpa|cpi)\b/i;
+const RESUME_PERCENT_RE = /(\d{2}(?:\.\d+)?)\s*%/;
+
+// ---------------- batch ----------------
+const JD_BATCH_RE =
+  /\b(?:(20\d{2})(?:\s*(?:\/|,|&|and|or|-)\s*(20\d{2}))*\s*(?:batch|pass[\s-]*outs?|graduates?)|(?:batch|graduating|graduation(?:\s+year)?|pass[\s-]*out(?:\s+year)?)\s*(?:of|in|:|year)?\s*(20\d{2}(?:\s*(?:\/|,|&|and|or|-)\s*20\d{2})*))/i;
+
+function batchYears(jdLine: string): number[] {
+  return Array.from(new Set((jdLine.match(/20\d{2}/g) || []).map(Number)));
+}
+function resumeGradYear(resumeText: string): { year: number; line: string } | null {
+  const all = lines(resumeText);
+  const eduStart = all.findIndex((l) => /^(?:education|academic|qualifications?)\b/i.test(l));
+  const scope = eduStart >= 0 ? all.slice(eduStart, eduStart + 12) : all;
+  for (const l of scope) {
+    if (!DEGREE_PATTERNS.some((d) => d.level !== 'diploma' && d.re.test(l)) && !/expected|graduat|batch|20\d{2}\s*[-–]\s*(?:20\d{2}|present)/i.test(l)) {
+      continue;
+    }
+    const years = (l.match(/20\d{2}/g) || []).map(Number);
+    if (years.length > 0) return { year: Math.max(...years), line: l };
+  }
+  return null;
+}
+
+// ---------------- main ----------------
+export function extractEligibility(input: EligibilityInput): EligibilityCheck[] {
+  const jd = lines(input.jdText);
+  const resumeText = input.resumeText;
+  const out: EligibilityCheck[] = [];
+
+  // Years
+  if (input.requiredYears && input.requiredYears > 0) {
+    const jdQuote = findLine(jd, /\d+\s*\+?\s*(?:(?:-|to|–)\s*\d+\s*)?(?:years?|yrs?)/i) ?? `${input.requiredYears}+ years`;
+    const have = input.candidateYears ?? 0;
+    const gap = input.requiredYears - have;
+    const status = gap <= 0 ? 'pass' : gap < 1 ? 'check' : 'fail';
+    out.push({
+      kind: 'years',
+      jdQuote,
+      status,
+      resumeQuote: null,
+      note:
+        status === 'pass'
+          ? `About ${have.toFixed(1)} years counted; the post asks for ${input.requiredYears}.`
+          : `About ${have.toFixed(1)} years counted; the post asks for ${input.requiredYears}. Internships may or may not count.`,
+    });
+  }
+
+  // Degree
+  const degreeLine = findLine(jd, JD_DEGREE_CUE);
+  const accepted = degreeLine ? lowestAcceptedDegree(degreeLine) : null;
+  if (degreeLine && accepted) {
+    const have = highestDegree(resumeText);
+    const status = !have ? 'check' : LEVEL_RANK[have.level] >= LEVEL_RANK[accepted] ? 'pass' : 'fail';
+    out.push({
+      kind: 'degree',
+      jdQuote: degreeLine,
+      status,
+      resumeQuote: have?.line ?? null,
+      note: !have ? 'Your degree was not found; state it in Education.' : '',
+    });
+  }
+
+  // Branch (only when the post names branches)
+  const branchLine = findLine(jd, BRANCH_CUE) && jd.find((l) => BRANCH_CUE.test(l) && (JD_DEGREE_CUE.test(l) || /\b(?:branch|stream)\b/i.test(l))) || null;
+  const wanted = branchLine ? branchesIn(branchLine) : [];
+  if (branchLine && wanted.length > 0) {
+    const eduLine = lines(resumeText).find((l) => DEGREE_PATTERNS.some((d) => d.re.test(l)) && branchesIn(l).length > 0) ?? null;
+    const have = eduLine ? branchesIn(eduLine) : [];
+    const status = have.length === 0 ? 'check' : have.some((b) => wanted.includes(b)) ? 'pass' : 'check';
+    out.push({
+      kind: 'branch',
+      jdQuote: branchLine,
+      status,
+      resumeQuote: eduLine,
+      note: status === 'check' && have.length > 0 ? 'Your branch is not in the list; allied branches are sometimes accepted.' : '',
+    });
+  }
+
+  // CGPA or percentage
+  const cgpaLine = findLine(jd, JD_CGPA_RE);
+  if (cgpaLine) {
+    const m = cgpaLine.match(JD_CGPA_RE)!;
+    const min = Number(m[1] ?? m[2]);
+    const rLine = lines(resumeText).find((l) => RESUME_CGPA_RE.test(l)) ?? null;
+    const rm = rLine?.match(RESUME_CGPA_RE);
+    const have = rm ? Number(rm[1] ?? rm[2] ?? rm[3]) : null;
+    const valid = have !== null && have > 0 && have <= 10 && min > 0 && min <= 10;
+    out.push({
+      kind: 'cgpa',
+      jdQuote: cgpaLine,
+      status: !valid ? 'check' : have! >= min ? 'pass' : 'fail',
+      resumeQuote: rLine,
+      note: !valid ? 'Your CGPA was not found; add it to Education.' : '',
+    });
+  } else {
+    const pctLine = findLine(jd, JD_PERCENT_RE);
+    if (pctLine) {
+      const min = Number(pctLine.match(JD_PERCENT_RE)![1]);
+      const rLine = lines(resumeText).find((l) => RESUME_PERCENT_RE.test(l) && /(?:10th|12th|ssc|hsc|class|grade|percentage|marks|aggregate|b\.?\s?tech|degree)/i.test(l)) ?? null;
+      const have = rLine ? Number(rLine.match(RESUME_PERCENT_RE)![1]) : null;
+      out.push({
+        kind: 'cgpa',
+        jdQuote: pctLine,
+        status: have === null ? 'check' : have >= min ? 'pass' : 'fail',
+        resumeQuote: rLine,
+        note: have === null ? 'Your percentage was not found; add it to Education.' : '',
+      });
+    }
+  }
+
+  // Backlogs
+  const backlogLine = findLine(jd, /\b(?:no|zero|without)\s+(?:active\s+|standing\s+|current\s+)?(?:backlogs?|arrears?)\b/i);
+  if (backlogLine) {
+    const rLine = lines(resumeText).find((l) => /backlogs?|arrears?/i.test(l)) ?? null;
+    const status = !rLine ? 'check' : /\b(?:no|zero|nil|0)\s+(?:active\s+)?(?:backlogs?|arrears?)\b/i.test(rLine) ? 'pass' : 'check';
+    out.push({ kind: 'backlogs', jdQuote: backlogLine, status, resumeQuote: rLine, note: status === 'check' ? 'Resumes rarely state this; be ready to confirm it.' : '' });
+  }
+
+  // Batch / graduation year
+  const batchLine = findLine(jd, JD_BATCH_RE);
+  if (batchLine) {
+    const years = batchYears(batchLine);
+    const grad = resumeGradYear(resumeText);
+    const status = years.length === 0 || !grad ? 'check' : years.includes(grad.year) ? 'pass' : 'fail';
+    out.push({
+      kind: 'batch',
+      jdQuote: batchLine,
+      status,
+      resumeQuote: grad?.line ?? null,
+      note: !grad ? 'Your graduation year was not found; add it to Education.' : '',
+    });
+  }
+
+  // Location: only a stated constraint, never the office city alone
+  const locLine = findLine(jd, /\b(?:must|should)\s+(?:be\s+)?(?:based|located|residing)\s+in\b|\bwilling(?:ness)?\s+to\s+relocate\b|\brelocation\s+(?:is\s+)?(?:required|mandatory)\b/i);
+  if (locLine) {
+    const rLine = lines(resumeText).find((l) => /\b(?:willing\s+to\s+relocate|open\s+to\s+relocat)/i.test(l)) ?? null;
+    out.push({ kind: 'location', jdQuote: locLine, status: rLine ? 'pass' : 'check', resumeQuote: rLine, note: rLine ? '' : 'State your city or that you can relocate.' });
+  }
+
+  // Work authorisation
+  const authLine = findLine(jd, /\b(?:authori[sz]ed|eligible|legally\s+allowed)\s+to\s+work\b|\bwork\s+(?:authori[sz]ation|permit)\b|\bvisa\s+sponsorship\b/i);
+  if (authLine) {
+    const rLine = lines(resumeText).find((l) => /\b(?:citizen|authori[sz]ed\s+to\s+work|work\s+permit|permanent\s+resident)\b/i.test(l)) ?? null;
+    out.push({ kind: 'work_auth', jdQuote: authLine, status: rLine ? 'pass' : 'check', resumeQuote: rLine, note: rLine ? '' : 'Be ready to confirm your work authorisation.' });
+  }
+
+  return out;
+}

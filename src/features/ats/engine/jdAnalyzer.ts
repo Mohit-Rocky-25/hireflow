@@ -180,6 +180,9 @@ function isThreatIndicatorMention(clause: string, start: number, end: number): b
   return THREAT_AFTER.test(after) && THREAT_CONTEXT.test(clause);
 }
 
+const METADATA_LABEL_LINE =
+  /^(?:function|work\s+(?:model|mode|location|type)|experience|location|department|team|employment\s+type|job\s+(?:type|family|function|level)|industry|category|shift|salary|ctc|level|reference)$/i;
+
 export function analyzeJobDescription(
   rawJdText: string,
   confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>
@@ -479,7 +482,16 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     // skill requirement: "Cybersecurity / SOC" there must not become an either/or requirement.
     const isMetadataField = /^(?:company|location|function|department|team|business\s+unit|work\s+(?:model|mode|location|type)|employment\s+type|job\s+(?:type|id|code|location|family|function)|requisition\s+id|shift|salary|ctc|travel|industry|category)\s*:/i.test(line);
     const isColumnFactRow = currentSection === 'unknown' && /\S\s{3,}\S.*\S\s{3,}\S/.test(lines[lineIdx]) && !/^[-*•▪●]/.test(line);
-    if (isMetadataField || isColumnFactRow) {
+    // A label on its own line ("Function") followed by its short value ("Cybersecurity / SOC") at the top
+    // of the post is a job fact, not a requirement.
+    const prevLine = lineIdx > 0 ? lines[lineIdx - 1] : '';
+    const isMetadataLabel =
+      currentSection === 'unknown' && lineIdx < 15 && METADATA_LABEL_LINE.test(line) &&
+      !!lines[lineIdx + 1] && lines[lineIdx + 1].length <= 60 && !/^[-*•▪●]/.test(lines[lineIdx + 1]);
+    const isMetadataValue =
+      currentSection === 'unknown' && lineIdx < 16 && METADATA_LABEL_LINE.test(prevLine) &&
+      line.length <= 60 && !/^[-*•▪●]/.test(line);
+    if (isMetadataField || isColumnFactRow || isMetadataLabel || isMetadataValue) {
       specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
