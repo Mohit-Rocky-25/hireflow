@@ -201,89 +201,55 @@
   "candidates": {
     "A": {
       "name": "AARAV MEHTA",
-      "score": 93,
+      "score": 77,
       "mustHavesMet": "9/10",
       "subscores": {
-        "mustHaveCoverage": 28.5,
-        "evidenceDepth": 25,
-        "impactMetrics": 11.6,
-        "projectsAndOss": 12.8,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 5,
-        "niceToHaveCoverage": 5.7,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 33.2,
+        "evidence_quality": 16.3,
+        "project_readiness": 12,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
-      "confidence": "Medium",
+      "confidence": "High",
       "confidenceFactors": [
-        "+ Parsed 1 experience entry(ies) and 1 project(s)",
-        "+ All expected standard resume sections detected",
-        "- Brief resume length (169 words < 200-word reliability threshold)"
+        "Word count (169) outside recommended 250-1200 advisory range (no deduction)"
       ],
       "penalties": []
     },
     "B": {
       "name": "RIYA SHARMA",
-      "score": 87,
+      "score": 64,
       "mustHavesMet": "8/10",
       "subscores": {
-        "mustHaveCoverage": 27,
-        "evidenceDepth": 25,
-        "impactMetrics": 6.5,
-        "projectsAndOss": 15,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 3.5,
-        "niceToHaveCoverage": 5.7,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 26.4,
+        "evidence_quality": 12.3,
+        "project_readiness": 12.6,
+        "parser_friendliness": 12.8,
+        "experience_fit": 0
       },
       "confidence": "Medium",
       "confidenceFactors": [
-        "+ Parsed 0 experience entry(ies) and 2 project(s)",
-        "+ All expected standard resume sections detected",
-        "- Brief resume length (176 words < 200-word reliability threshold)"
+        "Parse quality: Medium",
+        "Word count (176) outside recommended 250-1200 advisory range (no deduction)"
       ],
       "penalties": []
     },
     "C": {
       "name": "KARAN VERMA",
-      "score": 39,
+      "score": 35,
       "mustHavesMet": "0/10",
       "subscores": {
-        "mustHaveCoverage": 15,
-        "evidenceDepth": 9,
-        "impactMetrics": 0,
-        "projectsAndOss": 6.8,
-        "seniorityFit": 0,
-        "formatAndParse": 10,
-        "tierFit": 2.5,
-        "niceToHaveCoverage": 5.7,
-        "titleAlignment": 10,
-        "educationAndCerts": 4,
-        "parseHealth": 5
+        "requirement_coverage": 17.2,
+        "evidence_quality": 1.5,
+        "project_readiness": 1.2,
+        "parser_friendliness": 15,
+        "experience_fit": 0
       },
-      "confidence": "Medium",
+      "confidence": "High",
       "confidenceFactors": [
-        "+ Parsed 1 experience entry(ies) and 1 project(s)",
-        "+ All expected standard resume sections detected",
-        "- Brief resume length (111 words < 200-word reliability threshold)",
-        "- 2 outlier/invalid metric claim(s) excluded from impact credit",
-        "- Matched skills rely primarily on generic assertions or skills-list mentions"
+        "Word count (111) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "penalties": [
-        {
-          "id": "word_count_outlier",
-          "label": "Resume Abnormally Brief",
-          "points": -4,
-          "reason": "Resume has 111 words (ideal technical resumes range between 140 and 1,200 words).",
-          "owner": "penalties",
-          "cause": "word_count_outlier"
-        }
-      ]
+      "penalties": []
     }
   }
 }

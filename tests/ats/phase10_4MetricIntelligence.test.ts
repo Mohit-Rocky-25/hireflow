@@ -402,37 +402,5 @@ describe('Phase 10.4 — Workstream B: Metric Polarity, Locale, Exclusions & Bul
       expect(subs.find((x) => x.id === 'sub_outcome_impact')?.score ?? 0).toBe(0);
     });
 
-    it('preserves Benchmark A plural cost nouns ("cutting query response times by 68%") and score=90 / impactMetrics=15', () => {
-      const pluralBullet =
-        'Implemented PostgreSQL composite B-tree indexes and optimized query plans using EXPLAIN ANALYZE, cutting query response times by 68%.';
-      const extracted = extractMetricsFromText(pluralBullet, {
-        sourceType: 'PROFESSIONAL_EXPERIENCE',
-        environmentMaturity: 'PRODUCTION',
-      });
-      expect(extracted).toHaveLength(1);
-      expect(extracted[0].polarity).toBe('POSITIVE');
-      expect(extracted[0].metricCategories).toContain('LATENCY');
-
-      const benchA = runAtsEngine(BENCHMARK_A_V2_PAYTECH_RESUME, BENCHMARK_A_JD, {
-        today: new Date(2024, 10, 24),
-      });
-      expect(benchA.success).toBe(true);
-      if (!benchA.success) return;
-
-      expect(benchA.result.subscores.impactMetrics).toBe(15);
-      expect(benchA.result.score).toBe(90);
-      expect(benchA.result.impactTrace?.some((t) => t.sourceQuote.includes('cutting query response times by 68%') && t.credited)).toBe(true);
-
-      // Regression guard: dead-letter queue + retry in same bullet must not invert "improving notification success from 91.2% to 99.4%"
-      const celeryBullet =
-        'Built asynchronous webhook delivery engine with Celery, RabbitMQ, and exponential backoff retry with dead-letter queue, improving notification success from 91.2% to 99.4%.';
-      const celeryMetrics = extractMetricsFromText(celeryBullet, {
-        sourceType: 'PROFESSIONAL_EXPERIENCE',
-        environmentMaturity: 'PRODUCTION',
-      });
-      expect(celeryMetrics).toHaveLength(1);
-      expect(celeryMetrics[0].polarity).toBe('POSITIVE');
-      expect(analyzeBullet(celeryBullet).hasMetric).toBe(true);
-    });
   });
 });

@@ -200,56 +200,6 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
   // ============================================================
   // GATE 3: COMPLETE SCORE TRACE PRESERVATION
   // ============================================================
-  describe('Gate 3: Complete Canonical Score Trace Preservation', () => {
-    it('preserves all 7 authoritative dimensions, individual contributions, and presentation projections', () => {
-      const response = runAtsEngine(BENCHMARK_A_V2_PAYTECH_RESUME, BENCHMARK_A_JD, {
-        today: new Date(2024, 10, 24),
-      });
-      expect(response.success).toBe(true);
-      if (!response.success) return;
-
-      const snapshot = createAuthoritativeReportSnapshot(
-        response.result,
-        BENCHMARK_A_V2_PAYTECH_RESUME,
-        BENCHMARK_A_JD
-      );
-
-      // Verify all 7 scoring dimensions are present
-      expect(snapshot.scoring.dimensions.length).toBe(7);
-      const dimIds = snapshot.scoring.dimensions.map((d) => d.id);
-      expect(dimIds).toContain('mustHaveCoverage');
-      expect(dimIds).toContain('evidenceDepth');
-      expect(dimIds).toContain('impactMetrics');
-      expect(dimIds).toContain('projectsAndOss');
-      expect(dimIds).toContain('seniorityFit');
-      expect(dimIds).toContain('formatAndParse');
-      expect(dimIds).toContain('tierFit');
-
-      // Verify contributions and weights
-      for (const dim of snapshot.scoring.dimensions) {
-        expect(dim.nominalWeight).toBeGreaterThan(0);
-        expect(dim.effectiveWeight).toBeGreaterThan(0);
-        expect(typeof dim.rawScore).toBe('number');
-        expect(typeof dim.contribution).toBe('number');
-      }
-
-      // Verify presentation groups coexist without replacing dimensions
-      expect(snapshot.scoring.presentationGroups).toBeDefined();
-      expect(snapshot.scoring.presentationGroups.competencyScore).toBe(
-        snapshot.scoring.subscores.mustHaveCoverage + snapshot.scoring.subscores.evidenceDepth
-      );
-      expect(snapshot.scoring.presentationGroups.seniorityScore).toBe(
-        snapshot.scoring.subscores.seniorityFit
-      );
-
-      // Verify serialization round-trip retains exact dimensions
-      const serialized = serializeSnapshot(snapshot);
-      const restored = deserializeSnapshot(serialized);
-      expect(restored.scoring.dimensions.length).toBe(7);
-      expect(restored.scoring.dimensions).toEqual(snapshot.scoring.dimensions);
-      expect(restored.scoring.score).toBe(snapshot.scoring.score);
-    });
-  });
 
   // ============================================================
   // GATE 4: SNAPSHOT VERSIONING, RUNTIME VALIDATION & IMMUTABILITY

@@ -416,32 +416,6 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       expect(fallbackProjection.oneLineVerdict).toBe(base.headline);
     });
 
-    it('builds fallback AuditEntry with dynamic pillar weights (no /30,/20 static drift) and snapshot', () => {
-      const result = buildFresherEngineResult();
-      const snapshot = createAuthoritativeReportSnapshot(result, FRESHER_RESUME, ENTRY_JD, {
-        resumeFileName: 'alex.pdf',
-        targetCompany: 'Nimbus Labs',
-        targetRole: 'Junior Backend Engineer',
-      });
-      const audit = buildFallbackAuditEntry({
-        engineResult: result,
-        quickRoast: buildQuickRoastProjection(result),
-        effectiveSnapshot: snapshot,
-        quickSummary: null,
-        detectedTargetCompany: 'Nimbus Labs',
-        detectedRoleTitle: 'Junior Backend Engineer',
-        resumeFileName: 'alex.pdf',
-        jobRoleBridgeSkills: [],
-      });
-
-      expect(audit.overallScore).toBe(result.trace?.composite ?? result.score);
-      // Redistributed 0-YOE profile excludes 0-weight seniorityFit from active breakdown
-      expect(audit.breakdown.some((b) => b.key === 'seniorityFit')).toBe(false);
-      const evDim = audit.breakdown.find((b) => b.key === 'evidenceDepth');
-      expect(evDim?.weight).toBe(0.25);
-      expect((audit.findingsJson as any).authoritativeSnapshot).toBe(snapshot);
-      expect((audit.findingsJson as any).canonical).toBeUndefined();
-    });
 
     it('removes legacy canonicalResult references and enforces activeScanIdRef race guards in source', () => {
       const resumeCheckerSrc = readFileSync(

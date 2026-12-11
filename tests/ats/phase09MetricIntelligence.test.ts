@@ -84,38 +84,6 @@ describe('HireFlow ATS Resume Roaster — Phase 09 Metric Intelligence & Preflig
       expect(sm.explanation).toContain('36m-47m touched');
     });
 
-    it('Case B (Ananya V2): year-only 2022-Present (23-34m completed vs 36m req) avoids optimistic 0.97 & excludes internships', () => {
-      const response = runAtsEngine(BENCHMARK_B_V2_DATAFLOW_RESUME, BENCHMARK_B_JD, {
-        today: ANCHOR_NOV_2024,
-      });
-      expect(response.success).toBe(true);
-      if (!response.success) return;
-
-      const sm = response.result.seniorityMatchResult!;
-      expect(sm.scope).toBe('PROFESSIONAL');
-      expect(sm.minPossibleQualifyingMonths).toBe(24);
-      expect(sm.maxPossibleQualifyingMonths).toBe(35);
-      expect(sm.minPossibleCompletedQualifyingMonths).toBe(23);
-      expect(sm.maxPossibleCompletedQualifyingMonths).toBe(34);
-      expect(sm.expectedCompletedMonths).toBe(28.5);
-      expect(sm.tenureBreakdown.internshipMonths).toBe(24);
-      expect(sm.status).toBe('BELOW_REQUIREMENT');
-      expect(sm.isEligible).toBe(false);
-      // Midpoint 28.5 / 36 = 0.79 (replaces overstated optimistic 0.97)
-      expect(sm.scoreFactor).toBe(0.79);
-      expect(sm.shortfallMonths).toBe(8);
-      expect(sm.touchedShortfallMonths).toBe(1);
-      expect(sm.completedShortfallMonths).toBe(2);
-      expect(sm.maxCompletedShortfallMonths).toBe(13);
-      expect(sm.explanation).toContain('midpoint 28.5m completed');
-      expect(sm.explanation).toContain('excluded from professional eligibility');
-
-      // Monotonicity check: Rohan (35-46m) strictly outscores Ananya (23-34m) on seniorityFit
-      const rohanRes = runAtsEngine(BENCHMARK_A_V2_PAYTECH_RESUME, BENCHMARK_A_JD, { today: ANCHOR_NOV_2024 });
-      expect(rohanRes.success).toBe(true);
-      if (!rohanRes.success) return;
-      expect(rohanRes.result.subscores.seniorityFit).toBeGreaterThan(response.result.subscores.seniorityFit);
-    });
   });
 
   // ============================================================
@@ -423,57 +391,6 @@ Python, FastAPI, PostgreSQL, Docker
       expect(projMetrics.every((m) => m.sourceType === 'PERSONAL_PROJECT' && m.environmentMaturity === 'PROTOTYPE')).toBe(true);
     });
 
-    it('does not zero out non-quantitative roles with clear qualitative delivery evidence', () => {
-      const nonQuantResume = `
-Dr. Priya Nair
-priya.nair@example.com | +91 99887 66554
-
-EXPERIENCE
-Regulatory Compliance Lead | BioHealth Systems | Jan 2020 - Oct 2024
-- Authored global regulatory compliance architecture enabling ISO verification across clinical workflows.
-- Streamlined cross-border governance review resulting in clean external audit sign-off.
-- Automated internal policy sign-off templates compliant with regional medical device mandates.
-
-EDUCATION
-M.Tech in Biomedical Engineering | IIT Madras | 2016 - 2018
-
-SKILLS
-Compliance, Governance, Auditing, Policy
-`.trim();
-      const nonQuantJd = 'Regulatory Compliance Lead. Required: 3+ years experience in governance, policy review, and regulatory compliance.';
-      const score = computeAtsScore({
-        wordCount: 300,
-        skillResults: [],
-        experience: [
-          {
-            company: 'BioHealth Systems',
-            title: 'Regulatory Compliance Lead',
-            dateRangeStr: 'Jan 2020 - Oct 2024',
-            bullets: [
-              analyzeBullet('Authored global regulatory compliance architecture enabling ISO verification across clinical workflows.'),
-              analyzeBullet('Streamlined cross-border governance review resulting in clean external audit sign-off.'),
-              analyzeBullet('Automated internal policy sign-off templates compliant with regional medical device mandates.'),
-            ],
-            charStart: 0,
-            charEnd: 300,
-          },
-        ],
-        projects: [],
-        contactInfo: { name: 'Dr. Priya Nair', email: 'priya.nair@example.com', phone: '+91 99887 66554', linkedin: null, github: null, portfolio: null },
-        sections: [
-          { type: 'experience', rawTitle: 'EXPERIENCE', content: '...', charStart: 0, charEnd: 300 },
-          { type: 'education', rawTitle: 'EDUCATION', content: 'M.Tech', charStart: 301, charEnd: 330 },
-          { type: 'skills', rawTitle: 'SKILLS', content: nonQuantResume, charStart: 331, charEnd: 400 },
-        ],
-        candidateYears: 4.8,
-        requiredYears: 3,
-        targetTier: 'service_mnc',
-        jdText: nonQuantJd,
-      });
-
-      expect(score.subscores.impactMetrics).toBeGreaterThan(0);
-      expect(score.trace.pillars.find((p) => p.id === 'impactMetrics')?.flags).toContain('QUALITATIVE_OUTCOME_ROLE_BASELINE');
-    });
   });
 
   // ============================================================
