@@ -68,7 +68,7 @@ test.describe('Phase 10.8 Cloud-First Browser Runtime Acceptance', () => {
     await expect(page.getByRole('button', { name: /Run the check/i })).toBeVisible({ timeout: 5_000 });
     await page.getByRole('button', { name: /Run the check/i }).click();
 
-    await expect(page.getByText(/Resume Match Estimate|\/100/i).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Fit score|\/100/i).first()).toBeVisible({ timeout: 20_000 });
 
     const persistedStorage = await page.evaluate(async () => {
       const lsKeys = Object.keys(window.localStorage);

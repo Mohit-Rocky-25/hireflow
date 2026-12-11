@@ -2,6 +2,9 @@ import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type Dossier
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
+import { v6DocSections } from './v6Content';
+import { rangeText } from '@/features/ats/v6/labels';
+
 export function safePdfText(str: unknown): string {
   if (str === null || str === undefined) return '';
   return String(str)
@@ -133,7 +136,9 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   const docTitle = isTalentLens
     ? 'HIREFLOW — TALENTLENS™ COMPETENCY INTELLIGENCE REPORT'
     : isAtsRoast
-    ? 'HIREFLOW — ATS RESUME ROASTER™ DIAGNOSTIC AUDIT'
+    ? model.v6
+      ? 'HIREFLOW — ATS RESUME ROASTER FIT REPORT'
+      : 'HIREFLOW — ATS RESUME ROASTER™ DIAGNOSTIC AUDIT'
     : 'HIREFLOW — CANDIDATE CAREER & TECHNICAL AUDIT DOSSIER';
 
   function checkNewPage(neededHeight: number) {
@@ -347,7 +352,11 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     color: rgb(0.4, 0.45, 0.5),
   });
 
-  const statusLabel = isTalentLens ? `FIT: ${model.headline.readinessStatus.toUpperCase()}` : `SCREENING: ${model.headline.readinessStatus.toUpperCase()}`;
+  const statusLabel = isTalentLens
+    ? `FIT: ${model.headline.readinessStatus.toUpperCase()}`
+    : model.v6
+    ? `FIT SCORE • ${model.headline.readinessStatus.toUpperCase()}`
+    : `SCREENING: ${model.headline.readinessStatus.toUpperCase()}`;
   page.drawText(statusLabel, {
     x: rightX + 14,
     y: y - 50,
@@ -356,7 +365,9 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     color: rgb(0.1, 0.5, 0.25),
   });
 
-  page.drawText(`Band: ${model.headline.scoreBand.toUpperCase()} • ${model.headline.guidance || 'Verified'}`, {
+  page.drawText(model.v6
+    ? `Grade ${model.v6.fit.grade} • Range ${rangeText(model.v6.fit)} • ${model.headline.guidance || ''}${model.v6.calibrated ? '' : ' • Provisional'}`
+    : `Band: ${model.headline.scoreBand.toUpperCase()} • ${model.headline.guidance || 'Verified'}`, {
     x: rightX + 14,
     y: y - 61,
     size: 7,
@@ -1248,14 +1259,6 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   // IF ATS ROAST: RENDER PURE 4-LAYER ATS DIAGNOSTICS & SCREENING AUDIT
   // =========================================================================
   else if (isAtsRoast) {
-    // Layer 1: 5-Pillar Weighted Subscores Breakdown Table
-    drawSubsectionBanner(
-      'Layer 1',
-      '5-Pillar Weighted Subscores & Penalty Deductions',
-      'Mathematical benchmark breakdown across core engineering pillars',
-      rgb(0.08, 0.3, 0.6)
-    );
-
     const ats = model.atsDiagnostics || {
       subscores: {
         mustHaveCoverage: 0,
@@ -1280,6 +1283,70 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
         stuffedSkills: [],
       },
     };
+
+    if (model.v6) {
+      // V6 Fit report: the same sections and numbers as the screen (Overview, Fix first, Skills, Resume audit).
+      const v6Sections = v6DocSections(model.v6);
+      for (const [idx, sec] of v6Sections.entries()) {
+        drawSubsectionBanner(`Part ${idx + 1}`, sec.title, sec.subtitle, rgb(0.08, 0.3, 0.6));
+        for (const para of sec.paragraphs) {
+          for (const ln of wrapText(para, 120)) {
+            checkNewPage(11);
+            page.drawText(ln, { x: margin + 4, y: y - 8, size: 8, font: fontRegular, color: rgb(0.15, 0.2, 0.28) });
+            y -= 11;
+          }
+          y -= 3;
+        }
+        for (const t of sec.tables) {
+          const colX: number[] = [];
+          let acc = 0;
+          for (const w of t.widths) {
+            colX.push(margin + acc * contentWidth);
+            acc += w;
+          }
+          const charsFor = (w: number) => Math.max(8, Math.floor((w * contentWidth - 8) / 3.5));
+          checkNewPage(30);
+          page.drawRectangle({ x: margin, y: y - 14, width: contentWidth, height: 14, color: rgb(0.12, 0.16, 0.24) });
+          t.head.forEach((h, c) => {
+            page.drawText(wrapText(h.toUpperCase(), charsFor(t.widths[c]))[0] || '', { x: colX[c] + 4, y: y - 10, size: 6.5, font: fontBold, color: rgb(1, 1, 1) });
+          });
+          y -= 14;
+          for (const [ri, row] of t.rows.entries()) {
+            const cells = row.map((cellText, c) => wrapText(cellText, charsFor(t.widths[c])));
+            const lineCount = Math.max(1, ...cells.map((cl) => cl.length));
+            const h = lineCount * 8.5 + 5;
+            checkNewPage(h);
+            if (ri % 2 === 0) {
+              page.drawRectangle({ x: margin, y: y - h, width: contentWidth, height: h, color: rgb(0.97, 0.98, 0.99) });
+            }
+            cells.forEach((cl, c) => {
+              cl.forEach((ln, li) => {
+                page.drawText(ln, { x: colX[c] + 4, y: y - 8 - li * 8.5, size: 6.8, font: c === 0 ? fontBold : fontRegular, color: rgb(0.15, 0.2, 0.28) });
+              });
+            });
+            y -= h;
+          }
+          y -= 8;
+        }
+        for (const b of sec.bullets) {
+          const wrapped = wrapText(/^\d+\./.test(b) ? b : `- ${b}`, 118);
+          for (const ln of wrapped) {
+            checkNewPage(11);
+            page.drawText(ln, { x: margin + 6, y: y - 8, size: 7.6, font: fontRegular, color: rgb(0.15, 0.2, 0.28) });
+            y -= 10.5;
+          }
+        }
+        y -= 6;
+      }
+    }
+    if (!model.v6) {
+    // Layer 1: 5-Pillar Weighted Subscores Breakdown Table
+    drawSubsectionBanner(
+      'Layer 1',
+      '5-Pillar Weighted Subscores & Penalty Deductions',
+      'Mathematical benchmark breakdown across core engineering pillars',
+      rgb(0.08, 0.3, 0.6)
+    );
 
     const DIMENSION_HEALTH_LABELS: Record<string, [string, string]> = {
       mustHaveCoverage: ['Optimal', 'Needs Coverage'],
@@ -1352,6 +1419,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       y -= 14;
     }
     y -= 6;
+    }
 
     // Seniority Card (Phase 07 calibrated representation)
     if (ats.seniorityMode) {
@@ -1409,6 +1477,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       y -= boxHeight + 6;
     }
 
+    if (!model.v6) {
     // Deductions Box
     if (ats.penalties.length > 0) {
       checkNewPage(ats.penalties.length * 14 + 20);
@@ -1635,11 +1704,12 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       y -= rtLines.length * 8 + 4;
     }
     y -= 6;
+    }
 
     // Layer 4: Formatting, Structural & Bullet Quality Audit
     drawSubsectionBanner(
-      'Layer 4',
-      'Formatting, Structural & Bullet Quality Audit',
+      model.v6 ? 'Details' : 'Layer 4',
+      model.v6 ? 'Parsing details (not scored)' : 'Formatting, Structural & Bullet Quality Audit',
       'Automated parsing diagnostics, metrics density, and structural section compliance',
       rgb(0.3, 0.25, 0.4)
     );

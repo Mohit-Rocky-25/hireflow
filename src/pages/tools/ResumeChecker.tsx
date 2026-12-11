@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState, useRef, useEffect, useMemo, Suspense } from 'react';
+import { v6AuditParts } from '../../features/ats/v6/auditParts';
 import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
 import {
   ArrowLeft,
@@ -34,6 +35,10 @@ import {
 import { runAtsEngine, AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../lib/ats';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
+import { V6FitHeader, V6FixFirst, V6LevelBreakdown, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
+import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
+import { gradeLabel, provisionalText, rangeText } from '../../features/ats/v6/labels';
+import { tagIndex } from '../../features/ats/v6/learning';
 import { FixTheseFirst } from '../../features/ats/components/FixTheseFirst';
 import { TabBar, ReportTabId } from '../../features/ats/components/TabBar';
 import { OverviewTab } from '../../features/ats/components/OverviewTab';
@@ -103,6 +108,26 @@ const SHOW_V51_DIAGNOSTICS: boolean = (() => {
 })();
 
 export function buildQuickRoastProjection(engineResult: AtsEngineResult): QuickRoastProjection {
+  const v6 = engineResult.v6;
+  if (v6) {
+    const rows = v6.requirements;
+    return {
+      finalScore: v6.fit.value,
+      oneLineVerdict: `${gradeLabel(v6)}. ${v6.summary}`,
+      strengths: rows
+        .filter((r) => (r.level === 'work' || r.level === 'project') && r.resumeQuote)
+        .slice(0, 3)
+        .map((r) => ({ title: r.label, evidenceQuote: r.resumeQuote ?? '' })),
+      gaps: rows
+        .filter((r) => r.tag !== 'duties' && (r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted'))
+        .slice(0, 3)
+        .map((r) => ({ title: r.label, gapType: r.level === 'listed' ? 'only_listed' : r.level === 'contradicted' ? 'says_not_used' : 'missing_' + r.tag })),
+      prioritizedActions: v6.fixFirst.map((f) => ({
+        title: f.rowId ? rows.find((r) => r.id === f.rowId)?.label ?? 'Fix' : f.rule === 'quality' ? 'Resume quality' : 'Eligibility',
+        action: f.text,
+      })),
+    };
+  }
   if (engineResult.quickRoast) return engineResult.quickRoast;
   const verifiedStrengths = (engineResult.skillResults || [])
     .filter((s) => s.status === 'verified' && s.evidence?.length > 0)
@@ -132,6 +157,7 @@ export function buildQuickRoastProjection(engineResult: AtsEngineResult): QuickR
 }
 
 export function deriveApplicationGuidance(engineResult: AtsEngineResult): ApplicationGuidance {
+  if (engineResult.v6) return engineResult.v6.guidance;
   if (engineResult.applicationGuidance) return engineResult.applicationGuidance;
   if (engineResult.confidence === 'Low') return 'Insufficient evidence to evaluate';
   const score = engineResult.trace?.composite ?? engineResult.score;
@@ -161,7 +187,8 @@ export function buildFallbackAuditEntry(params: {
     jobRoleBridgeSkills,
   } = params;
 
-  const authoritativeScore = engineResult.trace?.composite ?? engineResult.score;
+  const authoritativeScore = engineResult.v6 ? engineResult.v6.fit.value : engineResult.trace?.composite ?? engineResult.score;
+  const v6Parts = engineResult.v6 ? v6AuditParts(engineResult.v6) : null;
   const effectiveCompany = engineResult.employerName || detectedTargetCompany;
   const fallbackBreakdown = engineResult.trace?.pillars
     ? engineResult.trace.pillars
@@ -208,8 +235,8 @@ export function buildFallbackAuditEntry(params: {
       roleTitle: detectedRoleTitle || undefined,
       snapshotHash: 'jd-snapshot-local',
     },
-    breakdown: fallbackBreakdown,
-    strengths: (quickRoast?.strengths || [])
+    breakdown: v6Parts ? v6Parts.breakdown : fallbackBreakdown,
+    strengths: v6Parts ? v6Parts.strengths : (quickRoast?.strengths || [])
       .map((s) => s.title || String(s))
       .concat(
         (engineResult.skillResults || [])
@@ -218,7 +245,7 @@ export function buildFallbackAuditEntry(params: {
           .map((s) => `${s.canonical || s.skillId}: verified`)
       )
       .slice(0, 5),
-    gaps: (engineResult.skillResults || [])
+    gaps: v6Parts ? v6Parts.gaps : (engineResult.skillResults || [])
       .filter((s) => s.status === 'missing' && s.required === 'must')
       .map((m, idx) => ({
         id: `gap-${idx}`,
@@ -428,7 +455,13 @@ export function ResumeChecker() {
       baseScore: engineResult.trace?.composite ?? engineResult.score,
       wordCount: engineResult.audit.wordCount,
     };
-    return buildQuickSummary(facts, profile);
+    const summary = buildQuickSummary(facts, profile);
+    const v6 = engineResult.v6;
+    if (v6 && summary.verdict !== 'Insufficient input') {
+      const byGrade = { A: 'Strong fit', B: 'Competitive', C: 'Needs work', D: 'Weak match' } as const;
+      return { ...summary, verdict: byGrade[v6.fit.grade], verdictReason: v6.summary };
+    }
+    return summary;
   }, [engineResult, profile]);
 
   return (
@@ -597,7 +630,8 @@ export function ResumeChecker() {
 
         {/* Results Screen */}
         {engineResult && (() => {
-          const authoritativeScore = engineResult.trace?.composite ?? engineResult.score;
+          const authoritativeScore = engineResult.v6 ? engineResult.v6.fit.value : engineResult.trace?.composite ?? engineResult.score;
+          const v6 = engineResult.v6;
           const baseAudit: AuditEntry =
             latestAuditEntry ||
             buildFallbackAuditEntry({
@@ -627,6 +661,7 @@ export function ResumeChecker() {
               <QuickSummaryCard
                 summary={quickSummary}
                 score={authoritativeScore}
+                scoreText={v6 ? `Fit score ${v6.fit.value} / 100 · Grade ${v6.fit.grade}` : undefined}
                 isFullReportVisible={showFullReport}
                 onToggleFullReport={() => setShowFullReport((prev) => !prev)}
                 onFixClick={() => {
@@ -834,10 +869,17 @@ export function ResumeChecker() {
                       </div>
 
                       <div className="flex items-center justify-center gap-3 mb-2">
+                        {v6 ? (
+                          <div className="text-6xl sm:text-7xl font-black font-mono text-white" data-testid="quick-fit-score">
+                            {v6.fit.value}
+                            <span className="text-2xl text-silver ml-1">/ 100</span>
+                          </div>
+                        ) : (
                         <div className="text-6xl sm:text-7xl font-black font-mono text-white">
                           {authoritativeScore}
                           <span className="text-3xl text-volt ml-1">%</span>
                         </div>
+                        )}
                       </div>
 
                       <div className="text-xl sm:text-2xl font-bold text-white mb-2">
@@ -845,8 +887,18 @@ export function ResumeChecker() {
                       </div>
 
                       <p className="text-sm text-silver max-w-xl mx-auto mb-6">
-                        Confidence: <span className="font-bold text-white capitalize">{engineResult.confidence}</span> • Band:{' '}
-                        <span className="font-bold text-white">{engineResult.band}</span>
+                        {v6 ? (
+                          <>
+                            Fit score range {rangeText(v6.fit)} • Grade:{' '}
+                            <span className="font-bold text-white">{v6.fit.grade}</span>
+                            {provisionalText(v6) && <> • {provisionalText(v6)}</>}
+                          </>
+                        ) : (
+                          <>
+                            Confidence: <span className="font-bold text-white capitalize">{engineResult.confidence}</span> • Band:{' '}
+                            <span className="font-bold text-white">{engineResult.band}</span>
+                          </>
+                        )}
                         {applicationGuidance && (
                           <>
                             {' '}• Guidance: <span className="font-bold text-white">{applicationGuidance}</span>
@@ -1035,7 +1087,15 @@ export function ResumeChecker() {
                 )}
 
                 {/* Layout Section A: Score Header */}
-                <ScoreHeader result={engineResult} headerRef={headerRef} />
+                {v6 ? (
+                  <div ref={headerRef as React.RefObject<HTMLDivElement>} tabIndex={-1} className="outline-none">
+                    <V6FitHeader report={v6} variant="classic" targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}>
+                      <RoasterNotices result={engineResult} variant="classic" />
+                    </V6FitHeader>
+                  </div>
+                ) : (
+                  <ScoreHeader result={engineResult} headerRef={headerRef} />
+                )}
 
                 {/* Reality Factors (Stage 3D, Unscored) */}
                 <RealityFactorsPanel className="mb-6" />
@@ -1044,9 +1104,13 @@ export function ResumeChecker() {
                 <FresherChecksPanel resumeText={resumeText} className="mb-6" />
 
                 {/* Layout Section B: Fix These First */}
-                <FixTheseFirst
-                  items={engineResult.fixFirst}
-                />
+                {v6 ? (
+                  <V6FixFirst report={v6} variant="classic" />
+                ) : (
+                  <FixTheseFirst
+                    items={engineResult.fixFirst}
+                  />
+                )}
 
                 {/* Target Role Skills & Project Brief Bridge */}
                 <Suspense fallback={null}>
@@ -1072,15 +1136,24 @@ export function ResumeChecker() {
                 <div className="space-y-6">
                   <TabBar
                     activeTab={activeTab}
-                    skillsCount={engineResult.skillResults.length}
+                    skillsCount={v6 ? v6.requirements.length : engineResult.skillResults.length}
                     onTabChange={handleTabChange}
                     tabBarRef={tabBarRef}
                   />
 
                   {/* Tab Content Panes */}
                   <div className="min-h-[450px]">
-                    {activeTab === 'overview' && <OverviewTab result={engineResult} />}
-                    {activeTab === 'skills' && <SkillsTab skills={engineResult.skillResults} inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations} />}
+                    {activeTab === 'overview' && (v6 ? <V6LevelBreakdown report={v6} variant="classic" /> : <OverviewTab result={engineResult} />)}
+                    {activeTab === 'skills' && (
+                      <div className="space-y-6">
+                        {v6 && <V6RequirementTable report={v6} variant="classic" />}
+                        <SkillsTab
+                          skills={engineResult.skillResults}
+                          inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations}
+                          tagOf={v6 ? ((idx) => (id: string) => idx.get(id))(tagIndex(v6.requirements)) : undefined}
+                        />
+                      </div>
+                    )}
                     {activeTab === 'audit' && <AuditTab result={engineResult} />}
                     {activeTab === 'learning_path' && <LearningPathTab result={engineResult} />}
                   </div>

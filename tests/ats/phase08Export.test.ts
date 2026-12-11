@@ -158,7 +158,7 @@ Python, Redis, Docker, SQL, Git, Linux
       });
 
       // Strict Equality Invariant
-      expect(response.result.score).toBe(auditInput.overallScore);
+      expect(response.result.v6!.fit.value).toBe(auditInput.overallScore);
       expect(auditInput.overallScore).toBe(dossier.headline.score);
       expect(dossier.candidate.name).toBe('Ananya Rao'); // Candidate identity preserved, not 'Candidate'
       expect(dossier.target.company).toBe('Northstar Credit');
@@ -403,8 +403,7 @@ Python, Redis, Docker, SQL, Git, Linux
       const md = generateMarkdownDossier(model);
       expect(md).toContain('Rohan Deshmukh');
       expect(md).toContain('PayGrid Systems');
-      expect(md).toContain('Overall Benchmark Score');
-      expect(md).toContain(String(response.result.score));
+      expect(md).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
       expect(md).toContain('FastAPI');
       expect(md).toContain('PostgreSQL');
     });

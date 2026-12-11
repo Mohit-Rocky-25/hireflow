@@ -1,0 +1,361 @@
+// ============================================================
+// ATS Resume Roaster V6 — report components (Classic and Spruce)
+// Every number comes from RoasterReportV6; nothing here computes a score.
+// ============================================================
+
+import React from 'react';
+import { Link } from 'react-router-dom';
+import type { EvidenceLevel, RequirementRow, RoasterReportV6, ScoredTag } from '../../v6/types';
+import {
+  ELIGIBILITY_LABEL,
+  ELIGIBILITY_STATUS_LABEL,
+  FIT_SCORE_NAME,
+  LEVEL_HINT,
+  LEVEL_LABEL,
+  LEVEL_ORDER,
+  QUALITY_SCORE_NAME,
+  TAG_HINT,
+  TAG_LABEL,
+  TAG_ORDER,
+  fitMethodLines,
+  gradeLabel,
+  provisionalText,
+  rangeText,
+} from '../../v6/labels';
+import { V6_STYLES, type V6Variant } from './styles';
+
+interface BaseProps {
+  report: RoasterReportV6;
+  variant: V6Variant;
+}
+
+const briefHref = (label: string) => `/tools/build-briefs?query=${encodeURIComponent(label)}`;
+
+/** Required items shown at any level above missing, out of all Required items. */
+export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
+  const c = report.counts.required;
+  const total = LEVEL_ORDER.reduce((n, l) => n + c[l], 0);
+  return { shown: c.work + c.project + c.listed, total };
+}
+
+// ── Fit header: score, range, grade, summary, eligibility, quality ──
+export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; targetRole?: string | null }> = ({ report, variant, children, targetRole }) => {
+  const s = V6_STYLES[variant];
+  const prov = provisionalText(report);
+  const req = requiredShown(report);
+  const pref = report.counts.preferred;
+  const prefTotal = LEVEL_ORDER.reduce((n, l) => n + pref[l], 0);
+  return (
+    <section className={s.card} data-testid="v6-fit-header" aria-label="Fit score">
+      {children}
+      <div className="flex flex-col lg:flex-row gap-6 lg:items-center">
+        <div className={`${s.inset} lg:w-[240px] shrink-0 text-center`}>
+          <div className={s.eyebrow}>{FIT_SCORE_NAME}</div>
+          <div className={`${s.figure} text-[56px] mt-1`} data-testid="v6-fit-score">
+            {report.fit.value}
+            <span className={`${s.muted} text-base font-normal`}> / 100</span>
+          </div>
+          <div className={`${s.muted} mt-1`} data-testid="v6-fit-range">
+            Range {rangeText(report.fit)}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span className={s.grade} data-testid="v6-grade">
+              Grade {report.fit.grade}
+            </span>
+            {prov && <span className={s.provisional} data-testid="v6-provisional">{prov}</span>}
+          </div>
+        </div>
+
+        <div className="flex-1 space-y-3">
+          <div>
+            <div className={s.eyebrow}>How well this resume shows what the post asks for</div>
+            {targetRole && <div className={`${s.muted} mt-0.5`} data-testid="v6-target-role">Target role: {targetRole}</div>}
+            <h2 className={`${s.title} mt-1`}>{gradeLabel(report)}</h2>
+            <p className={`${s.body} mt-1`} data-testid="v6-summary">{report.summary}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className={s.inset}>
+              <div className={s.eyebrow}>Required shown</div>
+              <div className={`${s.figure} text-2xl mt-1`}>{req.total ? `${req.shown} / ${req.total}` : '—'}</div>
+              <div className={s.muted}>{report.counts.required.work + report.counts.required.project} in work or projects</div>
+            </div>
+            <div className={s.inset}>
+              <div className={s.eyebrow}>Preferred shown</div>
+              <div className={`${s.figure} text-2xl mt-1`}>
+                {prefTotal ? `${pref.work + pref.project + pref.listed} / ${prefTotal}` : '—'}
+              </div>
+              <div className={s.muted}>{prefTotal ? 'Nice-to-have items' : 'None in this post'}</div>
+            </div>
+            <div className={s.inset}>
+              <div className={s.eyebrow}>{QUALITY_SCORE_NAME}</div>
+              <div className={`${s.figure} text-2xl mt-1`} data-testid="v6-quality-score">
+                {report.quality.value} <span className={`${s.muted} text-sm font-normal`}>/ 100</span>
+              </div>
+              <div className={s.muted}>Format and bullets, scored separately</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <V6EligibilityStrip report={report} variant={variant} />
+
+      <details className={s.inset}>
+        <summary className={`${s.heading} cursor-pointer`}>How the Fit score works</summary>
+        <ul className={`${s.body} mt-2 list-disc pl-5 space-y-1`}>
+          {fitMethodLines().map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+        {report.limits.length > 0 && (
+          <>
+            <div className={`${s.eyebrow} mt-3`}>Limits of this report</div>
+            <ul className={`${s.muted} mt-1 list-disc pl-5 space-y-1`} data-testid="v6-limits">
+              {report.limits.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </details>
+    </section>
+  );
+};
+
+// ── Eligibility strip ──
+export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  if (report.eligibility.length === 0) return null;
+  return (
+    <div data-testid="v6-eligibility">
+      <div className={s.eyebrow}>Eligibility the post states</div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {report.eligibility.map((e, i) => (
+          <span
+            key={`${e.kind}-${i}`}
+            className={s.eligibility[e.status]}
+            title={[`Post: ${e.jdQuote}`, e.resumeQuote ? `Resume: ${e.resumeQuote}` : '', e.note].filter(Boolean).join('\n')}
+          >
+            {ELIGIBILITY_LABEL[e.kind]}: {ELIGIBILITY_STATUS_LABEL[e.status]}
+          </span>
+        ))}
+      </div>
+      {report.fit.notEligible && (
+        <p className={`${s.warn} mt-2`}>
+          The resume does not meet a condition the post states, so the grade is D. If the resume is wrong about this, fix it there first.
+        </p>
+      )}
+    </div>
+  );
+};
+
+// ── Fix first ──
+const RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'], string> = {
+  eligibility_check: 'State it',
+  name_it: 'Name it',
+  use_it: 'Show it in a bullet',
+  build_it: 'Build proof',
+  quality: 'Resume quality',
+};
+
+export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  if (report.fixFirst.length === 0) return null;
+  const rowsById = new Map(report.requirements.map((r) => [r.id, r]));
+  return (
+    <section className={s.card} data-testid="v6-fix-first" aria-label="Fix first">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className={s.title}>Fix first</h2>
+        <span className={s.muted}>In order of what helps most; no points promised</span>
+      </div>
+      <ol className="grid md:grid-cols-3 gap-3">
+        {report.fixFirst.map((f, i) => {
+          const row = f.rowId ? rowsById.get(f.rowId) : undefined;
+          return (
+            <li key={i} className={`${s.inset} space-y-2`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className={s.eyebrow}>#{i + 1}</span>
+                <span className={s.chip}>{RULE_LABEL[f.rule]}</span>
+              </div>
+              <p className={s.body}>{f.text}</p>
+              {row && (row.level === 'missing' || row.level === 'listed' || row.level === 'contradicted') && (
+                <Link to={briefHref(row.label)} className={s.link}>
+                  Project Brief for {row.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+};
+
+// ── Level breakdown per tag (Overview) ──
+export const V6LevelBreakdown: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  const tags = TAG_ORDER.filter((t) => LEVEL_ORDER.some((l) => report.counts[t][l] > 0));
+  if (tags.length === 0) {
+    return (
+      <section className={s.card}>
+        <p className={s.body}>No skills were found in this job post, so there is nothing to score against.</p>
+      </section>
+    );
+  }
+  return (
+    <section className={s.card} data-testid="v6-level-breakdown" aria-label="Evidence by group">
+      <h3 className={s.title}>What the post asks for, and what your resume shows</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <thead>
+            <tr className={s.eyebrow}>
+              <th className="py-2 pr-3">Group</th>
+              {LEVEL_ORDER.map((l) => (
+                <th key={l} className="py-2 px-2" title={LEVEL_HINT[l]}>
+                  {LEVEL_LABEL[l]}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tags.map((t) => (
+              <tr key={t} className={s.divider}>
+                <td className="py-2 pr-3">
+                  <div className={s.heading}>{TAG_LABEL[t]}</div>
+                  <div className={s.muted}>{TAG_HINT[t]}</div>
+                </td>
+                {LEVEL_ORDER.map((l) => (
+                  <td key={l} className={`py-2 px-2 ${s.figure} text-lg`}>
+                    {report.counts[t][l] || <span className={s.muted}>0</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={s.muted}>
+        Read the job post as {report.readMode === 'rules_plus_ai' ? 'rules plus AI reading (every AI quote checked against your resume)' : 'rules only'}.
+        {report.jdUnsectioned ? ' The post had no section headings, so every skill was treated as Required.' : ''}
+      </p>
+    </section>
+  );
+};
+
+// ── Requirement table (Skills) ──
+type Filter = 'all' | ScoredTag;
+
+export const V6RequirementTable: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  const [filter, setFilter] = React.useState<Filter>('all');
+  const present = TAG_ORDER.filter((t) => report.requirements.some((r) => r.tag === t));
+  const rows = report.requirements.filter((r) => filter === 'all' || r.tag === filter);
+  return (
+    <section className={s.card} data-testid="v6-requirements" aria-label="Requirements">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className={s.title}>Requirements from the job post</h3>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by group">
+          {(['all', ...present] as Filter[]).map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              data-testid={`v6-filter-${f}`}
+              className={filter === f ? s.chipActive : s.chip}
+              onClick={() => setFilter(f)}
+            >
+              {f === 'all' ? `All (${report.requirements.length})` : `${TAG_LABEL[f]} (${report.requirements.filter((r) => r.tag === f).length})`}
+            </button>
+          ))}
+        </div>
+      </div>
+      {rows.length === 0 ? (
+        <p className={s.body}>No skills were found in this part of the post.</p>
+      ) : (
+        <ul>
+          {rows.map((r) => (
+            <V6RequirementItem key={r.id} row={r} variant={variant} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+};
+
+const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> = ({ row, variant }) => {
+  const s = V6_STYLES[variant];
+  const needsProof: EvidenceLevel[] = ['missing', 'listed', 'contradicted'];
+  return (
+    <li className={`${s.divider} py-3 space-y-1.5`} data-testid="v6-requirement-row" data-level={row.level} data-tag={row.tag}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <span className={s.heading}>{row.label}</span>
+          <span className={`${s.muted} ml-2`}>{TAG_LABEL[row.tag]}</span>
+          {row.skillIds.length > 1 && <span className={`${s.muted} ml-2`}>(any one of {row.skillIds.length})</span>}
+        </div>
+        <div className="flex items-center gap-2">
+          {row.unsure && (
+            <span className={s.muted} title="This level could reasonably be one step higher or lower.">
+              unsure
+            </span>
+          )}
+          <span className={s.level[row.level]} title={LEVEL_HINT[row.level]}>
+            {LEVEL_LABEL[row.level]}
+          </span>
+        </div>
+      </div>
+      <p className={s.muted}>Post: &ldquo;{row.jdQuote}&rdquo;</p>
+      {row.resumeQuote && <p className={s.quote}>Your resume: &ldquo;{row.resumeQuote}&rdquo;</p>}
+      {row.advice.map((a, i) => (
+        <p key={i} className={s.muted}>
+          {a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}
+          {a.text}
+        </p>
+      ))}
+      {(row.fix || needsProof.includes(row.level)) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {row.fix && <p className={s.body}>{row.fix}</p>}
+          {needsProof.includes(row.level) && (
+            <Link to={briefHref(row.label)} className={s.link}>
+              Project Brief
+            </Link>
+          )}
+        </div>
+      )}
+    </li>
+  );
+};
+
+// ── Quality checks (Resume Audit) ──
+export const V6QualityChecks: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  return (
+    <section className={s.card} data-testid="v6-quality-checks" aria-label="Resume quality">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className={s.title}>
+          {QUALITY_SCORE_NAME}: {report.quality.value} / 100
+        </h3>
+        <span className={s.muted}>Average of {report.qualityChecks.length} checks. It does not change the Fit score.</span>
+      </div>
+      <ul className="space-y-3">
+        {report.qualityChecks.map((c) => {
+          const pct = Math.round(c.score * 100);
+          return (
+            <li key={c.id} className={`${s.inset} space-y-1.5`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className={s.heading}>{c.label}</span>
+                <span className={`${s.figure} text-sm`}>{c.kind === 'pass_fail' ? (c.score >= 1 ? 'Pass' : 'Fix') : `${pct}%`}</span>
+              </div>
+              <div className={s.barTrack} aria-hidden="true">
+                <div className={s.bar} style={{ width: `${pct}%` }} />
+              </div>
+              <p className={s.muted}>{c.detail}</p>
+              {c.examples.slice(0, 2).map((e, i) => (
+                <p key={i} className={s.quote}>&ldquo;{e}&rdquo;</p>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+};

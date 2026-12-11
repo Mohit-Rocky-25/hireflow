@@ -384,6 +384,8 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       const withoutLegacy: AtsEngineResult = {
         ...base,
         canonicalResult: undefined,
+        // A saved V5 scan (no V6 report): the projection uses its stored Quick Roast.
+        v6: undefined,
         quickRoast: {
           finalScore: base.trace?.composite ?? base.score,
           oneLineVerdict: 'Solid fresher backend fit with strong TypeScript metrics.',
@@ -410,6 +412,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       const fallbackProjection = buildQuickRoastProjection({
         ...base,
         canonicalResult: undefined,
+        v6: undefined,
         quickRoast: undefined,
       });
       expect(fallbackProjection.finalScore).toBe(base.trace?.composite ?? base.score);

@@ -122,7 +122,12 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   <div className="flex items-center gap-3 shrink-0">
                     <span className="text-base font-bold font-mono tabular-nums text-[var(--ms-ink)]">
                       {audit.overallScore}{' '}
-                      <small className="text-[var(--ms-muted)] font-normal text-xs">of 100</small>
+                      <small className="text-[var(--ms-muted)] font-normal text-xs">
+                        of 100
+                        {(audit.findingsJson as { v6?: { fit?: { grade?: string } } } | null)?.v6?.fit?.grade
+                          ? ` · Grade ${(audit.findingsJson as { v6: { fit: { grade: string } } }).v6.fit.grade}`
+                          : ''}
+                      </small>
                     </span>
 
                     {deltaPts !== null ? (

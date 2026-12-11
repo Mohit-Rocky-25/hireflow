@@ -221,7 +221,7 @@ describe('Case 01 Acceptance Remediation & End-to-End Verification', () => {
     });
     expect(model.candidate.name).toBe('AARAV MEHTA');
     expect(model.target.company).toBe('Vertex Digital Systems');
-    expect(model.headline.score).toBe(result.score);
+    expect(model.headline.score).toBe(result.v6!.fit.value);
     expect(model.summary[0]).toContain("AARAV MEHTA's resume");
     expect(model.summary[0]).not.toContain('The resume "Scanned Resume"');
 
@@ -230,7 +230,7 @@ describe('Case 01 Acceptance Remediation & End-to-End Verification', () => {
     expect(md).not.toContain('- **Candidate**: AARAV MEHTA (Scanned Resume)');
     expect(md).toContain('- **Source File**: Scanned Resume');
     expect(md).toContain('Training: 6m (excluded from professional tenure)');
-    expect(md).toContain('**Skill Division**:');
+    expect(md).toContain('### Skills: requirements from the job post');
     expect(md).toContain('**Contact Channels**:');
     expect(md).toContain('**Tenure Breakdown**: Professional 0m | Internship 0m | Apprenticeship 0m | Training 6m');
     expect(md).toContain('### Layer 6: Prerequisite-Ordered Learning Path');

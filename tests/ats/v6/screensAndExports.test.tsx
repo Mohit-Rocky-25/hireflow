@@ -1,0 +1,138 @@
+import React from 'react';
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { runAtsEngine } from '../../../src/features/ats/engine';
+import {
+  V6FitHeader,
+  V6FixFirst,
+  V6LevelBreakdown,
+  V6QualityChecks,
+  V6RequirementTable,
+} from '../../../src/features/ats/components/v6/V6Report';
+import { V6_STYLES } from '../../../src/features/ats/components/v6/styles';
+import { v6AuditParts } from '../../../src/features/ats/v6/auditParts';
+import { v6DocSections, v6Markdown } from '../../../src/features/dossier/v6Content';
+import { buildDossierModel } from '../../../src/features/dossier/dossierModel';
+import { generateMarkdownDossier } from '../../../src/features/dossier/exportDossier';
+import type { AuditEntry } from '../../../src/domain/types';
+import type { RoasterReportV6 } from '../../../src/features/ats/v6/types';
+
+const PAIRS = path.resolve(__dirname, '../../../src/features/ats/__tests__/fixtures/eval-pairs');
+function pair(prefix: string): { resume: string; jd: string } {
+  const files = fs.readdirSync(PAIRS).filter((f) => f.startsWith(prefix));
+  return {
+    resume: fs.readFileSync(path.join(PAIRS, files.find((f) => /Resume/.test(f))!), 'utf8'),
+    jd: fs.readFileSync(path.join(PAIRS, files.find((f) => /JD/i.test(f))!), 'utf8'),
+  };
+}
+function v6For(prefix: string): RoasterReportV6 {
+  const { resume, jd } = pair(prefix);
+  const res = runAtsEngine(resume, jd);
+  if (!res.success) throw new Error(res.message);
+  return res.result.v6!;
+}
+const html = (el: React.ReactElement) => renderToString(<MemoryRouter>{el}</MemoryRouter>).replace(/<!-- -->/g, '');
+
+describe('V6 report screens', () => {
+  const v6 = v6For('01');
+
+  it.each(['classic', 'spruce'] as const)('%s: header shows the Fit score, range, grade and quality score from the report', (variant) => {
+    const out = html(<V6FitHeader report={v6} variant={variant} />);
+    expect(out).toContain('data-testid="v6-fit-score"');
+    expect(out).toMatch(new RegExp(`>${v6.fit.value}<`));
+    expect(out).toContain(`Grade ${v6.fit.grade}`);
+    expect(out).toContain('Provisional');
+    expect(out).toMatch(new RegExp(`>${v6.quality.value} ?<`));
+    expect(out).not.toMatch(/pts|Band:|Strong match|Competitive|Needs work/);
+  });
+
+  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row with a Project Brief link on gaps', (variant) => {
+    const out = html(<V6RequirementTable report={v6} variant={variant} />);
+    expect((out.match(/data-testid="v6-requirement-row"/g) || []).length).toBe(v6.requirements.length);
+    const gaps = v6.requirements.filter((r) => ['missing', 'listed', 'contradicted'].includes(r.level)).length;
+    expect((out.match(/\/tools\/build-briefs\?query=/g) || []).length).toBe(gaps);
+  });
+
+  it('breakdown, fix first and quality render without V5 points', () => {
+    for (const variant of ['classic', 'spruce'] as const) {
+      const out =
+        html(<V6LevelBreakdown report={v6} variant={variant} />) +
+        html(<V6FixFirst report={v6} variant={variant} />) +
+        html(<V6QualityChecks report={v6} variant={variant} />);
+      expect(out).not.toMatch(/\bpts\b|pillar/i);
+    }
+  });
+
+  it('Spruce classes use theme tokens only and never pair bg-white with sp-* ink', () => {
+    const all = JSON.stringify(V6_STYLES.spruce);
+    expect(all).not.toMatch(/bg-white|text-white|volt|charcoal|#[0-9a-f]{3,6}/i);
+    expect(all).toMatch(/sp-/);
+  });
+});
+
+describe('V6 numbers are the same on screen, in saved scans and in downloads', () => {
+  const { resume, jd } = pair('06');
+  const res = runAtsEngine(resume, jd);
+  if (!res.success) throw new Error('engine failed');
+  const result = res.result;
+  const v6 = result.v6!;
+
+  it('the saved scan carries the Fit score and per-group breakdown', () => {
+    const parts = v6AuditParts(v6);
+    expect(parts.overallScore).toBe(v6.fit.value);
+    expect(parts.breakdown.map((b) => b.key)).toContain('v6_required');
+    expect(parts.gaps.every((g) => !/pts/.test(g.detail ?? ''))).toBe(true);
+  });
+
+  it('the download model and Markdown use the V6 headline and four sections', () => {
+    const entry = {
+      schemaVersion: 1,
+      id: 'a1',
+      kind: 'ats_roast',
+      createdAt: '2026-12-11T00:00:00.000Z',
+      engineVersion: '5.0.0+v6.0.0-start',
+      runKey: 'r',
+      targetKey: 't',
+      resume: { workspaceId: null, versionId: null, snapshotHash: 'res-snapshot-local', label: 'Resume' },
+      jd: { snapshotHash: 'jd-snapshot-local', origin: 'pasted' },
+      overallScore: v6.fit.value,
+      breakdown: v6AuditParts(v6).breakdown,
+      gaps: v6AuditParts(v6).gaps,
+      strengths: [],
+      evidence: [],
+      findingsJson: JSON.parse(JSON.stringify(result)),
+      delta: null,
+    } as unknown as AuditEntry;
+    const model = buildDossierModel({ entry, resumeText: resume, jdText: jd, baseline: null, generatedAt: '2026-12-11T00:00:00.000Z' } as never);
+    expect(model.headline.score).toBe(v6.fit.value);
+    expect(model.headline.scoreBand).toBe(`Grade ${v6.fit.grade}`);
+    expect(model.headline.guidance).toBe(v6.guidance);
+    const md = generateMarkdownDossier(model);
+    expect(md).toContain(`Fit score: ${v6.fit.value} / 100`);
+    expect(md).toContain('### Skills: requirements from the job post');
+    expect(md).toContain(`Resume quality score ${v6.quality.value} / 100`);
+    expect(md).not.toContain('5-Pillar Weighted Subscores');
+    expect(md).not.toMatch(/Deductions & Scoring Penalties/);
+    expect(v6DocSections(v6).map((s) => s.id)).toEqual(['fit', 'fix_first', 'requirements', 'quality', 'method']);
+    expect(v6Markdown(v6).join('\n')).toContain(String(v6.fit.value));
+  });
+});
+
+describe('landing page sample report', () => {
+  it('matches real V6 output for eval pair 07 (rules only)', () => {
+    const v6 = v6For('07');
+    expect(v6.fit.value).toBe(41);
+    expect(v6.fit.grade).toBe('C');
+    expect(v6.summary).toMatch(/^Shows 4 of 6 Required items/);
+    const level = (id: string) => v6.requirements.find((r) => r.skillIds.includes(id))?.level;
+    expect(level('python')).toBe('work');
+    expect(level('a_b_testing')).toBe('missing');
+    expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('listed');
+    const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
+    expect(landing).toContain('<CountUp value={41}');
+    expect(landing).toContain('Grade C');
+  });
+});

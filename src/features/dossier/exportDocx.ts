@@ -1,5 +1,6 @@
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
+import { v6DocSections, v6HeadlineText } from './v6Content';
 
 export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const { Document, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, Packer } =
@@ -76,15 +77,15 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     // Benchmark Score
     new Paragraph({
-      text: isTalentLens ? 'BENCHMARK FIT SCORE' : 'ATS SCREENING SCORE',
+      text: isTalentLens ? 'BENCHMARK FIT SCORE' : model.v6 ? 'FIT SCORE AND GRADE' : 'ATS SCREENING SCORE',
       heading: HeadingLevel.HEADING_1,
     }),
     new Paragraph({
       children: [
         new TextRun({
-          text: `${model.headline?.score ?? 0} / 100`,
+          text: model.v6 ? v6HeadlineText(model.v6) : `${model.headline?.score ?? 0} / 100`,
           bold: true,
-          size: 32,
+          size: model.v6 ? 26 : 32,
         }),
         new TextRun({
           text: model.headline?.deltaText ? ` (${model.headline.deltaText})` : '',
@@ -96,7 +97,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     // Executive Summary
     new Paragraph({
-      text: isTalentLens ? 'EXECUTIVE BENCHMARK & HIRING BAR CALIBRATION' : 'EXECUTIVE SCREENING ROAST SUMMARY',
+      text: isTalentLens ? 'EXECUTIVE BENCHMARK & HIRING BAR CALIBRATION' : model.v6 ? 'SUMMARY' : 'EXECUTIVE SCREENING ROAST SUMMARY',
       heading: HeadingLevel.HEADING_2,
     }),
     ...(Array.isArray(model.summary) ? model.summary : []).map(
@@ -274,9 +275,32 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       },
     };
 
+    if (model.v6) {
+      const cell = (text: string, bold = false) =>
+        new TableCell({ children: [new Paragraph({ children: [new TextRun({ text, bold })] })] });
+      for (const sec of v6DocSections(model.v6)) {
+        children.push(new Paragraph({ text: sec.title.toUpperCase(), heading: HeadingLevel.HEADING_2 }));
+        if (sec.subtitle) children.push(new Paragraph({ children: [new TextRun({ text: sec.subtitle, italics: true })] }));
+        for (const p of sec.paragraphs) children.push(new Paragraph({ text: p }));
+        for (const t of sec.tables) {
+          children.push(
+            new Table({
+              width: { size: 100, type: WidthType.PERCENTAGE },
+              rows: [
+                new TableRow({ children: t.head.map((h) => cell(h, true)) }),
+                ...t.rows.map((r) => new TableRow({ children: r.map((c) => cell(c)) })),
+              ],
+            })
+          );
+          children.push(new Paragraph({ text: '' }));
+        }
+        for (const b of sec.bullets) children.push(new Paragraph({ text: /^\d+\./.test(b) ? b : `• ${b}` }));
+        children.push(new Paragraph({ text: '' }));
+      }
+    }
     const resolvedDimensions = resolveDossierDimensions(ats);
 
-    children.push(
+    if (!model.v6) children.push(
       new Paragraph({
         text: 'LAYER 1: 5-PILLAR WEIGHTED SUBSCORES',
         heading: HeadingLevel.HEADING_2,
@@ -331,6 +355,16 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
       );
     }
 
+    if (model.v6 && ats.roleTypicalSkills && ats.roleTypicalSkills.length > 0) {
+      children.push(
+        new Paragraph({
+          text: `Role-typical, not stated in this JD (not counted in the Fit score): ${ats.roleTypicalSkills.map((r) => r.canonical).join(', ')}`,
+        }),
+        new Paragraph({ text: '' })
+      );
+    }
+
+    if (!model.v6) {
     if (Array.isArray(ats.penalties) && ats.penalties.length > 0) {
       children.push(
         new Paragraph({
@@ -429,6 +463,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         new Paragraph({ text: '' })
       );
     }
+    }
 
     const fmt = ats.formattingAudit || {
       wordCount: 0,
@@ -445,7 +480,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
 
     children.push(
       new Paragraph({
-        text: 'LAYER 4: FORMATTING, CONTACT CHANNELS & TENURE AUDIT',
+        text: model.v6 ? 'PARSING DETAILS (NOT SCORED)' : 'LAYER 4: FORMATTING, CONTACT CHANNELS & TENURE AUDIT',
         heading: HeadingLevel.HEADING_2,
       }),
       new Paragraph({ text: `• Total Word Count: ${fmt.wordCount ?? 0} words` }),
