@@ -22,10 +22,12 @@ import { getCurriculumDomainById } from '../../data/curriculum/curriculumData';
 
 interface ActionabilityPlanPanelProps {
   plan: ActionabilityPlanResult;
+  /** Hide the "+X pts" what-if estimates. V6 reports order fixes by rule and promise no points. */
+  hideScoreGain?: boolean;
   className?: string;
 }
 
-export function ActionabilityPlanPanel({ plan, className = '' }: ActionabilityPlanPanelProps) {
+export function ActionabilityPlanPanel({ plan, className = '', hideScoreGain = false }: ActionabilityPlanPanelProps) {
   const [activeTab, setActiveTab] = useState<'7days' | '30days' | '12weeks' | 'alternatives'>('7days');
   const [effortTier, setEffortTier] = useState<'at5HoursPerWeek' | 'at10HoursPerWeek' | 'at20HoursPerWeek'>('at10HoursPerWeek');
   const [completedGaps, setCompletedGaps] = useState<Record<string, boolean>>({});
@@ -163,7 +165,7 @@ export function ActionabilityPlanPanel({ plan, className = '' }: ActionabilityPl
                   </div>
 
                   {/* What-If Projected Gain */}
-                  {gap.hypotheticalScoreGain.max > 0 && (
+                  {!hideScoreGain && gap.hypotheticalScoreGain.max > 0 && (
                     <span className="px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-black text-volt border border-volt/60 shrink-0">
                       {gap.hypotheticalScoreGain.projectedRange}
                     </span>

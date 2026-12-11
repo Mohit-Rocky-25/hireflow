@@ -1821,6 +1821,23 @@ function computeMaturityMultiplier(
  * - Rejects negative outcomes, ambiguous/unitless claims, and duplicates
  * - Weights JD relevance without inflating score on unrelated/raw number counts
  */
+// "did not reduce latency by 40%", "failed to cut costs by 20%", "no 30% improvement was achieved":
+// the number names an outcome that did not happen, so it is never positive evidence.
+const OUTCOME_NOT_REACHED_REGEX =
+  /\b(?:did\s*n['’o]?t|didn['’]t|failed\s+to|could\s*n['’o]?t|couldn['’]t|(?:was|were)\s+(?:not|unable)\s+to|unable\s+to|never)\s+(?:\w+\s+){0,2}?(?:reduc|cut|improv|increas|lower|rais|boost|achiev|reach|hit|deliver|sav|grow|decreas|speed|meet)\w*/i;
+const NO_OUTCOME_REGEX =
+  /\bno\s+(?:[\w-]+\s+){0,3}?[\d.,]+\s*(?:%|x|percent)?[^.;]{0,60}?\b(?:was|were|is|has\s+been)?\s*(?:achieved|realised|realized|observed|seen|delivered|recorded)\b/i;
+
+export function isMetricOutcomeNegated(bulletText: string, sourceQuote: string | undefined): boolean {
+  const clauses = bulletText.split(/[;.](?:\s|$)|,\s+(?:but|and|while)\s+/);
+  const quote = (sourceQuote || '').trim().toLowerCase();
+  const clause =
+    (quote && clauses.find((c) => c.toLowerCase().includes(quote.slice(0, Math.min(quote.length, 24))))) || '';
+  const target = clause || (clauses.length === 1 ? bulletText : '');
+  if (!target) return false;
+  return OUTCOME_NOT_REACHED_REGEX.test(target) || NO_OUTCOME_REGEX.test(target);
+}
+
 export function evaluateResumeImpact(params: {
   bullets: ImpactBulletInput[];
   jdText?: string;
@@ -1847,6 +1864,11 @@ export function evaluateResumeImpact(params: {
             sectionType: b.sectionType,
             isNegated: b.isNegated,
           });
+    for (const m of bulletMetrics) {
+      if (m.claimSupport !== 'NEGATED' && isMetricOutcomeNegated(b.rawText, m.sourceQuote)) {
+        m.claimSupport = 'NEGATED';
+      }
+    }
     allMetrics.push(...bulletMetrics);
   }
 

@@ -1,3 +1,4 @@
+import { v6HeadlineText, v6Markdown } from './v6Content';
 import { generateAtsRoasterReport } from './exportAtsReport';
 import { runAtsEngine } from '@/features/ats/engine';
 import type { AtsEngineResult } from '@/features/ats/engine/types';
@@ -226,7 +227,9 @@ export function generateMarkdownDossier(model: DossierModel): string {
   }
 
   if (isAtsRoast) {
-    lines.push(`# HireFlow Candidate Audit Report — ATS Resume Roaster™ 4-Layer Diagnostic Audit`);
+    lines.push(model.v6
+      ? `# HireFlow Candidate Audit Report — ATS Resume Roaster Fit Report`
+      : `# HireFlow Candidate Audit Report — ATS Resume Roaster™ 4-Layer Diagnostic Audit`);
     lines.push(``);
     lines.push(`- **Target Role**: ${targetRole} at ${targetCompany}`);
     lines.push(`- **Candidate**: ${candidateName}`);
@@ -237,9 +240,11 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(``);
     lines.push(`---`);
     lines.push(``);
-    lines.push(`## Overall Benchmark Score: ${model.headline?.score ?? 0} / 100 ${model.headline?.deltaText ? `(${model.headline.deltaText})` : ''} [Band: ${band}]`);
+    lines.push(model.v6
+      ? `## ${v6HeadlineText(model.v6)}${model.headline?.deltaText ? ` (${model.headline.deltaText})` : ''}`
+      : `## Overall Benchmark Score: ${model.headline?.score ?? 0} / 100 ${model.headline?.deltaText ? `(${model.headline.deltaText})` : ''} [Band: ${band}]`);
     lines.push(``);
-    lines.push(`### Executive Screening Roast Summary`);
+    lines.push(model.v6 ? `### Summary` : `### Executive Screening Roast Summary`);
     for (const s of (Array.isArray(model.summary) ? model.summary : [])) {
       lines.push(`- ${s}`);
     }
@@ -254,6 +259,13 @@ export function generateMarkdownDossier(model: DossierModel): string {
     };
     const resolvedDimensions = resolveDossierDimensions(ats);
 
+    if (model.v6) {
+      lines.push(`---`);
+      lines.push(`## ATS Resume Roaster — Fit Report`);
+      lines.push(``);
+      lines.push(...v6Markdown(model.v6));
+    }
+    if (!model.v6) {
     lines.push(`---`);
     lines.push(`## ATS Resume Roaster — 4-Layer In-Depth Evaluation`);
     lines.push(``);
@@ -278,6 +290,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       }
     }
     lines.push(``);
+    }
 
     if (ats.seniorityMode) {
       const senStatus = ats.seniorityMode.status || 'EVALUATED';
@@ -299,6 +312,12 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(``);
     }
 
+    if (model.v6 && ats.roleTypicalSkills && ats.roleTypicalSkills.length > 0) {
+      lines.push(`- **Role-typical, not stated in this JD** (not counted in the Fit score): ${ats.roleTypicalSkills.map((r) => r.canonical).join(', ')}`);
+      lines.push(``);
+    }
+
+    if (!model.v6) {
     if (Array.isArray(ats.penalties) && ats.penalties.length > 0) {
       lines.push(`#### Deductions & Scoring Penalties`);
       for (const p of ats.penalties) {
@@ -342,6 +361,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       }
       lines.push(``);
     }
+    }
 
     const fmt = ats.formattingAudit || {
       wordCount: 0,
@@ -356,7 +376,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       ? fmt.missingStandardSections.join(', ')
       : 'None (All standard sections present)';
 
-    lines.push(`### Layer 4: Formatting, Structural & Bullet Audit`);
+    lines.push(model.v6 ? `### Parsing details (not scored)` : `### Layer 4: Formatting, Structural & Bullet Audit`);
     lines.push(`- **Word Count**: ${fmt.wordCount ?? 0} words (Parse Health: ${fmt.parseQuality || 'Unknown'})`);
     lines.push(`- **Total Bullets**: ${fmt.bulletsCount ?? 0} total bullets`);
     lines.push(`- **Sections Found**: ${sectionsFoundStr}`);

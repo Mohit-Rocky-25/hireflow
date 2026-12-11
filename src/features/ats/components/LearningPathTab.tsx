@@ -84,7 +84,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Stage 5 Actionability Plan */}
-      <ActionabilityPlanPanel plan={actionabilityPlan} />
+      <ActionabilityPlanPanel plan={actionabilityPlan} hideScoreGain={Boolean(result.v6)} />
 
       {/* Overview & Progress Card */}
       <div className="bg-near-black rounded-lg p-6 border border-charcoal shadow-level-1">
@@ -95,7 +95,9 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
               <h3 className="text-lg font-bold text-white uppercase tracking-tight">Prerequisite-Ordered Learning Path</h3>
             </div>
             <p className="text-xs text-silver mt-1">
-              Topological progression ordered by prerequisite dependencies and recruiter scoring weight.
+              {result.v6
+                ? 'Ordered by prerequisites, then by the job post: Required gaps first, then Preferred, then Duties.'
+                : 'Topological progression ordered by prerequisite dependencies and recruiter scoring weight.'}
             </p>
           </div>
 

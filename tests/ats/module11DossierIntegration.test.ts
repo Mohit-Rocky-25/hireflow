@@ -93,8 +93,8 @@ Excel, HTML
       candidate: { name: 'Ananya Rao', email: 'ananya@example.com' },
     });
 
-    // V5 headline score remains authoritative
-    expect(dossier.headline.score).toBe(v5Only.result.score);
+    // The V6 Fit score is the headline (V5.1 shadow output never changes it)
+    expect(dossier.headline.score).toBe(v5Only.result.v6!.fit.value);
     // Experimental competency intelligence attached and sanitized
     expect(dossier.experimentalCompetencyIntelligence).toBeDefined();
     expect(dossier.experimentalCompetencyIntelligence?.session_user_id).toBeNull();

@@ -4,6 +4,7 @@
 // live V5 engine (runAtsEngine), the only scoring authority.
 // ============================================================
 
+import { buildQuickRoastProjection } from '../../../pages/tools/ResumeChecker';
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -72,6 +73,8 @@ describe('V5 consistency & invariants', () => {
     expect(r.quickRoast?.finalScore).toBe(r.trace?.composite ?? r.score);
     expect(r.quickRoast?.finalScore).toBe(r.score);
     expect(r.applicationGuidance).toBeTruthy();
-    expect(r.talentLensReadiness?.bestFitRoles[0]?.score).toBe(r.score);
+    // TalentLens readiness and the Quick Roast screen carry the V6 Fit score.
+    expect(r.talentLensReadiness?.bestFitRoles[0]?.score).toBe(r.v6!.fit.value);
+    expect(buildQuickRoastProjection(r).finalScore).toBe(r.v6!.fit.value);
   });
 });

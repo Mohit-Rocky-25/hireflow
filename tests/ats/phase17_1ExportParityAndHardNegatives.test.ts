@@ -9,6 +9,7 @@ import { buildDossierModel } from '../../src/features/dossier/dossierModel';
 import { generatePdfDossier } from '../../src/features/dossier/exportPdf';
 import { generateDocxDossier } from '../../src/features/dossier/exportDocx';
 import { generateMarkdownDossier } from '../../src/features/dossier/exportDossier';
+import { LEVEL_LABEL, TAG_LABEL } from '../../src/features/ats/v6/labels';
 
 async function extractTextFromPdfBytes(pdfBytes: Uint8Array): Promise<string> {
   const loadingTask = pdfjsLib.getDocument({ data: pdfBytes, verbosity: 0 });
@@ -47,7 +48,7 @@ function manualBulletCount(resumeText: string): number {
 }
 
 describe('Phase 17.1 — Real PDF/DOCX Export Parity & Composite Hard-Negatives', () => {
-  it('CHECK 1: real PDF, DOCX, and Markdown exports match engine values across 12 diverse corpus pairs', { timeout: 120000 }, async () => {
+  it('CHECK 1: real PDF, DOCX, and Markdown exports match the V6 report across 12 diverse corpus pairs', { timeout: 120000 }, async () => {
     const targetPrefixes = ['p01_', 'p02_', 'p03_', 'p04_', 'p06_', 'p07_', 'p08_', 'p11_', 'p18_', 'p26_', 'p30_', 'p45_'];
     const pairs = CORPUS_PAIRS.filter((p) => targetPrefixes.some((pref) => p.id.startsWith(pref)));
     expect(pairs.length).toBe(12);
@@ -83,44 +84,27 @@ describe('Phase 17.1 — Real PDF/DOCX Export Parity & Composite Hard-Negatives'
       const docxText = (await extractDocxText(await generateDocxDossier(model))).replace(/\s+/g, ' ');
       const mdText = generateMarkdownDossier(model);
 
-      // 1. Skill Division parity (verified + inferred + weak + missing === total)
-      const expectedV = ats.skillResults.filter((s) => s.status === 'verified').length;
-      const expectedI = ats.skillResults.filter((s) => s.status === 'inferred').length;
-      const expectedW = ats.skillResults.filter((s) => s.status === 'weak').length;
-      const expectedM = ats.skillResults.filter((s) => s.status === 'missing').length;
-      const expectedTotal = ats.skillResults.length;
+      // 1. V6 headline parity: the Fit score, grade and range read the same in every format.
+      const v6 = ats.v6!;
+      const head = `Fit score: ${v6.fit.value} / 100`;
+      expect(pdfText, `${pair.id} PDF fit`).toContain(`${v6.fit.value}`);
+      expect(pdfText, `${pair.id} PDF grade`).toContain(`Grade ${v6.fit.grade}`);
+      expect(docxText, `${pair.id} DOCX fit`).toContain(head);
+      expect(mdText, `${pair.id} MD fit`).toContain(head);
 
-      expect(expectedV + expectedI + expectedW + expectedM, `${pair.id} division sum`).toBe(expectedTotal);
-      const expectedDivStr = `Division: ${expectedTotal} Total | ${expectedV} Verified in Bullets | ${expectedI} Inferred | ${expectedW} Skills List Only | ${expectedM} Missing`;
-      expect(pdfText, `${pair.id} PDF division`).toContain(expectedDivStr);
-      expect(docxText, `${pair.id} DOCX division`).toContain(expectedDivStr);
-      expect(mdText, `${pair.id} MD division`).toContain(`**Skill Division**: ${expectedTotal} Total | ${expectedV} Verified in Bullets | ${expectedI} Inferred | ${expectedW} Skills List Only | ${expectedM} Missing`);
-
-      // 2. Per-skill status parity inside Layer 3 section
-      const pdfL3Start = pdfText.indexOf('Layer 3: TARGET JOB SKILLS DIVISION');
-      const pdfL4Start = pdfText.indexOf('Layer 4: FORMATTING, STRUCTURAL & BULLET QUALITY AUDIT');
-      expect(pdfL3Start, `${pair.id} PDF L3 header`).toBeGreaterThanOrEqual(0);
-      expect(pdfL4Start, `${pair.id} PDF L4 header`).toBeGreaterThan(pdfL3Start);
-      const pdfLayer3 = pdfText.slice(pdfL3Start, pdfL4Start);
-
-      const docxL3Start = docxText.indexOf('LAYER 3: TARGET JOB SKILLS INVENTORY');
-      const docxL4Start = docxText.indexOf('LAYER 4: FORMATTING');
-      expect(docxL3Start, `${pair.id} DOCX L3 header`).toBeGreaterThanOrEqual(0);
-      expect(docxL4Start, `${pair.id} DOCX L4 header`).toBeGreaterThan(docxL3Start);
-      const docxLayer3 = docxText.slice(docxL3Start, docxL4Start);
-
-      const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      for (const sk of ats.skillResults) {
-        const expectedStatus = sk.status.toUpperCase();
-        // The PDF wraps long names onto several lines; the extracted text keeps the full name in order.
-        const pdfPrefix = sk.canonical;
-        const reqTagPdf = sk.required === 'must' ? 'MUST' : 'PREF';
-        const pdfRowRx = new RegExp(`${pdfPrefix.split(/\s+/).map(escRe).join('\\s+')}\\s+${reqTagPdf}\\s+${expectedStatus}(?:\\s+\\[SUB\\])?`);
-        expect(pdfLayer3, `${pair.id} PDF L3 row ${sk.canonical}:${expectedStatus}`).toMatch(pdfRowRx);
-
-        const reqTagDocx = sk.required === 'must' ? 'MUST' : 'NICE';
-        const docxRowRx = new RegExp(`${escRe(sk.canonical)}\\s+\\(${reqTagDocx}\\)\\s*\\|[^|]+\\|\\s*${expectedStatus}`);
-        expect(docxLayer3, `${pair.id} DOCX L3 row ${sk.canonical}:${expectedStatus}`).toMatch(docxRowRx);
+      // 2. Per-requirement parity: every V6 row shows its group, skill and evidence level in each format.
+      const escRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const words = (x: string) => x.split(/\s+/).map(escRe).join('\\s+');
+      const pdfReqStart = pdfText.indexOf('SKILLS: REQUIREMENTS FROM THE JOB POST');
+      expect(pdfReqStart, `${pair.id} PDF requirements header`).toBeGreaterThanOrEqual(0);
+      const pdfReq = pdfText.slice(pdfReqStart);
+      for (const row of v6.requirements) {
+        const label = row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : '');
+        const level = LEVEL_LABEL[row.level] + (row.unsure ? ' (unsure)' : '');
+        const rx = new RegExp(`${words(TAG_LABEL[row.tag])}\\s+${words(label)}\\s+${words(level)}`);
+        expect(pdfReq, `${pair.id} PDF row ${label}`).toMatch(rx);
+        expect(docxText, `${pair.id} DOCX row ${label}`).toMatch(new RegExp(`${words(TAG_LABEL[row.tag])}\\s*\\|\\s*${words(label)}\\s*\\|\\s*${words(level)}`));
+        expect(mdText, `${pair.id} MD row ${label}`).toContain(`| ${TAG_LABEL[row.tag]} | ${label.replace(/\|/g, '\\|')} | ${level} |`);
       }
 
       // 3. Bullet quality metrics parity (total bullets, weak bullets, quantified %)
@@ -141,11 +125,12 @@ describe('Phase 17.1 — Real PDF/DOCX Export Parity & Composite Hard-Negatives'
       expect(mdText, `${pair.id} MD weak bullets`).toContain(`${expectedWeak} weak bullets detected`);
       expect(mdText, `${pair.id} MD quantified %`).toContain(`${expectedPct}% of bullets have credited impact metrics`);
 
-      // 4. Action plan items parity
-      for (const fix of ats.fixFirst) {
-        expect(pdfText, `${pair.id} PDF fixFirst ${fix.title}`).toContain(fix.title);
-        expect(docxText, `${pair.id} DOCX fixFirst ${fix.title}`).toContain(fix.title);
-        expect(mdText, `${pair.id} MD fixFirst ${fix.title}`).toContain(fix.title);
+      // 4. Fix first parity (V6 rule order)
+      for (const fix of v6.fixFirst) {
+        const t = fix.text.replace(/\s+/g, ' ');
+        expect(pdfText, `${pair.id} PDF fixFirst ${t}`).toContain(t);
+        expect(docxText.replace(/\s+/g, ' '), `${pair.id} DOCX fixFirst ${t}`).toContain(t);
+        expect(mdText, `${pair.id} MD fixFirst ${t}`).toContain(t);
       }
     }
   });

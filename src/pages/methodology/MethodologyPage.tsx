@@ -4,6 +4,7 @@
  * Zero hardcoded scoring weights, zero UI arithmetic, zero banned claims.
  */
 
+import { RoasterV6Method } from './RoasterV6Method';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Scale,
@@ -130,7 +131,7 @@ const SINGLE_COUNTING_MAPPING = [
 ];
 
 const DIAGNOSTIC_METRIC_OPTIONS = [
-  { value: 'resume-match-estimate', label: 'Resume Match Estimate' },
+  { value: 'resume-match-estimate', label: 'Resume Match Estimate (V5, saved scans)' },
   { value: 'requirement-coverage', label: 'Requirement Coverage Pillar' },
   { value: 'evidence-quality', label: 'Evidence Quality Pillar' },
   { value: 'project-readiness', label: 'Project Readiness Pillar' },
@@ -267,10 +268,11 @@ export function MethodologyPage() {
             Scoring Methodology &amp; Provenance
           </h1>
           <p className="mt-3 text-base text-neutral-400 max-w-4xl leading-relaxed">
-            HireFlow operates on a single machine-readable canonical specification. Every metric, weight,
-            sensitivity band, and dynamic context profile derives directly from{' '}
-            <code className="text-volt font-mono">CANONICAL_SCORING_SPEC</code> with zero UI arithmetic,
-            zero network egress, and client-side execution.
+            The ATS Resume Roaster scores with the V6 Fit model, read from{' '}
+            <code className="text-volt font-mono">V6_PARAMS</code>: evidence levels per job-post group, an A–D grade and a range,
+            plus a separate Resume quality score. TalentLens and scans saved before V6 use the V5 pillar specification,{' '}
+            <code className="text-volt font-mono">CANONICAL_SCORING_SPEC</code>, documented below. Both run client-side with zero
+            UI arithmetic.
           </p>
           <p className="mt-2 text-xs font-mono text-neutral-400 max-w-4xl">{SCORE_DESCRIPTOR}</p>
 
@@ -289,6 +291,16 @@ export function MethodologyPage() {
               </>
             )}
           </div>
+        </div>
+
+        {/* Live Roaster method (V6) */}
+        <RoasterV6Method />
+
+        <div className="border-t border-charcoal pt-6">
+          <h2 className="text-lg font-bold text-white uppercase tracking-wider">TalentLens and saved V5 scans: pillar specification</h2>
+          <p className="text-xs text-neutral-400 mt-1">
+            Everything below describes the V5 specification. It no longer scores new Roaster scans.
+          </p>
         </div>
 
         {/* Navigation Tabs */}
@@ -315,7 +327,7 @@ export function MethodologyPage() {
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>5 Canonical Pillars</span>
+            <span>5 V5 Pillars (TalentLens)</span>
           </button>
           <button
             type="button"
@@ -352,7 +364,7 @@ export function MethodologyPage() {
             </h2>
           </div>
           <p className="text-sm text-neutral-400 leading-relaxed">
-            HireFlow maintains two diagnostic estimates powered by the identical core scoring specification:
+            The V5 specification powered both estimates below. TalentLens still uses it; the Roaster moved to V6:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -363,10 +375,10 @@ export function MethodologyPage() {
                   Target Role Focused
                 </span>
               </div>
-              <h3 className="text-base font-bold text-white">Resume Match Estimate</h3>
+              <h3 className="text-base font-bold text-white">Resume Match Estimate (V5, saved scans only)</h3>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Evaluates candidate resume evidence against a specific job description. Analyzes requirement coverage,
-                action verbs, metric outcomes, and parser safety. If no job description is provided, runs in role baseline mode.
+                The Roaster score before V6. Scans saved before 11 Dec 2026 still show it; new scans show the V6 Fit score
+                described above instead.
               </p>
             </div>
 

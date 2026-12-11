@@ -126,7 +126,7 @@ const STEPS = [
     to: '/tools/resume-checker',
     title: 'Scan your resume against a real job',
     body: `Paste any job description. HireFlow pulls out each requirement, checks it against ${K.skillsRecognised} skills it can recognise, and shows the line from your resume that proves it, or says plainly that nothing does.`,
-    proof: 'Score out of 100, must-haves met, and your own lines as evidence',
+    proof: 'Fit score out of 100 with an A–D grade, Required items shown, and your own lines as evidence',
   },
   {
     tool: 'Rewrites and gaps',
@@ -179,7 +179,7 @@ const PROMISES = [
 ];
 
 const TOOLKIT = [
-  { name: 'ATS Roaster', to: '/tools/resume-checker', figure: `${K.skillsRecognised}`, unit: 'skills it can recognise', body: 'Match score, requirement-by-requirement proof, rewrites and a fix order for any job description.' },
+  { name: 'ATS Roaster', to: '/tools/resume-checker', figure: `${K.skillsRecognised}`, unit: 'skills it can recognise', body: 'Fit score and grade, requirement-by-requirement proof, rewrites and a fix order for any job description.' },
   { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
   { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
   { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
@@ -297,9 +297,9 @@ function HowItWorks({ v }: { v: Variant }) {
 function SampleReport({ v }: { v: Variant }) {
   const s = STYLE[v];
   const rows: Array<{ skill: string; status: 'good' | 'mid' | 'bad'; label: string; quote?: string; next?: { text: string; to: string } }> = [
-    { skill: 'Python', status: 'good', label: 'Shown in your work', quote: 'Built a model in Python that flagged customers likely to stop ordering' },
-    { skill: 'A/B testing', status: 'mid', label: 'Shown through your wording', quote: 'Ran a two-week split test of two checkout page versions on 18,000 visitors' },
-    { skill: 'Tableau or Power BI', status: 'bad', label: 'Listed only', next: { text: 'Prove it with a project', to: '/tools/build-briefs?q=Tableau' } },
+    { skill: 'Python · Required', status: 'good', label: 'Used at work', quote: 'Built a model in Python that flagged customers likely to stop ordering' },
+    { skill: 'Tableau or Power BI · Required', status: 'mid', label: 'Only listed', next: { text: 'Add one bullet that uses it', to: '/tools/build-briefs?q=Tableau' } },
+    { skill: 'A/B testing · Required', status: 'bad', label: 'Missing', next: { text: 'Prove it with a project', to: '/tools/build-briefs?q=A%2FB%20testing' } },
   ];
   const chip = (st: 'good' | 'mid' | 'bad') => (st === 'good' ? s.paperGood : st === 'mid' ? s.paperMid : s.paperBad);
   return (
@@ -343,8 +343,8 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={62} from={40} duration={1.8} /></div>
-                  <div className={`text-[11.5px] ${s.paperBody}`}>of 100 · was 40</div>
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={41} from={0} duration={1.8} /></div>
+                  <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade C</div>
                 </div>
               </div>
               <Stagger as="ul" className={`divide-y ${v === 'spruce' ? 'divide-neutral-200' : 'divide-charcoal'}`} gap={0.18}>
@@ -381,7 +381,7 @@ function SampleReport({ v }: { v: Variant }) {
               </Stagger>
             </div>
             <figcaption className={`${s.muted} mt-3`}>
-              Fictional candidate, real HireFlow output: rule engine 40, then 62 with AI reading on. Shortened for this page.
+              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 4 of 6 Required items. Shortened for this page.
             </figcaption>
           </motion.figure>
         </div>

@@ -27,6 +27,10 @@ import { AiEvidencePanel } from '../../../../features/ats/components/AiEvidenceP
 import { AiReadingToggle } from '../../../../features/ats/components/AiReadingToggle';
 import { ResumePreviewModal } from '../../../../components/common/ResumePreviewModal';
 import { bandLabel } from '../../../../features/ats/engine/bandLabel';
+import { V6FitHeader, V6FixFirst, V6LevelBreakdown, V6QualityChecks, V6RequirementTable } from '../../../../features/ats/components/v6/V6Report';
+import { RoasterNotices } from '../../../../features/ats/components/v6/RoasterNotices';
+import { TAG_LABEL } from '../../../../features/ats/v6/labels';
+import { tagIndex } from '../../../../features/ats/v6/learning';
 import { buildFallbackAuditEntry, buildQuickRoastProjection } from '../../../../pages/tools/ResumeChecker';
 import { Upload, FileText, CheckCircle2, AlertTriangle, ArrowRight, X } from 'lucide-react';
 
@@ -108,10 +112,11 @@ export function SpruceResumeCheckerPage() {
   ]);
 
   const [inputTab, setInputTab] = useState<'paste' | 'upload'>('paste');
+  const v6Tags = React.useMemo(() => (engineResult?.v6 ? tagIndex(engineResult.v6.requirements) : null), [engineResult]);
 
   const reportTabs = [
     { id: 'overview', label: 'Overview' },
-    { id: 'skills', label: 'Skills & Gaps', count: engineResult?.skillResults?.length },
+    { id: 'skills', label: 'Skills & Gaps', count: engineResult?.v6 ? engineResult.v6.requirements.length : engineResult?.skillResults?.length },
     { id: 'audit', label: 'Format Audit' },
     { id: 'learning_path', label: 'Actionability Plan' },
   ];
@@ -394,6 +399,73 @@ export function SpruceResumeCheckerPage() {
                   />
                 </div>
 
+                {engineResult.v6 ? (
+                  <>
+                    {/* 1. V6 Fit score, grade, range, eligibility and quality */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="sp-body-sm text-sp-body">
+                        Next step: <strong className="text-sp-ink">{engineResult.v6.guidance}</strong>
+                        <span className="sp-caption text-sp-muted"> • {targetTier} • {experienceLevel}</span>
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        {effectiveAudit && (
+                          <ExportDossierButton
+                            audit={effectiveAudit}
+                            resumeText={resumeText}
+                            jdText={jobText}
+                            highlighted={true}
+                            label="Download ATS Roast Report"
+                          />
+                        )}
+                        {SHOW_V51_DIAGNOSTICS && (
+                          <button
+                            type="button"
+                            data-testid="run-shadow-diagnostics-btn"
+                            onClick={() => runShadowDiagnostics()}
+                            className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-sp-hairline text-sp-muted hover:text-sp-ink transition-colors cursor-pointer"
+                          >
+                            Shadow Diagnostics (V5.1)
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    {shadowNormalizedReport && (
+                      <div
+                        data-testid="v51-experimental-panel"
+                        className="rounded-lg border border-sp-hairline bg-sp-canvas-soft p-4 space-y-2 text-xs font-mono text-sp-body"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold uppercase tracking-wider">Experimental V5.1 Competency Intelligence (not scored)</span>
+                          <span className="px-2 py-0.5 rounded bg-sp-surface text-[10px]">
+                            {shadowNormalizedReport.experimental_scoring.designation}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-1 text-[11px]">
+                          <div>Evaluation ID: {shadowNormalizedReport.evaluation_id}</div>
+                          <div>Document ID: {shadowNormalizedReport.document_id}</div>
+                          <div>
+                            Parsed Name: {shadowNormalizedReport.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (
+                            {shadowNormalizedReport.integrity_and_confidence.identity_resolution_status})
+                          </div>
+                          <div>Profile ID: {shadowNormalizedReport.candidate_profile_id ?? 'UNBOUND'}</div>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {shadowNormalizedReport.competency_inventory.map((item) => (
+                            <span key={item.canonical_skill_id} className="px-2 py-0.5 rounded border border-sp-hairline text-[11px]">
+                              {item.canonical_name}: {item.assessment_state} (
+                              {item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED')})
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    <V6FitHeader report={engineResult.v6} variant="spruce" targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}>
+                      <RoasterNotices result={engineResult} variant="spruce" />
+                    </V6FitHeader>
+                    <V6FixFirst report={engineResult.v6} variant="spruce" />
+                  </>
+                ) : (
+                <>
                 {/* 1. Score Summary Header */}
                 <Card className="p-6 bg-sp-surface">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-sp-hairline">
@@ -579,6 +651,9 @@ export function SpruceResumeCheckerPage() {
                   )}
                 </ExpertTip>
 
+                </>
+                )}
+
                 {/* How the resume was read: AI + rules (every quote checked) or rules only */}
                 <AiEvidencePanel
                   report={engineResult.evidencePipeline}
@@ -596,9 +671,12 @@ export function SpruceResumeCheckerPage() {
                 />
 
                 {/* 4. Tab Content: Skills & Gaps */}
+                {activeTab === 'skills' && engineResult.v6 && (
+                  <V6RequirementTable report={engineResult.v6} variant="spruce" />
+                )}
                 {activeTab === 'skills' && (
                   <Card className="p-6 space-y-4">
-                    <h3 className="sp-h3 text-sp-ink mb-2">Requirement Skills Match</h3>
+                    <h3 className="sp-h3 text-sp-ink mb-2">{engineResult.v6 ? 'Evidence detail for each skill' : 'Requirement Skills Match'}</h3>
                     <div className="divide-y divide-sp-hairline">
                       {engineResult.skillResults?.map((skill, idx) => {
                         const matchStatus = skill.matchResult?.status as string | undefined;
@@ -637,7 +715,12 @@ export function SpruceResumeCheckerPage() {
                                   </span>
                                 )}
                                 <span className="sp-caption text-sp-muted ml-2">
-                                  ({skill.required === 'must' ? 'Must-Have' : 'Nice-to-Have'})
+                                  ({engineResult.v6
+                                    ? (() => {
+                                        const t = v6Tags?.get(skill.skillId);
+                                        return t ? TAG_LABEL[t] : 'Not scored';
+                                      })()
+                                    : skill.required === 'must' ? 'Must-Have' : 'Nice-to-Have'})
                                 </span>
                               </div>
                               {skill.matchResult?.explanation && (
@@ -660,6 +743,9 @@ export function SpruceResumeCheckerPage() {
                 )}
 
                 {/* 5. Tab Content: Overview / Verbatim Quotes */}
+                {activeTab === 'overview' && engineResult.v6 && (
+                  <V6LevelBreakdown report={engineResult.v6} variant="spruce" />
+                )}
                 {activeTab === 'overview' && (
                   <Card className="p-6 space-y-6">
                     <div>
@@ -699,6 +785,9 @@ export function SpruceResumeCheckerPage() {
                 )}
 
                 {/* 6. Tab Content: Format Audit Table */}
+                {activeTab === 'audit' && engineResult.v6 && (
+                  <V6QualityChecks report={engineResult.v6} variant="spruce" />
+                )}
                 {activeTab === 'audit' && (
                   <Card className="p-6">
                     <h3 className="sp-h3 text-sp-ink mb-4">Format & Parser Audit</h3>
@@ -730,7 +819,20 @@ export function SpruceResumeCheckerPage() {
                   <Card className="p-6 space-y-4">
                     <h3 className="sp-h3 text-sp-ink">Recommended Priority Fixes</h3>
                     <div className="space-y-3">
-                      {engineResult.fixFirst && engineResult.fixFirst.length > 0 ? (
+                      {engineResult.v6 ? (
+                        engineResult.v6.fixFirst.length > 0 ? (
+                          engineResult.v6.fixFirst.map((fix, idx) => (
+                            <div key={idx} className="p-4 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
+                              <span className="sp-ui-label text-sp-ink">{idx + 1}.</span>{' '}
+                              <span className="sp-body-sm text-sp-body">{fix.text}</span>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="p-4 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
+                            <span className="sp-ui-label text-sp-ink">Nothing urgent to fix for this post</span>
+                          </div>
+                        )
+                      ) : engineResult.fixFirst && engineResult.fixFirst.length > 0 ? (
                         engineResult.fixFirst.map((fix, idx) => (
                           <div key={idx} className="p-4 rounded-sp-xs bg-sp-canvas-soft border border-sp-hairline">
                             <div className="flex items-center justify-between">

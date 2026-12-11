@@ -20,6 +20,8 @@ import { QuickSummary } from '../engine/quickSummary';
 interface QuickSummaryCardProps {
   summary: QuickSummary;
   score?: number;
+  /** Replaces the "N% match" text, e.g. "Fit score 62 / 100 · Grade B". */
+  scoreText?: string;
   isFullReportVisible?: boolean;
   onToggleFullReport?: () => void;
   onFixClick?: (skillId: string) => void;
@@ -29,6 +31,7 @@ interface QuickSummaryCardProps {
 export function QuickSummaryCard({
   summary,
   score,
+  scoreText,
   isFullReportVisible = false,
   onToggleFullReport,
   onFixClick,
@@ -40,7 +43,7 @@ export function QuickSummaryCard({
     const lines = [
       `HireFlow Quick Summary`,
       `Verdict: ${summary.verdict} — ${summary.verdictReason}`,
-      score !== undefined ? `Match Score: ${score}%` : '',
+      scoreText ? scoreText : score !== undefined ? `Match Score: ${score}%` : '',
       `Effort Split: ${summary.effortSplit.wording} wording fix(es), ${summary.effortSplit.learn} learning gap(s)`,
       `Next Step: ${summary.nextStep}`,
       summary.topFixes.length > 0
@@ -86,7 +89,7 @@ export function QuickSummaryCard({
               </span>
               {score !== undefined && (
                 <span className="text-xs font-mono font-bold text-white">
-                  {score}% match
+                  {scoreText ?? `${score}% match`}
                 </span>
               )}
             </div>

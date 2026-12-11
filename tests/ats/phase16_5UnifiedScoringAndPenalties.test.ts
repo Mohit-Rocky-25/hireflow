@@ -257,7 +257,7 @@ describe('Priority 3: Unified ATS Scoring Engine & Effective Penalty Application
     );
     expect(plan.status).toBe('created');
     if (plan.status !== 'created') return;
-    expect(plan.entry.overallScore).toBe(result.score);
+    expect(plan.entry.overallScore).toBe(result.v6!.fit.value);
 
     const model = buildDossierModel({
       entry: plan.entry,
@@ -266,8 +266,8 @@ describe('Priority 3: Unified ATS Scoring Engine & Effective Penalty Application
       candidate: { name: 'Aarav Mehta' },
       generatedAt: '2026-11-30T00:00:00.000Z',
     });
-    expect(model.headline.score).toBe(result.score);
-    expect(JSON.parse(JSON.stringify(model)).headline.score).toBe(result.score);
+    expect(model.headline.score).toBe(result.v6!.fit.value);
+    expect(JSON.parse(JSON.stringify(model)).headline.score).toBe(result.v6!.fit.value);
 
     const docx = await generateDocxDossier(model);
     const pdf = await generatePdfDossier(model);

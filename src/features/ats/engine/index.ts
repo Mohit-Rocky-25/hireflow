@@ -15,6 +15,7 @@ import { analyzeJobDescription } from './jdAnalyzer';
 import { matchRequiredSkills } from './skillMatcher';
 import { computeAtsScore } from './scorer';
 import { generateLearningPath } from './learningPath';
+import { buildRoasterReportV6, readinessFromV6 } from '../v6/buildReport';
 import { augmentJdWithAi, mergeAiEvidence, rulesOnlyReport, scoreSoftSkills, type AiEvidenceInput, type EvidencePipelineReport } from './aiEvidenceMerge';
 import { rankFixes } from '../../suite/engine/simulateFix';
 import { buildReportState, assertReportConsistency, ReportState } from './reportState';
@@ -862,6 +863,25 @@ export function runAtsEngine(
     evidenceRecords: structuredProfile.allEvidenceRecords || [],
   });
 
+  // V6 report: the only scoring authority for new scans (counts, Fit score, grade, quality).
+  const v6 = buildRoasterReportV6({
+    resumeText,
+    jdText,
+    jd: jdAnalysis,
+    skillResults,
+    sections,
+    bullets: allBullets,
+    learning: learningPath,
+    audit: { contactInfo, missingStandardSections: scoring.missingStandardSections, wordCount, metricsRatio: scoring.metricsRatio },
+    parseQuality: scoring.parseQuality,
+    isFresher: authoritativeCandidateYears <= 1,
+    candidateYears: authoritativeCandidateYears,
+    requiredYears: authoritativeRequiredYears,
+    usedAi: Boolean(ai),
+    evidenceGuidance: applicationGuidance,
+    domainTier: domainCapability?.tier,
+  });
+
   const result: AtsEngineResult = {
     score: finalScore,
     band: scoring.band,
@@ -907,7 +927,7 @@ export function runAtsEngine(
     reportState,
     quickRoast,
     applicationGuidance,
-    talentLensReadiness,
+    talentLensReadiness: readinessFromV6(talentLensReadiness, v6),
     audit: {
       wordCount,
       experienceEntriesCount: experienceEntries.length,
@@ -921,7 +941,9 @@ export function runAtsEngine(
       metricsRatio: scoring.metricsRatio,
       stuffedSkills: scoring.stuffedSkills.map((s: any) => typeof s === 'string' ? s : s.canonical || s.skillId),
     },
-    learningPath,
+    // V6 orders the plan by the post's own groups (Required first); content is unchanged.
+    learningPath: v6.learning,
+    v6,
     // Single authoritative 5-pillar ScoreTrace: zero dual-engine execution or composite overwrites.
     trace: unifiedTrace,
     bandDetails: unifiedTrace.band,

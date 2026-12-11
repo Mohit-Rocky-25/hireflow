@@ -118,7 +118,7 @@ describe('Phase 16.8: Cross-Pipeline Integration A–F (P01–P10)', () => {
       generatedAt: '2026-11-30T00:00:00.000Z',
     });
     expect(model.candidate.name).toBe('Aarav Mehta');
-    expect(model.headline.score).toBe(result.score);
+    expect(model.headline.score).toBe(result.v6!.fit.value);
     expect(JSON.stringify(model)).not.toContain('Mohit Yadav');
 
     const docx = await generateDocxDossier(model);

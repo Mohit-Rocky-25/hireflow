@@ -194,13 +194,22 @@ export function useAtsRoasterController() {
   });
 
   const jobRoleBridgeSkills = useMemo(() => {
+    // V6 scans: the post's own Required rows, and "verified" means shown in work or a project.
+    const v6 = engineResult?.v6;
+    if (v6) {
+      return v6.requirements.map((r) => ({
+        name: r.label,
+        isMandatory: r.tag === 'required',
+        status: (r.level === 'work' || r.level === 'project' ? 'verified' : 'gap') as 'verified' | 'gap',
+      }));
+    }
     if (!engineResult?.skillResults) return [];
     return engineResult.skillResults.map((s: any) => ({
       name: s.canonical,
       isMandatory: s.required === 'must',
       status: (s.found && s.status === 'verified' ? 'verified' : 'gap') as 'verified' | 'gap',
     }));
-  }, [engineResult?.skillResults]);
+  }, [engineResult?.skillResults, engineResult?.v6]);
 
   const detectedRoleTitle = useMemo(() => {
     return detectTargetRoleTitle(jobText, queryCompanyId);

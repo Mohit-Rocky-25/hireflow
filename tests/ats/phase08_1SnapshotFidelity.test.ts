@@ -407,10 +407,10 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       // Assert company name is preserved
       expect(documentXml).toContain('PayGrid Systems');
       // Assert overall score
-      expect(documentXml).toContain(`${response.result.score} / 100`);
-      // Assert Layer 1, Layer 3, and Layer 5 sections exist
-      expect(documentXml).toContain('LAYER 1: 5-PILLAR WEIGHTED SUBSCORES');
-      expect(documentXml).toContain('LAYER 3: TARGET JOB SKILLS INVENTORY');
+      expect(documentXml).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
+      // Assert the V6 overview and requirement sections, and Layer 5, exist
+      expect(documentXml).toContain('OVERVIEW: FIT SCORE AND GRADE');
+      expect(documentXml).toContain('SKILLS: REQUIREMENTS FROM THE JOB POST');
       expect(documentXml).toContain('LAYER 5: EVIDENCE PROVENANCE &amp; CITATION VALIDATION LEDGER');
       // Assert citation quote validity and claim support columns exist
       expect(documentXml).toContain('Quote Validity');
@@ -501,7 +501,8 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       });
 
       expect(reopenedModel.candidate.name).toBe('Rohan Deshmukh');
-      expect(reopenedModel.headline.score).toBe(originalSnapshot.scoring.score);
+      // Reopening uses the stored V6 report, never a re-run.
+      expect(reopenedModel.headline.score).toBe((auditInput.findings as { v6: { fit: { value: number } } }).v6.fit.value);
     });
   });
 
@@ -576,7 +577,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       const md = generateMarkdownDossier(dossierModel);
       expect(md).toContain('Rohan Deshmukh');
       expect(md).toContain('PayGrid Systems');
-      expect(md).toContain(`${response.result.score} / 100`);
+      expect(md).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
       expect(md).toContain('Layer 5: Evidence Provenance & Citation Validation Ledger');
 
       // 6. Generate DOCX and unpack XML
@@ -585,7 +586,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       const xml = await zip.file('word/document.xml')?.async('string');
       expect(xml).toContain('Rohan Deshmukh');
       expect(xml).toContain('PayGrid Systems');
-      expect(xml).toContain(`${response.result.score} / 100`);
+      expect(xml).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
 
       // 7. Generate PDF
       const pdfBytes = await generatePdfDossier(dossierModel);
@@ -659,7 +660,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       const md = generateMarkdownDossier(dossierModel);
       expect(md).toContain('Ananya Rao');
       expect(md).toContain('Northstar Credit');
-      expect(md).toContain(`${response.result.score} / 100`);
+      expect(md).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
 
       // 6. Generate DOCX and unpack XML
       const docxBlob = await generateDocxDossier(dossierModel);
@@ -667,7 +668,7 @@ describe('HireFlow ATS Resume Roaster — Phase 08.1 Snapshot Fidelity & Export 
       const xml = await zip.file('word/document.xml')?.async('string');
       expect(xml).toContain('Ananya Rao');
       expect(xml).toContain('Northstar Credit');
-      expect(xml).toContain(`${response.result.score} / 100`);
+      expect(xml).toContain(`Fit score: ${response.result.v6!.fit.value} / 100`);
 
       // 7. Generate PDF
       const pdfBytes = await generatePdfDossier(dossierModel);
