@@ -38,6 +38,9 @@ const GOOD = {
 const KEY_A = 'AIzaSyKEY-AAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const KEY_B = 'AIzaSyKEY-BBBBBBBBBBBBBBBBBBBBBBBBBBBB';
 const GROQ_KEY = 'gsk_GROQSECRET1234567890abcdef';
+const OR_KEY = 'fake-openrouter-test-value';
+const CEREBRAS_KEY = 'fake-cerebras-test-value';
+const EVIL_KEY = 'fake-remote-test-value';
 const ALL_SECRETS = [KEY_A, KEY_B, GROQ_KEY];
 
 const geminiOk = (payload: unknown = GOOD) =>
@@ -81,19 +84,19 @@ describe('config: keys, models and free-only rules', () => {
   });
 
   it('refuses paid OpenRouter models and keeps only ":free" ones', () => {
-    const cfg = readAiPipelineConfig({ OPENROUTER_API_KEY: 'sk-or-v1-abcdefabcdef', OPENROUTER_MODELS: 'openai/gpt-5, meta-llama/llama-3.3-70b-instruct:free' });
+    const cfg = readAiPipelineConfig({ OPENROUTER_API_KEY: OR_KEY, OPENROUTER_MODELS: 'openai/gpt-5, meta-llama/llama-3.3-70b-instruct:free' });
     expect(cfg.slots.map((s) => s.model)).toEqual(['meta-llama/llama-3.3-70b-instruct:free']);
     expect(cfg.warnings.join(' ')).toMatch(/openai\/gpt-5/);
   });
 
   it('skips OpenRouter when keys are set but no free model is named', () => {
-    const cfg = readAiPipelineConfig({ OPENROUTER_API_KEY: 'sk-or-v1-abcdefabcdef' });
+    const cfg = readAiPipelineConfig({ OPENROUTER_API_KEY: OR_KEY });
     expect(cfg.slots).toHaveLength(0);
     expect(cfg.warnings.join(' ')).toMatch(/OPENROUTER/);
   });
 
   it('honours AI_PROVIDER_ORDER and AI_PROVIDERS_DISABLED', () => {
-    const env = { GEMINI_API_KEY: KEY_A, GROQ_API_KEY: GROQ_KEY, CEREBRAS_API_KEY: 'csk-cerebras-0000000' };
+    const env = { GEMINI_API_KEY: KEY_A, GROQ_API_KEY: GROQ_KEY, CEREBRAS_API_KEY: CEREBRAS_KEY };
     expect(readAiPipelineConfig({ ...env, AI_PROVIDER_ORDER: 'groq,gemini' }).providers).toEqual(['groq', 'gemini', 'cerebras']);
     expect(readAiPipelineConfig({ ...env, AI_PROVIDERS_DISABLED: 'gemini' }).providers).toEqual(['groq', 'cerebras']);
   });
@@ -102,7 +105,7 @@ describe('config: keys, models and free-only rules', () => {
     const local = readAiPipelineConfig({ AI_PROVIDER_OLLAMA_BASE_URL: 'http://localhost:11434/v1', AI_PROVIDER_OLLAMA_MODEL: 'qwen3:8b' });
     expect(local.slots).toHaveLength(1);
     expect(local.slots[0].provider.id).toBe('ollama');
-    const remoteHttp = readAiPipelineConfig({ AI_PROVIDER_EVIL_BASE_URL: 'http://example.com/v1', AI_PROVIDER_EVIL_API_KEY: 'abcdefgh1234', AI_PROVIDER_EVIL_MODEL: 'm1' });
+    const remoteHttp = readAiPipelineConfig({ AI_PROVIDER_EVIL_BASE_URL: 'http://example.com/v1', AI_PROVIDER_EVIL_API_KEY: EVIL_KEY, AI_PROVIDER_EVIL_MODEL: 'm1' });
     expect(remoteHttp.slots).toHaveLength(0);
     const remoteNoKey = readAiPipelineConfig({ AI_PROVIDER_FREEAPI_BASE_URL: 'https://api.example.com/v1', AI_PROVIDER_FREEAPI_MODEL: 'm1' });
     expect(remoteNoKey.slots).toHaveLength(0);

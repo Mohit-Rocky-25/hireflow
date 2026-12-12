@@ -76,7 +76,18 @@ export interface RoasterReportV6 {
   modelVersion: string;
   /** False until parameters fitted to human screeners ship. The report says "provisional". */
   calibrated: boolean;
-  fit: ScoreWithRange & { grade: Grade; notEligible: boolean };
+  fit: ScoreWithRange & {
+    grade: Grade;
+    notEligible: boolean;
+    /**
+     * True when HireFlow cannot read enough of this post to score it honestly (an unsupported field,
+     * too little evidence, or a post that mostly names skills HireFlow does not know). The screens and
+     * downloads then show "Not scored" instead of the number, and guidance is "Insufficient evidence to
+     * evaluate". value / grade are still computed (for audits) but must not be shown as a verdict.
+     */
+    withheld: boolean;
+    withheldReason: string | null;
+  };
   /** What to do next, from the grade. The evidence layer's "Insufficient evidence to evaluate" is kept. */
   guidance: ApplicationGuidance;
   quality: ScoreWithRange;
@@ -92,5 +103,7 @@ export interface RoasterReportV6 {
   jdCoverage: { linesRead: number; linesTagged: number };
   /** True when the post had no section headings, so every skill line was treated as Required. */
   jdUnsectioned: boolean;
+  /** Tool-shaped skills on Required / Preferred lines that HireFlow cannot score (shown, never scored). */
+  unrecognized: import('./unrecognized').UnrecognizedTerm[];
   limits: string[];
 }

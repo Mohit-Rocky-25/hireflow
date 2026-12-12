@@ -590,7 +590,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Foundational internet transport and network-layer protocols including TCP, UDP, IP addressing, ports, and socket communication.',
     domain: 'cloud_devops',
     category: 'cloud_infrastructure',
-    aliases: ['TCP/IP', 'TCP/UDP', 'Networking Fundamentals', 'Basic Networking'],
+    aliases: ['TCP/IP', 'TCP/UDP', 'Networking Fundamentals', 'Basic Networking', 'Computer Networks', 'Computer Networking', 'OSI Model'],
     relationships: [
       { type: 'RELATED_TO', targetId: 'dns', explanation: 'TCP/IP and DNS are distinct networking fundamentals' },
     ],

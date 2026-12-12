@@ -3,7 +3,7 @@ import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
 import { v6DocSections } from './v6Content';
-import { rangeText } from '@/features/ats/v6/labels';
+import { NOT_SCORED, fitWithheld, rangeText } from '@/features/ats/v6/labels';
 
 export function safePdfText(str: unknown): string {
   if (str === null || str === undefined) return '';
@@ -337,20 +337,23 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     borderWidth: 0.75,
   });
 
-  page.drawText(`${model.headline.score}`, {
+  const scoreWithheld = Boolean(model.v6 && fitWithheld(model.v6));
+  page.drawText(scoreWithheld ? NOT_SCORED : `${model.headline.score}`, {
     x: rightX + 14,
     y: y - 36,
-    size: 28,
+    size: scoreWithheld ? 16 : 28,
     font: fontBold,
     color: rgb(0.08, 0.1, 0.14),
   });
-  page.drawText('/ 100', {
-    x: rightX + 54,
-    y: y - 24,
-    size: 10,
-    font: fontRegular,
-    color: rgb(0.4, 0.45, 0.5),
-  });
+  if (!scoreWithheld) {
+    page.drawText('/ 100', {
+      x: rightX + 54,
+      y: y - 24,
+      size: 10,
+      font: fontRegular,
+      color: rgb(0.4, 0.45, 0.5),
+    });
+  }
 
   const statusLabel = isTalentLens
     ? `FIT: ${model.headline.readinessStatus.toUpperCase()}`
@@ -365,7 +368,9 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     color: rgb(0.1, 0.5, 0.25),
   });
 
-  page.drawText(model.v6
+  page.drawText(model.v6 && scoreWithheld
+    ? `${NOT_SCORED} • ${model.headline.guidance || ''}${model.v6.calibrated ? '' : ' • Provisional'}`
+    : model.v6
     ? `Grade ${model.v6.fit.grade} • Range ${rangeText(model.v6.fit)} • ${model.headline.guidance || ''}${model.v6.calibrated ? '' : ' • Provisional'}`
     : `Band: ${model.headline.scoreBand.toUpperCase()} • ${model.headline.guidance || 'Verified'}`, {
     x: rightX + 14,

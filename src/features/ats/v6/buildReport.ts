@@ -9,7 +9,9 @@ import { extractEligibility, type EligibilityCheck } from '../engine/eligibility
 import { orderLearningByTag } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows } from './requirements';
-import { countLevels, fitWithRange, gradeFor } from './score';
+import { countLevels, fitFromLevels, fitWithRange, gradeFor } from './score';
+import { stepLevel } from './levels';
+import { findUnrecognizedTerms, type UnrecognizedTerm } from './unrecognized';
 import { qualityChecks, qualityScore } from './quality';
 import type { FixFirstItemV6, QualityCheck, RequirementRow, RoasterReportV6, ScoredTag } from './types';
 
@@ -40,11 +42,13 @@ export function guidanceFromGrade(
   notEligible: boolean,
   hasRequired: boolean,
   evidenceGuidance?: ApplicationGuidance,
-  domainTier?: string
+  domainTier?: string,
+  /** A Required skill HireFlow cannot score is not in the resume: never "Ready to apply". */
+  unknownRequiredMissing = false
 ): ApplicationGuidance {
   if (evidenceGuidance === 'Insufficient evidence to evaluate') return evidenceGuidance;
   if (notEligible) return 'Significant gaps to address';
-  const capped = !hasRequired || domainTier === 'experimental';
+  const capped = !hasRequired || domainTier === 'experimental' || domainTier === 'unsupported' || unknownRequiredMissing;
   if (grade === 'A') return capped ? 'Apply after high-priority fixes' : 'Ready to apply';
   if (grade === 'B') return 'Apply after high-priority fixes';
   return 'Significant gaps to address';
@@ -80,6 +84,48 @@ export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCh
   return out;
 }
 
+function listTerms(terms: UnrecognizedTerm[], max = 5): string {
+  const names = terms.slice(0, max).map((t) => t.term);
+  const more = terms.length - names.length;
+  return more > 0 ? `${names.join(', ')} and ${more} more` : names.join(', ');
+}
+
+function unrecognizedLimit(terms: UnrecognizedTerm[]): string {
+  const one = terms.length === 1;
+  const absent = terms.filter((t) => !t.inResume).length;
+  const head = `This post asks for ${one ? 'a skill' : `${terms.length} skills`} HireFlow cannot score yet: ${listTerms(terms)}.`;
+  if (absent === 0) {
+    return `${head} ${one ? 'Your resume names it, but it is' : 'Your resume names each of them, but they are'} not part of the score.`;
+  }
+  if (absent === terms.length) {
+    return `${head} ${one ? 'It is not' : 'None of them is'} in your resume, so the low end of the range counts ${one ? 'it' : 'them'} as missing.`;
+  }
+  return `${head} ${absent} of them ${absent === 1 ? 'is' : 'are'} not in your resume, so the low end of the range counts ${absent === 1 ? 'it' : 'them'} as missing.`;
+}
+
+/** Why the Fit score is not shown, or null when it can be. */
+export function withholdReason(x: {
+  evidenceGuidance?: ApplicationGuidance;
+  domainTier?: string;
+  rowCount: number;
+  requiredRowCount: number;
+  unknownRequired: UnrecognizedTerm[];
+}): string | null {
+  if (x.domainTier === 'unsupported' && x.requiredRowCount < 3) {
+    return x.rowCount === 0
+      ? 'Not scored: HireFlow does not yet model this kind of job, and it found no skills in this post that it can score.'
+      : 'Not scored: HireFlow does not yet model this kind of job, and the few skills it found are not enough for a fair score.';
+  }
+  if (x.evidenceGuidance === 'Insufficient evidence to evaluate') {
+    return 'Not scored: HireFlow could not read enough of this post or resume to score the match honestly.';
+  }
+  if (x.rowCount === 0) return 'Not scored: HireFlow found no skills in this post that it can score.';
+  if (x.unknownRequired.length >= 3 && x.unknownRequired.length > x.requiredRowCount) {
+    return `Not scored: most of what this post requires (${listTerms(x.unknownRequired)}) is not in HireFlow's skill list yet, so a score would cover only the smaller part it can read.`;
+  }
+  return null;
+}
+
 function summaryLine(rows: RequirementRow[]): string {
   const req = rows.filter((r) => r.tag === 'required');
   if (req.length === 0) return 'The post states no skill requirements HireFlow could read.';
@@ -101,7 +147,23 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     candidateYears: input.candidateYears,
   });
   const notEligible = eligibility.some((e) => e.status === 'fail');
-  const fitRange = fitWithRange(rows, p) ?? { value: 0, low: 0, high: 0 };
+  const fitRange = { ...(fitWithRange(rows, p) ?? { value: 0, low: 0, high: 0 }) };
+  const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
+  const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
+  const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
+  const requiredRowCount = rows.filter((r) => r.tag === 'required').length;
+  // The Fit score itself counts only skills HireFlow can read. Its low end also counts every skill it
+  // cannot score: missing when the resume never names it, listed when it does.
+  if (unrecognized.length > 0 && rows.length > 0) {
+    const low = fitFromLevels(
+      [
+        ...rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
+        ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
+      ],
+      p
+    );
+    if (low !== null) fitRange.low = Math.min(fitRange.low, low);
+  }
   const checks = qualityChecks({
     contactInfo: input.audit.contactInfo,
     missingStandardSections: input.audit.missingStandardSections,
@@ -123,26 +185,42 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
   }
   if (rows.some((r) => r.unsure)) limits.push('Rows marked "unsure" could be one level higher or lower; the range shows that.');
   if (rows.filter((r) => r.tag === 'required').length === 0) limits.push('No Required skills were found in the post.');
+  if (unrecognized.length > 0) limits.push(unrecognizedLimit(unrecognized));
+
   limits.push('Real screening is done by people; this report shows what your resume makes easy or hard for them to see.');
 
   const grade = gradeFor(fitRange.value, notEligible, p);
   const hasRequired = rows.some((r) => r.tag === 'required');
+  const withheldReason = withholdReason({
+    evidenceGuidance: input.evidenceGuidance,
+    domainTier: input.domainTier,
+    rowCount: rows.length,
+    requiredRowCount,
+    unknownRequired,
+  });
+  const withheld = withheldReason !== null;
+  if (!withheld && input.domainTier === 'unsupported') {
+    limits.splice(limits.length - 1, 0, 'HireFlow does not yet model this kind of job, so it scores only the technical skills it found; the role may ask for more.');
+  }
   return {
     modelVersion: p.modelVersion,
     calibrated: p.calibrated,
-    fit: { ...fitRange, grade, notEligible },
-    guidance: guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier),
+    fit: { ...fitRange, grade, notEligible, withheld, withheldReason },
+    guidance: withheld
+      ? 'Insufficient evidence to evaluate'
+      : guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier, unknownRequiredMissing),
     quality: qualityScore(checks),
     counts: countLevels(rows),
     eligibility,
     requirements: rows,
     qualityChecks: checks,
     fixFirst: orderFixFirst(rows, eligibility, checks),
-    summary: summaryLine(rows),
+    summary: withheld ? withheldReason : summaryLine(rows),
     learning: orderLearningByTag(input.learning, rows),
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
+    unrecognized,
     limits,
   };
 }
@@ -156,6 +234,13 @@ export function readinessFromV6(
 ): import('../engine/types').TalentLensReadiness {
   if (base.overallStatus === 'Insufficient evidence') {
     return { ...base, bestFitRoles: base.bestFitRoles.map((r) => ({ ...r, score: v6.fit.value })) };
+  }
+  if (v6.fit.withheld) {
+    return {
+      ...base,
+      overallStatus: 'Insufficient evidence',
+      bestFitRoles: base.bestFitRoles.map((r) => ({ ...r, fitStatus: 'Not scored for this post', score: v6.fit.value })),
+    };
   }
   const byGrade = {
     A: 'Strong fit',

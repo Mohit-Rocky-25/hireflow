@@ -15,6 +15,7 @@ import {
   TAG_LABEL,
   TAG_ORDER,
   fitMethodLines,
+  fitWithheld,
   gradeLabel,
   provisionalText,
   rangeText,
@@ -38,6 +39,7 @@ export interface V6DocSection {
 
 export function v6HeadlineText(v6: RoasterReportV6): string {
   const prov = provisionalText(v6);
+  if (fitWithheld(v6)) return `${FIT_SCORE_NAME}: not scored${prov ? ` · ${prov}` : ''}`;
   return `${FIT_SCORE_NAME}: ${v6.fit.value} / 100 (range ${rangeText(v6.fit)}) · Grade ${v6.fit.grade}${prov ? ` · ${prov}` : ''}`;
 }
 

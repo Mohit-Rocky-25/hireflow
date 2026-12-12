@@ -20,6 +20,8 @@ import {
   gradeLabel,
   provisionalText,
   rangeText,
+  fitWithheld,
+  NOT_SCORED,
 } from '@/features/ats/v6/labels';
 import type { EvidenceLevel } from '@/features/ats/v6/types';
 
@@ -214,8 +216,13 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   if (v6) {
     const req = v6.requirements.filter((x) => x.tag === 'required');
     const shown = req.filter((x) => x.level === 'work' || x.level === 'project' || x.level === 'listed').length;
-    statBox(c, M, boxW, `Fit score - Grade ${v6.fit.grade}`, `${v6.fit.value}/100`, bandColor(v6.fit.value));
-    statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', rangeText(v6.fit));
+    if (fitWithheld(v6)) {
+      statBox(c, M, boxW, 'Fit score', NOT_SCORED);
+      statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', '-');
+    } else {
+      statBox(c, M, boxW, `Fit score - Grade ${v6.fit.grade}`, `${v6.fit.value}/100`, bandColor(v6.fit.value));
+      statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', rangeText(v6.fit));
+    }
     statBox(c, M + 2 * (boxW + 10), boxW, 'Required items shown', req.length ? `${shown}/${req.length}` : '-');
     statBox(c, M + 3 * (boxW + 10), boxW, 'Resume quality score', `${v6.quality.value}/100`);
   } else {

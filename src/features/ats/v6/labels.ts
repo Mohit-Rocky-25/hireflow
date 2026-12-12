@@ -60,8 +60,21 @@ export const TAG_ORDER: ScoredTag[] = ['required', 'preferred', 'duties'];
 export const FIT_SCORE_NAME = 'Fit score';
 export const QUALITY_SCORE_NAME = 'Resume quality score';
 
+export const NOT_SCORED = 'Not scored';
+
+/** True when the Fit score must not be shown (too little the engine can read, or a job type it does not model). */
+export function fitWithheld(report: { fit: { withheld?: boolean } } | null | undefined): boolean {
+  return Boolean(report?.fit?.withheld);
+}
+
 export function gradeLabel(report: Pick<RoasterReportV6, 'fit'>): string {
+  if (fitWithheld(report)) return 'Not scored for this post';
   return report.fit.notEligible ? 'Not eligible as stated' : GRADE_TEXT[report.fit.grade];
+}
+
+/** "61 / 100 · Grade B", or "Not scored" when the score is withheld. */
+export function fitScoreText(report: Pick<RoasterReportV6, 'fit'>): string {
+  return fitWithheld(report) ? NOT_SCORED : `${report.fit.value} / 100 · Grade ${report.fit.grade}`;
 }
 
 /** "58–63" or "61" when the range is a single value. */

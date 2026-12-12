@@ -9147,7 +9147,9 @@
           "low": 42,
           "high": 47,
           "grade": "C",
-          "notEligible": false
+          "notEligible": false,
+          "withheld": false,
+          "withheldReason": null
         },
         "guidance": "Significant gaps to address",
         "quality": {
@@ -10387,6 +10389,7 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
+        "unrecognized": [],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -20748,10 +20751,12 @@
         "calibrated": false,
         "fit": {
           "value": 32,
-          "low": 29,
+          "low": 26,
           "high": 38,
           "grade": "D",
-          "notEligible": true
+          "notEligible": true,
+          "withheld": false,
+          "withheldReason": null
         },
         "guidance": "Significant gaps to address",
         "quality": {
@@ -22430,9 +22435,18 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
+        "unrecognized": [
+          {
+            "term": "DOM",
+            "tag": "required",
+            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
+            "inResume": false
+          }
+        ],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
+          "This post asks for a skill HireFlow cannot score yet: DOM. It is not in your resume, so the low end of the range counts it as missing.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ]
       },
@@ -38589,7 +38603,9 @@
           "low": 27,
           "high": 32,
           "grade": "D",
-          "notEligible": false
+          "notEligible": false,
+          "withheld": false,
+          "withheldReason": null
         },
         "guidance": "Significant gaps to address",
         "quality": {
@@ -40274,6 +40290,7 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
+        "unrecognized": [],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -47189,7 +47206,9 @@
           "low": 8,
           "high": 13,
           "grade": "D",
-          "notEligible": false
+          "notEligible": false,
+          "withheld": false,
+          "withheldReason": null
         },
         "guidance": "Significant gaps to address",
         "quality": {
@@ -48931,6 +48950,7 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
+        "unrecognized": [],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -50315,11 +50335,15 @@
             "statementId": "stmt_skills_12"
           },
           "competencyIds": [
+            "tcp_ip",
             "distributed_systems",
+            "dbms_fundamentals",
             "dsa"
           ],
           "matchedTerminology": [
+            "Computer Networks",
             "Distributed Systems",
+            "DBMS",
             "Data Structures"
           ],
           "candidateContribution": "FAMILIARITY_ONLY",
@@ -51477,7 +51501,9 @@
           "PostgreSQL",
           "Redis",
           "DynamoDB",
+          "Computer Networks",
           "Distributed Systems",
+          "DBMS",
           "Data Structures"
         ],
         "coursework": [
@@ -52111,11 +52137,15 @@
               "statementId": "stmt_skills_12"
             },
             "competencyIds": [
+              "tcp_ip",
               "distributed_systems",
+              "dbms_fundamentals",
               "dsa"
             ],
             "matchedTerminology": [
+              "Computer Networks",
               "Distributed Systems",
+              "DBMS",
               "Data Structures"
             ],
             "candidateContribution": "FAMILIARITY_ONLY",
@@ -52229,7 +52259,6 @@
           "Data",
           "Structures",
           "Algorithms",
-          "DBMS",
           "Networks"
         ],
         "parsingWarnings": []
@@ -52821,7 +52850,7 @@
           {
             "id": "cit_23",
             "evidenceId": "ev_12",
-            "competencyId": "distributed_systems",
+            "competencyId": "tcp_ip",
             "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
             "charStart": 1635,
             "charEnd": 1730,
@@ -52848,7 +52877,7 @@
           {
             "id": "cit_24",
             "evidenceId": "ev_12",
-            "competencyId": "dsa",
+            "competencyId": "distributed_systems",
             "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
             "charStart": 1635,
             "charEnd": 1730,
@@ -52874,6 +52903,60 @@
           },
           {
             "id": "cit_25",
+            "evidenceId": "ev_12",
+            "competencyId": "dbms_fundamentals",
+            "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+            "charStart": 1635,
+            "charEnd": 1730,
+            "lineStart": 30,
+            "lineEnd": 30,
+            "sectionId": "sec_skills_0",
+            "statementId": "stmt_skills_12",
+            "sourceType": "SKILLS_SECTION",
+            "environmentMaturity": "UNKNOWN",
+            "candidateContribution": "FAMILIARITY_ONLY",
+            "claimType": "DIRECT_TECHNOLOGY_USAGE",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "RELATED_ONLY",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Listed in skills inventory only."
+            ],
+            "validationConfidence": 1,
+            "limitations": [
+              "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+            ],
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_26",
+            "evidenceId": "ev_12",
+            "competencyId": "dsa",
+            "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+            "charStart": 1635,
+            "charEnd": 1730,
+            "lineStart": 30,
+            "lineEnd": 30,
+            "sectionId": "sec_skills_0",
+            "statementId": "stmt_skills_12",
+            "sourceType": "SKILLS_SECTION",
+            "environmentMaturity": "UNKNOWN",
+            "candidateContribution": "FAMILIARITY_ONLY",
+            "claimType": "DIRECT_TECHNOLOGY_USAGE",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "RELATED_ONLY",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Listed in skills inventory only."
+            ],
+            "validationConfidence": 1,
+            "limitations": [
+              "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+            ],
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_27",
             "evidenceId": "ev_13",
             "competencyId": "distributed_systems",
             "originalQuotation": "Honors in Distributed Computing | Dean's Academic List (All Semesters)",
@@ -53523,9 +53606,38 @@
               "version": "5.0.0"
             }
           ],
-          "distributed_systems": [
+          "tcp_ip": [
             {
               "id": "cit_23",
+              "evidenceId": "ev_12",
+              "competencyId": "tcp_ip",
+              "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+              "charStart": 1635,
+              "charEnd": 1730,
+              "lineStart": 30,
+              "lineEnd": 30,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_12",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            }
+          ],
+          "distributed_systems": [
+            {
+              "id": "cit_24",
               "evidenceId": "ev_12",
               "competencyId": "distributed_systems",
               "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
@@ -53552,7 +53664,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_25",
+              "id": "cit_27",
               "evidenceId": "ev_13",
               "competencyId": "distributed_systems",
               "originalQuotation": "Honors in Distributed Computing | Dean's Academic List (All Semesters)",
@@ -53579,9 +53691,38 @@
               "version": "5.0.0"
             }
           ],
+          "dbms_fundamentals": [
+            {
+              "id": "cit_25",
+              "evidenceId": "ev_12",
+              "competencyId": "dbms_fundamentals",
+              "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+              "charStart": 1635,
+              "charEnd": 1730,
+              "lineStart": 30,
+              "lineEnd": 30,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_12",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            }
+          ],
           "dsa": [
             {
-              "id": "cit_24",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "dsa",
               "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
@@ -53634,8 +53775,8 @@
           }
         ],
         "metrics": {
-          "totalCandidates": 25,
-          "exactValidCount": 25,
+          "totalCandidates": 27,
+          "exactValidCount": 27,
           "contextualValidCount": 0,
           "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
@@ -53650,7 +53791,7 @@
           "duplicateCount": 0,
           "claimsWithoutCitationCount": 5,
           "citationAccuracyPct": 100,
-          "claimSupportAccuracyPct": 36
+          "claimSupportAccuracyPct": 33.3
         }
       },
       "requirementMatches": [
@@ -53822,11 +53963,13 @@
             "ev_12"
           ],
           "citationIds": [
-            "cit_24"
+            "cit_26"
           ],
           "competencyIds": [
             "dsa",
-            "distributed_systems"
+            "tcp_ip",
+            "distributed_systems",
+            "dbms_fundamentals"
           ],
           "evidenceContexts": [
             "SKILLS_SECTION::UNKNOWN"
@@ -54531,11 +54674,13 @@
               "ev_12"
             ],
             "citationIds": [
-              "cit_24"
+              "cit_26"
             ],
             "competencyIds": [
               "dsa",
-              "distributed_systems"
+              "tcp_ip",
+              "distributed_systems",
+              "dbms_fundamentals"
             ],
             "evidenceContexts": [
               "SKILLS_SECTION::UNKNOWN"
@@ -54549,7 +54694,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_24",
+              "id": "cit_26",
               "evidenceId": "ev_12",
               "competencyId": "dsa",
               "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
@@ -58113,7 +58258,9 @@
           "low": 40,
           "high": 45,
           "grade": "C",
-          "notEligible": false
+          "notEligible": false,
+          "withheld": false,
+          "withheldReason": null
         },
         "guidance": "Significant gaps to address",
         "quality": {
@@ -59418,6 +59565,7 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
+        "unrecognized": [],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
