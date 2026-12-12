@@ -284,7 +284,6 @@ export const V6RequirementTable: React.FC<BaseProps> = ({ report, variant }) => 
 
 const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> = ({ row, variant }) => {
   const s = V6_STYLES[variant];
-  const needsProof: EvidenceLevel[] = ['missing', 'listed', 'contradicted'];
   return (
     <li className={`${s.divider} py-3 space-y-1.5`} data-testid="v6-requirement-row" data-level={row.level} data-tag={row.tag}>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -312,16 +311,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
           {a.text}
         </p>
       ))}
-      {(row.fix || needsProof.includes(row.level)) && (
-        <div className="flex flex-wrap items-center gap-3">
-          {row.fix && <p className={s.body}>{row.fix}</p>}
-          {needsProof.includes(row.level) && (
-            <Link to={briefHref(row.label)} className={s.link}>
-              Project Brief
-            </Link>
-          )}
-        </div>
-      )}
+      {row.fix && <p className={s.body}>{row.fix}</p>}
     </li>
   );
 };

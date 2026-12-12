@@ -14,7 +14,6 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
-  FolderGit2,
   GraduationCap,
 } from 'lucide-react';
 import { EvidenceQuote, SkillResult } from '../engine/types';
@@ -360,14 +359,6 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations, ta
                               : 'No text evidence found in resume'}
                           </span>
                           <div className="flex flex-wrap gap-1.5 pt-0.5">
-                            <Link
-                              to={`/tools/build-briefs?query=${encodeURIComponent(skill.canonical)}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[1px] px-2.5 py-1 rounded bg-black text-silver hover:text-white border border-charcoal hover:border-silver transition-colors"
-                              title="Open a proof-project brief for this skill"
-                            >
-                              <FolderGit2 className="w-3 h-3 stroke-[1.5px]" />
-                              Project Brief
-                            </Link>
                             <Link
                               to={`/tools/credential-engine?q=${encodeURIComponent(skill.canonical)}`}
                               className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[1px] px-2.5 py-1 rounded bg-black text-silver hover:text-white border border-charcoal hover:border-silver transition-colors"
