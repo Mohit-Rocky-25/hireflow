@@ -32,6 +32,8 @@ import { isNegatedUsageText } from './statementExtractor';
 import type { JdAnalysis, JdRequirement, ParsedSection, SkillResult } from './types';
 
 export interface AiEvidenceInput {
+  /** Which free AI service answered (gemini, groq, ...). */
+  provider?: string;
   model: string;
   extraction: AiExtraction;
 }
@@ -40,6 +42,7 @@ export type EvidencePipelineMode = 'ai+rules' | 'rules';
 
 export interface EvidencePipelineReport {
   mode: EvidencePipelineMode;
+  provider?: string;
   model?: string;
   /** Why the AI reading was not used, when mode is "rules". */
   reason?: string;

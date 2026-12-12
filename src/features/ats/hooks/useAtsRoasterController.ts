@@ -437,7 +437,7 @@ export function useAtsRoasterController() {
           return;
         }
         const response = runAtsEngine(normalizedResume, normalizedJd, {
-          aiEvidence: aiOutcome.ok ? { model: aiOutcome.model, extraction: aiOutcome.extraction } : null,
+          aiEvidence: aiOutcome.ok ? { provider: aiOutcome.provider, model: aiOutcome.model, extraction: aiOutcome.extraction } : null,
           aiUnavailableReason: aiOutcome.ok ? undefined : aiOutcome.message,
           today: new Date(),
           tier: mappedTier,

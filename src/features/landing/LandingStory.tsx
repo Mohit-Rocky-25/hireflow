@@ -213,7 +213,7 @@ const FAQ = [
   },
   {
     q: 'What happens to my resume?',
-    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to Google Gemini to be read.',
+    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to a free AI service (Google Gemini by default) to be read.',
   },
   {
     q: 'Does the AI write my resume for me?',

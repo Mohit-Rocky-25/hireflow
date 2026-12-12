@@ -176,11 +176,14 @@ describe('handleAtsExtract', () => {
     const quota = await handleAtsExtract({ resumeText: RESUME, jdText: JD }, { GEMINI_API_KEY: 'k' },
       (async () => new Response('quota', { status: 429 })) as unknown as typeof fetch);
     expect(quota.body).toMatchObject({ available: false, reason: 'rate_limited' });
+    // A 429 rests that key for a while (see aiKeyPool.test.ts); start the next case from a fresh server.
+    resetAtsExtractServerState();
 
     const down = await handleAtsExtract({ resumeText: RESUME, jdText: JD }, { GEMINI_API_KEY: 'k' },
       (async () => { throw new Error('ECONNRESET secret-host'); }) as unknown as typeof fetch);
     expect(down.body).toMatchObject({ available: false, reason: 'upstream_error' });
     expect(JSON.stringify(down.body)).not.toContain('secret-host');
+    resetAtsExtractServerState();
 
     const garbage = await handleAtsExtract({ resumeText: RESUME, jdText: JD }, { GEMINI_API_KEY: 'k' },
       (async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'not json' }] } }] }), { status: 200 })) as unknown as typeof fetch);

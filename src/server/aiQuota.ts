@@ -4,7 +4,7 @@
 // one for the whole site, one per visitor (a salted hash of their IP, never the IP itself).
 // If Redis isn't configured or can't be reached, each instance falls back to its own per-minute guard.
 // ============================================================
-import { AI_PIPELINE } from '../config/aiPipeline';
+import { AI_PIPELINE } from '../config/aiPipeline.js';
 
 export interface QuotaEnv {
   UPSTASH_REDIS_REST_URL?: string;
@@ -19,7 +19,7 @@ export type QuotaDecision =
   | { allowed: true; shared: boolean }
   | { allowed: false; scope: 'site' | 'visitor'; message: string };
 
-function redisConfig(env: QuotaEnv): { url: string; token: string } | null {
+export function redisConfig(env: QuotaEnv): { url: string; token: string } | null {
   const url = (env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL || '').trim().replace(/\/+$/, '');
   const token = (env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN || '').trim();
   return url && token && /^https:\/\//.test(url) ? { url, token } : null;

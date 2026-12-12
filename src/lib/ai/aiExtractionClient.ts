@@ -23,7 +23,7 @@ export function clearAiEvidenceCache(): void {
 }
 
 export type AiEvidenceOutcome =
-  | { ok: true; model: string; extraction: AiExtraction; droppedClaims: number; downgradedClaims: number; redactedFields: number }
+  | { ok: true; provider: string; model: string; extraction: AiExtraction; droppedClaims: number; downgradedClaims: number; redactedFields: number }
   | { ok: false; reason: string; message: string };
 
 function restoreExtraction(extraction: AiExtraction, replacements: PiiReplacement[]): AiExtraction {
@@ -93,6 +93,7 @@ export async function requestAiEvidence(
   const replacements = [...resume.replacements, ...jd.replacements];
   const outcome: AiEvidenceOutcome & { ok: true } = {
     ok: true,
+    provider: typeof body.provider === 'string' ? body.provider : 'gemini',
     model: body.model,
     extraction: restoreExtraction(body.extraction, replacements),
     droppedClaims: body.droppedClaims,

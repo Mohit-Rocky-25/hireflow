@@ -1,7 +1,7 @@
 // ============================================================
 // Live AI reading eval: sends every synthetic resume + JD pair in
 // src/features/ats/__tests__/fixtures/eval-pairs to the local AI endpoint and saves the raw readings.
-//   1. npm run dev        (in another terminal; needs GEMINI_API_KEY in .env.local)
+//   1. npm run dev        (in another terminal; needs at least one AI key in .env.local, see docs/AI_PIPELINE.md)
 //   2. npm run ai:eval    (writes ai-eval-results.json, which is git-ignored)
 // The pairs are fictional, so nothing personal is sent. Pairs run one at a time, a few seconds apart,
 // to stay inside the Gemini free-tier rate limit. Pass pair numbers to run only some: npm run ai:eval -- 07 08
@@ -57,7 +57,7 @@ for (const [i, p] of pairs.entries()) {
   }
   const ms = Date.now() - t0;
   out.results.push({ pair: p.n, resume: p.resume, jd: p.jd, ms, response: body });
-  const ok = body?.available ? `ok (${body.model}, ${body.extraction?.matches?.length ?? 0} matches)` : `NOT USED: ${body?.reason || body?.error} ${body?.message || ''}`;
+  const ok = body?.available ? `ok (${body.provider || "gemini"}/${body.model}, ${body.extraction?.matches?.length ?? 0} matches)` : `NOT USED: ${body?.reason || body?.error} ${body?.message || ''}`;
   console.log(`${p.n}  ${ok}  ${(ms / 1000).toFixed(1)}s`);
   if (i < pairs.length - 1) await new Promise((r) => setTimeout(r, GAP_MS));
 }

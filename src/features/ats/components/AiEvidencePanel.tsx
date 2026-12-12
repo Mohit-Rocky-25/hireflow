@@ -9,6 +9,7 @@ import React from 'react';
 import { Sparkles, ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { MatchStatus, RequirementPriority } from '@/lib/ai/extractionContract';
 import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
+import { aiProviderLabel, aiReadingSource } from '@/lib/ai/providerLabels';
 
 export interface AiEvidencePanelProps {
   report?: EvidencePipelineReport;
@@ -104,14 +105,14 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiR
           </h3>
           <p className={s.body}>
             {usedAi
-              ? `AI (${report?.model}) read your whole resume against every line of the job description, so differently worded experience counts. Every quote it gave was checked word for word against your resume before it touched the score; the rule engine's own evidence is never removed.`
+              ? `AI (${aiReadingSource(report?.provider, report?.model)}) read your whole resume against every line of the job description, so differently worded experience counts. Every quote it gave was checked word for word against your resume before it touched the score; the rule engine's own evidence is never removed.`
               : report?.reason
                 ? `Rule engine only for this scan: ${report.reason}`
                 : 'Rule engine only for this scan.'}
           </p>
           <p className={`${s.muted} flex items-center gap-1`}>
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-            Your name, email, phone and links are removed before any text is sent to Google Gemini.
+            Your name, email, phone and links are removed before any text is sent to {usedAi ? aiProviderLabel(report?.provider) : 'the AI service'}.
           </p>
         </div>
         <label className={`${s.chip} inline-flex items-center gap-2 cursor-pointer select-none`}>

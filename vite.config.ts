@@ -7,6 +7,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from './src/server/atsExtractHandler'
+import { pickAiEnv } from './src/server/ai/env'
 
 const SW_CACHE_VERSION_PLACEHOLDER = '__HIREFLOW_SW_CACHE_VERSION__';
 const ALLOWED_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
@@ -196,10 +197,7 @@ export function createAtsExtractMiddleware(options: { fetchImpl?: typeof fetch; 
         return;
       }
       try {
-        const result = await handleAtsExtract(sanitizeJsonValue(parsed), {
-          GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-          GEMINI_MODEL: process.env.GEMINI_MODEL,
-        }, fetchFn);
+        const result = await handleAtsExtract(sanitizeJsonValue(parsed), pickAiEnv(process.env), fetchFn);
         sendJson(res, result.status, result.body as unknown as Record<string, unknown>);
       } catch {
         sendJson(res, 200, { available: false, reason: 'upstream_error', message: 'AI extraction failed unexpectedly.' });
@@ -214,11 +212,11 @@ function atsApiPlugin(): Plugin {
     apply: 'serve',
     configureServer(server) {
       if (process.env.VITEST) return;
-      // Vite does not put .env values into process.env for server code. Load only the Gemini
-      // server-side keys (never VITE_-prefixed, never sent to the browser bundle).
+      // Vite does not put .env values into process.env for server code. Load only the AI
+      // server-side settings (never VITE_-prefixed, never sent to the browser bundle).
       const fileEnv = loadEnv(server.config.mode, server.config.envDir || process.cwd(), '');
-      for (const key of ['GEMINI_API_KEY', 'GEMINI_MODEL']) {
-        if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key];
+      for (const [key, value] of Object.entries(pickAiEnv(fileEnv))) {
+        if (!process.env[key]) process.env[key] = value;
       }
       server.middlewares.use(createAtsExtractMiddleware());
     },
