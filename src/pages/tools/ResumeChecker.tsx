@@ -487,8 +487,9 @@ export function ResumeChecker() {
           </div>
         </div>
 
-        {/* Hero Section */}
-        <div className="max-w-3xl mb-8 mt-2 print:mb-4">
+        {/* Hero Section: intro for the input screen only, so the report reads as a clean report */}
+        {!engineResult && (
+        <div className="max-w-3xl mb-8 mt-2 print:mb-4" data-testid="roaster-intro">
           <p className="text-[14px] font-medium text-sky mb-3">ATS Resume Roaster</p>
           <h1 className="text-[34px] sm:text-[48px] text-white leading-[1.08] mb-4">
             How well does your resume match, <span className="text-volt">and what should you improve?</span>
@@ -507,6 +508,7 @@ export function ResumeChecker() {
             />
           </div>
         </div>
+        )}
 
         {/* Input Panel Section */}
         {!engineResult && (

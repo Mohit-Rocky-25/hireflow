@@ -50,11 +50,12 @@ describe('V6 report screens', () => {
     expect(out).not.toMatch(/pts|Band:|Strong match|Competitive|Needs work/);
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row with a Project Brief link on gaps', (variant) => {
+  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row and links away to no Project Brief', (variant) => {
     const out = html(<V6RequirementTable report={v6} variant={variant} />);
     expect((out.match(/data-testid="v6-requirement-row"/g) || []).length).toBe(v6.requirements.length);
-    const gaps = v6.requirements.filter((r) => ['missing', 'listed', 'contradicted'].includes(r.level)).length;
-    expect((out.match(/\/tools\/build-briefs\?query=/g) || []).length).toBe(gaps);
+    // Skills rows keep the reader in the report: no Build Briefs link beside a skill.
+    expect(v6.requirements.some((r) => ['missing', 'listed', 'contradicted'].includes(r.level))).toBe(true);
+    expect(out).not.toMatch(/\/tools\/build-briefs/);
   });
 
   it('breakdown, fix first and quality render without V5 points', () => {

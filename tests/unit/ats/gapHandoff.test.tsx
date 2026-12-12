@@ -36,7 +36,7 @@ describe('Interactive 1-Click Gap Handoff (P3)', () => {
     expect(html).toContain('Bullet Rewrites');
   });
 
-  it('renders 1-click gap handoff links in SkillsTab for missing skills', () => {
+  it('keeps SkillsTab in the report: no Project Brief link beside a missing skill', () => {
     const mockSkills: SkillResult[] = [
       {
         skillId: 'docker',
@@ -58,8 +58,8 @@ describe('Interactive 1-Click Gap Handoff (P3)', () => {
 
     expect(html).toContain('No text evidence found in resume');
     expect(html).not.toMatch(/\/tools\/tailor|Tailor/);
-    expect(html).toContain('Project Brief');
-    expect(html).toContain('/tools/build-briefs?query=Docker');
+    expect(html).not.toContain('Project Brief');
+    expect(html).not.toContain('/tools/build-briefs');
     expect(html).toContain('Certify');
     expect(html).toContain('/tools/credential-engine?q=Docker');
   });
