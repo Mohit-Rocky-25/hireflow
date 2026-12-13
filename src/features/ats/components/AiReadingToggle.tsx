@@ -33,7 +33,7 @@ export const AiReadingToggle: React.FC<AiReadingToggleProps> = ({ checked, onCha
         </span>
         <span id="ai-reading-help" className="block mt-0.5">
           Catches experience you describe in your own words and soft skills. Your name, email, phone and links are
-          removed, then the text goes to Google Gemini. Every quote it returns is checked against your resume before it
+          removed, then the text goes to a free AI service (Google Gemini by default). Every quote it returns is checked against your resume before it
           counts. Leave this off to keep your resume in this browser.
         </span>
       </span>

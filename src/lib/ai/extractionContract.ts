@@ -195,13 +195,25 @@ export function quoteIsInSkillsList(quote: string | null | undefined, source: st
   return false;
 }
 
-/** Strips a Markdown code fence if the model added one, then parses. Returns null on any failure. */
+/**
+ * Strips a Markdown code fence or a reasoning block (<think>...</think>, which some free models add)
+ * if the model wrapped its answer, then parses. Falls back to the outermost {...} in the text.
+ * Returns null on any failure: an unparsable answer is never guessed at.
+ */
 export function parseModelJson(raw: string): unknown {
-  const trimmed = (raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const text = (raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  const unfenced = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
   try {
-    return JSON.parse(trimmed);
+    return JSON.parse(unfenced);
   } catch {
-    return null;
+    const first = unfenced.indexOf('{');
+    const last = unfenced.lastIndexOf('}');
+    if (first < 0 || last <= first) return null;
+    try {
+      return JSON.parse(unfenced.slice(first, last + 1));
+    } catch {
+      return null;
+    }
   }
 }
 

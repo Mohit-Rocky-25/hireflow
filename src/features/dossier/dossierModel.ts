@@ -1,5 +1,5 @@
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
-import { gradeLabel } from '@/features/ats/v6/labels';
+import { NOT_SCORED, fitWithheld, gradeLabel } from '@/features/ats/v6/labels';
 import { v6HeadlineText } from './v6Content';
 import type { AuditEntry, Gap, IsoDate, JdOrigin, PlanItem, PlanKind, PlanStatus, Sha256, ToolKind, Uuid } from '@/domain/types';
 import { formatDelta } from '@/features/journal/deltaEngine';
@@ -448,7 +448,11 @@ export function executiveSummary(
     hasNamedCandidate && isGenericLabel
       ? `${m.candidate.name}'s resume`
       : `The resume "${m.candidate.resumeLabel}"`;
-  out.push(`${subjectLabel} scored ${m.headline.score} out of 100 for ${where} and ${BAND_TEXT[scoreBand(m.headline.score)]}.`);
+  if (m.headline.scoreBand === NOT_SCORED) {
+    out.push(`${subjectLabel} was not given a Fit score for ${where}, because HireFlow could not score this match fairly.`);
+  } else {
+    out.push(`${subjectLabel} scored ${m.headline.score} out of 100 for ${where} and ${BAND_TEXT[scoreBand(m.headline.score)]}.`);
+  }
   if (kind === 'talentlens') {
     out.push(`TalentLens Benchmark: Evaluated against ${m.target.company || 'target company'}'s bar (${m.target.tier || 'Enterprise'} tier) with multi-layer competency and market currency calibration.`);
   } else if (kind === 'ats_roast') {
@@ -541,7 +545,7 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
 
   // Overall Headline
   const score = v6 ? v6.fit.value : entry.overallScore;
-  const band = v6 ? `Grade ${v6.fit.grade}` : scoreBand(score);
+  const band = v6 ? (fitWithheld(v6) ? NOT_SCORED : `Grade ${v6.fit.grade}`) : scoreBand(score);
   const readinessStatus = v6 ? gradeLabel(v6) :
     rawFindings.roleFitStatus ||
     tlResult?.readinessLabel ||

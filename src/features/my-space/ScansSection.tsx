@@ -120,6 +120,9 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
+                    {(audit.findingsJson as { v6?: { fit?: { withheld?: boolean } } } | null)?.v6?.fit?.withheld ? (
+                    <span className="text-base font-bold text-[var(--ms-ink)]">Not scored</span>
+                    ) : (
                     <span className="text-base font-bold font-mono tabular-nums text-[var(--ms-ink)]">
                       {audit.overallScore}{' '}
                       <small className="text-[var(--ms-muted)] font-normal text-xs">
@@ -129,6 +132,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                           : ''}
                       </small>
                     </span>
+                    )}
 
                     {deltaPts !== null ? (
                       <span

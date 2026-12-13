@@ -37,7 +37,7 @@ import type { ApplicationGuidance, QuickRoastProjection } from '../../features/a
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
 import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
-import { gradeLabel, provisionalText, rangeText } from '../../features/ats/v6/labels';
+import { NOT_SCORED, fitScoreText, fitWithheld, gradeLabel, provisionalText, rangeText } from '../../features/ats/v6/labels';
 import { tagIndex } from '../../features/ats/v6/learning';
 import { FixTheseFirst } from '../../features/ats/components/FixTheseFirst';
 import { TabBar, ReportTabId } from '../../features/ats/components/TabBar';
@@ -459,6 +459,7 @@ export function ResumeChecker() {
     const v6 = engineResult.v6;
     if (v6 && summary.verdict !== 'Insufficient input') {
       const byGrade = { A: 'Strong fit', B: 'Competitive', C: 'Needs work', D: 'Weak match' } as const;
+      if (fitWithheld(v6)) return { ...summary, verdict: 'Insufficient input' as const, verdictReason: v6.summary };
       return { ...summary, verdict: byGrade[v6.fit.grade], verdictReason: v6.summary };
     }
     return summary;
@@ -663,7 +664,7 @@ export function ResumeChecker() {
               <QuickSummaryCard
                 summary={quickSummary}
                 score={authoritativeScore}
-                scoreText={v6 ? `Fit score ${v6.fit.value} / 100 · Grade ${v6.fit.grade}` : undefined}
+                scoreText={v6 ? `Fit score ${fitScoreText(v6)}` : undefined}
                 isFullReportVisible={showFullReport}
                 onToggleFullReport={() => setShowFullReport((prev) => !prev)}
                 onFixClick={() => {
@@ -871,7 +872,11 @@ export function ResumeChecker() {
                       </div>
 
                       <div className="flex items-center justify-center gap-3 mb-2">
-                        {v6 ? (
+                        {v6 && fitWithheld(v6) ? (
+                          <div className="text-4xl sm:text-5xl font-black text-white" data-testid="quick-fit-score">
+                            {NOT_SCORED}
+                          </div>
+                        ) : v6 ? (
                           <div className="text-6xl sm:text-7xl font-black font-mono text-white" data-testid="quick-fit-score">
                             {v6.fit.value}
                             <span className="text-2xl text-silver ml-1">/ 100</span>
@@ -889,7 +894,9 @@ export function ResumeChecker() {
                       </div>
 
                       <p className="text-sm text-silver max-w-xl mx-auto mb-6">
-                        {v6 ? (
+                        {v6 && fitWithheld(v6) ? (
+                          <>No number is shown, because it would not be fair.{provisionalText(v6) && <> • {provisionalText(v6)}</>}</>
+                        ) : v6 ? (
                           <>
                             Fit score range {rangeText(v6.fit)} • Grade:{' '}
                             <span className="font-bold text-white">{v6.fit.grade}</span>

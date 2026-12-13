@@ -21,6 +21,8 @@ import {
   gradeLabel,
   provisionalText,
   rangeText,
+  fitWithheld,
+  NOT_SCORED,
 } from '../../v6/labels';
 import { V6_STYLES, type V6Variant } from './styles';
 
@@ -43,25 +45,39 @@ export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; tar
   const req = requiredShown(report);
   const pref = report.counts.preferred;
   const prefTotal = LEVEL_ORDER.reduce((n, l) => n + pref[l], 0);
+  const withheld = fitWithheld(report);
   return (
     <section className={s.card} data-testid="v6-fit-header" aria-label="Fit score">
       {children}
       <div className="flex flex-col lg:flex-row gap-6 lg:items-center">
         <div className={`${s.inset} lg:w-[240px] shrink-0 text-center`}>
           <div className={s.eyebrow}>{FIT_SCORE_NAME}</div>
-          <div className={`${s.figure} text-[56px] mt-1`} data-testid="v6-fit-score">
-            {report.fit.value}
-            <span className={`${s.muted} text-base font-normal`}> / 100</span>
-          </div>
-          <div className={`${s.muted} mt-1`} data-testid="v6-fit-range">
-            Range {rangeText(report.fit)}
-          </div>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <span className={s.grade} data-testid="v6-grade">
-              Grade {report.fit.grade}
-            </span>
-            {prov && <span className={s.provisional} data-testid="v6-provisional">{prov}</span>}
-          </div>
+          {withheld ? (
+            <>
+              <div className={`${s.figure} text-[32px] mt-3`} data-testid="v6-fit-score">
+                {NOT_SCORED}
+              </div>
+              <div className={`${s.muted} mt-2`} data-testid="v6-fit-withheld">
+                No number is shown, because it would not be fair.
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={`${s.figure} text-[56px] mt-1`} data-testid="v6-fit-score">
+                {report.fit.value}
+                <span className={`${s.muted} text-base font-normal`}> / 100</span>
+              </div>
+              <div className={`${s.muted} mt-1`} data-testid="v6-fit-range">
+                Range {rangeText(report.fit)}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <span className={s.grade} data-testid="v6-grade">
+                  Grade {report.fit.grade}
+                </span>
+                {prov && <span className={s.provisional} data-testid="v6-provisional">{prov}</span>}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="flex-1 space-y-3">

@@ -599,7 +599,7 @@ export function runAtsEngine(
   // Evidence source: one AI reading (checked against the text) plus the rule engine, or rules alone.
   const ai = options?.aiEvidence || null;
   const evidencePipeline: EvidencePipelineReport = ai
-    ? { ...rulesOnlyReport(), mode: 'ai+rules', model: ai.model }
+    ? { ...rulesOnlyReport(), mode: 'ai+rules', provider: ai.provider, model: ai.model }
     : rulesOnlyReport(options?.aiUnavailableReason);
   const ruleJdAnalysis = analyzeJobDescription(jdText, options?.confirmedRequirements);
   const jdAnalysis = ai ? augmentJdWithAi(ruleJdAnalysis, jdText, ai, evidencePipeline) : ruleJdAnalysis;

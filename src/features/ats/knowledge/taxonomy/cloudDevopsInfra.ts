@@ -217,7 +217,7 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'tcp_ip',
     canonical: 'TCP/IP & Networking Fundamentals',
     category: 'cloud_devops',
-    aliases: ['TCP/IP', 'TCP/UDP', 'Networking Fundamentals', 'Basic Networking'],
+    aliases: ['TCP/IP', 'TCP/UDP', 'Networking Fundamentals', 'Basic Networking', 'Computer Networks', 'Computer Networking', 'OSI Model'],
     weight: 4,
   },
   {

@@ -26,7 +26,7 @@ export const PLATFORM_DATA_META = {
   catalogCounts: {
     buildBriefs: 164, // src/features/suite/briefs (ALL_PROJECT_BRIEFS)
     opportunities: 202, // src/features/suite/credentials/data/opportunitiesData (ALL_OPPORTUNITIES)
-    skillsRecognised: 344, // ATS skill taxonomy (ALL_TAXONOMY_SKILLS)
+    skillsRecognised: 388, // ATS skill taxonomy (ALL_TAXONOMY_SKILLS)
   },
   definitions: {
     fullProfile:

@@ -7,6 +7,7 @@
 import React, { useState } from 'react';
 import { requestAiEvidence, type AiEvidenceOutcome } from '../../../lib/ai/aiExtractionClient';
 import type { AiRequirementMatch } from '../../../lib/ai/extractionContract';
+import { aiReadingSource } from '../../../lib/ai/providerLabels';
 
 const STATUS: Record<AiRequirementMatch['status'], { label: string; cls: string; sp: string }> = {
   demonstrated: { label: 'Shown in your work', cls: 'border-volt/50 bg-volt/10 text-volt', sp: 'border-sp-mint-200 bg-sp-mint-50 text-sp-primary-text' },
@@ -54,7 +55,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, variant = 'cl
             Read this match with AI
           </h3>
           <p className={`mt-1.5 text-[14px] leading-relaxed ${t.body}`}>
-            Google Gemini reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your TalentLens score doesn&apos;t change.
+            A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your TalentLens score doesn&apos;t change.
           </p>
         </div>
         {state !== 'done' && (
@@ -107,7 +108,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, variant = 'cl
             ))}
           </ul>
           <p className={`mt-4 text-[12.5px] leading-relaxed ${t.body}`}>
-            AI reading by Google Gemini ({ok.model}). Every quote was checked word for word against your resume
+            AI reading by {aiReadingSource(ok.provider, ok.model)}. Every quote was checked word for word against your resume
             {ok.droppedClaims > 0 ? `; ${ok.droppedClaims} claim${ok.droppedClaims > 1 ? 's' : ''} that didn't match were dropped` : ''}
             {ok.downgradedClaims > 0 ? `, and ${ok.downgradedClaims} backed only by your skills list were marked "Listed only"` : ''}. AI can still misread; the rule-based score above is the one TalentLens uses.
           </p>

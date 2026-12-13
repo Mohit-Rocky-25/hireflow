@@ -1,0 +1,119 @@
+// ============================================================
+// ATS Resume Roaster V6 — skills the post asks for that HireFlow cannot score.
+// The skill list is finite, so a post can name tools it does not know (SOQL, Visualforce, BAPI).
+// Those are never scored, but they must not silently vanish either: a Fit score built only from the
+// skills HireFlow knows would read higher than the post deserves. This finds them conservatively
+// (only words shaped like tool names: acronyms, internal capitals, digits, ".js", "C++", "C#") on
+// Required and Preferred lines, so the report can name them, widen its range and, when they are
+// most of what the post asks for, withhold the score.
+// ============================================================
+
+import { resolveSkillCandidates, SKILL_BY_ID } from '../knowledge/taxonomy';
+import type { TaggedLine } from '../engine/jdTagger';
+import type { RequirementRow } from './types';
+
+export interface UnrecognizedTerm {
+  /** As written in the post. */
+  term: string;
+  tag: 'required' | 'preferred';
+  /** The post's line, verbatim. */
+  jdQuote: string;
+  /** The term appears word for word in the resume (so it is probably shown, just not scored). */
+  inResume: boolean;
+}
+
+const MAX_TERMS = 12;
+
+/** Acronyms and capitalised words in job posts that are not skills. */
+const NOT_SKILLS = new Set(
+  [
+    'us', 'usa', 'uk', 'eu', 'uae', 'apac', 'emea', 'india', 'it', 'hr', 'ceo', 'cto', 'cfo', 'coo', 'cio', 'vp', 'svp', 'avp',
+    'mba', 'be', 'bs', 'ba', 'ms', 'ma', 'me', 'phd', 'pg', 'ug', 'cgpa', 'gpa', 'sgpa', 'cpi', 'or', 'and', 'not', 'to', 'in',
+    'on', 'of', 'at', 'an', 'as', 'jd', 'eod', 'ctc', 'lpa', 'inr', 'usd', 'wfh', 'wfo', 'ist', 'pst', 'est', 'gmt', 'utc',
+    'na', 'tbd', 'etc', 'faq', 'poc', 'sme', 'smb', 'smbs', 'mnc', 'mncs', 'b2b', 'b2c', 'd2c', 'kpi', 'kpis', 'okr', 'okrs',
+    'sla', 'slas', 'sop', 'sops', 'roi', 'yoe', 'fte', 'pto', 'nda', 'eeo', 'eoe', 'ada', 'dei', 'lgbtq', 'ii', 'iii', 'iv',
+    'vi', 'sr', 'jr', 'mr', 'mrs', 'dr', 'id', 'ok', 'am', 'pm', 'asap', 'tech', 'btech', 'mtech', 'mca', 'bca', 'bsc',
+    'msc', 'bcom', 'mcom', 'cs', 'cse', 'ece', 'eee', 'ee', 'iit', 'nit', 'iiit', 'iits', 'nits', 'ssc', 'hsc', 'cbse', 'icse',
+    'ats', 'ai', 'ui', 'ux', 'qa', 'sde', 'swe', 'sdet', 'fe', 'be', 'llc', 'inc', 'ltd', 'pvt', 'plc', 'co', 'hq', 'ny',
+    'nyc', 'sf', 'la', 'ca', 'tx', 'wa', 'pdf', 'doc', 'url', 'www', 'com', 'saas', 'paas', 'iaas', 'fintech', 'edtech',
+    'healthtech', 'linkedin', 'youtube', 'whatsapp', 'iphone', 'ipad', 'ecommerce', 'mcdonalds', 'mckinsey', 'covid',
+    'esop', 'esops', 'gst', 'tds', 'pf', 'pan', 'gdpr' /* GDPR is a regulation; handled as compliance elsewhere */,
+  ]
+);
+
+/** Number-bearing tokens that are not tool names (years, counts, shifts, levels, quarters). */
+const NUMERIC_NOISE = /^(?:\d+|\d+(?:x\d+)?|\d+[kKmM]|\d+(?:st|nd|rd|th)|\d+(?:yrs?|years?|lpa|hrs?|days?|months?|weeks?|am|pm)|[qQhHlLpP]\d|[pP]\d+|19\d\d|20\d\d|24x7|b2b|b2c|d2c|covid-?19)$/i;
+
+const TOKEN = /(?<![A-Za-z0-9])(?:[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)+|[A-Za-z][A-Za-z0-9]*(?:\+\+|#)|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]|[A-Za-z])(?![A-Za-z0-9])/g;
+
+function looksLikeToolName(token: string): boolean {
+  if (token.length < 2 || token.length > 24) return false;
+  if (NUMERIC_NOISE.test(token)) return false;
+  if (/\.[A-Za-z]|\+\+$|#$/.test(token)) return true; // Node.js, ASP.NET, C++, C#
+  if (/^[A-Z]{2,7}s?$/.test(token)) return true; // SOQL, HANA, BAPI, CPQ, LWC
+  if (/[a-z][A-Z]/.test(token)) return true; // ServiceNow, SmartForms, iOS
+  if (/[A-Za-z]/.test(token) && /\d/.test(token) && !/-/.test(token)) return true; // S4HANA, Log4j, ES6
+  return false;
+}
+
+function isKnown(phrase: string): boolean {
+  const p = phrase.trim().toLowerCase();
+  if (!p) return true;
+  if (resolveSkillCandidates(p).length > 0) return true;
+  // Plural or possessive of a known skill ("APIs", "SDKs").
+  if (/s$/.test(p) && resolveSkillCandidates(p.slice(0, -1)).length > 0) return true;
+  return false;
+}
+
+/** Every alias of the skills a line already maps to, lowercased, for "part of a known name" checks. */
+function lineAliasText(line: TaggedLine, rows: RequirementRow[]): string {
+  const ids = new Set(line.skillIds);
+  for (const r of rows) if (r.jdQuote === line.text) r.skillIds.forEach((id) => ids.add(id));
+  const parts: string[] = [];
+  for (const id of ids) {
+    const s = SKILL_BY_ID.get(id);
+    if (s) parts.push(s.canonical, ...(s.aliases || []));
+    else parts.push(id.replace(/^custom_/, '').replace(/_/g, ' '));
+  }
+  return ` ${parts.join(' | ').toLowerCase()} `;
+}
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function appearsInText(term: string, text: string): boolean {
+  return new RegExp(`(?<![A-Za-z0-9])${escapeRegex(term)}(?![A-Za-z0-9])`, 'i').test(text);
+}
+
+/**
+ * Tool-shaped words on Required and Preferred lines that no taxonomy skill (and no confirmed custom
+ * requirement) covers. Conservative by design: plain English words are never reported.
+ */
+export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[], resumeText: string): UnrecognizedTerm[] {
+  const out = new Map<string, UnrecognizedTerm>();
+  const rowLabels = ` ${rows.map((r) => r.label).join(' | ').toLowerCase()} `;
+  for (const line of lines) {
+    if (line.tag !== 'required' && line.tag !== 'preferred') continue;
+    const aliases = lineAliasText(line, rows);
+    const words = [...line.text.matchAll(TOKEN)].map((m) => m[0]);
+    for (let i = 0; i < words.length; i++) {
+      const token = words[i];
+      const lower = token.toLowerCase();
+      if (!looksLikeToolName(token) || NOT_SKILLS.has(lower)) continue;
+      // Part of a name HireFlow already reads on this line ("REST" in "REST APIs", "HANA" in "SAP HANA").
+      if (aliases.includes(lower) || rowLabels.includes(lower)) continue;
+      const prev = words[i - 1] || '';
+      const next = words[i + 1] || '';
+      if (isKnown(token) || isKnown(`${prev} ${token}`) || isKnown(`${token} ${next}`)) continue;
+      const existing = out.get(lower);
+      if (existing) {
+        if (existing.tag === 'preferred' && line.tag === 'required') existing.tag = 'required';
+        continue;
+      }
+      out.set(lower, { term: token, tag: line.tag, jdQuote: line.text, inResume: appearsInText(token, resumeText) });
+      if (out.size >= MAX_TERMS) return [...out.values()];
+    }
+  }
+  return [...out.values()];
+}

@@ -298,7 +298,19 @@ const T: Record<string, Template> = {
 };
 
 /** Skills whose category template would be wrong (fundamentals tested in interviews). */
+const CS_FUNDAMENTALS: Template = (s) => ({
+  whyItMatters: `Campus interviews and online tests ask ${s} questions directly; you need to explain them with examples.`,
+  topics: [`Core ideas of ${s}`, 'The questions interviewers ask most often', 'Worked examples you can explain in your own words', 'Where it shows up in a project you built'],
+  concepts: `Learn ${s}: the core ideas, the common interview questions, and one example from your own project.`,
+  proofProject: `Write short notes with worked examples for each ${s} topic, then point to one place in a project you built where it matters, and explain it in the README.`,
+  resumeAction: `Applied ${s} in [project] [how: the concept you used], [result: e.g. [X%] faster or [N] bugs avoided, only if measured]`,
+  evidence: ['Your notes or a short write-up with worked examples.', 'A project README that explains where the concept is used.'],
+  effort: 'Medium',
+});
+
 const SKILL_TEMPLATES: Record<string, Template> = {
+  operating_systems: CS_FUNDAMENTALS,
+  dbms_fundamentals: CS_FUNDAMENTALS,
   dsa: (s) => ({
     whyItMatters: 'Online assessments and first technical rounds at most product companies are DSA problems.',
     topics: ['Arrays, strings and hashing', 'Two pointers and sliding window', 'Stacks, queues and linked lists', 'Trees, graphs, BFS and DFS', 'Recursion, backtracking and dynamic programming', 'Complexity analysis'],
@@ -325,15 +337,28 @@ export function getCategoryPlaybook(category: string, canonical: string, roleTit
   return tpl ? tpl(canonical, roleTitle) : undefined;
 }
 
+/**
+ * Skills whose taxonomy category would pick the wrong plan family. The "core_engineering" plan is for
+ * mechanical, civil and electrical work (drawings, calculations), so software tools filed there need their own.
+ */
+const SKILL_FAMILY: Record<string, string> = {
+  manual_testing: 'testing', bdd_cucumber: 'testing', appium: 'testing',
+  confluence: 'tools', error_tracking: 'tools', code_quality_tools: 'tools', rpa: 'tools', java_app_servers: 'tools',
+  game_engines: 'tools', windows_server_ad: 'tools', cisco_networking: 'tools', infra_monitoring: 'tools',
+  salesforce_development: 'languages', sap_abap: 'languages', mainframe: 'languages',
+};
+
 /** Skill-specific template first, then the category template. */
 export function getCatalogPlaybook(skillId: string, category: string, canonical: string, roleTitle: string): CatalogEntry | undefined {
   const special = SKILL_TEMPLATES[skillId];
   if (special) return special(canonical, roleTitle);
+  const family = SKILL_FAMILY[skillId];
+  if (family && T[family]) return T[family](canonical, roleTitle);
   return getCategoryPlaybook(category, canonical, roleTitle);
 }
 
 export function getResources(skillId: string, category: string): LearningResource[] {
-  return SKILL_RESOURCES[skillId] || CATEGORY_RESOURCES[catalogFamily(category)] || [];
+  return SKILL_RESOURCES[skillId] || CATEGORY_RESOURCES[SKILL_FAMILY[skillId] || catalogFamily(category)] || [];
 }
 
 const EFFORT_BY_CATEGORY: Record<string, LearningEffort> = {

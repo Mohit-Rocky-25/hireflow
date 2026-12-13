@@ -55,7 +55,7 @@ export function PrivacyPage() {
       <S h="The short version">
         <ul className={ul}>
           <li>Resume scoring runs in your browser. Without an account, your resume and results stay on your device.</li>
-          <li>AI reading is optional. When you turn it on, your resume (with name, email, phone and links removed) and the job text are sent to Google Gemini through our server.</li>
+          <li>AI reading is optional. When you turn it on, your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
           <li>If you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
           <li>We don&apos;t sell your data or use it for advertising.</li>
         </ul>
@@ -83,10 +83,10 @@ export function PrivacyPage() {
 
       <S h="Optional AI reading">
         <p>
-          When you choose AI reading in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to Google&apos;s Gemini API. Every quote the AI returns is checked word for word against your resume before we show it. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
+          When you choose AI reading in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume before we show it. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
         </p>
         <p>
-          Google processes this text under its Gemini API terms. On Google&apos;s free tier, Google may use submitted content to improve its products. If you don&apos;t want that, leave AI reading off: everything else works without it.
+          Each service processes this text under its own API terms. On free tiers, providers may keep or use submitted content to improve their products (Google says so for the Gemini free tier, and some free models on OpenRouter are run by providers that log prompts). If you don&apos;t want that, leave AI reading off: everything else works without it.
         </p>
       </S>
 

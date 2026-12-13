@@ -44,7 +44,8 @@ export const SKILL_KIND: Record<string, SkillKind> = {
   vitest: 'unit_testing', testcontainers: 'unit_testing', react_testing_library: 'unit_testing', unit_testing: 'unit_testing',
   terraform: 'iac', ansible: 'iac', pulumi: 'iac', cloudformation: 'iac',
   mongodb: 'nosql', dynamodb: 'nosql', cassandra: 'nosql', elasticsearch: 'nosql', firebase: 'nosql',
-  maven: 'build_tool', gradle: 'build_tool',
+  maven: 'build_tool', gradle: 'build_tool', java_build_tools: 'build_tool',
+  ci_servers: 'ci', elk_stack: 'observability', infra_monitoring: 'observability', config_management: 'iac', testng: 'unit_testing',
 };
 
 type KindTemplate = (s: string, role: string) => CatalogEntry;
