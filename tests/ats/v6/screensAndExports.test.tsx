@@ -58,6 +58,14 @@ describe('V6 report screens', () => {
     expect(out).not.toMatch(/\/tools\/build-briefs/);
   });
 
+  it.each(['classic', 'spruce'] as const)('%s: Fix first and the Overview changes list link away to no Project Brief', (variant) => {
+    // Both show missing or listed items; leaving for Project Briefs there lost the report.
+    expect(v6.fixFirst.length).toBeGreaterThan(0);
+    const out = html(<V6FixFirst report={v6} variant={variant} />) + html(<V6ChangesPanel report={v6} variant={variant} />);
+    expect(out).toContain('data-testid="v6-change-skill"');
+    expect(out).not.toMatch(/\/tools\/build-briefs|Project Brief for/);
+  });
+
   it('breakdown, fix first and quality render without V5 points', () => {
     for (const variant of ['classic', 'spruce'] as const) {
       const out =

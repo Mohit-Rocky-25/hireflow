@@ -1010,6 +1010,7 @@ export function ResumeChecker() {
                       skills={jobRoleBridgeSkills}
                       roleTitle={detectedRoleTitle}
                       className="mt-6"
+                      linkToBriefs={false}
                     />
                     </Suspense>
 
@@ -1127,6 +1128,7 @@ export function ResumeChecker() {
                   skills={jobRoleBridgeSkills}
                   roleTitle={detectedRoleTitle}
                   className="mb-6"
+                  linkToBriefs={false}
                 />
                 </Suspense>
 
