@@ -7,7 +7,7 @@ import { SkillsTab } from '../../../src/features/ats/components/SkillsTab';
 import { FixFirstItem, SkillResult } from '../../../src/features/ats/engine/types';
 
 describe('Interactive 1-Click Gap Handoff (P3)', () => {
-  it('renders 1-click gap handoff action links in FixTheseFirst cards', () => {
+  it('keeps FixTheseFirst in the report: no Project Brief link on a missing item', () => {
     const items: FixFirstItem[] = [
       {
         title: 'Kubernetes Container Orchestration',
@@ -29,10 +29,10 @@ describe('Interactive 1-Click Gap Handoff (P3)', () => {
       </MemoryRouter>
     );
 
-    // Tailor was removed: gaps link to a proof-project brief, weak bullets point to the in-report rewrites.
+    // Leaving for Project Briefs lost the report, so gaps link nowhere; weak bullets point to the in-report rewrites.
+    expect(html).toContain('Kubernetes Container Orchestration');
     expect(html).not.toMatch(/\/tools\/tailor|Tailor/);
-    expect(html).toContain('Build Proof Project');
-    expect(html).toContain('/tools/build-briefs?query=Kubernetes');
+    expect(html).not.toMatch(/Build Proof Project|\/tools\/build-briefs/);
     expect(html).toContain('Bullet Rewrites');
   });
 
