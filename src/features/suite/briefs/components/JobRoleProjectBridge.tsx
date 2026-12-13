@@ -36,12 +36,18 @@ export interface JobRoleProjectBridgeProps {
   skills: JobRoleSkillItem[];
   roleTitle?: string;
   className?: string;
+  /**
+   * Show the links that open Project Briefs. The ATS Resume Roaster turns them off: leaving the
+   * report there loses it, with no way back. Preview and save-to-plan stay in place.
+   */
+  linkToBriefs?: boolean;
 }
 
 export function JobRoleProjectBridge({
   skills,
   roleTitle = 'Target Role',
   className = '',
+  linkToBriefs = true,
 }: JobRoleProjectBridgeProps) {
   const [activeModalBrief, setActiveModalBrief] = useState<ProjectBrief | null>(null);
   const plan = usePlanToggle('build_brief');
@@ -186,13 +192,15 @@ export function JobRoleProjectBridge({
               Each one is a complete project on its own. Choose the stack that fits what you already know.
             </p>
           </div>
-          <Link
-            to="/tools/build-briefs"
-            className="text-[14px] font-medium text-sky hover:underline inline-flex items-center gap-1 shrink-0"
-          >
-            <span>See all {PLATFORM_DATA_META.catalogCounts.buildBriefs} briefs</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
+          {linkToBriefs && (
+            <Link
+              to="/tools/build-briefs"
+              className="text-[14px] font-medium text-sky hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              <span>See all {PLATFORM_DATA_META.catalogCounts.buildBriefs} briefs</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -318,13 +326,15 @@ export function JobRoleProjectBridge({
                     <span>Preview the design</span>
                   </button>
 
-                  <Link
-                    to={`/tools/build-briefs?query=${encodeURIComponent(brief.title)}`}
-                    className="px-3 py-1.5 rounded bg-volt text-black hover:bg-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>Choose this one</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  {linkToBriefs && (
+                    <Link
+                      to={`/tools/build-briefs?query=${encodeURIComponent(brief.title)}`}
+                      className="px-3 py-1.5 rounded bg-volt text-black hover:bg-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>Choose this one</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
                 </div>
               </div>
             );

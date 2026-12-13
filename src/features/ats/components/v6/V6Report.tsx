@@ -4,7 +4,6 @@
 // ============================================================
 
 import React from 'react';
-import { Link } from 'react-router-dom';
 import type { EvidenceLevel, RequirementRow, RoasterReportV6, ScoredTag } from '../../v6/types';
 import {
   ELIGIBILITY_LABEL,
@@ -29,8 +28,6 @@ interface BaseProps {
   report: RoasterReportV6;
   variant: V6Variant;
 }
-
-const briefHref = (label: string) => `/tools/build-briefs?query=${encodeURIComponent(label)}`;
 
 /** Required items shown at any level above missing, out of all Required items. */
 export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
@@ -161,7 +158,6 @@ const RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'], string> = 
 export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
   const s = V6_STYLES[variant];
   if (report.fixFirst.length === 0) return null;
-  const rowsById = new Map(report.requirements.map((r) => [r.id, r]));
   return (
     <section className={s.card} data-testid="v6-fix-first" aria-label="Fix first">
       <div className="flex items-center justify-between gap-2">
@@ -169,23 +165,15 @@ export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
         <span className={s.muted}>In order of what helps most; no points promised</span>
       </div>
       <ol className="grid md:grid-cols-3 gap-3">
-        {report.fixFirst.map((f, i) => {
-          const row = f.rowId ? rowsById.get(f.rowId) : undefined;
-          return (
-            <li key={i} className={`${s.inset} space-y-2`}>
-              <div className="flex items-center justify-between gap-2">
-                <span className={s.eyebrow}>#{i + 1}</span>
-                <span className={s.chip}>{RULE_LABEL[f.rule]}</span>
-              </div>
-              <p className={s.body}>{f.text}</p>
-              {row && (row.level === 'missing' || row.level === 'listed' || row.level === 'contradicted') && (
-                <Link to={briefHref(row.label)} className={s.link}>
-                  Project Brief for {row.label}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+        {report.fixFirst.map((f, i) => (
+          <li key={i} className={`${s.inset} space-y-2`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className={s.eyebrow}>#{i + 1}</span>
+              <span className={s.chip}>{RULE_LABEL[f.rule]}</span>
+            </div>
+            <p className={s.body}>{f.text}</p>
+          </li>
+        ))}
       </ol>
     </section>
   );
@@ -500,14 +488,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                     <CopyButton text={example} variant={variant} />
                   </div>
                 )}
-                {needsProof && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    {example && <p className={s.muted}>Resume line once it is true: {example}</p>}
-                    <Link to={briefHref(r.label)} className={s.link}>
-                      Project Brief for {r.label}
-                    </Link>
-                  </div>
-                )}
+                {needsProof && example && <p className={s.muted}>Resume line once it is true: {example}</p>}
               </div>
             );
           })}
