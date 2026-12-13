@@ -7,7 +7,7 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
+  "lastSyncedAt": "2026-12-13T15:45:35.834Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -22,7 +22,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -66,7 +66,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -110,7 +110,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8001804",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -166,7 +166,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -227,7 +227,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8007449",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -281,56 +281,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8003041",
-      "title": "Software Engineer (L2), Applied Search",
-      "level": "Mid-Level",
-      "desc": "Software Engineer (L2), Applied Search at Twilio India, Engineering (remote, open to India). The posting centres on JavaScript, Python, Go and Java, plus 2 more skills.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8003041",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ba9e00131e5fe65cca8a7ae710ad70ba941eb5c76263ac3b9946ff349f3a0986",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "typescript",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "JavaScript",
-        "Python",
-        "Go",
-        "Java",
-        "Natural Language Processing",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "SQL"
-      ],
-      "toolsAndTech": [
-        "JavaScript",
-        "Python",
-        "Go",
-        "Java",
-        "Natural Language Processing",
-        "Technical Leadership & Mentorship",
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "SQL"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8258593",
       "title": "Staff Machine Learning Engineer (L4)",
       "level": "Staff",
@@ -340,7 +290,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -384,7 +334,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -452,7 +402,7 @@
       "department": "Services",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -496,6 +446,38 @@
       ],
       "facts": {
         "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8028473",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     }
   ]

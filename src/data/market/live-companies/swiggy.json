@@ -7,9 +7,65 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-11T02:56:47.319Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "sr-6000000001646034",
+      "title": "Engineering Manager (Data Platform)",
+      "level": "Engineering Manager",
+      "desc": "Engineering Manager (Data Platform) at Swiggy (hybrid, Bengaluru, KA, India). The posting centres on Data Warehousing, Machine Learning, Kafka and Snowflake, plus 8 more skills.",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "source": "Official Swiggy SmartRecruiters job board",
+      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001646034",
+      "lastVerified": "2026-12-13T15:45:35.834Z",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "af9cb3c2987cf78b9bf77512740587e221a9f963e5afda3bad1e0f4b74128ffc",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Machine Learning",
+        "Kafka",
+        "Snowflake",
+        "AWS",
+        "Feature Engineering",
+        "Prometheus",
+        "Grafana",
+        "Apache Spark",
+        "System Design",
+        "CI/CD Pipelines",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Data Warehousing",
+        "Machine Learning",
+        "Kafka",
+        "Snowflake",
+        "AWS",
+        "Feature Engineering",
+        "Prometheus",
+        "Grafana",
+        "Apache Spark",
+        "System Design",
+        "CI/CD Pipelines",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
 }
