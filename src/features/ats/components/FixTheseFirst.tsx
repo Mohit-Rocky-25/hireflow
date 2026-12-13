@@ -1,13 +1,11 @@
 import { fixGapLabel } from '@/features/ats/reportLabels';
-import { SKILL_BY_ID } from '../knowledge/taxonomy';
 // ============================================================
 // ATS Resume Roaster — Fix These First Component (Stage 4)
 // High-ROI score gain recommendations, token-driven dark theme
 // ============================================================
 
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { TrendingUp, AlertCircle, FolderGit2 } from 'lucide-react';
+import { TrendingUp, AlertCircle } from 'lucide-react';
 import { FixFirstItem } from '../engine/types';
 interface Props {
   items: FixFirstItem[];
@@ -55,7 +53,6 @@ export const FixTheseFirst: React.FC<Props> = ({ items }) => {
               </p>
             </div>
 
-            {/* 1-Click Interactive Gap Handoff */}
             <div className="pt-3 border-t border-charcoal flex flex-col gap-2">
               <div className="flex items-center justify-between text-xs text-silver">
                 <span className="flex items-center gap-1.5 font-medium">
@@ -71,21 +68,11 @@ export const FixTheseFirst: React.FC<Props> = ({ items }) => {
                 <span className="font-semibold text-white uppercase tracking-[1px] text-[11px]">Priority</span>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-1">
-                {item.type === 'missing_must_have' || item.type === 'missing_preferred' ? (
-                  <Link
-                    to={`/tools/build-briefs?query=${encodeURIComponent(item.skillId ? (SKILL_BY_ID.get(item.skillId)?.canonical || item.title) : item.title)}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] bg-black text-silver hover:text-white border border-charcoal hover:border-silver transition-colors"
-                  >
-                    <FolderGit2 className="w-3 h-3 stroke-[1.5px]" />
-                    Build Proof Project
-                  </Link>
-                ) : (
-                  <span className="text-[11px] text-silver">
-                    See Bullet Rewrites in the Learning Path tab for a suggested fix.
-                  </span>
-                )}
-              </div>
+              {item.type !== 'missing_must_have' && item.type !== 'missing_preferred' && (
+                <span className="text-[11px] text-silver pt-1">
+                  See Bullet Rewrites in the Learning Path tab for a suggested fix.
+                </span>
+              )}
             </div>
           </div>
         ))}
