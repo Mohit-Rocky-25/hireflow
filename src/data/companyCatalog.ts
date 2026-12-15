@@ -50,7 +50,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-purple-600 to-indigo-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.datadoghq.com",
-    "avgPackage": "₹40-80 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -66,7 +65,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-green-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.mongodb.com",
-    "avgPackage": "₹35-70 LPA",
     "openRoles": 50,
     "depth": "deep",
     "roles": [
@@ -76,7 +74,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4–7 years",
         "desc": "Application engineer at MongoDB India, AMP, APAC Delivery (Bengaluru). The posting centres on MongoDB, Java, Generative AI and Ansible, plus 5 more skills. It asks for 4–7 years of experience.",
         "aboutRole": "Application engineer at MongoDB India, AMP, APAC Delivery (Bengaluru). The posting centres on MongoDB, Java, Generative AI and Ansible, plus 5 more skills. It asks for 4–7 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -100,7 +98,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Cloud Operations Engineer at MongoDB India, Cloud Operations (Bengaluru). The posting centres on Site Reliability Engineering, Linux, Networking Protocols and AWS, plus 7 more skills.",
         "aboutRole": "Cloud Operations Engineer at MongoDB India, Cloud Operations (Bengaluru). The posting centres on Site Reliability Engineering, Linux, Networking Protocols and AWS, plus 7 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -123,7 +121,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Director, Analytics at MongoDB India, Analytics (Bengaluru). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
         "aboutRole": "Director, Analytics at MongoDB India, Analytics (Bengaluru). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "python",
@@ -143,7 +141,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Director, Analytics at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
         "aboutRole": "Director, Analytics at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -163,7 +161,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Director of Global Security Engineering at MongoDB India, Chief info Security CISO (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 12+ years of experience and a bachelor's degree.",
         "aboutRole": "Director of Global Security Engineering at MongoDB India, Chief info Security CISO (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 12+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -184,7 +182,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Director, Solutions Architecture at MongoDB India, Solutions Architecture, Partners (Bengaluru). The posting centres on MongoDB, AWS, Azure and Cross-Functional Collaboration, plus 1 more skill. It asks for 12+ years of experience.",
         "aboutRole": "Director, Solutions Architecture at MongoDB India, Solutions Architecture, Partners (Bengaluru). The posting centres on MongoDB, AWS, Azure and Cross-Functional Collaboration, plus 1 more skill. It asks for 12+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "aws",
@@ -204,7 +202,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Engineering Manager at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 5 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Engineering Manager at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 5 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -226,7 +224,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Engineering Manager, AI Builder Experience at MongoDB India, AI Builder Experience (Gurugram). The posting centres on LangChain, LlamaIndex, MongoDB and Python, plus 5 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Engineering Manager, AI Builder Experience at MongoDB India, AI Builder Experience (Gurugram). The posting centres on LangChain, LlamaIndex, MongoDB and Python, plus 5 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -249,7 +247,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Forward Deployed Architect, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, PostgreSQL, SQL Server and Kubernetes, plus 5 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Forward Deployed Architect, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, PostgreSQL, SQL Server and Kubernetes, plus 5 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -272,7 +270,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Forward Deployed Engineer, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Kubernetes, plus 11 more skills.",
         "aboutRole": "Forward Deployed Engineer, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Kubernetes, plus 11 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -294,7 +292,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2+ years",
         "desc": "Lead, Technical Services Engineer - Partners at MongoDB India, Technical Support Partners & Migrations (Bengaluru). The posting centres on MongoDB, Data Modeling, System Design and DBMS, plus 11 more skills. It asks for 2+ years of experience.",
         "aboutRole": "Lead, Technical Services Engineer - Partners at MongoDB India, Technical Support Partners & Migrations (Bengaluru). The posting centres on MongoDB, Data Modeling, System Design and DBMS, plus 11 more skills. It asks for 2+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -318,7 +316,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -339,7 +337,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "aws",
@@ -360,7 +358,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Mumbai",
         "competencies": [
           "aws",
@@ -381,7 +379,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Salesforce Developer III at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Data Modeling, System Design and CI/CD Pipelines, plus 7 more skills.",
         "aboutRole": "Salesforce Developer III at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Data Modeling, System Design and CI/CD Pipelines, plus 7 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -403,7 +401,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Salesforce Technical Lead at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 6 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Salesforce Technical Lead at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 6 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -424,7 +422,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Consulting Engineer at MongoDB India, PS Field Delivery (Mumbai). The posting centres on MongoDB, Data Modeling, High Availability & Fault Tolerance and AWS, plus 9 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Senior Consulting Engineer at MongoDB India, PS Field Delivery (Mumbai). The posting centres on MongoDB, Data Modeling, High Availability & Fault Tolerance and AWS, plus 9 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Mumbai",
         "competencies": [
           "java",
@@ -447,7 +445,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Data Analyst at MongoDB India, Analytics-Product (Gurugram). The posting centres on ETL Pipelines, MongoDB, Data Governance & Quality and SQL, plus 6 more skills.",
         "aboutRole": "Senior Data Analyst at MongoDB India, Analytics-Product (Gurugram). The posting centres on ETL Pipelines, MongoDB, Data Governance & Quality and SQL, plus 6 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -467,7 +465,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Data Analyst at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, SQL, Python and Grafana, plus 3 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Data Analyst at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, SQL, Python and Grafana, plus 3 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -489,7 +487,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Engineer - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Senior Engineer - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -513,7 +511,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "9+ years",
         "desc": "Senior Engineer - GTM Tech at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 4 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior Engineer - GTM Tech at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 4 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "typescript",
@@ -536,7 +534,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Engineering Manager, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Senior Engineering Manager, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -559,7 +557,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Platform Engineer at MongoDB India, Data & Platform (Gurugram). The posting centres on MongoDB, AWS, Kubernetes and Terraform, plus 11 more skills.",
         "aboutRole": "Senior Platform Engineer at MongoDB India, Data & Platform (Gurugram). The posting centres on MongoDB, AWS, Kubernetes and Terraform, plus 11 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "golang",
@@ -581,7 +579,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Salesforce Developer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 6 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Senior Salesforce Developer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 6 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "typescript",
@@ -603,7 +601,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Software Engineer at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Senior Software Engineer at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -625,7 +623,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Software Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on System Design, Microservices, MongoDB and Java, plus 11 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Senior Software Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on System Design, Microservices, MongoDB and Java, plus 11 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -648,7 +646,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Software Engineer, AI Builder Experience (ABX) at MongoDB India, AI Builder Experience (Gurugram). The posting centres on MongoDB, Node.js, TypeScript and Java, plus 7 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Software Engineer, AI Builder Experience (ABX) at MongoDB India, AI Builder Experience (Gurugram). The posting centres on MongoDB, Node.js, TypeScript and Java, plus 7 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -671,7 +669,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Software Engineer, AI Framework Integrations at MongoDB India, AI Builder Experience (Gurugram). The posting centres on LangChain, LlamaIndex, MongoDB and Python, plus 4 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Software Engineer, AI Framework Integrations at MongoDB India, AI Builder Experience (Gurugram). The posting centres on LangChain, LlamaIndex, MongoDB and Python, plus 4 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -695,7 +693,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Software Engineer, Enterprise Advanced at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 11 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Software Engineer, Enterprise Advanced at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 11 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -718,7 +716,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–11 years",
         "desc": "Senior Solutions Architect at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "aboutRole": "Senior Solutions Architect at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Mumbai",
         "competencies": [
           "java",
@@ -741,7 +739,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "15+ years",
         "desc": "Senior Staff Engineer, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 15+ years of experience.",
         "aboutRole": "Senior Staff Engineer, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 15+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -764,7 +762,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Workato Engineer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Object-Oriented Design, Python and Ruby, plus 7 more skills. It asks for 5+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior Workato Engineer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Object-Oriented Design, Python and Ruby, plus 7 more skills. It asks for 5+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -787,7 +785,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Software Engineer 3 at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 3 more skills. It asks for 4+ years of experience.",
         "aboutRole": "Software Engineer 3 at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 3 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -811,7 +809,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Software Engineer 3 at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 3+ years of experience.",
         "aboutRole": "Software Engineer 3 at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 3+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -833,7 +831,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2–5 years",
         "desc": "Software Engineer 3 - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 2–5 years of experience.",
         "aboutRole": "Software Engineer 3 - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 2–5 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -857,7 +855,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–11 years",
         "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -880,7 +878,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–11 years",
         "desc": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "aboutRole": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -903,7 +901,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–11 years",
         "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Mumbai",
         "competencies": [
           "java",
@@ -926,7 +924,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–11 years",
         "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -949,7 +947,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Java and Spring Boot, plus 11 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Java and Spring Boot, plus 11 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -972,7 +970,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Engineer at MongoDB India, Magenta (Bengaluru). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Engineer at MongoDB India, Magenta (Bengaluru). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -995,7 +993,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
         "aboutRole": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -1016,7 +1014,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "java",
@@ -1039,7 +1037,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Staff Engineer - Business Systems (Integrations) at MongoDB India, GTM Tech (Gurugram). The posting centres on System Design, Prometheus, Kafka and OAuth2 & JWT, plus 10 more skills. It asks for 12+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Engineer - Business Systems (Integrations) at MongoDB India, GTM Tech (Gurugram). The posting centres on System Design, Prometheus, Kafka and OAuth2 & JWT, plus 10 more skills. It asks for 12+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -1063,7 +1061,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Staff Forward Deployed AI Engineer at MongoDB India, App Modernization PM (Bengaluru). The posting centres on MongoDB, System Design, Microservices and Generative AI, plus 10 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Staff Forward Deployed AI Engineer at MongoDB India, App Modernization PM (Bengaluru). The posting centres on MongoDB, System Design, Microservices and Generative AI, plus 10 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -1086,7 +1084,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "python",
@@ -1109,7 +1107,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "python",
@@ -1132,7 +1130,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -1156,7 +1154,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Technical Services Engineer (Weekend working) at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Distributed Systems and Root Cause Analysis & Debugging. It asks for 4+ years of experience and a bachelor's degree.",
         "aboutRole": "Technical Services Engineer (Weekend working) at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Distributed Systems and Root Cause Analysis & Debugging. It asks for 4+ years of experience and a bachelor's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -1181,7 +1179,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Technical Staff Engineer - Salesforce at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 5 more skills. It asks for a bachelor's or master's degree.",
         "aboutRole": "Technical Staff Engineer - Salesforce at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Gurugram",
         "competencies": [
           "aws",
@@ -1209,7 +1207,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.elastic.co",
-    "avgPackage": "₹32-65 LPA",
     "openRoles": 7,
     "depth": "deep",
     "roles": [
@@ -1219,7 +1216,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Consulting Architect - Observability at Elastic India, Consulting - Global - COE (India). The posting centres on Prometheus, Elasticsearch, Data Modeling and Feature Engineering, plus 11 more skills.",
         "aboutRole": "Consulting Architect - Observability at Elastic India, Consulting - Global - COE (India). The posting centres on Prometheus, Elasticsearch, Data Modeling and Feature Engineering, plus 11 more skills.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "India",
         "competencies": [
           "python",
@@ -1242,7 +1239,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Consulting Architect - Platform at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, High Availability & Fault Tolerance and Operating Systems, plus 2 more skills.",
         "aboutRole": "Consulting Architect - Platform at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, High Availability & Fault Tolerance and Operating Systems, plus 2 more skills.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "India",
         "competencies": [
           "databases",
@@ -1261,7 +1258,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Consulting Architect - Search at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 11 more skills. It asks for a master's degree.",
         "aboutRole": "Consulting Architect - Search at Elastic India, Consulting - Global - COE (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 11 more skills. It asks for a master's degree.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "India",
         "competencies": [
           "python",
@@ -1285,7 +1282,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Manager, Salesforce Revenue Cloud at Elastic India, IT (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 3 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Manager, Salesforce Revenue Cloud at Elastic India, IT (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 3 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "India",
         "competencies": [
           "databases",
@@ -1305,7 +1302,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior Partner Solutions Architect at Elastic India, SA - APJ - India (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Data Encryption & SSL/TLS, plus 8 more skills.",
         "aboutRole": "Senior Partner Solutions Architect at Elastic India, SA - APJ - India (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Data Encryption & SSL/TLS, plus 8 more skills.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "aws",
@@ -1327,7 +1324,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
         "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "Delhi, India",
         "competencies": [
           "databases",
@@ -1346,7 +1343,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
         "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
-        "compensation": "₹32-65 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "databases",
@@ -1372,7 +1369,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-orange-500 to-amber-600",
     "dataStatus": "live_verified",
     "sourceUrl": "https://about.gitlab.com",
-    "avgPackage": "₹38-75 LPA",
     "openRoles": 10,
     "depth": "deep",
     "roles": [
@@ -1382,7 +1378,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and REST APIs.",
         "aboutRole": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and REST APIs.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "databases",
@@ -1402,7 +1398,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "People Systems Engineer at GitLab India, People Technology (remote, open to India). The posting centres on DevSecOps, GCP, Ruby and CI/CD Pipelines, plus 9 more skills.",
         "aboutRole": "People Systems Engineer at GitLab India, People Technology (remote, open to India). The posting centres on DevSecOps, GCP, Ruby and CI/CD Pipelines, plus 9 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India; Remote, Poland",
         "competencies": [
           "python",
@@ -1424,7 +1420,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and Integration Testing.",
         "aboutRole": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and Integration Testing.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "systemdesign",
@@ -1442,7 +1438,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Assigned Support Engineer-(Designated / Premier Support) at GitLab India, ASE (Bangalore, India). The posting centres on DevSecOps, Linux, CI/CD Pipelines and Continuous Delivery, plus 5 more skills.",
         "aboutRole": "Senior Assigned Support Engineer-(Designated / Premier Support) at GitLab India, ASE (Bangalore, India). The posting centres on DevSecOps, Linux, CI/CD Pipelines and Continuous Delivery, plus 5 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "kubernetes",
@@ -1461,7 +1457,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior Solutions Architect (Mumbai) at GitLab India, SA (remote, open to India). The posting centres on DevSecOps and CI/CD Pipelines.",
         "aboutRole": "Senior Solutions Architect (Mumbai) at GitLab India, SA (remote, open to India). The posting centres on DevSecOps and CI/CD Pipelines.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Remote, India",
         "competencies": [
           "devops",
@@ -1479,7 +1475,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Support Engineer at GitLab India, Customer Support (Bangalore, India). The posting centres on DevSecOps, Linux, Ruby and Git, plus 5 more skills.",
         "aboutRole": "Senior Support Engineer at GitLab India, Customer Support (Bangalore, India). The posting centres on DevSecOps, Linux, Ruby and Git, plus 5 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "kubernetes",
@@ -1498,7 +1494,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Grafana, plus 5 more skills.",
         "aboutRole": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Grafana, plus 5 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "kubernetes",
@@ -1517,7 +1513,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer, Security Foundations at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, PostgreSQL, Ruby and Rust.",
         "aboutRole": "Staff Software Engineer, Security Foundations at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, PostgreSQL, Ruby and Rust.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "databases",
@@ -1535,7 +1531,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer, Security Platform: Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and Continuous Documentation, plus 3 more skills.",
         "aboutRole": "Staff Software Engineer, Security Platform: Authentication at GitLab India, Sec Engineering (Bangalore, India). The posting centres on OAuth2 & JWT, DevSecOps, Ruby and Continuous Documentation, plus 3 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "golang",
@@ -1555,7 +1551,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 7 more skills.",
         "aboutRole": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 7 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -1584,7 +1580,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-teal-600",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.rubrik.com",
-    "avgPackage": "₹42-85 LPA",
     "openRoles": 20,
     "depth": "deep",
     "roles": [
@@ -1594,7 +1589,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Database Reliability Engineer at Rubrik India, Engineering (Bengaluru). The posting centres on System Design, High Availability & Fault Tolerance, DBMS and Real-Time Analytics, plus 11 more skills.",
         "aboutRole": "Database Reliability Engineer at Rubrik India, Engineering (Bengaluru). The posting centres on System Design, High Availability & Fault Tolerance, DBMS and Real-Time Analytics, plus 11 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "python",
@@ -1617,7 +1612,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Principal Engineer at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems, Natural Language Processing, Go and Java, plus 3 more skills.",
         "aboutRole": "Principal Engineer at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems, Natural Language Processing, Go and Java, plus 3 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "java",
@@ -1638,7 +1633,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -1663,7 +1658,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -1688,7 +1683,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -1713,7 +1708,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "python",
@@ -1738,7 +1733,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "python",
@@ -1763,7 +1758,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -1788,7 +1783,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "python",
@@ -1813,7 +1808,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Information Security Analyst - Customer Trust at Rubrik India, Information Security (Bangalore). The posting centres on Security Compliance and Computer Science Fundamentals. It asks for 5+ years of experience.",
         "aboutRole": "Senior Information Security Analyst - Customer Trust at Rubrik India, Information Security (Bangalore). The posting centres on Security Compliance and Computer Science Fundamentals. It asks for 5+ years of experience.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "security",
@@ -1832,7 +1827,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Network Engineer - Global Network at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Prisma, GCP, AWS and Azure, plus 6 more skills.",
         "aboutRole": "Senior Network Engineer - Global Network at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Prisma, GCP, AWS and Azure, plus 6 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "python",
@@ -1854,7 +1849,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Software Engineer - CPD at Rubrik India, Engineering (Bengaluru). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
         "aboutRole": "Senior Software Engineer - CPD at Rubrik India, Engineering (Bengaluru). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "golang",
@@ -1876,7 +1871,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5–10 years",
         "desc": "Senior Software Engineer - Systems Engineering at Rubrik India, Engineering (Bengaluru, India). The posting centres on System Design, Performance & Load Testing, Natural Language Processing and Distributed Systems, plus 4 more skills. It asks for 5–10 years of experience and a phd.",
         "aboutRole": "Senior Software Engineer - Systems Engineering at Rubrik India, Engineering (Bengaluru, India). The posting centres on System Design, Performance & Load Testing, Natural Language Processing and Distributed Systems, plus 4 more skills. It asks for 5–10 years of experience and a phd.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -1898,7 +1893,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior Technical Program Manager - Infrastructure at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Site Reliability Engineering, System Design, Cybersecurity and Generative AI, plus 3 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior Technical Program Manager - Infrastructure at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Site Reliability Engineering, System Design, Cybersecurity and Generative AI, plus 3 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "ml",
@@ -1919,7 +1914,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Software Engineer at Rubrik India, Engineering (bangalore). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
         "aboutRole": "Software Engineer at Rubrik India, Engineering (bangalore). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "bangalore",
         "competencies": [
           "golang",
@@ -1941,7 +1936,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2+ years",
         "desc": "Software Engineer - Enterprise Apps at Rubrik India, Engineering (Bangalore). The posting centres on Cloud Architecture, Distributed Systems, Go and Java, plus 10 more skills. It asks for 2+ years of experience.",
         "aboutRole": "Software Engineer - Enterprise Apps at Rubrik India, Engineering (Bangalore). The posting centres on Cloud Architecture, Distributed Systems, Go and Java, plus 10 more skills. It asks for 2+ years of experience.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "java",
@@ -1964,7 +1959,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Software Engineer - IAM at Rubrik India, Engineering (Pune). The posting centres on AWS, OAuth2 & JWT, Go and Data Encryption & SSL/TLS, plus 7 more skills.",
         "aboutRole": "Software Engineer - IAM at Rubrik India, Engineering (Pune). The posting centres on AWS, OAuth2 & JWT, Go and Data Encryption & SSL/TLS, plus 7 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Pune",
         "competencies": [
           "golang",
@@ -1987,7 +1982,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5–8 years",
         "desc": "Software Engineer - UI Test at Rubrik India, Engineering (Bangalore, India). The posting centres on Performance & Load Testing, End-to-End Testing, Python and CI/CD Pipelines, plus 11 more skills. It asks for 5–8 years of experience.",
         "aboutRole": "Software Engineer - UI Test at Rubrik India, Engineering (Bangalore, India). The posting centres on Performance & Load Testing, End-to-End Testing, Python and CI/CD Pipelines, plus 11 more skills. It asks for 5–8 years of experience.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -2010,7 +2005,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Intern",
         "desc": "Software Engineer (UI) - Winter Intern at Rubrik India, Engineering (Bangalore). The posting centres on Machine Learning, Generative AI, TypeScript and React, plus 5 more skills.",
         "aboutRole": "Software Engineer (UI) - Winter Intern at Rubrik India, Engineering (Bangalore). The posting centres on Machine Learning, Generative AI, TypeScript and React, plus 5 more skills.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "react",
@@ -2031,7 +2026,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "15+ years",
         "desc": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience.",
         "aboutRole": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience.",
-        "compensation": "₹42-85 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "java",
@@ -2061,7 +2056,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-800",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.coinbase.com",
-    "avgPackage": "₹45-90 LPA",
     "openRoles": 5,
     "depth": "deep",
     "roles": [
@@ -2071,7 +2065,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Engineering Manager at Coinbase India, Engineering - Managers (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Distributed Systems, Generative AI and Security Compliance, plus 2 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Engineering Manager at Coinbase India, Engineering - Managers (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Distributed Systems, Generative AI and Security Compliance, plus 2 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "ml",
@@ -2092,7 +2086,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior IT Automation Engineer at Coinbase India, IT (remote, open to India). The posting centres on Airflow, AWS, Git and CI/CD Pipelines, plus 3 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior IT Automation Engineer at Coinbase India, IT (remote, open to India). The posting centres on Airflow, AWS, Git and CI/CD Pipelines, plus 3 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "aws",
@@ -2115,7 +2109,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer - Data Platform at Coinbase India, Engineering - Data (remote, open to India). The posting centres on Machine Learning, Airflow, ETL Pipelines and Apache Spark, plus 9 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer - Data Platform at Coinbase India, Engineering - Data (remote, open to India). The posting centres on Machine Learning, Airflow, ETL Pipelines and Apache Spark, plus 9 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2138,7 +2132,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 3+ years of experience.",
         "aboutRole": "Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 3+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2160,7 +2154,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer, Security Platform at Coinbase India, Security & Privacy (remote, open to India). The posting centres on Go, Java, Feature Engineering and System Design, plus 2 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2189,7 +2183,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-red-600 to-rose-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.twilio.com",
-    "avgPackage": "₹35-70 LPA",
     "openRoles": 9,
     "depth": "deep",
     "roles": [
@@ -2199,7 +2192,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
         "aboutRole": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "python",
@@ -2219,7 +2212,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
         "aboutRole": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "python",
@@ -2239,7 +2232,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "14+ years",
         "desc": "Senior Engineering Manager (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Distributed Systems and CI/CD Pipelines. It asks for 14+ years of experience.",
         "aboutRole": "Senior Engineering Manager (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Distributed Systems and CI/CD Pipelines. It asks for 14+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "golang",
@@ -2263,7 +2256,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "15+ years",
         "desc": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Distributed Systems, AWS and EKS, plus 9 more skills. It asks for 15+ years of experience.",
         "aboutRole": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Distributed Systems, AWS and EKS, plus 9 more skills. It asks for 15+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -2287,7 +2280,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior/Staff Applied Research Software Engineer at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, JavaScript, Python and Java, plus 7 more skills.",
         "aboutRole": "Senior/Staff Applied Research Software Engineer at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, JavaScript, Python and Java, plus 7 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2310,7 +2303,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
         "aboutRole": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "python",
@@ -2330,7 +2323,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, JavaScript and Python, plus 8 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, JavaScript and Python, plus 8 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2354,7 +2347,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2+ years",
         "desc": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
         "aboutRole": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -2378,7 +2371,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
         "aboutRole": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
-        "compensation": "₹35-70 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "systemdesign",
@@ -2404,7 +2397,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-700 to-indigo-800",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.okta.com",
-    "avgPackage": "₹38-75 LPA",
     "openRoles": 74,
     "depth": "deep",
     "roles": [
@@ -2414,7 +2406,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Demo Engineering Developer at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Grafana, React, Node.js and AWS, plus 7 more skills.",
         "aboutRole": "Demo Engineering Developer at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Grafana, React, Node.js and AWS, plus 7 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -2437,7 +2429,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Digital Solutions Manager (Recruiting Tech & Learning Platforms) at Okta India, Total Rewards (Bengaluru, India). The posting centres on ETL Pipelines, System Design, Machine Learning and Root Cause Analysis & Debugging.",
         "aboutRole": "Digital Solutions Manager (Recruiting Tech & Learning Platforms) at Okta India, Total Rewards (Bengaluru, India). The posting centres on ETL Pipelines, System Design, Machine Learning and Root Cause Analysis & Debugging.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "ml",
@@ -2455,7 +2447,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–12 years",
         "desc": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
         "aboutRole": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "nodejs",
@@ -2479,7 +2471,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8–12 years",
         "desc": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
         "aboutRole": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "nodejs",
@@ -2503,7 +2495,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Manager, Customer Identity, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Machine Learning and Web Security & OWASP, plus 4 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Manager, Customer Identity, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Machine Learning and Web Security & OWASP, plus 4 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -2527,7 +2519,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Manager, Engineering at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design and Technical Leadership & Mentorship. It asks for 8+ years of experience.",
         "aboutRole": "Manager, Engineering at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design and Technical Leadership & Mentorship. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -2550,7 +2542,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7–10 years",
         "desc": "Manager, Engineering - Identity Threat Protection at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Java and Continuous Delivery, plus 1 more skill. It asks for 7–10 years of experience.",
         "aboutRole": "Manager, Engineering - Identity Threat Protection at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Java and Continuous Delivery, plus 1 more skill. It asks for 7–10 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2571,7 +2563,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2+ years",
         "desc": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2595,7 +2587,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "2+ years",
         "desc": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -2619,7 +2611,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "People Technology Delivery Lead at Okta India, BT People Legal and Finance Technology (Bengaluru, India). The posting centres on Data Structures, Distributed Systems, Machine Learning and Jira & Agile. It asks for 10+ years of experience.",
         "aboutRole": "People Technology Delivery Lead at Okta India, BT People Legal and Finance Technology (Bengaluru, India). The posting centres on Data Structures, Distributed Systems, Machine Learning and Jira & Agile. It asks for 10+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "ml",
@@ -2639,7 +2631,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Principal Architect, Professional Services R&D at Okta India, Professional Services (Bengaluru, India). The posting centres on Java, React, Python and .NET, plus 9 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Principal Architect, Professional Services R&D at Okta India, Professional Services (Bengaluru, India). The posting centres on Java, React, Python and .NET, plus 9 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2662,7 +2654,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on System Design, Snowflake, Airflow and Data Warehousing, plus 7 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on System Design, Snowflake, Airflow and Data Warehousing, plus 7 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "aws",
@@ -2686,7 +2678,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Principal Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on System Design, Prometheus, CI/CD Pipelines and Distributed Systems, plus 11 more skills. It asks for a bachelor's degree.",
         "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on System Design, Prometheus, CI/CD Pipelines and Distributed Systems, plus 11 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -2709,7 +2701,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
         "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2734,7 +2726,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2757,7 +2749,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2781,7 +2773,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Java and C#, plus 4 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Java and C#, plus 4 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2804,7 +2796,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -2827,7 +2819,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Principal Software Engineer - macOS at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, iOS Development, CI/CD Pipelines and Swift, plus 6 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Principal Software Engineer - macOS at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, iOS Development, CI/CD Pipelines and Swift, plus 6 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "ml",
@@ -2850,7 +2842,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "9+ years",
         "desc": "Principal Software Engineer - PAM at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Natural Language Processing, JavaScript, System Design and Data Structures, plus 11 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Principal Software Engineer - PAM at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Natural Language Processing, JavaScript, System Design and Data Structures, plus 11 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2874,7 +2866,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "13+ years",
         "desc": "Principal UI Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on React, TypeScript, OAuth2 & JWT and System Design, plus 9 more skills. It asks for 13+ years of experience.",
         "aboutRole": "Principal UI Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on React, TypeScript, OAuth2 & JWT and System Design, plus 9 more skills. It asks for 13+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "react",
@@ -2897,7 +2889,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Fullstack Engineer (Java Heavy + Front End) at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Java, OAuth2 & JWT, AWS and Spring Boot, plus 11 more skills.",
         "aboutRole": "Senior Fullstack Engineer (Java Heavy + Front End) at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Java, OAuth2 & JWT, AWS and Spring Boot, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -2919,7 +2911,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Fullstack Engineer (Java + React.js) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, React, Feature Engineering and Grafana, plus 11 more skills.",
         "aboutRole": "Senior Fullstack Engineer (Java + React.js) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, React, Feature Engineering and Grafana, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -2941,7 +2933,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Identity Specialist-Governance at Okta India, Sales Engineering (Bengaluru, India). The posting centres on Azure, Python, Machine Learning and Cross-Functional Collaboration.",
         "aboutRole": "Senior Identity Specialist-Governance at Okta India, Sales Engineering (Bengaluru, India). The posting centres on Azure, Python, Machine Learning and Cross-Functional Collaboration.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -2961,7 +2953,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on System Design, Microservices, AWS and Azure, plus 11 more skills.",
         "aboutRole": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on System Design, Microservices, AWS and Azure, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -2983,7 +2975,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, System Design and Grafana, plus 11 more skills.",
         "aboutRole": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, System Design and Grafana, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3005,7 +2997,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Site Reliability Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Kubernetes, Site Reliability Engineering and CI/CD Pipelines, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Site Reliability Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Kubernetes, Site Reliability Engineering and CI/CD Pipelines, plus 11 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3029,7 +3021,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3–5 years",
         "desc": "Senior Site Reliability Engineer - Kubernetes & AWS at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Kubernetes, AWS, GCP and Elastic Container Service, plus 11 more skills. It asks for 3–5 years of experience.",
         "aboutRole": "Senior Site Reliability Engineer - Kubernetes & AWS at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Kubernetes, AWS, GCP and Elastic Container Service, plus 11 more skills. It asks for 3–5 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "python",
@@ -3052,7 +3044,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Distributed Systems, OAuth2 & JWT, System Design and Go, plus 11 more skills. It asks for 5+ years of experience and a bachelor's degree.",
         "aboutRole": "Senior Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Distributed Systems, OAuth2 & JWT, System Design and Go, plus 11 more skills. It asks for 5+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3077,7 +3069,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer at Okta India, Developer Relations (Bengaluru, India). The posting centres on CI/CD Pipelines, JavaScript, TypeScript and Python, plus 1 more skill. It asks for 4+ years of experience and a bachelor's degree.",
         "aboutRole": "Senior Software Engineer at Okta India, Developer Relations (Bengaluru, India). The posting centres on CI/CD Pipelines, JavaScript, TypeScript and Python, plus 1 more skill. It asks for 4+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3101,7 +3093,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design, Object-Oriented Design, JavaScript and TypeScript, plus 6 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design, Object-Oriented Design, JavaScript and TypeScript, plus 6 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3125,7 +3117,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "typescript",
@@ -3148,7 +3140,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
         "aboutRole": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -3171,7 +3163,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, AWS and System Design, plus 8 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, AWS and System Design, plus 8 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3195,7 +3187,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer, Customer Dev Tools (Auth0) at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, JavaScript, TypeScript and Node.js, plus 7 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer, Customer Dev Tools (Auth0) at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, JavaScript, TypeScript and Node.js, plus 7 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -3219,7 +3211,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer - Fullstack at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Prometheus, Java and Python, plus 10 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer - Fullstack at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Prometheus, Java and Python, plus 10 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3242,7 +3234,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4–6 years",
         "desc": "Senior Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Express.js, Unit Testing and Prometheus, plus 11 more skills. It asks for 4–6 years of experience.",
         "aboutRole": "Senior Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Express.js, Unit Testing and Prometheus, plus 11 more skills. It asks for 4–6 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -3266,7 +3258,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer - Full Stack Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Site Reliability Engineering and Java, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer - Full Stack Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Site Reliability Engineering and Java, plus 11 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3289,7 +3281,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer in Test at Okta India, Engineering Quality (Bengaluru, India). The posting centres on High Availability & Fault Tolerance, CI/CD Pipelines, Prometheus and Java, plus 10 more skills. It asks for 4+ years of experience.",
         "aboutRole": "Senior Software Engineer in Test at Okta India, Engineering Quality (Bengaluru, India). The posting centres on High Availability & Fault Tolerance, CI/CD Pipelines, Prometheus and Java, plus 10 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3313,7 +3305,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer - Java Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, Prometheus, CI/CD Pipelines and Machine Learning, plus 10 more skills. It asks for 4+ years of experience.",
         "aboutRole": "Senior Software Engineer - Java Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, Prometheus, CI/CD Pipelines and Machine Learning, plus 10 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3336,7 +3328,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5–8 years",
         "desc": "Senior Software Engineer (NetSuite Developer) at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5–8 years of experience.",
         "aboutRole": "Senior Software Engineer (NetSuite Developer) at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5–8 years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "typescript",
@@ -3359,7 +3351,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer Salesforce at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Serverless and AWS, plus 9 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Engineer Salesforce at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Serverless and AWS, plus 9 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3382,7 +3374,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer – Tooling & Platform (Terraform) at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Terraform, Continuous Delivery, Microservices and AWS, plus 11 more skills. It asks for 4+ years of experience.",
         "aboutRole": "Senior Software Engineer – Tooling & Platform (Terraform) at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Terraform, Continuous Delivery, Microservices and AWS, plus 11 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3405,7 +3397,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "4+ years",
         "desc": "Software Architect, Java Backend at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, OAuth2 & JWT, System Design and Distributed Systems, plus 10 more skills. It asks for 4+ years of experience.",
         "aboutRole": "Software Architect, Java Backend at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, OAuth2 & JWT, System Design and Distributed Systems, plus 10 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3428,7 +3420,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "18+ years",
         "desc": "Software Backend Architect at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Cybersecurity, Java and Spring Boot, plus 9 more skills. It asks for 18+ years of experience.",
         "aboutRole": "Software Backend Architect at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Cybersecurity, Java and Spring Boot, plus 9 more skills. It asks for 18+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3452,7 +3444,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
         "aboutRole": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -3473,7 +3465,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Sr Manager, Engineering at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on CI/CD Pipelines, Java, Python and TypeScript, plus 6 more skills.",
         "aboutRole": "Sr Manager, Engineering at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on CI/CD Pipelines, Java, Python and TypeScript, plus 6 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3495,7 +3487,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on Feature Engineering, System Design, Snowflake and Airflow, plus 6 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on Feature Engineering, System Design, Snowflake and Airflow, plus 6 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "aws",
@@ -3519,7 +3511,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff DevSecOps Engineer, Enterprise Technology at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on DevSecOps, Next.js, Prometheus and OAuth2 & JWT, plus 11 more skills.",
         "aboutRole": "Staff DevSecOps Engineer, Enterprise Technology at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on DevSecOps, Next.js, Prometheus and OAuth2 & JWT, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "python",
@@ -3542,7 +3534,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Engineer - Fullstack at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, Node.js, TypeScript and PostgreSQL, plus 9 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Engineer - Fullstack at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, Node.js, TypeScript and PostgreSQL, plus 9 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -3565,7 +3557,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
         "aboutRole": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3587,7 +3579,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Full-Stack Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on JavaScript, React, Node.js and TypeScript, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Full-Stack Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on JavaScript, React, Node.js and TypeScript, plus 8 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -3610,7 +3602,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Network Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on Distributed Systems, Terraform, Prometheus and AWS, plus 6 more skills. It asks for 8+ years of experience and a phd.",
         "aboutRole": "Staff Network Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on Distributed Systems, Terraform, Prometheus and AWS, plus 6 more skills. It asks for 8+ years of experience and a phd.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3634,7 +3626,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on OAuth2 & JWT, Prometheus, Site Reliability Engineering and System Design, plus 11 more skills.",
         "aboutRole": "Staff Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on OAuth2 & JWT, Prometheus, Site Reliability Engineering and System Design, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3657,7 +3649,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Site Reliability Engineer, Security- GCP at Okta India, Security Engineering (Bengaluru, India). The posting centres on GCP, Site Reliability Engineering, AWS and CI/CD Pipelines, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Site Reliability Engineer, Security- GCP at Okta India, Security Engineering (Bengaluru, India). The posting centres on GCP, Site Reliability Engineering, AWS and CI/CD Pipelines, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -3682,7 +3674,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3705,7 +3697,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3728,7 +3720,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "nodejs",
@@ -3752,7 +3744,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3776,7 +3768,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3801,7 +3793,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3825,7 +3817,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3849,7 +3841,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, Site Reliability Engineering, Scalable Logging & Monitoring and Java, plus 11 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, Site Reliability Engineering, Scalable Logging & Monitoring and Java, plus 11 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3872,7 +3864,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "golang",
@@ -3894,7 +3886,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Continuous Delivery, Terraform, Microservices and AWS, plus 11 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Continuous Delivery, Terraform, Microservices and AWS, plus 11 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3918,7 +3910,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Web Security & OWASP and Distributed Systems, plus 3 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Web Security & OWASP and Distributed Systems, plus 3 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -3942,7 +3934,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -3966,7 +3958,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -3989,7 +3981,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, AWS, Distributed Systems and React, plus 11 more skills.",
         "aboutRole": "Staff Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, AWS, Distributed Systems and React, plus 11 more skills.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4011,7 +4003,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer, Identity Administration (Full Stack) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on React, State Management, Java and Integration Testing, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Software Engineer, Identity Administration (Full Stack) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on React, State Management, Java and Integration Testing, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4035,7 +4027,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Staff Software Engineer, Lifecycle Management at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Feature Engineering, Java and Microservices, plus 11 more skills. It asks for 6+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Software Engineer, Lifecycle Management at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Feature Engineering, Java and Microservices, plus 11 more skills. It asks for 6+ years of experience and a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4059,7 +4051,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Python, Node.js and Go, plus 8 more skills. It asks for a bachelor's degree.",
         "aboutRole": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Python, Node.js and Go, plus 8 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -4083,7 +4075,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "ml",
@@ -4105,7 +4097,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio) at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Site Reliability Engineering, AWS, Kubernetes and Helm, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio) at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Site Reliability Engineering, AWS, Kubernetes and Helm, plus 11 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹38-75 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -4136,7 +4128,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-amber-600 to-orange-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://glance.com",
-    "avgPackage": "₹28-55 LPA",
     "openRoles": 4,
     "depth": "deep",
     "roles": [
@@ -4146,7 +4137,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6–10 years",
         "desc": "SDE III - Data Engineering at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Statistical Analysis & A/B Testing and Feature Engineering, plus 11 more skills. It asks for 6–10 years of experience.",
         "aboutRole": "SDE III - Data Engineering at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Statistical Analysis & A/B Testing and Feature Engineering, plus 11 more skills. It asks for 6–10 years of experience.",
-        "compensation": "₹28-55 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "java",
@@ -4169,7 +4160,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "SDE IV - GPU Engineer at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Natural Language Processing and C++, plus 1 more skill.",
         "aboutRole": "SDE IV - GPU Engineer at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Natural Language Processing and C++, plus 1 more skill.",
-        "compensation": "₹28-55 LPA",
+        "compensation": "",
         "location": "Bangalore",
         "competencies": [
           "ml",
@@ -4188,7 +4179,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Mid-Level",
         "desc": "SDET II (Japan Market) at Glance, Highlights - Tech & DS (Bangalore, Karnataka, India). The posting centres on Generative AI, Machine Learning, Distributed Systems and End-to-End Testing, plus 4 more skills. It asks for a bachelor's degree.",
         "aboutRole": "SDET II (Japan Market) at Glance, Highlights - Tech & DS (Bangalore, Karnataka, India). The posting centres on Generative AI, Machine Learning, Distributed Systems and End-to-End Testing, plus 4 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹28-55 LPA",
+        "compensation": "",
         "location": "Bangalore, Karnataka, India",
         "competencies": [
           "java",
@@ -4212,7 +4203,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Engineer – Ad Monetization at Glance, Highlights - Tech & DS (Bengaluru). The posting centres on Generative AI, Machine Learning, Android Development and HTML5, plus 11 more skills.",
         "aboutRole": "Staff Engineer – Ad Monetization at Glance, Highlights - Tech & DS (Bengaluru). The posting centres on Generative AI, Machine Learning, Android Development and HTML5, plus 11 more skills.",
-        "compensation": "₹28-55 LPA",
+        "compensation": "",
         "location": "Bengaluru",
         "competencies": [
           "java",
@@ -4242,7 +4233,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-sky-600 to-cyan-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.druva.com",
-    "avgPackage": "₹30-60 LPA",
     "openRoles": 3,
     "depth": "deep",
     "roles": [
@@ -4252,7 +4242,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6–10 years",
         "desc": "Senior Staff Engineer, Product Security at Druva, Engineering Product Security (Pune, Maharashtra, India). The posting centres on DevSecOps, Vulnerability Scanning, CI/CD Pipelines and Cybersecurity, plus 7 more skills. It asks for 6–10 years of experience.",
         "aboutRole": "Senior Staff Engineer, Product Security at Druva, Engineering Product Security (Pune, Maharashtra, India). The posting centres on DevSecOps, Vulnerability Scanning, CI/CD Pipelines and Cybersecurity, plus 7 more skills. It asks for 6–10 years of experience.",
-        "compensation": "₹30-60 LPA",
+        "compensation": "",
         "location": "Pune, Maharashtra, India",
         "competencies": [
           "python",
@@ -4275,7 +4265,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 10 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 10 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹30-60 LPA",
+        "compensation": "",
         "location": "Pune",
         "competencies": [
           "java",
@@ -4299,7 +4289,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6–9 years",
         "desc": "Senior Staff Software Engineer - Engineering Escalations at Druva, Engineering Escalations (Pune, Maharashtra, India). The posting centres on Python, Linux, Data Structures and Algorithms, plus 5 more skills. It asks for 6–9 years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior Staff Software Engineer - Engineering Escalations at Druva, Engineering Escalations (Pune, Maharashtra, India). The posting centres on Python, Linux, Data Structures and Algorithms, plus 5 more skills. It asks for 6–9 years of experience and a bachelor's or master's degree.",
-        "compensation": "₹30-60 LPA",
+        "compensation": "",
         "location": "Pune, Maharashtra, India",
         "competencies": [
           "python",
@@ -4329,7 +4319,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-teal-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.pagerduty.com",
-    "avgPackage": "₹35-68 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -4345,7 +4334,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-orange-600 to-red-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.databricks.com",
-    "avgPackage": "₹50-100 LPA",
     "openRoles": 37,
     "depth": "deep",
     "roles": [
@@ -4355,7 +4343,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Delivery Solutions Architect at Databricks India, Delivery Solutions Architects (Mumbai, India). The posting centres on Data Structures & Algorithms, Python and SQL. It asks for 10+ years of experience and a bachelor's degree.",
         "aboutRole": "Delivery Solutions Architect at Databricks India, Delivery Solutions Architects (Mumbai, India). The posting centres on Data Structures & Algorithms, Python and SQL. It asks for 10+ years of experience and a bachelor's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "python",
@@ -4376,7 +4364,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Mumbai, India). The posting centres on Generative AI, Machine Learning, LangChain and Pandas, plus 7 more skills.",
         "aboutRole": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Mumbai, India). The posting centres on Generative AI, Machine Learning, LangChain and Pandas, plus 7 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "aws",
@@ -4396,7 +4384,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Machine Learning, Natural Language Processing, MLOps and Generative AI, plus 10 more skills.",
         "aboutRole": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Machine Learning, Natural Language Processing, MLOps and Generative AI, plus 10 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -4416,7 +4404,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "3+ years",
         "desc": "Forward Deployed Engineer (FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 3+ years of experience.",
         "aboutRole": "Forward Deployed Engineer (FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 3+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -4439,7 +4427,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Manager, Forward Deployed Engineering at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Apache Spark, Big Data Technologies, Cassandra and AWS, plus 2 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Manager, Forward Deployed Engineering at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Apache Spark, Big Data Technologies, Cassandra and AWS, plus 2 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "aws",
@@ -4459,7 +4447,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Manager/Sr. Manager, AI Forward Deployed Engineering at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Generative AI, Machine Learning, AWS and Azure, plus 3 more skills.",
         "aboutRole": "Manager/Sr. Manager, AI Forward Deployed Engineering at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Generative AI, Machine Learning, AWS and Azure, plus 3 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -4478,7 +4466,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Senior Forward Deployed Engineer (Sr FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Senior Forward Deployed Engineer (Sr FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "java",
@@ -4501,7 +4489,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Manager",
         "desc": "Senior Manager - Technical Solutions (Big Data / AI) at Databricks India, Support (Bengaluru, India). The posting centres on Apache Spark, Big Data Technologies, Kafka and Machine Learning, plus 3 more skills.",
         "aboutRole": "Senior Manager - Technical Solutions (Big Data / AI) at Databricks India, Support (Bengaluru, India). The posting centres on Apache Spark, Big Data Technologies, Kafka and Machine Learning, plus 3 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "ml",
@@ -4521,7 +4509,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior ML & AI Technical Solutions Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Machine Learning, Generative AI, ETL Pipelines and Distributed Systems, plus 11 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Senior ML & AI Technical Solutions Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Machine Learning, Generative AI, ETL Pipelines and Distributed Systems, plus 11 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4544,7 +4532,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Solutions Architect at Databricks India, Field Engineering - FE Direct Emerging (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Senior Solutions Architect at Databricks India, Field Engineering - FE Direct Emerging (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4567,7 +4555,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Senior Solutions Architect (Lakebase) at Databricks India, Field Engineering - Unassigned and Exec (Mumbai, India). The posting centres on High Availability & Fault Tolerance, SQL, Python and AWS, plus 5 more skills. It asks for a bachelor's degree.",
         "aboutRole": "Senior Solutions Architect (Lakebase) at Databricks India, Field Engineering - Unassigned and Exec (Mumbai, India). The posting centres on High Availability & Fault Tolerance, SQL, Python and AWS, plus 5 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "python",
@@ -4589,7 +4577,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "python",
@@ -4612,7 +4600,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Delhi, India",
         "competencies": [
           "python",
@@ -4635,7 +4623,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -4658,7 +4646,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Staff Software Engineer - Backend at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
         "aboutRole": "Senior Staff Software Engineer - Backend at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "concurrency",
@@ -4678,7 +4666,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Staff Software Engineer (Backend) at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
         "aboutRole": "Senior Staff Software Engineer (Backend) at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "concurrency",
@@ -4698,7 +4686,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Senior Staff Software Engineer- Networking at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 6 more skills. It asks for 10+ years of experience and a phd.",
         "aboutRole": "Senior Staff Software Engineer- Networking at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 6 more skills. It asks for 10+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4722,7 +4710,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -4745,7 +4733,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -4768,7 +4756,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Unspecified",
         "desc": "Software Engineer (Infrastructure) at Databricks India, Infrastructure (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, AWS and Terraform, plus 11 more skills.",
         "aboutRole": "Software Engineer (Infrastructure) at Databricks India, Infrastructure (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, AWS and Terraform, plus 11 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -4789,7 +4777,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4812,7 +4800,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
         "aboutRole": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -4834,7 +4822,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Solutions Architect - Core FSI at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Solutions Architect - Core FSI at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "java",
@@ -4857,7 +4845,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Solutions Architect (Genie) at Databricks India, Field Engineering - Other (Bengaluru, India; Delhi, India; India; Mumbai, India). The posting centres on Data Warehousing, SQL, Python and AWS, plus 4 more skills. It asks for a bachelor's degree.",
         "aboutRole": "Solutions Architect (Genie) at Databricks India, Field Engineering - Other (Bengaluru, India; Delhi, India; India; Mumbai, India). The posting centres on Data Warehousing, SQL, Python and AWS, plus 4 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India; Delhi, India; India; Mumbai, India",
         "competencies": [
           "python",
@@ -4879,7 +4867,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
         "aboutRole": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -4899,7 +4887,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
         "aboutRole": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "aws",
@@ -4919,7 +4907,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Senior",
         "desc": "Sr. Recruiter, GTM – Field Engineering (Contract) at Databricks India, Recruiting (Bengaluru, India). The posting centres on Feature Engineering.",
         "aboutRole": "Sr. Recruiter, GTM – Field Engineering (Contract) at Databricks India, Recruiting (Bengaluru, India). The posting centres on Feature Engineering.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "systemdesign",
@@ -4937,7 +4925,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "5+ years",
         "desc": "Sr Software Engineer - Agentic Applications (Full Stack) at Databricks India, Integration, Data, Engineering and Applications (Bengaluru, India). The posting centres on Natural Language Processing, React, Python and LangChain, plus 7 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Sr Software Engineer - Agentic Applications (Full Stack) at Databricks India, Integration, Data, Engineering and Applications (Bengaluru, India). The posting centres on Natural Language Processing, React, Python and LangChain, plus 7 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -4961,7 +4949,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "java",
@@ -4984,7 +4972,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -5007,7 +4995,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Sr.Staff Software Engineer- Network Platform at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 4 more skills. It asks for 10+ years of experience and a phd.",
         "aboutRole": "Sr.Staff Software Engineer- Network Platform at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 4 more skills. It asks for 10+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -5029,7 +5017,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "15+ years",
         "desc": "Staff Forward Deployed Engineer at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Big Data Technologies, Apache Spark, Kafka and Cloud Architecture, plus 6 more skills. It asks for 15+ years of experience.",
         "aboutRole": "Staff Forward Deployed Engineer at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Big Data Technologies, Apache Spark, Kafka and Cloud Architecture, plus 6 more skills. It asks for 15+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Remote - India",
         "competencies": [
           "python",
@@ -5052,7 +5040,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Staff Software Engineer- Databricks AI at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Machine Learning, MLOps, Distributed Systems and Feature Engineering, plus 10 more skills. It asks for 10+ years of experience.",
         "aboutRole": "Staff Software Engineer- Databricks AI at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Machine Learning, MLOps, Distributed Systems and Feature Engineering, plus 10 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -5075,7 +5063,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer - Ingestion at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, ETL Pipelines, Grafana and SQL, plus 4 more skills. It asks for 8+ years of experience and a phd.",
         "aboutRole": "Staff Software Engineer - Ingestion at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, ETL Pipelines, Grafana and SQL, plus 4 more skills. It asks for 8+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "databases",
@@ -5097,7 +5085,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer- Networking at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, System Design, Distributed Systems and Python, plus 3 more skills. It asks for 8+ years of experience and a phd.",
         "aboutRole": "Staff Software Engineer- Networking at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, System Design, Distributed Systems and Python, plus 3 more skills. It asks for 8+ years of experience and a phd.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
@@ -5119,7 +5107,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "12+ years",
         "desc": "Staff Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Staff Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "aws",
@@ -5142,7 +5130,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "6+ years",
         "desc": "Team Lead - Platform Monitoring Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Prometheus, Grafana, Site Reliability Engineering and AWS, plus 7 more skills. It asks for 6+ years of experience and a master's degree.",
         "aboutRole": "Team Lead - Platform Monitoring Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Prometheus, Grafana, Site Reliability Engineering and AWS, plus 7 more skills. It asks for 6+ years of experience and a master's degree.",
-        "compensation": "₹50-100 LPA",
+        "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
           "python",
@@ -5173,7 +5161,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-green-600 to-emerald-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.instacart.com",
-    "avgPackage": "₹40-80 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -5189,7 +5176,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-cyan-600",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.affirm.com",
-    "avgPackage": "₹38-72 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -5205,7 +5191,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-amber-700 to-yellow-800",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.anthropic.com",
-    "avgPackage": "₹60-120 LPA",
     "openRoles": 5,
     "depth": "deep",
     "roles": [
@@ -5215,7 +5200,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Applied AI Architect at Anthropic, Applied AI (Mumbai, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
         "aboutRole": "Applied AI Architect at Anthropic, Applied AI (Mumbai, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
-        "compensation": "₹60-120 LPA",
+        "compensation": "",
         "location": "Mumbai, India",
         "competencies": [
           "python",
@@ -5236,7 +5221,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "Lead / Staff",
         "desc": "Applied AI Architect, Beneficial Deployment at Anthropic, Applied AI (Bangalore, India). The posting centres on Feature Engineering and Computer Science Fundamentals. It asks for a bachelor's degree.",
         "aboutRole": "Applied AI Architect, Beneficial Deployment at Anthropic, Applied AI (Bangalore, India). The posting centres on Feature Engineering and Computer Science Fundamentals. It asks for a bachelor's degree.",
-        "compensation": "₹60-120 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "systemdesign",
@@ -5255,7 +5240,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Applied AI Architect, Cybersecurity at Anthropic, Applied AI (Bangalore, India). The posting centres on Cybersecurity, Web Security & OWASP, Grafana and Ansible, plus 5 more skills. It asks for 10+ years of experience and a bachelor's degree.",
         "aboutRole": "Applied AI Architect, Cybersecurity at Anthropic, Applied AI (Bangalore, India). The posting centres on Cybersecurity, Web Security & OWASP, Grafana and Ansible, plus 5 more skills. It asks for 10+ years of experience and a bachelor's degree.",
-        "compensation": "₹60-120 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -5277,7 +5262,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Applied AI Architect ( Global Customers) at Anthropic, Applied AI (Bangalore, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
         "aboutRole": "Applied AI Architect ( Global Customers) at Anthropic, Applied AI (Bangalore, India). The posting centres on Python, Machine Learning, Feature Engineering and Computer Science Fundamentals. It asks for 10+ years of experience and a bachelor's degree.",
-        "compensation": "₹60-120 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "python",
@@ -5298,7 +5283,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "10+ years",
         "desc": "Applied AI Architect, Partnerships at Anthropic, Applied AI (Bangalore, India). The posting centres on Generative AI, Machine Learning, Feature Engineering and Root Cause Analysis & Debugging, plus 1 more skill. It asks for 10+ years of experience and a bachelor's degree.",
         "aboutRole": "Applied AI Architect, Partnerships at Anthropic, Applied AI (Bangalore, India). The posting centres on Generative AI, Machine Learning, Feature Engineering and Root Cause Analysis & Debugging, plus 1 more skill. It asks for 10+ years of experience and a bachelor's degree.",
-        "compensation": "₹60-120 LPA",
+        "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
           "ml",
@@ -5325,7 +5310,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-slate-700 to-zinc-900",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.roblox.com",
-    "avgPackage": "₹45-90 LPA",
     "openRoles": 1,
     "depth": "deep",
     "roles": [
@@ -5335,7 +5319,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "7+ years",
         "desc": "Senior Data Analyst- Scaled Moderation at Roblox, Business Operations (BizOps) (Gurugram, Haryana, India). The posting centres on Grafana, SQL, Git and Python, plus 2 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Senior Data Analyst- Scaled Moderation at Roblox, Business Operations (BizOps) (Gurugram, Haryana, India). The posting centres on Grafana, SQL, Git and Python, plus 2 more skills. It asks for 7+ years of experience.",
-        "compensation": "₹45-90 LPA",
+        "compensation": "",
         "location": "Gurugram, Haryana, India",
         "competencies": [
           "python",
@@ -5364,7 +5348,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-rose-600 to-pink-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://gusto.com",
-    "avgPackage": "₹35-65 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -9049,7 +9032,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "S",
     "gradient": "from-orange-600 to-amber-400",
-    "dataStatus": "live_verified",
+    "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://swiggy.com/careers",
     "avgPackage": "₹22-45 LPA",
     "openRoles": 1,
@@ -9425,8 +9408,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "C",
     "gradient": "from-zinc-800 to-zinc-600",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://cred.club",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://cred.club/careers",
     "avgPackage": "₹28-58 LPA",
     "openRoles": 1,
     "depth": "deep",
@@ -10070,8 +10053,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "T",
     "gradient": "from-blue-700 to-blue-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/tcs",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://tcs.com/careers",
     "avgPackage": "₹3.5-8 LPA (Entry)",
     "openRoles": 2800,
     "depth": "deep",
@@ -10941,8 +10924,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "I",
     "gradient": "from-blue-600 to-sky-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/infosys",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://infosys.com/careers",
     "avgPackage": "₹3.6-9 LPA (Entry)",
     "openRoles": 2400,
     "depth": "deep",
@@ -11781,8 +11764,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "U",
     "gradient": "from-gray-900 to-gray-700",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/uber",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://uber.com/careers",
     "avgPackage": "₹35-65 LPA",
     "openRoles": 90,
     "depth": "deep",
@@ -12387,8 +12370,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "Ad",
     "gradient": "from-red-700 to-orange-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/adobe",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://careers.adobe.com/",
     "avgPackage": "₹30-60 LPA",
     "openRoles": 180,
     "depth": "deep",
@@ -12985,8 +12968,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "JP",
     "gradient": "from-blue-900 to-blue-700",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/jpmorgan",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://careers.jpmorgan.com/",
     "avgPackage": "₹25-55 LPA",
     "openRoles": 420,
     "depth": "deep",
@@ -13873,8 +13856,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "Me",
     "gradient": "from-pink-500 to-rose-400",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.meesho.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://meesho.io/jobs",
     "avgPackage": "₹18-38 LPA",
     "openRoles": 16,
     "depth": "deep",
@@ -14545,7 +14528,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "FW",
     "gradient": "from-green-600 to-teal-400",
-    "dataStatus": "live_verified",
+    "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-42 LPA",
     "openRoles": 9,
@@ -15332,8 +15315,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "At",
     "gradient": "from-blue-600 to-cyan-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/atlassian",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://atlassian.com/company/careers",
     "avgPackage": "₹35-70 LPA",
     "openRoles": 108,
     "depth": "deep",
@@ -15936,8 +15919,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "W",
     "gradient": "from-blue-700 to-indigo-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/wipro",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://wipro.com/careers",
     "avgPackage": "₹3.5-9 LPA",
     "openRoles": 1500,
     "depth": "deep",
@@ -16695,8 +16678,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "HCL",
     "gradient": "from-blue-600 to-blue-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/hcltech",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://hcltech.com/careers",
     "avgPackage": "₹3.5-10 LPA",
     "openRoles": 1200,
     "depth": "deep",
@@ -17512,8 +17495,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "TM",
     "gradient": "from-red-600 to-red-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/tech-mahindra",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://techmahindra.com/careers",
     "avgPackage": "₹3.5-8.5 LPA",
     "openRoles": 900,
     "depth": "deep",
@@ -18326,8 +18309,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "CTS",
     "gradient": "from-blue-800 to-blue-600",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/cognizant",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://cognizant.com/careers",
     "avgPackage": "₹4-10 LPA",
     "openRoles": 1800,
     "depth": "deep",
@@ -19167,8 +19150,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "LTI",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/ltimindtree",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://ltimindtree.com/careers",
     "avgPackage": "₹4-12 LPA",
     "openRoles": 800,
     "depth": "deep",
@@ -26802,8 +26785,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "SF",
     "gradient": "from-blue-500 to-cyan-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/salesforce",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹28-60 LPA",
     "openRoles": 280,
     "depth": "deep",
@@ -27124,8 +27107,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "ORCL",
     "gradient": "from-red-600 to-orange-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/oracle",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://oracle.com/careers",
     "avgPackage": "₹12-25 LPA",
     "openRoles": 750,
     "depth": "deep",
@@ -27581,8 +27564,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "WMT",
     "gradient": "from-blue-700 to-yellow-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/walmart",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://careers.walmart.com/",
     "avgPackage": "₹22-50 LPA",
     "openRoles": 600,
     "depth": "deep",
@@ -28036,8 +28019,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "PP",
     "gradient": "from-blue-700 to-blue-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/paypal",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹25-55 LPA",
     "openRoles": 140,
     "depth": "deep",
@@ -29213,8 +29196,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "NV",
     "gradient": "from-green-600 to-green-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/nvidia",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹30-80 LPA",
     "openRoles": 180,
     "depth": "deep",
@@ -29823,8 +29806,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "BOX",
     "gradient": "from-red-700 to-red-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/bosch-india",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹8-22 LPA",
     "openRoles": 350,
     "depth": "deep",
@@ -30452,8 +30435,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://stripe.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
     "openRoles": 13,
     "depth": "deep",
@@ -31055,8 +31038,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "A",
     "gradient": "from-blue-500 to-indigo-500",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.airbnb.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
     "openRoles": 2,
     "depth": "deep",
@@ -34906,8 +34889,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "L",
     "gradient": "from-blue-500 to-indigo-500",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.linkedin.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
     "openRoles": 3,
     "depth": "deep",
@@ -35577,8 +35560,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "CA",
     "gradient": "from-blue-500 to-cyan-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/capgemini",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://capgemini.com/careers",
     "avgPackage": "₹3.5-12 LPA",
     "openRoles": 1000,
     "depth": "deep",
@@ -36112,8 +36095,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "AC",
     "gradient": "from-blue-600 to-cyan-500",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/accenture",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://accenture.com/careers",
     "avgPackage": "₹3.5-12 LPA",
     "openRoles": 2000,
     "depth": "deep",
@@ -42203,8 +42186,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "CSCO",
     "gradient": "from-blue-500 to-blue-300",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/cisco",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://jobs.cisco.com/",
     "avgPackage": "₹15-30 LPA",
     "openRoles": 500,
     "depth": "deep",
@@ -42804,8 +42787,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "QCOM",
     "gradient": "from-blue-600 to-blue-400",
-    "dataStatus": "campus_verified",
-    "sourceUrl": "https://hireflow.internal/campus/qualcomm",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": "https://qualcomm.com/company/careers",
     "avgPackage": "₹18-35 LPA",
     "openRoles": 300,
     "depth": "deep",
@@ -44257,7 +44240,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "SAFE",
     "gradient": "from-emerald-600 to-teal-500",
-    "dataStatus": "live_verified",
+    "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹14-32 LPA",
     "openRoles": 11,
@@ -46211,8 +46194,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "ZS",
     "gradient": "from-blue-600 to-cyan-500",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.zscaler.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹20-48 LPA",
     "openRoles": 56,
     "depth": "deep",
@@ -48562,8 +48545,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "IM",
     "gradient": "from-blue-600 to-indigo-700",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.inmobi.com",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹18-40 LPA",
     "openRoles": 10,
     "depth": "deep",
@@ -49364,8 +49347,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "ZS",
     "gradient": "from-purple-700 to-pink-600",
-    "dataStatus": "live_verified",
-    "sourceUrl": "https://www.zeta.tech",
+    "dataStatus": "legacy_unaudited",
+    "sourceUrl": null,
     "avgPackage": "₹18-42 LPA",
     "openRoles": 13,
     "depth": "deep",
@@ -50041,7 +50024,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "P",
     "gradient": "from-sky-950 via-zinc-900 to-black",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": "https://paytm.com/careers",
     "avgPackage": "₹14-38 LPA",
     "openRoles": 14,
@@ -50799,7 +50782,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "A",
     "gradient": "from-blue-950 via-zinc-900 to-black",
-    "dataStatus": "campus_verified",
+    "dataStatus": "sourced",
     "sourceUrl": "https://www.americanexpress.com/en-in/careers",
     "avgPackage": "₹18-36 LPA",
     "openRoles": 50,
@@ -50869,7 +50852,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "T",
     "gradient": "from-red-950 via-zinc-900 to-black",
-    "dataStatus": "campus_verified",
+    "dataStatus": "sourced",
     "sourceUrl": "https://india.target.com/careers",
     "avgPackage": "₹16-32 LPA",
     "openRoles": 45,
@@ -50939,7 +50922,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "V",
     "gradient": "from-amber-950 via-zinc-900 to-black",
-    "dataStatus": "campus_verified",
+    "dataStatus": "sourced",
     "sourceUrl": "https://www.visa.co.in/careers",
     "avgPackage": "₹20-42 LPA",
     "openRoles": 35,
@@ -51009,7 +50992,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "M",
     "gradient": "from-orange-950 via-zinc-900 to-black",
-    "dataStatus": "campus_verified",
+    "dataStatus": "sourced",
     "sourceUrl": "https://careers.mastercard.com",
     "avgPackage": "₹18-38 LPA",
     "openRoles": 40,
@@ -51398,7 +51381,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "ASP",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 3,
     "depth": "deep",
@@ -51653,7 +51636,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "WR(",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 1,
     "depth": "deep",
@@ -52290,7 +52273,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "SIP",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 2,
     "depth": "standard",
@@ -52479,7 +52462,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "NIP",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 28,
     "depth": "standard",
@@ -53339,7 +53322,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "SIP",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 2,
     "depth": "basic",
@@ -53646,7 +53629,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "CAC",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 7,
     "depth": "deep",
@@ -54641,7 +54624,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "KSI",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 1,
     "depth": "standard",
@@ -55359,7 +55342,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "SAP",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 26,
     "depth": "standard",
@@ -56838,7 +56821,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "ISS",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 1,
     "depth": "standard",
@@ -57898,7 +57881,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "indiaOffices": [],
     "logo": "REI",
     "gradient": "from-blue-600 to-indigo-600",
-    "dataStatus": "live_verified",
+    "dataStatus": "sourced",
     "sourceUrl": null,
     "openRoles": 77,
     "depth": "basic",

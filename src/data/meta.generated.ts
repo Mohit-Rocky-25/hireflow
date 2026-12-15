@@ -5,8 +5,8 @@ export const GENERATED_COMPANY_COUNTS = {
   "totalPlatformListings": 231,
   "fullProfiles": 226,
   "basicListings": 5,
-  "sourcedProfiles": 153,
-  "legacyProfiles": 78,
+  "sourcedProfiles": 121,
+  "legacyProfiles": 110,
   "employersWithRoles": 219,
   "totalRoles": 2142
 } as const;

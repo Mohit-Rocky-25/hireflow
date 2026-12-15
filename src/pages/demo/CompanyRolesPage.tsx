@@ -637,7 +637,13 @@ export function CompanyRolesPage() {
                     );
                   })}
 
-                  {filteredRoles.length === 0 && (
+                  {filteredRoles.length === 0 && company.roles.length === 0 && (company as any).noRolesNote && (
+                    <div className="text-center py-12 bg-[#141414] border border-charcoal rounded-lg p-6" data-testid="no-live-roles">
+                      <p className="text-sm text-silver">{(company as any).noRolesNote}</p>
+                    </div>
+                  )}
+
+                  {filteredRoles.length === 0 && company.roles.length > 0 && (
                     <div className="text-center py-12 bg-[#141414] border border-charcoal rounded-lg p-6">
                       <div className="inline-block px-3 py-1 rounded bg-black text-silver border border-charcoal font-mono text-[11px] uppercase tracking-wider mb-3">
                         Calibrated Roles

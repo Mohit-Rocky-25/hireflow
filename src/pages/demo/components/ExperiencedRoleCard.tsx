@@ -1,4 +1,5 @@
 import React from 'react';
+import { isPageSpecificSourceUrl } from '../../../features/career-path/sourceQuality';
 import { Link } from 'react-router-dom';
 import { Check, AlertTriangle, ChevronRight } from 'lucide-react';
 import type { Company, Role } from '../talentLensData';
@@ -46,9 +47,9 @@ export function ExperiencedRoleCard({
                 {role.level || 'Standard'}
               </span>
               {/* Provenance Badge (Requirement 8.1) */}
-              {role.sourceUrl ? (
+              {role.sourceUrl && isPageSpecificSourceUrl(role.sourceUrl) ? (
                 <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-near-black text-volt border border-volt/50 flex items-center gap-1 font-mono">
-                  Sourced ({String(role.lastVerified || 'Oct 2026').slice(0, 10)})
+                  {role.lastVerified ? `Sourced (${String(role.lastVerified).slice(0, 10)})` : 'Sourced'}
                 </span>
               ) : role.profileKind === 'estimate' ? (
                 <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-sky-300 border border-sky-500/40 font-mono">

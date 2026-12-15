@@ -70,15 +70,13 @@ export function enrichCompanyWithLiveFeed(company: Company): Company {
     (lr) => !existingBenchmarkRoles.some((br) => br.title.toLowerCase() === lr.title.toLowerCase() && br.level === lr.level)
   );
 
+  // Trust is per role: the live roles carry their own job-board links and dates. The company's
+  // curated profile keeps its own status; only the live counts are added.
   return {
     ...company,
     openRoles: liveData.liveRoleCount,
-    source: `Official job board (${liveData.ats}), synced every 3 days`,
-    sourceUrl: company.sourceUrl || liveData.website,
-    lastVerified: liveData.lastSyncedAt,
-    confidence: 'high',
-    status: 'verified',
-    dataStatus: 'live_verified',
+    liveRoleCount: liveData.liveRoleCount,
+    liveSyncedAt: liveData.lastSyncedAt,
     isLiveFeedActive: true,
     liveAts: liveData.ats,
     roles: [...existingBenchmarkRoles, ...nonDuplicateLiveRoles],
@@ -97,7 +95,6 @@ export function getStandaloneLiveCompanies(): Company[] {
     industry: string;
     tier: string;
     trend: string;
-    avgPackage?: string;
   }> = [
     {
       id: 'datadog',
@@ -106,7 +103,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Technology',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹40-80 LPA',
     },
     {
       id: 'mongodb',
@@ -115,7 +111,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Technology',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹35-70 LPA',
     },
     {
       id: 'elastic',
@@ -124,7 +119,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Enterprise SaaS',
       tier: 'MNC',
       trend: 'stable',
-      avgPackage: '₹32-65 LPA',
     },
     {
       id: 'gitlab',
@@ -133,7 +127,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Developer Tools',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹38-75 LPA',
     },
     {
       id: 'rubrik',
@@ -142,7 +135,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Technology',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹42-85 LPA',
     },
     {
       id: 'coinbase',
@@ -151,7 +143,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Fintech',
       tier: 'MNC',
       trend: 'stable',
-      avgPackage: '₹45-90 LPA',
     },
     {
       id: 'twilio',
@@ -160,7 +151,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Cloud Communications',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹35-70 LPA',
     },
     {
       id: 'okta',
@@ -169,7 +159,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Identity & Security',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹38-75 LPA',
     },
     {
       id: 'glance',
@@ -178,7 +167,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Consumer Tech & AI',
       tier: 'UNICORN',
       trend: 'up',
-      avgPackage: '₹28-55 LPA',
     },
     {
       id: 'druva',
@@ -187,7 +175,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Cloud Data Protection',
       tier: 'UNICORN',
       trend: 'stable',
-      avgPackage: '₹30-60 LPA',
     },
     {
       id: 'pagerduty',
@@ -196,7 +183,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'DevOps & SRE',
       tier: 'MNC',
       trend: 'stable',
-      avgPackage: '₹35-68 LPA',
     },
     {
       id: 'databricks',
@@ -205,7 +191,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Data & AI Platform',
       tier: 'TIER_S',
       trend: 'up',
-      avgPackage: '₹50-100 LPA',
     },
     {
       id: 'instacart',
@@ -214,7 +199,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'E-Commerce Tech',
       tier: 'MNC',
       trend: 'stable',
-      avgPackage: '₹40-80 LPA',
     },
     {
       id: 'affirm',
@@ -223,7 +207,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Fintech',
       tier: 'MNC',
       trend: 'up',
-      avgPackage: '₹38-72 LPA',
     },
     {
       id: 'anthropic',
@@ -232,7 +215,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'AI Research & Platform',
       tier: 'TIER_S',
       trend: 'up',
-      avgPackage: '₹60-120 LPA',
     },
     {
       id: 'roblox',
@@ -241,7 +223,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'Gaming & Virtual Worlds',
       tier: 'TIER_S',
       trend: 'up',
-      avgPackage: '₹45-90 LPA',
     },
     {
       id: 'gusto',
@@ -250,7 +231,6 @@ export function getStandaloneLiveCompanies(): Company[] {
       industry: 'HR Tech & Payroll',
       tier: 'MNC',
       trend: 'stable',
-      avgPackage: '₹35-65 LPA',
     },
   ];
 
@@ -272,13 +252,18 @@ export function getStandaloneLiveCompanies(): Company[] {
       tier: cfg.tier,
       trend: cfg.trend,
       openRoles: liveData.liveRoleCount,
-      avgPackage: cfg.avgPackage,
+      liveRoleCount: liveRoles.length,
+      liveSyncedAt: liveData.lastSyncedAt,
       source: `Official job board (${liveData.ats}), synced every 3 days`,
       sourceUrl: liveData.website,
       lastVerified: liveData.lastSyncedAt,
-      confidence: 'high',
-      status: 'verified',
+      // A board with no open India tech roles is not a verified profile: say so instead.
+      confidence: liveRoles.length > 0 ? 'high' : 'low',
+      status: liveRoles.length > 0 ? 'verified' : 'unverified',
       dataStatus: 'live_verified',
+      ...(liveRoles.length === 0
+        ? { noRolesNote: `No open India tech roles at last sync (${String(liveData.lastSyncedAt).slice(0, 10)}).` }
+        : {}),
       depth: 'deep',
       isLiveFeedActive: true,
       liveAts: liveData.ats,

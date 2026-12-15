@@ -92,9 +92,12 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
 
     const enriched = enrichCompanyWithLiveFeed(dummyCompany);
     expect(enriched.isLiveFeedActive).toBe(true);
-    expect(enriched.confidence).toBe('high');
-    expect(enriched.status).toBe('verified');
-    expect(enriched.dataStatus).toBe('live_verified');
+    // Trust is per role: the curated company keeps its own status; the live roles carry theirs.
+    expect(enriched.confidence).toBe(dummyCompany.confidence);
+    expect(enriched.status).toBe(dummyCompany.status);
+    expect(enriched.dataStatus).toBe(dummyCompany.dataStatus);
+    expect((enriched as any).liveRoleCount).toBe(LIVE_COMPANIES_MAP.cred.liveRoleCount);
+    expect(enriched.roles.filter((r) => r.isLiveVerified).every((r) => r.status === 'verified' && r.sourceUrl)).toBe(true);
     expect(enriched.openRoles).toBe(LIVE_COMPANIES_MAP.cred.liveRoleCount);
     expect(enriched.roles.some((r) => r.isLiveVerified)).toBe(true);
   });
