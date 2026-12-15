@@ -10009,6 +10009,12 @@
         },
         "jdUnsectioned": false,
         "unrecognized": [],
+        "listedCap": {
+          "evidenced": 14,
+          "listedOnly": 11,
+          "allowance": 30,
+          "uncounted": 0
+        },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -22062,6 +22068,12 @@
             "inResume": false
           }
         ],
+        "listedCap": {
+          "evidenced": 14,
+          "listedOnly": 11,
+          "allowance": 30,
+          "uncounted": 0
+        },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -36236,7 +36248,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Low current fit · Grade D · Required shown 8/10",
-            "score": 32
+            "score": 28
           }
         ],
         "strongestEvidence": [],
@@ -37448,9 +37460,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 32,
-          "low": 32,
-          "high": 35,
+          "value": 28,
+          "low": 28,
+          "high": 28,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -37646,7 +37658,8 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
+            "fix": "Only listed, and past the 8 listed-only skills that count for this resume. Add one work or project bullet that shows where you used Linux.",
+            "listedUncounted": true
           },
           {
             "id": "required:communication_skills",
@@ -38940,8 +38953,15 @@
         },
         "jdUnsectioned": false,
         "unrecognized": [],
+        "listedCap": {
+          "evidenced": 3,
+          "listedOnly": 63,
+          "allowance": 8,
+          "uncounted": 1
+        },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
+          "Your resume names 63 skills only in lists and shows 3 in work or project lines, so only 8 listed-only skills count here (2, plus 2 for each skill a bullet shows). 1 more count once a bullet shows where you used them.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ]
@@ -46936,6 +46956,12 @@
         },
         "jdUnsectioned": false,
         "unrecognized": [],
+        "listedCap": {
+          "evidenced": 3,
+          "listedOnly": 4,
+          "allowance": 8,
+          "uncounted": 0
+        },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
@@ -56894,6 +56920,12 @@
         },
         "jdUnsectioned": false,
         "unrecognized": [],
+        "listedCap": {
+          "evidenced": 12,
+          "listedOnly": 14,
+          "allowance": 26,
+          "uncounted": 0
+        },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",

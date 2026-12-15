@@ -43,6 +43,8 @@ export interface RequirementRow {
   unsure: boolean;
   advice: RequirementAdvice[];
   fix: string | null;
+  /** Listed only, and past the resume's listed-only allowance: earns no Fit credit. */
+  listedUncounted?: boolean;
 }
 
 export interface ScoreWithRange {
@@ -112,5 +114,7 @@ export interface RoasterReportV6 {
   jdUnsectioned: boolean;
   /** Tool-shaped skills on Required / Preferred lines that HireFlow cannot score (shown, never scored). */
   unrecognized: import('./unrecognized').UnrecognizedTerm[];
+  /** Listed-only cap applied to this resume (factor 1 = no cap). */
+  listedCap?: import('./score').ListedCap;
   limits: string[];
 }

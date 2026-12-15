@@ -1,6 +1,6 @@
 // ============================================================
 // ATS Resume Roaster V6 — the only scoring parameters.
-// 7 named values. The starting values are provisional; calibration against human screeners
+// 9 named values. The starting values are provisional; calibration against human screeners
 // (scripts/v6/fit-params.ts) replaces them and bumps modelVersion to 6.1.0-calibrated.
 // ============================================================
 
@@ -11,6 +11,13 @@ export interface V6Params {
   thetaProject: number;
   /** Credit for a requirement that appears only in Skills / Summary / Certifications. */
   thetaListed: number;
+  /**
+   * Listed-only cap (owner decision, 16 Dec 2026): at most
+   * listedAllowanceBase + listedAllowancePerEvidenced x (skills the resume shows in work or project
+   * lines) listed-only requirement rows earn listed credit; the rest earn none until a bullet shows them.
+   */
+  listedAllowanceBase: number;
+  listedAllowancePerEvidenced: number;
   /** Weight of Preferred rows. Required gets 1 - wPreferred - wDuties. */
   wPreferred: number;
   /** Weight of Duties rows. */
@@ -26,6 +33,8 @@ export const V6_PARAMS: Readonly<V6Params> = Object.freeze({
   calibrated: false,
   thetaProject: 0.75,
   thetaListed: 0.35,
+  listedAllowanceBase: 2,
+  listedAllowancePerEvidenced: 2,
   wPreferred: 0.2,
   wDuties: 0.1,
   cutA: 75,

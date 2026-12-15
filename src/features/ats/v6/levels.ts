@@ -14,6 +14,31 @@ const WORK_SECTIONS = new Set(['experience', 'internship', 'internships', 'work'
 const PROJECT_SECTIONS = new Set(['projects', 'project', 'achievements', 'research', 'publications']);
 const RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
 
+/**
+ * A line that only names tools ("Project 2: Used Kubernetes, AWS, Redis and Spring Boot.") shows no
+ * use, wherever it sits: it counts as listed. A project title with its stack ("Campus Marketplace |
+ * React, Node.js") or a stack label ("Tech stack: React") keeps its section's level.
+ */
+const BARE_LIST_FILLER = new Set(['used', 'using', 'use', 'with', 'and', 'or', 'for', 'in', 'on', 'the', 'a', 'an', 'of', 'projects', 'project', 'my', 'etc']);
+export const BARE_LIST_MIN_SKILLS = 3;
+
+export function isBareSkillList(line: string, spans: Array<{ start: number; end: number }>): boolean {
+  if (spans.length < BARE_LIST_MIN_SKILLS) return false;
+  let rest = '';
+  let at = 0;
+  for (const s of [...spans].sort((a, b) => a.start - b.start)) {
+    if (s.start >= at) rest += ' ' + line.slice(at, s.start);
+    at = Math.max(at, s.end);
+  }
+  rest += ' ' + line.slice(at);
+  const words = rest
+    .replace(/^\s*project\s*\d+\s*[:.)-]/i, ' ')
+    .toLowerCase()
+    .split(/[^a-z0-9+#]+/)
+    .filter((w) => w.length > 0 && !/^\d+$/.test(w));
+  return words.every((w) => BARE_LIST_FILLER.has(w));
+}
+
 export interface LevelResult {
   level: EvidenceLevel;
   quote: string | null;
@@ -22,11 +47,7 @@ export interface LevelResult {
   advice: RequirementAdvice[];
 }
 
-function levelOfQuote(q: EvidenceQuote): EvidenceLevel {
-  return levelOfSection(q.section);
-}
-
-function levelOfSection(section: string): EvidenceLevel {
+export function levelOfSection(section: string): EvidenceLevel {
   const sec = (section || '').toLowerCase();
   if (WORK_SECTIONS.has(sec)) return 'work';
   if (PROJECT_SECTIONS.has(sec)) return 'project';
@@ -37,7 +58,7 @@ function levelOfSection(section: string): EvidenceLevel {
 const LEARNING_LINE_REGEX =
   /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b)/i;
 
-function isNotUsage(quote: string): boolean {
+export function isNotUsage(quote: string): boolean {
   if (LEARNING_LINE_REGEX.test(quote)) return true;
   const st = analyzeStatement(quote as never);
   return st.isNegated || st.negationSentiment === 'LEARNING' || st.negationSentiment === 'ASPIRATIONAL';
@@ -50,9 +71,20 @@ const TRANSFERABLE_METHODS = new Set(['TRANSFERABLE']);
 export interface DirectMention {
   section: string;
   line: string;
+  /** The line only names tools (isBareSkillList): it counts as listed in any section. */
+  bareList?: boolean;
 }
 
-export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = []): LevelResult {
+function levelOfMention(m: DirectMention): EvidenceLevel {
+  return m.bareList ? 'listed' : levelOfSection(m.section);
+}
+
+function normLine(text: string): string {
+  return text.replace(/^[\s\-*•▪●◦]+/, '').trim();
+}
+
+export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = [], bareLines: ReadonlySet<string> = new Set()): LevelResult {
+  const levelOfQuote = (q: EvidenceQuote): EvidenceLevel => (bareLines.has(normLine(q.quote)) ? 'listed' : levelOfSection(q.section));
   const advice: RequirementAdvice[] = [];
   const method = sr.matchResult?.matchMethod ?? null;
   const isGroup = (sr.orAlternatives?.length ?? 0) > 0;
@@ -62,7 +94,7 @@ export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = []): 
   // The resume names the skill itself: that line decides, whatever the V5 matcher attached.
   const named = mentions.filter((m) => !isNotUsage(m.line));
   const namedBest = named.reduce<DirectMention | null>(
-    (best, m) => (!best || RANK[levelOfSection(m.section)] > RANK[levelOfSection(best.section)] ? m : best),
+    (best, m) => (!best || RANK[levelOfMention(m)] > RANK[levelOfMention(best)] ? m : best),
     null
   );
 
@@ -70,8 +102,8 @@ export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = []): 
   if (namedBest && !substitute) {
     const fromV5 = directQuotes.filter((q) => !isNotUsage(q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)));
     const v5Best = fromV5.reduce<EvidenceQuote | null>((b, q) => (!b || RANK[levelOfQuote(q)] > RANK[levelOfQuote(b)] ? q : b), null);
-    if (!v5Best || RANK[levelOfSection(namedBest.section)] >= RANK[levelOfQuote(v5Best)]) {
-      return { level: levelOfSection(namedBest.section), quote: namedBest.line, source: 'rules', unsure: false, advice };
+    if (!v5Best || RANK[levelOfMention(namedBest)] >= RANK[levelOfQuote(v5Best)]) {
+      return { level: levelOfMention(namedBest), quote: namedBest.line, source: 'rules', unsure: false, advice };
     }
   }
 
