@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../../src/features/ats/engine';
 import type { RoasterReportV6, RequirementRow } from '../../../src/features/ats/v6/types';
+import { findUnrecognizedTerms } from '../../../src/features/ats/v6/unrecognized';
 
 const DIR = path.resolve(__dirname, '../../../src/features/ats/__tests__/fixtures/fresher-india');
 const file = (prefix: string) => {
@@ -87,5 +88,17 @@ describe('Indian fresher regression suite', () => {
     expect(b.status).toBe('fail');
     expect(b.resumeQuote).toContain('1 active backlog');
     expect(v6('R1', 'J1').eligibility.find((e) => e.kind === 'backlogs')!.status).toBe('check');
+  });
+
+  it('reads "OOPS concepts" in a job post as an OOP requirement', () => {
+    const row = rowWith(v6('R2', 'J1'), 'oop');
+    expect(row).toBeDefined();
+    expect(row!.tag).toBe('required');
+  });
+
+  it('reports an all-caps word with a known stem and a capital S as unrecognized, not as a plural', () => {
+    const lines = [{ text: 'Knowledge of SQLS tooling', tag: 'required' as const, skillIds: [] }];
+    const terms = findUnrecognizedTerms(lines as never, [], '');
+    expect(terms.map((t) => t.term)).toContain('SQLS');
   });
 });

@@ -60,8 +60,9 @@ function isKnown(phrase: string): boolean {
   const p = phrase.trim().toLowerCase();
   if (!p) return true;
   if (resolveSkillCandidates(p).length > 0) return true;
-  // Plural or possessive of a known skill ("APIs", "SDKs").
-  if (/s$/.test(p) && resolveSkillCandidates(p.slice(0, -1)).length > 0) return true;
+  // Plural of a known skill written with a lower-case s ("APIs", "SDKs"). An all-caps word ending
+  // in S ("OOPS") is a name of its own, not a plural.
+  if (/s$/.test(phrase.trim()) && resolveSkillCandidates(p.slice(0, -1)).length > 0) return true;
   return false;
 }
 

@@ -130,7 +130,7 @@
     {"id": "load_balancing", "canonical": "Load Balancing", "category": "architecture", "aliases": ["Load Balancing", "Load Balancer", "ALB", "Reverse Proxy"], "related": ["nginx", "high_availability"]},
     {"id": "event_driven_architecture", "canonical": "Event-Driven Architecture", "category": "architecture", "aliases": ["Event-Driven Architecture", "EDA", "Event Sourcing"], "related": ["kafka", "rabbitmq"]},
     {"id": "design_patterns", "canonical": "Design Patterns", "category": "architecture", "aliases": ["Design Patterns", "Gang of Four", "GoF"], "related": ["oop", "software_engineering"]},
-    {"id": "oop", "canonical": "OOP", "category": "architecture", "aliases": ["OOP", "Object-Oriented Programming", "Object Oriented Design"], "related": ["java", "cpp", "python"]},
+    {"id": "oop", "canonical": "OOP", "category": "architecture", "aliases": ["OOP", "OOPS", "OOPs", "OOPs concepts", "OOPS concepts", "Object-Oriented Programming", "Object Oriented Programming", "Object Oriented Design"], "related": ["java", "cpp", "python"]},
     {"id": "dsa", "canonical": "DSA", "category": "architecture", "aliases": ["DSA", "Data Structures", "Algorithms", "Data Structures and Algorithms", "LeetCode"], "related": ["problem_solving", "computer_science"]},
     {"id": "high_availability", "canonical": "High Availability", "category": "architecture", "aliases": ["High Availability", "HA", "Fault Tolerance", "Disaster Recovery"], "related": ["system_design"]},
     {"id": "git", "canonical": "Git", "category": "tools", "aliases": ["Git", "Version Control"], "related": ["github", "gitlab"]},
