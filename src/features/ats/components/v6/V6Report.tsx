@@ -294,6 +294,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
         <div>
           <span className={s.heading}>{row.label}</span>
           <span className={`${s.muted} ml-2`}>{TAG_LABEL[row.tag]}</span>
+          {row.notScored && <span className={`${s.muted} ml-2`}>· not counted in Fit</span>}
           {row.skillIds.length > 1 && (
             <span className={`${s.muted} ml-2`}>
               (any one of {row.options ? row.options.join(', ') : row.skillIds.length})

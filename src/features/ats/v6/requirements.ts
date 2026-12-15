@@ -12,6 +12,10 @@ import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
+/** Soft skills a resume line cannot show in a fair way: shown, marked unsure, never scored. */
+export const NOT_SCORED_SKILLS: ReadonlySet<string> = new Set(['communication_skills']);
+const NOT_SCORED_FIX = 'Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.';
+
 function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
   switch (level) {
     case 'missing':
@@ -97,9 +101,10 @@ export function buildRequirementRows(
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,
-      unsure: lv.unsure,
+      unsure: lv.unsure || ids.every((id) => NOT_SCORED_SKILLS.has(id)),
       advice: lv.advice,
-      fix: fixFor(lv.level, tag, label),
+      fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
+      ...(ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? { notScored: true } : {}),
     });
   }
 

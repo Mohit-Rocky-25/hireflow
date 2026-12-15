@@ -31,6 +31,8 @@ export interface RequirementRow {
   skillIds: string[];
   /** The skill the post names (the best OR member when one is satisfied). */
   label: string;
+  /** Shown for completeness but left out of Fit (soft skills a resume line cannot show fairly). */
+  notScored?: boolean;
   /** Display names of every option in an OR group, in post order; absent for a single skill. */
   options?: string[];
   level: EvidenceLevel;

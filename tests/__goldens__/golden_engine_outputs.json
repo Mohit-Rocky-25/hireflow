@@ -201,8 +201,8 @@
             "confidence": 1
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
             "category": "product_analytics",
             "required": "must",
             "weight": 4,
@@ -361,7 +361,7 @@
             "text": "- Excellent communication and analytical skills.",
             "section": "requirements",
             "mappedSkillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
             "excludedSkillIds": []
           }
@@ -4704,8 +4704,8 @@
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
           {
-            "competencyId": "stakeholder_communication",
-            "reason": "Required skill \"Stakeholder Management & Communication\" has no validated supporting citations in the source document."
+            "competencyId": "communication_skills",
+            "reason": "Required skill \"Communication Skills\" has no validated supporting citations in the source document."
           }
         ],
         "metrics": {
@@ -5047,8 +5047,8 @@
           "confidence": 0.5
         },
         {
-          "requirementId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "requirementId": "communication_skills",
+          "canonical": "Communication Skills",
           "status": "NOT_DEMONSTRATED",
           "matchMethod": null,
           "evidenceIds": [],
@@ -5056,9 +5056,9 @@
           "competencyIds": [],
           "evidenceContexts": [],
           "limitations": [
-            "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+            "No qualifying evidence found in resume for \"Communication Skills\"."
           ],
-          "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+          "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
           "confidence": 0.95
         }
       ],
@@ -6242,8 +6242,8 @@
           "attribution": "FAMILIARITY_ONLY"
         },
         {
-          "skillId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "skillId": "communication_skills",
+          "canonical": "Communication Skills",
           "category": "product_analytics",
           "required": "must",
           "weight": 4,
@@ -6254,8 +6254,8 @@
           "evidenceScore": 0,
           "bm25Score": 0,
           "matchResult": {
-            "requirementId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "requirementId": "communication_skills",
+            "canonical": "Communication Skills",
             "status": "NOT_DEMONSTRATED",
             "matchMethod": null,
             "evidenceIds": [],
@@ -6263,9 +6263,9 @@
             "competencyIds": [],
             "evidenceContexts": [],
             "limitations": [
-              "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+              "No qualifying evidence found in resume for \"Communication Skills\"."
             ],
-            "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+            "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -6447,26 +6447,26 @@
           "skillId": "dsa"
         },
         {
+          "title": "Add Verifiable Evidence for Communication Skills",
+          "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
+          "expectedScoreGain": 1,
+          "type": "missing_must_have",
+          "skillId": "communication_skills"
+        },
+        {
           "title": "Add Verifiable Evidence for Microservices Architecture",
           "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
           "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "microservices"
-        },
-        {
-          "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-          "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 1,
-          "type": "missing_must_have",
-          "skillId": "stakeholder_communication"
         }
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_1414126f4eb4",
+        "scanId": "scan_b2507655e7f1",
         "parentScanId": null,
         "resumeHash": "3b41075f8868",
-        "jdHash": "c357c6d751ac",
+        "jdHash": "790da564d2dd",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -6562,14 +6562,14 @@
             "ruleOrSkillId": "linux"
           },
           {
-            "id": "fnd_12ab56185afd",
+            "id": "fnd_906d3baca1cb",
             "type": "skill_gap",
             "confidence": "verified",
-            "title": "Missing Must-Have: Stakeholder Management & Communication",
-            "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
+            "title": "Missing Must-Have: Communication Skills",
+            "explanation": "Target role requires \"Communication Skills\". No matching keyword or project bullet was detected.",
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
-            "ruleOrSkillId": "stakeholder_communication"
+            "ruleOrSkillId": "communication_skills"
           },
           {
             "id": "fnd_9cb90f0f9f1f",
@@ -6995,12 +6995,12 @@
             "weight": 4
           },
           {
-            "id": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "id": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
-            "sourceQuote": "Stakeholder Management & Communication",
+            "sourceQuote": "Communication Skills",
             "weight": 4
           }
         ],
@@ -7344,8 +7344,8 @@
             "weight": 4
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
@@ -7428,6 +7428,15 @@
             "targetSkillId": "dsa"
           },
           {
+            "id": "fix-communication_skills",
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
+            "gain": 1,
+            "effort": "small_addition",
+            "type": "missing_must_have",
+            "targetSkillId": "communication_skills"
+          },
+          {
             "id": "fix-microservices",
             "title": "Add Verifiable Evidence for Microservices Architecture",
             "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
@@ -7435,15 +7444,6 @@
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "microservices"
-          },
-          {
-            "id": "fix-stakeholder_communication",
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-            "gain": 1,
-            "effort": "small_addition",
-            "type": "missing_must_have",
-            "targetSkillId": "stakeholder_communication"
           }
         ],
         "bullets": [
@@ -7799,11 +7799,50 @@
             ]
           },
           {
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "core role skills",
+            "priority": 6,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "Communication Skills Verification Project",
+              "acceptanceCriteria": [
+                "One-page analysis with the queries or dashboard behind it."
+              ]
+            },
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "Communication Skills"
+            ]
+          },
+          {
             "skillId": "redis",
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 6,
+            "priority": 7,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -7837,45 +7876,6 @@
             "estimatedHours": 15,
             "resources": [
               "Redis"
-            ]
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "core role skills",
-            "priority": 7,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "miniProject": {
-              "title": "Stakeholder Management & Communication Verification Project",
-              "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
-              ]
-            },
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Stakeholder Management & Communication"
             ]
           }
         ],
@@ -7975,7 +7975,7 @@
             "gapType": "missing_required"
           },
           {
-            "title": "Missing Stakeholder Management & Communication",
+            "title": "Missing Communication Skills",
             "gapType": "missing_required"
           }
         ],
@@ -7985,12 +7985,12 @@
             "action": "Missing requirement: DSA. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Add Verifiable Evidence for Microservices Architecture",
-            "action": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "action": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "action": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Microservices Architecture",
+            "action": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet."
           }
         ]
       },
@@ -8001,7 +8001,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
-            "score": 42
+            "score": 47
           }
         ],
         "strongestEvidence": [
@@ -8018,7 +8018,7 @@
         "missingCompetencies": [
           "DSA",
           "Caching Strategies",
-          "Stakeholder Management & Communication"
+          "Communication Skills"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -8264,11 +8264,54 @@
             "effort": "Small"
           },
           {
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "Core Role Skills",
+            "stageOrder": 5,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "orderRationale": "Required in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Communication Skills measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
+            ],
+            "resources": [],
+            "effort": "Medium"
+          },
+          {
             "skillId": "redis",
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 5,
+            "stageOrder": 6,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -8312,49 +8355,6 @@
               }
             ],
             "effort": "Small"
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "Core Role Skills",
-            "stageOrder": 6,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Required in this job post.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "topics": [
-              "What Stakeholder Management & Communication measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
-            ],
-            "resources": [],
-            "effort": "Medium"
           },
           {
             "skillId": "microservices",
@@ -8609,11 +8609,54 @@
               "effort": "Small"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 5,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -8657,49 +8700,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
-              "effort": "Medium"
             }
           ],
           "differentiators": [
@@ -8867,9 +8867,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 42,
-          "low": 42,
-          "high": 45,
+          "value": 47,
+          "low": 47,
+          "high": 50,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -8886,7 +8886,7 @@
             "work": 3,
             "project": 1,
             "listed": 3,
-            "missing": 3,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -9068,19 +9068,20 @@
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
           {
-            "id": "required:stakeholder_communication",
+            "id": "required:communication_skills",
             "tag": "required",
             "jdQuote": "- Excellent communication and analytical skills.",
             "skillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
-            "label": "Stakeholder Management & Communication",
+            "label": "Communication Skills",
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": false,
+            "unsure": true,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
           },
           {
             "id": "duties:microservices",
@@ -9188,7 +9189,7 @@
             "rowId": "required:git"
           }
         ],
-        "summary": "Shows 7 of 10 Required items, 4 in work or projects; 3 only listed, 3 missing.",
+        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 missing.",
         "learning": {
           "items": [
             {
@@ -9392,11 +9393,54 @@
               "effort": "Small"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 5,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -9440,49 +9484,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
-              "effort": "Medium"
             },
             {
               "skillId": "microservices",
@@ -9737,11 +9738,54 @@
                 "effort": "Small"
               },
               {
+                "skillId": "communication_skills",
+                "canonical": "Communication Skills",
+                "category": "product_analytics",
+                "stage": "Core Role Skills",
+                "stageOrder": 5,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "orderRationale": "Required in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  }
+                ],
+                "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+                "evidenceOfDone": [
+                  "One-page analysis with the queries or dashboard behind it."
+                ],
+                "topics": [
+                  "What Communication Skills measures and when to use it",
+                  "Defining a metric and its guardrails",
+                  "Querying the data (SQL or the tool itself)",
+                  "Turning findings into a recommendation"
+                ],
+                "resources": [],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "redis",
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 5,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -9785,49 +9829,6 @@
                   }
                 ],
                 "effort": "Small"
-              },
-              {
-                "skillId": "stakeholder_communication",
-                "canonical": "Stakeholder Management & Communication",
-                "category": "product_analytics",
-                "stage": "Core Role Skills",
-                "stageOrder": 6,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Required in this job post.",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                  }
-                ],
-                "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-                "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
-                ],
-                "topics": [
-                  "What Stakeholder Management & Communication measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
-                ],
-                "resources": [],
-                "effort": "Medium"
               }
             ],
             "differentiators": [
@@ -10085,8 +10086,8 @@
               "inTaxonomy": true
             },
             {
-              "id": "stakeholder_communication",
-              "text": "Stakeholder Management & Communication",
+              "id": "communication_skills",
+              "text": "Communication Skills",
               "category": "must",
               "confidence": 1,
               "inTaxonomy": true
@@ -10133,8 +10134,8 @@
               "req_credit_docker": 0.8,
               "req_evidenced_linux": "skillsBlockOnly",
               "req_credit_linux": 0.35,
-              "req_evidenced_stakeholder_communication": "none",
-              "req_credit_stakeholder_communication": 0
+              "req_evidenced_communication_skills": "none",
+              "req_credit_communication_skills": 0
             },
             "rawScore": 47,
             "nominalWeight": 40,
@@ -22961,8 +22962,8 @@
             "confidence": 1
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
             "category": "product_analytics",
             "required": "must",
             "weight": 4,
@@ -23121,7 +23122,7 @@
             "text": "- Excellent communication and analytical skills.",
             "section": "requirements",
             "mappedSkillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
             "excludedSkillIds": []
           }
@@ -28045,8 +28046,8 @@
             "reason": "Required skill \"SQL\" has no validated supporting citations in the source document."
           },
           {
-            "competencyId": "stakeholder_communication",
-            "reason": "Required skill \"Stakeholder Management & Communication\" has no validated supporting citations in the source document."
+            "competencyId": "communication_skills",
+            "reason": "Required skill \"Communication Skills\" has no validated supporting citations in the source document."
           }
         ],
         "metrics": {
@@ -29025,8 +29026,8 @@
           "confidence": 0.5
         },
         {
-          "requirementId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "requirementId": "communication_skills",
+          "canonical": "Communication Skills",
           "status": "NOT_DEMONSTRATED",
           "matchMethod": null,
           "evidenceIds": [],
@@ -29034,9 +29035,9 @@
           "competencyIds": [],
           "evidenceContexts": [],
           "limitations": [
-            "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+            "No qualifying evidence found in resume for \"Communication Skills\"."
           ],
-          "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+          "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
           "confidence": 0.95
         }
       ],
@@ -34334,8 +34335,8 @@
           "attribution": "FAMILIARITY_ONLY"
         },
         {
-          "skillId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "skillId": "communication_skills",
+          "canonical": "Communication Skills",
           "category": "product_analytics",
           "required": "must",
           "weight": 4,
@@ -34346,8 +34347,8 @@
           "evidenceScore": 0,
           "bm25Score": 0,
           "matchResult": {
-            "requirementId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "requirementId": "communication_skills",
+            "canonical": "Communication Skills",
             "status": "NOT_DEMONSTRATED",
             "matchMethod": null,
             "evidenceIds": [],
@@ -34355,9 +34356,9 @@
             "competencyIds": [],
             "evidenceContexts": [],
             "limitations": [
-              "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+              "No qualifying evidence found in resume for \"Communication Skills\"."
             ],
-            "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+            "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -34528,11 +34529,11 @@
       "parseQuality": "High",
       "fixFirst": [
         {
-          "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-          "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
+          "title": "Add Verifiable Evidence for Communication Skills",
+          "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
           "expectedScoreGain": 1,
           "type": "missing_must_have",
-          "skillId": "stakeholder_communication"
+          "skillId": "communication_skills"
         },
         {
           "title": "Align Evidence for DSA",
@@ -34551,10 +34552,10 @@
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_3d6d59b0f43d",
+        "scanId": "scan_81dd924786fe",
         "parentScanId": null,
         "resumeHash": "b3dd6a422f87",
-        "jdHash": "c357c6d751ac",
+        "jdHash": "790da564d2dd",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -34702,14 +34703,14 @@
             "ruleOrSkillId": "linux"
           },
           {
-            "id": "fnd_12ab56185afd",
+            "id": "fnd_906d3baca1cb",
             "type": "skill_gap",
             "confidence": "verified",
-            "title": "Missing Must-Have: Stakeholder Management & Communication",
-            "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
+            "title": "Missing Must-Have: Communication Skills",
+            "explanation": "Target role requires \"Communication Skills\". No matching keyword or project bullet was detected.",
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
-            "ruleOrSkillId": "stakeholder_communication"
+            "ruleOrSkillId": "communication_skills"
           },
           {
             "id": "fnd_ed4880bc7da2",
@@ -35060,12 +35061,12 @@
             "weight": 4
           },
           {
-            "id": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "id": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
-            "sourceQuote": "Stakeholder Management & Communication",
+            "sourceQuote": "Communication Skills",
             "weight": 4
           }
         ],
@@ -35463,8 +35464,8 @@
             "weight": 4
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
@@ -35547,13 +35548,13 @@
         ],
         "fixes": [
           {
-            "id": "fix-stakeholder_communication",
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
+            "id": "fix-communication_skills",
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
             "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
-            "targetSkillId": "stakeholder_communication"
+            "targetSkillId": "communication_skills"
           },
           {
             "id": "fix-dsa",
@@ -36011,11 +36012,50 @@
             ]
           },
           {
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "core role skills",
+            "priority": 10,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "Communication Skills Verification Project",
+              "acceptanceCriteria": [
+                "One-page analysis with the queries or dashboard behind it."
+              ]
+            },
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "Communication Skills"
+            ]
+          },
+          {
             "skillId": "redis",
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 10,
+            "priority": 11,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -36049,45 +36089,6 @@
             "estimatedHours": 15,
             "resources": [
               "Redis"
-            ]
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "core role skills",
-            "priority": 11,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "miniProject": {
-              "title": "Stakeholder Management & Communication Verification Project",
-              "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
-              ]
-            },
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Stakeholder Management & Communication"
             ]
           }
         ],
@@ -36180,7 +36181,7 @@
         "strengths": [],
         "gaps": [
           {
-            "title": "Missing Stakeholder Management & Communication",
+            "title": "Missing Communication Skills",
             "gapType": "missing_required"
           },
           {
@@ -36194,8 +36195,8 @@
         ],
         "prioritizedActions": [
           {
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "action": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "action": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet."
           },
           {
             "title": "Align Evidence for DSA",
@@ -36214,7 +36215,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Low current fit · Grade D · Required shown 8/10",
-            "score": 29
+            "score": 32
           }
         ],
         "strongestEvidence": [],
@@ -36226,12 +36227,12 @@
         ],
         "missingCompetencies": [
           "Caching Strategies",
-          "Stakeholder Management & Communication"
+          "Communication Skills"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
-        "mainRisk": "Missing evidence for core mandatory skill: Stakeholder Management & Communication",
+        "mainRisk": "Missing evidence for core mandatory skill: Communication Skills",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Only listed. Add one work or project bullet that shows where you used Java.",
@@ -36675,11 +36676,54 @@
             "effort": "Small"
           },
           {
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "Core Role Skills",
+            "stageOrder": 9,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "orderRationale": "Required in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Communication Skills measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
+            ],
+            "resources": [],
+            "effort": "Medium"
+          },
+          {
             "skillId": "redis",
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 10,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -36723,49 +36767,6 @@
               }
             ],
             "effort": "Small"
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "Core Role Skills",
-            "stageOrder": 10,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Required in this job post.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "topics": [
-              "What Stakeholder Management & Communication measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
-            ],
-            "resources": [],
-            "effort": "Medium"
           },
           {
             "skillId": "microservices",
@@ -37216,11 +37217,54 @@
               "effort": "Small"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -37264,49 +37308,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 10,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
-              "effort": "Medium"
             }
           ],
           "differentiators": [
@@ -37426,9 +37427,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 29,
-          "low": 29,
-          "high": 32,
+          "value": 32,
+          "low": 32,
+          "high": 35,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -37445,7 +37446,7 @@
             "work": 0,
             "project": 0,
             "listed": 8,
-            "missing": 2,
+            "missing": 1,
             "contradicted": 0
           },
           "preferred": {
@@ -37627,19 +37628,20 @@
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
           {
-            "id": "required:stakeholder_communication",
+            "id": "required:communication_skills",
             "tag": "required",
             "jdQuote": "- Excellent communication and analytical skills.",
             "skillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
-            "label": "Stakeholder Management & Communication",
+            "label": "Communication Skills",
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": false,
+            "unsure": true,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
           },
           {
             "id": "duties:microservices",
@@ -37752,7 +37754,7 @@
             "rowId": "required:redis"
           }
         ],
-        "summary": "Shows 8 of 10 Required items, 0 in work or projects; 8 only listed, 2 missing.",
+        "summary": "Shows 8 of 9 Required items, 0 in work or projects; 8 only listed, 1 missing.",
         "learning": {
           "items": [
             {
@@ -38152,11 +38154,54 @@
               "effort": "Small"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -38200,49 +38245,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 10,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
-              "effort": "Medium"
             },
             {
               "skillId": "microservices",
@@ -38693,11 +38695,54 @@
                 "effort": "Small"
               },
               {
+                "skillId": "communication_skills",
+                "canonical": "Communication Skills",
+                "category": "product_analytics",
+                "stage": "Core Role Skills",
+                "stageOrder": 9,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "orderRationale": "Required in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  }
+                ],
+                "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+                "evidenceOfDone": [
+                  "One-page analysis with the queries or dashboard behind it."
+                ],
+                "topics": [
+                  "What Communication Skills measures and when to use it",
+                  "Defining a metric and its guardrails",
+                  "Querying the data (SQL or the tool itself)",
+                  "Turning findings into a recommendation"
+                ],
+                "resources": [],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "redis",
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -38741,49 +38786,6 @@
                   }
                 ],
                 "effort": "Small"
-              },
-              {
-                "skillId": "stakeholder_communication",
-                "canonical": "Stakeholder Management & Communication",
-                "category": "product_analytics",
-                "stage": "Core Role Skills",
-                "stageOrder": 10,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Required in this job post.",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                  }
-                ],
-                "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-                "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
-                ],
-                "topics": [
-                  "What Stakeholder Management & Communication measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
-                ],
-                "resources": [],
-                "effort": "Medium"
               }
             ],
             "differentiators": [
@@ -38993,8 +38995,8 @@
               "inTaxonomy": true
             },
             {
-              "id": "stakeholder_communication",
-              "text": "Stakeholder Management & Communication",
+              "id": "communication_skills",
+              "text": "Communication Skills",
               "category": "must",
               "confidence": 1,
               "inTaxonomy": true
@@ -39042,8 +39044,8 @@
               "req_credit_docker": 0.35,
               "req_evidenced_linux": "skillsBlockOnly",
               "req_credit_linux": 0.35,
-              "req_evidenced_stakeholder_communication": "none",
-              "req_credit_stakeholder_communication": 0
+              "req_evidenced_communication_skills": "none",
+              "req_credit_communication_skills": 0
             },
             "rawScore": 32,
             "nominalWeight": 40,
@@ -39476,8 +39478,8 @@
             "confidence": 1
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
             "category": "product_analytics",
             "required": "must",
             "weight": 4,
@@ -39636,7 +39638,7 @@
             "text": "- Excellent communication and analytical skills.",
             "section": "requirements",
             "mappedSkillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
             "excludedSkillIds": []
           }
@@ -41164,8 +41166,8 @@
             "reason": "Required skill \"Linux\" has no validated supporting citations in the source document."
           },
           {
-            "competencyId": "stakeholder_communication",
-            "reason": "Required skill \"Stakeholder Management & Communication\" has no validated supporting citations in the source document."
+            "competencyId": "communication_skills",
+            "reason": "Required skill \"Communication Skills\" has no validated supporting citations in the source document."
           }
         ],
         "metrics": {
@@ -41458,8 +41460,8 @@
           "confidence": 0.95
         },
         {
-          "requirementId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "requirementId": "communication_skills",
+          "canonical": "Communication Skills",
           "status": "NOT_DEMONSTRATED",
           "matchMethod": null,
           "evidenceIds": [],
@@ -41467,9 +41469,9 @@
           "competencyIds": [],
           "evidenceContexts": [],
           "limitations": [
-            "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+            "No qualifying evidence found in resume for \"Communication Skills\"."
           ],
-          "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+          "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
           "confidence": 0.95
         }
       ],
@@ -42342,8 +42344,8 @@
           "validatedCitations": []
         },
         {
-          "skillId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "skillId": "communication_skills",
+          "canonical": "Communication Skills",
           "category": "product_analytics",
           "required": "must",
           "weight": 4,
@@ -42352,10 +42354,10 @@
           "proficiency": 0,
           "status": "missing",
           "evidenceScore": 0,
-          "bm25Score": 0.11,
+          "bm25Score": 0,
           "matchResult": {
-            "requirementId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "requirementId": "communication_skills",
+            "canonical": "Communication Skills",
             "status": "NOT_DEMONSTRATED",
             "matchMethod": null,
             "evidenceIds": [],
@@ -42363,9 +42365,9 @@
             "competencyIds": [],
             "evidenceContexts": [],
             "limitations": [
-              "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+              "No qualifying evidence found in resume for \"Communication Skills\"."
             ],
-            "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+            "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -42551,19 +42553,19 @@
           "skillId": "caching_strategies"
         },
         {
-          "title": "Add Verifiable Evidence for Docker",
-          "reason": "Missing requirement: Docker. Add a concrete project or work experience bullet.",
+          "title": "Add Verifiable Evidence for Communication Skills",
+          "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
           "expectedScoreGain": 1,
           "type": "missing_must_have",
-          "skillId": "docker"
+          "skillId": "communication_skills"
         }
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_45a084c04d7c",
+        "scanId": "scan_7e31a6e35868",
         "parentScanId": null,
         "resumeHash": "6a748b237e13",
-        "jdHash": "c357c6d751ac",
+        "jdHash": "790da564d2dd",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -42697,14 +42699,14 @@
             "ruleOrSkillId": "linux"
           },
           {
-            "id": "fnd_12ab56185afd",
+            "id": "fnd_906d3baca1cb",
             "type": "skill_gap",
             "confidence": "verified",
-            "title": "Missing Must-Have: Stakeholder Management & Communication",
-            "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
+            "title": "Missing Must-Have: Communication Skills",
+            "explanation": "Target role requires \"Communication Skills\". No matching keyword or project bullet was detected.",
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
-            "ruleOrSkillId": "stakeholder_communication"
+            "ruleOrSkillId": "communication_skills"
           },
           {
             "id": "fnd_299992a8bdbe",
@@ -43090,12 +43092,12 @@
             "weight": 4
           },
           {
-            "id": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "id": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
-            "sourceQuote": "Stakeholder Management & Communication",
+            "sourceQuote": "Communication Skills",
             "weight": 4
           }
         ],
@@ -43304,8 +43306,8 @@
             "weight": 4
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
@@ -43397,13 +43399,13 @@
             "targetSkillId": "caching_strategies"
           },
           {
-            "id": "fix-docker",
-            "title": "Add Verifiable Evidence for Docker",
-            "reason": "Missing requirement: Docker. Add a concrete project or work experience bullet.",
+            "id": "fix-communication_skills",
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
             "gain": 1,
             "effort": "small_addition",
             "type": "missing_must_have",
-            "targetSkillId": "docker"
+            "targetSkillId": "communication_skills"
           }
         ],
         "bullets": [
@@ -43888,11 +43890,50 @@
             ]
           },
           {
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "core role skills",
+            "priority": 10,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "Communication Skills Verification Project",
+              "acceptanceCriteria": [
+                "One-page analysis with the queries or dashboard behind it."
+              ]
+            },
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "Communication Skills"
+            ]
+          },
+          {
             "skillId": "redis",
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 10,
+            "priority": 11,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -43926,45 +43967,6 @@
             "estimatedHours": 15,
             "resources": [
               "Redis"
-            ]
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "core role skills",
-            "priority": 11,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "miniProject": {
-              "title": "Stakeholder Management & Communication Verification Project",
-              "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
-              ]
-            },
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "estimatedHours": 15,
-            "resources": [
-              "Stakeholder Management & Communication"
             ]
           }
         ],
@@ -44080,8 +44082,8 @@
             "action": "Missing requirement: Caching Strategies. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Add Verifiable Evidence for Docker",
-            "action": "Missing requirement: Docker. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "action": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet."
           }
         ]
       },
@@ -44092,7 +44094,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Low current fit · Grade D · Required shown 3/10",
-            "score": 9
+            "score": 10
           }
         ],
         "strongestEvidence": [],
@@ -44546,11 +44548,54 @@
             "effort": "Medium"
           },
           {
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
+            "category": "product_analytics",
+            "stage": "Core Role Skills",
+            "stageOrder": 9,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "orderRationale": "Required in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+              }
+            ],
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "evidenceOfDone": [
+              "One-page analysis with the queries or dashboard behind it."
+            ],
+            "topics": [
+              "What Communication Skills measures and when to use it",
+              "Defining a metric and its guardrails",
+              "Querying the data (SQL or the tool itself)",
+              "Turning findings into a recommendation"
+            ],
+            "resources": [],
+            "effort": "Medium"
+          },
+          {
             "skillId": "redis",
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 9,
+            "stageOrder": 10,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -44593,49 +44638,6 @@
                 "url": "https://redis.io/docs/latest/"
               }
             ],
-            "effort": "Medium"
-          },
-          {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
-            "category": "product_analytics",
-            "stage": "Core Role Skills",
-            "stageOrder": 10,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-            "orderRationale": "Required in this job post.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-              }
-            ],
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-            "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
-            ],
-            "topics": [
-              "What Stakeholder Management & Communication measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
-            ],
-            "resources": [],
             "effort": "Medium"
           },
           {
@@ -45087,11 +45089,54 @@
               "effort": "Medium"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -45134,49 +45179,6 @@
                   "url": "https://redis.io/docs/latest/"
                 }
               ],
-              "effort": "Medium"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 10,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
               "effort": "Medium"
             }
           ],
@@ -45357,9 +45359,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 9,
-          "low": 9,
-          "high": 9,
+          "value": 10,
+          "low": 10,
+          "high": 10,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -45376,7 +45378,7 @@
             "work": 0,
             "project": 0,
             "listed": 3,
-            "missing": 7,
+            "missing": 6,
             "contradicted": 0
           },
           "preferred": {
@@ -45553,19 +45555,20 @@
             "fix": "Not on your resume. If you have used Linux, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
-            "id": "required:stakeholder_communication",
+            "id": "required:communication_skills",
             "tag": "required",
             "jdQuote": "- Excellent communication and analytical skills.",
             "skillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
-            "label": "Stakeholder Management & Communication",
+            "label": "Communication Skills",
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": false,
+            "unsure": true,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
           },
           {
             "id": "duties:microservices",
@@ -45675,7 +45678,7 @@
             "rowId": "required:mysql|postgresql|sql"
           }
         ],
-        "summary": "Shows 3 of 10 Required items, 0 in work or projects; 3 only listed, 7 missing.",
+        "summary": "Shows 3 of 9 Required items, 0 in work or projects; 3 only listed, 6 missing.",
         "learning": {
           "items": [
             {
@@ -46075,11 +46078,54 @@
               "effort": "Medium"
             },
             {
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
+              "category": "product_analytics",
+              "stage": "Core Role Skills",
+              "stageOrder": 9,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                }
+              ],
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "evidenceOfDone": [
+                "One-page analysis with the queries or dashboard behind it."
+              ],
+              "topics": [
+                "What Communication Skills measures and when to use it",
+                "Defining a metric and its guardrails",
+                "Querying the data (SQL or the tool itself)",
+                "Turning findings into a recommendation"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "redis",
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -46122,49 +46168,6 @@
                   "url": "https://redis.io/docs/latest/"
                 }
               ],
-              "effort": "Medium"
-            },
-            {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
-              "category": "product_analytics",
-              "stage": "Core Role Skills",
-              "stageOrder": 10,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                }
-              ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-              "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
-              ],
-              "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
-              ],
-              "resources": [],
               "effort": "Medium"
             },
             {
@@ -46616,11 +46619,54 @@
                 "effort": "Medium"
               },
               {
+                "skillId": "communication_skills",
+                "canonical": "Communication Skills",
+                "category": "product_analytics",
+                "stage": "Core Role Skills",
+                "stageOrder": 9,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "orderRationale": "Required in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  }
+                ],
+                "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+                "evidenceOfDone": [
+                  "One-page analysis with the queries or dashboard behind it."
+                ],
+                "topics": [
+                  "What Communication Skills measures and when to use it",
+                  "Defining a metric and its guardrails",
+                  "Querying the data (SQL or the tool itself)",
+                  "Turning findings into a recommendation"
+                ],
+                "resources": [],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "redis",
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 9,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -46663,49 +46709,6 @@
                     "url": "https://redis.io/docs/latest/"
                   }
                 ],
-                "effort": "Medium"
-              },
-              {
-                "skillId": "stakeholder_communication",
-                "canonical": "Stakeholder Management & Communication",
-                "category": "product_analytics",
-                "stage": "Core Role Skills",
-                "stageOrder": 10,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
-                "orderRationale": "Required in this job post.",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
-                  }
-                ],
-                "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
-                "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
-                ],
-                "topics": [
-                  "What Stakeholder Management & Communication measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
-                ],
-                "resources": [],
                 "effort": "Medium"
               }
             ],
@@ -46891,6 +46894,7 @@
         "unrecognized": [],
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
+          "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ]
       },
@@ -46975,8 +46979,8 @@
               "inTaxonomy": true
             },
             {
-              "id": "stakeholder_communication",
-              "text": "Stakeholder Management & Communication",
+              "id": "communication_skills",
+              "text": "Communication Skills",
               "category": "must",
               "confidence": 1,
               "inTaxonomy": true
@@ -47023,8 +47027,8 @@
               "req_credit_docker": 0,
               "req_evidenced_linux": "none",
               "req_credit_linux": 0,
-              "req_evidenced_stakeholder_communication": "none",
-              "req_credit_stakeholder_communication": 0
+              "req_evidenced_communication_skills": "none",
+              "req_credit_communication_skills": 0
             },
             "rawScore": 10,
             "nominalWeight": 40,
@@ -47448,8 +47452,8 @@
             "confidence": 1
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
             "category": "product_analytics",
             "required": "must",
             "weight": 4,
@@ -47608,7 +47612,7 @@
             "text": "- Excellent communication and analytical skills.",
             "section": "requirements",
             "mappedSkillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
             "excludedSkillIds": []
           }
@@ -51694,8 +51698,8 @@
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
           {
-            "competencyId": "stakeholder_communication",
-            "reason": "Required skill \"Stakeholder Management & Communication\" has no validated supporting citations in the source document."
+            "competencyId": "communication_skills",
+            "reason": "Required skill \"Communication Skills\" has no validated supporting citations in the source document."
           }
         ],
         "metrics": {
@@ -52044,8 +52048,8 @@
           "confidence": 0.5
         },
         {
-          "requirementId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "requirementId": "communication_skills",
+          "canonical": "Communication Skills",
           "status": "NOT_DEMONSTRATED",
           "matchMethod": null,
           "evidenceIds": [],
@@ -52053,9 +52057,9 @@
           "competencyIds": [],
           "evidenceContexts": [],
           "limitations": [
-            "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+            "No qualifying evidence found in resume for \"Communication Skills\"."
           ],
-          "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+          "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
           "confidence": 0.95
         }
       ],
@@ -53119,8 +53123,8 @@
           "attribution": "FAMILIARITY_ONLY"
         },
         {
-          "skillId": "stakeholder_communication",
-          "canonical": "Stakeholder Management & Communication",
+          "skillId": "communication_skills",
+          "canonical": "Communication Skills",
           "category": "product_analytics",
           "required": "must",
           "weight": 4,
@@ -53131,8 +53135,8 @@
           "evidenceScore": 0,
           "bm25Score": 0,
           "matchResult": {
-            "requirementId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "requirementId": "communication_skills",
+            "canonical": "Communication Skills",
             "status": "NOT_DEMONSTRATED",
             "matchMethod": null,
             "evidenceIds": [],
@@ -53140,9 +53144,9 @@
             "competencyIds": [],
             "evidenceContexts": [],
             "limitations": [
-              "No qualifying evidence found in resume for \"Stakeholder Management & Communication\"."
+              "No qualifying evidence found in resume for \"Communication Skills\"."
             ],
-            "explanation": "No verified evidence was found for \"Stakeholder Management & Communication\" in the resume.",
+            "explanation": "No verified evidence was found for \"Communication Skills\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -53317,18 +53321,18 @@
       "parseQuality": "High",
       "fixFirst": [
         {
+          "title": "Add Verifiable Evidence for Communication Skills",
+          "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
+          "expectedScoreGain": 1,
+          "type": "missing_must_have",
+          "skillId": "communication_skills"
+        },
+        {
           "title": "Add Verifiable Evidence for Microservices Architecture",
           "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
           "expectedScoreGain": 1,
           "type": "missing_must_have",
           "skillId": "microservices"
-        },
-        {
-          "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-          "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-          "expectedScoreGain": 1,
-          "type": "missing_must_have",
-          "skillId": "stakeholder_communication"
         },
         {
           "title": "Align Evidence for DSA",
@@ -53340,10 +53344,10 @@
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_810b9c4776ad",
+        "scanId": "scan_c6486b63b239",
         "parentScanId": null,
         "resumeHash": "2078776dfddd",
-        "jdHash": "c357c6d751ac",
+        "jdHash": "790da564d2dd",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -53442,14 +53446,14 @@
             "ruleOrSkillId": "linux"
           },
           {
-            "id": "fnd_12ab56185afd",
+            "id": "fnd_906d3baca1cb",
             "type": "skill_gap",
             "confidence": "verified",
-            "title": "Missing Must-Have: Stakeholder Management & Communication",
-            "explanation": "Target role requires \"Stakeholder Management & Communication\". No matching keyword or project bullet was detected.",
+            "title": "Missing Must-Have: Communication Skills",
+            "explanation": "Target role requires \"Communication Skills\". No matching keyword or project bullet was detected.",
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
-            "ruleOrSkillId": "stakeholder_communication"
+            "ruleOrSkillId": "communication_skills"
           },
           {
             "id": "fnd_5ea62c362d61",
@@ -53864,12 +53868,12 @@
             "weight": 4
           },
           {
-            "id": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "id": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
-            "sourceQuote": "Stakeholder Management & Communication",
+            "sourceQuote": "Communication Skills",
             "weight": 4
           }
         ],
@@ -54266,8 +54270,8 @@
             "weight": 4
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "importance": "must",
             "groupId": null,
@@ -54341,6 +54345,15 @@
         "penalties": [],
         "fixes": [
           {
+            "id": "fix-communication_skills",
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "reason": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet.",
+            "gain": 1,
+            "effort": "small_addition",
+            "type": "missing_must_have",
+            "targetSkillId": "communication_skills"
+          },
+          {
             "id": "fix-microservices",
             "title": "Add Verifiable Evidence for Microservices Architecture",
             "reason": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet.",
@@ -54348,15 +54361,6 @@
             "effort": "small_addition",
             "type": "missing_must_have",
             "targetSkillId": "microservices"
-          },
-          {
-            "id": "fix-stakeholder_communication",
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "reason": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet.",
-            "gain": 1,
-            "effort": "small_addition",
-            "type": "missing_must_have",
-            "targetSkillId": "stakeholder_communication"
           },
           {
             "id": "fix-dsa",
@@ -54740,42 +54744,42 @@
             ]
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonicalName": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 7,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
             "miniProject": {
-              "title": "Stakeholder Management & Communication Verification Project",
+              "title": "Communication Skills Verification Project",
               "acceptanceCriteria": [
                 "One-page analysis with the queries or dashboard behind it."
               ]
             },
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
             "estimatedHours": 15,
             "resources": [
-              "Stakeholder Management & Communication"
+              "Communication Skills"
             ]
           }
         ],
@@ -54871,7 +54875,7 @@
             "gapType": "missing_required"
           },
           {
-            "title": "Missing Stakeholder Management & Communication",
+            "title": "Missing Communication Skills",
             "gapType": "missing_required"
           },
           {
@@ -54881,12 +54885,12 @@
         ],
         "prioritizedActions": [
           {
-            "title": "Add Verifiable Evidence for Microservices Architecture",
-            "action": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Communication Skills",
+            "action": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Add Verifiable Evidence for Stakeholder Management & Communication",
-            "action": "Missing requirement: Stakeholder Management & Communication. Add a concrete project or work experience bullet."
+            "title": "Add Verifiable Evidence for Microservices Architecture",
+            "action": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet."
           },
           {
             "title": "Align Evidence for DSA",
@@ -54901,7 +54905,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 8/10",
-            "score": 45
+            "score": 50
           }
         ],
         "strongestEvidence": [
@@ -54918,7 +54922,7 @@
         ],
         "missingCompetencies": [
           "Caching Strategies",
-          "Stakeholder Management & Communication"
+          "Communication Skills"
         ],
         "bestFitCompanyGroups": [
           "Tier B (Tech Enterprises)",
@@ -55212,15 +55216,15 @@
             "effort": "Small"
           },
           {
-            "skillId": "stakeholder_communication",
-            "canonical": "Stakeholder Management & Communication",
+            "skillId": "communication_skills",
+            "canonical": "Communication Skills",
             "category": "product_analytics",
             "stage": "Core Role Skills",
             "stageOrder": 6,
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -55228,25 +55232,25 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
+                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
             "topics": [
-              "What Stakeholder Management & Communication measures and when to use it",
+              "What Communication Skills measures and when to use it",
               "Defining a metric and its guardrails",
               "Querying the data (SQL or the tool itself)",
               "Turning findings into a recommendation"
@@ -55553,15 +55557,15 @@
           ],
           "core": [
             {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
               "category": "product_analytics",
               "stage": "Core Role Skills",
               "stageOrder": 6,
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -55569,25 +55573,25 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
               "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
+                "What Communication Skills measures and when to use it",
                 "Defining a metric and its guardrails",
                 "Querying the data (SQL or the tool itself)",
                 "Turning findings into a recommendation"
@@ -55736,9 +55740,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 45,
-          "low": 45,
-          "high": 48,
+          "value": 50,
+          "low": 50,
+          "high": 53,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -55755,7 +55759,7 @@
             "work": 3,
             "project": 1,
             "listed": 4,
-            "missing": 2,
+            "missing": 1,
             "contradicted": 0
           },
           "preferred": {
@@ -55937,19 +55941,20 @@
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
           {
-            "id": "required:stakeholder_communication",
+            "id": "required:communication_skills",
             "tag": "required",
             "jdQuote": "- Excellent communication and analytical skills.",
             "skillIds": [
-              "stakeholder_communication"
+              "communication_skills"
             ],
-            "label": "Stakeholder Management & Communication",
+            "label": "Communication Skills",
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": false,
+            "unsure": true,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
           },
           {
             "id": "duties:microservices",
@@ -56058,7 +56063,7 @@
             "rowId": "required:git"
           }
         ],
-        "summary": "Shows 8 of 10 Required items, 4 in work or projects; 4 only listed, 2 missing.",
+        "summary": "Shows 8 of 9 Required items, 4 in work or projects; 4 only listed, 1 missing.",
         "learning": {
           "items": [
             {
@@ -56308,15 +56313,15 @@
               "effort": "Small"
             },
             {
-              "skillId": "stakeholder_communication",
-              "canonical": "Stakeholder Management & Communication",
+              "skillId": "communication_skills",
+              "canonical": "Communication Skills",
               "category": "product_analytics",
               "stage": "Core Role Skills",
               "stageOrder": 6,
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -56324,25 +56329,25 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
+                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+              "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
               "topics": [
-                "What Stakeholder Management & Communication measures and when to use it",
+                "What Communication Skills measures and when to use it",
                 "Defining a metric and its guardrails",
                 "Querying the data (SQL or the tool itself)",
                 "Turning findings into a recommendation"
@@ -56649,15 +56654,15 @@
             ],
             "core": [
               {
-                "skillId": "stakeholder_communication",
-                "canonical": "Stakeholder Management & Communication",
+                "skillId": "communication_skills",
+                "canonical": "Communication Skills",
                 "category": "product_analytics",
                 "stage": "Core Role Skills",
                 "stageOrder": 6,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Stakeholder Management & Communication to answer a product question and defend the decision it led to.",
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -56665,25 +56670,25 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Stakeholder Management & Communication: what it measures, how to set up and query it, and how to turn results into a decision."
+                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Stakeholder Management & Communication, and write a one-page recommendation with the numbers behind it."
+                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                   }
                 ],
-                "exampleBullet": "Used Stakeholder Management & Communication to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+                "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
                 "evidenceOfDone": [
                   "One-page analysis with the queries or dashboard behind it."
                 ],
                 "topics": [
-                  "What Stakeholder Management & Communication measures and when to use it",
+                  "What Communication Skills measures and when to use it",
                   "Defining a metric and its guardrails",
                   "Querying the data (SQL or the tool itself)",
                   "Turning findings into a recommendation"
@@ -56922,8 +56927,8 @@
               "inTaxonomy": true
             },
             {
-              "id": "stakeholder_communication",
-              "text": "Stakeholder Management & Communication",
+              "id": "communication_skills",
+              "text": "Communication Skills",
               "category": "must",
               "confidence": 1,
               "inTaxonomy": true
@@ -56970,8 +56975,8 @@
               "req_credit_docker": 0.35,
               "req_evidenced_linux": "skillsBlockOnly",
               "req_credit_linux": 0.35,
-              "req_evidenced_stakeholder_communication": "none",
-              "req_credit_stakeholder_communication": 0
+              "req_evidenced_communication_skills": "none",
+              "req_credit_communication_skills": 0
             },
             "rawScore": 52,
             "nominalWeight": 40,

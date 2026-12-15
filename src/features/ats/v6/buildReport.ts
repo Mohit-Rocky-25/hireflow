@@ -65,7 +65,7 @@ export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCh
   for (const c of eligibility.filter((e) => e.status === 'check' && e.kind !== 'years' && e.kind !== 'backlogs')) {
     add({ rule: 'eligibility_check', text: c.note || `State your ${c.kind.replace('_', ' ')} clearly; the post asks for it.` });
   }
-  const required = rows.filter((r) => r.tag === 'required');
+  const required = rows.filter((r) => r.tag === 'required' && !r.notScored);
   // 2. Required items the resume shows but never names (implied / transferable advice).
   for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'listed') && r.advice.length > 0)) {
     add({ rule: 'name_it', text: r.advice[0].text, rowId: r.id });
@@ -147,17 +147,18 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     candidateYears: input.candidateYears,
   });
   const notEligible = eligibility.some((e) => e.status === 'fail');
-  const fitRange = { ...(fitWithRange(rows, p) ?? { value: 0, low: 0, high: 0 }) };
+  const scoredRows = rows.filter((r) => !r.notScored);
+  const fitRange = { ...(fitWithRange(scoredRows, p) ?? { value: 0, low: 0, high: 0 }) };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
   const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
   const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
-  const requiredRowCount = rows.filter((r) => r.tag === 'required').length;
+  const requiredRowCount = scoredRows.filter((r) => r.tag === 'required').length;
   // The Fit score itself counts only skills HireFlow can read. Its low end also counts every skill it
   // cannot score: missing when the resume never names it, listed when it does.
   if (unrecognized.length > 0 && rows.length > 0) {
     const low = fitFromLevels(
       [
-        ...rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
+        ...scoredRows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
         ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
       ],
       p
@@ -210,12 +211,12 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
       ? 'Insufficient evidence to evaluate'
       : guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier, unknownRequiredMissing),
     quality: qualityScore(checks),
-    counts: countLevels(rows),
+    counts: countLevels(scoredRows),
     eligibility,
     requirements: rows,
     qualityChecks: checks,
     fixFirst: orderFixFirst(rows, eligibility, checks),
-    summary: withheld ? withheldReason : summaryLine(rows),
+    summary: withheld ? withheldReason : summaryLine(scoredRows),
     learning: orderLearningByTag(input.learning, rows),
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,

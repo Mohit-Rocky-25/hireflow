@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../../src/features/ats/engine';
 import type { RoasterReportV6, RequirementRow } from '../../../src/features/ats/v6/types';
+import { fitWithRange } from '../../../src/features/ats/v6/score';
 import { findUnrecognizedTerms } from '../../../src/features/ats/v6/unrecognized';
 
 const DIR = path.resolve(__dirname, '../../../src/features/ats/__tests__/fixtures/fresher-india');
@@ -100,5 +101,15 @@ describe('Indian fresher regression suite', () => {
     const lines = [{ text: 'Knowledge of SQLS tooling', tag: 'required' as const, skillIds: [] }];
     const terms = findUnrecognizedTerms(lines as never, [], '');
     expect(terms.map((t) => t.term)).toContain('SQLS');
+  });
+
+  it('reads "Good communication skills" as communication, shown but not scored, not Stakeholder Management', () => {
+    const rep = v6('R6', 'J1');
+    expect(rep.requirements.some((r) => /Stakeholder/.test(r.label))).toBe(false);
+    const row = rowWith(rep, 'communication_skills')!;
+    expect(row.unsure).toBe(true);
+    expect(row.notScored).toBe(true);
+    const withoutRow = { ...rep, requirements: rep.requirements.filter((r) => r !== row) };
+    expect(fitWithRange(withoutRow.requirements.filter((r) => !r.notScored))!.value).toBe(rep.fit.value);
   });
 });
