@@ -14,6 +14,7 @@ import { useUrlState } from '../../../lib/useUrlState';
 import { TargetPicker } from './TargetPicker';
 import { PayChart } from './PayChart';
 import { Choice, Disclosure, Eyebrow, Field, Journey, LevelSources, Pill, PrimaryButton, Section, Stat } from './ui';
+import { payDisplay } from '../sourceQuality';
 
 const TIERS: { value: StudentProfile['collegeTier']; label: string; note: string }[] = [
   { value: 'Tier 1', label: 'Tier 1', note: 'IIT, NIT, IIIT, BITS' },
@@ -137,7 +138,7 @@ function StudentForm({ a }: { a: Answers }) {
                 {target.levelCode} · {target.title}
               </p>
               <p className="mt-4 text-[13px] text-silver">Pay at this level (total yearly, middle half)</p>
-              <p className="mt-1 font-serif text-[22px] text-white">{rangeOnly(target.comp.total.p25, target.comp.total.p75)}</p>
+              <p className="mt-1 font-serif text-[22px] text-white">{payDisplay(target).text}</p>
               <div className="mt-2">
                 <LevelSources level={target} />
               </div>
@@ -200,7 +201,7 @@ function StudentResult({ a }: { a: Answers }) {
   const company = plan.dreamCompany.name;
   const t = plan.totalTimeFromGraduation;
   const reachYear = a.grad + Math.round(t.likely);
-  const firstOffer = plan.entryRoutes[0]?.expectedOfferINR ?? plan.entryLevel.comp.total.p50;
+  const firstOffer = plan.entryRoutes[0]?.expectedOfferINR ?? (payDisplay(plan.entryLevel).showMedian ? plan.entryLevel.comp.total.p50 : null);
   const w = plan.eligibilityWindows;
 
   const stops = [
@@ -228,8 +229,8 @@ function StudentResult({ a }: { a: Answers }) {
         </p>
 
         <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Stat label="First-year pay (estimate)" value={formatINR(firstOffer)} note={`${company} ${plan.entryLevel.levelCode}, total yearly CTC`} tone="sky" />
-          <Stat label={`Pay at ${plan.targetLevel.levelCode}`} value={rangeOnly(plan.targetLevel.comp.total.p25, plan.targetLevel.comp.total.p75)} note="Middle half of reported pay · estimate" tone="volt" />
+          <Stat label="First-year pay (estimate)" value={firstOffer ? formatINR(firstOffer) : payDisplay(plan.entryLevel).text} note={`${company} ${plan.entryLevel.levelCode}, total yearly CTC`} tone="sky" />
+          <Stat label={`Pay at ${plan.targetLevel.levelCode}`} value={payDisplay(plan.targetLevel).text} note="Middle half of reported pay" tone="volt" />
           <Stat label="Time after graduating" value={`${t.likely} yrs`} note={`Range ${t.min}–${t.max} yrs · ladder estimate`} />
         </div>
 

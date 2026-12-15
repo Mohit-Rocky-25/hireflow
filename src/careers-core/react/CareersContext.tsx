@@ -14,6 +14,17 @@ import type {
 } from '../schema/types';
 import { ShieldCheck, Info, ExternalLink, AlertCircle } from 'lucide-react';
 
+/** google.com/search (and similar) links are searches, not sources. */
+export function isSearchUrl(url?: string | null): boolean {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    return /(^|\.)(google|bing|duckduckgo)\.[a-z.]+$/i.test(u.hostname) && /\/search/.test(u.pathname);
+  } catch {
+    return false;
+  }
+}
+
 interface CareersContextValue {
   careers: typeof careers;
 }
@@ -82,8 +93,10 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
 
   if (!prov) return null;
 
-  const isHigh = prov.confidence === 'high';
-  const isMed = prov.confidence === 'medium';
+  // A web search is not a source: when every source is a search link, confidence caps at Estimated.
+  const onlySearches = (prov.sources ?? []).length > 0 && (prov.sources ?? []).every((src: any) => isSearchUrl(src.url));
+  const isHigh = prov.confidence === 'high' && !onlySearches;
+  const isMed = prov.confidence === 'medium' && !onlySearches;
   const isLow = prov.confidence === 'low' || prov.confidence === 'unverified';
 
   const badgeColor = isHigh
@@ -145,7 +158,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
                 <div key={i} className="p-2 rounded-lg bg-neutral-800/60 border border-neutral-700/50 space-y-1">
                   <div className="font-medium text-neutral-200 text-xs leading-snug">{src.title}</div>
                   <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-0.5">
-                    <span>{src.publisher} ({src.type})</span>
+                    <span>{src.publisher} ({isSearchUrl(src.url) ? "web search" : src.type})</span>
                     <div className="flex items-center gap-2">
                       {src.url && (
                         <a
@@ -153,9 +166,9 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-0.5 text-blue-400 hover:text-blue-300 font-semibold underline"
-                          title="Open official verified URL"
+                          title={isSearchUrl(src.url) ? 'Search the web for this' : 'Open the source page'}
                         >
-                          Official Link <ExternalLink className="w-2.5 h-2.5" />
+                          {isSearchUrl(src.url) ? 'Search the web' : 'Source page'} <ExternalLink className="w-2.5 h-2.5" />
                         </a>
                       )}
                       <a
