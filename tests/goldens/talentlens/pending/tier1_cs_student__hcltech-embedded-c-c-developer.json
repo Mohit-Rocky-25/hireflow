@@ -1,8 +1,8 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 48,
-  "band": "Developing",
+  "score": 53,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "systemdesign",

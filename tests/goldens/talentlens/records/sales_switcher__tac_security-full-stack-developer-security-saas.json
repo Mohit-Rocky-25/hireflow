@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 20,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,9 +53,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 20,
+      "beforeScore": 18,
       "afterScore": 27,
-      "delta": 7
+      "delta": 9
     },
     {
       "skills": [

@@ -1,17 +1,11 @@
 {
   "resumeId": "data_analyst",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 27,
+  "score": 8,
   "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
-      "id": "golang",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -64,23 +64,23 @@
   },
   "projectsShown": [
     {
-      "id": "brief-api-gateway-scratch",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.25
+      "relevance": 0.24
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 27,
+      "beforeScore": 8,
       "afterScore": 30,
-      "delta": 3
+      "delta": 22
     },
     {
       "skills": [
@@ -100,7 +100,7 @@
     },
     {
       "skills": [
-        "TypeScript"
+        "AWS"
       ],
       "beforeScore": 33,
       "afterScore": 35,
@@ -108,19 +108,11 @@
     },
     {
       "skills": [
-        "AWS"
+        "DevOps & CI/CD"
       ],
       "beforeScore": 35,
       "afterScore": 36,
       "delta": 1
-    },
-    {
-      "skills": [
-        "DevOps & CI/CD"
-      ],
-      "beforeScore": 36,
-      "afterScore": 38,
-      "delta": 2
     }
   ],
   "first3Rewrites": [

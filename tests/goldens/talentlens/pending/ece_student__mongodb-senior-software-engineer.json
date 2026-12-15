@@ -1,17 +1,11 @@
 {
   "resumeId": "ece_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 27,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
-      "id": "golang",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -62,65 +62,58 @@
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
       "relevance": 0.33
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React",
+        "TypeScript"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 27,
+      "beforeScore": 7,
       "afterScore": 31,
-      "delta": 4
+      "delta": 24
     },
     {
       "skills": [
-        "Java"
-      ],
-      "beforeScore": 31,
-      "afterScore": 33,
-      "delta": 2
-    },
-    {
-      "skills": [
-        "React"
-      ],
-      "beforeScore": 33,
-      "afterScore": 35,
-      "delta": 2
-    },
-    {
-      "skills": [
+        "React",
         "TypeScript"
       ],
-      "beforeScore": 35,
-      "afterScore": 36,
-      "delta": 1
+      "beforeScore": 31,
+      "afterScore": 37,
+      "delta": 6
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 36,
+      "beforeScore": 37,
       "afterScore": 38,
-      "delta": 2
+      "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
       "beforeScore": 38,
-      "afterScore": 39,
-      "delta": 1
+      "afterScore": 40,
+      "delta": 2
     }
   ],
   "first3Rewrites": [

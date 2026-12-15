@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 23,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -9,12 +9,6 @@
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -62,41 +62,42 @@
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
       "relevance": 0.33
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React",
+        "TypeScript"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 23,
-      "afterScore": 33,
-      "delta": 10
+      "beforeScore": 4,
+      "afterScore": 31,
+      "delta": 27
     },
     {
       "skills": [
-        "React"
-      ],
-      "beforeScore": 33,
-      "afterScore": 37,
-      "delta": 4
-    },
-    {
-      "skills": [
+        "React",
         "TypeScript"
       ],
-      "beforeScore": 37,
+      "beforeScore": 31,
       "afterScore": 40,
-      "delta": 3
+      "delta": 9
     },
     {
       "skills": [
@@ -111,8 +112,8 @@
         "DevOps & CI/CD"
       ],
       "beforeScore": 43,
-      "afterScore": 52,
-      "delta": 9
+      "afterScore": 47,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

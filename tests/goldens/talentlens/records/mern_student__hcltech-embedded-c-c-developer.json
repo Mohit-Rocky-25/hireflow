@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 32,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-epoll-async-eventloop",
+      "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
@@ -46,9 +46,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 32,
-      "afterScore": 39,
-      "delta": 7
+      "beforeScore": 10,
+      "afterScore": 38,
+      "delta": 28
     }
   ],
   "first3Rewrites": [

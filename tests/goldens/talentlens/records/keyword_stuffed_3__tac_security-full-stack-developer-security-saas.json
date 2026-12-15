@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 27,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,7 +32,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
@@ -46,9 +46,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 27,
-      "afterScore": 39,
-      "delta": 12
+      "beforeScore": 13,
+      "afterScore": 41,
+      "delta": 28
     }
   ],
   "first3Rewrites": [

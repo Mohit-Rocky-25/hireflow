@@ -1,17 +1,11 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 38,
-  "band": "Developing",
+  "score": 26,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
-      "id": "golang",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -66,39 +66,39 @@
   },
   "projectsShown": [
     {
-      "id": "brief-api-gateway-scratch",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.36
+      "relevance": 0.35
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 38,
-      "afterScore": 41,
-      "delta": 3
+      "beforeScore": 26,
+      "afterScore": 40,
+      "delta": 14
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 41,
-      "afterScore": 43,
-      "delta": 2
+      "beforeScore": 40,
+      "afterScore": 41,
+      "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 43,
-      "afterScore": 44,
-      "delta": 1
+      "beforeScore": 41,
+      "afterScore": 43,
+      "delta": 2
     }
   ],
   "first3Rewrites": [

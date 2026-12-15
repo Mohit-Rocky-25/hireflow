@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 42,
+  "score": 45,
   "band": "Developing",
   "perSkill": [
     {
@@ -40,38 +40,23 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "Python",
-        "System Design"
-      ],
-      "relevance": 0.6
-    },
-    {
-      "id": "brief-columnar-compactor",
-      "closes": [
         "AWS"
       ],
-      "relevance": 0.3
+      "relevance": 0.6
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
         "Python",
-        "System Design"
-      ],
-      "beforeScore": 42,
-      "afterScore": 44,
-      "delta": 2
-    },
-    {
-      "skills": [
         "AWS"
       ],
-      "beforeScore": 44,
+      "beforeScore": 45,
       "afterScore": 48,
-      "delta": 4
+      "delta": 3
     }
   ],
   "first3Rewrites": [

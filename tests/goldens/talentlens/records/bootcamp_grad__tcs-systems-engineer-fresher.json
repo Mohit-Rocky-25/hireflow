@@ -1,8 +1,8 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 38,
-  "band": "Developing",
+  "score": 18,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
@@ -46,7 +46,7 @@
       "relevance": 0.6
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,9 +59,9 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 38,
+      "beforeScore": 18,
       "afterScore": 41,
-      "delta": 3
+      "delta": 23
     },
     {
       "skills": [

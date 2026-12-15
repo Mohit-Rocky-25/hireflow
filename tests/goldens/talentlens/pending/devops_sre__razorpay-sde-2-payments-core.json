@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 34,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -55,17 +55,9 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 34,
-      "afterScore": 43,
-      "delta": 9
-    },
-    {
-      "skills": [
-        "Application Security"
-      ],
-      "beforeScore": 43,
-      "afterScore": 43,
-      "delta": 0
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

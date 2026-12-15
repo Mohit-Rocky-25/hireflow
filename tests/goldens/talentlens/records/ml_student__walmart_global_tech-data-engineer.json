@@ -1,8 +1,8 @@
 {
   "resumeId": "ml_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 51,
-  "band": "Moderate",
+  "score": 18,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -40,38 +40,23 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-kubernetes-operator",
       "closes": [
         "Databases & SQL",
-        "System Design"
-      ],
-      "relevance": 0.6
-    },
-    {
-      "id": "brief-columnar-compactor",
-      "closes": [
         "AWS"
       ],
-      "relevance": 0.26
+      "relevance": 0.3
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
         "Databases & SQL",
-        "System Design"
-      ],
-      "beforeScore": 51,
-      "afterScore": 53,
-      "delta": 2
-    },
-    {
-      "skills": [
         "AWS"
       ],
-      "beforeScore": 53,
-      "afterScore": 56,
-      "delta": 3
+      "beforeScore": 18,
+      "afterScore": 55,
+      "delta": 37
     }
   ],
   "first3Rewrites": [

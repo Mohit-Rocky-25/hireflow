@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 17,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,9 +53,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 17,
+      "beforeScore": 9,
       "afterScore": 24,
-      "delta": 7
+      "delta": 15
     },
     {
       "skills": [

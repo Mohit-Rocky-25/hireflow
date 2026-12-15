@@ -1,8 +1,8 @@
 {
   "resumeId": "very_long",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 46,
-  "band": "Developing",
+  "score": 50,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "java",
@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -52,9 +52,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 46,
-      "afterScore": 49,
-      "delta": 3
+      "beforeScore": 50,
+      "afterScore": 50,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

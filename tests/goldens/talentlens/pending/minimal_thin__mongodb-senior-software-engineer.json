@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 22,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -9,12 +9,6 @@
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -62,41 +62,50 @@
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
       "relevance": 0.33
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React",
+        "TypeScript"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 22,
+      "beforeScore": 12,
       "afterScore": 22,
-      "delta": 0
+      "delta": 10
     },
     {
       "skills": [
+        "React",
         "TypeScript"
       ],
       "beforeScore": 22,
-      "afterScore": 22,
-      "delta": 0
+      "afterScore": 27,
+      "delta": 5
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 22,
+      "beforeScore": 27,
       "afterScore": 27,
-      "delta": 5
+      "delta": 0
     },
     {
       "skills": [

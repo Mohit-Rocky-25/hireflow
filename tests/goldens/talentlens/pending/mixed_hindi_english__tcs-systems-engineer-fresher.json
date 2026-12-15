@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 26,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -45,7 +45,7 @@
       "relevance": 0.42
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -57,17 +57,17 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 26,
-      "afterScore": 38,
-      "delta": 12
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 38,
-      "afterScore": 43,
-      "delta": 5
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "google-software-engineer-l3",
-  "score": 24,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,12 +55,19 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 12,
+      "afterScore": 28,
+      "delta": 16
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 24,
+      "beforeScore": 28,
       "afterScore": 31,
-      "delta": 7
+      "delta": 3
     },
     {
       "skills": [

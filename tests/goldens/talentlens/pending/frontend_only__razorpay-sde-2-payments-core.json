@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 27,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,17 +52,9 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 27,
-      "afterScore": 35,
-      "delta": 8
-    },
-    {
-      "skills": [
-        "Application Security"
-      ],
-      "beforeScore": 35,
-      "afterScore": 38,
-      "delta": 3
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

@@ -1,8 +1,8 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 42,
-  "band": "Developing",
+  "score": 31,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "react",
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
@@ -48,9 +48,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 42,
+      "beforeScore": 31,
       "afterScore": 45,
-      "delta": 3
+      "delta": 14
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 18,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,9 +53,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 18,
+      "beforeScore": 10,
       "afterScore": 25,
-      "delta": 7
+      "delta": 15
     },
     {
       "skills": [

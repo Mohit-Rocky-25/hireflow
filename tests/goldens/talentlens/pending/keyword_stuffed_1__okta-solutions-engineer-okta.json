@@ -1,0 +1,96 @@
+{
+  "resumeId": "keyword_stuffed_1",
+  "roleId": "okta-solutions-engineer-okta",
+  "score": 8,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "aws",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "ml",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "security",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 2,
+    "projectsCount": 2,
+    "bulletsCount": 0,
+    "skillsDetectedCount": 3
+  },
+  "projectsShown": [
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
+        "Machine Learning"
+      ],
+      "relevance": 0.26
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.26
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 8,
+      "afterScore": 38,
+      "delta": 30
+    },
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 38,
+      "afterScore": 44,
+      "delta": 6
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 44,
+      "afterScore": 51,
+      "delta": 7
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "DevOps: Docker, Kubernetes, AWS, GCP, Azure, Linux, Git, Jenkins, Terraform, Kafka, RabbitMQ",
+      "output": "DevOps: Docker, Kubernetes, AWS, GCP, Azure, Linux, Git, Jenkins, Terraform, Kafka, RabbitMQ"
+    },
+    {
+      "input": "Project 2: Used Kubernetes, AWS, PostgreSQL, Redis, and Spring Boot for projects.",
+      "output": "Project 2: Used Kubernetes, AWS, PostgreSQL, Redis, and Spring Boot for projects."
+    },
+    {
+      "input": "Databases: PostgreSQL, MySQL, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, Oracle, SQLite",
+      "output": "Databases: PostgreSQL, MySQL, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, Oracle, SQLite"
+    }
+  ],
+  "violations": []
+}

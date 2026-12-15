@@ -1,7 +1,7 @@
 {
   "resumeId": "typos_special_chars",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 21,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,16 +38,15 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-cdc-pipeline",
       "closes": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "relevance": 0.7
+      "relevance": 0.43
     },
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
@@ -58,20 +57,19 @@
     {
       "skills": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "beforeScore": 21,
-      "afterScore": 49,
-      "delta": 28
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 49,
-      "afterScore": 64,
-      "delta": 15
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

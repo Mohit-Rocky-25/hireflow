@@ -1,8 +1,8 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "google-software-engineer-l3",
-  "score": 35,
-  "band": "Developing",
+  "score": 53,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "dsa",
@@ -40,23 +40,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 53,
+      "afterScore": 53,
+      "delta": 0
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 35,
-      "afterScore": 42,
-      "delta": 7
+      "beforeScore": 53,
+      "afterScore": 53,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

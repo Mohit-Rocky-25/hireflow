@@ -1,8 +1,8 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 41,
-  "band": "Developing",
+  "score": 29,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "systemdesign",
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-epoll-async-eventloop",
+      "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
@@ -46,9 +46,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 41,
-      "afterScore": 49,
-      "delta": 8
+      "beforeScore": 29,
+      "afterScore": 48,
+      "delta": 19
     }
   ],
   "first3Rewrites": [

@@ -1,0 +1,84 @@
+{
+  "resumeId": "tier3_cs_student",
+  "roleId": "databricks-delivery-solutions-architect",
+  "score": 41,
+  "band": "Developing",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "databases",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 85
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [
+    "databases"
+  ],
+  "parseSummary": {
+    "sectionsCount": 4,
+    "projectsCount": 2,
+    "bulletsCount": 10,
+    "skillsDetectedCount": 3
+  },
+  "projectsShown": [
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-supply-chain-optimization",
+      "closes": [
+        "Python"
+      ],
+      "relevance": 0.4
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 41,
+      "afterScore": 42,
+      "delta": 1
+    },
+    {
+      "skills": [
+        "Python"
+      ],
+      "beforeScore": 42,
+      "afterScore": 42,
+      "delta": 0
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Databases & Tools: MongoDB, PostgreSQL, MySQL, Redis, Docker, Git, Postman",
+      "output": "Databases & Tools: MongoDB, PostgreSQL, MySQL, Redis, Docker, Git, Postman"
+    },
+    {
+      "input": "Languages: Java, JavaScript, Python, SQL, C++",
+      "output": "Languages: Java, JavaScript, Python, SQL, C++"
+    },
+    {
+      "input": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB",
+      "output": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB"
+    }
+  ],
+  "violations": []
+}

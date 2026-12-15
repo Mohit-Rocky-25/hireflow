@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 23,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -88,9 +88,9 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 23,
+      "beforeScore": 25,
       "afterScore": 37,
-      "delta": 14
+      "delta": 12
     },
     {
       "skills": [

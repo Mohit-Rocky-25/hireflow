@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 27,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,11 +34,11 @@
   },
   "projectsShown": [
     {
-      "id": "brief-ab-experimentation",
+      "id": "brief-database-engine",
       "closes": [
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
@@ -46,9 +46,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 27,
-      "afterScore": 43,
-      "delta": 16
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

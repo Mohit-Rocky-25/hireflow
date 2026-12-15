@@ -1,0 +1,97 @@
+{
+  "resumeId": "tier3_cs_student",
+  "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
+  "score": 10,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "devops",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 4,
+    "projectsCount": 2,
+    "bulletsCount": 10,
+    "skillsDetectedCount": 2
+  },
+  "projectsShown": [
+    {
+      "id": "brief-serverless-backend",
+      "closes": [
+        "Python",
+        "DevOps & CI/CD"
+      ],
+      "relevance": 0.34
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Python",
+        "DevOps & CI/CD"
+      ],
+      "beforeScore": 10,
+      "afterScore": 45,
+      "delta": 35
+    },
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 45,
+      "afterScore": 47,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "Concurrency"
+      ],
+      "beforeScore": 47,
+      "afterScore": 50,
+      "delta": 3
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Languages: Java, JavaScript, Python, SQL, C++",
+      "output": "Languages: Java, JavaScript, Python, SQL, C++"
+    },
+    {
+      "input": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS",
+      "output": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS"
+    },
+    {
+      "input": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB",
+      "output": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB"
+    }
+  ],
+  "violations": []
+}

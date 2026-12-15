@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 30,
+  "score": 31,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 30,
+      "beforeScore": 31,
       "afterScore": 35,
-      "delta": 5
+      "delta": 4
     }
   ],
   "first3Rewrites": [

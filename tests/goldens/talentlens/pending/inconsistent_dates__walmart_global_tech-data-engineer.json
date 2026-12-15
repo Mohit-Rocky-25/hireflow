@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "Python",
         "AWS"
@@ -55,8 +55,8 @@
         "AWS"
       ],
       "beforeScore": 17,
-      "afterScore": 24,
-      "delta": 7
+      "afterScore": 26,
+      "delta": 9
     }
   ],
   "first3Rewrites": [

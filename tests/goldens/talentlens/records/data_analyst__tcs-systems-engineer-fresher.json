@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 32,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,9 +59,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 32,
+      "beforeScore": 25,
       "afterScore": 35,
-      "delta": 3
+      "delta": 10
     },
     {
       "skills": [

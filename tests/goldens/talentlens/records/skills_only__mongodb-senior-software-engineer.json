@@ -1,17 +1,11 @@
 {
   "resumeId": "skills_only",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 19,
+  "score": 20,
   "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "mentioned",
-      "confidenceTag": "Low",
-      "score": 40
-    },
-    {
-      "id": "golang",
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
@@ -47,6 +41,12 @@
       "score": 40
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -58,45 +58,54 @@
     "sectionsCount": 1,
     "projectsCount": 0,
     "bulletsCount": 0,
-    "skillsDetectedCount": 6
+    "skillsDetectedCount": 5
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
       "relevance": 0.33
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React",
+        "TypeScript"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 19,
-      "afterScore": 45,
-      "delta": 26
+      "beforeScore": 20,
+      "afterScore": 43,
+      "delta": 23
     },
     {
       "skills": [
+        "React",
         "TypeScript"
       ],
-      "beforeScore": 45,
-      "afterScore": 49,
-      "delta": 4
+      "beforeScore": 43,
+      "afterScore": 50,
+      "delta": 7
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 49,
-      "afterScore": 51,
-      "delta": 2
+      "beforeScore": 50,
+      "afterScore": 58,
+      "delta": 8
     }
   ],
   "first3Rewrites": [

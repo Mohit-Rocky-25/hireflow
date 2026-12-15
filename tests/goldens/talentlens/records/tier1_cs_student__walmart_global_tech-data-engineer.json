@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 53,
+  "score": 62,
   "band": "Moderate",
   "perSkill": [
     {
@@ -41,7 +41,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "Python",
         "AWS"
@@ -55,8 +55,8 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 53,
-      "afterScore": 53,
+      "beforeScore": 62,
+      "afterScore": 62,
       "delta": 0
     }
   ],

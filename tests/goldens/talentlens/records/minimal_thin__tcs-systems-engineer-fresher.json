@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 25,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,7 +46,7 @@
       "relevance": 0.6
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,9 +59,9 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 25,
+      "beforeScore": 9,
       "afterScore": 25,
-      "delta": 0
+      "delta": 16
     },
     {
       "skills": [

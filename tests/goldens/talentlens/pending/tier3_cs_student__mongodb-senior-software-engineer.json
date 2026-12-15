@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 44,
+  "score": 42,
   "band": "Developing",
   "perSkill": [
     {
@@ -9,12 +9,6 @@
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "mentioned",
       "confidenceTag": "Low",
@@ -65,31 +65,23 @@
   },
   "projectsShown": [
     {
-      "id": "brief-api-gateway-scratch",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.35
+      "relevance": 0.34
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
-        "System Design"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 44,
-      "afterScore": 45,
-      "delta": 1
-    },
-    {
-      "skills": [
-        "TypeScript"
-      ],
-      "beforeScore": 45,
+      "beforeScore": 42,
       "afterScore": 47,
-      "delta": 2
+      "delta": 5
     },
     {
       "skills": [

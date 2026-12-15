@@ -1,17 +1,11 @@
 {
   "resumeId": "frontend_only",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 55,
-  "band": "Moderate",
+  "score": 15,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
-      "id": "golang",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -64,29 +64,29 @@
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "relevance": 0.45
+      "relevance": 0.44
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 55,
+      "beforeScore": 15,
       "afterScore": 59,
-      "delta": 4
+      "delta": 44
     },
     {
       "skills": [
-        "Java"
+        "AWS"
       ],
       "beforeScore": 59,
       "afterScore": 61,
@@ -94,19 +94,11 @@
     },
     {
       "skills": [
-        "AWS"
+        "DevOps & CI/CD"
       ],
       "beforeScore": 61,
       "afterScore": 62,
       "delta": 1
-    },
-    {
-      "skills": [
-        "DevOps & CI/CD"
-      ],
-      "beforeScore": 62,
-      "afterScore": 64,
-      "delta": 2
     }
   ],
   "first3Rewrites": [

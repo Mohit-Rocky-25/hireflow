@@ -1,7 +1,7 @@
 {
   "resumeId": "very_long",
   "roleId": "google-software-engineer-l3",
-  "score": 42,
+  "score": 35,
   "band": "Developing",
   "perSkill": [
     {
@@ -40,23 +40,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 35,
+      "afterScore": 45,
+      "delta": 10
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 42,
+      "beforeScore": 45,
       "afterScore": 49,
-      "delta": 7
+      "delta": 4
     }
   ],
   "first3Rewrites": [

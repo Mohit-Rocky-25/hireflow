@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 25,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -9,12 +9,6 @@
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "demonstrated",
       "confidenceTag": "High",
@@ -62,39 +62,41 @@
     "bulletsCount": 2,
     "skillsDetectedCount": 3
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-dag-task-runner",
+      "closes": [
+        "TypeScript",
+        "Concurrency"
+      ],
+      "relevance": 0.34
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 25,
-      "afterScore": 26,
-      "delta": 1
+      "beforeScore": 19,
+      "afterScore": 28,
+      "delta": 9
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 26,
-      "afterScore": 28,
-      "delta": 2
-    },
-    {
-      "skills": [
-        "TypeScript"
-      ],
       "beforeScore": 28,
-      "afterScore": 30,
-      "delta": 2
+      "afterScore": 34,
+      "delta": 6
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 30,
+      "beforeScore": 34,
       "afterScore": 35,
-      "delta": 5
+      "delta": 1
     },
     {
       "skills": [

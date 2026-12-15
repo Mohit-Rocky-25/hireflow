@@ -1,0 +1,99 @@
+{
+  "resumeId": "devops_sre",
+  "roleId": "okta-solutions-engineer-okta",
+  "score": 11,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "aws",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "security",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 70
+    },
+    {
+      "id": "systemdesign",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 70
+    }
+  ],
+  "strengths": [
+    "security",
+    "systemdesign"
+  ],
+  "parseSummary": {
+    "sectionsCount": 3,
+    "projectsCount": 0,
+    "bulletsCount": 5,
+    "skillsDetectedCount": 3
+  },
+  "projectsShown": [
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
+        "Machine Learning"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-fuse-virtual-filesystem",
+      "closes": [
+        "AWS"
+      ],
+      "relevance": 0.42
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 11,
+      "afterScore": 45,
+      "delta": 34
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 45,
+      "afterScore": 45,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 45,
+      "afterScore": 45,
+      "delta": 0
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Authored Infrastructure as Code (IaC) modules using Terraform to provision VPCs, security groups, RDS instances, and IAM roles across 3 regions.",
+      "output": "Authored Infrastructure as Code (IaC) modules using Terraform to provision VPCs, security groups, with [add: measured metric or scale, if applicable].\nRDS instances, and IAM roles across 3 regions, with [add: measured metric or scale, if applicable]."
+    },
+    {
+      "input": "Cloud & Orchestration: AWS, Kubernetes, Docker, Helm, ArgoCD, ECS",
+      "output": "Cloud & Orchestration: AWS, Kubernetes, Docker, Helm, ArgoCD, ECS"
+    },
+    {
+      "input": "// Intent: DevOps & Site Reliability Engineer with Kubernetes, Terraform, CI/CD pipelines, and observability focus.",
+      "output": "// Intent: DevOps & Site Reliability Engineer with Kubernetes, Terraform, CI/CD pipelines, and observability focus, with [add: measured metric, if available]."
+    }
+  ],
+  "violations": []
+}

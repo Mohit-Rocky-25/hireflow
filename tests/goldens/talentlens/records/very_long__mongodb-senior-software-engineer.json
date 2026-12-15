@@ -1,20 +1,14 @@
 {
   "resumeId": "very_long",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 38,
-  "band": "Developing",
+  "score": 31,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "demonstrated",
       "confidenceTag": "High",
@@ -62,27 +62,29 @@
     "bulletsCount": 80,
     "skillsDetectedCount": 3
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-dag-task-runner",
+      "closes": [
+        "TypeScript",
+        "Concurrency"
+      ],
+      "relevance": 0.34
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 38,
-      "afterScore": 39,
-      "delta": 1
+      "beforeScore": 31,
+      "afterScore": 41,
+      "delta": 10
     },
     {
       "skills": [
         "React"
-      ],
-      "beforeScore": 39,
-      "afterScore": 41,
-      "delta": 2
-    },
-    {
-      "skills": [
-        "TypeScript"
       ],
       "beforeScore": 41,
       "afterScore": 43,

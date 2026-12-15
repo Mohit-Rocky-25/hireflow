@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 33,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,9 +59,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 33,
+      "beforeScore": 18,
       "afterScore": 36,
-      "delta": 3
+      "delta": 18
     },
     {
       "skills": [

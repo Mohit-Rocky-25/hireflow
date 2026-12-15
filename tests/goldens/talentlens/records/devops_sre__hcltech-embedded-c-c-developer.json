@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 32,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,11 +34,11 @@
   },
   "projectsShown": [
     {
-      "id": "brief-ab-experimentation",
+      "id": "brief-database-engine",
       "closes": [
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
@@ -46,9 +46,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 32,
+      "beforeScore": 14,
       "afterScore": 38,
-      "delta": 6
+      "delta": 24
     }
   ],
   "first3Rewrites": [

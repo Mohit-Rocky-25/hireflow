@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_2",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 10,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,17 +53,17 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 10,
-      "afterScore": 25,
-      "delta": 15
+      "beforeScore": 6,
+      "afterScore": 27,
+      "delta": 21
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 25,
+      "beforeScore": 27,
       "afterScore": 35,
-      "delta": 10
+      "delta": 8
     }
   ],
   "first3Rewrites": [

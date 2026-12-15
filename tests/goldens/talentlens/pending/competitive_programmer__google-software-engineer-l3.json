@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "google-software-engineer-l3",
-  "score": 31,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,9 +57,9 @@
       "skills": [
         "Python"
       ],
-      "beforeScore": 31,
+      "beforeScore": 12,
       "afterScore": 35,
-      "delta": 4
+      "delta": 23
     },
     {
       "skills": [

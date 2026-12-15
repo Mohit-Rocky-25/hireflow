@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "google-software-engineer-l3",
-  "score": 20,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,23 +38,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 20,
-      "afterScore": 36,
-      "delta": 16
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "google-software-engineer-l3",
-  "score": 21,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,20 +55,27 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 12,
+      "afterScore": 25,
+      "delta": 13
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 21,
+      "beforeScore": 25,
       "afterScore": 28,
-      "delta": 7
+      "delta": 3
     },
     {
       "skills": [
         "Java"
       ],
       "beforeScore": 28,
-      "afterScore": 32,
-      "delta": 4
+      "afterScore": 34,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

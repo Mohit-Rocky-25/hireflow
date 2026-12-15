@@ -1,0 +1,81 @@
+{
+  "resumeId": "tier3_cs_student",
+  "roleId": "okta-solutions-engineer-okta",
+  "score": 40,
+  "band": "Developing",
+  "perSkill": [
+    {
+      "id": "aws",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "security",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 4,
+    "projectsCount": 2,
+    "bulletsCount": 10,
+    "skillsDetectedCount": 1
+  },
+  "projectsShown": [],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 40,
+      "afterScore": 40,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 40,
+      "afterScore": 42,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 42,
+      "afterScore": 46,
+      "delta": 4
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS",
+      "output": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS"
+    },
+    {
+      "input": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB",
+      "output": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB"
+    },
+    {
+      "input": "Core Fundamentals: DSA, Data Structures, Algorithms, OOP, System Design, DBMS",
+      "output": "Core Fundamentals: DSA, Data Structures, Algorithms, OOP, System Design, DBMS"
+    }
+  ],
+  "violations": []
+}

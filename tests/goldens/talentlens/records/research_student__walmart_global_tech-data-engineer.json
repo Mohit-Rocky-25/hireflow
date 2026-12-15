@@ -1,7 +1,7 @@
 {
   "resumeId": "research_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 34,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -41,7 +41,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-disaster-recovery-harness",
+      "id": "brief-kubernetes-operator",
       "closes": [
         "Databases & SQL",
         "AWS"
@@ -55,9 +55,9 @@
         "Databases & SQL",
         "AWS"
       ],
-      "beforeScore": 34,
+      "beforeScore": 12,
       "afterScore": 52,
-      "delta": 18
+      "delta": 40
     }
   ],
   "first3Rewrites": [

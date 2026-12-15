@@ -1,8 +1,8 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 47,
-  "band": "Developing",
+  "score": 22,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "react",
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
@@ -48,9 +48,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 47,
+      "beforeScore": 22,
       "afterScore": 47,
-      "delta": 0
+      "delta": 25
     }
   ],
   "first3Rewrites": [

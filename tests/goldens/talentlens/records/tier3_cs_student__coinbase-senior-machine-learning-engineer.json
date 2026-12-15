@@ -1,0 +1,97 @@
+{
+  "resumeId": "tier3_cs_student",
+  "roleId": "coinbase-senior-machine-learning-engineer",
+  "score": 9,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "aws",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "security",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 4,
+    "projectsCount": 2,
+    "bulletsCount": 10,
+    "skillsDetectedCount": 2
+  },
+  "projectsShown": [
+    {
+      "id": "brief-fraud-detection-ml",
+      "closes": [
+        "Python",
+        "Machine Learning"
+      ],
+      "relevance": 0.34
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Python",
+        "Machine Learning"
+      ],
+      "beforeScore": 9,
+      "afterScore": 41,
+      "delta": 32
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 41,
+      "afterScore": 43,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 43,
+      "afterScore": 46,
+      "delta": 3
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Languages: Java, JavaScript, Python, SQL, C++",
+      "output": "Languages: Java, JavaScript, Python, SQL, C++"
+    },
+    {
+      "input": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS",
+      "output": "Web Development: React, Node.js, Express, Spring Boot, HTML5, CSS3, Tailwind CSS"
+    },
+    {
+      "input": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB",
+      "output": "Campus Marketplace Web Application | React, Node.js, Express, MongoDB"
+    }
+  ],
+  "violations": []
+}

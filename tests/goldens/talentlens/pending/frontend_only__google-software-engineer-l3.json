@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "google-software-engineer-l3",
-  "score": 19,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,20 +55,27 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 6,
+      "afterScore": 23,
+      "delta": 17
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 19,
+      "beforeScore": 23,
       "afterScore": 26,
-      "delta": 7
+      "delta": 3
     },
     {
       "skills": [
         "Java"
       ],
       "beforeScore": 26,
-      "afterScore": 30,
-      "delta": 4
+      "afterScore": 32,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "google-software-engineer-l3",
-  "score": 22,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,20 +55,27 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 18,
+      "afterScore": 35,
+      "delta": 17
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 22,
+      "beforeScore": 35,
       "afterScore": 45,
-      "delta": 23
+      "delta": 10
     },
     {
       "skills": [
         "Java"
       ],
       "beforeScore": 45,
-      "afterScore": 55,
-      "delta": 10
+      "afterScore": 57,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

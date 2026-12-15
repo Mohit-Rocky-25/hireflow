@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 26,
+  "score": 21,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 26,
+      "beforeScore": 21,
       "afterScore": 34,
-      "delta": 8
+      "delta": 13
     }
   ],
   "first3Rewrites": [

@@ -1,8 +1,8 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 38,
-  "band": "Developing",
+  "score": 10,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "systemdesign",
@@ -32,23 +32,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-database-engine",
       "closes": [
-        "System Design",
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.42
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "System Design",
         "Databases & SQL"
       ],
-      "beforeScore": 38,
+      "beforeScore": 10,
+      "afterScore": 40,
+      "delta": 30
+    },
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 40,
       "afterScore": 44,
-      "delta": 6
+      "delta": 4
     }
   ],
   "first3Rewrites": [
