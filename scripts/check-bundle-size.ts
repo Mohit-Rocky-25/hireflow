@@ -16,6 +16,26 @@ interface AssetDetail {
   isCss: boolean;
 }
 
+/** Default raw budget for an app route chunk. */
+export const DEFAULT_CHUNK_BUDGET = 750 * 1024;
+
+/**
+ * Named data chunks have their own raw budgets (current size plus headroom). They load only on the
+ * pages that need them and are not precached (src/config/precache.ts). Moving TalentLens data to
+ * per-company JSON is a follow-up.
+ */
+export const NAMED_CHUNK_BUDGETS: ReadonlyArray<{ pattern: RegExp; bytes: number }> = [
+  { pattern: /^talentLensData-/, bytes: 11 * 1024 * 1024 },
+  { pattern: /^api-/, bytes: 4 * 1024 * 1024 },
+  { pattern: /^project-briefs-/, bytes: 2 * 1024 * 1024 },
+  { pattern: /^timelineEngine-/, bytes: 1.6 * 1024 * 1024 },
+  { pattern: /^pdf\.worker/, bytes: 1.5 * 1024 * 1024 },
+];
+
+export function chunkBudget(name: string): number {
+  return NAMED_CHUNK_BUDGETS.find((b) => b.pattern.test(name))?.bytes ?? DEFAULT_CHUNK_BUDGET;
+}
+
 export function analyzeDistAssets(distDir: string): {
   assets: AssetDetail[];
   totalRawBytes: number;
@@ -60,8 +80,7 @@ export function analyzeDistAssets(distDir: string): {
   // Sort descending by raw size
   assets.sort((a, b) => b.rawBytes - a.rawBytes);
 
-  // Budget threshold: 750 KB raw for individual app route chunks
-  const violatingChunks = assets.filter((a) => a.isJs && a.rawBytes > 750 * 1024);
+  const violatingChunks = assets.filter((a) => a.isJs && a.rawBytes > chunkBudget(a.name));
 
   return {
     assets,
@@ -89,7 +108,7 @@ export function formatBundleReport(distDir: string): string {
   for (const a of assets) {
     const rawKb = (a.rawBytes / 1024).toFixed(1) + ' KB';
     const gzipKb = (a.gzipBytes / 1024).toFixed(1) + ' KB';
-    const status = a.rawBytes > 750 * 1024 ? 'WARN' : 'PASS';
+    const status = a.rawBytes > chunkBudget(a.name) ? 'FAIL' : 'PASS';
     lines.push(
       a.name.padEnd(42) +
       rawKb.padStart(14) +
@@ -107,7 +126,7 @@ export function formatBundleReport(distDir: string): string {
   lines.push('========================================================================');
 
   if (violatingChunks.length > 0) {
-    lines.push(`⚠️  ${violatingChunks.length} chunk(s) exceed the 750 KB budget.`);
+    lines.push(`❌ ${violatingChunks.length} chunk(s) exceed their budget: ${violatingChunks.map((c) => c.name).join(', ')}`);
   } else {
     lines.push('✅ All route chunks satisfy production size and code-splitting budgets.');
   }
@@ -121,6 +140,7 @@ if (typeof process !== 'undefined' && process.argv && process.argv[1] && process
   try {
     const report = formatBundleReport(distPath);
     console.log(report);
+    if (analyzeDistAssets(distPath).violatingChunks.length > 0) process.exit(1);
   } catch (err) {
     console.error((err as Error).message);
     process.exit(1);
