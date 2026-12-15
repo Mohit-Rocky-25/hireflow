@@ -19,6 +19,7 @@ import { analyzeRoleMatch, AnalysisResult, requiredYearsForRole, detectProgressi
 import { TalentLensAiPanel } from '../../../../pages/demo/components/TalentLensAiPanel';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../../pages/demo/useTalentLensStore';
 import { ArrowLeft, Play, Sparkles, CheckCircle2, ShieldCheck, ChevronRight } from 'lucide-react';
+import { sortRolesForStudent } from '../../../../pages/demo/engine/roleOrder';
 
 export function SpruceCompanyRolesPage() {
   const { companySlug = '' } = useParams<{ companySlug: string }>();
@@ -26,7 +27,9 @@ export function SpruceCompanyRolesPage() {
   const { resumeText } = useTalentLensStore();
 
   const activeResumeText = resumeText?.trim() ? resumeText : DEMO_TALENTLENS_RESUME.text;
-  const company = useMemo(() => findCompanyBySlug(companySlug), [companySlug]);
+  const found = useMemo(() => findCompanyBySlug(companySlug), [companySlug]);
+  // Campus, intern and entry roles first; live job-board roles before representative ones.
+  const company = useMemo(() => (found ? { ...found, roles: sortRolesForStudent(found.roles || []) } : found), [found]);
 
   const [selectedRoleTitle, setSelectedRoleTitle] = useState<string>(
     () => company?.roles?.[0]?.title || ''
@@ -61,12 +64,13 @@ export function SpruceCompanyRolesPage() {
   const handleRunAnalysis = () => {
     if (!selectedRole) return;
     setIsAnalyzing(true);
+    // Yield one frame so the button shows its busy state; the analysis itself is synchronous.
     setTimeout(() => {
       const res = analyzeRoleMatch(activeResumeText, company, selectedRole);
       setAnalysisResult(res);
       setIsAnalyzing(false);
       window.scrollTo({ top: 400, behavior: 'smooth' });
-    }, 1200);
+    }, 0);
   };
 
   const roleTableData = company.roles.map((role) => ({
@@ -179,6 +183,9 @@ export function SpruceCompanyRolesPage() {
               data={roleTableData}
               keyExtractor={(r) => r.title}
             />
+            {company.roles.length === 0 && (company as any).noRolesNote && (
+              <p className="sp-body-sm text-sp-muted pt-4" data-testid="no-live-roles">{(company as any).noRolesNote}</p>
+            )}
           </div>
         </Card>
 
