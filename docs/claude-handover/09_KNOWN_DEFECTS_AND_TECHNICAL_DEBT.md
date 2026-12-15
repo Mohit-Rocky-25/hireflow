@@ -1,5 +1,10 @@
 # 09 — Known Defects and Technical Debt
 
+> **Update 15 Dec 2026.** Many items below were fixed after this file was written (V4/hybrid engines
+> retired, dev routes hidden in production, Resume Tailor removed). The current list of fixed and open
+> items is `docs/fix-plan/SUMMARY.md`; trust the code and `CLAUDE.md` over this file where they differ.
+
+
 All items below are directly verified in the current repository (`d7d5622a` + 6 uncommitted UI files).
 
 ---
