@@ -321,3 +321,69 @@ html[data-design="spruce"] #root {
 :root[data-design="spruce"][data-theme="dark"] .sp-body-lg {
   font-weight: 400;
 }
+
+/* ── Phone app shell (below 768px): bottom tab bar, safe areas, touch feel ── */
+html[data-design="spruce"] {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-design="spruce"] .sp-tabbar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+html[data-design="spruce"] .sp-sheet {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom) + 8px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 767px) {
+  html[data-design="spruce"] body {
+    /* Room for the tab bar so the last thing on every page can be reached. */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  html[data-design="spruce"] .sp-appbar {
+    padding-top: env(safe-area-inset-top);
+    height: calc(56px + env(safe-area-inset-top));
+  }
+  html[data-design="spruce"] .sp-footer-desktop {
+    display: none;
+  }
+  /* Horizontal rails: swipe through chips and cards instead of wrapping into tall stacks. */
+  html[data-design="spruce"] .sp-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+  }
+  html[data-design="spruce"] .sp-rail::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-design="spruce"] .sp-rail > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+}
+
+/* Landing hero title: Source Serif at display size, tight leading. */
+html[data-design="spruce"] .sp-landing-title {
+  font-family: var(--font-sp-serif);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 768px) {
+  html[data-design="spruce"] .sp-landing-title { font-size: 52px; }
+}
+@media (min-width: 1024px) {
+  html[data-design="spruce"] .sp-landing-title { font-size: 60px; }
+}
+html[data-design="spruce"] .sp-landing-hero {
+  background:
+    radial-gradient(60rem 30rem at 100% 0%, var(--sp-mint-50), transparent 60%),
+    var(--sp-canvas);
+}
