@@ -22,7 +22,18 @@ export interface PinnedRole {
   company: Company;
 }
 
-export function getPinned14Roles(): PinnedRole[] {
+const PINNED_ROLES_FIXTURE = path.join(process.cwd(), 'tests/goldens/talentlens/pinnedRoles.json');
+
+/**
+ * The 14 golden roles are frozen in tests/goldens/talentlens/pinnedRoles.json so the automated
+ * live-jobs sync cannot swap a posting under the goldens. Pass { fromLiveData: true } to re-pick
+ * them from the current catalogue (then refresh the fixture and goldens on purpose).
+ */
+export function getPinned14Roles(opts: { fromLiveData?: boolean } = {}): PinnedRole[] {
+  if (!opts.fromLiveData && fs.existsSync(PINNED_ROLES_FIXTURE)) {
+    const frozen = JSON.parse(fs.readFileSync(PINNED_ROLES_FIXTURE, 'utf8')) as PinnedRole[];
+    return frozen.map((p) => ({ ...p, company: { ...p.company, roles: [p.role] } as Company }));
+  }
   const targets = [
     { key: 'campus-fintech', desc: 'campus fintech unicorn', test: (c: any, r: any) => c.tier === 'Unicorn' && (c.industry.toLowerCase().includes('fintech') || c.industry.toLowerCase().includes('payments')) && r.title.toLowerCase().includes('sde') },
     { key: 'faang-sde', desc: 'FAANG-tier SDE', test: (c: any, r: any) => c.tier === 'FAANG' && r.title.toLowerCase().includes('software engineer') },

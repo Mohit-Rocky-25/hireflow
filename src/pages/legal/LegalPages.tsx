@@ -81,6 +81,20 @@ export function PrivacyPage() {
         </ul>
       </S>
 
+      <S h="Cookies and browser storage">
+        <ul className={ul}>
+          <li>
+            <strong className="text-white">Signing in:</strong> when you sign in with Google, our sign-in provider, Supabase, keeps a sign-in token in your browser&apos;s local storage so you stay signed in. Signing out removes it.
+          </li>
+          <li>
+            <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice and work you haven&apos;t saved to an account are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
+          </li>
+          <li>
+            HireFlow sets no advertising or tracking cookies, so there is nothing to accept or decline. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
+          </li>
+        </ul>
+      </S>
+
       <S h="Optional AI reading">
         <p>
           When you choose AI reading in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume before we show it. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.

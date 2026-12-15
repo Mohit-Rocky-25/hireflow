@@ -1,0 +1,1665 @@
+[
+  {
+    "roleId": "razorpay-sde-2-payments-core",
+    "category": "campus fintech unicorn",
+    "companyId": "razorpay",
+    "companyName": "Razorpay",
+    "companyTier": "Unicorn",
+    "roleTitle": "SDE-2 (Payments Core)",
+    "roleLevel": "Senior",
+    "role": {
+      "title": "SDE-2 (Payments Core)",
+      "level": "Senior",
+      "competencies": [
+        "nodejs",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "reqLevel": {
+        "nodejs": "expert",
+        "databases": "expert",
+        "security": "expert",
+        "systemdesign": "strong"
+      },
+      "desc": "UPI switch, card vault, and payment routing. Zero-downtime, idempotent at ₹2 lakh crore processed.",
+      "location": "Bangalore",
+      "employmentType": "Full-time",
+      "experienceLevel": "5+ years",
+      "aboutRole": "UPI switch, card vault, and payment routing. Zero-downtime, idempotent at ₹2 lakh crore processed. In this role at Razorpay you'll work on Payments Core, mainly with Node.js, SQL and REST APIs.",
+      "responsibilities": [
+        "Build and run the services behind Payments Core, mostly in Node.js, SQL and REST APIs",
+        "Write tests at the right level and keep the service deployable many times a day",
+        "Add metrics, logs and alerts so problems in Payments Core are caught before users report them",
+        "Profile slow paths and fix them: query plans, caching, connection pools, batching",
+        "Design APIs and data models that other teams depend on, and keep them backwards compatible",
+        "Lead the design of larger pieces of work and break them into steps for the team",
+        "Mentor engineers and raise the bar on code and design reviews"
+      ],
+      "requiredQualifications": [
+        "5+ years of experience in a similar role",
+        "Deep, production experience with Node.js, SQL and REST APIs",
+        "Solid grasp of data structures, databases, caching and distributed-system basics",
+        "Interest in Payments Core work at a fintech company",
+        "Clear written and spoken communication with engineers and non-engineers"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "nodejs",
+          "category": "framework",
+          "weight": 1
+        },
+        {
+          "skill": "databases",
+          "category": "database",
+          "weight": 1
+        },
+        {
+          "skill": "security",
+          "category": "concept",
+          "weight": 1
+        },
+        {
+          "skill": "systemdesign",
+          "category": "concept",
+          "weight": 0.9
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "nodejs",
+        "databases",
+        "security",
+        "systemdesign",
+        "SQL",
+        "REST APIs"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Recruiter Screening (30 mins)",
+        "Technical Assessment / Take-home Assignment",
+        "Technical Interview 1: Data Structures & Algorithms",
+        "Technical Interview 2: System Design & Domain Knowledge",
+        "Hiring Manager & Culture Fit Round"
+      ],
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "SDE-2 (Payments Core) at Razorpay (Bangalore)\nUPI switch, card vault, and payment routing. Zero-downtime, idempotent at ₹2 lakh crore processed. In this role at Razorpay you'll work on Payments Core, mainly with Node.js, SQL and REST APIs.\nWhat you will do:\n- Build and run the services behind Payments Core, mostly in Node.js, SQL and REST APIs\n- Write tests at the right level and keep the service deployable many times a day\n- Add metrics, logs and alerts so problems in Payments Core are caught before users report them\n- Profile slow paths and fix them: query plans, caching, connection pools, batching\n- Design APIs and data models that other teams depend on, and keep them backwards compatible\n- Lead the design of larger pieces of work and break them into steps for the team\n- Mentor engineers and raise the bar on code and design reviews\nWhat you need:\n- 5+ years of experience in a similar role\n- Deep, production experience with Node.js, SQL and REST APIs\n- Solid grasp of data structures, databases, caching and distributed-system basics\n- Interest in Payments Core work at a fintech company\n- Clear written and spoken communication with engineers and non-engineers",
+      "source": "Razorpay Engineering Competency Matrix (SDE 1-3)",
+      "sourceUrl": "https://razorpay.com/jobs",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "companyLevelCode": "Senior SDE",
+      "selectionProcess": [
+        {
+          "stage": "Screening: HackerRank Coding Assessment"
+        },
+        {
+          "stage": "Round 1: Data Structures, Algorithms & Problem Solving"
+        },
+        {
+          "stage": "Round 2: Low-Level Design (Machine Coding: Payment / Rate Limiter)"
+        },
+        {
+          "stage": "Round 3: High-Level System Design (PCI-DSS & Financial Idempotency)"
+        },
+        {
+          "stage": "Round 4: Engineering Manager & Cultural Alignment"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "logo": "R",
+      "gradient": "from-blue-800 to-blue-500",
+      "industry": "Fintech",
+      "hq": "Bangalore",
+      "tier": "Unicorn",
+      "hiring2023": 800,
+      "hiring2024": 650,
+      "trend": "stable",
+      "openRoles": 55,
+      "avgPackage": "₹25-52 LPA",
+      "glassdoor": 4.2,
+      "depth": "deep",
+      "dataStatus": "legacy_unaudited",
+      "editorial": false,
+      "source": "Razorpay Engineering Competency Matrix (SDE 1-3)",
+      "sourceUrl": "https://razorpay.com/jobs",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "campusProgramsCount": 1,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "google-software-engineer-l3",
+    "category": "FAANG-tier SDE",
+    "companyId": "google",
+    "companyName": "Google",
+    "companyTier": "FAANG",
+    "roleTitle": "Software Engineer L3",
+    "roleLevel": "Entry / SWE II",
+    "role": {
+      "title": "Software Engineer L3",
+      "level": "Entry / SWE II",
+      "competencies": [
+        "dsa",
+        "java",
+        "python",
+        "communication"
+      ],
+      "reqLevel": {
+        "dsa": "expert",
+        "java": "strong",
+        "python": "strong",
+        "communication": "strong"
+      },
+      "desc": "Entry-level SWE role (0-2 YOE). Executes well-scoped algorithmic and component tasks. 3 coding rounds + 1 Googleyness & Leadership (no system design).",
+      "location": "Bengaluru / Hyderabad, India (HQ: Mountain View, CA)",
+      "employmentType": "Full-time",
+      "experienceLevel": "0-2 years",
+      "aboutRole": "As a Software Engineer L3 at Google, you will join an engineering team solving planetary-scale problems. You will design, develop, test, and ship clean, highly performant code adhering to Google's engineering readability standards (go/readability). At L3, candidates are assessed rigorously on algorithmic problem solving, time/space complexity, edge cases, and cultural collaboration (Googleyness). There is NO system design round for L3 candidates.",
+      "responsibilities": [
+        "Design, implement, test, and deploy well-scoped features and microservice components.",
+        "Write clean, idiomatic, well-documented code adhering to strict style guides (C++, Java, Go, Python).",
+        "Participate actively in rigorous code reviews (CLs) and adhere to internal readability approvals.",
+        "Debug issues, write unit/integration tests with high coverage, and maintain system stability.",
+        "Collaborate with tech leads and senior peers to understand design trade-offs.",
+        "Participate in team on-call rotations and author post-mortems for minor operational incidents."
+      ],
+      "requiredQualifications": [
+        "Bachelor's or Master's degree in Computer Science, Engineering, or a related technical field.",
+        "0-2 years of software engineering experience or strong collegiate project track record.",
+        "Strong foundation in core data structures, algorithms, time/space complexity analysis.",
+        "Fluency in at least one modern language: Java, C++, Python, or Go.",
+        "Demonstrated ability to write clean, maintainable, and thoroughly tested code."
+      ],
+      "requiredSkills": [
+        {
+          "skill": "dsa",
+          "category": "concept",
+          "weight": 1
+        },
+        {
+          "skill": "java",
+          "category": "language",
+          "weight": 0.9
+        },
+        {
+          "skill": "python",
+          "category": "language",
+          "weight": 0.9
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Competitive programming background (Codeforces, LeetCode 300+, ICPC)",
+        "Open Source contributions to recognized repositories",
+        "Prior software engineering internships at high-growth or tech organizations"
+      ],
+      "toolsAndTech": [
+        "dsa",
+        "java",
+        "python",
+        "SQL",
+        "REST APIs"
+      ],
+      "softSkills": [
+        "Googleyness & Leadership",
+        "First-Principles Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Initial Recruiter Phone Screen (30 mins)",
+        "Technical Phone Interview - Coding & Problem Solving (45 mins)",
+        "Virtual Onsite Loop: 3 Coding Rounds (Data Structures, Algorithms) + 1 Googleyness & Leadership Round (NO System Design)",
+        "Hiring Committee (HC) Review & Team Matching (Strict 6-12 month cooling period on rejection)"
+      ],
+      "compensation": "₹32-45 LPA (Base ₹22-26L + Variable + RSUs)",
+      "benefits": [
+        "Comprehensive Health Insurance",
+        "Stock Options (Alphabet GSUs 4-year frontloaded)",
+        "Flexible Work Hours & Hybrid Model",
+        "Free Gourmet Meals & Micro-kitchens",
+        "Relocation Assistance"
+      ],
+      "fullText": "Job Title: Software Engineer L3\nCompany: Google\nLocation: Bengaluru / Hyderabad, India\nEmployment Type: Full-time\nExperience Level: 0-2 years\n\nAbout the Role:\nAs a Software Engineer L3 at Google, you will join an engineering team solving planetary-scale problems. You will design, develop, test, and ship clean, highly performant code adhering to Google's engineering readability standards. At L3, candidates are assessed rigorously on algorithmic problem solving, time/space complexity, edge cases, and cultural collaboration (Googleyness). There is NO system design round for L3 candidates.\n\nKey Responsibilities:\n• Design, implement, test, and deploy well-scoped features and microservice components.\n• Write clean, idiomatic, well-documented code adhering to strict style guides (C++, Java, Go, Python).\n• Participate actively in rigorous code reviews (CLs) and adhere to internal readability approvals.\n• Debug issues, write unit/integration tests with high coverage, and maintain system stability.\n• Collaborate with tech leads and senior peers to understand design trade-offs.\n\nRequired Qualifications:\n• Bachelor's or Master's degree in Computer Science, Engineering, or a related technical field.\n• 0-2 years of software engineering experience or strong collegiate project track record.\n• Strong foundation in core data structures, algorithms, time/space complexity analysis.\n• Fluency in at least one modern language: Java, C++, Python, or Go.\n\nRequired Skills & Technologies:\n• DSA\n• Java\n• Python\n• SQL\n• REST APIs\n\nHiring Process:\n1. Initial Recruiter Phone Screen (30 mins)\n2. Technical Phone Interview - Coding & Algorithms (45 mins)\n3. Virtual Onsite Loop: 3 Coding Rounds (DSA) + 1 Googleyness & Leadership Round (NO System Design)\n4. Hiring Committee (HC) Review & Team Matching (6-12 month cooldown on rejection)",
+      "source": "Google Engineering Competency Matrix (L3-L6)",
+      "sourceUrl": "https://careers.google.com/jobs/results/",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "selectionProcess": [
+        {
+          "stage": "Screening: Google Online Challenge (DSA & Coding)"
+        },
+        {
+          "stage": "Round 1: Algorithms & Data Structures (Problem Solving)"
+        },
+        {
+          "stage": "Round 2: Algorithms & Large-Scale Data Handling"
+        },
+        {
+          "stage": "Round 3: Systems Design & Architectural Scalability"
+        },
+        {
+          "stage": "Round 4: Googleyness & General Cognitive Ability (GCA)"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "google",
+      "name": "Google",
+      "logo": "G",
+      "gradient": "from-blue-500 to-cyan-400",
+      "industry": "Technology",
+      "hq": "Mountain View, CA",
+      "tier": "FAANG",
+      "hiring2023": 11000,
+      "hiring2024": 6500,
+      "trend": "down",
+      "openRoles": 380,
+      "avgPackage": "₹45-80 LPA",
+      "glassdoor": 4.4,
+      "depth": "deep",
+      "dataStatus": "legacy_unaudited",
+      "editorial": false,
+      "source": "Google Engineering Competency Matrix (L3-L6)",
+      "sourceUrl": "https://careers.google.com/jobs/results/",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "campusProgramsCount": 1,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "tcs-systems-engineer-fresher",
+    "category": "IT-services mass hiring",
+    "companyId": "tcs",
+    "companyName": "TCS",
+    "companyTier": "IT Services",
+    "roleTitle": "Systems Engineer (Fresher)",
+    "roleLevel": "Entry Level",
+    "role": {
+      "title": "Systems Engineer (Fresher)",
+      "level": "Entry Level",
+      "competencies": [
+        "java",
+        "databases",
+        "communication",
+        "dsa"
+      ],
+      "reqLevel": {
+        "java": "working",
+        "databases": "working",
+        "communication": "strong",
+        "dsa": "working"
+      },
+      "desc": "TCS NQT and CodeVita tests. BFSI, retail, and telecom client projects.",
+      "location": "Mumbai",
+      "employmentType": "Full-time",
+      "experienceLevel": "0–2 years",
+      "aboutRole": "TCS NQT and CodeVita tests. BFSI, retail, and telecom client projects. In this role at TCS you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+      "responsibilities": [
+        "Build and support applications for client programmes in Java, SQL and REST APIs",
+        "Fix defects and support releases in client environments",
+        "Turn client requirements into working, tested features",
+        "Learn the client’s domain and systems quickly after onboarding",
+        "Follow the delivery process: estimates, reviews, status updates",
+        "Learn the codebase and team practices with guidance from senior engineers",
+        "Pick up well-scoped tasks and grow into owning small features"
+      ],
+      "requiredQualifications": [
+        "0–2 years of experience (freshers welcome) in a similar role",
+        "Working knowledge of Java, SQL and REST APIs",
+        "Programming fundamentals in one language, plus SQL basics",
+        "A degree in computer science or a related field, or equivalent project work"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "java",
+          "category": "language",
+          "weight": 0.8
+        },
+        {
+          "skill": "databases",
+          "category": "database",
+          "weight": 0.8
+        },
+        {
+          "skill": "communication",
+          "category": "soft",
+          "weight": 0.9
+        },
+        {
+          "skill": "dsa",
+          "category": "concept",
+          "weight": 0.8
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "java",
+        "databases",
+        "dsa",
+        "SQL",
+        "REST APIs"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Recruiter Screening (30 mins)",
+        "Technical Assessment / Take-home Assignment",
+        "Technical Interview 1: Data Structures & Algorithms",
+        "Technical Interview 2: System Design & Domain Knowledge",
+        "Hiring Manager & Culture Fit Round"
+      ],
+      "compensation": "₹3.5-8 LPA (Entry)",
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "Systems Engineer (Fresher) at TCS (Mumbai)\nTCS NQT and CodeVita tests. BFSI, retail, and telecom client projects. In this role at TCS you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.\nWhat you will do:\n- Build and support applications for client programmes in Java, SQL and REST APIs\n- Fix defects and support releases in client environments\n- Turn client requirements into working, tested features\n- Learn the client’s domain and systems quickly after onboarding\n- Follow the delivery process: estimates, reviews, status updates\n- Learn the codebase and team practices with guidance from senior engineers\n- Pick up well-scoped tasks and grow into owning small features\nWhat you need:\n- 0–2 years of experience (freshers welcome) in a similar role\n- Working knowledge of Java, SQL and REST APIs\n- Programming fundamentals in one language, plus SQL basics\n- A degree in computer science or a related field, or equivalent project work",
+      "source": "TCS Global Enterprise Engineering & Digital Competency",
+      "sourceUrl": "https://tcs.com/careers",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "selectionProcess": [
+        {
+          "stage": "Screening: TCS NQT / Digital Coding Assessment"
+        },
+        {
+          "stage": "Round 1: Technical Interview (Core Java/Python, DBMS, SQL)"
+        },
+        {
+          "stage": "Round 2: Enterprise Cloud Architecture & Agile Methodologies"
+        },
+        {
+          "stage": "Round 3: Managerial & Global Client Delivery Readiness"
+        },
+        {
+          "stage": "Round 4: HR & Verification"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "tcs",
+      "name": "TCS",
+      "logo": "T",
+      "gradient": "from-blue-700 to-blue-500",
+      "industry": "IT Services",
+      "hq": "Mumbai",
+      "tier": "IT Services",
+      "hiring2023": 40000,
+      "hiring2024": 40000,
+      "trend": "stable",
+      "openRoles": 2800,
+      "avgPackage": "₹3.5-8 LPA (Entry)",
+      "glassdoor": 3.8,
+      "depth": "deep",
+      "dataStatus": "campus_verified",
+      "editorial": false,
+      "source": "Official National Campus Recruitment Programs (2026-27)",
+      "sourceUrl": "https://hireflow.internal/campus/tcs",
+      "lastVerified": null,
+      "confidence": "high",
+      "status": "verified",
+      "campusProgramsCount": 3,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "tac_security-full-stack-developer-security-saas",
+    "category": "startup full-stack",
+    "companyId": "tac_security",
+    "companyName": "TAC Security",
+    "companyTier": "Startup",
+    "roleTitle": "Full Stack Developer (Security SaaS)",
+    "roleLevel": "Full Stack",
+    "role": {
+      "title": "Full Stack Developer (Security SaaS)",
+      "level": "Full Stack",
+      "competencies": [
+        "react",
+        "typescript",
+        "nodejs"
+      ],
+      "reqLevel": {
+        "react": "strong",
+        "typescript": "strong",
+        "nodejs": "strong"
+      },
+      "desc": "Build enterprise risk reporting portals with dynamic executive summaries and trend analytics.",
+      "location": "Mumbai, India",
+      "employmentType": "Full-time",
+      "experienceLevel": "2–5 years",
+      "aboutRole": "Build enterprise risk reporting portals with dynamic executive summaries and trend analytics. In this role at TAC Security you'll work on Security SaaS, mainly with React, TypeScript and Node.js.",
+      "responsibilities": [
+        "Protect Security SaaS: find, fix and prevent security issues, using React, TypeScript and Node.js",
+        "Triage findings from scanners, bug bounty and audits, and drive fixes",
+        "Run threat models and security reviews for new features and services",
+        "Respond to security incidents and improve detection afterwards",
+        "Harden identity, access and secrets management across environments",
+        "Own features end to end with little supervision",
+        "Help newer engineers with reviews and pairing"
+      ],
+      "requiredQualifications": [
+        "2–5 years of experience in a similar role",
+        "Hands-on experience with React, TypeScript, Node.js and SQL",
+        "Understanding of common vulnerabilities (OWASP), identity and network security",
+        "Interest in Security SaaS work at a cybersecurity saas company",
+        "Clear written and spoken communication with engineers and non-engineers"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "react",
+          "category": "framework",
+          "weight": 0.9
+        },
+        {
+          "skill": "typescript",
+          "category": "language",
+          "weight": 0.9
+        },
+        {
+          "skill": "nodejs",
+          "category": "framework",
+          "weight": 0.9
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "CI/CD",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "react",
+        "typescript",
+        "nodejs",
+        "SQL",
+        "REST APIs",
+        "CI/CD"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Recruiter Screening (30 mins)",
+        "Technical Assessment / Take-home Assignment",
+        "Technical Interview 1: Data Structures & Algorithms",
+        "Technical Interview 2: System Design & Domain Knowledge",
+        "Hiring Manager & Culture Fit Round"
+      ],
+      "compensation": "₹10-18 LPA",
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "Full Stack Developer (Security SaaS) at TAC Security (Mumbai, India)\nBuild enterprise risk reporting portals with dynamic executive summaries and trend analytics. In this role at TAC Security you'll work on Security SaaS, mainly with React, TypeScript and Node.js.\nWhat you will do:\n- Protect Security SaaS: find, fix and prevent security issues, using React, TypeScript and Node.js\n- Triage findings from scanners, bug bounty and audits, and drive fixes\n- Run threat models and security reviews for new features and services\n- Respond to security incidents and improve detection afterwards\n- Harden identity, access and secrets management across environments\n- Own features end to end with little supervision\n- Help newer engineers with reviews and pairing\nWhat you need:\n- 2–5 years of experience in a similar role\n- Hands-on experience with React, TypeScript, Node.js and SQL\n- Understanding of common vulnerabilities (OWASP), identity and network security\n- Interest in Security SaaS work at a cybersecurity saas company\n- Clear written and spoken communication with engineers and non-engineers",
+      "source": "HireFlow Curated Dataset 2024-25",
+      "sourceUrl": null,
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "selectionProcess": [
+        {
+          "stage": "Screening: Automated Coding Assessment (Data Structures & Core CS)"
+        },
+        {
+          "stage": "Technical Round 1: Algorithms & Problem Solving"
+        },
+        {
+          "stage": "Technical Round 2: System Design, Architecture & Clean Code"
+        },
+        {
+          "stage": "Leadership & Cultural Alignment Interview"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "tac_security",
+      "name": "TAC Security",
+      "logo": "TAC",
+      "gradient": "from-cyan-600 to-blue-600",
+      "industry": "Cybersecurity SaaS",
+      "hq": "Mumbai, India",
+      "tier": "Startup",
+      "hiring2023": 400,
+      "hiring2024": 750,
+      "trend": "up",
+      "openRoles": 42,
+      "avgPackage": "₹10-24 LPA",
+      "glassdoor": 4.3,
+      "depth": "deep",
+      "dataStatus": "legacy_unaudited",
+      "editorial": false,
+      "source": "HireFlow curated company profile for TAC Security",
+      "sourceUrl": null,
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified"
+    }
+  },
+  {
+    "roleId": "walmart_global_tech-data-engineer",
+    "category": "GCC data engineer",
+    "companyId": "walmart_global_tech",
+    "companyName": "Walmart Global Tech",
+    "companyTier": "MNC",
+    "roleTitle": "Data Engineer",
+    "roleLevel": "Senior",
+    "role": {
+      "title": "Data Engineer",
+      "level": "Senior",
+      "competencies": [
+        "python",
+        "databases",
+        "aws",
+        "systemdesign"
+      ],
+      "reqLevel": {
+        "python": "expert",
+        "databases": "expert",
+        "aws": "strong"
+      },
+      "desc": "Petabyte-scale retail analytics on Azure. Real-time inventory tracking across 10,000+ stores.",
+      "location": "Bangalore",
+      "employmentType": "Full-time",
+      "experienceLevel": "5+ years",
+      "aboutRole": "Petabyte-scale retail analytics on Azure. Real-time inventory tracking across 10,000+ stores. In this role at Walmart Global Tech you'll work on catalogue, checkout and delivery, mainly with Python, AWS and SQL.",
+      "responsibilities": [
+        "Build and run the pipelines that move data for catalogue, checkout and delivery, using Python, AWS and SQL",
+        "Document datasets so other teams can find and use them",
+        "Tune slow jobs and storage costs as data volumes grow",
+        "Keep batch and streaming jobs reliable, with backfills and clear ownership",
+        "Model tables and data marts that analysts and data scientists can trust",
+        "Lead the design of larger pieces of work and break them into steps for the team",
+        "Mentor engineers and raise the bar on code and design reviews"
+      ],
+      "requiredQualifications": [
+        "5+ years of experience in a similar role",
+        "Deep, production experience with Python, AWS, SQL and REST APIs",
+        "Strong SQL and data-modelling skills, and experience with batch or streaming jobs",
+        "Clear written and spoken communication with engineers and non-engineers"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "python",
+          "category": "language",
+          "weight": 1
+        },
+        {
+          "skill": "databases",
+          "category": "database",
+          "weight": 1
+        },
+        {
+          "skill": "aws",
+          "category": "cloud",
+          "weight": 0.9
+        },
+        {
+          "skill": "systemdesign",
+          "category": "concept",
+          "weight": 0.8
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "python",
+        "databases",
+        "aws",
+        "systemdesign",
+        "SQL",
+        "REST APIs"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Recruiter Screening (30 mins)",
+        "Technical Assessment / Take-home Assignment",
+        "Technical Interview 1: Data Structures & Algorithms",
+        "Technical Interview 2: System Design & Domain Knowledge",
+        "Hiring Manager & Culture Fit Round"
+      ],
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "Data Engineer at Walmart Global Tech (Bangalore)\nPetabyte-scale retail analytics on Azure. Real-time inventory tracking across 10,000+ stores. In this role at Walmart Global Tech you'll work on catalogue, checkout and delivery, mainly with Python, AWS and SQL.\nWhat you will do:\n- Build and run the pipelines that move data for catalogue, checkout and delivery, using Python, AWS and SQL\n- Document datasets so other teams can find and use them\n- Tune slow jobs and storage costs as data volumes grow\n- Keep batch and streaming jobs reliable, with backfills and clear ownership\n- Model tables and data marts that analysts and data scientists can trust\n- Lead the design of larger pieces of work and break them into steps for the team\n- Mentor engineers and raise the bar on code and design reviews\nWhat you need:\n- 5+ years of experience in a similar role\n- Deep, production experience with Python, AWS, SQL and REST APIs\n- Strong SQL and data-modelling skills, and experience with batch or streaming jobs\n- Clear written and spoken communication with engineers and non-engineers",
+      "source": "Walmart Global Tech India SDE Engineering Competency",
+      "sourceUrl": "https://careers.walmart.com/",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "companyLevelCode": "Senior Software Engineer (IN)",
+      "selectionProcess": [
+        {
+          "stage": "Screening: HackerEarth Online Assessment"
+        },
+        {
+          "stage": "Round 1: Data Structures & Algorithms"
+        },
+        {
+          "stage": "Round 2: Low-Level Object Oriented Design & Machine Coding"
+        },
+        {
+          "stage": "Round 3: Distributed Systems Architecture (Omni-Channel Scale)"
+        },
+        {
+          "stage": "Round 4: Engineering Manager & Behavioral Interview"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "walmart_global_tech",
+      "name": "Walmart Global Tech",
+      "logo": "WMT",
+      "gradient": "from-blue-700 to-yellow-500",
+      "industry": "Retail Tech",
+      "hq": "Bangalore",
+      "tier": "MNC",
+      "hiring2023": 4000,
+      "hiring2024": 4500,
+      "trend": "up",
+      "openRoles": 600,
+      "avgPackage": "₹22-50 LPA",
+      "glassdoor": 4.2,
+      "depth": "deep",
+      "dataStatus": "campus_verified",
+      "editorial": false,
+      "source": "Official National Campus Recruitment Programs (2026-27)",
+      "sourceUrl": "https://hireflow.internal/campus/walmart",
+      "lastVerified": null,
+      "confidence": "high",
+      "status": "verified",
+      "aliasIds": [
+        "walmart"
+      ],
+      "campusProgramsCount": 1,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "hcltech-embedded-c-c-developer",
+    "category": "embedded/automotive",
+    "companyId": "hcltech",
+    "companyName": "HCLTech",
+    "companyTier": "IT Services",
+    "roleTitle": "Embedded C/C++ Developer",
+    "roleLevel": "Mid",
+    "role": {
+      "title": "Embedded C/C++ Developer",
+      "level": "Mid",
+      "competencies": [
+        "systemdesign",
+        "communication",
+        "databases"
+      ],
+      "reqLevel": {
+        "systemdesign": "working"
+      },
+      "desc": "Automotive (ADAS) and aero engineering services.",
+      "location": "Noida",
+      "employmentType": "Full-time",
+      "experienceLevel": "2–5 years",
+      "aboutRole": "Automotive (ADAS) and aero engineering services. In this role at HCLTech you'll work on client delivery programmes, mainly with SQL, REST APIs and CI/CD.",
+      "responsibilities": [
+        "Write and debug low-level software for client delivery programmes in SQL, REST APIs and CI/CD",
+        "Test on real hardware and in simulation, and track down hard-to-reproduce bugs",
+        "Follow coding and safety standards that apply to the product",
+        "Bring up new boards and drivers, and work closely with hardware teams",
+        "Optimise for memory, power and real-time limits",
+        "Own features end to end with little supervision",
+        "Help newer engineers with reviews and pairing"
+      ],
+      "requiredQualifications": [
+        "2–5 years of experience in a similar role",
+        "Hands-on experience with SQL, REST APIs and CI/CD",
+        "Strong C/C++ and understanding of microcontrollers, RTOS and hardware interfaces",
+        "Clear written and spoken communication with engineers and non-engineers"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "systemdesign",
+          "category": "concept",
+          "weight": 0.8
+        },
+        {
+          "skill": "communication",
+          "category": "soft",
+          "weight": 0.8
+        },
+        {
+          "skill": "databases",
+          "category": "database",
+          "weight": 0.8
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "CI/CD",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "systemdesign",
+        "databases",
+        "SQL",
+        "REST APIs",
+        "CI/CD"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Recruiter Screening (30 mins)",
+        "Technical Assessment / Take-home Assignment",
+        "Technical Interview 1: Data Structures & Algorithms",
+        "Technical Interview 2: System Design & Domain Knowledge",
+        "Hiring Manager & Culture Fit Round"
+      ],
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "Embedded C/C++ Developer at HCLTech (Noida)\nAutomotive (ADAS) and aero engineering services. In this role at HCLTech you'll work on client delivery programmes, mainly with SQL, REST APIs and CI/CD.\nWhat you will do:\n- Write and debug low-level software for client delivery programmes in SQL, REST APIs and CI/CD\n- Test on real hardware and in simulation, and track down hard-to-reproduce bugs\n- Follow coding and safety standards that apply to the product\n- Bring up new boards and drivers, and work closely with hardware teams\n- Optimise for memory, power and real-time limits\n- Own features end to end with little supervision\n- Help newer engineers with reviews and pairing\nWhat you need:\n- 2–5 years of experience in a similar role\n- Hands-on experience with SQL, REST APIs and CI/CD\n- Strong C/C++ and understanding of microcontrollers, RTOS and hardware interfaces\n- Clear written and spoken communication with engineers and non-engineers",
+      "source": "HCLTech Enterprise Engineering & Digital Trajectory",
+      "sourceUrl": "https://hcltech.com/careers",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "selectionProcess": [
+        {
+          "stage": "Screening: Online Aptitude & Coding Test"
+        },
+        {
+          "stage": "Round 1: Technical Fundamentals (Java/Python/.NET, SQL, Git)"
+        },
+        {
+          "stage": "Round 2: System Design & Cloud Integration"
+        },
+        {
+          "stage": "Round 3: Delivery Manager Interview"
+        },
+        {
+          "stage": "Round 4: HR Discussion"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "hcltech",
+      "name": "HCLTech",
+      "logo": "HCL",
+      "gradient": "from-blue-600 to-blue-400",
+      "industry": "IT Services",
+      "hq": "Noida",
+      "tier": "IT Services",
+      "hiring2023": 18000,
+      "hiring2024": 12000,
+      "trend": "down",
+      "openRoles": 1200,
+      "avgPackage": "₹3.5-10 LPA",
+      "glassdoor": 3.8,
+      "depth": "deep",
+      "dataStatus": "campus_verified",
+      "editorial": false,
+      "source": "Official National Campus Recruitment Programs (2026-27)",
+      "sourceUrl": "https://hireflow.internal/campus/hcltech",
+      "lastVerified": null,
+      "confidence": "high",
+      "status": "verified",
+      "aliasIds": [
+        "hcl"
+      ],
+      "campusProgramsCount": 1,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "gitlab-staff-software-engineer-security-foundations",
+    "category": "security engineer",
+    "companyId": "gitlab",
+    "companyName": "GitLab India",
+    "companyTier": "MNC",
+    "roleTitle": "Staff Software Engineer, Security Foundations",
+    "roleLevel": "Staff",
+    "role": {
+      "title": "Staff Software Engineer, Security Foundations",
+      "level": "Staff",
+      "desc": "Staff Software Engineer, Security Foundations at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, PostgreSQL, Ruby and Rust.",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "location": "Bangalore, India",
+      "employmentType": "Full-time",
+      "requiredQualifications": [
+        "Hands-on with DevSecOps, PostgreSQL, Ruby and Rust"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "PostgreSQL",
+        "Ruby",
+        "Rust"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "DevSecOps",
+        "PostgreSQL",
+        "Ruby",
+        "Rust"
+      ],
+      "team": "Sec Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8632446002",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "1c7b4a1d43458fd6ca508c68cbdef41e3cde4bb67bb06cc9da174e104194e557"
+    },
+    "company": {
+      "id": "gitlab",
+      "name": "GitLab India",
+      "logo": "GL",
+      "gradient": "from-orange-500 to-amber-600",
+      "industry": "Developer Tools",
+      "hq": "Remote - India",
+      "tier": "MNC",
+      "trend": "up",
+      "openRoles": 12,
+      "avgPackage": "₹38-75 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://about.gitlab.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "coinbase-senior-machine-learning-engineer",
+    "category": "ML engineer",
+    "companyId": "coinbase",
+    "companyName": "Coinbase India",
+    "companyTier": "MNC",
+    "roleTitle": "Senior Machine Learning Engineer",
+    "roleLevel": "Senior",
+    "role": {
+      "title": "Senior Machine Learning Engineer",
+      "level": "Senior",
+      "desc": "Senior Machine Learning Engineer at Coinbase India, Enterprise Applications (remote, open to India). The posting centres on Machine Learning, Python, System Design and Natural Language Processing, plus 5 more skills. It asks for 5+ years of experience.",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "location": "Remote - India",
+      "employmentType": "Remote (India eligible)",
+      "experienceLevel": "5+ years",
+      "requiredQualifications": [
+        "5+ years of relevant experience",
+        "Hands-on with Machine Learning, Python, System Design, Natural Language Processing, Deep Learning and Generative AI"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "System Design",
+        "Natural Language Processing",
+        "Deep Learning",
+        "Generative AI",
+        "AWS",
+        "Computer Vision",
+        "Security Compliance"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Machine Learning",
+        "Python",
+        "System Design",
+        "Natural Language Processing",
+        "Deep Learning",
+        "Generative AI",
+        "AWS",
+        "Computer Vision",
+        "Security Compliance"
+      ],
+      "team": "Enterprise Applications",
+      "source": "Official Coinbase India Greenhouse job board",
+      "sourceUrl": "https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "14c3cb45be517cf7e103b81bfaf8da555d409c1f46d5b4d6e6fd6707e21ecc23"
+    },
+    "company": {
+      "id": "coinbase",
+      "name": "Coinbase India",
+      "logo": "CB",
+      "gradient": "from-blue-600 to-indigo-800",
+      "industry": "Fintech",
+      "hq": "Hyderabad / Remote India",
+      "tier": "MNC",
+      "trend": "stable",
+      "openRoles": 7,
+      "avgPackage": "₹45-90 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://www.coinbase.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "google-frontend-engineer",
+    "category": "frontend",
+    "companyId": "google",
+    "companyName": "Google",
+    "companyTier": "FAANG",
+    "roleTitle": "Frontend Engineer",
+    "roleLevel": "L3/L4",
+    "role": {
+      "title": "Frontend Engineer",
+      "level": "L3/L4",
+      "competencies": [
+        "react",
+        "typescript",
+        "dsa",
+        "systemdesign"
+      ],
+      "reqLevel": {
+        "react": "expert",
+        "typescript": "strong",
+        "dsa": "strong",
+        "systemdesign": "strong"
+      },
+      "desc": "Google Search, Ads, and Workspace frontend. Angular/TypeScript ecosystem at scale.",
+      "location": "Mountain View, CA",
+      "employmentType": "Full-time",
+      "experienceLevel": "0–2 years",
+      "aboutRole": "Google Search, Ads, and Workspace frontend. Angular/TypeScript ecosystem at scale. In this role at Google you'll work on Google's core products, mainly with React, TypeScript and SQL.",
+      "responsibilities": [
+        "Build the web screens for Google's core products in React, TypeScript and SQL",
+        "Keep pages fast on mid-range phones and slow networks: bundle size, rendering, caching",
+        "Turn designs into accessible, responsive components and keep the shared component library tidy",
+        "Write unit and end-to-end tests for the flows users rely on most",
+        "Wire the UI to APIs with clear loading, empty and error states",
+        "Learn the codebase and team practices with guidance from senior engineers",
+        "Pick up well-scoped tasks and grow into owning small features"
+      ],
+      "requiredQualifications": [
+        "0–2 years of experience in a similar role",
+        "Working knowledge of React, TypeScript, SQL and REST APIs",
+        "Strong JavaScript fundamentals, browser rendering and web accessibility",
+        "A degree in computer science or a related field, or equivalent project work"
+      ],
+      "requiredSkills": [
+        {
+          "skill": "react",
+          "category": "framework",
+          "weight": 1
+        },
+        {
+          "skill": "typescript",
+          "category": "language",
+          "weight": 0.9
+        },
+        {
+          "skill": "dsa",
+          "category": "concept",
+          "weight": 0.9
+        },
+        {
+          "skill": "systemdesign",
+          "category": "concept",
+          "weight": 0.9
+        },
+        {
+          "skill": "SQL",
+          "category": "tool",
+          "weight": 0.7
+        },
+        {
+          "skill": "REST APIs",
+          "category": "tool",
+          "weight": 0.7
+        }
+      ],
+      "preferredSkills": [
+        "Open Source Contributions",
+        "Experience with high-scale systems",
+        "Cloud Certifications"
+      ],
+      "toolsAndTech": [
+        "react",
+        "typescript",
+        "dsa",
+        "systemdesign",
+        "SQL",
+        "REST APIs"
+      ],
+      "softSkills": [
+        "Problem Solving",
+        "Team Collaboration",
+        "Adaptability"
+      ],
+      "hiringProcess": [
+        "Initial Recruiter Phone Screen (30 mins)",
+        "Technical Phone Interview - Coding & Problem Solving (45-60 mins)",
+        "Virtual Onsite Loop: 4-5 rounds covering Data Structures, System Design, and Behavioral (Leadership Principles)",
+        "Hiring Committee Review"
+      ],
+      "compensation": "₹45-80 LPA",
+      "benefits": [
+        "Health Insurance",
+        "Stock Options (RSUs)",
+        "Flexible Work Hours",
+        "Wellness Allowance",
+        "Relocation Assistance"
+      ],
+      "fullText": "Frontend Engineer at Google (Mountain View, CA)\nGoogle Search, Ads, and Workspace frontend. Angular/TypeScript ecosystem at scale. In this role at Google you'll work on Google's core products, mainly with React, TypeScript and SQL.\nWhat you will do:\n- Build the web screens for Google's core products in React, TypeScript and SQL\n- Keep pages fast on mid-range phones and slow networks: bundle size, rendering, caching\n- Turn designs into accessible, responsive components and keep the shared component library tidy\n- Write unit and end-to-end tests for the flows users rely on most\n- Wire the UI to APIs with clear loading, empty and error states\n- Learn the codebase and team practices with guidance from senior engineers\n- Pick up well-scoped tasks and grow into owning small features\nWhat you need:\n- 0–2 years of experience in a similar role\n- Working knowledge of React, TypeScript, SQL and REST APIs\n- Strong JavaScript fundamentals, browser rendering and web accessibility\n- A degree in computer science or a related field, or equivalent project work",
+      "source": "Google Engineering Competency Matrix (L3-L6)",
+      "sourceUrl": "https://careers.google.com/jobs/results/",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "selectionProcess": [
+        {
+          "stage": "Screening: Google Online Challenge (DSA & Coding)"
+        },
+        {
+          "stage": "Round 1: Algorithms & Data Structures (Problem Solving)"
+        },
+        {
+          "stage": "Round 2: Algorithms & Large-Scale Data Handling"
+        },
+        {
+          "stage": "Round 3: Systems Design & Architectural Scalability"
+        },
+        {
+          "stage": "Round 4: Googleyness & General Cognitive Ability (GCA)"
+        }
+      ],
+      "dataStatus": "curated_benchmark",
+      "profileKind": "representative"
+    },
+    "company": {
+      "id": "google",
+      "name": "Google",
+      "logo": "G",
+      "gradient": "from-blue-500 to-cyan-400",
+      "industry": "Technology",
+      "hq": "Mountain View, CA",
+      "tier": "FAANG",
+      "hiring2023": 11000,
+      "hiring2024": 6500,
+      "trend": "down",
+      "openRoles": 380,
+      "avgPackage": "₹45-80 LPA",
+      "glassdoor": 4.4,
+      "depth": "deep",
+      "dataStatus": "legacy_unaudited",
+      "editorial": false,
+      "source": "Google Engineering Competency Matrix (L3-L6)",
+      "sourceUrl": "https://careers.google.com/jobs/results/",
+      "lastVerified": null,
+      "confidence": "low",
+      "status": "unverified",
+      "campusProgramsCount": 1,
+      "isCampusFeedActive": true
+    }
+  },
+  {
+    "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
+    "category": "DevOps/SRE",
+    "companyId": "gitlab",
+    "companyName": "GitLab India",
+    "companyTier": "MNC",
+    "roleTitle": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)",
+    "roleLevel": "Staff",
+    "role": {
+      "title": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)",
+      "level": "Staff",
+      "desc": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization) at GitLab India, Data Engineering (Bangalore, India). The posting centres on DevSecOps, Prometheus, Grafana and Machine Learning, plus 5 more skills.",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "location": "Bangalore, India",
+      "employmentType": "Full-time",
+      "requiredQualifications": [
+        "Hands-on with DevSecOps, Prometheus, Grafana, Machine Learning, Ruby and Distributed Tracing"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Ruby",
+        "Distributed Tracing",
+        "Real-Time Analytics",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "DevSecOps",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Ruby",
+        "Distributed Tracing",
+        "Real-Time Analytics",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "team": "Data Engineering",
+      "source": "Official GitLab India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8615268002",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "0a95c1144e24e4906ca3b8e4e67145ff93c3e5cf8b8d2f0c2a19d7e7117a72ce"
+    },
+    "company": {
+      "id": "gitlab",
+      "name": "GitLab India",
+      "logo": "GL",
+      "gradient": "from-orange-500 to-amber-600",
+      "industry": "Developer Tools",
+      "hq": "Remote - India",
+      "tier": "MNC",
+      "trend": "up",
+      "openRoles": 12,
+      "avgPackage": "₹38-75 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://about.gitlab.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "okta-solutions-engineer-okta",
+    "category": "sales/solutions engineer",
+    "companyId": "okta",
+    "companyName": "Okta India",
+    "companyTier": "MNC",
+    "roleTitle": "Solutions Engineer, Okta",
+    "roleLevel": "Mid-Level",
+    "role": {
+      "title": "Solutions Engineer, Okta",
+      "level": "Mid-Level",
+      "desc": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
+      "competencies": [
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "location": "Bengaluru, India",
+      "employmentType": "Full-time",
+      "experienceLevel": "5+ years",
+      "requiredQualifications": [
+        "5+ years of relevant experience",
+        "Hands-on with Feature Engineering, AWS, OAuth2 & JWT, REST APIs and Machine Learning"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "AWS",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Machine Learning"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Feature Engineering",
+        "AWS",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Machine Learning"
+      ],
+      "team": "SE Leadership & Shared Services",
+      "source": "Official Okta India Greenhouse job board",
+      "sourceUrl": "https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "c3261fa22c9799e528ce1e98482b9e196c74c081419ce125a4a78225ef21c21d"
+    },
+    "company": {
+      "id": "okta",
+      "name": "Okta India",
+      "logo": "OK",
+      "gradient": "from-blue-700 to-indigo-800",
+      "industry": "Identity & Security",
+      "hq": "Bengaluru, Karnataka",
+      "tier": "MNC",
+      "trend": "up",
+      "openRoles": 76,
+      "avgPackage": "₹38-75 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://www.okta.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "mongodb-senior-software-engineer",
+    "category": "lateral senior backend",
+    "companyId": "mongodb",
+    "companyName": "MongoDB India",
+    "companyTier": "MNC",
+    "roleTitle": "Senior Software Engineer",
+    "roleLevel": "Senior",
+    "role": {
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "desc": "Senior Software Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on System Design, Microservices, MongoDB and Java, plus 11 more skills. It asks for 6+ years of experience.",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "location": "Gurugram",
+      "employmentType": "Full-time",
+      "experienceLevel": "6+ years",
+      "requiredQualifications": [
+        "6+ years of relevant experience",
+        "Hands-on with System Design, Microservices, MongoDB, Java, Spring Boot and Kafka"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Microservices",
+        "MongoDB",
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "React",
+        "Data Modeling",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "JavaScript",
+        "Algorithms",
+        "Data Structures",
+        "Distributed Systems"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "System Design",
+        "Microservices",
+        "MongoDB",
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "React",
+        "Data Modeling",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "JavaScript",
+        "Algorithms",
+        "Data Structures",
+        "Distributed Systems"
+      ],
+      "team": "App Modernization ENG",
+      "source": "Official MongoDB India Greenhouse job board",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8323897",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "a3eba11bef0ac7d7e09ca05223fb5664b42de53f468a7ca18816ceac0ca81639"
+    },
+    "company": {
+      "id": "mongodb",
+      "name": "MongoDB India",
+      "logo": "M",
+      "gradient": "from-emerald-600 to-green-700",
+      "industry": "Technology",
+      "hq": "Bengaluru / Gurgaon",
+      "tier": "MNC",
+      "trend": "up",
+      "openRoles": 49,
+      "avgPackage": "₹35-70 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://www.mongodb.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "mongodb-engineering-manager",
+    "category": "lateral engineering manager",
+    "companyId": "mongodb",
+    "companyName": "MongoDB India",
+    "companyTier": "MNC",
+    "roleTitle": "Engineering Manager",
+    "roleLevel": "Engineering Manager",
+    "role": {
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "desc": "Engineering Manager at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 5 more skills. It asks for 6+ years of experience.",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "location": "Gurugram",
+      "employmentType": "Full-time",
+      "experienceLevel": "6+ years",
+      "requiredQualifications": [
+        "6+ years of relevant experience",
+        "Hands-on with MongoDB, AWS, Azure, GCP, Operating Systems and Feature Engineering"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Operating Systems",
+        "Feature Engineering",
+        "Go",
+        "Java",
+        "C#"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Operating Systems",
+        "Feature Engineering",
+        "Go",
+        "Java",
+        "C#"
+      ],
+      "team": "Atlas Core Data Services",
+      "source": "Official MongoDB India Greenhouse job board",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415234",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "474ffe631a160b54aa3f4b7bb7470420ab3a11b17e19641c86d891b1f6488bb8"
+    },
+    "company": {
+      "id": "mongodb",
+      "name": "MongoDB India",
+      "logo": "M",
+      "gradient": "from-emerald-600 to-green-700",
+      "industry": "Technology",
+      "hq": "Bengaluru / Gurgaon",
+      "tier": "MNC",
+      "trend": "up",
+      "openRoles": 49,
+      "avgPackage": "₹35-70 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://www.mongodb.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  },
+  {
+    "roleId": "databricks-delivery-solutions-architect",
+    "category": "one role from a tier not yet covered (Tier S)",
+    "companyId": "databricks",
+    "companyName": "Databricks India",
+    "companyTier": "Tier S",
+    "roleTitle": "Delivery Solutions Architect",
+    "roleLevel": "Staff",
+    "role": {
+      "title": "Delivery Solutions Architect",
+      "level": "Staff",
+      "desc": "Delivery Solutions Architect at Databricks India, Delivery Solutions Architects (Mumbai, India). The posting centres on Data Structures & Algorithms, Python and SQL. It asks for 10+ years of experience and a bachelor's degree.",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "location": "Mumbai, India",
+      "employmentType": "Full-time",
+      "experienceLevel": "10+ years",
+      "requiredQualifications": [
+        "10+ years of relevant experience",
+        "Bachelor’s degree",
+        "Hands-on with Data Structures & Algorithms, Python and SQL"
+      ],
+      "requiredSkills": [
+        "Data Structures & Algorithms",
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Data Structures & Algorithms",
+        "Python",
+        "SQL"
+      ],
+      "team": "Delivery Solutions Architects",
+      "source": "Official Databricks India Greenhouse job board",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8735814002",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "confidence": "high",
+      "status": "verified",
+      "isLiveVerified": true,
+      "dataStatus": "live_ats",
+      "contentHash": "68725640116c35ff0a2bda4d6ab950b35dd0f11dad70ebdcb8f14d8567b21f00"
+    },
+    "company": {
+      "id": "databricks",
+      "name": "Databricks India",
+      "logo": "DB",
+      "gradient": "from-orange-600 to-red-700",
+      "industry": "Data & AI Platform",
+      "hq": "Bengaluru, Karnataka",
+      "tier": "Tier S",
+      "trend": "up",
+      "openRoles": 45,
+      "avgPackage": "₹50-100 LPA",
+      "source": "Official job board (greenhouse), synced every 3 days",
+      "sourceUrl": "https://www.databricks.com",
+      "lastVerified": "2026-12-11T02:56:47.319Z",
+      "confidence": "high",
+      "status": "verified",
+      "dataStatus": "live_verified",
+      "depth": "deep",
+      "isLiveFeedActive": true,
+      "liveAts": "greenhouse",
+      "editorial": false
+    }
+  }
+]
