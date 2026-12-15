@@ -154,7 +154,7 @@ const STEPS = [
 const PROMISES = [
   {
     title: 'Every verdict shows its proof',
-    body: 'Each "shown in your work" quotes the exact line from your resume. Each "not found" is a real gap you can check yourself.',
+    body: 'Each "shown in your work" quotes the exact line from your resume. Each "not found" means HireFlow could not find it in your resume; skills it does not know are listed separately.',
   },
   {
     title: 'Nothing is made up',
@@ -170,7 +170,7 @@ const PROMISES = [
   },
   {
     title: 'Built for Indian early careers',
-    body: `${EMPLOYERS} employers from Indian startups to global firms, ${PROGRAMS} campus hiring programs, and salary bands in INR, not just US job boards.`,
+    body: `${EMPLOYERS} employers from Indian startups to global firms, ${C.liveOpenings} live openings from official job boards, ${PROGRAMS} campus hiring programs, and pay estimates in INR labelled by how well each is sourced.`,
   },
   {
     title: 'Honest about its limits',
@@ -183,9 +183,14 @@ const TOOLKIT = [
   { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
   { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
   { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
-  { name: 'Career Path', to: '/tools/career-path', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Levels, ladders, eligibility and a year-by-year roadmap from campus to the role you want.' },
+  { name: 'Pathways', to: '/tools/pathways', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Eligibility, rounds and dates for the campus programs freshers apply to, each linked to its official page.' },
+  { name: 'Career Path', to: '/tools/career-path', figure: '4', unit: 'views: levels, ladders, switches, roadmap', body: 'Levels, ladders and a year-by-year roadmap from campus to the role you want.' },
   { name: 'My Space', to: '/my-space', figure: '5', unit: 'views: home, scans, library, plan, account', body: 'Every scan, saved job description, resume version and plan item, linked back to the tool that made it.' },
 ];
+
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+/** Counted from the toolkit list so the heading cannot drift from the cards. */
+const TOOL_COUNT_WORD = NUMBER_WORDS[TOOLKIT.filter((t) => t.name !== 'My Space').length] ?? String(TOOLKIT.length - 1);
 
 const AUDIENCES = [
   {
@@ -213,7 +218,7 @@ const FAQ = [
   },
   {
     q: 'What happens to my resume?',
-    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to a free AI service (Google Gemini by default) to be read.',
+    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to a free AI service (Google Gemini by default; Groq, Cerebras, Mistral or OpenRouter when Gemini is busy) to be read.',
   },
   {
     q: 'Does the AI write my resume for me?',
@@ -425,7 +430,7 @@ function Toolkit({ v }: { v: Variant }) {
           <Heading
             v={v}
             eyebrow="Everything in one place"
-            title={<span id="lp-tools">Six tools that talk to each other.</span>}
+            title={<span id="lp-tools">{TOOL_COUNT_WORD} tools and My Space, all linked.</span>}
             lead="Free, linked, and built around the same resume. A gap found in one tool opens the fix in the next."
           />
           <Link to="/tools" className={`${s.btnGhost} shrink-0`}>

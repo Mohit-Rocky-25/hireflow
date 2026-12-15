@@ -30,6 +30,8 @@ const companyCounts = {
   legacyProfiles,
   employersWithRoles: COMPANIES.filter((c) => (c.roles?.length ?? 0) > 0).length,
   totalRoles: roleTotal,
+  liveOpenings: COMPANIES.reduce((s, c) => s + (c.roles || []).filter((r: any) => r.isLiveVerified).length, 0),
+  campusProgramRoles: COMPANIES.reduce((s, c) => s + (c.roles || []).filter((r: any) => r.isCampusProgram).length, 0),
 };
 
 const catalogCounts = {
