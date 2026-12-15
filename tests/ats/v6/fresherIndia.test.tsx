@@ -132,4 +132,23 @@ describe('Indian fresher regression suite', () => {
     expect(v6('R6', 'J1').fixFirst[0].rule).toBe('eligibility_check');
     expect(v6('R6', 'J1').fixFirst[0].text).toMatch(/backlog|CGPA/i);
   });
+
+  it('gives the same report for the same input twice', () => {
+    const a: any = runAtsEngine(file('R1'), file('J2'), { skipAi: true });
+    const b: any = runAtsEngine(file('R1'), file('J2'), { skipAi: true });
+    expect(JSON.stringify(b.result.v6)).toBe(JSON.stringify(a.result.v6));
+  });
+
+  it('keeps a keyword-stuffed resume below a strong one and never credits "currently learning"', () => {
+    for (const j of ['J1', 'J2', 'J3']) expect(v6('R4', j).fit.value, j).toBeLessThan(v6('R1', j).fit.value);
+    const r5 = v6('R5', 'J2');
+    expect(rowWith(r5, 'docker')!.level).toBe('contradicted');
+    expect(['missing', 'contradicted']).toContain(rowWith(r5, 'redis')!.level);
+  });
+
+  it('orders the 18 fresher pairs sensibly', () => {
+    expect(v6('R1', 'J2').fit.value).toBeGreaterThan(v6('R2', 'J2').fit.value);
+    expect(v6('R3', 'J3').fit.value).toBeGreaterThan(v6('R1', 'J3').fit.value);
+    expect(v6('R6', 'J1').fit.grade).toBe('D');
+  });
 });
