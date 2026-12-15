@@ -155337,6 +155337,7 @@ import { enrichCompanyWithCampusPrograms } from '../../data/market/campusProgram
 import { enrichCompanyWithBigTechGrounding } from '../../data/market/bigTechGroundingLoader';
 import { normalizeTier } from './engine/skillStateEngine';
 import { rewriteTemplatedRoles } from './roleProfileWriter';
+import { normalizeDisplayLevel } from './engine/levelNormalizer';
 
 export const COMPANIES: Company[] = rewriteTemplatedRoles(deduplicateCompanies<Company>(
   attachProvenance([
@@ -155350,7 +155351,15 @@ export const COMPANIES: Company[] = rewriteTemplatedRoles(deduplicateCompanies<C
   }
   const withLive = enrichCompanyWithLiveFeed(c);
   const withCampus = enrichCompanyWithCampusPrograms(withLive);
-  return enrichCompanyWithBigTechGrounding(withCampus);
+  const grounded = enrichCompanyWithBigTechGrounding(withCampus);
+  // Every role shows a level from one closed set; a job title stored as a level moves to jobFamily.
+  return {
+    ...grounded,
+    roles: (grounded.roles || []).map((r: any) => {
+      const { level, jobFamily } = normalizeDisplayLevel(r.level);
+      return { ...r, level, ...(jobFamily && !r.jobFamily ? { jobFamily } : {}) };
+    }),
+  };
 }));
 
 // TALENTLENS™ AI ENGINE v7 — 6-Layer Anti-Gaming Analysis

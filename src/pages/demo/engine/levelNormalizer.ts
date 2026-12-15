@@ -156,3 +156,37 @@ export function mapLevelToJdSeniority(canonicalLevel: CanonicalRoleLevel): 'entr
       return 'senior';
   }
 }
+
+// ── Display level: the closed set every TalentLens role shows ─────────────────
+export const DISPLAY_LEVELS = ['Intern', 'Entry / Fresher', 'Mid-Level', 'Senior', 'Lead / Staff', 'Manager', 'Unspecified'] as const;
+export type DisplayLevel = (typeof DISPLAY_LEVELS)[number];
+
+const LEVEL_TOKEN = /\b(?:intern|trainee|apprentice|entry|fresher|campus|graduate|junior|jr|mid|senior|sr|lead|staff|principal|distinguished|architect|manager|director|head|vp|associate|get|sde|swe|l\d+|e\d+|ict\d*|grade|band|mts|new\s+grad)\b/i;
+const JOB_WORD = /\b(?:engineer|engineering|analyst|scientist|developer|researcher|consultant|specialist|dba|sdet|devops|full\s+stack|appsec|secops|customer\s+success|product\s+manager|qa|support|designer)\b/i;
+const FROM_CANONICAL: Record<CanonicalRoleLevel, DisplayLevel> = { entry: 'Entry / Fresher', mid: 'Mid-Level', senior: 'Senior', lead: 'Lead / Staff' };
+
+/**
+ * The closed display level for a raw level string. A job title stored in the level field
+ * ("DevOps Engineer") is not a level: it becomes Unspecified and moves to jobFamily.
+ */
+export function normalizeDisplayLevel(raw?: string | null): { level: DisplayLevel; jobFamily?: string } {
+  const clean = (raw || '').trim();
+  if (!clean) return { level: 'Unspecified' };
+  const lower = clean.toLowerCase();
+  if ((DISPLAY_LEVELS as readonly string[]).includes(clean)) return { level: clean as DisplayLevel };
+  if (/\b(?:intern|internship|trainee|apprentice)\b/.test(lower)) return { level: 'Intern' };
+  if (/\b(?:fresher|campus|new\s+grad|graduate)\b/.test(lower)) return { level: 'Entry / Fresher' };
+  if (/\b(?:product\s+manager)\b/.test(lower) && !LEVEL_TOKEN.test(lower.replace(/product\s+manager/, ''))) {
+    return { level: 'Unspecified', jobFamily: clean };
+  }
+  if (/\b(?:manager|director|head\s+of|vp|vice\s+president|leadership)\b/.test(lower)) return { level: 'Manager' };
+  if (/\b(?:staff|principal|distinguished|fellow|architect)\b/.test(lower)) return { level: 'Lead / Staff' };
+  if (JOB_WORD.test(lower) && !LEVEL_TOKEN.test(lower)) return { level: 'Unspecified', jobFamily: clean };
+  const table = LEVEL_NORMALIZATION_TABLE[lower];
+  if (table) return { level: FROM_CANONICAL[table] };
+  if (/\b(?:lead|tech\s+lead|team\s+lead)\b/.test(lower)) return { level: 'Lead / Staff' };
+  if (/\b(?:senior|sr\.?|sde-?3|l5|l6|e5|e6|ict4|mts|grade\s*7)\b/.test(lower)) return { level: 'Senior' };
+  if (/\b(?:mid|sde-?2|l4|e4|ii|iii)\b/.test(lower)) return { level: 'Mid-Level' };
+  if (/\b(?:entry|junior|jr\.?|associate|sde-?1|l1|l2|l3|get)\b/.test(lower)) return { level: 'Entry / Fresher' };
+  return { level: 'Unspecified' };
+}
