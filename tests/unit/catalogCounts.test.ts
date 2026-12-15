@@ -44,6 +44,16 @@ describe('catalogue counts shown in the UI', () => {
     expect(roleTotal(CATALOG_COMPANIES)).toBe(counts.totalRoles);
   });
 
+  it('copy facts into the light catalogue without inventing missing ones', () => {
+    const byId = new Map(COMPANIES.map((c) => [c.id, c]));
+    for (const lite of CATALOG_COMPANIES) {
+      const src: any = byId.get(lite.id);
+      expect(lite.avgPackage).toBe(src.avgPackage || undefined);
+      expect(lite.indiaOffices).toEqual(src.indiaOffices || []);
+      lite.roles.forEach((r, i) => expect(r.location).toBe(src.roles[i].location || undefined));
+    }
+  });
+
   it('still open an employer by the id of a record merged into it', () => {
     expect(findCompanyBySlug('microsoft_in', COMPANIES)?.name).toBe('Microsoft');
     expect(findCompanyBySlug('amazon_in', COMPANIES)?.name).toBe('Amazon');
