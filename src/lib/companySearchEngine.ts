@@ -614,12 +614,14 @@ export function deduplicateCompanies<T extends SearchableCompany>(companies: T[]
   const map = new Map<string, T>();
 
   const mergeInto = (target: T, source: T) => {
-    const titles = new Set((target.roles || []).map(r => normalizeText(r.title)));
+    // A role is the same role only at the same level: "Software Engineer" entry and senior both stay.
+    const roleKey = (r: any) => `${normalizeText(r.title)}|${normalizeText(String(r.level ?? ''))}`;
+    const titles = new Set((target.roles || []).map(roleKey));
     (source.roles || []).forEach(r => {
-      const titleNorm = normalizeText(r.title);
-      if (!titles.has(titleNorm)) {
+      const key = roleKey(r);
+      if (!titles.has(key)) {
         target.roles.push(r);
-        titles.add(titleNorm);
+        titles.add(key);
       }
     });
     // Keep maximum values for metrics

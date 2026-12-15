@@ -26,10 +26,20 @@ export const EMPLOYER_NAME_MERGES: Readonly<Record<string, string>> = {
   eygds: 'ey',
   kpmggs: 'kpmg',
   tataconsultancyservices: 'tcs',
+  hcltechnologies: 'hcltech',
 };
 
 /** Normalised name key used for merging (same rule as the keys above). */
 export function employerKey(name: string): string {
-  const clean = (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // "Tata Consultancy Services (TCS)" and "Infosys Limited" name the same employers as
+  // "Tata Consultancy Services" and "Infosys": drop a bracketed short name and a legal suffix.
+  const base = (name || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(?:private\s+limited|pvt\.?\s+ltd\.?|limited|ltd\.?|inc\.?|llp|corporation|corp\.?)\s*$/g, '')
+    .replace(/[^a-z0-9]/g, '');
+  const raw = (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (EMPLOYER_NAME_MERGES[raw]) return EMPLOYER_NAME_MERGES[raw];
+  const clean = base || raw;
   return EMPLOYER_NAME_MERGES[clean] ?? clean;
 }

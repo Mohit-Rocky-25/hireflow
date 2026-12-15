@@ -10615,6 +10615,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Tata Consultancy Services. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Tata Consultancy Services. Extensive multi-round evaluation. In this role at TCS you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.3-7.5 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Fix defects and support releases in client environments",
+          "Turn client requirements into working, tested features",
+          "Learn the client’s domain and systems quickly after onboarding"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -10638,6 +10665,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Tata Consultancy Services. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Tata Consultancy Services. Extensive multi-round evaluation. In this role at TCS you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.3-7.5 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Size opportunities and support decisions with clear, simple analysis"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -11485,6 +11539,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Infosys. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Infosys. Extensive multi-round evaluation. In this role at Infosys you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.6-8.0 LPA",
+        "location": "Bangalore, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Fix defects and support releases in client environments"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -11508,6 +11589,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Infosys. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Infosys. Extensive multi-round evaluation. In this role at Infosys you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.6-8.0 LPA",
+        "location": "Bangalore, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Document metric definitions so everyone reads the same numbers"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -16287,6 +16395,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Full Stack Developer",
+        "level": "Mid-Level",
+        "experienceLevel": "2–5 years",
+        "desc": "End-to-end web application development for client projects.",
+        "aboutRole": "End-to-end web application development for client projects. In this role at Wipro you'll work on client delivery programmes, mainly with React, Node.js and SQL.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "react",
+          "nodejs",
+          "databases",
+          "dsa"
+        ],
+        "responsibilities": [
+          "Ship features end to end for client delivery programmes: database, API and UI, using React, Node.js and SQL",
+          "Trim slow pages and slow queries that users notice",
+          "Fix production issues wherever they sit in the stack",
+          "Write tests across the stack and keep the release pipeline green"
+        ],
+        "requiredQualifications": [
+          "2–5 years of experience in a similar role",
+          "Hands-on experience with React, Node.js, SQL and REST APIs",
+          "Comfort across databases, APIs and front-end code",
+          "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Data Analyst",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -16337,6 +16473,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "5+ years of experience in a similar role",
           "Deep, production experience with Kubernetes, AWS, SQL and REST APIs",
           "Linux, networking and scripting basics, plus CI/CD experience",
+          "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Technical Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Leading development teams, client interaction, and architecture design.",
+        "aboutRole": "Leading development teams, client interaction, and architecture design. In this role at Wipro you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "systemdesign",
+          "leadership",
+          "communication"
+        ],
+        "responsibilities": [
+          "Design, build and ship features for client delivery programmes using Java, SQL and REST APIs",
+          "Work with product and design to shape what gets built",
+          "Improve performance and reliability of the services you own",
+          "Debug production issues and make sure they do not come back"
+        ],
+        "requiredQualifications": [
+          "8+ years of experience in a similar role",
+          "Deep, production experience with Java, SQL and REST APIs",
+          "Strong data structures, algorithms and system design fundamentals",
           "Clear written and spoken communication with engineers and non-engineers"
         ],
         "preferredQualifications": []
@@ -16423,6 +16587,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Wipro. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Wipro. Extensive multi-round evaluation. In this role at Wipro you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-6.5 LPA",
+        "location": "Bangalore, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Fix defects and support releases in client environments",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -16446,6 +16637,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Wipro. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Wipro. Extensive multi-round evaluation. In this role at Wipro you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-6.5 LPA",
+        "location": "Bangalore, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Size opportunities and support decisions with clear, simple analysis",
+          "Document metric definitions so everyone reads the same numbers",
+          "Write SQL to pull and clean data, and check numbers against their source"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -17239,6 +17457,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at HCLTech. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at HCLTech. Extensive multi-round evaluation. In this role at HCLTech you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.25-6.0 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Fix defects and support releases in client environments"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -17262,6 +17507,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at HCLTech. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at HCLTech. Extensive multi-round evaluation. In this role at HCLTech you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.25-6.0 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Size opportunities and support decisions with clear, simple analysis"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -18057,6 +18329,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Tech Mahindra. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Tech Mahindra. Extensive multi-round evaluation. In this role at Tech Mahindra you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.25-5.5 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -18080,6 +18379,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Tech Mahindra. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Tech Mahindra. Extensive multi-round evaluation. In this role at Tech Mahindra you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.25-5.5 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Size opportunities and support decisions with clear, simple analysis"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -18871,6 +19197,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Cognizant. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Cognizant. Extensive multi-round evaluation. In this role at Cognizant you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.0-6.7 LPA",
+        "location": "Teaneck, NJ",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Learn the client’s domain and systems quickly after onboarding"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -18894,6 +19247,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Cognizant. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Cognizant. Extensive multi-round evaluation. In this role at Cognizant you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.0-6.7 LPA",
+        "location": "Teaneck, NJ",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Size opportunities and support decisions with clear, simple analysis",
+          "Document metric definitions so everyone reads the same numbers",
+          "Write SQL to pull and clean data, and check numbers against their source"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -19518,6 +19898,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Full Stack Developer",
+        "level": "Mid-Level",
+        "experienceLevel": "2–5 years",
+        "desc": "End-to-end web application development for client projects.",
+        "aboutRole": "End-to-end web application development for client projects. In this role at LTIMindtree you'll work on client delivery programmes, mainly with React, Node.js and SQL.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "react",
+          "nodejs",
+          "databases",
+          "dsa"
+        ],
+        "responsibilities": [
+          "Ship features end to end for client delivery programmes: database, API and UI, using React, Node.js and SQL",
+          "Own a feature from first design to rollout and the metrics after launch",
+          "Keep APIs and front-end contracts in step as both sides change",
+          "Write tests across the stack and keep the release pipeline green"
+        ],
+        "requiredQualifications": [
+          "2–5 years of experience in a similar role",
+          "Hands-on experience with React, Node.js, SQL and REST APIs",
+          "Comfort across databases, APIs and front-end code",
+          "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Data Analyst",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -19650,6 +20058,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "2–5 years of experience in a similar role",
           "Hands-on experience with SQL, REST APIs, CI/CD and Agile",
           "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Security Analyst",
+        "level": "Mid-Level",
+        "experienceLevel": "2–5 years",
+        "desc": "Vulnerability scanning, penetration testing, and compliance.",
+        "aboutRole": "Vulnerability scanning, penetration testing, and compliance. In this role at LTIMindtree you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "security",
+          "python",
+          "communication"
+        ],
+        "responsibilities": [
+          "Protect client delivery programmes: find, fix and prevent security issues, using Python, SQL and REST APIs",
+          "Harden identity, access and secrets management across environments",
+          "Respond to security incidents and improve detection afterwards",
+          "Run threat models and security reviews for new features and services"
+        ],
+        "requiredQualifications": [
+          "2–5 years of experience in a similar role",
+          "Hands-on experience with Python, SQL, REST APIs and CI/CD",
+          "Understanding of common vulnerabilities (OWASP), identity and network security",
           "Clear written and spoken communication with engineers and non-engineers"
         ],
         "preferredQualifications": []
@@ -30086,6 +30521,31 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Embedded Software Engineer",
+        "level": "Intern",
+        "experienceLevel": "0–2 years",
+        "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
+        "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Bosch Global Software Technologies you'll work on a multi-tenant product used by businesses, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
+        "compensation": "₹8-22 LPA",
+        "competencies": [
+          "dsa",
+          "testing"
+        ],
+        "responsibilities": [
+          "Write and debug low-level software for a multi-tenant product used by businesses in Embedded C / C++ and RTOS & Task Scheduling",
+          "Optimise for memory, power and real-time limits",
+          "Bring up new boards and drivers, and work closely with hardware teams",
+          "Follow coding and safety standards that apply to the product"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Embedded C / C++ and RTOS & Task Scheduling",
+          "Strong C/C++ and understanding of microcontrollers, RTOS and hardware interfaces",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Automotive Software Engineer",
         "level": "Intern",
         "experienceLevel": "Intern",
@@ -35842,6 +36302,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Capgemini. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Capgemini. Extensive multi-round evaluation. In this role at Capgemini you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.25-7.5 LPA",
+        "location": "Paris, France",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Fix defects and support releases in client environments"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -35865,6 +36352,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Capgemini. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Capgemini. Extensive multi-round evaluation. In this role at Capgemini you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.25-7.5 LPA",
+        "location": "Paris, France",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Document metric definitions so everyone reads the same numbers",
+          "Size opportunities and support decisions with clear, simple analysis",
+          "Track key metrics and explain week-on-week changes to the team"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -36377,6 +36891,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Systems Engineer at Accenture. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Systems Engineer at Accenture. Extensive multi-round evaluation. In this role at Accenture you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.5-12.0 LPA",
+        "location": "Dublin, Ireland",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Python, SQL and REST APIs",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Software Developer",
         "level": "Entry / Fresher",
         "experienceLevel": "0–2 years",
@@ -36400,6 +36941,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "0–2 years of experience (freshers welcome) in a similar role",
           "Working knowledge of Java, SQL and REST APIs",
           "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Campus recruitment for Data Analyst at Accenture. Extensive multi-round evaluation.",
+        "aboutRole": "Campus recruitment for Data Analyst at Accenture. Extensive multi-round evaluation. In this role at Accenture you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹4.5-12.0 LPA",
+        "location": "Dublin, Ireland",
+        "competencies": [
+          "communication",
+          "databases",
+          "python"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Size opportunities and support decisions with clear, simple analysis",
+          "Document metric definitions so everyone reads the same numbers",
+          "Write SQL to pull and clean data, and check numbers against their source"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
           "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
@@ -36909,6 +37477,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Core application development and maintenance.",
+        "aboutRole": "Core application development and maintenance. In this role at IBM you'll work on IBM's core products, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "dsa",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Java, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Follow the delivery process: estimates, reviews, status updates"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Java, SQL and REST APIs",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Test Automation Engineer",
         "level": "Mid-Level",
         "experienceLevel": "2–5 years",
@@ -36988,6 +37584,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with React, Node.js, SQL and REST APIs",
           "Comfort across databases, APIs and front-end code",
           "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Data processing, ETL pipelines, and dashboard creation.",
+        "aboutRole": "Data processing, ETL pipelines, and dashboard creation. In this role at IBM you'll work on IBM's core products, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "python",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for IBM's core products in Python, SQL and REST APIs",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Document metric definitions so everyone reads the same numbers"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
       },
@@ -39233,6 +39856,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Core application development and maintenance.",
+        "aboutRole": "Core application development and maintenance. In this role at Deloitte you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "dsa",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Java, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Fix defects and support releases in client environments",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Java, SQL and REST APIs",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Test Automation Engineer",
         "level": "Mid-Level",
         "experienceLevel": "2–5 years",
@@ -39312,6 +39963,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with React, Node.js, SQL and REST APIs",
           "Comfort across databases, APIs and front-end code",
           "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Data processing, ETL pipelines, and dashboard creation.",
+        "aboutRole": "Data processing, ETL pipelines, and dashboard creation. In this role at Deloitte you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "python",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Document metric definitions so everyone reads the same numbers"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
       },
@@ -39742,6 +40420,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Core application development and maintenance.",
+        "aboutRole": "Core application development and maintenance. In this role at PwC you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "dsa",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Java, SQL and REST APIs",
+          "Follow the delivery process: estimates, reviews, status updates",
+          "Learn the client’s domain and systems quickly after onboarding",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Java, SQL and REST APIs",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Test Automation Engineer",
         "level": "Mid-Level",
         "experienceLevel": "2–5 years",
@@ -39821,6 +40527,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with React, Node.js, SQL and REST APIs",
           "Comfort across databases, APIs and front-end code",
           "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Data processing, ETL pipelines, and dashboard creation.",
+        "aboutRole": "Data processing, ETL pipelines, and dashboard creation. In this role at PwC you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "python",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Document metric definitions so everyone reads the same numbers",
+          "Size opportunities and support decisions with clear, simple analysis",
+          "Track key metrics and explain week-on-week changes to the team"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
       },
@@ -40251,6 +40984,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Core application development and maintenance.",
+        "aboutRole": "Core application development and maintenance. In this role at EY you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "dsa",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Java, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Fix defects and support releases in client environments",
+          "Turn client requirements into working, tested features"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Java, SQL and REST APIs",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Test Automation Engineer",
         "level": "Mid-Level",
         "experienceLevel": "2–5 years",
@@ -40330,6 +41091,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with React, Node.js, SQL and REST APIs",
           "Comfort across databases, APIs and front-end code",
           "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Data processing, ETL pipelines, and dashboard creation.",
+        "aboutRole": "Data processing, ETL pipelines, and dashboard creation. In this role at EY you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "python",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Document metric definitions so everyone reads the same numbers"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
       },
@@ -40760,6 +41548,34 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Systems Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Core application development and maintenance.",
+        "aboutRole": "Core application development and maintenance. In this role at KPMG you'll work on client delivery programmes, mainly with Java, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "java",
+          "dsa",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build and support applications for client programmes in Java, SQL and REST APIs",
+          "Write clear documentation for handover and support teams",
+          "Turn client requirements into working, tested features",
+          "Fix defects and support releases in client environments"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience (freshers welcome) in a similar role",
+          "Working knowledge of Java, SQL and REST APIs",
+          "Programming fundamentals in one language, plus SQL basics",
+          "A degree in computer science or a related field, or equivalent project work"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Test Automation Engineer",
         "level": "Mid-Level",
         "experienceLevel": "2–5 years",
@@ -40839,6 +41655,33 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with React, Node.js, SQL and REST APIs",
           "Comfort across databases, APIs and front-end code",
           "Clear written and spoken communication with engineers and non-engineers"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Data Analyst",
+        "level": "Entry / Fresher",
+        "experienceLevel": "0–2 years",
+        "desc": "Data processing, ETL pipelines, and dashboard creation.",
+        "aboutRole": "Data processing, ETL pipelines, and dashboard creation. In this role at KPMG you'll work on client delivery programmes, mainly with Python, SQL and REST APIs.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "python",
+          "databases",
+          "communication"
+        ],
+        "responsibilities": [
+          "Build dashboards and reports for client delivery programmes in Python, SQL and REST APIs",
+          "Write SQL to pull and clean data, and check numbers against their source",
+          "Track key metrics and explain week-on-week changes to the team",
+          "Size opportunities and support decisions with clear, simple analysis"
+        ],
+        "requiredQualifications": [
+          "0–2 years of experience in a similar role",
+          "Working knowledge of Python, SQL, REST APIs and CI/CD",
+          "Strong SQL and spreadsheet skills, and a clear way of presenting numbers",
+          "A degree in computer science or a related field, or equivalent project work"
         ],
         "preferredQualifications": []
       },
