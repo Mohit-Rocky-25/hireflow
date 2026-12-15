@@ -4,7 +4,7 @@ import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
-    <footer className="bg-sp-canvas-soft border-t border-sp-hairline py-12 transition-colors">
+    <footer className="bg-sp-canvas-soft border-t border-sp-hairline py-8 md:py-12 transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           {/* Brand */}

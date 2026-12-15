@@ -28,7 +28,8 @@ export function PageHeader({
     <HeroBand
       compact
       breadcrumb={
-        <div className="flex flex-col gap-3">
+        // Phones get Back from the app bar and Home from the tab bar, so this row is for larger screens.
+        <div className="hidden md:flex flex-col gap-3">
           {showNavigationButtons && (
             <div className="flex items-center gap-2">
               <Button

@@ -11,6 +11,7 @@ import { CinematicLoader } from './components/Loader/CinematicLoader';
 import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
 import { DesignGate } from './components/common/DesignGate';
+import { MobileTabBar } from './designs/spruce/layout/MobileTabBar';
 import {
   SpruceLandingPage,
   SpruceToolsHubPage,
@@ -271,6 +272,7 @@ export default function App() {
           )}
           <CloudSyncBanner />
           <RouteChangeHandler />
+          <SpruceTabBarGate />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               {import.meta.env.DEV && <Route path="/__spruce" element={<SpruceGalleryPage />} />}
@@ -384,4 +386,10 @@ export default function App() {
       </AuthProvider>
     </ToolErrorBoundary>
   );
+}
+
+/** Spruce on phones: the app-style tab bar on every route. */
+function SpruceTabBarGate() {
+  const design = useTheme((s) => s.design);
+  return design === 'spruce' ? <MobileTabBar /> : null;
 }
