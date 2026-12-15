@@ -9259,7 +9259,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used DSA, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used DSA, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:sql",
@@ -9294,7 +9294,7 @@
                 "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:mysql",
@@ -9314,7 +9314,7 @@
                 "text": "You used PostgreSQL. Say in a bullet how it carries over to MySQL."
               }
             ],
-            "fix": "Not on your resume. If you have used MySQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used MySQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -9374,7 +9374,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "duties:microservices",
@@ -19385,7 +19385,7 @@
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Only listed. Add one work or project bullet that shows where you used CSS3.",
-          "JavaScript is missing. Open its Project Brief to build proof you can show."
+          "JavaScript is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -20870,7 +20870,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used JavaScript, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used JavaScript, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:css",
@@ -20901,7 +20901,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Testing Library, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Testing Library, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -20921,7 +20921,7 @@
                 "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:rest_apis",
@@ -20936,7 +20936,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used RESTful APIs, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used RESTful APIs, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:graphql",
@@ -20951,7 +20951,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used GraphQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used GraphQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "duties:design_systems",
@@ -21099,7 +21099,7 @@
           },
           {
             "rule": "build_it",
-            "text": "JavaScript is missing. Open its Project Brief to build proof you can show.",
+            "text": "JavaScript is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
             "rowId": "required:javascript"
           }
         ],
@@ -38735,7 +38735,7 @@
                 "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used SQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used SQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -38755,7 +38755,7 @@
                 "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:mysql",
@@ -38830,7 +38830,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "duties:microservices",
@@ -47275,7 +47275,7 @@
                 "text": "You used MySQL. Say in a bullet how it carries over to PostgreSQL."
               }
             ],
-            "fix": "Not on your resume. If you have used PostgreSQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used PostgreSQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:redis",
@@ -47290,7 +47290,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Redis, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Redis, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:cpp|go|java|or_cpp_or_go_or_java",
@@ -47323,7 +47323,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used DSA, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used DSA, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:sql",
@@ -47343,7 +47343,7 @@
                 "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used SQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used SQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -47358,7 +47358,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:mysql",
@@ -47388,7 +47388,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Git, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Git, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:docker",
@@ -47403,7 +47403,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Docker, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Docker, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:linux",
@@ -47418,7 +47418,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Linux, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Linux, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:stakeholder_communication",
@@ -47433,7 +47433,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "duties:microservices",
@@ -58405,7 +58405,7 @@
                 "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
               }
             ],
-            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:mysql",
@@ -58425,7 +58425,7 @@
                 "text": "You used PostgreSQL. Say in a bullet how it carries over to MySQL."
               }
             ],
-            "fix": "Not on your resume. If you have used MySQL, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used MySQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -58485,7 +58485,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet; if not, open its Project Brief."
+            "fix": "Not on your resume. If you have used Stakeholder Management & Communication, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "duties:microservices",
