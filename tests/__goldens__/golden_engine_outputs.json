@@ -8878,9 +8878,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 86,
-          "low": 86,
-          "high": 86
+          "value": 88,
+          "low": 88,
+          "high": 88
         },
         "counts": {
           "required": {
@@ -9171,6 +9171,14 @@
               "Git",
               "Linux"
             ]
+          },
+          {
+            "id": "boilerplate",
+            "label": "No objective or declaration block",
+            "kind": "pass_fail",
+            "score": 1,
+            "detail": "No Career Objective or Declaration block.",
+            "examples": []
           }
         ],
         "fixFirst": [
@@ -20354,9 +20362,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 90,
-          "low": 90,
-          "high": 90
+          "value": 91,
+          "low": 91,
+          "high": 91
         },
         "counts": {
           "required": {
@@ -20686,6 +20694,14 @@
             "examples": [
               "CSS3"
             ]
+          },
+          {
+            "id": "boilerplate",
+            "label": "No objective or declaration block",
+            "kind": "pass_fail",
+            "score": 1,
+            "detail": "No Career Objective or Declaration block.",
+            "examples": []
           }
         ],
         "fixFirst": [
@@ -37442,9 +37458,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 63,
-          "low": 63,
-          "high": 63
+          "value": 56,
+          "low": 56,
+          "high": 56
         },
         "counts": {
           "required": {
@@ -37739,6 +37755,16 @@
               "Git",
               "Docker",
               "Linux"
+            ]
+          },
+          {
+            "id": "boilerplate",
+            "label": "No objective or declaration block",
+            "kind": "pass_fail",
+            "score": 0,
+            "detail": "Cut the Career Objective block first; use the space for one more project bullet with a result.",
+            "examples": [
+              "OBJECTIVE"
             ]
           }
         ],
@@ -45376,9 +45402,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 60,
-          "low": 60,
-          "high": 60
+          "value": 53,
+          "low": 53,
+          "high": 53
         },
         "counts": {
           "required": {
@@ -45665,6 +45691,16 @@
               "Java",
               "Java",
               "SQL"
+            ]
+          },
+          {
+            "id": "boilerplate",
+            "label": "No objective or declaration block",
+            "kind": "pass_fail",
+            "score": 0,
+            "detail": "Cut the Career Objective block first; use the space for one more project bullet with a result.",
+            "examples": [
+              "OBJECTIVE"
             ]
           }
         ],
@@ -55759,9 +55795,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 88,
-          "low": 88,
-          "high": 88
+          "value": 89,
+          "low": 89,
+          "high": 89
         },
         "counts": {
           "required": {
@@ -56053,6 +56089,14 @@
               "Docker",
               "Linux"
             ]
+          },
+          {
+            "id": "boilerplate",
+            "label": "No objective or declaration block",
+            "kind": "pass_fail",
+            "score": 1,
+            "detail": "No Career Objective or Declaration block.",
+            "examples": []
           }
         ],
         "fixFirst": [

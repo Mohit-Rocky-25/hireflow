@@ -110,4 +110,5 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   action_verbs: { action: 'Start each of these with what you did: Built, Designed, Reduced, Led.', examplesLabel: 'Starts weakly' },
   measured_results: { action: 'Add a number you actually measured: time saved, users, records, % change. Skip it if you did not measure one.', examplesLabel: 'No number yet' },
   skills_used: { action: 'Move these skills into a work or project bullet that shows where you used them.', examplesLabel: 'Only in your skills list' },
+  boilerplate: { action: 'Delete these blocks; recruiters skip them and they push your projects down the page.', examplesLabel: 'Blocks to cut' },
 };

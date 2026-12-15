@@ -61,7 +61,8 @@ export interface QualityCheck {
     | 'length'
     | 'action_verbs'
     | 'measured_results'
-    | 'skills_used';
+    | 'skills_used'
+    | 'boilerplate';
   label: string;
   /** 0 to 1. Pass/fail checks are 0 or 1; ratio checks are the ratio itself. */
   score: number;

@@ -93,6 +93,9 @@ export function orderFixFirst(
   // 5. The weakest quality check.
   const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];
   if (weakest) add({ rule: 'quality', text: `${weakest.label}: ${weakest.detail}` });
+  // Boilerplate is the cheapest fix a fresher can make: always say what to cut.
+  const boiler = checks.find((c) => c.id === 'boilerplate' && c.score < 1);
+  if (boiler && boiler !== weakest) add({ rule: 'quality', text: boiler.detail });
   return out;
 }
 
@@ -186,6 +189,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     isFresher: input.isFresher,
     measuredRatio: input.audit.metricsRatio,
     rows: scoredRows,
+    resumeText: input.resumeText,
   });
   const coverage = jdCoverage(lines);
   const unsectioned = !jdHasSections(input.jd.specification);
