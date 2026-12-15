@@ -8,6 +8,7 @@ import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { levelForSkill, type DirectMention } from './levels';
+import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
 function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
@@ -80,7 +81,9 @@ export function buildRequirementRows(
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const mentions = ids.flatMap((id) => mentionIndex.get(id) ?? []);
+    // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
+    const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
+    const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
     const lv = levelForSkill(sr, mentions);
     const label = sr.satisfiedByCanonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : sr.canonical;
     rows.push({

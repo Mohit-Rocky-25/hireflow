@@ -37189,8 +37189,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 9/12",
-            "score": 27
+            "fitStatus": "Low current fit · Grade D · Required shown 10/12",
+            "score": 30
           }
         ],
         "strongestEvidence": [],
@@ -37201,7 +37201,6 @@
           "Redis"
         ],
         "missingCompetencies": [
-          "SQL",
           "Caching Strategies",
           "Stakeholder Management & Communication"
         ],
@@ -37210,9 +37209,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Stakeholder Management & Communication",
         "threeNextActions": [
-          "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used Java."
+          "Only listed. Add one work or project bullet that shows where you used Java.",
+          "Only listed. Add one work or project bullet that shows where you used PostgreSQL."
         ]
       },
       "audit": {
@@ -38599,8 +38598,8 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 27,
-          "low": 27,
+          "value": 30,
+          "low": 30,
           "high": 32,
           "grade": "D",
           "notEligible": false,
@@ -38617,8 +38616,8 @@
           "required": {
             "work": 0,
             "project": 0,
-            "listed": 9,
-            "missing": 3,
+            "listed": 10,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -38725,17 +38724,12 @@
               "sql"
             ],
             "label": "SQL",
-            "level": "missing",
-            "resumeQuote": null,
+            "level": "listed",
+            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it."
-              }
-            ],
-            "fix": "Not on your resume. If you have used SQL, add a bullet that shows where; if not, plan a small project that uses it."
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "required:caching_strategies",
@@ -38913,25 +38907,20 @@
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
             "score": 0,
-            "detail": "0 of 10 are used in a work or project bullet.",
+            "detail": "0 of 11 are used in a work or project bullet.",
             "examples": [
               "Java",
               "PostgreSQL",
               "Redis",
               "Java",
               "DSA",
+              "SQL",
               "MySQL",
-              "Git",
-              "Docker"
+              "Git"
             ]
           }
         ],
         "fixFirst": [
-          {
-            "rule": "name_it",
-            "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:sql"
-          },
           {
             "rule": "name_it",
             "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
@@ -38941,9 +38930,14 @@
             "rule": "use_it",
             "text": "Only listed. Add one work or project bullet that shows where you used Java.",
             "rowId": "required:go|java"
+          },
+          {
+            "rule": "use_it",
+            "text": "Only listed. Add one work or project bullet that shows where you used PostgreSQL.",
+            "rowId": "required:postgresql"
           }
         ],
-        "summary": "Shows 9 of 12 Required items, 0 in work or projects; 9 only listed, 3 missing.",
+        "summary": "Shows 10 of 12 Required items, 0 in work or projects; 10 only listed, 2 missing.",
         "learning": {
           "items": [
             {
@@ -45740,8 +45734,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 3/12",
-            "score": 8
+            "fitStatus": "Low current fit · Grade D · Required shown 4/12",
+            "score": 10
           }
         ],
         "strongestEvidence": [],
@@ -45755,7 +45749,7 @@
           "PostgreSQL",
           "Redis",
           "DSA",
-          "SQL"
+          "Caching Strategies"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -45763,7 +45757,7 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "You used MySQL. Say in a bullet how it carries over to PostgreSQL.",
-          "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
+          "Only listed. Add one work or project bullet that shows where you used Java.",
           "Only listed. Add one work or project bullet that shows where you used Java."
         ]
       },
@@ -47202,8 +47196,8 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 8,
-          "low": 8,
+          "value": 10,
+          "low": 10,
           "high": 13,
           "grade": "D",
           "notEligible": false,
@@ -47220,8 +47214,8 @@
           "required": {
             "work": 0,
             "project": 0,
-            "listed": 3,
-            "missing": 9,
+            "listed": 4,
+            "missing": 8,
             "contradicted": 0
           },
           "preferred": {
@@ -47333,17 +47327,12 @@
               "sql"
             ],
             "label": "SQL",
-            "level": "missing",
-            "resumeQuote": null,
+            "level": "listed",
+            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it."
-              }
-            ],
-            "fix": "Not on your resume. If you have used SQL, add a bullet that shows where; if not, plan a small project that uses it."
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "required:caching_strategies",
@@ -47518,10 +47507,11 @@
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
             "score": 0,
-            "detail": "0 of 3 are used in a work or project bullet.",
+            "detail": "0 of 4 are used in a work or project bullet.",
             "examples": [
               "Java",
               "Java",
+              "SQL",
               "MySQL"
             ]
           }
@@ -47533,17 +47523,17 @@
             "rowId": "required:postgresql"
           },
           {
-            "rule": "name_it",
-            "text": "Your resume suggests SQL but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:sql"
+            "rule": "use_it",
+            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "rowId": "required:go|java"
           },
           {
             "rule": "use_it",
             "text": "Only listed. Add one work or project bullet that shows where you used Java.",
-            "rowId": "required:go|java"
+            "rowId": "required:cpp|go|java|or_cpp_or_go_or_java"
           }
         ],
-        "summary": "Shows 3 of 12 Required items, 0 in work or projects; 3 only listed, 9 missing.",
+        "summary": "Shows 4 of 12 Required items, 0 in work or projects; 4 only listed, 8 missing.",
         "learning": {
           "items": [
             {
@@ -57224,7 +57214,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 9/12",
-            "score": 40
+            "score": 43
           }
         ],
         "strongestEvidence": [
@@ -58254,9 +58244,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 40,
-          "low": 40,
-          "high": 45,
+          "value": 43,
+          "low": 43,
+          "high": 48,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -58264,15 +58254,15 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 87,
-          "low": 87,
-          "high": 87
+          "value": 88,
+          "low": 88,
+          "high": 88
         },
         "counts": {
           "required": {
             "work": 3,
-            "project": 1,
-            "listed": 5,
+            "project": 2,
+            "listed": 4,
             "missing": 3,
             "contradicted": 0
           },
@@ -58380,12 +58370,12 @@
               "sql"
             ],
             "label": "SQL",
-            "level": "listed",
-            "resumeQuote": "Languages: Go, Java 21, TypeScript, C++, SQL",
+            "level": "project",
+            "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
+            "fix": null
           },
           {
             "id": "required:caching_strategies",
@@ -58567,11 +58557,10 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.4444444444444444,
-            "detail": "4 of 9 are used in a work or project bullet.",
+            "score": 0.5555555555555556,
+            "detail": "5 of 9 are used in a work or project bullet.",
             "examples": [
               "DSA",
-              "SQL",
               "Git",
               "Docker",
               "Linux"
@@ -58595,7 +58584,7 @@
             "rowId": "required:dsa"
           }
         ],
-        "summary": "Shows 9 of 12 Required items, 4 in work or projects; 5 only listed, 3 missing.",
+        "summary": "Shows 9 of 12 Required items, 5 in work or projects; 4 only listed, 3 missing.",
         "learning": {
           "items": [
             {

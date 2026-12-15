@@ -2,7 +2,8 @@
 // ATS Resume Roaster V6 — evidence level for one V5 skill result.
 // work > project > listed > missing; contradicted when the only mentions say the skill was not
 // used, is being learned, or is planned. Implied and substitute matches never raise a level:
-// they become advice rows instead.
+// they become advice rows instead. One exception (D1): a resume that names MySQL, PostgreSQL and
+// similar names SQL and DBMS (NAMED_BY_CHILD in src/config/impliedSkills.ts).
 // ============================================================
 
 import type { SkillResult, EvidenceQuote } from '../engine/types';
