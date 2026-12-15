@@ -81,4 +81,11 @@ describe('Indian fresher regression suite', () => {
     );
     expect(out.replace(/<!-- -->/g, '')).toContain('any one of SQL, PostgreSQL, MySQL');
   });
+
+  it('fails the backlog check on "I have 1 active backlog." and quotes it', () => {
+    const b = v6('R6', 'J1').eligibility.find((e) => e.kind === 'backlogs')!;
+    expect(b.status).toBe('fail');
+    expect(b.resumeQuote).toContain('1 active backlog');
+    expect(v6('R1', 'J1').eligibility.find((e) => e.kind === 'backlogs')!.status).toBe('check');
+  });
 });
