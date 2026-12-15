@@ -1,4 +1,8 @@
+import React from 'react';
 import { describe, it, expect } from 'vitest';
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { V6RequirementTable } from '../../../src/features/ats/components/v6/V6Report';
 import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../../src/features/ats/engine';
@@ -33,7 +37,7 @@ describe('Indian fresher regression suite', () => {
     }
   });
 
-  it('credits a cache-aside caching strategy line and keeps Redis listed, not dropped', () => {
+  it('credits a cache-aside caching strategy line as caching work, not missing', () => {
     const resume = file('R1').replace(
       'Added Redis caching, cutting p95 latency by 40% on the rate lookup endpoint.',
       'Implemented a cache-aside caching strategy, cutting p95 latency by 40% on the rate lookup endpoint.'
@@ -41,7 +45,6 @@ describe('Indian fresher regression suite', () => {
     const out: any = runAtsEngine(resume, file('J2'), { skipAi: true });
     const rep: RoasterReportV6 = out.result.v6;
     expect(['work', 'project']).toContain(rowWith(rep, 'caching_strategies')!.level);
-    expect(rowWith(rep, 'redis')!.level).toBe('listed');
   });
 
   it('counts a resume that names MySQL as naming SQL and DBMS (D1)', () => {
@@ -58,5 +61,24 @@ describe('Indian fresher regression suite', () => {
     const resume = file('R1').replace(/MySQL|PostgreSQL|SQL/g, 'React').replace(/DBMS/g, 'UI');
     const out: any = runAtsEngine(resume, file('J1'), { skipAi: true });
     expect(rowWith(out.result.v6, 'sql')!.level).toBe('missing');
+  });
+
+  it('reads "SQL databases (PostgreSQL or MySQL)" and "Redis or another caching layer" as one row each', () => {
+    const req = v6('R1', 'J2').requirements.filter((r) => r.tag === 'required');
+    const sqlRows = req.filter((r) => r.skillIds.some((id) => ['sql', 'postgresql', 'mysql'].includes(id)));
+    expect(sqlRows).toHaveLength(1);
+    expect([...sqlRows[0].skillIds].sort()).toEqual(['mysql', 'postgresql', 'sql']);
+    const cacheRows = req.filter((r) => r.skillIds.some((id) => ['redis', 'caching_strategies'].includes(id)));
+    expect(cacheRows).toHaveLength(1);
+    expect([...cacheRows[0].skillIds].sort()).toEqual(['caching_strategies', 'redis']);
+  });
+
+  it.each(['classic', 'spruce'] as const)('%s: shows an OR row once with every option named', (variant) => {
+    const out = renderToString(
+      <MemoryRouter>
+        <V6RequirementTable report={v6('R1', 'J2')} variant={variant} />
+      </MemoryRouter>
+    );
+    expect(out.replace(/<!-- -->/g, '')).toContain('any one of SQL, PostgreSQL, MySQL');
   });
 });

@@ -9,6 +9,7 @@ import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { levelForSkill, type DirectMention } from './levels';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
 function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
@@ -92,6 +93,7 @@ export function buildRequirementRows(
       jdQuote,
       skillIds: ids,
       label,
+      ...(isGroup ? { options: ids.map((id) => SKILL_BY_ID.get(id)?.canonical ?? id) } : {}),
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,

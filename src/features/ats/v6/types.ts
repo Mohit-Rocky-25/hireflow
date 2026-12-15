@@ -31,6 +31,8 @@ export interface RequirementRow {
   skillIds: string[];
   /** The skill the post names (the best OR member when one is satisfied). */
   label: string;
+  /** Display names of every option in an OR group, in post order; absent for a single skill. */
+  options?: string[];
   level: EvidenceLevel;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
