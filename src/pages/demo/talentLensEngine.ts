@@ -1802,13 +1802,18 @@ export function analyzeRoleMatch(
 
   // Label from CANONICAL_SCORING_SPEC thresholds
   const { labelThresholds } = CANONICAL_SCORING_SPEC;
-  const readinessLabel: 'Within reach' | 'Stretch' | 'Far' = v6
-    ? (v6.fit.withheld ? 'Far' : readinessFromGrade(v6.fit.grade))
-    : score >= labelThresholds.withinReach
-    ? 'Within reach'
-    : score >= labelThresholds.stretch
-    ? 'Stretch'
-    : 'Far';
+  // One scale: the V6 Fit score against the spec thresholds; a withheld or not-eligible result is Far.
+  const readinessLabel: 'Within reach' | 'Stretch' | 'Far' =
+    v6 && (v6.fit.withheld || v6.fit.notEligible)
+      ? 'Far'
+      : score >= labelThresholds.withinReach
+      ? 'Within reach'
+      : score >= labelThresholds.stretch
+      ? 'Stretch'
+      : 'Far';
+
+  // The sensitivity band follows the score it describes: V6's own range when V6 scored the role.
+  const band = v6 ? v6Band(v6, CANONICAL_SCORING_SPEC.bandParameters) : trace.band;
 
   // Evaluate eligibility gate
   const matchedMarketEntry =
@@ -1828,7 +1833,7 @@ export function analyzeRoleMatch(
     marketIntel,
     trace,
     readinessLabel,
-    band: trace.band,
+    band,
     eligibilityStatus,
     bulletRewrites,
     projectDrops: projectMatch.projects,
@@ -1883,8 +1888,16 @@ export const findCompanyBySlug = (slug: string, companyCatalog: Company[] = []):
  * so the text is assembled from title, summary, requirement facts and skills.
  */
 /** A–D grade to the TalentLens readiness label. */
-export function readinessFromGrade(grade: 'A' | 'B' | 'C' | 'D'): 'Within reach' | 'Stretch' | 'Far' {
-  return grade === 'A' || grade === 'B' ? 'Within reach' : grade === 'C' ? 'Stretch' : 'Far';
+/** V6's Fit range as a sensitivity band, labelled with the spec's width limits. */
+export function v6Band(
+  v6: RoasterReportV6,
+  params: { stableWidthMax: number; moderateWidthMax: number }
+): { low: number; high: number; width: number; label: 'Stable' | 'Moderate' | 'Sensitive' } {
+  const low = Math.min(v6.fit.low, v6.fit.value);
+  const high = Math.max(v6.fit.high, v6.fit.value);
+  const width = high - low;
+  const label = width <= params.stableWidthMax ? 'Stable' : width <= params.moderateWidthMax ? 'Moderate' : 'Sensitive';
+  return { low, high, width, label };
 }
 
 /** Scores a resume against a role through the Roaster's V6 engine (rules only; no AI call). */
