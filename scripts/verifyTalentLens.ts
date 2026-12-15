@@ -778,7 +778,7 @@ async function runVerification() {
     const company = COMPANIES[cIdx];
     const matchingRoles = (company.roles || [])
       .map((r, rIdx) => ({ r, rIdx }))
-      .filter(({ r }) => r.title === def.roleTitle && r.level === def.roleLevel);
+      .filter(({ r }) => r.title === def.roleTitle && (r.level === def.roleLevel || (r as any).levelCode === def.roleLevel));
 
     if (matchingRoles.length !== 1) {
       allFixturesResolvedUniquely = false;

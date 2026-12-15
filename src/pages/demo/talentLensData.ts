@@ -155357,7 +155357,8 @@ export const COMPANIES: Company[] = rewriteTemplatedRoles(deduplicateCompanies<C
     ...grounded,
     roles: (grounded.roles || []).map((r: any) => {
       const { level, jobFamily } = normalizeDisplayLevel(r.level);
-      return { ...r, level, ...(jobFamily && !r.jobFamily ? { jobFamily } : {}) };
+      // levelCode keeps the employer's own code ("SDE-1", "L1 / Associate") for lookups and display detail.
+      return { ...r, level, ...(r.level && r.level !== level ? { levelCode: r.level } : {}), ...(jobFamily && !r.jobFamily ? { jobFamily } : {}) };
     }),
   };
 }));
