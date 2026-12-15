@@ -1,0 +1,20 @@
+Software Development Engineer 1 (SDE-1) - Backend
+
+We are a Bengaluru fintech startup building payment infrastructure.
+
+Requirements
+- Strong programming skills in Java or Go
+- Experience building REST services with Spring Boot
+- SQL databases (PostgreSQL or MySQL)
+- Redis or another caching layer
+- Docker
+- AWS
+- Strong DSA fundamentals
+
+Nice to have
+- Kafka
+- Kubernetes
+
+What you will do
+- Build and run backend services that handle payment requests.
+- Write tests and review code with the team.

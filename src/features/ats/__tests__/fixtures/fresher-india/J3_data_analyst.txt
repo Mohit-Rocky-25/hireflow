@@ -1,0 +1,14 @@
+Data Analyst - Fresher
+
+Requirements
+- SQL for querying and joining large tables
+- Python for data analysis
+- Advanced Excel
+- Statistics and hypothesis testing
+- Building dashboards in Power BI or Tableau
+
+Nice to have
+- A/B testing experience
+
+Responsibilities
+- Analyse product data and share weekly reports with the business team.

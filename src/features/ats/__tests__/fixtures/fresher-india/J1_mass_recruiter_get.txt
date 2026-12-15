@@ -1,0 +1,18 @@
+Graduate Engineer Trainee - 2026 Batch
+
+About the role
+We are hiring Graduate Engineer Trainees for our technology services business across India.
+
+Eligibility
+- B.E. / B.Tech in any branch, 2026 batch
+- Minimum 60% or 6.0 CGPA throughout Class X, XII and graduation
+- No active backlogs at the time of joining
+
+Skills required
+- Programming in C/C++/Java/Python
+- Knowledge of OOPS concepts
+- DBMS and SQL
+- Good communication skills
+
+Selection process
+Online assessment, technical interview and HR interview.

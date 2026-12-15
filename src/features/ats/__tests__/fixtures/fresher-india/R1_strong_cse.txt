@@ -1,0 +1,27 @@
+Aarav Mehta
+aarav.mehta@example.com | +91 98765 43210 | Bengaluru | github.com/aarav-dev
+
+EDUCATION
+B.Tech Computer Science and Engineering, RV College of Engineering, Bengaluru, 2022 - 2026
+CGPA: 8.4/10
+
+EXPERIENCE
+Software Development Engineer Intern, Finlytics Pvt Ltd, Bengaluru (May 2025 - Jul 2025)
+- Built Java Spring Boot REST APIs for the loan eligibility service used by 3 partner banks.
+- Added Redis caching, cutting p95 latency by 40% on the rate lookup endpoint.
+- Deployed the service with Docker on AWS EC2 and wrote the CI pipeline in GitHub Actions.
+- Wrote MySQL queries and indexes for the reporting tables.
+
+PROJECTS
+URL Shortener (Go, PostgreSQL)
+- Built a URL shortener in Go with a PostgreSQL store handling 2,000 requests per second in load tests.
+- Designed the schema and wrote SQL migrations for links and click analytics.
+
+Campus Event App (React, Node.js)
+- Built a React front end and a Node.js API for 1,200 students to register for college events.
+
+SKILLS
+Java, Go, Python, Spring Boot, MySQL, PostgreSQL, Redis, Docker, AWS, Git, DSA
+
+ACHIEVEMENTS
+- Solved 450+ problems on LeetCode; Knight rating 1890.

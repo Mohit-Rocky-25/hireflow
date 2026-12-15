@@ -1,0 +1,13 @@
+Karan Singh
+karan.singh@example.com | +91 90000 11111 | Delhi
+
+EDUCATION
+B.Tech Information Technology, Delhi Technical Campus, 2022 - 2026
+CGPA: 7.5/10
+
+PROJECTS
+Portfolio Website
+- Made a personal website.
+
+SKILLS
+Java, Go, Python, C++, JavaScript, TypeScript, React, Angular, Vue, Node.js, Spring Boot, Django, Flask, MySQL, PostgreSQL, MongoDB, Redis, Kafka, Docker, Kubernetes, AWS, GCP, Azure, Terraform, Jenkins, Git, Linux, DSA, System Design, Microservices, GraphQL, REST APIs, Machine Learning, Deep Learning, TensorFlow, PyTorch
