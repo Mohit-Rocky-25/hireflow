@@ -62,7 +62,7 @@ export interface PromotionPlanStep {
     evidence: string[];
   };
   process: {
-    cadence: string;
+    cadence: string | null;
     cadenceMonths: number[];
     nominator: string;
     decider: string;
@@ -103,7 +103,7 @@ export interface PromotionPlan {
     from: number;
     to: number;
     diff: number;
-    percentage: number;
+    percentage: number | null;
   };
   compTimeline: CompDataPoint[];
   /**
@@ -113,10 +113,10 @@ export interface PromotionPlan {
    * modelled at all (see `hasUnmodelledLateralStep`).
    */
   probability: {
-    percentage: number;
+    percentage: number | null;
     timeframeYears: number;
     formulaExplanation: string;
-    levelStallRates: { levelCode: string; companyId: string; stallRate: number }[];
+    levelStallRates: { levelCode: string; companyId: string; stallRate: number | null }[];
     basis: CareerPathProbabilityBasis;
     hasUnmodelledLateralStep: boolean;
   };
@@ -197,7 +197,7 @@ export interface StudentPromotionPlan {
     percentage: number | null;
     timeframeYears: number;
     formulaExplanation: string;
-    levelStallRates: { levelCode: string; companyId: string; stallRate: number }[];
+    levelStallRates: { levelCode: string; companyId: string; stallRate: number | null }[];
     basis: CareerPathProbabilityBasis;
   };
   strategicAdvice: string[];
@@ -562,12 +562,16 @@ export function resolvePath(
 
   // Template heuristic only: ∏(1 − stallRate) over templated, unsourced stall rates.
   // No performance multipliers and no artificial floor — those were unsourced magic numbers.
-  let compoundSuccessProb = 1.0;
+  // A stall rate HireFlow does not know (synthesised ladders) makes the whole estimate unknown.
+  let compoundSuccessProb: number | null = 1.0;
   for (const item of stallRates) {
-    const advanceRate = (100 - item.stallRate) / 100;
-    compoundSuccessProb *= advanceRate;
+    if (item.stallRate === null || compoundSuccessProb === null) {
+      compoundSuccessProb = null;
+      continue;
+    }
+    compoundSuccessProb *= (100 - item.stallRate) / 100;
   }
-  const finalProbPercent = Math.round(compoundSuccessProb * 100);
+  const finalProbPercent = compoundSuccessProb === null ? null : Math.round(compoundSuccessProb * 100);
   const hasUnmodelledLateralStep = steps.some((s) => s.isCompanySwitch);
 
   // Build Annual Comp Trajectory in INR
@@ -807,10 +811,12 @@ export function resolveStudentPath(profile: StudentProfile): StudentPromotionPla
   let finalProbPercent: number | null = null;
   if (stallRates.length > 0) {
     let compoundAdvanceProb = 1.0;
+    let known = true;
     for (const item of stallRates) {
-      compoundAdvanceProb *= (100 - item.stallRate) / 100;
+      if (item.stallRate === null) known = false;
+      else compoundAdvanceProb *= (100 - item.stallRate) / 100;
     }
-    finalProbPercent = Math.round(compoundAdvanceProb * 100);
+    finalProbPercent = known ? Math.round(compoundAdvanceProb * 100) : null;
   }
 
   // Qualitative entry likelihood: best adjustedLikelihood across entry routes.

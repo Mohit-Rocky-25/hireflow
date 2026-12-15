@@ -88,7 +88,7 @@ export interface TimeInLevel {
   p25: number;               // Fast-track promotion velocity in years
   median: number;            // Median promotion velocity in years
   p75: number;               // Conservative promotion velocity in years
-  stallRatePct: number;      // Approximate percent of engineers who stall or do not advance
+  stallRatePct: number | null; // Approximate percent of engineers who stall; null when not known
 }
 
 export interface PromotionRequirements {
@@ -99,7 +99,7 @@ export interface PromotionRequirements {
 }
 
 export interface PromotionProcess {
-  cadence: string;           // Review cadence (e.g. "Half-yearly (March & September cycles)")
+  cadence: string | null;           // Review cadence (e.g. "Half-yearly (March & September cycles)")
   cadenceMonths: number[];   // Review cycle months [3, 9] (1-12)
   nominator: string;         // Who initiates (e.g. "Manager nomination with skip-level endorsement")
   decider: string;           // Who approves (e.g. "Director-level calibration committee")

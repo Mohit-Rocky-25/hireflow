@@ -3,7 +3,7 @@
 // Decides what provenance badge a ladder level may honestly show.
 // ============================================================
 
-import type { SourceReference } from '../../data/careerLadders/types';
+import type { CareerLevel, SourceReference } from '../../data/careerLadders/types';
 import { LADDER_SOURCE_RULES } from '../../config/careerPath';
 
 export type LadderSourceQuality = 'page-sourced' | 'crowdsourced-estimate' | 'needs-recheck';
@@ -52,4 +52,51 @@ export function classifyLadderSources(sources: readonly SourceReference[] | unde
     }
   });
   return hasExternal ? 'crowdsourced-estimate' : 'needs-recheck';
+}
+
+// ── Pay display by source quality (D4) ────────────────────────────────────────
+
+export interface PayDisplay {
+  kind: 'range' | 'withheld';
+  text: string;
+  status: LadderSourceQuality;
+  /** Only sourced or crowdsourced levels may show a median. */
+  showMedian: boolean;
+  /** Only page-sourced levels may show the base / bonus / stock split. */
+  showSplit: boolean;
+}
+
+const LAKH = 100_000;
+const lpa = (rupees: number) => `₹${(rupees / LAKH).toFixed(rupees % LAKH === 0 ? 0 : 1)} LPA`;
+
+/** The quality a level's pay may claim: an "estimate" level is never better than needs-recheck. */
+export function payQuality(level: Pick<CareerLevel, 'confidence' | 'sources'>): LadderSourceQuality {
+  if (level.confidence === 'estimate') return 'needs-recheck';
+  return classifyLadderSources(level.sources);
+}
+
+/**
+ * How a level's pay may be shown. Needs-recheck levels show only a broad band rounded out to whole
+ * 5-lakh steps, labelled a rough estimate: never a median or a base/stock split, never a new number.
+ */
+export function payDisplay(level: Pick<CareerLevel, 'confidence' | 'sources' | 'comp'>): PayDisplay {
+  const status = payQuality(level);
+  const t = level.comp?.total;
+  if (!t || !(t.p25 > 0) || !(t.p75 > 0)) {
+    return { kind: 'withheld', text: 'Pay not known', status, showMedian: false, showSplit: false };
+  }
+  if (status === 'needs-recheck') {
+    const step = 5 * LAKH;
+    const lo = Math.max(step, Math.floor(t.p25 / step) * step);
+    const hi = Math.max(lo + step, Math.ceil(t.p75 / step) * step);
+    return { kind: 'range', text: `${lpa(lo)} – ${lpa(hi)} (rough estimate, needs recheck)`, status, showMedian: false, showSplit: false };
+  }
+  const label = status === 'page-sourced' ? 'sourced' : 'crowdsourced estimate';
+  return {
+    kind: 'range',
+    text: `${lpa(t.p25)} – ${lpa(t.p75)} (${label})`,
+    status,
+    showMedian: true,
+    showSplit: status === 'page-sourced',
+  };
 }

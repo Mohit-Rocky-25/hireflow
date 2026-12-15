@@ -12,6 +12,7 @@ import {
 } from '../../../data/careerLadders';
 import type { CareerTrack } from '../../../data/careerLadders/types';
 import { formatINR } from '../../../lib/careerEngine';
+import { payDisplay } from '../sourceQuality';
 
 const POPULAR = ['google', 'microsoft', 'amazon', 'flipkart', 'atlassian', 'uber', 'razorpay', 'tcs', 'infosys'];
 
@@ -166,7 +167,7 @@ export function TargetPicker({
                       {getEquivalenceHumanLabel(l.equivalenceGroup)} · {l.yoeTypicalMin}–{l.yoeTypicalMax} yrs
                     </span>
                   </span>
-                  <span className="shrink-0 text-[13px] text-silver">{formatINR(l.comp.total.p50)}</span>
+                  <span className="shrink-0 text-[13px] text-silver">{payDisplay(l).text}</span>
                 </button>
               );
             })}

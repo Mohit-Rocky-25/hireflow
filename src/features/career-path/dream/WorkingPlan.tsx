@@ -16,6 +16,7 @@ import { TargetPicker, type TargetValue } from './TargetPicker';
 import { PayChart } from './PayChart';
 import { ChangeAnswers, StepDetail, rangeOnly } from './StudentPlan';
 import { Choice, Disclosure, Eyebrow, Field, Journey, LevelSources, Pill, PrimaryButton, Section, Stat } from './ui';
+import { payDisplay } from '../sourceQuality';
 
 const PERF: { value: PerformanceBracket; label: string; note: string }[] = [
   { value: 'MEETS', label: 'Meets', note: 'Typical pace' },
@@ -133,7 +134,7 @@ function WorkingForm({ a }: { a: Answers }) {
           {toLevel && (
             <div className="mt-5 border-t border-charcoal pt-5">
               <p className="text-[13px] text-silver">Pay at the goal level (middle half)</p>
-              <p className="mt-1 font-serif text-[22px] text-white">{rangeOnly(toLevel.comp.total.p25, toLevel.comp.total.p75)}</p>
+              <p className="mt-1 font-serif text-[22px] text-white">{payDisplay(toLevel).text}</p>
               <div className="mt-2">
                 <LevelSources level={toLevel} />
               </div>
@@ -224,7 +225,7 @@ function WorkingResult({ a }: { a: Answers }) {
             note={`${a.ctc ? 'Your pay' : `Typical ${plan.sourceLevel.levelCode} pay`} ${formatINR(plan.compJump.from)} → ${formatINR(plan.compJump.to)}${pct ? ` (${pct})` : ''}`}
             tone={plan.compJump.diff >= 0 ? 'volt' : 'white'}
           />
-          <Stat label={`Pay at ${toName.replace(/ India$/, '')} ${plan.targetLevel.levelCode}`} value={rangeOnly(plan.targetLevel.comp.total.p25, plan.targetLevel.comp.total.p75)} note="Middle half of reported pay · estimate" tone="sky" />
+          <Stat label={`Pay at ${toName.replace(/ India$/, '')} ${plan.targetLevel.levelCode}`} value={payDisplay(plan.targetLevel).text} note="Middle half of reported pay" tone="sky" />
           <Stat label="Time" value={`${plan.totalTime.likely} yrs`} note={`Range ${plan.totalTime.min}–${plan.totalTime.max} yrs · ladder estimate`} />
         </div>
 
