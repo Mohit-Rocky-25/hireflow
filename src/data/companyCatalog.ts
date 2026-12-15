@@ -96,8 +96,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Cloud Operations Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Cloud Operations Engineer at MongoDB India, Cloud Operations (Bengaluru). The posting centres on Site Reliability Engineering, Linux, Networking Protocols and AWS, plus 7 more skills.",
         "aboutRole": "Cloud Operations Engineer at MongoDB India, Cloud Operations (Bengaluru). The posting centres on Site Reliability Engineering, Linux, Networking Protocols and AWS, plus 7 more skills.",
         "compensation": "₹35-70 LPA",
@@ -268,8 +268,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Forward Deployed Engineer, Industry Solutions",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Forward Deployed Engineer, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Kubernetes, plus 11 more skills.",
         "aboutRole": "Forward Deployed Engineer, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Kubernetes, plus 11 more skills.",
         "compensation": "₹35-70 LPA",
@@ -1082,7 +1082,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Technical Services Engineer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
@@ -1105,7 +1105,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Technical Services Engineer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
@@ -1128,7 +1128,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Technical Services Engineer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "6+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
         "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
@@ -1378,8 +1378,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "roles": [
       {
         "title": "Enterprise Applications Developer, Enterprise AI",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and REST APIs.",
         "aboutRole": "Enterprise Applications Developer, Enterprise AI at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps, SQL, Data Modeling and REST APIs.",
         "compensation": "₹38-75 LPA",
@@ -1398,8 +1398,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "People Systems Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "People Systems Engineer at GitLab India, People Technology (remote, open to India). The posting centres on DevSecOps, GCP, Ruby and CI/CD Pipelines, plus 9 more skills.",
         "aboutRole": "People Systems Engineer at GitLab India, People Technology (remote, open to India). The posting centres on DevSecOps, GCP, Ruby and CI/CD Pipelines, plus 9 more skills.",
         "compensation": "₹38-75 LPA",
@@ -1420,8 +1420,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Quality Assurance Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and Integration Testing.",
         "aboutRole": "Quality Assurance Engineer at GitLab India, Enterprise Applications (Bangalore, India). The posting centres on DevSecOps and Integration Testing.",
         "compensation": "₹38-75 LPA",
@@ -1494,8 +1494,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer, Delivery : Release",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Grafana, plus 5 more skills.",
         "aboutRole": "Software Engineer, Delivery : Release at GitLab India, Platforms Engineering (Bangalore, India). The posting centres on DevSecOps, Release Management, Prometheus and Grafana, plus 5 more skills.",
         "compensation": "₹38-75 LPA",
@@ -1551,8 +1551,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Threat Research Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 7 more skills.",
         "aboutRole": "Threat Research Engineer at GitLab India, Sec Engineering (Bangalore, India). The posting centres on DevSecOps, Web Security & OWASP, LangChain and Go, plus 7 more skills.",
         "compensation": "₹38-75 LPA",
@@ -1590,8 +1590,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "roles": [
       {
         "title": "Database Reliability Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Database Reliability Engineer at Rubrik India, Engineering (Bengaluru). The posting centres on System Design, High Availability & Fault Tolerance, DBMS and Real-Time Analytics, plus 11 more skills.",
         "aboutRole": "Database Reliability Engineer at Rubrik India, Engineering (Bengaluru). The posting centres on System Design, High Availability & Fault Tolerance, DBMS and Real-Time Analytics, plus 11 more skills.",
         "compensation": "₹42-85 LPA",
@@ -1915,8 +1915,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer at Rubrik India, Engineering (bangalore). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
         "aboutRole": "Software Engineer at Rubrik India, Engineering (bangalore). The posting centres on OAuth2 & JWT, Go, Data Encryption & SSL/TLS and Distributed Systems, plus 6 more skills.",
         "compensation": "₹42-85 LPA",
@@ -1960,8 +1960,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer - IAM",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer - IAM at Rubrik India, Engineering (Pune). The posting centres on AWS, OAuth2 & JWT, Go and Data Encryption & SSL/TLS, plus 7 more skills.",
         "aboutRole": "Software Engineer - IAM at Rubrik India, Engineering (Pune). The posting centres on AWS, OAuth2 & JWT, Go and Data Encryption & SSL/TLS, plus 7 more skills.",
         "compensation": "₹42-85 LPA",
@@ -1983,7 +1983,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer - UI Test",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5–8 years",
         "desc": "Software Engineer - UI Test at Rubrik India, Engineering (Bangalore, India). The posting centres on Performance & Load Testing, End-to-End Testing, Python and CI/CD Pipelines, plus 11 more skills. It asks for 5–8 years of experience.",
         "aboutRole": "Software Engineer - UI Test at Rubrik India, Engineering (Bangalore, India). The posting centres on Performance & Load Testing, End-to-End Testing, Python and CI/CD Pipelines, plus 11 more skills. It asks for 5–8 years of experience.",
@@ -2195,8 +2195,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "roles": [
       {
         "title": "Machine Learning Engineer (L3)",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
         "aboutRole": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
         "compensation": "₹35-70 LPA",
@@ -2410,8 +2410,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "roles": [
       {
         "title": "Demo Engineering Developer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Demo Engineering Developer at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Grafana, React, Node.js and AWS, plus 7 more skills.",
         "aboutRole": "Demo Engineering Developer at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Grafana, React, Node.js and AWS, plus 7 more skills.",
         "compensation": "₹38-75 LPA",
@@ -3448,7 +3448,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Solutions Engineer, Okta",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
         "aboutRole": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
@@ -4165,8 +4165,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "SDE IV - GPU Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "SDE IV - GPU Engineer at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Natural Language Processing and C++, plus 1 more skill.",
         "aboutRole": "SDE IV - GPU Engineer at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Natural Language Processing and C++, plus 1 more skill.",
         "compensation": "₹28-55 LPA",
@@ -4372,8 +4372,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Evergreen - AI Engineer, AI FDE",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Mumbai, India). The posting centres on Generative AI, Machine Learning, LangChain and Pandas, plus 7 more skills.",
         "aboutRole": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Mumbai, India). The posting centres on Generative AI, Machine Learning, LangChain and Pandas, plus 7 more skills.",
         "compensation": "₹50-100 LPA",
@@ -4392,8 +4392,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Evergreen - AI Engineer, AI FDE",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Machine Learning, Natural Language Processing, MLOps and Generative AI, plus 10 more skills.",
         "aboutRole": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Machine Learning, Natural Language Processing, MLOps and Generative AI, plus 10 more skills.",
         "compensation": "₹50-100 LPA",
@@ -4764,8 +4764,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer (Infrastructure)",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer (Infrastructure) at Databricks India, Infrastructure (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, AWS and Terraform, plus 11 more skills.",
         "aboutRole": "Software Engineer (Infrastructure) at Databricks India, Infrastructure (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, AWS and Terraform, plus 11 more skills.",
         "compensation": "₹50-100 LPA",
@@ -9713,7 +9713,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "fraud analytics engineer",
-        "level": "Mid-Level",
+        "level": "Entry / Fresher",
         "experienceLevel": "1–2 years",
         "desc": "fraud analytics engineer at CRED, lending (bengaluru). The posting centres on Machine Learning, SQL and Python. It asks for 1–2 years of experience and a bachelor's degree.",
         "aboutRole": "fraud analytics engineer at CRED, lending (bengaluru). The posting centres on Machine Learning, SQL and Python. It asks for 1–2 years of experience and a bachelor's degree.",
@@ -14159,7 +14159,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "AM/M - Risk Analytics - User Lending",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "8+ years",
         "desc": "AM/M - Risk Analytics - User Lending at Meesho, Financial Services (Bangalore, Karnataka). The posting centres on Feature Engineering, MLOps, SQL and Big Data Technologies, plus 1 more skill. It asks for 8+ years of experience and a master's degree.",
         "aboutRole": "AM/M - Risk Analytics - User Lending at Meesho, Financial Services (Bangalore, Karnataka). The posting centres on Feature Engineering, MLOps, SQL and Big Data Technologies, plus 1 more skill. It asks for 8+ years of experience and a master's degree.",
@@ -14402,7 +14402,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Security Engineer IV",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "7+ years",
         "desc": "Security Engineer IV at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on Cybersecurity, Vulnerability Scanning, CI/CD Pipelines and Web Security & OWASP, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
         "aboutRole": "Security Engineer IV at Meesho, Infrastructure (Bangalore, Karnataka). The posting centres on Cybersecurity, Vulnerability Scanning, CI/CD Pipelines and Web Security & OWASP, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
@@ -30834,7 +30834,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer, Core Technology",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "7+ years",
         "desc": "Software Engineer, Core Technology at Stripe India, 8127 Core Infrastructure (Bangalore). The posting centres on System Design, Microservices, ETL Pipelines and Machine Learning, plus 3 more skills. It asks for 7+ years of experience.",
         "aboutRole": "Software Engineer, Core Technology at Stripe India, 8127 Core Infrastructure (Bangalore). The posting centres on System Design, Microservices, ETL Pipelines and Machine Learning, plus 3 more skills. It asks for 7+ years of experience.",
@@ -30854,7 +30854,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer, Financial Business Insights",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "8+ years",
         "desc": "Software Engineer, Financial Business Insights at Stripe India, 7420 Finance Systems (Bengaluru, India). The posting centres on Cloud Cost Optimization, ETL Pipelines, Ruby and MongoDB, plus 2 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Software Engineer, Financial Business Insights at Stripe India, 7420 Finance Systems (Bengaluru, India). The posting centres on Cloud Cost Optimization, ETL Pipelines, Ruby and MongoDB, plus 2 more skills. It asks for 8+ years of experience.",
@@ -30899,7 +30899,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer, Payin",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "8+ years",
         "desc": "Software Engineer, Payin at Stripe India, 8516 Payments Global (Bengaluru). The posting centres on Message Queuing Patterns, State Management, Distributed Systems and Microservices, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Software Engineer, Payin at Stripe India, 8516 Payments Global (Bengaluru). The posting centres on Message Queuing Patterns, State Management, Distributed Systems and Microservices, plus 8 more skills. It asks for 8+ years of experience.",
@@ -30922,7 +30922,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer, Stripe Data Pipeline",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "7+ years",
         "desc": "Software Engineer, Stripe Data Pipeline at Stripe India, 8122 Data Foundations (Bangalore). The posting centres on Data Warehousing, Distributed Systems and Design Systems. It asks for 7+ years of experience.",
         "aboutRole": "Software Engineer, Stripe Data Pipeline at Stripe India, 8122 Data Foundations (Bangalore). The posting centres on Data Warehousing, Distributed Systems and Design Systems. It asks for 7+ years of experience.",
@@ -31474,8 +31474,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Systems Engineer, Tech Foundations (Jira cloud)",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Systems Engineer, Tech Foundations (Jira cloud) at Airbnb, Engineering (remote, open to India). The posting centres on Grafana, JavaScript, Cloud Architecture and Postman, plus 5 more skills. It asks for a bachelor's degree.",
         "aboutRole": "Systems Engineer, Tech Foundations (Jira cloud) at Airbnb, Engineering (remote, open to India). The posting centres on Grafana, JavaScript, Cloud Architecture and Postman, plus 5 more skills. It asks for a bachelor's degree.",
         "compensation": "₹30-60 LPA",
@@ -35194,8 +35194,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Cloud Support Engineer - Raghav",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Cloud Support Engineer - Raghav at LinkedIn, Cloud Solutions (Bangalore).",
         "aboutRole": "Cloud Support Engineer - Raghav at LinkedIn, Cloud Solutions (Bangalore).",
         "compensation": "₹30-60 LPA",
@@ -35210,8 +35210,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "QA Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "QA Engineer at LinkedIn, Applied Creativity (hybrid, Bangalore).",
         "aboutRole": "QA Engineer at LinkedIn, Applied Creativity (hybrid, Bangalore).",
         "compensation": "₹30-60 LPA",
@@ -35226,8 +35226,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer IV",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer IV at LinkedIn, Product Design (Bangalore).",
         "aboutRole": "Software Engineer IV at LinkedIn, Product Design (Bangalore).",
         "compensation": "₹30-60 LPA",
@@ -46532,8 +46532,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Escalation Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Escalation Engineer at Zscaler (India), Support (Bangalore, IND). The posting centres on Operating Systems, Linux, Networking Protocols and Data Encryption & SSL/TLS, plus 3 more skills.",
         "aboutRole": "Escalation Engineer at Zscaler (India), Support (Bangalore, IND). The posting centres on Operating Systems, Linux, Networking Protocols and Data Encryption & SSL/TLS, plus 3 more skills.",
         "compensation": "₹20-48 LPA",
@@ -46551,7 +46551,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Escalation Engineer - ZIA/ZPA",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "8+ years",
         "desc": "Escalation Engineer - ZIA/ZPA at Zscaler (India), Support (Bangalore, IND; Mohali, IND). The posting centres on Data Encryption & SSL/TLS and Root Cause Analysis & Debugging. It asks for 8+ years of experience and a bachelor's degree.",
         "aboutRole": "Escalation Engineer - ZIA/ZPA at Zscaler (India), Support (Bangalore, IND; Mohali, IND). The posting centres on Data Encryption & SSL/TLS and Root Cause Analysis & Debugging. It asks for 8+ years of experience and a bachelor's degree.",
@@ -46571,7 +46571,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Escalation Engineer - ZTB",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "8+ years",
         "desc": "Escalation Engineer - ZTB at Zscaler (India), Support (Bangalore, IND). The posting centres on Machine Learning, Linux, Python and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Escalation Engineer - ZTB at Zscaler (India), Support (Bangalore, IND). The posting centres on Machine Learning, Linux, Python and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
@@ -50187,8 +50187,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Business Analytics- Paytm Gold | Experience : 5-7 yrs",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Business Analytics- Paytm Gold | Experience : 5-7 yrs at Paytm, Gold (Noida, Uttar Pradesh). The posting centres on Feature Engineering, Grafana, SQL and Database Indexing & Query Tuning, plus 5 more skills.",
         "aboutRole": "Business Analytics- Paytm Gold | Experience : 5-7 yrs at Paytm, Gold (Noida, Uttar Pradesh). The posting centres on Feature Engineering, Grafana, SQL and Database Indexing & Query Tuning, plus 5 more skills.",
         "compensation": "₹14-38 LPA",
@@ -50250,8 +50250,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Forward Deployed Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Forward Deployed Engineer at Paytm, Inference and Agentic AI (Bangalore, Karnataka).",
         "aboutRole": "Forward Deployed Engineer at Paytm, Inference and Agentic AI (Bangalore, Karnataka).",
         "compensation": "₹14-38 LPA",
@@ -50266,8 +50266,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years at Paytm, Bill Payments (Noida, Uttar Pradesh). The posting centres on SQL, Big Data Technologies, Data Modeling and Python, plus 1 more skill.",
         "aboutRole": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years at Paytm, Bill Payments (Noida, Uttar Pradesh). The posting centres on SQL, Big Data Technologies, Data Modeling and Python, plus 1 more skill.",
         "compensation": "₹14-38 LPA",
@@ -50351,8 +50351,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Product Analytics - UPI Product | Experience : 3-5 yrs",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Product Analytics - UPI Product | Experience : 3-5 yrs at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
         "aboutRole": "Product Analytics - UPI Product | Experience : 3-5 yrs at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
         "compensation": "₹14-38 LPA",
@@ -50373,8 +50373,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Product Management - AI Payments",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Product Management - AI Payments at Paytm, Payments (Noida, Uttar Pradesh). The posting centres on Feature Engineering and Machine Learning. It asks for a bachelor's degree.",
         "aboutRole": "Product Management - AI Payments at Paytm, Payments (Noida, Uttar Pradesh). The posting centres on Feature Engineering and Machine Learning. It asks for a bachelor's degree.",
         "compensation": "₹14-38 LPA",
@@ -51459,8 +51459,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Devops Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Python, Grafana and Root Cause Analysis & Debugging.",
         "aboutRole": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Python, Grafana and Root Cause Analysis & Debugging.",
         "compensation": "",
@@ -51478,8 +51478,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Devops Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Shell Scripting, Python and Machine Learning, plus 1 more skill.",
         "aboutRole": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Shell Scripting, Python and Machine Learning, plus 1 more skill.",
         "compensation": "",
@@ -52354,7 +52354,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Java Full Stack Developer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "6–8 years",
         "desc": "Java Full Stack Developer at Smarsh India Private Limited, Capture Engineering (India - Bengaluru). The posting centres on Java and Cybersecurity. It asks for 6–8 years of experience.",
         "aboutRole": "Java Full Stack Developer at Smarsh India Private Limited, Capture Engineering (India - Bengaluru). The posting centres on Java and Cybersecurity. It asks for 6–8 years of experience.",
@@ -52631,7 +52631,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Digital Content & Learning Technology Specialist",
-        "level": "Mid-Level",
+        "level": "Entry / Fresher",
         "experienceLevel": "1–3 years",
         "desc": "Digital Content & Learning Technology Specialist at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Grafana. It asks for 1–3 years of experience.",
         "aboutRole": "Digital Content & Learning Technology Specialist at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Grafana. It asks for 1–3 years of experience.",
@@ -52650,8 +52650,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Learning Platform & Customer Education Administrator",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Learning Platform & Customer Education Administrator at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration.",
         "aboutRole": "Learning Platform & Customer Education Administrator at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Cross-Functional Collaboration.",
         "compensation": "",
@@ -52755,7 +52755,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Expert, NIQ One Platform",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5–7 years",
         "desc": "Expert, NIQ One Platform at NielsenIQ India Private Limited (Gurgoan, India). The posting centres on Ansible. It asks for 5–7 years of experience.",
         "aboutRole": "Expert, NIQ One Platform at NielsenIQ India Private Limited (Gurgoan, India). The posting centres on Ansible. It asks for 5–7 years of experience.",
@@ -52842,7 +52842,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer (Core Python, PLSQL)",
-        "level": "Mid-Level",
+        "level": "Entry / Fresher",
         "experienceLevel": "1–3 years",
         "desc": "Software Engineer (Core Python, PLSQL) at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Unit Testing, SQL and Shell Scripting, plus 5 more skills. It asks for 1–3 years of experience.",
         "aboutRole": "Software Engineer (Core Python, PLSQL) at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Unit Testing, SQL and Shell Scripting, plus 5 more skills. It asks for 1–3 years of experience.",
@@ -53012,7 +53012,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "AI Analyst, BI",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "6–8 years",
         "desc": "AI Analyst, BI at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Python, Azure, Generative AI and System Design, plus 11 more skills. It asks for 6–8 years of experience.",
         "aboutRole": "AI Analyst, BI at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Python, Azure, Generative AI and System Design, plus 11 more skills. It asks for 6–8 years of experience.",
@@ -53346,7 +53346,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "roles": [
       {
         "title": "Inspection Engineer- Mechanical (location Baroda)",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Inspection Engineer- Mechanical (location Baroda) at SGS India Private Limited, Inspection and Field Testing (Vadodara, India). The posting centres on AWS. It asks for 5+ years of experience and a bachelor's degree.",
         "aboutRole": "Inspection Engineer- Mechanical (location Baroda) at SGS India Private Limited, Inspection and Field Testing (Vadodara, India). The posting centres on AWS. It asks for 5+ years of experience and a bachelor's degree.",
@@ -53701,7 +53701,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Digital Service Engineer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Digital Service Engineer at Continental Automotive Components (India) Private Limited (Meerut, UttarPradesh, India). The posting centres on Cybersecurity. It asks for 5+ years of experience and a bachelor's degree.",
         "aboutRole": "Digital Service Engineer at Continental Automotive Components (India) Private Limited (Meerut, UttarPradesh, India). The posting centres on Cybersecurity. It asks for 5+ years of experience and a bachelor's degree.",
@@ -53741,8 +53741,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Salesforce DevOps Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Salesforce DevOps Engineer at Continental Automotive Components (India) Private Limited (hybrid, Mysuru, KA, India). The posting centres on CI/CD Pipelines, Release Management, Azure and Git, plus 4 more skills.",
         "aboutRole": "Salesforce DevOps Engineer at Continental Automotive Components (India) Private Limited (hybrid, Mysuru, KA, India). The posting centres on CI/CD Pipelines, Release Management, Azure and Git, plus 4 more skills.",
         "compensation": "",
@@ -53762,7 +53762,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "IT B2B/EDI Developer",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "IT B2B/EDI Developer at Continental Automotive Components (India) Private Limited (hybrid, Bengaluru, Karnataka, India). The posting centres on Data Encryption & SSL/TLS. It asks for 5+ years of experience.",
         "aboutRole": "IT B2B/EDI Developer at Continental Automotive Components (India) Private Limited (hybrid, Bengaluru, Karnataka, India). The posting centres on Data Encryption & SSL/TLS. It asks for 5+ years of experience.",
@@ -54700,8 +54700,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer at KLA-Tencor Software India Private Limited (Chennai, Tamilnadu, India). The posting centres on Unit Testing, C++, .NET and C#. It asks for a bachelor's degree.",
         "aboutRole": "Software Engineer at KLA-Tencor Software India Private Limited (Chennai, Tamilnadu, India). The posting centres on Unit Testing, C++, .NET and C#. It asks for a bachelor's degree.",
         "compensation": "",
@@ -55670,7 +55670,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Data Scientist",
-        "level": "Mid-Level",
+        "level": "Entry / Fresher",
         "experienceLevel": "1–3 years",
         "desc": "Data Scientist at Sigmoid Analytics Private Limited, Data Science (Bengaluru, Karnataka, India). The posting centres on Machine Learning. It asks for 1–3 years of experience and a bachelor's or master's degree.",
         "aboutRole": "Data Scientist at Sigmoid Analytics Private Limited, Data Science (Bengaluru, Karnataka, India). The posting centres on Machine Learning. It asks for 1–3 years of experience and a bachelor's or master's degree.",
@@ -55717,7 +55717,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Insurance Analytics Leader",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "10–15 years",
         "desc": "Insurance Analytics Leader at Sigmoid Analytics Private Limited, Business Consulting and Solutions (Bengaluru, Karnataka, India). The posting centres on Machine Learning, Generative AI and Computer Science Fundamentals. It asks for 10–15 years of experience.",
         "aboutRole": "Insurance Analytics Leader at Sigmoid Analytics Private Limited, Business Consulting and Solutions (Bengaluru, Karnataka, India). The posting centres on Machine Learning, Generative AI and Computer Science Fundamentals. It asks for 10–15 years of experience.",
@@ -55758,7 +55758,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Learning & Development Partner – Data Engineering Business",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "10–13 years",
         "desc": "Learning & Development Partner – Data Engineering Business at Sigmoid Analytics Private Limited, Learning & Development (Bengaluru, Karnataka, India). The posting centres on Grafana and Cross-Functional Collaboration. It asks for 10–13 years of experience.",
         "aboutRole": "Learning & Development Partner – Data Engineering Business at Sigmoid Analytics Private Limited, Learning & Development (Bengaluru, Karnataka, India). The posting centres on Grafana and Cross-Functional Collaboration. It asks for 10–13 years of experience.",
@@ -56902,8 +56902,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Software Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Software Engineer at InterviewBit Software Services Private Limited (Pune, MH, India).",
         "aboutRole": "Software Engineer at InterviewBit Software Services Private Limited (Pune, MH, India).",
         "compensation": "",
@@ -58448,8 +58448,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Validation Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Validation Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python. It asks for a bachelor's or master's degree.",
         "aboutRole": "Validation Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python. It asks for a bachelor's or master's degree.",
         "compensation": "",
@@ -58625,7 +58625,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Mgr, Software Engineering",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "12+ years",
         "desc": "Mgr, Software Engineering at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Java, Kotlin, Python and CI/CD Pipelines. It asks for 12+ years of experience.",
         "aboutRole": "Mgr, Software Engineering at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Java, Kotlin, Python and CI/CD Pipelines. It asks for 12+ years of experience.",
@@ -58904,8 +58904,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "AWS Network Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "AWS Network Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on AWS, Load Balancing, Cloud Architecture and Terraform, plus 5 more skills. It asks for a bachelor's degree.",
         "aboutRole": "AWS Network Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on AWS, Load Balancing, Cloud Architecture and Terraform, plus 5 more skills. It asks for a bachelor's degree.",
         "compensation": "",
@@ -58945,8 +58945,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Signal and Power Integrity Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Signal and Power Integrity Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python.",
         "aboutRole": "Signal and Power Integrity Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India). The posting centres on Python.",
         "compensation": "",
@@ -59134,8 +59134,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Online Field Applications Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
         "desc": "Online Field Applications Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux Kernel & Systems Programming, C, Operating Systems and Azure, plus 1 more skill. It asks for a bachelor's degree.",
         "aboutRole": "Online Field Applications Engineer at Renesas Electronics India Private Limited (Bengaluru, KA, India). The posting centres on Linux Kernel & Systems Programming, C, Operating Systems and Azure, plus 1 more skill. It asks for a bachelor's degree.",
         "compensation": "",
@@ -59153,7 +59153,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Engineer, Performance Modelling",
-        "level": "Mid-Level",
+        "level": "Senior",
         "experienceLevel": "10+ years",
         "desc": "Engineer, Performance Modelling at Renesas Electronics India Private Limited (Noida, UP, India). It asks for 10+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Engineer, Performance Modelling at Renesas Electronics India Private Limited (Noida, UP, India). It asks for 10+ years of experience and a bachelor's or master's degree.",
