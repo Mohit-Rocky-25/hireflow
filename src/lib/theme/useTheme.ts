@@ -40,7 +40,21 @@ export function applyThemeAndDesign(mode: Mode, design: Design): 'light' | 'dark
 
   document.documentElement.setAttribute('data-theme', resolved);
   document.documentElement.setAttribute('data-design', design);
+  // The phone's status bar takes the page's own top colour.
+  const bar = design === 'spruce' ? (resolved === 'light' ? '#FFFFFF' : '#0B1410') : '#020617';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
   return resolved;
+}
+
+/** Phones without a saved choice open in Spruce, which has the app-style phone layout. */
+export const PHONE_MAX_WIDTH = 767;
+export function defaultDesignForViewport(): Design {
+  try {
+    if (typeof window !== 'undefined' && window.matchMedia?.(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches) return 'spruce';
+  } catch {
+    /* no matchMedia */
+  }
+  return 'neon-volt';
 }
 
 export const useTheme = create<ThemeState>((set, get) => {
@@ -51,7 +65,7 @@ export const useTheme = create<ThemeState>((set, get) => {
   const initialDesign =
     (typeof localStorage !== 'undefined'
       ? (localStorage.getItem(DESIGN_KEY) as Design)
-      : null) || 'neon-volt';
+      : null) || defaultDesignForViewport();
 
   const resolved =
     typeof document !== 'undefined'
