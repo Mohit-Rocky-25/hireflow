@@ -12,6 +12,16 @@ import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from '../../src/server/a
 import { utcDay } from '../../src/server/aiQuota.js';
 import { pickAiEnv } from '../../src/server/ai/env.js';
 
+/**
+ * Salt for the anonymous per-visitor key. Production must set AI_VISITOR_SALT (a constant fallback
+ * would make every visitor key guessable); outside production a fixed dev salt is fine.
+ */
+export function visitorSalt(env: Record<string, string | undefined>): string | null {
+  if (env.AI_VISITOR_SALT) return env.AI_VISITOR_SALT;
+  const production = env.VERCEL_ENV === 'production' || env.NODE_ENV === 'production';
+  return production ? null : 'hireflow-dev-only-salt';
+}
+
 const DANGEROUS_JSON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function headerValue(headers: Record<string, string | string[] | undefined>, name: string): string {
@@ -72,7 +82,12 @@ export default async function handler(req: any, res: any): Promise<void> {
   try {
     // Anonymous visitor key for the per-visitor daily cap: a salted hash of IP + day, never the IP.
     const ip = headerValue(req.headers || {}, 'x-forwarded-for').split(',')[0].trim() || headerValue(req.headers || {}, 'x-real-ip');
-    const salt = process.env.AI_VISITOR_SALT || process.env.VERCEL_PROJECT_ID || 'hireflow';
+    const salt = visitorSalt(process.env);
+    if (salt === null) {
+      console.error('[api/ats/extract] AI_VISITOR_SALT is not set; AI reading is off until it is.');
+      send(res, 200, { available: false, reason: 'server_misconfigured', message: 'AI reading is not configured on this server yet. The rule engine still scores your resume.' });
+      return;
+    }
     const visitorKey = ip ? createHash('sha256').update(`${salt}|${utcDay()}|${ip}`).digest('hex').slice(0, 24) : null;
     const result = await handleAtsExtract(body, { ...pickAiEnv(process.env), VISITOR_KEY: visitorKey });
     send(res, result.status, result.body);

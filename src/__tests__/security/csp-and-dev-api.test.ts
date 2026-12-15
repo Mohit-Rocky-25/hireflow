@@ -442,3 +442,18 @@ describe('Phase 10.6 Workstream A: CSP, Theme Init, SW Build Hash & Dev API Hard
     });
   });
 });
+
+import { visitorSalt } from '../../../api/ats/extract';
+
+describe('AI visitor salt', () => {
+  it('uses AI_VISITOR_SALT when set', () => {
+    expect(visitorSalt({ AI_VISITOR_SALT: 's3cret', VERCEL_ENV: 'production' })).toBe('s3cret');
+  });
+  it('has no constant fallback in production', () => {
+    expect(visitorSalt({ VERCEL_ENV: 'production', VERCEL_PROJECT_ID: 'prj_x' })).toBeNull();
+    expect(visitorSalt({ NODE_ENV: 'production' })).toBeNull();
+  });
+  it('uses a dev-only salt outside production', () => {
+    expect(visitorSalt({ NODE_ENV: 'development' })).toBe('hireflow-dev-only-salt');
+  });
+});
