@@ -18,31 +18,17 @@ import glossaryJson from '../../../config/glossary.json';
 import resourcesJson from '../../../config/resources.json';
 import proofSourcesJson from '../../../config/proof-sources.json';
 
-// Glob imports for modular config packs
-const skillPackModules = import.meta.glob('../../../config/skills/*.json', { eager: true }) as Record<
-  string,
-  { default: unknown } | unknown[]
->;
+// Modular config packs (static imports, generated: works under Vite and plain Node)
+import { SKILLS_PACKS, PROFILES_PACKS, ROLES_PACKS, PRESETS_PACKS, I18N_PACKS } from './configPacks.generated';
+const skillPackModules = SKILLS_PACKS as Record<string, { default: unknown } | unknown>;
 
-const profileModules = import.meta.glob('../../../config/profiles/*.json', { eager: true }) as Record<
-  string,
-  { default: unknown } | unknown
->;
+const profileModules = PROFILES_PACKS as Record<string, { default: unknown } | unknown>;
 
-const rolePackModules = import.meta.glob('../../../config/roles/*.json', { eager: true }) as Record<
-  string,
-  { default: unknown } | unknown
->;
+const rolePackModules = ROLES_PACKS as Record<string, { default: unknown } | unknown>;
 
-const presetModules = import.meta.glob('../../../config/presets/*.json', { eager: true }) as Record<
-  string,
-  { default: unknown } | unknown
->;
+const presetModules = PRESETS_PACKS as Record<string, { default: unknown } | unknown>;
 
-const i18nModules = import.meta.glob('../../../config/i18n/*.json', { eager: true }) as Record<
-  string,
-  { default: unknown } | unknown
->;
+const i18nModules = I18N_PACKS as Record<string, { default: unknown } | unknown>;
 
 // ============================================================
 // 1. ZOD SCHEMAS FOR EXTENDED CONFIG VALIDATION
