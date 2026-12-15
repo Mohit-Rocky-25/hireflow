@@ -943,7 +943,9 @@ export function generateImprovementPlan(
   score: number,
   skillStatesOverride?: SkillState[],
   matchedProjects?: Array<{ title: string; closes?: string[]; id?: string; deliverables?: string[] }>,
-  resumeText?: string
+  resumeText?: string,
+  /** Scores a simulated resume with the engine that produced `score` (V6 for TalentLens, D2). */
+  rescore?: (simulatedResumeText: string) => number | null
 ): {
   priority: 'critical' | 'high' | 'medium' | 'optional';
   title: string;
@@ -1080,6 +1082,12 @@ export function generateImprovementPlan(
       return { nextScore, stepGain, isRescored: false };
     }
     simulatedResumeText += `\n- ${newBullet}`;
+    // Projections use the same engine as the score they start from, so "projected" and "actual" agree.
+    const v6Next = rescore ? rescore(simulatedResumeText) : null;
+    if (v6Next !== null) {
+      const stepGain = Math.max(0, v6Next - cumulativeCurrent);
+      return { nextScore: Math.min(100, cumulativeCurrent + stepGain), stepGain, isRescored: true };
+    }
     const nextResumeData = parseResumeToScoringInput(simulatedResumeText);
     const nextEffectiveResumeData = getEffectiveResumeData(nextResumeData);
     const nextProgression = detectProgressionSignals(simulatedResumeText);
@@ -1781,7 +1789,13 @@ export function analyzeRoleMatch(
     score,
     skillStates,
     projectMatch.projects,
-    resumeText
+    resumeText,
+    v6
+      ? (text) => {
+          const next = scoreRoleWithV6(text, role, company.name);
+          return next ? next.fit.value : null;
+        }
+      : undefined
   );
   const marketIntel = runMarketIntelligenceEngine(resumeText, role.competencies, company, role);
   const bulletRewrites = generateEvidenceSafeRewrites(resumeText, role.competencies);
