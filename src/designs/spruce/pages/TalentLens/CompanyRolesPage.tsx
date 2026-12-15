@@ -94,7 +94,7 @@ export function SpruceCompanyRolesPage() {
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Company Overview & Analysis Trigger Bar */}
-        <Card className="p-6 bg-sp-surface space-y-6">
+        <Card className="p-4 sm:p-6 bg-sp-surface space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-sp-hairline">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-full bg-sp-mint-100 text-sp-primary-text font-bold text-xl flex items-center justify-center shrink-0 border border-sp-mint-200">
@@ -112,31 +112,29 @@ export function SpruceCompanyRolesPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => navigate('/demo')}
-              >
-                All Companies
-              </Button>
+              <span className="hidden md:contents">
+                <Button variant="outline" size="sm" onClick={() => navigate('/demo')}>
+                  All Companies
+                </Button>
+              </span>
               <Button
                 variant="primary"
                 size="md"
+                className="w-full md:w-auto"
                 onClick={handleRunAnalysis}
                 disabled={isAnalyzing || !selectedRole}
               >
                 <Play className="w-4 h-4 fill-current" />
-                {isAnalyzing ? 'Simulating Rubrics...' : 'Run Deep AI Analysis'}
+                {isAnalyzing ? 'Scoring...' : 'Score my fit for this role'}
               </Button>
             </div>
           </div>
 
           {/* Roles in ComparisonTable per Appendix 5.10 */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <span className="sp-eyebrow text-sp-muted">Available Engineering Tracks</span>
-                <h3 className="sp-h3 text-sp-ink mt-0.5">Select Target Role</h3>
+                <h3 className="sp-h3 text-sp-ink">Pick a role</h3>
               </div>
               <span className="sp-caption text-sp-muted">
                 Selected: <strong className="text-sp-ink">{selectedRole?.title}</strong>
