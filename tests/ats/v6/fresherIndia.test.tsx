@@ -112,4 +112,24 @@ describe('Indian fresher regression suite', () => {
     const withoutRow = { ...rep, requirements: rep.requirements.filter((r) => r !== row) };
     expect(fitWithRange(withoutRow.requirements.filter((r) => !r.notScored))!.value).toBe(rep.fit.value);
   });
+
+  it('reads a Graduate Engineer Trainee post as a mass campus post', () => {
+    expect(v6('R1', 'J1').jdKind).toBe('mass_campus');
+    expect(v6('R1', 'J2').jdKind).toBe('standard');
+  });
+
+  it('accepts a CS degree in Education as listed evidence for CS fundamentals on a campus post', () => {
+    const r1 = v6('R1', 'J1');
+    for (const id of ['dbms_fundamentals', 'sql', 'oop']) {
+      const row = rowWith(r1, id)!;
+      expect(row, id).toBeDefined();
+      expect(row.level, id).not.toBe('missing');
+    }
+    expect(r1.fit.value).toBeGreaterThan(v6('R2', 'J1').fit.value + 10);
+  });
+
+  it('puts a failed eligibility check first on a campus post', () => {
+    expect(v6('R6', 'J1').fixFirst[0].rule).toBe('eligibility_check');
+    expect(v6('R6', 'J1').fixFirst[0].text).toMatch(/backlog|CGPA/i);
+  });
 });

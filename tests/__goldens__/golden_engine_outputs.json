@@ -15,6 +15,7 @@
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
+        "jdKind": "standard",
         "roleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "internalClassification": "Software Engineer",
         "employerProvidedTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -9189,6 +9190,7 @@
             "rowId": "required:git"
           }
         ],
+        "jdKind": "standard",
         "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 missing.",
         "learning": {
           "items": [
@@ -10686,6 +10688,7 @@
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "frontend_engineer",
+        "jdKind": "standard",
         "roleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "internalClassification": "Frontend Engineer",
         "employerProvidedTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -20702,6 +20705,7 @@
             "rowId": "required:javascript"
           }
         ],
+        "jdKind": "standard",
         "summary": "Shows 5 of 10 Required items, 4 in work or projects; 1 only listed, 5 missing.",
         "learning": {
           "items": [
@@ -22776,6 +22780,7 @@
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
+        "jdKind": "standard",
         "roleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "internalClassification": "Software Engineer",
         "employerProvidedTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -37754,6 +37759,7 @@
             "rowId": "required:redis"
           }
         ],
+        "jdKind": "standard",
         "summary": "Shows 8 of 9 Required items, 0 in work or projects; 8 only listed, 1 missing.",
         "learning": {
           "items": [
@@ -39292,6 +39298,7 @@
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
+        "jdKind": "standard",
         "roleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "internalClassification": "Software Engineer",
         "employerProvidedTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -45678,6 +45685,7 @@
             "rowId": "required:mysql|postgresql|sql"
           }
         ],
+        "jdKind": "standard",
         "summary": "Shows 3 of 9 Required items, 0 in work or projects; 3 only listed, 6 missing.",
         "learning": {
           "items": [
@@ -47266,6 +47274,7 @@
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
       "jobAnalysis": {
         "roleId": "software_engineer_generic",
+        "jdKind": "standard",
         "roleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
         "internalClassification": "Software Engineer",
         "employerProvidedTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -56063,6 +56072,7 @@
             "rowId": "required:git"
           }
         ],
+        "jdKind": "standard",
         "summary": "Shows 8 of 9 Required items, 4 in work or projects; 4 only listed, 1 missing.",
         "learning": {
           "items": [

@@ -56,11 +56,23 @@ export function guidanceFromGrade(
 
 const MAX_FIX_FIRST = 3;
 
-export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCheck[], checks: QualityCheck[]): FixFirstItemV6[] {
+export function orderFixFirst(
+  rows: RequirementRow[],
+  eligibility: EligibilityCheck[],
+  checks: QualityCheck[],
+  jdKind: 'mass_campus' | 'standard' = 'standard'
+): FixFirstItemV6[] {
   const out: FixFirstItemV6[] = [];
   const add = (i: FixFirstItemV6) => {
     if (out.length < MAX_FIX_FIRST) out.push(i);
   };
+  // 0. Campus posts screen on eligibility first: a failed cut-off comes before any skill.
+  if (jdKind === 'mass_campus') {
+    for (const c of eligibility.filter((e) => e.status === 'fail')) {
+      const said = c.resumeQuote ? `Your resume says "${c.resumeQuote}"` : 'Your resume does not meet it';
+      add({ rule: 'eligibility_check', text: `${said}; the post requires "${c.jdQuote}". Check this before you apply.` });
+    }
+  }
   // 1. Eligibility the resume can state.
   for (const c of eligibility.filter((e) => e.status === 'check' && e.kind !== 'years' && e.kind !== 'backlogs')) {
     add({ rule: 'eligibility_check', text: c.note || `State your ${c.kind.replace('_', ' ')} clearly; the post asks for it.` });
@@ -173,7 +185,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     parseQuality: input.parseQuality,
     isFresher: input.isFresher,
     measuredRatio: input.audit.metricsRatio,
-    rows,
+    rows: scoredRows,
   });
   const coverage = jdCoverage(lines);
   const unsectioned = !jdHasSections(input.jd.specification);
@@ -215,7 +227,8 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     eligibility,
     requirements: rows,
     qualityChecks: checks,
-    fixFirst: orderFixFirst(rows, eligibility, checks),
+    fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
+    jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
     learning: orderLearningByTag(input.learning, rows),
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',

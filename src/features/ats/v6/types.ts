@@ -100,6 +100,8 @@ export interface RoasterReportV6 {
   requirements: RequirementRow[];
   qualityChecks: QualityCheck[];
   fixFirst: FixFirstItemV6[];
+  /** Mass campus post or standard post (engine/jdKind.ts). */
+  jdKind?: 'mass_campus' | 'standard';
   /** One-line plain summary, e.g. "Shows 7 of 10 Required items, 5 in work or projects." */
   summary: string;
   learning: LearningPathResult;

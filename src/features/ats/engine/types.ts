@@ -185,6 +185,8 @@ export interface InferredRecommendation {
 
 export interface JdAnalysis {
   roleId: string;
+  /** Mass campus post (trainee title, cut-offs, backlog rule) or a standard post. */
+  jdKind?: import('./jdKind').JdKind;
   roleTitle: string;
   internalClassification?: string;
   employerProvidedTitle?: string;

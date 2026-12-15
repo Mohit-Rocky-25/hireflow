@@ -4,6 +4,7 @@
 // required experience, education, and certifications without phantom seeding.
 // ============================================================
 
+import { detectJdKind } from './jdKind';
 import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy';
 import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
@@ -896,6 +897,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
 
   return {
     roleId: detectedRole.id,
+    jdKind: detectJdKind(jdText),
     roleTitle,
     internalClassification,
     employerProvidedTitle,
