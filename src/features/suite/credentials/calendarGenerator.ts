@@ -21,6 +21,30 @@ export interface ExamCalendarConfig {
   location?: string;
 }
 
+/** RFC 5545 §3.3.11: escape backslash, semicolon, comma and newlines in TEXT values. */
+export function escapeIcsText(text: string): string {
+  return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+
+/** RFC 5545 §3.1: fold lines longer than 75 octets with CRLF + one space. */
+export function foldIcsLine(line: string): string {
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  const parts: string[] = [];
+  let cur = '';
+  for (const ch of line) {
+    const limit = parts.length === 0 ? 75 : 74; // continuation lines start with a space
+    if (enc.encode(cur + ch).length > limit) {
+      parts.push(cur);
+      cur = ch;
+    } else {
+      cur += ch;
+    }
+  }
+  parts.push(cur);
+  return parts.map((p, i) => (i === 0 ? p : ` ${p}`)).join('\r\n');
+}
+
 function formatDateToICS(dateStr: string): string {
   // Converts YYYY-MM-DD to YYYYMMDD
   return dateStr.replace(/-/g, '');
@@ -45,8 +69,8 @@ export function generateExamCalendarIcs(config: ExamCalendarConfig): string {
     lines.push(`UID:${cleanSlug}-${uidSuffix}-${icsDate}@hireflow.dev`);
     lines.push(`DTSTAMP:${now}`);
     lines.push(`DTSTART;VALUE=DATE:${icsDate}`);
-    lines.push(`SUMMARY:${summary}`);
-    lines.push(`DESCRIPTION:${desc.replace(/\n/g, '\\n')}`);
+    lines.push(foldIcsLine(`SUMMARY:${escapeIcsText(summary)}`));
+    lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(desc.replace(/\\n/g, '\n'))}`));
     lines.push('STATUS:CONFIRMED');
     lines.push('TRANSP:TRANSPARENT');
     lines.push('END:VEVENT');

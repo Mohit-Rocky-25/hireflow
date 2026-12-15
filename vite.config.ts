@@ -368,7 +368,7 @@ export const SITEMAP_ROUTES = [
   '/', '/tools', '/tools/resume-checker', '/demo', '/tools/build-briefs', '/tools/credential-engine',
   '/tools/career-path', '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels',
   '/tools/career-path/role-ladders', '/tools/career-path/company-ladders', '/tools/career-path/switch-paths',
-  '/methodology', '/privacy', '/terms',
+  '/tools/pathways', '/methodology', '/privacy', '/terms',
 ];
 
 export function applySiteUrlToHtml(html: string, base: string): string {

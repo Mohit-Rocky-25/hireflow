@@ -84,11 +84,13 @@ describe('Pathways UI Layer & Wireframes Verification (Stage S10)', () => {
     expect(content).toContain('/tools/pathways/about-data');
   });
 
-  it('verifies ToolsHubPage excludes Pathways fresher radar from Discovery & Direction', () => {
+  // D5 (owner decision 14 Dec 2026): Pathways is promoted from both tool hubs, under its own name.
+  it('verifies ToolsHubPage links Pathways by name and not as the old Fresher Radar', () => {
     const toolsHubPath = path.join(rootDir, 'src/pages/tools/ToolsHubPage.tsx');
     const content = fs.readFileSync(toolsHubPath, 'utf8');
     expect(content).not.toContain('Fresher Radar');
-    expect(content).not.toContain('/tools/pathways');
+    expect(content).toContain("link: '/tools/pathways'");
+    expect(content).toContain("title: 'Pathways'");
   });
 
   it('verifies feature flag configuration', () => {

@@ -2004,7 +2004,7 @@ export function evaluateResumeImpact(params: {
 
   if (totalEffectiveUnits > 0) {
     metricScoreFactor = Math.min(1.0, totalEffectiveUnits / targetUnits);
-    summaryReason = `${creditedMetricsCount} verified metric signal(s) yielded ${totalEffectiveUnits.toFixed(2)} weighted impact unit(s) against ${targetUnits.toFixed(2)} tier benchmark.`;
+    summaryReason = `${creditedMetricsCount} credited metric signal(s) yielded ${totalEffectiveUnits.toFixed(2)} weighted impact unit(s) against ${targetUnits.toFixed(2)} tier benchmark.`;
   } else {
     // Non-quantitative role safeguard:
     // If the JD does not request metrics/scale/latency/KPIs and the candidate demonstrates

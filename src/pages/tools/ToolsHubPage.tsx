@@ -133,6 +133,16 @@ export function ToolsHubPage() {
           cta: 'Explore career paths',
           tags: ['Levels', 'Salary bands', 'Roadmap'],
         },
+        {
+          id: 'pathways',
+          pill: 'Campus',
+          title: 'Pathways',
+          badge: '',
+          description: 'Campus hiring programs freshers apply to: eligibility, rounds and dates, each linked to its official page.',
+          link: '/tools/pathways',
+          cta: 'See campus programs',
+          tags: ['Eligibility', 'Rounds', 'Official links'],
+        },
         // Dev-only data explorer: never linked in production builds
         ...(import.meta.env.DEV
           ? [

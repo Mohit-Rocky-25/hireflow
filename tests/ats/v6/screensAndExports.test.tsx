@@ -50,12 +50,22 @@ describe('V6 report screens', () => {
     expect(out).not.toMatch(/pts|Band:|Strong match|Competitive|Needs work/);
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row and links away to no Project Brief', (variant) => {
+  // D6: Project Brief links come back, but only as new-tab links so the report is never lost.
+  const allBriefLinksOpenInNewTab = (out: string) => {
+    const links = out.match(/<a[^>]*\/tools\/build-briefs[^>]*>/g) || [];
+    for (const a of links) {
+      expect(a).toContain('target="_blank"');
+      expect(a).toContain('rel="noopener noreferrer"');
+      expect(a).toMatch(/\?skill=/);
+    }
+    return links.length;
+  };
+
+  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row and its brief links open in a new tab', (variant) => {
     const out = html(<V6RequirementTable report={v6} variant={variant} />);
     expect((out.match(/data-testid="v6-requirement-row"/g) || []).length).toBe(v6.requirements.length);
-    // Skills rows keep the reader in the report: no Build Briefs link beside a skill.
     expect(v6.requirements.some((r) => ['missing', 'listed', 'contradicted'].includes(r.level))).toBe(true);
-    expect(out).not.toMatch(/\/tools\/build-briefs/);
+    expect(allBriefLinksOpenInNewTab(out)).toBeGreaterThan(0);
   });
 
   it('gives no advice that points to a Project Brief the report cannot open', () => {
@@ -64,12 +74,11 @@ describe('V6 report screens', () => {
     expect(v6Markdown(v6).join('\n')).not.toMatch(/Project Brief/);
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: Fix first and the Overview changes list link away to no Project Brief', (variant) => {
-    // Both show missing or listed items; leaving for Project Briefs there lost the report.
+  it.each(['classic', 'spruce'] as const)('%s: Fix first and the Overview changes list never navigate away in the same tab', (variant) => {
     expect(v6.fixFirst.length).toBeGreaterThan(0);
     const out = html(<V6FixFirst report={v6} variant={variant} />) + html(<V6ChangesPanel report={v6} variant={variant} />);
     expect(out).toContain('data-testid="v6-change-skill"');
-    expect(out).not.toMatch(/\/tools\/build-briefs|Project Brief for/);
+    allBriefLinksOpenInNewTab(out);
   });
 
   it('breakdown, fix first and quality render without V5 points', () => {
@@ -169,5 +178,21 @@ describe('landing page sample report', () => {
     const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
     expect(landing).toContain('<CountUp value={41}');
     expect(landing).toContain('Grade C');
+  });
+});
+
+import { RoasterNotices } from '../../../src/features/ats/components/v6/RoasterNotices';
+
+describe('AI fallback notice', () => {
+  it.each(['classic', 'spruce'] as const)('%s: shows next to the score when AI reading fell back to rules', (variant) => {
+    const result: any = { confidence: 'High', evidencePipeline: { mode: 'rules', reason: 'the AI service is busy right now' } };
+    const out = renderToString(<RoasterNotices result={result} variant={variant} />);
+    expect(out).toContain('Rule engine only for this scan');
+    expect(out).toContain('the AI service is busy right now');
+  });
+
+  it('stays hidden when AI reading ran', () => {
+    const result: any = { confidence: 'High', evidencePipeline: { mode: 'ai+rules' } };
+    expect(renderToString(<RoasterNotices result={result} variant="classic" />)).toBe('');
   });
 });
