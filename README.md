@@ -79,3 +79,27 @@ Test runs rewrite `docs/baseline.md`, `docs/baseline-scores.json`, `docs/pathway
 ## Contributing
 
 See `CLAUDE.md` for working rules (branches, commit style, verification) and `docs/claude-handover/` for history.
+
+## TalentLens Verification
+
+HireFlow maintains an automated verification suite guarding mathematical evaluation consistency, rewrite safety, evidence grounding, domain compatibility, and output provenance.
+
+### Verification Commands
+
+- `npm run verify:talentlens`: Executes the end-to-end TalentLens verification suite via `scripts/runVerify.ts`. Writes complete stdout to `.verify/last-run.txt` and computes a SHA-256 provenance hash. Guards 47 deterministic assertions including AST static claim audits, substring rewrite integrity, grounding of project closes, score chain exactness, practice track sequences, and level normalization.
+- `npm run golden:check`: Compares fresh engine output on 420 evaluation pairs (30 synthetic resumes across 14 pinned roles) against checked-in golden records in `tests/goldens/talentlens/records/`. Reports field-level diffs and exits non-zero if discrepancies exist.
+- `npm run golden:update`: Generates proposed golden records for all 420 pairs into `tests/goldens/talentlens/pending/`. Requires `--approve-diff "<reason>"` to promote pending goldens into `records/`.
+- `npm run verify:all`: Executes the full local verification pipeline in sequence: `tsc --noEmit`, `npm run lint`, `npx vitest run`, `npm run verify:talentlens`, and `npm run golden:check`.
+
+### Golden Review and Approval
+
+The golden records manifest is tracked at `tests/goldens/talentlens/goldenManifest.json`. When engine changes alter golden outputs, fresh candidates are written to `tests/goldens/talentlens/pending/` with status `pending-human-review`. In CI, `golden:check` is non-blocking while review is pending, and blocking once approved. Approval requires explicit human review and execution of:
+```bash
+npm run golden:update -- --approve-diff "<reason>"
+```
+This updates `tests/goldens/talentlens/records/` and updates the manifest review status.
+
+### Baseline Metrics
+
+Historical baseline metrics against which regression deltas and attribution toggles are measured are stored at `scripts/baselines/verifyBaseline.json`.
+
