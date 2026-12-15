@@ -162,6 +162,16 @@ export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => 
   );
 };
 
+// ── Project Brief links (D6): open in a new tab so the report is never lost ──
+const briefHref = (label: string) => `/tools/build-briefs?skill=${encodeURIComponent(label)}`;
+const needsProof = (level: string) => level === 'missing' || level === 'listed' || level === 'contradicted';
+
+const BriefLink: React.FC<{ label: string; className: string }> = ({ label, className }) => (
+  <a href={briefHref(label)} target="_blank" rel="noopener noreferrer" className={className} data-testid="v6-brief-link">
+    Project Brief for {label} (opens in a new tab)
+  </a>
+);
+
 // ── Fix first ──
 const RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'], string> = {
   eligibility_check: 'State it',
@@ -181,15 +191,19 @@ export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
         <span className={s.muted}>In order of what helps most; no points promised</span>
       </div>
       <ol className="grid md:grid-cols-3 gap-3">
-        {report.fixFirst.map((f, i) => (
-          <li key={i} className={`${s.inset} space-y-2`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className={s.eyebrow}>#{i + 1}</span>
-              <span className={s.chip}>{RULE_LABEL[f.rule]}</span>
-            </div>
-            <p className={s.body}>{f.text}</p>
-          </li>
-        ))}
+        {report.fixFirst.map((f, i) => {
+          const row = f.rowId ? report.requirements.find((r) => r.id === f.rowId) : undefined;
+          return (
+            <li key={i} className={`${s.inset} space-y-2`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className={s.eyebrow}>#{i + 1}</span>
+                <span className={s.chip}>{RULE_LABEL[f.rule]}</span>
+              </div>
+              <p className={s.body}>{f.text}</p>
+              {row && needsProof(row.level) && !row.notScored && <BriefLink label={row.label} className={s.link} />}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
@@ -321,6 +335,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
         </p>
       ))}
       {row.fix && <p className={s.body}>{row.fix}</p>}
+      {needsProof(row.level) && !row.notScored && <BriefLink label={row.label} className={s.link} />}
     </li>
   );
 };
