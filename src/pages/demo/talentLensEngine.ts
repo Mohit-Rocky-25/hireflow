@@ -20,6 +20,8 @@ import {
 } from '../../scoring/core';
 import { CANONICAL_SCORING_SPEC } from '../../scoring/spec';
 import { splitResumeSections } from '../../features/ats/engine/sectionSplitter';
+import { runAtsEngine } from '../../features/ats/engine';
+import type { RoasterReportV6 } from '../../features/ats/v6/types';
 import { parseExperienceSection } from '../../features/ats/engine/experienceParser';
 import { calculateTenure, DEFAULT_ANCHOR_DATE } from '../../features/ats/engine/tenureCalculator';
 import { MARKET_ENTRIES, MarketEntry } from '../../data/market';
@@ -1442,7 +1444,12 @@ export type CompetencyAnalysis = ReturnType<typeof deepAnalyzeCompetency>;
 export type ImprovementPlan = ReturnType<typeof generateImprovementPlan>;
 
 export interface AnalysisResult {
+  /** V6 Fit score (0-100) when V6 could score the role; else the old composite. */
   score: number;
+  /** The old TalentLens composite, kept for old saved results and comparison only. */
+  legacyScore?: number;
+  /** The Roaster V6 report for this resume and the role written as a job post (D2). */
+  v6?: RoasterReportV6;
   breakdown: {
     competency: string;
     reqLevel: string;
@@ -1745,7 +1752,13 @@ export function analyzeRoleMatch(
     spec: CANONICAL_SCORING_SPEC,
   });
 
-  const score = trace.compositeDisplay;
+  // D2: one answer. The Roaster's V6 engine scores the role written as a job post; the old
+  // composite stays on the trace (legacyScore) for old saved results only.
+  const legacyScore = trace.compositeDisplay;
+  const v6 = scoreRoleWithV6(resumeText, role, company.name);
+  // When V6 withholds the Fit (a post it cannot read fairly), the report says "Not scored" like the
+  // Roaster; the number kept here is V6's own value, never the old composite.
+  const score = v6 ? v6.fit.value : legacyScore;
 
   const skillStates = buildSkillStates({
     resumeText,
@@ -1775,12 +1788,13 @@ export function analyzeRoleMatch(
 
   // Label from CANONICAL_SCORING_SPEC thresholds
   const { labelThresholds } = CANONICAL_SCORING_SPEC;
-  const readinessLabel: 'Within reach' | 'Stretch' | 'Far' =
-    score >= labelThresholds.withinReach
-      ? 'Within reach'
-      : score >= labelThresholds.stretch
-      ? 'Stretch'
-      : 'Far';
+  const readinessLabel: 'Within reach' | 'Stretch' | 'Far' = v6
+    ? (v6.fit.withheld ? 'Far' : readinessFromGrade(v6.fit.grade))
+    : score >= labelThresholds.withinReach
+    ? 'Within reach'
+    : score >= labelThresholds.stretch
+    ? 'Stretch'
+    : 'Far';
 
   // Evaluate eligibility gate
   const matchedMarketEntry =
@@ -1793,6 +1807,8 @@ export function analyzeRoleMatch(
 
   return {
     score,
+    legacyScore,
+    v6: v6 ?? undefined,
     breakdown,
     plans,
     marketIntel,
@@ -1852,17 +1868,59 @@ export const findCompanyBySlug = (slug: string, companyCatalog: Company[] = []):
  * The job text TalentLens analyses for a role. Live openings carry facts, not the posting's prose,
  * so the text is assembled from title, summary, requirement facts and skills.
  */
+/** A–D grade to the TalentLens readiness label. */
+export function readinessFromGrade(grade: 'A' | 'B' | 'C' | 'D'): 'Within reach' | 'Stretch' | 'Far' {
+  return grade === 'A' || grade === 'B' ? 'Within reach' : grade === 'C' ? 'Stretch' : 'Far';
+}
+
+/** Scores a resume against a role through the Roaster's V6 engine (rules only; no AI call). */
+export function scoreRoleWithV6(resumeText: string, role: Role, companyName: string): RoasterReportV6 | null {
+  try {
+    const out = runAtsEngine(resumeText, roleJdText(role, companyName)) as any;
+    return out?.result?.v6 ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Readable names for the competency ids roles carry ("systemdesign" -> "System Design"). */
+const COMPETENCY_NAMES: Record<string, string> = {
+  dsa: 'DSA', systemdesign: 'System Design', databases: 'Databases', golang: 'Go', nodejs: 'Node.js',
+  javascript: 'JavaScript', typescript: 'TypeScript', java: 'Java', python: 'Python', react: 'React',
+  kotlin: 'Kotlin', swift: 'Swift', aws: 'AWS', gcp: 'GCP', azure: 'Azure', devops: 'DevOps',
+  kubernetes: 'Kubernetes', docker: 'Docker', ml: 'Machine Learning', security: 'Security',
+  communication: 'Communication Skills', finance: 'Finance', cpp: 'C++', sql: 'SQL', linux: 'Linux',
+};
+const readable = (s: string) => COMPETENCY_NAMES[s.toLowerCase()] ?? s;
+
+/**
+ * The role written as a job post the Roaster's V6 engine can read: Required and Preferred headings,
+ * a years line from the role's level, eligibility and the role's duties. Used for scoring (D2),
+ * the journal and the AI panel.
+ */
 export function roleJdText(role: Role, companyName: string): string {
-  const skills = Array.from(new Set([...(role.requiredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean), ...(role.toolsAndTech || [])]));
-  return [
+  const uniq = (xs: string[]) => {
+    const seen = new Set<string>();
+    return xs.filter((x) => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
+  };
+  const required = uniq([
+    ...(role.requiredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean).map(readable),
+    ...(role.competencies || []).map(readable),
+  ]);
+  const preferred = uniq((role.preferredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean).map(readable)).filter(
+    (p) => !required.some((r) => r.toLowerCase() === p.toLowerCase())
+  );
+  const years = requiredYearsForRole(role);
+  const lines = [
     `${role.title} at ${companyName}${role.level ? ` (${role.level})` : ''}`,
     role.desc,
-    role.aboutRole,
-    ...(role.responsibilities || []),
-    ...(role.requiredQualifications || []),
-    skills.length ? `Skills: ${skills.join(', ')}` : '',
-    role.competencies?.length ? `Competencies: ${role.competencies.join(', ')}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
+    '',
+    'Required:',
+    ...required.map((s) => `- ${s}`),
+    ...(years > 0 ? [`- ${years}+ years of experience`] : []),
+  ];
+  if (preferred.length) lines.push('', 'Preferred:', ...preferred.map((s) => `- ${s}`));
+  if (role.requiredQualifications?.length) lines.push('', 'Eligibility:', ...role.requiredQualifications.map((q) => `- ${q}`));
+  if (role.responsibilities?.length) lines.push('', 'Responsibilities:', ...role.responsibilities.map((r) => `- ${r}`));
+  return lines.filter((l) => l !== undefined && l !== null).join('\n');
 }

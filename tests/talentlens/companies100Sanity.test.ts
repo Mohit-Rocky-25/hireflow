@@ -1,3 +1,6 @@
+// Each evaluation now also runs the Roaster's V6 engine (D2), so this sweep needs longer than 30 s.
+import { vi } from 'vitest';
+vi.setConfig({ testTimeout: 600_000 });
 import { describe, it, expect } from 'vitest';
 import { companies100 } from '../../src/data/market/companies100/generated/companies';
 import { analyzeRoleMatch } from '../../src/pages/demo/talentLensEngine';
