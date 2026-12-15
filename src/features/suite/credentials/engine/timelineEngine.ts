@@ -1232,3 +1232,36 @@ export function hasEffectiveFlag(
   }
   return (opp.flags || []).includes(flag as NonNullable<OpportunityRecord['flags']>[number]);
 }
+
+// ── Open first, closed last (D10) ─────────────────────────────────────────────
+const WINDOW_RANK: Record<ComputedWindowStatus, number> = {
+  open_now: 0,
+  closing_soon: 1,
+  upcoming: 2,
+  rolling: 3,
+  typical: 4,
+  closed: 5,
+  past: 6,
+};
+
+/** The best (most open) status across an opportunity's windows; undefined when it has none. */
+export function bestWindowStatus(opp: Pick<OpportunityRecord, 'windows'>, today: Date | string = new Date()): ComputedWindowStatus | undefined {
+  const ws = computeOpportunityWindows(opp, today);
+  if (ws.length === 0) return undefined;
+  return ws.map((w) => w.status).sort((a, b) => WINDOW_RANK[a] - WINDOW_RANK[b])[0];
+}
+
+/** True when every window of the opportunity has closed or passed. */
+export function isClosedOpportunity(opp: Pick<OpportunityRecord, 'windows'>, today: Date | string = new Date()): boolean {
+  const s = bestWindowStatus(opp, today);
+  return s === 'closed' || s === 'past';
+}
+
+/** Open and closing-soon first, then upcoming, rolling, typical; closed last. Stable within a rank. */
+export function sortByWindowOpenness<T extends Pick<OpportunityRecord, 'windows'>>(opps: readonly T[], today: Date | string = new Date()): T[] {
+  const rank = (o: T) => {
+    const s = bestWindowStatus(o, today);
+    return s === undefined ? 4 : WINDOW_RANK[s];
+  };
+  return opps.map((o, i) => ({ o, i, r: rank(o) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.o);
+}

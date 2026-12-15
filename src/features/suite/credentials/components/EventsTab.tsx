@@ -31,7 +31,7 @@ import { ALL_OPPORTUNITIES } from '../data/opportunitiesData';
 import { DomainChips } from './DomainChips';
 import { OpportunityRecord, OpportunityFlag, EngineeringBranch, TrustLevel } from '../types';
 import { CredentialsStorage, rememberOpportunityTitle } from '../storage';
-import { getVerifiedTimeline, hasEffectiveFlag } from '../engine/timelineEngine';
+import { getVerifiedTimeline, hasEffectiveFlag, isClosedOpportunity, sortByWindowOpenness } from '../engine/timelineEngine';
 import { getEffectiveTrustBadge, isVerified, EFFECTIVE_TRUST_OPTIONS } from '../engine/trustBadge';
 import { TrustBadge } from './TrustBadge';
 import { ModalTab } from './OpportunityDetailModal';
@@ -106,6 +106,8 @@ export function EventsTab({
   const [onlyHiringPipeline, setOnlyHiringPipeline] = useState(false);
   const [onlyIndianFlagships, setOnlyIndianFlagships] = useState(false);
   const [hideUnverified, setHideUnverified] = useState(false);
+  // D10: closed windows are hidden until the student asks for them.
+  const [showClosed, setShowClosed] = useState(false);
   const [sortBy, setSortBy] = useState<'default' | 'verified_desc'>('default');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => {
@@ -189,6 +191,10 @@ export function EventsTab({
         return false;
       }
 
+      if (!showClosed && isClosedOpportunity(event, today)) {
+        return false;
+      }
+
       return true;
     });
   }, [
@@ -203,6 +209,7 @@ export function EventsTab({
     selectedTrust,
     selectedFlag,
     hideUnverified,
+    showClosed,
     today,
   ]);
 
@@ -214,8 +221,9 @@ export function EventsTab({
         return timeB - timeA;
       });
     }
-    return filteredEvents;
-  }, [filteredEvents, sortBy]);
+    // Default order: open and closing soon first, then upcoming, rolling; closed last.
+    return sortByWindowOpenness(filteredEvents, today);
+  }, [filteredEvents, sortBy, today]);
 
   const handleCopyTemplate = (e: React.MouseEvent, event: OpportunityRecord) => {
     e.stopPropagation();
@@ -455,6 +463,16 @@ export function EventsTab({
               className="rounded text-orange-500 focus:ring-orange-500 w-4 h-4 cursor-pointer"
             />
             <span>Hide unverified listings</span>
+          </label>
+          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs font-bold text-foreground cursor-pointer transition-colors select-none">
+            <input
+              type="checkbox"
+              checked={showClosed}
+              onChange={(e) => setShowClosed(e.target.checked)}
+              className="rounded text-orange-500 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+              data-testid="show-closed"
+            />
+            <span>Show closed</span>
           </label>
 
           <div className="flex items-center gap-2">
