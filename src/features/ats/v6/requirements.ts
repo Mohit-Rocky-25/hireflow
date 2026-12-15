@@ -15,9 +15,9 @@ function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | n
     case 'missing':
       return tag === 'duties'
         ? `Not on your resume. If you have used ${label}, mention it; it helps but is not required.`
-        : `Not on your resume. If you have used ${label}, add a bullet; if not, open its Project Brief.`;
+        : `Not on your resume. If you have used ${label}, add a bullet that shows where; if not, plan a small project that uses it.`;
     case 'contradicted':
-      return `Your resume says you have not used ${label} yet. Build it through its Project Brief before claiming it.`;
+      return `Your resume says you have not used ${label} yet. Build a small project that uses it before claiming it.`;
     case 'listed':
       return `Only listed. Add one work or project bullet that shows where you used ${label}.`;
     default:
