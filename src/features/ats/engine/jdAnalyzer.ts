@@ -366,10 +366,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     importance: 'must' | 'nice',
     sourceLine: string
   ) => {
-    const normalizedSkill: ResolvedLeafSkill =
-      skill.id === 'caching'
-        ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
-        : skill;
+    const normalizedSkill: ResolvedLeafSkill = skill;
     const roleWeight =
       importance === 'must'
         ? roleMustWeights.get(normalizedSkill.id) || 4
@@ -412,11 +409,6 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   ) => {
     const seenLeafIds = new Set<string>();
     const leafSkills = rawLeafSkills
-      .map((s) =>
-        s.id === 'caching'
-          ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
-          : s
-      )
       .filter((s) => {
         if (seenLeafIds.has(s.id)) return false;
         seenLeafIds.add(s.id);

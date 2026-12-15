@@ -331,7 +331,7 @@
             "section": "requirements",
             "mappedSkillIds": [
               "sql",
-              "caching",
+              "caching_strategies",
               "postgresql",
               "mysql",
               "redis"
@@ -11432,7 +11432,7 @@
             "section": "requirements",
             "mappedSkillIds": [
               "web_performance",
-              "caching",
+              "caching_strategies",
               "rest_apis",
               "graphql"
             ],
@@ -15963,7 +15963,7 @@
           "requirementId": "web_vitals",
           "canonical": "Web Vitals",
           "status": "SATISFIED",
-          "matchMethod": "SEMANTIC",
+          "matchMethod": "ALIAS",
           "evidenceIds": [
             "ev_9"
           ],
@@ -15985,7 +15985,7 @@
           "requirementId": "web_performance",
           "canonical": "Web Performance Optimization",
           "status": "SATISFIED",
-          "matchMethod": "SEMANTIC",
+          "matchMethod": "ALIAS",
           "evidenceIds": [
             "ev_9"
           ],
@@ -16582,7 +16582,7 @@
             "requirementId": "web_vitals",
             "canonical": "Web Vitals",
             "status": "SATISFIED",
-            "matchMethod": "SEMANTIC",
+            "matchMethod": "ALIAS",
             "evidenceIds": [
               "ev_9"
             ],
@@ -16664,7 +16664,7 @@
             "requirementId": "web_performance",
             "canonical": "Web Performance Optimization",
             "status": "SATISFIED",
-            "matchMethod": "SEMANTIC",
+            "matchMethod": "ALIAS",
             "evidenceIds": [
               "ev_9"
             ],
@@ -23493,7 +23493,7 @@
             "section": "requirements",
             "mappedSkillIds": [
               "sql",
-              "caching",
+              "caching_strategies",
               "postgresql",
               "mysql",
               "redis"
@@ -41009,7 +41009,7 @@
             "section": "requirements",
             "mappedSkillIds": [
               "sql",
-              "caching",
+              "caching_strategies",
               "postgresql",
               "mysql",
               "redis"
@@ -49659,7 +49659,7 @@
             "section": "requirements",
             "mappedSkillIds": [
               "sql",
-              "caching",
+              "caching_strategies",
               "postgresql",
               "mysql",
               "redis"
@@ -53958,7 +53958,7 @@
           "requirementId": "dsa",
           "canonical": "DSA",
           "status": "PARTIALLY_SATISFIED",
-          "matchMethod": "SEMANTIC",
+          "matchMethod": "ALIAS",
           "evidenceIds": [
             "ev_12"
           ],
@@ -54669,7 +54669,7 @@
             "requirementId": "dsa",
             "canonical": "DSA",
             "status": "PARTIALLY_SATISFIED",
-            "matchMethod": "SEMANTIC",
+            "matchMethod": "ALIAS",
             "evidenceIds": [
               "ev_12"
             ],

@@ -32,7 +32,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     for (const raw of (sec.content || '').split(/\r?\n/)) {
       const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
       if (line.length < 2) continue;
-      for (const m of scanSkillMentions(line)) {
+      for (const m of scanSkillMentions(line, undefined, { keepBrandTails: true })) {
         const list = out.get(m.skill.id) ?? [];
         if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line });
         out.set(m.skill.id, list);

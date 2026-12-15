@@ -210,9 +210,19 @@ const TECH_NOUN_AFTER =
  * - Ambiguous everyday words (Go, Rust, Swift, Spring...) need a context hint, OR an exact-case mention
  *   coordinated with another skill / introduced by a tech preposition in a technical clause.
  */
+export interface ScanOptions {
+  /**
+   * Keep "<brand> <generic noun>" mentions as their own skill ("Redis caching" -> Redis and Caching
+   * Strategies). Job posts drop the tail so one requirement is not counted twice; a resume line
+   * that says "Redis caching" shows both.
+   */
+  keepBrandTails?: boolean;
+}
+
 export function scanSkillMentions(
   clause: string,
-  validate?: (alias: string, clause: string, skillId: string) => boolean
+  validate?: (alias: string, clause: string, skillId: string) => boolean,
+  opts: ScanOptions = {}
 ): SkillMention[] {
   const raw: SkillMention[] = [];
   for (const { skill, alias, re } of ALIAS_INDEX) {
@@ -249,7 +259,7 @@ export function scanSkillMentions(
     const m = between.match(BRAND_ONLY_TAIL);
     return Boolean(m && m[0].length === between.length);
   };
-  const prunedBrand = pruned.filter(
+  const prunedBrand = opts.keepBrandTails ? pruned : pruned.filter(
     (b) =>
       !pruned.some(
         (a) =>

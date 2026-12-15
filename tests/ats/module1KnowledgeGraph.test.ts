@@ -39,7 +39,8 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // and product roles (stakeholder communication, payments domain).
     // 334 + 10 security-operations entries (Splunk, KQL, Splunk SPL, EDR, phishing, malware, log analysis,
     // MITRE ATT&CK, SOAR, threat intelligence).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(388);
+    // 388 - 1: legacy "caching" now merges into caching_strategies (CANONICAL_ID_REDIRECTS).
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(387);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic
