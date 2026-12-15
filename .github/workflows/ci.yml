@@ -37,6 +37,9 @@ jobs:
       - name: TypeScript Typecheck
         run: npx tsc --noEmit
 
+      - name: Generated Catalogue Counts Are Current
+        run: npm run data:meta:check
+
       - name: Career Ladder & Opportunity Dataset Validation
         run: npm run validate:data
 
