@@ -45,13 +45,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Technology",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DD",
     "gradient": "from-purple-600 to-indigo-700",
     "dataStatus": "live_verified",
@@ -67,13 +61,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Technology",
     "hq": "Bengaluru / Gurgaon",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "M",
     "gradient": "from-emerald-600 to-green-700",
     "dataStatus": "live_verified",
@@ -1216,13 +1204,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Enterprise SaaS",
     "hq": "Bengaluru / Pune",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "E",
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
@@ -1385,13 +1367,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Developer Tools",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GL",
     "gradient": "from-orange-500 to-amber-600",
     "dataStatus": "live_verified",
@@ -1603,13 +1579,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Technology",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "R",
     "gradient": "from-blue-600 to-teal-600",
     "dataStatus": "live_verified",
@@ -2086,13 +2056,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Fintech",
     "hq": "Hyderabad / Remote India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CB",
     "gradient": "from-blue-600 to-indigo-800",
     "dataStatus": "live_verified",
@@ -2220,13 +2184,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Cloud Communications",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TW",
     "gradient": "from-red-600 to-rose-700",
     "dataStatus": "live_verified",
@@ -2441,13 +2399,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Identity & Security",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "OK",
     "gradient": "from-blue-700 to-indigo-800",
     "dataStatus": "live_verified",
@@ -4179,13 +4131,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Consumer Tech & AI",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GL",
     "gradient": "from-amber-600 to-orange-700",
     "dataStatus": "live_verified",
@@ -4291,13 +4237,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Cloud Data Protection",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DR",
     "gradient": "from-sky-600 to-cyan-700",
     "dataStatus": "live_verified",
@@ -4384,13 +4324,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "DevOps & SRE",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PD",
     "gradient": "from-emerald-600 to-teal-700",
     "dataStatus": "live_verified",
@@ -4406,13 +4340,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tier S",
     "industry": "Data & AI Platform",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DB",
     "gradient": "from-orange-600 to-red-700",
     "dataStatus": "live_verified",
@@ -5240,13 +5168,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "E-Commerce Tech",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "IC",
     "gradient": "from-green-600 to-emerald-700",
     "dataStatus": "live_verified",
@@ -5262,13 +5184,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Fintech",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AF",
     "gradient": "from-blue-600 to-cyan-600",
     "dataStatus": "live_verified",
@@ -5284,13 +5200,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tier S",
     "industry": "AI Research & Platform",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AN",
     "gradient": "from-amber-700 to-yellow-800",
     "dataStatus": "live_verified",
@@ -5410,13 +5320,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tier S",
     "industry": "Gaming & Virtual Worlds",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "RB",
     "gradient": "from-slate-700 to-zinc-900",
     "dataStatus": "live_verified",
@@ -5455,13 +5359,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "HR Tech & Payroll",
     "hq": "Remote - India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GU",
     "gradient": "from-rose-600 to-pink-700",
     "dataStatus": "live_verified",
@@ -5477,13 +5375,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "Technology",
     "hq": "Mountain View, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "G",
     "gradient": "from-blue-500 to-cyan-400",
     "dataStatus": "legacy_unaudited",
@@ -5868,13 +5760,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "Technology",
     "hq": "Redmond, WA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "M",
     "gradient": "from-blue-600 to-blue-400",
     "dataStatus": "legacy_unaudited",
@@ -6526,13 +6412,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "E-commerce / Cloud",
     "hq": "Seattle, WA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "A",
     "gradient": "from-orange-500 to-yellow-400",
     "dataStatus": "legacy_unaudited",
@@ -7155,13 +7035,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "Social Media",
     "hq": "Menlo Park, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "∞",
     "gradient": "from-blue-600 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -7487,13 +7361,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "Consumer Tech",
     "hq": "Cupertino, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "A",
     "gradient": "from-gray-700 to-gray-500",
     "dataStatus": "legacy_unaudited",
@@ -7819,13 +7687,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "E-commerce",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "F",
     "gradient": "from-yellow-500 to-orange-400",
     "dataStatus": "legacy_unaudited",
@@ -8179,13 +8041,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Food Tech",
     "hq": "Gurugram",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Z",
     "gradient": "from-red-500 to-orange-400",
     "dataStatus": "legacy_unaudited",
@@ -8510,13 +8366,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "R",
     "gradient": "from-blue-800 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -8870,13 +8720,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "P",
     "gradient": "from-violet-700 to-purple-400",
     "dataStatus": "legacy_unaudited",
@@ -9202,13 +9046,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Food Tech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-orange-600 to-amber-400",
     "dataStatus": "live_verified",
@@ -9584,13 +9422,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "C",
     "gradient": "from-zinc-800 to-zinc-600",
     "dataStatus": "live_verified",
@@ -9938,13 +9770,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Stock Broking",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Ze",
     "gradient": "from-blue-600 to-sky-400",
     "dataStatus": "legacy_unaudited",
@@ -10241,13 +10067,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "T",
     "gradient": "from-blue-700 to-blue-500",
     "dataStatus": "campus_verified",
@@ -11118,13 +10938,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "I",
     "gradient": "from-blue-600 to-sky-400",
     "dataStatus": "campus_verified",
@@ -11964,13 +11778,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Mobility / Tech",
     "hq": "San Francisco (India: Bangalore)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "U",
     "gradient": "from-gray-900 to-gray-700",
     "dataStatus": "campus_verified",
@@ -12576,13 +12384,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "SaaS / Creative",
     "hq": "San Jose (India: Noida)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Ad",
     "gradient": "from-red-700 to-orange-500",
     "dataStatus": "campus_verified",
@@ -13180,13 +12982,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Banking / Tech",
     "hq": "New York (India: Hyderabad)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "JP",
     "gradient": "from-blue-900 to-blue-700",
     "dataStatus": "campus_verified",
@@ -13780,13 +13576,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Quick Commerce",
     "hq": "Gurugram",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Bl",
     "gradient": "from-yellow-500 to-lime-400",
     "dataStatus": "legacy_unaudited",
@@ -14080,13 +13870,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Social Commerce",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Me",
     "gradient": "from-pink-500 to-rose-400",
     "dataStatus": "live_verified",
@@ -14758,13 +14542,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "SaaS / CRM",
     "hq": "Chennai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "FW",
     "gradient": "from-green-600 to-teal-400",
     "dataStatus": "live_verified",
@@ -15551,13 +15329,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "DevTools SaaS",
     "hq": "Sydney (India: Bangalore)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "At",
     "gradient": "from-blue-600 to-cyan-400",
     "dataStatus": "campus_verified",
@@ -16161,13 +15933,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "W",
     "gradient": "from-blue-700 to-indigo-500",
     "dataStatus": "campus_verified",
@@ -16926,13 +16692,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Noida",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HCL",
     "gradient": "from-blue-600 to-blue-400",
     "dataStatus": "campus_verified",
@@ -17749,13 +17509,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Pune",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TM",
     "gradient": "from-red-600 to-red-400",
     "dataStatus": "campus_verified",
@@ -18569,13 +18323,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Teaneck, NJ (India: Chennai)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CTS",
     "gradient": "from-blue-800 to-blue-600",
     "dataStatus": "campus_verified",
@@ -19416,13 +19164,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "LTI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "campus_verified",
@@ -19964,13 +19706,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Telecom / Tech",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "JIO",
     "gradient": "from-blue-600 to-red-500",
     "dataStatus": "legacy_unaudited",
@@ -20267,13 +20003,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Telecom",
     "hq": "New Delhi",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AIR",
     "gradient": "from-red-600 to-red-500",
     "dataStatus": "legacy_unaudited",
@@ -20570,13 +20300,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Automotive",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TM",
     "gradient": "from-blue-800 to-blue-600",
     "dataStatus": "legacy_unaudited",
@@ -20897,13 +20621,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Automotive",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "M&M",
     "gradient": "from-red-700 to-red-500",
     "dataStatus": "legacy_unaudited",
@@ -21223,13 +20941,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Automotive",
     "hq": "New Delhi",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MS",
     "gradient": "from-blue-700 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -21522,13 +21234,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Banking",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HDFC",
     "gradient": "from-blue-900 to-red-600",
     "dataStatus": "legacy_unaudited",
@@ -21824,13 +21530,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Banking",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ICICI",
     "gradient": "from-orange-600 to-red-600",
     "dataStatus": "legacy_unaudited",
@@ -22126,13 +21826,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Banking",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "KMB",
     "gradient": "from-red-700 to-red-500",
     "dataStatus": "legacy_unaudited",
@@ -22428,13 +22122,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Banking",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AXIS",
     "gradient": "from-red-800 to-red-600",
     "dataStatus": "legacy_unaudited",
@@ -22730,13 +22418,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Financial Services",
     "hq": "Pune",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BF",
     "gradient": "from-blue-700 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -23032,13 +22714,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NAV",
     "gradient": "from-green-600 to-teal-500",
     "dataStatus": "legacy_unaudited",
@@ -23331,13 +23007,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GW",
     "gradient": "from-green-500 to-emerald-400",
     "dataStatus": "legacy_unaudited",
@@ -23659,13 +23329,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Stock Broking",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "UPX",
     "gradient": "from-purple-600 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -23955,13 +23619,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SL",
     "gradient": "from-purple-700 to-pink-500",
     "dataStatus": "legacy_unaudited",
@@ -24251,13 +23909,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Fintech",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "JM",
     "gradient": "from-blue-600 to-purple-500",
     "dataStatus": "legacy_unaudited",
@@ -24546,13 +24198,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "SaaS / Billing",
     "hq": "San Francisco (India: Chennai)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CB",
     "gradient": "from-orange-600 to-amber-500",
     "dataStatus": "legacy_unaudited",
@@ -24842,13 +24488,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Developer Tools",
     "hq": "San Francisco (India: Bangalore)",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PM",
     "gradient": "from-orange-500 to-red-500",
     "dataStatus": "legacy_unaudited",
@@ -25137,13 +24777,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Developer Tools",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BS",
     "gradient": "from-orange-600 to-yellow-500",
     "dataStatus": "legacy_unaudited",
@@ -25432,13 +25066,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "HRTech SaaS",
     "hq": "Hyderabad",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DB",
     "gradient": "from-teal-600 to-cyan-500",
     "dataStatus": "legacy_unaudited",
@@ -25727,13 +25355,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "SaaS / CRM",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "LS",
     "gradient": "from-blue-700 to-cyan-500",
     "dataStatus": "legacy_unaudited",
@@ -26021,13 +25643,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Gaming / Sports Tech",
     "hq": "Mumbai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "D11",
     "gradient": "from-blue-800 to-blue-600",
     "dataStatus": "legacy_unaudited",
@@ -26319,13 +25935,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Gaming",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MPL",
     "gradient": "from-red-600 to-orange-500",
     "dataStatus": "legacy_unaudited",
@@ -26613,13 +26223,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "AutoTech",
     "hq": "Gurugram",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SP",
     "gradient": "from-blue-600 to-cyan-400",
     "dataStatus": "legacy_unaudited",
@@ -26908,13 +26512,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "D2C / FoodTech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "LC",
     "gradient": "from-red-700 to-pink-600",
     "dataStatus": "legacy_unaudited",
@@ -27201,13 +26799,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Enterprise SaaS",
     "hq": "Hyderabad/Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SF",
     "gradient": "from-blue-500 to-cyan-400",
     "dataStatus": "campus_verified",
@@ -27529,13 +27121,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Technology",
     "hq": "Austin, TX",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ORCL",
     "gradient": "from-red-600 to-orange-500",
     "dataStatus": "campus_verified",
@@ -27992,13 +27578,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Retail Tech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "WMT",
     "gradient": "from-blue-700 to-yellow-500",
     "dataStatus": "campus_verified",
@@ -28453,13 +28033,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Payments / Fintech",
     "hq": "Chennai/Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PP",
     "gradient": "from-blue-700 to-blue-500",
     "dataStatus": "campus_verified",
@@ -28781,13 +28355,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Electronics",
     "hq": "Suwon, SK",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SAM",
     "gradient": "from-blue-700 to-indigo-600",
     "dataStatus": "legacy_unaudited",
@@ -29216,13 +28784,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Finance",
     "hq": "New York, NY",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GS",
     "gradient": "from-blue-400 to-blue-200",
     "dataStatus": "legacy_unaudited",
@@ -29648,13 +29210,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Semiconductor / AI",
     "hq": "Pune/Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NV",
     "gradient": "from-green-600 to-green-400",
     "dataStatus": "campus_verified",
@@ -29972,13 +29528,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Industrial Tech / Software",
     "hq": "Bangalore/Pune",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SI",
     "gradient": "from-teal-700 to-teal-500",
     "dataStatus": "legacy_unaudited",
@@ -30270,13 +29820,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Automotive Software / IoT",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BOX",
     "gradient": "from-red-700 to-red-500",
     "dataStatus": "campus_verified",
@@ -30565,7 +30109,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops in-vehicle electronic control software compliant with automotive safety, AUTOSAR standards, and vehicle bus communications.",
         "aboutRole": "Develops software for electronic control units (ECUs) powering advanced driver assistance, powertrain, chassis, and body electronics.",
         "compensation": "₹8-22 LPA",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -30618,13 +30161,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Neobanking / Fintech",
     "hq": "Bangalore",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "RX",
     "gradient": "from-blue-900 to-indigo-600",
     "dataStatus": "legacy_unaudited",
@@ -30912,13 +30449,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "live_verified",
@@ -31521,13 +31052,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "A",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "live_verified",
@@ -31977,13 +31502,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "L",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -32280,13 +31799,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "P",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -32723,13 +32236,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -33082,13 +32589,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -33413,13 +32914,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -33772,13 +33267,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -34159,13 +33648,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "D",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -34602,13 +34085,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "T",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -35045,13 +34522,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "R",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -35432,13 +34903,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "L",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "live_verified",
@@ -35812,13 +35277,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tech Giant",
     "industry": "Technology",
     "hq": "San Francisco, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "T",
     "gradient": "from-blue-500 to-indigo-500",
     "dataStatus": "legacy_unaudited",
@@ -36115,13 +35574,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CA",
     "gradient": "from-blue-500 to-cyan-400",
     "dataStatus": "campus_verified",
@@ -36656,13 +36109,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AC",
     "gradient": "from-blue-600 to-cyan-500",
     "dataStatus": "campus_verified",
@@ -37200,13 +36647,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Technology",
     "hq": "Armonk, NY",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "IBM",
     "gradient": "from-blue-800 to-blue-600",
     "dataStatus": "legacy_unaudited",
@@ -37715,13 +37156,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "L&",
     "gradient": "from-blue-800 to-cyan-700",
     "dataStatus": "legacy_unaudited",
@@ -38012,7 +37447,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at L&T Tech you'll work on client delivery programmes, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -38041,7 +37475,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at L&T Tech you'll work on client delivery programmes, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -38072,13 +37505,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HE",
     "gradient": "from-blue-500 to-cyan-400",
     "dataStatus": "legacy_unaudited",
@@ -38370,13 +37797,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MP",
     "gradient": "from-blue-600 to-cyan-500",
     "dataStatus": "legacy_unaudited",
@@ -38671,13 +38092,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PE",
     "gradient": "from-blue-700 to-cyan-600",
     "dataStatus": "legacy_unaudited",
@@ -38969,13 +38384,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZE",
     "gradient": "from-blue-800 to-cyan-700",
     "dataStatus": "legacy_unaudited",
@@ -39267,13 +38676,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BI",
     "gradient": "from-blue-400 to-cyan-300",
     "dataStatus": "legacy_unaudited",
@@ -39568,13 +38971,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "London, UK",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DEL",
     "gradient": "from-green-600 to-green-400",
     "dataStatus": "legacy_unaudited",
@@ -40083,13 +39480,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "London, UK",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PWC",
     "gradient": "from-orange-500 to-orange-300",
     "dataStatus": "legacy_unaudited",
@@ -40598,13 +39989,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "London, UK",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "EY",
     "gradient": "from-yellow-400 to-yellow-200",
     "dataStatus": "legacy_unaudited",
@@ -41113,13 +40498,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "Amstelveen, NL",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "KPMG",
     "gradient": "from-blue-800 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -41625,13 +41004,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Software Development",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZO",
     "gradient": "from-blue-400 to-cyan-300",
     "dataStatus": "legacy_unaudited",
@@ -41951,13 +41324,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Analytics",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MU",
     "gradient": "from-blue-600 to-cyan-500",
     "dataStatus": "legacy_unaudited",
@@ -42249,13 +41616,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "IT Services",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DX",
     "gradient": "from-blue-700 to-cyan-600",
     "dataStatus": "legacy_unaudited",
@@ -42547,13 +41908,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Consulting",
     "hq": "India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GE",
     "gradient": "from-blue-800 to-cyan-700",
     "dataStatus": "legacy_unaudited",
@@ -42845,13 +42200,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Networking",
     "hq": "San Jose, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CSCO",
     "gradient": "from-blue-500 to-blue-300",
     "dataStatus": "campus_verified",
@@ -43166,13 +42515,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Finance",
     "hq": "New York, NY",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MS",
     "gradient": "from-blue-700 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -43458,13 +42801,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Semiconductors",
     "hq": "San Diego, CA",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "QCOM",
     "gradient": "from-blue-600 to-blue-400",
     "dataStatus": "campus_verified",
@@ -43777,13 +43114,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "Finance",
     "hq": "London, UK",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BARC",
     "gradient": "from-cyan-600 to-blue-500",
     "dataStatus": "legacy_unaudited",
@@ -44069,13 +43400,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Cybersecurity",
     "hq": "Pune, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "QH",
     "gradient": "from-red-600 to-amber-500",
     "dataStatus": "legacy_unaudited",
@@ -44361,13 +43686,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Enterprise Cybersecurity",
     "hq": "Pune / Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SQ",
     "gradient": "from-blue-700 to-indigo-600",
     "dataStatus": "legacy_unaudited",
@@ -44650,13 +43969,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Cybersecurity SaaS",
     "hq": "Mumbai, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TAC",
     "gradient": "from-cyan-600 to-blue-600",
     "dataStatus": "legacy_unaudited",
@@ -44941,13 +44254,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Cyber Risk Quantification",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SAFE",
     "gradient": "from-emerald-600 to-teal-500",
     "dataStatus": "live_verified",
@@ -45485,13 +44792,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Network Security & SASE",
     "hq": "Gurugram / Jaipur, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "WJ",
     "gradient": "from-amber-600 to-orange-500",
     "dataStatus": "legacy_unaudited",
@@ -45770,13 +45071,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Mobile Security SaaS",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AK",
     "gradient": "from-purple-600 to-indigo-600",
     "dataStatus": "legacy_unaudited",
@@ -46056,13 +45351,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Cloud & Endpoint Security",
     "hq": "Pune / Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CS",
     "gradient": "from-red-600 to-rose-700",
     "dataStatus": "legacy_unaudited",
@@ -46348,13 +45637,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Cloud & Network Security",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PAN",
     "gradient": "from-orange-600 to-amber-600",
     "dataStatus": "legacy_unaudited",
@@ -46640,13 +45923,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Network Security & SASE",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "FT",
     "gradient": "from-red-600 to-amber-700",
     "dataStatus": "legacy_unaudited",
@@ -46931,13 +46208,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Zero Trust Cloud Security",
     "hq": "Bengaluru / Chandigarh, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZS",
     "gradient": "from-blue-600 to-cyan-500",
     "dataStatus": "live_verified",
@@ -48438,13 +47709,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Cybersecurity & Threat Prevention",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CP",
     "gradient": "from-pink-600 to-rose-600",
     "dataStatus": "legacy_unaudited",
@@ -48727,13 +47992,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Cyber Fusion & Threat Intel",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CY",
     "gradient": "from-teal-600 to-emerald-600",
     "dataStatus": "legacy_unaudited",
@@ -49017,13 +48276,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech & Merchant Commerce",
     "hq": "Noida / Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PL",
     "gradient": "from-green-600 to-emerald-700",
     "dataStatus": "legacy_unaudited",
@@ -49306,13 +48559,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "AdTech & Mobile Content",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "IM",
     "gradient": "from-blue-600 to-indigo-700",
     "dataStatus": "live_verified",
@@ -49833,13 +49080,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "InsurTech & Fintech",
     "hq": "Gurugram, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PB",
     "gradient": "from-blue-600 to-amber-500",
     "dataStatus": "legacy_unaudited",
@@ -50120,13 +49361,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Banking Tech & Cloud Core",
     "hq": "Bengaluru, India",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZS",
     "gradient": "from-purple-700 to-pink-600",
     "dataStatus": "live_verified",
@@ -50706,13 +49941,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "FAANG",
     "industry": "Big Tech / Streaming & Media",
     "hq": "Mumbai / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "N",
     "gradient": "from-red-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -50809,13 +50038,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Fintech / Payments",
     "hq": "Noida / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "P",
     "gradient": "from-sky-950 via-zinc-900 to-black",
     "dataStatus": "live_verified",
@@ -51228,13 +50451,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Quick Commerce",
     "hq": "Mumbai / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "Z",
     "gradient": "from-purple-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51303,13 +50520,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Mobility & EV",
     "hq": "Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "O",
     "gradient": "from-lime-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51378,13 +50589,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "E-commerce",
     "hq": "Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "M",
     "gradient": "from-pink-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51453,13 +50658,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "E-commerce",
     "hq": "Mumbai / Gurugram",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "N",
     "gradient": "from-rose-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51528,13 +50727,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Social Media / Content",
     "hq": "Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "S",
     "gradient": "from-amber-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51603,13 +50796,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "GCC / Finance",
     "hq": "Gurugram / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "A",
     "gradient": "from-blue-950 via-zinc-900 to-black",
     "dataStatus": "campus_verified",
@@ -51679,13 +50866,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "GCC / Retail Tech",
     "hq": "Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "T",
     "gradient": "from-red-950 via-zinc-900 to-black",
     "dataStatus": "campus_verified",
@@ -51755,13 +50936,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "GCC / Payments",
     "hq": "Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "V",
     "gradient": "from-amber-950 via-zinc-900 to-black",
     "dataStatus": "campus_verified",
@@ -51831,13 +51006,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "MNC",
     "industry": "GCC / Payments",
     "hq": "Pune / Gurugram",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "M",
     "gradient": "from-orange-950 via-zinc-900 to-black",
     "dataStatus": "campus_verified",
@@ -51907,13 +51076,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Enterprise",
     "industry": "Core Engineering & Industrial Tech",
     "hq": "Mumbai / Chennai",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "L",
     "gradient": "from-blue-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -51979,13 +51142,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Tier S",
     "industry": "Semiconductors & Systems",
     "hq": "Bengaluru / Hyderabad",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "I",
     "gradient": "from-blue-950 via-zinc-900 to-black",
     "dataStatus": "sourced",
@@ -52106,18 +51263,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Financial Markets & Quantitative Trading",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "FFI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -52128,7 +51278,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Researches mathematical models, statistical signals, and automated trading strategies using massive tick-level market datasets.",
         "aboutRole": "Applies rigorous statistical modeling and computational analysis to formulate, backtest, and validate systematic investment strategies.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -52153,7 +51302,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at Futures First Info Services Private Limited you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52181,18 +51329,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "High Frequency Trading & Quantitative Research",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GRC",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -52203,7 +51344,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at Graviton Research Capital LLP you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52230,7 +51370,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Researches mathematical models, statistical signals, and automated trading strategies using massive tick-level market datasets.",
         "aboutRole": "Applies rigorous statistical modeling and computational analysis to formulate, backtest, and validate systematic investment strategies.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -52256,18 +51395,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Quantitative Trading & Algorithmic Market Making",
     "hq": "Mumbai / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ASP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 3,
     "depth": "deep",
     "roles": [
@@ -52278,7 +51410,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at AlphaGrep Securities Private Limited you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52305,7 +51436,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at AlphaGrep Securities Private Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -52394,18 +51524,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Algorithmic Trading & High Frequency Systems",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "QSL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -52416,7 +51539,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at Quadeye Securities LLP you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52444,18 +51566,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Algorithmic Trading & Quantitative Asset Management",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "EAP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -52466,7 +51581,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at Estee Advisors Private Limited you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52494,18 +51608,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Proprietary Trading & Market Making",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TGL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -52516,7 +51623,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers.",
         "aboutRole": "Develops ultra low-latency algorithmic trading systems, real-time market data parsers, and high-throughput order routers. In this role at TransMarket Group LLC (India Operations) you'll work on payments, lending and money movement, mainly with Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -52544,18 +51650,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Quantitative Investment Management & Alpha Research",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "WR(",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "deep",
     "roles": [
@@ -52566,7 +51665,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Researches mathematical models, statistical signals, and automated trading strategies using massive tick-level market datasets.",
         "aboutRole": "Applies rigorous statistical modeling and computational analysis to formulate, backtest, and validate systematic investment strategies.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -52591,7 +51689,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at WorldQuant Research (India) Private Limited you'll work on WorldQuant Research (India) Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -52642,18 +51739,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Investment Tech & Quantitative Analytics",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DES",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -52664,18 +51754,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Capital Markets & BFSI Infrastructure Technology",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CAM",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -52686,7 +51769,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Computer Age Management Services Limited you'll work on Computer Age Management Services Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -52716,18 +51798,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Banking Technology & Global Solution Centre",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SGG",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -52738,7 +51813,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Societe Generale Global Solution Centre Private Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -52767,7 +51841,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Societe Generale Global Solution Centre Private Limited you'll work on payments, lending and money movement, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -52798,18 +51871,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Asset Servicing & Financial Infrastructure Technology",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BMT",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -52820,18 +51886,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Wealth Management & Asset Servicing Global Hub",
     "hq": "Pune / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NTI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -52842,7 +51901,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Northern Trust India Operating Services Private Limited you'll work on Northern Trust India Operating Services Private Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -52872,18 +51930,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Investment Management & FinTech Global Capability Center",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "FIB",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -52894,7 +51945,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at FIL India Business and Research Services Private Limited you'll work on payments, lending and money movement, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -52923,7 +51973,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at FIL India Business and Research Services Private Limited you'll work on payments, lending and money movement, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -52952,18 +52001,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Financial Technology & Custodial Services GCC",
     "hq": "Bengaluru / Hyderabad",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SSC",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -52974,7 +52016,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at State Street Corporate Services Mumbai Private Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -53003,7 +52044,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at State Street Corporate Services Mumbai Private Limited you'll work on payments, lending and money movement, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -53034,18 +52074,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Commercial & Retail Banking Digital Operations",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NGI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -53056,7 +52089,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at NatWest Group India Private Limited you'll work on payments, lending and money movement, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -53085,7 +52117,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at NatWest Group India Private Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -53115,18 +52146,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Investment Banking & Infrastructure Asset Management Tech",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MGS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -53137,7 +52161,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Macquarie Global Services Private Limited you'll work on payments, lending and money movement, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -53166,7 +52189,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Macquarie Global Services Private Limited you'll work on payments, lending and money movement, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -53195,18 +52217,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "International Banking Services & FinTech Engineering",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SCG",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -53217,7 +52232,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Standard Chartered Global Business Services Private Limited you'll work on payments, lending and money movement, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -53246,7 +52260,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Automates cloud infrastructure provisioning, container orchestration, and continuous integration and delivery pipelines.",
         "aboutRole": "Builds reliable cloud foundations, automates deployment lifecycles, and maintains infrastructure observability across staging and production.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "aws",
           "kubernetes",
@@ -53274,18 +52287,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "RegTech & Digital Communications Compliance SaaS",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -53296,7 +52302,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Smarsh India Private Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -53325,7 +52330,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Smarsh India Private Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -53403,18 +52407,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Healthcare AI & Oncology Real-World Data Platforms",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -53425,7 +52422,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at ConcertAI India Private Limited you'll work on clinical and health data, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -53453,7 +52449,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at ConcertAI India Private Limited you'll work on clinical and health data, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -53481,18 +52476,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Consumer Intelligence & Retail Measurement Analytics",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 28,
     "depth": "standard",
     "roles": [
@@ -53503,7 +52491,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at NielsenIQ India Private Limited you'll work on catalogue, checkout and delivery, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -53531,7 +52518,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at NielsenIQ India Private Limited you'll work on catalogue, checkout and delivery, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -54164,18 +53150,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Digital Customer Experience & Business Process Management",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CBS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -54186,7 +53165,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Conneqt Business Solutions Limited you'll work on Conneqt Business Solutions Limited's core products, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -54215,7 +53193,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Conneqt Business Solutions Limited you'll work on Conneqt Business Solutions Limited's core products, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -54246,18 +53223,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Digital Transformation, Data & Cloud Engineering Consulting",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ITP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -54268,7 +53238,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Incedo Technologies Private Limited you'll work on client delivery programmes, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -54296,7 +53265,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Incedo Technologies Private Limited you'll work on client delivery programmes, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -54324,18 +53292,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Cybersecurity, Bot Mitigation & Fraud Protection Tech",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HSI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -54346,7 +53307,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Human Security India Private Limited you'll work on Human Security India Private Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -54376,18 +53336,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "GCC",
     "industry": "Inspection, Verification, Testing & Certification Tech",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "basic",
     "roles": [
@@ -54435,18 +53388,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Automotive Cockpit Electronics & Digital Displays",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "VAS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -54457,18 +53403,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "MedTech & Diagnostic Imaging Software Engineering",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SHP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -54479,7 +53418,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Siemens Healthcare Private Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -54508,7 +53446,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Siemens Healthcare Private Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -54539,18 +53476,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Aerospace, Industrial Automation & Connected Software",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HTS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -54561,7 +53491,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Honeywell Technology Solutions Lab Private Limited you'll work on a multi-tenant product used by businesses, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -54587,7 +53516,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Honeywell Technology Solutions Lab Private Limited you'll work on a multi-tenant product used by businesses, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -54617,18 +53545,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "GPS Navigation, Wearables Tech & Embedded Firmware",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "GC(",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -54639,7 +53560,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Garmin Corporation (India Operations) you'll work on Garmin Corporation (India Operations)'s core products, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -54665,7 +53585,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Garmin Corporation (India Operations) you'll work on Garmin Corporation (India Operations)'s core products, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -54694,18 +53613,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Electronics Manufacturing & Precision Hardware Engineering",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SST",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "basic",
     "roles": []
@@ -54716,18 +53628,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Embedded Systems & FPGA Hardware Design",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SRT",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "basic",
     "roles": []
@@ -54738,18 +53643,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CAC",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 7,
     "depth": "deep",
     "roles": [
@@ -54760,7 +53658,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Continental Automotive Components (India) Private Limited you'll work on connected-vehicle and in-car software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -54786,7 +53683,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops in-vehicle electronic control software compliant with automotive safety, AUTOSAR standards, and vehicle bus communications.",
         "aboutRole": "Develops software for electronic control units (ECUs) powering advanced driver assistance, powertrain, chassis, and body electronics.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -54950,18 +53846,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Connected Vehicle Architecture & Smart Mobility",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ACI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -54972,7 +53861,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Aptiv Components India Private Limited you'll work on connected-vehicle and in-car software, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -55002,18 +53890,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Connected Car, Infotainment & Audio Electronics",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HCS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55024,7 +53905,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Harman Connected Services Corporation India Private Limited you'll work on Harman Connected Services Corporation India Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -55052,7 +53932,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Harman Connected Services Corporation India Private Limited you'll work on Harman Connected Services Corporation India Private Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -55080,18 +53959,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Automotive Thermal Systems, Powertrain & ADAS Sensors",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "VIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55102,7 +53974,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Valeo India Private Limited you'll work on connected-vehicle and in-car software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55128,7 +53999,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Valeo India Private Limited you'll work on connected-vehicle and in-car software, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -55157,18 +54027,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Software Defined Vehicles & Clean Mobility Tech",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "KTL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55179,7 +54042,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at KPIT Technologies Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -55208,7 +54070,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at KPIT Technologies Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -55239,18 +54100,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Commercial Vehicle Control & E-Mobility Systems",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -55261,7 +54115,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at ZF India Private Limited you'll work on connected-vehicle and in-car software, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -55291,18 +54144,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Railway Signaling, Metro Infrastructure & Mobility",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ATI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55313,7 +54159,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Alstom Transport India Limited you'll work on connected-vehicle and in-car software, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -55341,7 +54186,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Alstom Transport India Limited you'll work on connected-vehicle and in-car software, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -55369,18 +54213,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Digital Energy Management & Industrial Automation",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SEI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -55391,7 +54228,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs programmable logic controller software, supervisory control systems, and industrial IoT monitoring platforms.",
         "aboutRole": "Develops automation logic and SCADA visualization tools to monitor, control, and optimize smart factory and energy management systems.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "testing"
@@ -55415,7 +54251,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Schneider Electric India Private Limited you'll work on connected-vehicle and in-car software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55442,18 +54277,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Electrification, Robotics, Motion & Industrial Automation",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AIL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -55464,7 +54292,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs programmable logic controller software, supervisory control systems, and industrial IoT monitoring platforms.",
         "aboutRole": "Develops automation logic and SCADA visualization tools to monitor, control, and optimize smart factory and energy management systems.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "testing"
@@ -55488,7 +54315,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at ABB India Limited you'll work on connected-vehicle and in-car software, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -55518,18 +54344,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Power Electronics, Variable Speed Drives & Climate Solutions",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -55540,7 +54359,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Danfoss Industries Private Limited you'll work on Danfoss Industries Private Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -55570,18 +54388,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Power Management Solutions & Electrical Engineering",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "EII",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -55592,7 +54403,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Eaton India Innovation Center LLP you'll work on Eaton India Innovation Center LLP's core products, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55618,7 +54428,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops distributed file systems, high-speed storage drivers, and low-level operating system components.",
         "aboutRole": "Builds core systems software managing memory, persistent storage media, file protocols, and network I/O subsystems.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -55644,18 +54453,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Process Automation, Measurement Instrumentation & SCADA",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "EPM",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -55666,7 +54468,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Emerson Process Management (India) Private Limited you'll work on connected-vehicle and in-car software, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -55696,18 +54497,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Industrial Automation & Connected Plant Digital Software",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "RAI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55718,7 +54512,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Rockwell Automation India Private Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -55747,7 +54540,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Rockwell Automation India Private Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -55778,18 +54570,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Semiconductor Fabrication Equipment Software & Etch Systems",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "LR(",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55800,7 +54585,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Lam Research (India) Private Limited you'll work on a multi-tenant product used by businesses, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55826,7 +54610,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Lam Research (India) Private Limited you'll work on a multi-tenant product used by businesses, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -55855,18 +54638,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Semiconductor Metrology, Defect Inspection & Optical Systems",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "KSI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -55877,7 +54653,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at KLA-Tencor Software India Private Limited you'll work on a multi-tenant product used by businesses, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55903,7 +54678,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at KLA-Tencor Software India Private Limited you'll work on a multi-tenant product used by businesses, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -55951,18 +54725,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Materials Engineering & Semiconductor Equipment Systems",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AMI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -55973,7 +54740,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Applied Materials India Private Limited you'll work on silicon and device software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -55999,7 +54765,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Applied Materials India Private Limited you'll work on silicon and device software, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -56028,18 +54793,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "NAND Flash Memory, SSD Firmware & Storage Hardware",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SID",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -56050,7 +54808,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at SanDisk India Device Design Centre Private Limited you'll work on silicon and device software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -56076,7 +54833,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at SanDisk India Device Design Centre Private Limited you'll work on silicon and device software, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -56105,18 +54861,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Mass Data Storage Solutions & Hard Disk Drive Firmware",
     "hq": "Pune, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "STT",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -56127,7 +54876,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Seagate Technology Technology India Private Limited you'll work on Seagate Technology Technology India Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56155,7 +54903,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Seagate Technology Technology India Private Limited you'll work on Seagate Technology Technology India Private Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56183,18 +54930,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Artificial Intelligence & Enterprise Decision Science",
     "hq": "Mumbai / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "FAP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "deep",
     "roles": []
@@ -56205,18 +54945,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Digital Analytics, Data Engineering & Business Consulting",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "LAL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -56227,7 +54960,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at LatentView Analytics Limited you'll work on client delivery programmes, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56254,7 +54986,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at LatentView Analytics Limited you'll work on client delivery programmes, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56283,18 +55014,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Advanced Analytics, Machine Learning & AI Consulting",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TAI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -56305,7 +55029,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Tiger Analytics India LLP you'll work on client delivery programmes, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56332,7 +55055,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Builds and deploys machine learning models into production inference microservices with automated evaluation pipelines.",
         "aboutRole": "Translates prototype machine learning models into high-throughput, low-latency production APIs with continuous monitoring.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56359,18 +55081,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Data Science & Enterprise Last-Mile AI Solutions",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TAS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -56381,7 +55096,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Tredence Analytics Solutions Private Limited you'll work on a multi-tenant product used by businesses, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56409,7 +55123,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Tredence Analytics Solutions Private Limited you'll work on a multi-tenant product used by businesses, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56437,18 +55150,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Cognitive Analytics, Consumer Insights & Market Intelligence",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CIL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -56459,7 +55165,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Course5 Intelligence Limited you'll work on Course5 Intelligence Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56487,7 +55192,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Course5 Intelligence Limited you'll work on Course5 Intelligence Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56515,18 +55219,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Applied AI & Cloud Transformation Engineering",
     "hq": "Mumbai / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "QAS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -56537,7 +55234,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Builds and deploys machine learning models into production inference microservices with automated evaluation pipelines.",
         "aboutRole": "Translates prototype machine learning models into high-throughput, low-latency production APIs with continuous monitoring.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56563,7 +55259,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Quantiphi Analytics Solutions Private Limited you'll work on Quantiphi Analytics Solutions Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56592,18 +55287,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Enterprise Data Management, Cloud Analytics & PowerBI",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PSA",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -56614,7 +55302,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Polestar Solutions and Services India LLP you'll work on a multi-tenant product used by businesses, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56642,7 +55329,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Polestar Solutions and Services India LLP you'll work on a multi-tenant product used by businesses, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -56670,18 +55356,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Data Engineering, Real-Time Analytics & Generative AI",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SAP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 26,
     "depth": "standard",
     "roles": [
@@ -56692,7 +55371,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Sigmoid Analytics Private Limited you'll work on Sigmoid Analytics Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -56720,7 +55398,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Sigmoid Analytics Private Limited you'll work on Sigmoid Analytics Private Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -57334,18 +56011,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Retail Analytics & Customer Experience Management",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "USS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -57356,7 +56026,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Ugam Solutions SEZ Private Limited (Merkle Group) you'll work on catalogue, checkout and delivery, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -57384,7 +56053,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Ugam Solutions SEZ Private Limited (Merkle Group) you'll work on catalogue, checkout and delivery, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -57412,18 +56080,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "AI Marketing Analytics & Decision Platforms",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "AT(",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -57434,7 +56095,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at Absolutdata Technologies (Infogain Corporation) you'll work on Absolutdata Technologies (Infogain Corporation)'s core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -57462,7 +56122,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at Absolutdata Technologies (Infogain Corporation) you'll work on Absolutdata Technologies (Infogain Corporation)'s core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -57490,18 +56149,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Semiconductor Memory, DRAM/NAND & Storage R&D",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MTO",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -57512,7 +56164,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Engineers system firmware, bootloaders, and hardware abstraction layers interfacing host operating systems with physical silicon.",
         "aboutRole": "Develops board support packages, storage flash translation layers, and silicon bring-up routines closely integrated with target chipsets.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -57536,7 +56187,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops distributed file systems, high-speed storage drivers, and low-level operating system components.",
         "aboutRole": "Builds core systems software managing memory, persistent storage media, file protocols, and network I/O subsystems.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -57562,18 +56212,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Analog & Embedded Semiconductor Circuit Design",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TI(",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -57584,7 +56227,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Engineers system firmware, bootloaders, and hardware abstraction layers interfacing host operating systems with physical silicon.",
         "aboutRole": "Develops board support packages, storage flash translation layers, and silicon bring-up routines closely integrated with target chipsets.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -57608,7 +56250,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Verifies digital integrated circuit designs, writing comprehensive SystemVerilog testbenches and validating register-transfer logic.",
         "aboutRole": "Ensures functional correctness of complex digital chip designs before tape-out using universal verification methodology testbenches.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "python"
@@ -57633,18 +56274,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "High-Performance Analog, Mixed-Signal & DSP Chips",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ADI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -57655,7 +56289,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Engineers system firmware, bootloaders, and hardware abstraction layers interfacing host operating systems with physical silicon.",
         "aboutRole": "Develops board support packages, storage flash translation layers, and silicon bring-up routines closely integrated with target chipsets.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -57679,7 +56312,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Verifies digital integrated circuit designs, writing comprehensive SystemVerilog testbenches and validating register-transfer logic.",
         "aboutRole": "Ensures functional correctness of complex digital chip designs before tape-out using universal verification methodology testbenches.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "python"
@@ -57704,18 +56336,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Automotive Microcontrollers & Secure Connectivity",
     "hq": "Noida / Bengaluru",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -57726,7 +56351,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at NXP India Private Limited you'll work on connected-vehicle and in-car software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -57752,7 +56376,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at NXP India Private Limited you'll work on connected-vehicle and in-car software, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -57781,18 +56404,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "D2C Sleep Solutions & Home Furnishings Tech",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "WIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -57803,7 +56419,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Wakefit Innovations Private Limited you'll work on Wakefit Innovations Private Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -57833,18 +56448,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "OTT Streaming Infrastructure & Media Technology",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZEE",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -57855,7 +56463,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Zee Entertainment Enterprises Limited you'll work on a multi-tenant product used by businesses, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -57885,18 +56492,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "EdTech & Vernacular Tech Upskilling Platform",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NDT",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -57907,7 +56507,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at NxtWave Disruptive Technologies Private Limited you'll work on learning products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -57937,18 +56536,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Startup",
     "industry": "Higher Education Tech & Campus Training Systems",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 0,
     "depth": "basic",
     "roles": []
@@ -57959,18 +56551,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Customer Engagement & Real-Time Retention SaaS",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "WTP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -57981,7 +56566,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at WizRocket Technologies Private Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58010,7 +56594,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at WizRocket Technologies Private Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58041,18 +56624,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Insights-Led Customer Engagement & Marketing AI",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "MIP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -58063,7 +56639,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at MoEngage India Private Limited you'll work on MoEngage India Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -58091,7 +56666,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at MoEngage India Private Limited you'll work on MoEngage India Private Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -58119,18 +56693,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "E-commerce Logistics & Supply Chain Enablement SaaS",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "BRS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -58141,7 +56708,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at BigFoot Retail Solutions Private Limited you'll work on catalogue, checkout and delivery, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -58169,7 +56735,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at BigFoot Retail Solutions Private Limited you'll work on catalogue, checkout and delivery, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -58197,18 +56762,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "EdTech Platform, Live Streaming & Digital Learning",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "PPL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -58219,7 +56777,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at PhysicsWallah Private Limited you'll work on feeds, content and engagement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58248,7 +56805,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at PhysicsWallah Private Limited you'll work on feeds, content and engagement, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58279,18 +56835,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Tech Career Education & Software Engineering Upskilling",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ISS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -58301,7 +56850,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at InterviewBit Software Services Private Limited you'll work on a multi-tenant product used by businesses, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58330,7 +56878,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at InterviewBit Software Services Private Limited you'll work on a multi-tenant product used by businesses, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58377,18 +56924,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Intra-City Logistics, On-Demand Trucking & Fleet SaaS",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SLS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -58399,7 +56939,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Smartshift Logistics Solutions Private Limited you'll work on catalogue, checkout and delivery, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58428,7 +56967,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Smartshift Logistics Solutions Private Limited you'll work on catalogue, checkout and delivery, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58459,18 +56997,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Bike Taxi, Auto & Micro-Mobility Aggregation Platform",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "RTS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -58481,7 +57012,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Roppen Transportation Services Private Limited you'll work on connected-vehicle and in-car software, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58511,18 +57041,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Crowdsourced Hyperlocal Delivery & Express Logistics",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "STP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -58533,7 +57056,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Shadowfax Technologies Private Limited you'll work on catalogue, checkout and delivery, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58563,18 +57085,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Integrated Express Logistics & Automated Supply Chain",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "DL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -58585,7 +57100,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Delhivery Limited you'll work on catalogue, checkout and delivery, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58614,7 +57128,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Delhivery Limited you'll work on catalogue, checkout and delivery, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58645,18 +57158,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Intelligent Engineering & Technology Solutions",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -58667,7 +57173,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Cyient Limited you'll work on Cyient Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58697,18 +57202,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Digital Transformation, IoT, Cloud & Blockchain Services",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "HMT",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -58719,7 +57217,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Happiest Minds Technologies Limited you'll work on Happiest Minds Technologies Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58748,7 +57245,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Happiest Minds Technologies Limited you'll work on Happiest Minds Technologies Limited's core products, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -58777,18 +57273,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Digital Services, Cloud Transformation & BFSI Systems",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "CL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -58799,7 +57288,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Coforge Limited you'll work on Coforge Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58828,7 +57316,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Coforge Limited you'll work on Coforge Limited's core products, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -58857,18 +57344,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Modernization Engineering & Platformation Solutions",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SSL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -58879,7 +57359,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Sonata Software Limited you'll work on a multi-tenant product used by businesses, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -58909,18 +57388,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "IT Services",
     "industry": "Digital Commerce, Cloud Migration & Government IT Services",
     "hq": "Mumbai, Maharashtra",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ML",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -58931,7 +57403,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Mastek Limited you'll work on catalogue, checkout and delivery, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -58960,7 +57431,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Mastek Limited you'll work on catalogue, checkout and delivery, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -58991,18 +57461,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Lending & Transaction Banking Software Products (FinnOne)",
     "hq": "Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NSE",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -59013,7 +57476,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Nucleus Software Exports Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -59042,7 +57504,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Nucleus Software Exports Limited you'll work on payments, lending and money movement, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -59073,18 +57534,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Low-Code Application Platform & Enterprise Content Services",
     "hq": "New Delhi / Noida",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "NST",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -59095,7 +57549,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Newgen Software Technologies Limited you'll work on a multi-tenant product used by businesses, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -59125,18 +57578,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Composable Banking & Insurance FinTech Products",
     "hq": "Chennai, Tamil Nadu",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "IDA",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -59147,7 +57593,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores.",
         "aboutRole": "Designs and builds scalable server-side services, transactional application programming interfaces, and relational datastores. In this role at Intellect Design Arena Limited you'll work on payments, lending and money movement, mainly with Java or Go or Python, RESTful API Design and SQL & Database Optimization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "java",
           "dsa",
@@ -59176,7 +57621,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components.",
         "aboutRole": "Bridges client interfaces and backend microservices, delivering end-to-end features across both web frontends and cloud server components. In this role at Intellect Design Arena Limited you'll work on payments, lending and money movement, mainly with React & TypeScript, Node.js or Java Backend and Docker & Containerization.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "react",
           "typescript",
@@ -59207,18 +57651,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "CPaaS, Commercial Communications & Messaging Platforms",
     "hq": "Hyderabad, Telangana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TPL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -59229,7 +57666,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Tanla Platforms Limited you'll work on Tanla Platforms Limited's core products, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -59259,18 +57695,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Design-Led Product Engineering, Automotive & Broadcast Tech",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "TEL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "deep",
     "roles": [
@@ -59281,7 +57710,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Tata Elxsi Limited you'll work on connected-vehicle and in-car software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -59307,7 +57735,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops in-vehicle electronic control software compliant with automotive safety, AUTOSAR standards, and vehicle bus communications.",
         "aboutRole": "Develops software for electronic control units (ECUs) powering advanced driver assistance, powertrain, chassis, and body electronics.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -59332,18 +57759,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Product Engineering, Telecom & Semiconductor Embedded Tech",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "STL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -59354,7 +57774,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at Sasken Technologies Limited you'll work on network and telecom platforms, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -59380,7 +57799,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at Sasken Technologies Limited you'll work on network and telecom platforms, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -59409,18 +57827,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Semiconductor Microelectronics & STM32 Hardware Design",
     "hq": "Greater Noida, Uttar Pradesh",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "SPL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -59431,7 +57842,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms.",
         "aboutRole": "Develops low-level microcontroller software, device drivers, and real-time control algorithms for constrained hardware platforms. In this role at STMicroelectronics Private Limited you'll work on silicon and device software, mainly with Embedded C / C++ and RTOS & Task Scheduling.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "testing"
@@ -59457,7 +57867,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks.",
         "aboutRole": "Designs automated end-to-end testing frameworks, API test suites, and regression safety nets across distributed product stacks. In this role at STMicroelectronics Private Limited you'll work on silicon and device software, mainly with CI/CD Pipeline Integration and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "testing",
           "python",
@@ -59486,18 +57895,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Product MNC",
     "industry": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "REI",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "live_verified",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 77,
     "depth": "basic",
     "roles": [
@@ -60996,18 +59398,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Inter-City Freight Trucking Platform, Telematics & FASTag",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "ZLS",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -61018,7 +59413,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Zinka Logistics Solutions Limited you'll work on catalogue, checkout and delivery, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",
@@ -61048,18 +59442,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "Agritech B2B Fresh Produce Supply Chain Tech",
     "hq": "Bengaluru, Karnataka",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "6IP",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 2,
     "depth": "standard",
     "roles": [
@@ -61070,7 +59457,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses.",
         "aboutRole": "Constructs automated data pipelines, distributed extract-transform-load workflows, and centralized analytical warehouses. In this role at 63Ideas Infolabs Private Limited you'll work on 63Ideas Infolabs Private Limited's core products, mainly with Python Data Engineering, Python and AWS.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "sql",
@@ -61098,7 +59484,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data.",
         "aboutRole": "Applies statistical methodology, machine learning models, and quantitative analysis to extract actionable insights from data. In this role at 63Ideas Infolabs Private Limited you'll work on 63Ideas Infolabs Private Limited's core products, mainly with SQL & Data Extraction, Machine Learning Algorithms and Python.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "python",
           "ml",
@@ -61126,18 +59511,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "tier": "Unicorn",
     "industry": "At-Home Services Marketplace & Partner Logistics Tech",
     "hq": "Gurugram, Haryana",
-    "indiaOffices": [
-      "Bengaluru",
-      "Mumbai",
-      "Hyderabad",
-      "Gurugram",
-      "Noida"
-    ],
+    "indiaOffices": [],
     "logo": "UCL",
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "avgPackage": "₹18-35 LPA",
     "openRoles": 1,
     "depth": "standard",
     "roles": [
@@ -61148,7 +59526,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "desc": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services.",
         "aboutRole": "Develops maintainable application code, designs relational schemas, and implements reliable business logic across product services. In this role at Urban Company Limited (UrbanClap Technologies) you'll work on catalogue, checkout and delivery, mainly with Core Java or Python or C++, SQL & Database Fundamentals and REST APIs & Web Services.",
         "compensation": "",
-        "location": "Bengaluru / Hybrid",
         "competencies": [
           "dsa",
           "java",

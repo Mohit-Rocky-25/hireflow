@@ -74,9 +74,9 @@ export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCh
   for (const r of required.filter((r) => r.level === 'listed' && r.advice.length === 0)) {
     add({ rule: 'use_it', text: r.fix ?? `Add a bullet that uses ${r.label}.`, rowId: r.id });
   }
-  // 4. Missing Required items: their Project Brief.
+  // 4. Missing Required items: say where to show it, or to build a small project that uses it.
   for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'contradicted') && r.advice.length === 0)) {
-    add({ rule: 'build_it', text: `${r.label} is missing. Open its Project Brief to build proof you can show.`, rowId: r.id });
+    add({ rule: 'build_it', text: `${r.label} is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: r.id });
   }
   // 5. The weakest quality check.
   const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];

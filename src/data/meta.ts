@@ -4,30 +4,17 @@
  * Follows Rule 1 & Rule 2: No over-marketing, no fabricated counts.
  */
 
+import { GENERATED_CATALOG_COUNTS, GENERATED_COMPANY_COUNTS } from './meta.generated';
+
 export const ATS_CATALOG_SNAPSHOT_DATE = 'October 2026';
 
 export const PLATFORM_DATA_META = {
   atsCatalogSnapshotDate: ATS_CATALOG_SNAPSHOT_DATE,
-  // Counts of the TalentLens employer catalogue (src/pages/demo/talentLensData.ts),
-  // the one list users browse. Every count shown in the UI comes from here.
-  // tests/unit/catalogCounts.test.ts recomputes them from the data and fails if
-  // they drift, so update these numbers whenever companies or roles change.
-  companyCounts: {
-    totalPlatformListings: 231, // every employer in the catalogue
-    fullProfiles: 226, // employers with a full profile page (not a directory-only listing)
-    basicListings: 5, // directory records only (name, sector, careers link)
-    sourcedProfiles: 153, // checked against public sources (sourced, live-verified, campus-verified)
-    legacyProfiles: 78, // legacy profiles still waiting for a manual source check
-    employersWithRoles: 219, // employers that list at least one role
-    totalRoles: 2142, // role listings across all employers (refresh when the live-company sync changes job counts)
-  },
-  // Sizes of the other catalogues the landing page names. tests/unit/catalogCounts.test.ts recomputes
-  // them from the data, so a stale number fails the build instead of reaching users.
-  catalogCounts: {
-    buildBriefs: 164, // src/features/suite/briefs (ALL_PROJECT_BRIEFS)
-    opportunities: 202, // src/features/suite/credentials/data/opportunitiesData (ALL_OPPORTUNITIES)
-    skillsRecognised: 388, // ATS skill taxonomy (ALL_TAXONOMY_SKILLS)
-  },
+  // Counts of the TalentLens employer catalogue and the other catalogues the landing page names.
+  // They are generated from the data by scripts/data/build-platform-meta.ts (npm run data:meta),
+  // and tests/unit/catalogCounts.test.ts recomputes them, so a stale number fails the build.
+  companyCounts: GENERATED_COMPANY_COUNTS,
+  catalogCounts: GENERATED_CATALOG_COUNTS,
   definitions: {
     fullProfile:
       'Detailed company profile containing role taxonomy, level ladders, competency rubrics, and salary estimate ranges.',

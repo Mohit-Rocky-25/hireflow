@@ -36,8 +36,14 @@ jobs:
       - name: Ingest Public ATS Feeds (Greenhouse & Lever)
         run: npm run market:sync
 
+      - name: Regenerate Catalogue And Counts
+        run: npm run data:meta
+
       - name: Verify TypeScript Integrity
         run: npx tsc --noEmit
+
+      - name: Check The Catalogue Counts (exit without pushing on failure)
+        run: npx vitest run tests/unit/catalogCounts.test.ts
 
       - name: Commit & Push Updated Live Data
         run: |
@@ -45,7 +51,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
           # Stage live market data changes
-          git add src/data/market/live-companies/ src/data/market/registry/
+          git add src/data/market/live-companies/ src/data/market/registry/ src/data/companyCatalog.ts src/data/meta.generated.ts
           
           # Check if there are changes to commit
           if git diff --staged --quiet; then

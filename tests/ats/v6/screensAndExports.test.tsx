@@ -58,6 +58,12 @@ describe('V6 report screens', () => {
     expect(out).not.toMatch(/\/tools\/build-briefs/);
   });
 
+  it('gives no advice that points to a Project Brief the report cannot open', () => {
+    const texts = [...v6.fixFirst.map((f) => f.text), ...v6.requirements.map((r) => r.fix ?? '')];
+    for (const t of texts) expect(t).not.toMatch(/Project Brief/);
+    expect(v6Markdown(v6).join('\n')).not.toMatch(/Project Brief/);
+  });
+
   it.each(['classic', 'spruce'] as const)('%s: Fix first and the Overview changes list link away to no Project Brief', (variant) => {
     // Both show missing or listed items; leaving for Project Briefs there lost the report.
     expect(v6.fixFirst.length).toBeGreaterThan(0);

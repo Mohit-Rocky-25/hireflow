@@ -104,7 +104,7 @@ export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
         ? `Show ${r.label} (${TAG_LABEL[r.tag]}) in a work or project bullet${ex ? `, e.g. ${ex}` : ''}.`
         : r.level === 'contradicted'
         ? `${r.label} (${TAG_LABEL[r.tag]}): your resume says you have not used it yet; build proof before claiming it.`
-        : `${r.label} (${TAG_LABEL[r.tag]}) is missing: add a bullet if you have used it, or build proof with its Project Brief.`
+        : `${r.label} (${TAG_LABEL[r.tag]}) is missing: add a bullet if you have used it, or plan a small project that uses it.`
     );
   }
   for (const c of v6.qualityChecks.filter((q) => q.score < 1)) {

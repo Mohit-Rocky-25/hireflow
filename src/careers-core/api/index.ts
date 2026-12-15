@@ -58,7 +58,7 @@ function synthesizePlatformCompany(c: Company): PlatformCompany {
     marketSegment: segment,
     marketTier: tier,
     headquarters: c.hq || null,
-    indiaOffices: c.indiaOffices && c.indiaOffices.length > 0 ? c.indiaOffices : ['Bengaluru', 'Mumbai', 'Hyderabad', 'Gurugram', 'Noida'],
+    indiaOffices: c.indiaOffices ?? [],
     tracks: ['SWE'],
     provenance: {
       sources: [
