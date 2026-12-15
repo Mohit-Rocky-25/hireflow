@@ -69,16 +69,16 @@
         "Concurrency"
       ],
       "beforeScore": 8,
-      "afterScore": 51,
-      "delta": 43
+      "afterScore": 11,
+      "delta": 3
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 51,
-      "afterScore": 58,
-      "delta": 7
+      "beforeScore": 11,
+      "afterScore": 11,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

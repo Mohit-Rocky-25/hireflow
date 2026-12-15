@@ -60,16 +60,16 @@
         "Databases & SQL"
       ],
       "beforeScore": 9,
-      "afterScore": 25,
-      "delta": 16
+      "afterScore": 18,
+      "delta": 9
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 25,
-      "afterScore": 32,
-      "delta": 7
+      "beforeScore": 18,
+      "afterScore": 26,
+      "delta": 8
     }
   ],
   "first3Rewrites": [

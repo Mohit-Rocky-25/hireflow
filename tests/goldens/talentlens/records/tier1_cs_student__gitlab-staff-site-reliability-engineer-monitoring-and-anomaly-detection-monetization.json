@@ -62,16 +62,16 @@
         "DevOps & CI/CD"
       ],
       "beforeScore": 10,
-      "afterScore": 59,
-      "delta": 49
+      "afterScore": 10,
+      "delta": 0
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 59,
-      "afterScore": 62,
-      "delta": 3
+      "beforeScore": 10,
+      "afterScore": 14,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

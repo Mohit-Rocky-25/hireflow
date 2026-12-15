@@ -52,16 +52,16 @@
         "Databases & SQL"
       ],
       "beforeScore": 5,
-      "afterScore": 39,
-      "delta": 34
+      "afterScore": 29,
+      "delta": 24
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 39,
-      "afterScore": 57,
-      "delta": 18
+      "beforeScore": 29,
+      "afterScore": 43,
+      "delta": 14
     }
   ],
   "first3Rewrites": [

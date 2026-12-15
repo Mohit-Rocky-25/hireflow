@@ -68,15 +68,15 @@
         "Databases & SQL"
       ],
       "beforeScore": 10,
-      "afterScore": 42,
-      "delta": 32
+      "afterScore": 14,
+      "delta": 4
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 42,
-      "afterScore": 45,
+      "beforeScore": 14,
+      "afterScore": 17,
       "delta": 3
     }
   ],

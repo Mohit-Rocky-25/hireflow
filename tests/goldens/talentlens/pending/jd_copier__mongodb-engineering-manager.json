@@ -68,24 +68,24 @@
         "Databases & SQL"
       ],
       "beforeScore": 20,
-      "afterScore": 52,
-      "delta": 32
+      "afterScore": 20,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 52,
-      "afterScore": 58,
-      "delta": 6
+      "beforeScore": 20,
+      "afterScore": 20,
+      "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 58,
-      "afterScore": 65,
-      "delta": 7
+      "beforeScore": 20,
+      "afterScore": 30,
+      "delta": 10
     }
   ],
   "first3Rewrites": [

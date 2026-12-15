@@ -58,16 +58,16 @@
         "Python"
       ],
       "beforeScore": 12,
-      "afterScore": 35,
-      "delta": 23
+      "afterScore": 12,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 35,
-      "afterScore": 39,
-      "delta": 4
+      "beforeScore": 12,
+      "afterScore": 12,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

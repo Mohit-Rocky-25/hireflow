@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 29,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,9 +38,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 29,
-      "afterScore": 41,
-      "delta": 12
+      "beforeScore": 14,
+      "afterScore": 36,
+      "delta": 22
     }
   ],
   "first3Rewrites": [

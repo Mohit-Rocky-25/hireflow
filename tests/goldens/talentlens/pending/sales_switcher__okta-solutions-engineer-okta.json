@@ -43,24 +43,24 @@
         "AWS"
       ],
       "beforeScore": 11,
-      "afterScore": 32,
-      "delta": 21
+      "afterScore": 15,
+      "delta": 4
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 32,
-      "afterScore": 35,
-      "delta": 3
+      "beforeScore": 15,
+      "afterScore": 19,
+      "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 35,
-      "afterScore": 38,
-      "delta": 3
+      "beforeScore": 19,
+      "afterScore": 19,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

@@ -60,16 +60,16 @@
         "DSA"
       ],
       "beforeScore": 35,
-      "afterScore": 45,
-      "delta": 10
+      "afterScore": 41,
+      "delta": 6
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 45,
-      "afterScore": 49,
-      "delta": 4
+      "beforeScore": 41,
+      "afterScore": 41,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

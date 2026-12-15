@@ -59,24 +59,24 @@
         "DevOps & CI/CD"
       ],
       "beforeScore": 4,
-      "afterScore": 48,
-      "delta": 44
+      "afterScore": 4,
+      "delta": 0
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 48,
-      "afterScore": 50,
-      "delta": 2
+      "beforeScore": 4,
+      "afterScore": 7,
+      "delta": 3
     },
     {
       "skills": [
         "Concurrency"
       ],
-      "beforeScore": 50,
-      "afterScore": 58,
-      "delta": 8
+      "beforeScore": 7,
+      "afterScore": 7,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

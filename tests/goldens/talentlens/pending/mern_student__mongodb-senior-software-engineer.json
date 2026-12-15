@@ -81,24 +81,24 @@
         "Concurrency"
       ],
       "beforeScore": 21,
-      "afterScore": 41,
-      "delta": 20
+      "afterScore": 21,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 41,
-      "afterScore": 42,
-      "delta": 1
+      "beforeScore": 21,
+      "afterScore": 23,
+      "delta": 2
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 42,
-      "afterScore": 44,
-      "delta": 2
+      "beforeScore": 23,
+      "afterScore": 23,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

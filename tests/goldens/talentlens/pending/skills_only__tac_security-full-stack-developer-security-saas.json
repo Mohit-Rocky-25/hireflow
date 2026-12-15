@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 9,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,17 +53,17 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 9,
-      "afterScore": 42,
-      "delta": 33
+      "beforeScore": 6,
+      "afterScore": 6,
+      "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 42,
-      "afterScore": 47,
-      "delta": 5
+      "beforeScore": 6,
+      "afterScore": 6,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

@@ -68,15 +68,15 @@
         "AWS"
       ],
       "beforeScore": 21,
-      "afterScore": 55,
-      "delta": 34
+      "afterScore": 28,
+      "delta": 7
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 55,
-      "afterScore": 55,
+      "beforeScore": 28,
+      "afterScore": 28,
       "delta": 0
     }
   ],

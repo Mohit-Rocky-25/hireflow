@@ -60,24 +60,24 @@
         "DSA"
       ],
       "beforeScore": 35,
-      "afterScore": 42,
-      "delta": 7
+      "afterScore": 35,
+      "delta": 0
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 42,
-      "afterScore": 53,
-      "delta": 11
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 53,
-      "afterScore": 60,
-      "delta": 7
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

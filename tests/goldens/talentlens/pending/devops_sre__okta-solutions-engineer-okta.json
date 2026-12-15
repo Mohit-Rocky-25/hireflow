@@ -61,23 +61,23 @@
         "Machine Learning"
       ],
       "beforeScore": 11,
-      "afterScore": 45,
-      "delta": 34
+      "afterScore": 15,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     }
   ],

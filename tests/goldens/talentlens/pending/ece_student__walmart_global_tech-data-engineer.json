@@ -60,16 +60,16 @@
         "Databases & SQL"
       ],
       "beforeScore": 18,
-      "afterScore": 39,
-      "delta": 21
+      "afterScore": 18,
+      "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 39,
-      "afterScore": 44,
-      "delta": 5
+      "beforeScore": 18,
+      "afterScore": 24,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

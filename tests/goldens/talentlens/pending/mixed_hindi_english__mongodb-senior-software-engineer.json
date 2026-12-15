@@ -87,33 +87,33 @@
         "Databases & SQL"
       ],
       "beforeScore": 12,
-      "afterScore": 35,
-      "delta": 23
+      "afterScore": 25,
+      "delta": 13
     },
     {
       "skills": [
         "Concurrency",
         "System Design"
       ],
-      "beforeScore": 35,
-      "afterScore": 42,
-      "delta": 7
+      "beforeScore": 25,
+      "afterScore": 31,
+      "delta": 6
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 42,
-      "afterScore": 45,
-      "delta": 3
+      "beforeScore": 31,
+      "afterScore": 37,
+      "delta": 6
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 45,
-      "afterScore": 49,
-      "delta": 4
+      "beforeScore": 37,
+      "afterScore": 37,
+      "delta": 0
     }
   ],
   "first3Rewrites": [
