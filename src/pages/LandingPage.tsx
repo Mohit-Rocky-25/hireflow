@@ -91,29 +91,17 @@ export function LandingPage() {
               transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
             >
-              <Link to="/demo" className="w-full sm:w-auto">
-                <button
-                  type="button"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-volt hover:bg-[#1d1d1d] hover:!text-white border border-volt transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none hover:-translate-y-0.5 transition-transform"
-                >
-                  <span className="!text-black group-hover:!text-white font-semibold">Try TalentLens</span>
-                </button>
+              <Link
+                to="/tools/resume-checker"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none"
+              >
+                Check my resume
               </Link>
-              <Link to="/tools/resume-checker" className="w-full sm:w-auto">
-                <button
-                  type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-sky/60 hover:text-sky transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
-                >
-                  <span>ATS Roaster</span>
-                </button>
+              <Link to="/demo" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
+                Browse companies
               </Link>
-              <Link to="/tools" className="w-full sm:w-auto">
-                <button
-                  type="button"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white bg-transparent hover:bg-near-black border border-charcoal hover:border-sky/60 hover:text-sky transition-colors active:shadow-inset focus-visible:outline-2 focus-visible:outline-volt cursor-pointer select-none"
-                >
-                  <span>All tools</span>
-                </button>
+              <Link to="/tools" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
+                All tools
               </Link>
             </motion.div>
           </div>
