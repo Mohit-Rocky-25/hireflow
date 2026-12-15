@@ -1,0 +1,21 @@
+Sneha Iyer
+sneha.iyer@example.com | +91 99887 66554 | Chennai
+
+EDUCATION
+B.E. Electronics and Communication Engineering, SSN College of Engineering, Chennai, 2022 - 2026
+CGPA: 8.0/10
+
+PROJECTS
+A/B Test Analysis of a Food Delivery Checkout (Python, SQL)
+- Analysed 50,000 checkout sessions with SQL and Python (pandas) to compare two checkout designs.
+- Ran a two-sample t-test and reported a 3.2% lift in conversion with a 95% confidence interval.
+- Built a Power BI dashboard for weekly conversion and drop-off.
+
+Signal Noise Classifier (Python, scikit-learn)
+- Trained a logistic regression model to classify noisy sensor signals with 91% accuracy.
+
+SKILLS
+Python, SQL, pandas, NumPy, statistics, Excel, Power BI, MATLAB
+
+COURSEWORK
+Probability and Statistics, Signals and Systems, Data Structures

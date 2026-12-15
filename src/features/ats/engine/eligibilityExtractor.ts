@@ -201,8 +201,14 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
   const backlogLine = findLine(jd, /\b(?:no|zero|without)\s+(?:active\s+|standing\s+|current\s+)?(?:backlogs?|arrears?)\b/i);
   if (backlogLine) {
     const rLine = lines(resumeText).find((l) => /backlogs?|arrears?/i.test(l)) ?? null;
-    const status = !rLine ? 'check' : /\b(?:no|zero|nil|0)\s+(?:active\s+)?(?:backlogs?|arrears?)\b/i.test(rLine) ? 'pass' : 'check';
-    out.push({ kind: 'backlogs', jdQuote: backlogLine, status, resumeQuote: rLine, note: status === 'check' ? 'Resumes rarely state this; be ready to confirm it.' : '' });
+    const status = backlogStatus(rLine);
+    out.push({
+      kind: 'backlogs',
+      jdQuote: backlogLine,
+      status,
+      resumeQuote: rLine,
+      note: status === 'check' ? 'The post asks for no active backlogs; your resume does not say.' : '',
+    });
   }
 
   // Batch / graduation year
@@ -235,4 +241,23 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
   }
 
   return out;
+}
+
+const BACKLOG_WORD = '(?:backlogs?|arrears?)';
+const COUNT_WORD = '(?:[1-9]\\d*|one|two|three|four|five|six|seven|eight|nine|ten|several|some|few)';
+const BACKLOG_NONE = new RegExp(
+  `\\b(?:no|zero|nil|none|0)\\s+(?:active\\s+|standing\\s+|current\\s+|pending\\s+)?${BACKLOG_WORD}\\b|\\b${BACKLOG_WORD}\\s*[:\\-–]\\s*(?:nil|none|no|zero|0)\\b`,
+  'i'
+);
+const BACKLOG_SOME = new RegExp(
+  `\\b${COUNT_WORD}\\s+(?:active\\s+|standing\\s+|current\\s+|pending\\s+)?${BACKLOG_WORD}\\b|\\b${BACKLOG_WORD}\\s*[:\\-–]\\s*[1-9]\\d*\\b|\\bnot\\s+(?:yet\\s+)?cleared\\b`,
+  'i'
+);
+
+/** Backlog line on the resume: none stated (pass), some stated (fail), else check. */
+export function backlogStatus(line: string | null): 'pass' | 'fail' | 'check' {
+  if (!line) return 'check';
+  if (BACKLOG_NONE.test(line)) return 'pass';
+  if (BACKLOG_SOME.test(line)) return 'fail';
+  return 'check';
 }

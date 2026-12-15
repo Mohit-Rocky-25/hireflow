@@ -4,6 +4,7 @@
 // required experience, education, and certifications without phantom seeding.
 // ============================================================
 
+import { detectJdKind } from './jdKind';
 import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy';
 import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
@@ -366,10 +367,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     importance: 'must' | 'nice',
     sourceLine: string
   ) => {
-    const normalizedSkill: ResolvedLeafSkill =
-      skill.id === 'caching'
-        ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
-        : skill;
+    const normalizedSkill: ResolvedLeafSkill = skill;
     const roleWeight =
       importance === 'must'
         ? roleMustWeights.get(normalizedSkill.id) || 4
@@ -412,11 +410,6 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   ) => {
     const seenLeafIds = new Set<string>();
     const leafSkills = rawLeafSkills
-      .map((s) =>
-        s.id === 'caching'
-          ? { id: 'caching_strategies', canonical: 'Caching Strategies', category: 'backend' }
-          : s
-      )
       .filter((s) => {
         if (seenLeafIds.has(s.id)) return false;
         seenLeafIds.add(s.id);
@@ -904,6 +897,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
 
   return {
     roleId: detectedRole.id,
+    jdKind: detectJdKind(jdText),
     roleTitle,
     internalClassification,
     employerProvidedTitle,

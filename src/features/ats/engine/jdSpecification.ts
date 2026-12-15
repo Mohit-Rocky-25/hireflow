@@ -210,9 +210,19 @@ const TECH_NOUN_AFTER =
  * - Ambiguous everyday words (Go, Rust, Swift, Spring...) need a context hint, OR an exact-case mention
  *   coordinated with another skill / introduced by a tech preposition in a technical clause.
  */
+export interface ScanOptions {
+  /**
+   * Keep "<brand> <generic noun>" mentions as their own skill ("Redis caching" -> Redis and Caching
+   * Strategies). Job posts drop the tail so one requirement is not counted twice; a resume line
+   * that says "Redis caching" shows both.
+   */
+  keepBrandTails?: boolean;
+}
+
 export function scanSkillMentions(
   clause: string,
-  validate?: (alias: string, clause: string, skillId: string) => boolean
+  validate?: (alias: string, clause: string, skillId: string) => boolean,
+  opts: ScanOptions = {}
 ): SkillMention[] {
   const raw: SkillMention[] = [];
   for (const { skill, alias, re } of ALIAS_INDEX) {
@@ -249,7 +259,7 @@ export function scanSkillMentions(
     const m = between.match(BRAND_ONLY_TAIL);
     return Boolean(m && m[0].length === between.length);
   };
-  const prunedBrand = pruned.filter(
+  const prunedBrand = opts.keepBrandTails ? pruned : pruned.filter(
     (b) =>
       !pruned.some(
         (a) =>
@@ -359,6 +369,10 @@ const CONJUNCTIVE_SLASH_PAIRS = new Set(['html|css', 'css|html', 'tcp|ip', 'ip|t
  * Groups mentions joined by "or", "/", "either...or", "one of" into either/or runs.
  * Returns groups in order; a group of 1 is a standalone requirement.
  */
+const HOST_GAP = /^\s*(?:(?:databases?|db|dbs|stores?|datastores?|frameworks?|languages?|tools?|platforms?|services?)\s*)?$/i;
+// "or", "/", "nor", and "or another / or any other / or other / or a similar / or equivalent / or comparable".
+const OR_GAP = /^(?:,\s*)?(?:\/|nor|or(?:\s+(?:another|any\s+other|other|a\s+similar|similar|an?\s+equivalent|equivalent|a\s+comparable|comparable))?)$/;
+
 export function groupMentionsByDisjunction(clause: string, allMentions: SkillMention[]): SkillMention[][] {
   if (allMentions.length === 0) return [];
   // Parenthetical qualifiers attach to the skill they follow: in "Python (pandas) or R" the
@@ -371,12 +385,33 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
     if (open < 0 || clause.slice(open, q.start).includes(')')) continue;
     const close = clause.indexOf(')', q.end);
     if (close < 0) continue;
+    // One generic head noun may sit between host and "(": "SQL databases (PostgreSQL or MySQL)".
     const host = allMentions.find(
-      (h) => h !== q && !hostOf.has(h) && h.end <= open && /^\s*$/.test(clause.slice(h.end, open))
+      (h) => h !== q && !hostOf.has(h) && h.end <= open && HOST_GAP.test(clause.slice(h.end, open))
     );
     if (host) hostOf.set(q, host);
   }
-  const mentions = allMentions.filter((m) => !hostOf.has(m));
+  // A host whose qualifiers are alternatives ("SQL databases (PostgreSQL or MySQL)") is one
+  // requirement: the host or any of them. Comma or "and" lists keep the qualifiers as their own
+  // requirements ("AWS (EC2, S3, Lambda)").
+  const qualifiersOf = new Map<SkillMention, SkillMention[]>();
+  for (const [q, h] of hostOf) qualifiersOf.set(h, [...(qualifiersOf.get(h) ?? []), q]);
+  const hostOrGroups: SkillMention[][] = [];
+  for (const [h, qs] of qualifiersOf) {
+    if (qs.length < 1) continue;
+    const sorted = [...qs].sort((x, y) => x.start - y.start);
+    const inner = clause.slice(sorted[0].start, sorted[sorted.length - 1].end);
+    const isAlt = sorted.length === 1
+      ? false
+      : sorted.slice(1).every((m, i) => OR_GAP.test(clause.slice(sorted[i].end, m.start).replace(/\s+/g, ' ').trim().toLowerCase())) && !/\band\b|&/i.test(inner);
+    if (isAlt) {
+      hostOrGroups.push([h, ...sorted]);
+      for (const q of sorted) hostOf.delete(q);
+    }
+  }
+  const inHostGroup = new Set(hostOrGroups.flat());
+  const mentions = allMentions.filter((m) => !hostOf.has(m) && !inHostGroup.has(m));
+  if (mentions.length === 0) return hostOrGroups;
   const anyOfIntro = /\b(?:one\s+of|any\s+(?:one\s+)?of|either)\b/i;
   const groups: SkillMention[][] = [];
   const hostsInOrGroups = new Set<SkillMention>();
@@ -404,7 +439,7 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
     const cur = mentions[i];
     const gap = clause.slice(prev.end, cur.start).replace(/\([^()]*\)/g, ' ');
     const gapNorm = gap.replace(/\s+/g, ' ').trim().toLowerCase();
-    const isOr = /^(?:,\s*)?(?:or|\/|nor)$/.test(gapNorm) || gapNorm === '/' || /^,?\s*or$/.test(gapNorm);
+    const isOr = OR_GAP.test(gapNorm);
     const isAnd = /^(?:,\s*)?(?:and|&|as\s+well\s+as|plus)$/.test(gapNorm);
     const isComma = gapNorm === ',' || gapNorm === '';
     if (isOr || isAnd || isComma) {
@@ -422,7 +457,7 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
   for (const [q, host] of hostOf) {
     if (!hostsInOrGroups.has(host)) groups.push([q]);
   }
-  return groups;
+  return [...groups, ...hostOrGroups];
 }
 
 /** Removes trailing experience/location qualifiers from a JD title: "Backend Engineer (2-4 years)" -> "Backend Engineer". */

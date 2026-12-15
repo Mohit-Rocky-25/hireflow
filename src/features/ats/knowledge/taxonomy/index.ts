@@ -22,6 +22,14 @@ import legacySkillsJson from '../skills.json';
 export * from './types';
 export * from '../ontology';
 
+/**
+ * Two ids for one idea: the legacy entry is merged into the taxonomy entry, so the job post and the
+ * resume resolve to the same skill. Add an entry here instead of special-casing an id downstream.
+ */
+export const CANONICAL_ID_REDIRECTS: Readonly<Record<string, string>> = {
+  caching: 'caching_strategies',
+};
+
 export type TaxonomySourceKind = 'taxonomy' | 'ontology' | 'legacy';
 
 export interface TaxonomySourceEntry {
@@ -200,7 +208,7 @@ export function federateTaxonomySources(sources: TaxonomySourceEntry[]): Federat
   };
 
   for (const entry of ordered) {
-    const id = entry.skill.id.trim();
+    const id = CANONICAL_ID_REDIRECTS[entry.skill.id.trim()] ?? entry.skill.id.trim();
     if (!id) continue;
 
     recordAliasOrigins(id, [entry.skill.canonical, ...(entry.skill.aliases || [])], SOURCE_PRIORITY[entry.source]);

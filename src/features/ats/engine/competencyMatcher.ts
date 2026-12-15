@@ -877,8 +877,11 @@ export function evaluateSingleCompetency(
   const hasExactTerm = positiveEvRecords.some(e =>
     e.matchedTerminology.some(t => t.toLowerCase() === canonical.toLowerCase() || t.toLowerCase() === reqId.toLowerCase())
   );
+  // Ontology aliases and the taxonomy's own aliases for the same skill both name it directly.
+  const taxonomyAliases = SKILL_BY_ID.get(reqId)?.aliases ?? [];
+  const directAliases = [...(targetNode?.aliases ?? []), ...taxonomyAliases].map(a => a.toLowerCase());
   const hasAlias = positiveEvRecords.some(e =>
-    targetNode && targetNode.aliases.some(a => e.matchedTerminology.some(t => t.toLowerCase() === a.toLowerCase()))
+    e.matchedTerminology.some(t => directAliases.includes(t.toLowerCase()))
   );
   const hasSupportingRel = positiveEvRecords.some(e =>
     e.competencyIds.some(srcId => {

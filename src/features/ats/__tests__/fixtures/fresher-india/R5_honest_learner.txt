@@ -1,0 +1,18 @@
+Priya Nair
+priya.nair@example.com | +91 98111 22233 | Kochi
+
+EDUCATION
+B.Tech Computer Science and Engineering, Model Engineering College, Kochi, 2022 - 2026
+CGPA: 8.1/10
+
+PROJECTS
+Expense Tracker API (Java, Spring Boot, PostgreSQL)
+- Built a Spring Boot REST API with PostgreSQL for tracking shared expenses among 4 flatmates.
+- Wrote unit tests with JUnit for the settlement logic.
+
+SKILLS
+Java, Spring Boot, PostgreSQL, Git, DSA
+
+CURRENTLY LEARNING
+- Currently learning Docker by containerising my expense tracker.
+- Unfamiliar with Redis so far; planning to study caching next.

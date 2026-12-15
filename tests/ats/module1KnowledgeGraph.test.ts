@@ -39,6 +39,8 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // and product roles (stakeholder communication, payments domain).
     // 334 + 10 security-operations entries (Splunk, KQL, Splunk SPL, EDR, phishing, malware, log analysis,
     // MITRE ATT&CK, SOAR, threat intelligence).
+    // 388 - 1: legacy "caching" now merges into caching_strategies (CANONICAL_ID_REDIRECTS);
+    // + 1: communication_skills (a soft skill shown but not scored).
     expect(diag1.sourcesLoaded.taxonomySkills).toBe(388);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 

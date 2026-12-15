@@ -18,8 +18,16 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     id: 'stakeholder_communication',
     canonical: 'Stakeholder Management & Communication',
     category: 'product_analytics',
-    aliases: ['Stakeholder Management', 'Stakeholder Communication', 'Cross-functional Collaboration', 'Written and Verbal Communication', 'Communication Skills', 'Excellent Communication', 'Cross-functional Teams', 'With Engineering and Design', 'Weekly Business Reviews', 'Business Reviews', 'Stakeholder Updates'],
+    aliases: ['Stakeholder Management', 'Stakeholder Communication', 'Cross-functional Collaboration', 'Cross-functional Teams', 'With Engineering and Design', 'Weekly Business Reviews', 'Business Reviews', 'Stakeholder Updates'],
     weight: 3,
+  },
+  {
+    // A soft skill: a resume line cannot show it fairly, so V6 shows the row but never scores it.
+    id: 'communication_skills',
+    canonical: 'Communication Skills',
+    category: 'product_analytics',
+    aliases: ['Communication Skills', 'Good Communication Skills', 'Good Communication', 'Excellent Communication', 'Excellent Communication Skills', 'Written and Verbal Communication', 'Verbal and Written Communication', 'Strong Communication Skills', 'Effective Communication'],
+    weight: 2,
   },
   {
     id: 'payments_domain',

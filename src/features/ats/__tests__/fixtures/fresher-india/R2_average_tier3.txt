@@ -1,0 +1,27 @@
+Rahul Verma
+rahul.verma@example.com | +91 91234 56789 | Lucknow
+
+CAREER OBJECTIVE
+To obtain a challenging position in a reputed organization where I can use my skills and knowledge for the growth of the organization and myself.
+
+EDUCATION
+B.Tech Computer Science and Engineering, Shri Ram Institute of Technology, Lucknow, 2022 - 2026
+CGPA: 7.1/10
+Class XII, CBSE, 2022: 78%
+
+PROJECTS
+Library Management System (Java, MySQL)
+- Made a library management system in Java with a MySQL database for issuing and returning books.
+
+Student Result Portal (PHP, MySQL)
+- Made a website to show semester results from a MySQL table.
+
+SKILLS
+C, C++, Java, MySQL, HTML, CSS, MS Office
+
+CERTIFICATIONS
+- Java Programming, NPTEL, 2024
+
+DECLARATION
+I hereby declare that the above information is true to the best of my knowledge and belief.
+Place: Lucknow

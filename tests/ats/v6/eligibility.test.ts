@@ -56,4 +56,30 @@ Eligibility:
   it('shows nothing the post does not ask for', () => {
     expect(extractEligibility({ jdText: 'Frontend Engineer\n- React and TypeScript\n- Strong computer science fundamentals', resumeText: RESUME })).toEqual([]);
   });
+
+  describe('backlogs', () => {
+    const JD = 'Graduate Engineer Trainee\nEligibility:\n- No active backlogs at the time of joining';
+    const withLine = (line: string) =>
+      extractEligibility({ jdText: JD, resumeText: RESUME.replace('CGPA: 8.2/10', `CGPA: 8.2/10\n${line}`) }).find(
+        (c) => c.kind === 'backlogs'
+      )!;
+
+    it.each(['No active backlogs', 'Backlogs: nil', 'Backlogs: 0', 'Zero backlogs'])('passes "%s"', (line) => {
+      expect(withLine(line).status).toBe('pass');
+    });
+
+    it.each(['I have 1 active backlog.', 'Backlogs: 2', 'Two standing backlogs', '1 current backlog'])('fails "%s" and quotes it', (line) => {
+      const c = withLine(line);
+      expect(c.status).toBe('fail');
+      expect(c.resumeQuote).toContain(line.replace(/\.$/, ''));
+      expect(c.note).not.toMatch(/rarely state/);
+    });
+
+    it('stays check, saying the resume does not say, when a backlog line is unclear', () => {
+      const c = withLine('All backlogs cleared in 2025');
+      expect(c.status).toBe('check');
+      expect(c.note).toBe('The post asks for no active backlogs; your resume does not say.');
+    });
+  });
 });
+

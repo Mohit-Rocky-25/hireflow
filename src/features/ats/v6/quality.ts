@@ -19,9 +19,26 @@ export interface QualityInput {
   /** Share of bullets with a credited measured result (V5 metric extractor, negation-aware). */
   measuredRatio: number;
   rows: RequirementRow[];
+  /** Full resume text, for blocks that are not skills (Career Objective, Declaration). */
+  resumeText?: string;
 }
 
 const pick = (xs: string[], n = 2) => xs.slice(0, n).map((x) => (x.length > 140 ? `${x.slice(0, 137)}...` : x));
+
+const OBJECTIVE_HEADING = /^\s*(?:career\s+objective|objective|career\s+goal)\s*:?\s*$/i;
+const DECLARATION = /^\s*declaration\s*:?\s*$|\bi\s+hereby\s+declare\b|\btrue\s+(?:and\s+correct\s+)?to\s+the\s+best\s+of\s+my\s+knowledge\b/i;
+
+/** Career Objective and Declaration blocks a fresher resume can cut to make room for evidence. */
+export function boilerplateBlocks(resumeText: string): Array<{ name: 'Career Objective' | 'Declaration'; line: string }> {
+  const out: Array<{ name: 'Career Objective' | 'Declaration'; line: string }> = [];
+  for (const raw of resumeText.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (OBJECTIVE_HEADING.test(line) && !out.some((b) => b.name === 'Career Objective')) out.push({ name: 'Career Objective', line });
+    else if (DECLARATION.test(line) && !out.some((b) => b.name === 'Declaration')) out.push({ name: 'Declaration', line });
+  }
+  return out;
+}
 
 export function qualityChecks(q: QualityInput): QualityCheck[] {
   const checks: QualityCheck[] = [];
@@ -107,6 +124,18 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
       examples: listedOnly.map((r) => r.label).slice(0, 8),
     });
   }
+  const blocks = boilerplateBlocks(q.resumeText ?? '');
+  checks.push({
+    id: 'boilerplate',
+    label: 'No objective or declaration block',
+    kind: 'pass_fail',
+    score: blocks.length === 0 ? 1 : 0,
+    detail:
+      blocks.length === 0
+        ? 'No Career Objective or Declaration block.'
+        : `Cut the ${blocks.map((b) => b.name).join(' and ')} ${blocks.length > 1 ? 'blocks' : 'block'} first; use the space for one more project bullet with a result.`,
+    examples: blocks.map((b) => b.line),
+  });
   return checks;
 }
 

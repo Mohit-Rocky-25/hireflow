@@ -8,7 +8,28 @@ import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { levelForSkill, type DirectMention } from './levels';
+import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
+
+/** CS fundamentals a mass campus post screens on; a CS or IT degree is listed evidence for them. */
+export const CAMPUS_FUNDAMENTALS: ReadonlySet<string> = new Set(['dbms_fundamentals', 'oop', 'operating_systems', 'tcp_ip', 'dsa']);
+const CS_DEGREE_LINE = /\b(?:computer\s+science|computer\s+engineering|\bCSE\b|information\s+technology|\bB\.?\s?Tech\b.*\bIT\b|\bMCA\b|\bBCA\b|software\s+engineering)\b/i;
+
+function campusDegreeLine(sections: ParsedSection[]): string | null {
+  for (const sec of sections) {
+    if (!/education|coursework|academic/i.test(sec.type)) continue;
+    for (const raw of (sec.content || '').split(/\r?\n/)) {
+      const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
+      if (CS_DEGREE_LINE.test(line)) return line;
+    }
+  }
+  return null;
+}
+
+/** Soft skills a resume line cannot show in a fair way: shown, marked unsure, never scored. */
+export const NOT_SCORED_SKILLS: ReadonlySet<string> = new Set(['communication_skills']);
+const NOT_SCORED_FIX = 'Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.';
 
 function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
   switch (level) {
@@ -32,7 +53,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     for (const raw of (sec.content || '').split(/\r?\n/)) {
       const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
       if (line.length < 2) continue;
-      for (const m of scanSkillMentions(line)) {
+      for (const m of scanSkillMentions(line, undefined, { keepBrandTails: true })) {
         const list = out.get(m.skill.id) ?? [];
         if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line });
         out.set(m.skill.id, list);
@@ -80,8 +101,15 @@ export function buildRequirementRows(
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const mentions = ids.flatMap((id) => mentionIndex.get(id) ?? []);
+    // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
+    const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
+    const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
     const lv = levelForSkill(sr, mentions);
+    // Mass campus post: the CS degree in Education is listed evidence for CS fundamentals.
+    if (jd.jdKind === 'mass_campus' && lv.level === 'missing' && ids.some((id) => CAMPUS_FUNDAMENTALS.has(id))) {
+      const degree = campusDegreeLine(sections);
+      if (degree) Object.assign(lv, { level: 'listed' as const, quote: degree, unsure: true });
+    }
     const label = sr.satisfiedByCanonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : sr.canonical;
     rows.push({
       id: key,
@@ -89,12 +117,14 @@ export function buildRequirementRows(
       jdQuote,
       skillIds: ids,
       label,
+      ...(isGroup ? { options: ids.map((id) => SKILL_BY_ID.get(id)?.canonical ?? id) } : {}),
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,
-      unsure: lv.unsure,
+      unsure: lv.unsure || ids.every((id) => NOT_SCORED_SKILLS.has(id)),
       advice: lv.advice,
-      fix: fixFor(lv.level, tag, label),
+      fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
+      ...(ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? { notScored: true } : {}),
     });
   }
 

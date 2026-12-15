@@ -35,3 +35,13 @@ const WEB_BACKEND_FRAMEWORKS = ['spring_boot', 'express', 'django', 'flask', 'fa
 export const LISTED_SKILL_CORROBORATION: Readonly<Record<string, CorroborationRule>> = {
   rest_apis: { children: WEB_BACKEND_FRAMEWORKS, withWords: /\b(?:endpoints?|apis?|routes?|controllers?|http|request validation)\b/i },
 };
+
+/**
+ * A parent skill the resume names through a specific child (D1, owner decision 15 Dec 2026):
+ * "MySQL" on a resume names SQL and DBMS. Only this small list counts; every other implied match
+ * still never raises a V6 level. Keys and values are taxonomy ids.
+ */
+export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
+  sql: ['mysql', 'postgresql', 'sql_server', 'oracle_db', 'plsql', 'cockroachdb'],
+  dbms_fundamentals: ['mysql', 'postgresql', 'sql', 'sql_server', 'oracle_db'],
+};

@@ -56,16 +56,28 @@ export function guidanceFromGrade(
 
 const MAX_FIX_FIRST = 3;
 
-export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCheck[], checks: QualityCheck[]): FixFirstItemV6[] {
+export function orderFixFirst(
+  rows: RequirementRow[],
+  eligibility: EligibilityCheck[],
+  checks: QualityCheck[],
+  jdKind: 'mass_campus' | 'standard' = 'standard'
+): FixFirstItemV6[] {
   const out: FixFirstItemV6[] = [];
   const add = (i: FixFirstItemV6) => {
     if (out.length < MAX_FIX_FIRST) out.push(i);
   };
+  // 0. Campus posts screen on eligibility first: a failed cut-off comes before any skill.
+  if (jdKind === 'mass_campus') {
+    for (const c of eligibility.filter((e) => e.status === 'fail')) {
+      const said = c.resumeQuote ? `Your resume says "${c.resumeQuote}"` : 'Your resume does not meet it';
+      add({ rule: 'eligibility_check', text: `${said}; the post requires "${c.jdQuote}". Check this before you apply.` });
+    }
+  }
   // 1. Eligibility the resume can state.
   for (const c of eligibility.filter((e) => e.status === 'check' && e.kind !== 'years' && e.kind !== 'backlogs')) {
     add({ rule: 'eligibility_check', text: c.note || `State your ${c.kind.replace('_', ' ')} clearly; the post asks for it.` });
   }
-  const required = rows.filter((r) => r.tag === 'required');
+  const required = rows.filter((r) => r.tag === 'required' && !r.notScored);
   // 2. Required items the resume shows but never names (implied / transferable advice).
   for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'listed') && r.advice.length > 0)) {
     add({ rule: 'name_it', text: r.advice[0].text, rowId: r.id });
@@ -81,6 +93,9 @@ export function orderFixFirst(rows: RequirementRow[], eligibility: EligibilityCh
   // 5. The weakest quality check.
   const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];
   if (weakest) add({ rule: 'quality', text: `${weakest.label}: ${weakest.detail}` });
+  // Boilerplate is the cheapest fix a fresher can make: always say what to cut.
+  const boiler = checks.find((c) => c.id === 'boilerplate' && c.score < 1);
+  if (boiler && boiler !== weakest) add({ rule: 'quality', text: boiler.detail });
   return out;
 }
 
@@ -147,17 +162,18 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     candidateYears: input.candidateYears,
   });
   const notEligible = eligibility.some((e) => e.status === 'fail');
-  const fitRange = { ...(fitWithRange(rows, p) ?? { value: 0, low: 0, high: 0 }) };
+  const scoredRows = rows.filter((r) => !r.notScored);
+  const fitRange = { ...(fitWithRange(scoredRows, p) ?? { value: 0, low: 0, high: 0 }) };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
   const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
   const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
-  const requiredRowCount = rows.filter((r) => r.tag === 'required').length;
+  const requiredRowCount = scoredRows.filter((r) => r.tag === 'required').length;
   // The Fit score itself counts only skills HireFlow can read. Its low end also counts every skill it
   // cannot score: missing when the resume never names it, listed when it does.
   if (unrecognized.length > 0 && rows.length > 0) {
     const low = fitFromLevels(
       [
-        ...rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
+        ...scoredRows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
         ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
       ],
       p
@@ -172,7 +188,8 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     parseQuality: input.parseQuality,
     isFresher: input.isFresher,
     measuredRatio: input.audit.metricsRatio,
-    rows,
+    rows: scoredRows,
+    resumeText: input.resumeText,
   });
   const coverage = jdCoverage(lines);
   const unsectioned = !jdHasSections(input.jd.specification);
@@ -210,12 +227,13 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
       ? 'Insufficient evidence to evaluate'
       : guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier, unknownRequiredMissing),
     quality: qualityScore(checks),
-    counts: countLevels(rows),
+    counts: countLevels(scoredRows),
     eligibility,
     requirements: rows,
     qualityChecks: checks,
-    fixFirst: orderFixFirst(rows, eligibility, checks),
-    summary: withheld ? withheldReason : summaryLine(rows),
+    fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
+    jdKind: input.jd.jdKind ?? 'standard',
+    summary: withheld ? withheldReason : summaryLine(scoredRows),
     learning: orderLearningByTag(input.learning, rows),
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,

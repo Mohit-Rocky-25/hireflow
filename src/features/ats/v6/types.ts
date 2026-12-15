@@ -31,6 +31,10 @@ export interface RequirementRow {
   skillIds: string[];
   /** The skill the post names (the best OR member when one is satisfied). */
   label: string;
+  /** Shown for completeness but left out of Fit (soft skills a resume line cannot show fairly). */
+  notScored?: boolean;
+  /** Display names of every option in an OR group, in post order; absent for a single skill. */
+  options?: string[];
   level: EvidenceLevel;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
@@ -57,7 +61,8 @@ export interface QualityCheck {
     | 'length'
     | 'action_verbs'
     | 'measured_results'
-    | 'skills_used';
+    | 'skills_used'
+    | 'boilerplate';
   label: string;
   /** 0 to 1. Pass/fail checks are 0 or 1; ratio checks are the ratio itself. */
   score: number;
@@ -96,6 +101,8 @@ export interface RoasterReportV6 {
   requirements: RequirementRow[];
   qualityChecks: QualityCheck[];
   fixFirst: FixFirstItemV6[];
+  /** Mass campus post or standard post (engine/jdKind.ts). */
+  jdKind?: 'mass_campus' | 'standard';
   /** One-line plain summary, e.g. "Shows 7 of 10 Required items, 5 in work or projects." */
   summary: string;
   learning: LearningPathResult;

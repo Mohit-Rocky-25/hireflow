@@ -346,11 +346,11 @@ describe('Audit P0.2: NEEDS_REVIEW Exclusion, Caching Dedup, Parent/Child & Unre
     expect(reqs.some(r => r.canonical_skill_id === 'provisional_ci')).toBe(false);
     expect(reqs.some(r => r.canonical_skill_id === 'ci_cd' && r.validation_status === 'VALIDATED')).toBe(true);
 
-    // 3. Caching canonicalization & deduplication: generic "caching" -> "Caching", NOT "Caching Strategies"
+    // 3. Caching deduplication: the legacy "caching" id redirects to "caching_strategies"
+    // (CANONICAL_ID_REDIRECTS), so a post that says caching yields exactly one caching requirement.
     const cachingReqs = reqs.filter(r => r.canonical_skill_id === 'caching' || r.canonical_skill_id === 'caching_strategies');
     expect(cachingReqs.length).toBe(1);
-    expect(cachingReqs[0].canonical_skill_id).toBe('caching');
-    expect(cachingReqs[0].normalized_name).toBe('Caching');
+    expect(cachingReqs[0].canonical_skill_id).toBe('caching_strategies');
     expect(reqs.some(r => r.canonical_skill_id === 'redis')).toBe(true);
 
     // 4. Parent/Child: parent is authorized ONCE, children are excluded from independent authorization
@@ -402,14 +402,14 @@ describe('Audit P0.2: NEEDS_REVIEW Exclusion, Caching Dedup, Parent/Child & Unre
 });
 
 describe('Audit P0.3: Semantic Fidelity, Parent Denominator, Status Gate & Shadow Invariance', () => {
-  it('Generic "caching" stays "Caching", while explicit "caching strategies" / "cache invalidation" maps to "Caching Strategies"', () => {
+  it('Generic "caching" and explicit "caching strategies" / "cache invalidation" resolve to the one Caching Strategies id', () => {
     const genericEval = runV51Evaluation({
       jdText: 'Backend Engineer\nRequired:\n- Redis and caching',
       resumeText: ANANYA_FULL_RESUME,
     });
     const genericReqs = genericEval.jdLedger.requirements.filter(r => r.scoreable);
-    expect(genericReqs.some(r => r.canonical_skill_id === 'caching' && r.normalized_name === 'Caching')).toBe(true);
-    expect(genericReqs.some(r => r.canonical_skill_id === 'caching_strategies')).toBe(false);
+    expect(genericReqs.some(r => r.canonical_skill_id === 'caching')).toBe(false);
+    expect(genericReqs.filter(r => r.canonical_skill_id === 'caching_strategies').length).toBe(1);
     expect(genericReqs.some(r => r.canonical_skill_id === 'redis')).toBe(true);
 
     const specificEval = runV51Evaluation({
