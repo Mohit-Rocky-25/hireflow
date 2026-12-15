@@ -1,5 +1,11 @@
 # 13 — Claude Code Handover Guide & Development Rules
 
+> **Update 15 Dec 2026 (fix plan, PRs #33–#38).** `CLAUDE.md` now exists at the repo root and wins over this file.
+> V6 (`src/features/ats/v6/`) is the only live scorer; V5 is the evidence layer; V5.1 is shadow-only.
+> What the fix plan changed and what is left: `docs/fix-plan/SUMMARY.md`. Sections below that call V5 the
+> live scorer, or mention Resume Tailor, Reach Out or "no generative AI", are out of date.
+
+
 This document is the primary operational onboarding guide for **Claude Pro / Claude Code** taking over development on HireFlow from Google Antigravity.
 
 ---

@@ -16,6 +16,7 @@ import { CAREER_PATH_LABELS } from '../../../config/careerPath';
 import { CompensationTrajectoryChart } from './CompensationTrajectoryChart';
 import { PromotionBlockersChecklist } from './PromotionBlockersChecklist';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
+import { payDisplay } from '../sourceQuality';
 
 export interface ProfessionalPromotionResultProps {
   profResult: PromotionPlan;
@@ -209,10 +210,7 @@ export function ProfessionalPromotionResult({
               Target Level Total Annual CTC Range
             </span>
             <span className="text-xl font-mono font-black text-foreground block mt-1">
-              {formatINRRange(
-                profResult.targetLevel.comp.total.p25,
-                profResult.targetLevel.comp.total.p75
-              )}
+              {payDisplay(profResult.targetLevel).text}
             </span>
             <span className="text-xs text-secondary mt-1 block">
               Estimated quartile band for {profResult.targetLevel.companyId.toUpperCase()}{' '}

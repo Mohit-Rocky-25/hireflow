@@ -55,6 +55,7 @@ import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { CompensationTrajectoryChart } from './CompensationTrajectoryChart';
 import { PromotionBlockersChecklist } from './PromotionBlockersChecklist';
 import { CAREER_PATH_LABELS } from '../../../config/careerPath';
+import { payDisplay } from '../sourceQuality';
 
 export function SkillsToClosePanel() {
   const latestMissingSkills = useAtsToolStore((s) => s.latestMissingSkills);
@@ -1071,7 +1072,7 @@ export function StudentPlacementPathway({
               <div className="bg-surface-2/40 rounded-xl p-5 border border-border">
                 <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Target Level Range</span>
                 <span className="text-2xl sm:text-3xl font-black text-white block mt-1.5">
-                  {formatINRRange(studentResult.targetLevel.comp.total.p25, studentResult.targetLevel.comp.total.p75)}
+                  {payDisplay(studentResult.targetLevel).text}
                 </span>
                 <span className="text-xs sm:text-sm text-neutral-300 mt-1.5 block">
                   {studentResult.targetLevel.levelCode} • {studentResult.targetLevel.title}

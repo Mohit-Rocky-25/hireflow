@@ -11,7 +11,7 @@ import { sanitizeUrl } from '@/lib/security';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { CAREER_PATH_LABELS } from '../../../config/careerPath';
-import { classifyLadderSources } from '../sourceQuality';
+import { classifyLadderSources, payDisplay } from '../sourceQuality';
 import {
   Clock,
   ShieldCheck,
@@ -272,7 +272,7 @@ export function LadderLevelExplorer({
 
                   <div className="text-right pl-2 shrink-0">
                     <p className="text-xs font-mono font-black text-foreground">
-                      {formatINRRange(lvl.comp.total.p25, lvl.comp.total.p75)}
+                      {payDisplay(lvl).text}
                     </p>
                     <span className="text-[10px] text-muted font-bold uppercase font-mono">Annual CTC</span>
                   </div>
@@ -287,7 +287,7 @@ export function LadderLevelExplorer({
               <div className="flex items-center justify-between text-[11px] font-mono text-muted">
                 <span className="uppercase tracking-wider">Ladder Span:</span>
                 <span className="font-bold text-foreground">
-                  {activeLadderLevels[0]?.levelCode} ({formatINR(activeLadderLevels[0]?.comp.total.p25)}) → {activeLadderLevels[activeLadderLevels.length - 1]?.levelCode} ({formatINR(activeLadderLevels[activeLadderLevels.length - 1]?.comp.total.p75)})
+                  {activeLadderLevels[0]?.levelCode} → {activeLadderLevels[activeLadderLevels.length - 1]?.levelCode}
                 </span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-silver">
@@ -360,11 +360,13 @@ export function LadderLevelExplorer({
                     </span>
                   </span>
                   <span className="text-2xl font-mono font-black text-volt block mt-0.5">
-                    {formatINRRange(activeDetailLevel.comp.total.p25, activeDetailLevel.comp.total.p75)}
+                    {payDisplay(activeDetailLevel).text}
                   </span>
-                  <span className="text-[10px] text-muted block mt-0.5 font-mono">
-                    Median benchmark: {formatINR(activeDetailLevel.comp.total.p50)} • market estimate for India (Bangalore / Hyderabad / NCR baseline, 2024–2026)
-                  </span>
+                  {payDisplay(activeDetailLevel).showMedian && (
+                    <span className="text-[10px] text-muted block mt-0.5 font-mono">
+                      Median benchmark: {formatINR(activeDetailLevel.comp.total.p50)} • market estimate for India (Bangalore / Hyderabad / NCR baseline, 2024–2026)
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -442,7 +444,8 @@ export function LadderLevelExplorer({
                     </div>
                   )}
 
-                  {/* Detailed Compensation Breakdown in INR */}
+                  {/* Detailed Compensation Breakdown in INR: only for page-sourced levels (D4) */}
+                  {payDisplay(activeDetailLevel).showSplit && (
                   <div className="bg-surface-2/40 rounded p-4 border border-border space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h4 className="text-xs font-black text-foreground uppercase tracking-wider font-mono">
@@ -470,7 +473,7 @@ export function LadderLevelExplorer({
                       <div className="bg-surface p-2.5 rounded border border-border">
                         <span className="text-[10px] text-muted block font-bold uppercase font-mono">Joining Bonus</span>
                         <span className="font-mono font-black text-foreground">
-                          {activeDetailLevel.comp.joiningBonus ? formatINR(activeDetailLevel.comp.joiningBonus) : 'None / Discretionary'}
+                          {activeDetailLevel.comp.joiningBonus ? formatINR(activeDetailLevel.comp.joiningBonus) : 'Not known'}
                         </span>
                       </div>
                     </div>
@@ -480,6 +483,7 @@ export function LadderLevelExplorer({
                       Salaries are crowdsourced estimates and may not reflect current offers. Verify through peer networks, LeetCode compensation threads or Glassdoor before negotiating.
                     </div>
                   </div>
+                  )}
 
                   {/* Time in Level & Velocity Stats */}
                   <div className="space-y-2">
@@ -498,7 +502,7 @@ export function LadderLevelExplorer({
                       </div>
                       <div className="p-3 bg-surface-2/40 rounded border border-border">
                         <span className="text-[10px] font-bold text-muted block uppercase font-mono">Stall Rate</span>
-                        <span className="text-base font-mono font-black text-amber-400">~{activeDetailLevel.timeInLevel.stallRatePct}%</span>
+                        <span className="text-base font-mono font-black text-amber-400">{activeDetailLevel.timeInLevel.stallRatePct === null ? 'not known' : `~${activeDetailLevel.timeInLevel.stallRatePct}%`}</span>
                         <span className="text-[10px] text-muted block font-mono">{CAREER_PATH_LABELS.stallRateEstimate}</span>
                       </div>
                     </div>
@@ -611,7 +615,7 @@ export function LadderLevelExplorer({
                     <div className="grid sm:grid-cols-2 gap-3 text-xs">
                       <div className="p-3 bg-surface-2/40 rounded border border-border">
                         <span className="text-[10px] font-bold text-muted block uppercase font-mono">Cadence &amp; Cycle Months</span>
-                        <p className="font-bold text-foreground mt-0.5">{activeDetailLevel.promotionProcess.cadence}</p>
+                        <p className="font-bold text-foreground mt-0.5">{activeDetailLevel.promotionProcess.cadence ?? 'Not known'}</p>
                         <span className="text-[11px] text-secondary mt-1 block">
                           Type: {activeDetailLevel.promotionProcess.cycleType === 'cycle' ? 'Cycle-bound only' : 'Rolling & Cycle'}
                         </span>

@@ -8,6 +8,8 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from './src/server/atsExtractHandler'
 import { pickAiEnv } from './src/server/ai/env'
+import { selectPrecacheAssets } from './src/config/precache';
+export { selectPrecacheAssets };
 
 const SW_CACHE_VERSION_PLACEHOLDER = '__HIREFLOW_SW_CACHE_VERSION__';
 const ALLOWED_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
@@ -299,12 +301,13 @@ export function cspBuildPlugin(): Plugin {
 
 export function injectSwBuildMetadata(
   swTemplate: string,
-  dynamicAssets: string[]
+  dynamicAssets: string[],
+  hashAssets: string[] = dynamicAssets
 ): { content: string; cacheVersion: string; buildHash: string } {
   const sortedAssets = [...dynamicAssets].sort();
   const buildHash = crypto
     .createHash('sha256')
-    .update(JSON.stringify(sortedAssets))
+    .update(JSON.stringify([...hashAssets].sort()))
     .update('\n')
     .update(swTemplate)
     .digest('hex')
@@ -340,16 +343,18 @@ export function pwaBuildPlugin(): Plugin {
         }
 
         const assetFiles = fs.readdirSync(assetsDir);
-        const dynamicAssets = assetFiles
-          .filter((f) => f.endsWith('.js') || f.endsWith('.css'))
-          .sort()
-          .map((f) => `/assets/${f}`);
+        const allAssets = assetFiles.filter((f) => f.endsWith('.js') || f.endsWith('.css')).sort();
+        // Only small shell chunks are precached (src/config/precache.ts); data chunks load on use.
+        const dynamicAssets = selectPrecacheAssets(
+          allAssets.map((name) => ({ name, bytes: fs.statSync(path.join(assetsDir, name)).size }))
+        );
 
         const swTemplate = fs.readFileSync(swPath, 'utf-8');
-        const { content, cacheVersion } = injectSwBuildMetadata(swTemplate, dynamicAssets);
+        // The cache version still changes when any chunk changes.
+        const { content, cacheVersion } = injectSwBuildMetadata(swTemplate, dynamicAssets, allAssets);
 
         fs.writeFileSync(swPath, content, 'utf-8');
-        console.log(`[PWA Plugin] Injected ${dynamicAssets.length} build assets into dist/sw.js precache (${cacheVersion})`);
+        console.log(`[PWA Plugin] Precached ${dynamicAssets.length} of ${allAssets.length} build assets in dist/sw.js (${cacheVersion})`);
       } catch (err) {
         console.warn('[PWA Plugin] Failed to inject dynamic assets into sw.js:', err);
       }
@@ -368,7 +373,7 @@ export const SITEMAP_ROUTES = [
   '/', '/tools', '/tools/resume-checker', '/demo', '/tools/build-briefs', '/tools/credential-engine',
   '/tools/career-path', '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels',
   '/tools/career-path/role-ladders', '/tools/career-path/company-ladders', '/tools/career-path/switch-paths',
-  '/methodology', '/privacy', '/terms',
+  '/tools/pathways', '/methodology', '/privacy', '/terms',
 ];
 
 export function applySiteUrlToHtml(html: string, base: string): string {

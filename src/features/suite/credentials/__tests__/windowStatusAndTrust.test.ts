@@ -113,3 +113,35 @@ describe('CE-02 — effective trust badge is capped by verificationStatus', () =
     expect(recheck.every((o) => !isVerified(o))).toBe(true);
   });
 });
+
+import { isClosedOpportunity, sortByWindowOpenness } from '../engine/timelineEngine';
+import { generateExamCalendarIcs } from '../calendarGenerator';
+
+describe('closed opportunities (D10)', () => {
+  const TODAY = '2026-12-15';
+  const opp = (id: string, opens: string, closes: string) => ({ id, windows: [{ label: 'Apply', opens, closes }] }) as any;
+  const closed = opp('closed', '2026-01-01', '2026-02-01');
+  const open = opp('open', '2026-12-01', '2027-02-01');
+  const soon = opp('soon', '2026-12-01', '2026-12-18');
+  const upcoming = opp('upcoming', '2027-03-01', '2027-04-01');
+
+  it('marks an opportunity whose windows have all closed as closed', () => {
+    expect(isClosedOpportunity(closed, TODAY)).toBe(true);
+    expect(isClosedOpportunity(open, TODAY)).toBe(false);
+  });
+
+  it('sorts open and closing soon first and closed last', () => {
+    const ids = sortByWindowOpenness([closed, upcoming, open, soon], TODAY).map((o: any) => o.id);
+    expect(ids[ids.length - 1]).toBe('closed');
+    expect(ids.indexOf('upcoming')).toBeGreaterThan(Math.max(ids.indexOf('open'), ids.indexOf('soon')));
+  });
+});
+
+describe('calendar export (RFC 5545)', () => {
+  it('escapes commas, semicolons and backslashes and folds long lines', () => {
+    const ics = generateExamCalendarIcs({ examName: 'GATE, CSE; 2027', examDate: '2027-02-06', description: 'a\\b ' + 'x'.repeat(120) });
+    expect(ics).toContain(String.raw`SUMMARY:GATE\, CSE\; 2027 Examination`);
+    expect(ics).toMatch(/a\\\\b/);
+    for (const line of ics.split('\r\n')) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
+  });
+});

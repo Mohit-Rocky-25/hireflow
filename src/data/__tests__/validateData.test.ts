@@ -53,8 +53,13 @@ describe('Career Ladder Dataset Integrity & Schema Validation (India Market)', (
         expect(level.timeInLevel.p25, `${idLabel} invalid timeInLevel p25`).toBeGreaterThan(0);
         expect(level.timeInLevel.median, `${idLabel} invalid median`).toBeGreaterThanOrEqual(level.timeInLevel.p25);
         expect(level.timeInLevel.p75, `${idLabel} invalid timeInLevel p75`).toBeGreaterThanOrEqual(level.timeInLevel.median);
-        expect(level.timeInLevel.stallRatePct, `${idLabel} invalid stallRate`).toBeGreaterThanOrEqual(0);
-        expect(level.timeInLevel.stallRatePct, `${idLabel} invalid stallRate`).toBeLessThanOrEqual(100);
+        // null = not known (synthesised ladders never invent a stall rate, D4); a known rate is 0-100.
+        if (level.timeInLevel.stallRatePct !== null) {
+          expect(level.timeInLevel.stallRatePct, `${idLabel} invalid stallRate`).toBeGreaterThanOrEqual(0);
+          expect(level.timeInLevel.stallRatePct, `${idLabel} invalid stallRate`).toBeLessThanOrEqual(100);
+        } else {
+          expect(level.confidence, `${idLabel} unknown stall rate on a non-estimate level`).toBe('estimate');
+        }
 
         // Promotion Requirements
         expect(level.promotionRequirements.scope, `${idLabel} missing scope`).toBeTruthy();
@@ -62,8 +67,8 @@ describe('Career Ladder Dataset Integrity & Schema Validation (India Market)', (
         expect(level.promotionRequirements.influence, `${idLabel} missing influence`).toBeTruthy();
         expect(level.promotionRequirements.evidence.length, `${idLabel} missing evidence`).toBeGreaterThan(0);
 
-        // Promotion Process
-        expect(level.promotionProcess.cadence, `${idLabel} missing cadence`).toBeTruthy();
+        // Promotion Process (cadence is null = not known on synthesised estimate ladders, D4)
+        if (level.confidence !== 'estimate') expect(level.promotionProcess.cadence, `${idLabel} missing cadence`).toBeTruthy();
         expect(level.promotionProcess.nominator, `${idLabel} missing nominator`).toBeTruthy();
         expect(level.promotionProcess.decider, `${idLabel} missing decider`).toBeTruthy();
         expect(level.promotionProcess.calibrationLayers, `${idLabel} missing calibrationLayers`).toBeGreaterThanOrEqual(1);

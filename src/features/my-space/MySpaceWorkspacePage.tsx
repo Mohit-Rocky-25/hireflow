@@ -28,6 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/useAuthStore';
+import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
@@ -79,7 +80,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const auditId = searchParams.get('audit');
 
-  const { displayName, email, isDemo, signOut } = useAuthStore();
+  const { displayName, email, isDemo, signOut, userId } = useAuthStore();
   const entries = useAuditStore((s) => s.entries);
   const watchlist = useMySpaceStore((s) => s.watchlist);
   const planItems = useMySpaceStore((s) => s.planItems);
@@ -380,6 +381,9 @@ export const MySpaceWorkspacePage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* ── Guests: saves stay in this browser ───────────────── */}
+      <LocalSaveNotice isGuest={!userId && !isDemo} />
 
       {/* ── Demo notice ───────────────────────────────────────── */}
       {isDemo && (

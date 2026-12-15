@@ -13,6 +13,7 @@ import {
 import { SpruceIllustrations } from '../illustrations';
 import { careers } from '../../../careers-core';
 import { Search, ArrowRight } from 'lucide-react';
+import { PLATFORM_DATA_META } from '../../../data/meta';
 
 interface ToolItem {
   id: string;
@@ -87,8 +88,8 @@ export function ToolsHubPage() {
           id: 'build-briefs',
           pill: 'Briefs',
           title: 'Project Build Briefs',
-          badge: 'Gap-Driven Generation',
-          description: 'Generate production engineering briefs directly from your JD skill gaps, complete with deliverables and interview talking points.',
+          badge: `${PLATFORM_DATA_META.catalogCounts.buildBriefs} briefs`,
+          description: 'A fixed catalogue of portfolio project briefs. Filter by the skills a job asks for; each has scope, milestones and the skills it proves.',
           link: '/tools/build-briefs',
           cta: 'Find Projects to Build',
           tags: ['Real JD Inputs', 'Scale Targets', 'Verification Rubric'],
@@ -107,12 +108,34 @@ export function ToolsHubPage() {
           pill: 'Trajectory',
           title: 'Career Trajectory & Levels',
           badge: 'India Market Intelligence',
-          description: 'Dream job roadmaps, India-office leveling ladders, CTC medians, and market tier positioning from Tier C to Tier S.',
+          description: 'Dream job roadmaps, India-office levelling ladders and pay estimates labelled by how well each is sourced.',
           link: '/tools/career-path',
           cta: 'Explore Ladders',
-          tags: ['Tier Positioning', 'Promotion Blockers', 'Market CTC'],
+          tags: ['Tier Positioning', 'Promotion Blockers', 'Pay estimates'],
           illustration: <SpruceIllustrations.compass />,
           isPrimary: true,
+        },
+        {
+          id: 'talentlens',
+          pill: 'Roles',
+          title: 'TalentLens',
+          badge: `${PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers`,
+          description: 'See how your resume lines up with real roles at the companies you want, scored with the same Fit and grade as the Roaster.',
+          link: '/demo',
+          cta: 'Find where you fit',
+          tags: ['Live openings', 'Campus programs', 'Fit and grade'],
+          illustration: <SpruceIllustrations.compass />,
+        },
+        {
+          id: 'pathways',
+          pill: 'Campus',
+          title: 'Pathways',
+          badge: 'Campus programs',
+          description: 'Campus hiring programs freshers apply to: eligibility, rounds and dates, each linked to its official page.',
+          link: '/tools/pathways',
+          cta: 'See campus programs',
+          tags: ['Eligibility', 'Rounds', 'Official links'],
+          illustration: <SpruceIllustrations.blocks />,
         },
         // Dev-only data explorer: never linked in production builds
         ...(import.meta.env.DEV

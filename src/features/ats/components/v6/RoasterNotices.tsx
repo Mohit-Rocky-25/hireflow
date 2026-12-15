@@ -9,9 +9,18 @@ export const RoasterNotices: React.FC<{ result: AtsEngineResult; variant: V6Vari
     (result.domainCapability && result.domainCapability.tier !== 'supported') ||
     (result.jdState && result.jdState !== 'supported_technical');
   const lowRead = result.confidence !== 'High' && Boolean(result.confidenceReason);
-  if (!limited && !lowRead) return null;
+  // AI reading was asked for but did not run (quota, outage, no key): say so next to the score.
+  const pipeline = (result as any).evidencePipeline as { mode?: string; reason?: string } | undefined;
+  const aiFellBack = Boolean(pipeline && pipeline.mode !== 'ai+rules' && pipeline.reason);
+  if (!limited && !lowRead && !aiFellBack) return null;
   return (
     <div className="space-y-2" data-testid="roaster-notices">
+      {aiFellBack && (
+        <p className={s.warn} data-testid="ai-fallback-notice">
+          <strong>Rule engine only for this scan: </strong>
+          {pipeline!.reason}
+        </p>
+      )}
       {lowRead && (
         <p className={s.warn}>
           <strong>Reading notice ({result.confidence} confidence): </strong>

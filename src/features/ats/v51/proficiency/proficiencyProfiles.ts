@@ -246,7 +246,7 @@ const RAW_PROFILES: ProficiencyAnchorProfile[] = [
       {
         tier_id: 'ADVANCED',
         rank: 3,
-        definition: 'Independent architecture and performance optimization across multiple work units or verified metrics.',
+        definition: 'Independent architecture and performance optimization across multiple work units or credited metrics.',
         required_anchor_ids: [
           'fw_foundational_impl',
           'fw_independent_ownership',

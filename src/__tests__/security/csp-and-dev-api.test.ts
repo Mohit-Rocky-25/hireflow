@@ -8,6 +8,7 @@ import viteConfig, {
   createAtsExtractMiddleware,
   getProductionCspPolicy,
   injectSwBuildMetadata,
+  selectPrecacheAssets,
 } from '../../../vite.config';
 import { ATS_EXTRACT_MAX_BODY_BYTES } from '../../server/atsExtractHandler';
 
@@ -275,6 +276,28 @@ describe('Phase 10.6 Workstream A: CSP, Theme Init, SW Build Hash & Dev API Hard
       const resDifferent = injectSwBuildMetadata(template, ['/assets/other.js']);
       expect(resDifferent.cacheVersion).not.toBe(resA.cacheVersion);
     });
+
+    it('precaches only small shell chunks, never the big data chunks', () => {
+      const files = [
+        { name: 'index-abc.js', bytes: 15_000 },
+        { name: 'index-abc.css', bytes: 270_000 },
+        { name: 'talentLensData-x.js', bytes: 9_890_308 },
+        { name: 'companyCatalog-y.js', bytes: 120_000 },
+        { name: 'project-briefs-z.js', bytes: 1_779_401 },
+        { name: 'pdf-q.js', bytes: 200_000 },
+        { name: 'ResumeChecker-r.js', bytes: 266_000 },
+        { name: 'api-big.js', bytes: 3_414_159 },
+      ];
+      expect(selectPrecacheAssets(files)).toEqual(['/assets/ResumeChecker-r.js', '/assets/index-abc.css', '/assets/index-abc.js']);
+    });
+
+    it('changes the cache version when a chunk that is not precached changes', () => {
+      const template = `const CACHE_VERSION = '__HIREFLOW_SW_CACHE_VERSION__';\nconst PRECACHE_ASSETS = [\n  '/'\n];`;
+      const a = injectSwBuildMetadata(template, ['/assets/app.js'], ['app.js', 'talentLensData-1.js']);
+      const b = injectSwBuildMetadata(template, ['/assets/app.js'], ['app.js', 'talentLensData-2.js']);
+      expect(a.cacheVersion).not.toBe(b.cacheVersion);
+      expect(a.content).not.toContain('talentLensData');
+    });
   });
 
   // The old /api/ats/analyze dev route (retired hybrid analyzer) is gone. The one remaining dev AI
@@ -417,5 +440,20 @@ describe('Phase 10.6 Workstream A: CSP, Theme Init, SW Build Hash & Dev API Hard
         expect(inner.trim()).toBe('');
       }
     });
+  });
+});
+
+import { visitorSalt } from '../../../api/ats/extract';
+
+describe('AI visitor salt', () => {
+  it('uses AI_VISITOR_SALT when set', () => {
+    expect(visitorSalt({ AI_VISITOR_SALT: 's3cret', VERCEL_ENV: 'production' })).toBe('s3cret');
+  });
+  it('has no constant fallback in production', () => {
+    expect(visitorSalt({ VERCEL_ENV: 'production', VERCEL_PROJECT_ID: 'prj_x' })).toBeNull();
+    expect(visitorSalt({ NODE_ENV: 'production' })).toBeNull();
+  });
+  it('uses a dev-only salt outside production', () => {
+    expect(visitorSalt({ NODE_ENV: 'development' })).toBe('hireflow-dev-only-salt');
   });
 });

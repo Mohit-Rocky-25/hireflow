@@ -217,7 +217,6 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         base: entryComp.base,
         variable: entryComp.variable,
         stock: entryComp.stock,
-        joiningBonus: Math.round(entryComp.base * 0.1),
         total: {
           p25: entryComp.p25,
           p50: entryComp.p50,
@@ -228,7 +227,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         p25: 1.5,
         median: 2.0,
         p75: 3.0,
-        stallRatePct: 15,
+        stallRatePct: null,
       },
       promotionRequirements: {
         scope: `Autonomous feature component delivery at ${companyName}. Write clean, well-tested production code.`,
@@ -241,7 +240,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         ],
       },
       promotionProcess: {
-        cadence: 'Bi-annual review cycles (April & October)',
+        cadence: null,
         cadenceMonths: [4, 10],
         nominator: 'Engineering Manager nomination',
         decider: 'Engineering Manager and Skip-Level Director',
@@ -279,7 +278,6 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         base: midComp.base,
         variable: midComp.variable,
         stock: midComp.stock,
-        joiningBonus: Math.round(midComp.base * 0.1),
         total: {
           p25: midComp.p25,
           p50: midComp.p50,
@@ -290,7 +288,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         p25: 2.0,
         median: 3.0,
         p75: 4.5,
-        stallRatePct: 25,
+        stallRatePct: null,
       },
       promotionRequirements: {
         scope: `Owns end-to-end service subsystems and API contracts for ${companyName} platforms.`,
@@ -303,7 +301,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         ],
       },
       promotionProcess: {
-        cadence: 'Bi-annual review cycles (April & October)',
+        cadence: null,
         cadenceMonths: [4, 10],
         nominator: 'Engineering Manager nomination with peer citations',
         decider: 'Departmental Calibration Panel',
@@ -340,7 +338,6 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         base: seniorComp.base,
         variable: seniorComp.variable,
         stock: seniorComp.stock,
-        joiningBonus: Math.round(seniorComp.base * 0.15),
         total: {
           p25: seniorComp.p25,
           p50: seniorComp.p50,
@@ -351,7 +348,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         p25: 3.0,
         median: 4.5,
         p75: 6.0,
-        stallRatePct: 40,
+        stallRatePct: null,
       },
       promotionRequirements: {
         scope: `Broad architectural leadership across ${companyName} distributed systems and infrastructure.`,
@@ -364,7 +361,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         ],
       },
       promotionProcess: {
-        cadence: 'Annual calibration cycle (October)',
+        cadence: null,
         cadenceMonths: [10],
         nominator: 'Director nomination with skip-level committee endorsement',
         decider: 'VP of Engineering and Senior Staff Calibration Committee',
@@ -401,7 +398,6 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         base: staffComp.base,
         variable: staffComp.variable,
         stock: staffComp.stock,
-        joiningBonus: Math.round(staffComp.base * 0.2),
         total: {
           p25: staffComp.p25,
           p50: staffComp.p50,
@@ -412,7 +408,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         p25: 4.0,
         median: 6.0,
         p75: 8.0,
-        stallRatePct: 75,
+        stallRatePct: null,
       },
       promotionRequirements: {
         scope: `Org-wide technical direction and multi-year technology roadmap for ${companyName}.`,
@@ -425,7 +421,7 @@ export function synthesizeCompanyLadder(company: Company): CompanyLadder {
         ],
       },
       promotionProcess: {
-        cadence: 'Annual review (October)',
+        cadence: null,
         cadenceMonths: [10],
         nominator: 'VP Engineering nomination',
         decider: 'CTO and Executive Engineering Committee',
