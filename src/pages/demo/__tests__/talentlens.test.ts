@@ -22,13 +22,15 @@ describe('TalentLens Flow & Data Layer', () => {
     });
 
     // Verify sourced companies adhere strictly to additive depth contract (Deep: up to 5, Standard: up to 2, Basic: 0)
+    // The contract covers curated roles; live job-board roles and campus programs are added on top.
     COMPANIES.filter((c) => c.dataStatus === 'sourced').forEach((c) => {
+      const curated = c.roles.filter((r: any) => !r.isLiveVerified && !r.isCampusProgram).length;
       if (c.depth === 'deep') {
-        expect(c.roles.length).toBeLessThanOrEqual(5);
+        expect(curated).toBeLessThanOrEqual(5);
       } else if (c.depth === 'standard') {
-        expect(c.roles.length).toBeLessThanOrEqual(2);
+        expect(curated).toBeLessThanOrEqual(2);
       } else if (c.depth === 'basic') {
-        expect(c.roles.length).toBe(0);
+        expect(curated).toBe(0);
       }
     });
 

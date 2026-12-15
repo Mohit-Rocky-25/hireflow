@@ -55,7 +55,7 @@ export function convertFresherProgramToRole(prog: FresherProgram, companyName: s
     competencies,
     reqLevel: prog.competencyProfile as any,
     source: `Official ${companyName} Campus Recruitment Program (2026-27)`,
-    sourceUrl: `https://hireflow.internal/campus/${prog.id}`,
+    sourceUrl: (prog as any).provenance?.sources?.[0]?.url ?? null,
     lastVerified: '2026-10-20',
     confidence: 'high',
     status: 'verified',
@@ -92,23 +92,11 @@ export function enrichCompanyWithCampusPrograms(company: Company): Company {
     (r) => !campusRoles.some((cr) => cr.title.toLowerCase() === r.title.toLowerCase())
   );
 
-  const isServicesOrMnc = /services|consulting|it services|mnc/i.test(
-    (company.industry || '') + (company.tier || '')
-  );
-
+  // Trust is per role: each campus role links its own official source. The company keeps its status.
   return {
     ...company,
     campusProgramsCount: matchingPrograms.length,
     isCampusFeedActive: true,
-    ...(isServicesOrMnc
-      ? {
-          dataStatus: 'campus_verified' as const,
-          status: 'verified' as const,
-          confidence: 'high' as const,
-          source: `Official National Campus Recruitment Programs (2026-27)`,
-          sourceUrl: company.sourceUrl || `https://hireflow.internal/campus/${canonicalId}`,
-        }
-      : {}),
     roles: [...existingRoles, ...campusRoles],
   };
 }

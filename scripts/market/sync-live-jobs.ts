@@ -106,7 +106,11 @@ export function isTechRole(title: string, department?: string): boolean {
   return /\b(data scientist|analytics)\b/.test(ti) || (/\b(lead|associate|specialist|consultant)\b/.test(ti) && /\b(engineering|technology|data science|r&d|product development)\b/.test(t));
 }
 
-export function extractSeniorityLevel(title: string): string {
+/**
+ * Seniority for a live posting (D12): an explicit title word wins; otherwise the minimum years the
+ * post asks for (Entry if 1 or less, Mid if 4 or less, else Senior); otherwise Unspecified.
+ */
+export function extractSeniorityLevel(title: string, yearsMin?: number): string {
   const t = title.toLowerCase();
   if (/\b(intern|internship|trainee|apprentice)\b/.test(t)) return 'Intern';
   if (/\b(principal|distinguished|fellow)\b/.test(t)) return 'Principal';
@@ -115,9 +119,20 @@ export function extractSeniorityLevel(title: string): string {
   if (/\b(staff|architect)\b/.test(t)) return 'Staff';
   if (/\b(lead|tech lead|team lead)\b/.test(t)) return 'Lead';
   if (/\b(senior|sr\.?|iii)\b/.test(t)) return 'Senior';
-  if (/\b(ii|mid)\b/.test(t)) return 'Mid-Level';
-  if (/\b(junior|jr\.?|associate|entry|fresher|graduate|new grad)\b|\b(engineer|developer) i\b/.test(t)) return 'Entry / Fresher';
-  return 'Mid-Level';
+  if (/\b(ii|mid)\b|\bsde[- ]?2\b|\b(engineer|developer)\s*2\b/.test(t)) return 'Mid-Level';
+  if (
+    /\b(junior|jr\.?|associate|entry|fresher|graduate|new grad|campus|university|batch)\b/.test(t) ||
+    /\bsde[- ]?(1|i)\b/.test(t) ||
+    /\b(engineer|developer)\s*(1|i)\b/.test(t)
+  ) {
+    return 'Entry / Fresher';
+  }
+  if (typeof yearsMin === 'number') {
+    if (yearsMin <= 1) return 'Entry / Fresher';
+    if (yearsMin <= 4) return 'Mid-Level';
+    return 'Senior';
+  }
+  return 'Unspecified';
 }
 
 function workplaceOf(...hints: (string | undefined | null)[]): LiveVerifiedRole['workplaceType'] {
@@ -308,7 +323,7 @@ export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: 
     if (!isTechRole(p.title, `${p.team || ''} ${p.department || ''}`)) continue;
     const ex = extractRoleFacts(p.title, p.plain, { employment: p.employment });
     const workplaceType = workplaceOf(p.workplaceHint, p.location);
-    const level = extractSeniorityLevel(p.title);
+    const level = extractSeniorityLevel(p.title, ex.facts?.yearsMin);
     const location = p.location.replace(/\s+/g, ' ').trim();
     roles.push({
       id: p.id,

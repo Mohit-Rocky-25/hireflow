@@ -40,7 +40,13 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
               {company.isLiveFeedActive && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  ATS: Static Catalogue (Snapshot: Oct 2026)
+                  {(company as any).liveRoleCount ?? 0} live job-board roles
+                  {(company as any).liveSyncedAt ? ` · synced ${String((company as any).liveSyncedAt).slice(0, 10)}` : ''}
+                </span>
+              )}
+              {(company as any).campusProgramsCount > 0 && (
+                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-near-black text-sky-300 border border-sky-500/40">
+                  {(company as any).campusProgramsCount} campus program{(company as any).campusProgramsCount === 1 ? '' : 's'}
                 </span>
               )}
 

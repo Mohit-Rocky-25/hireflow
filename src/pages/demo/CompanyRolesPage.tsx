@@ -29,6 +29,7 @@ import type { AuditEntry, Uuid } from '../../domain/types';
 
 import { CompanyHeaderCard } from './components/CompanyHeaderCard';
 import { FresherProgramCard } from './components/FresherProgramCard';
+import { sortRolesForStudent, fresherCompanyRoles } from './engine/roleOrder';
 import { ExperiencedRoleCard } from './components/ExperiencedRoleCard';
 import { TargetRoleActionPanel } from './components/TargetRoleActionPanel';
 import { AnalysisResultView } from './components/AnalysisResultView';
@@ -210,14 +211,17 @@ export function CompanyRolesPage() {
   const filteredRoles = useMemo(() => {
     if (!company) return [];
     const q = roleSearch.toLowerCase().trim();
-    if (!q) return company.roles;
-    return company.roles.filter(
+    if (!q) return sortRolesForStudent(company.roles);
+    return sortRolesForStudent(company.roles).filter(
       (r) =>
         r.title.toLowerCase().includes(q) ||
         r.level.toLowerCase().includes(q) ||
         r.competencies.some((c) => c.toLowerCase().includes(q))
     );
   }, [company, roleSearch]);
+
+  // Intern and entry company roles also belong on the Fresher tab, after the campus programs.
+  const fresherRoles = useMemo(() => (company ? fresherCompanyRoles(company.roles) : []), [company]);
 
   const [roleMode, setRoleMode] = useState<'fresher' | 'experienced'>('fresher');
   const [candidateCgpa, setCandidateCgpa] = useState<number>(8.0);
@@ -263,28 +267,10 @@ export function CompanyRolesPage() {
     setAnalyzing(true);
     setResult(null);
 
-    const phases = [
-      'Layer 1: Scanning keyword signals...',
-      'Layer 2: Verifying contextual authenticity...',
-      'Layer 3: Evaluating production depth...',
-      'Layer 4: Measuring quantified impact...',
-      'Layer 5: Anti-gaming cognitive screening...',
-      'Layer 6: Progression & authenticity signals...',
-      'Generating role-specific career acceleration plan...',
-    ];
+    setAnalysisPhase('Reading your resume against this role...');
 
-    let phaseIdx = 0;
-    const interval = setInterval(() => {
-      if (phaseIdx < phases.length) {
-        setAnalysisPhase(phases[phaseIdx]);
-        phaseIdx++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 450);
-
+    // Yield one frame so the button shows its busy state; the analysis itself is synchronous.
     setTimeout(() => {
-      clearInterval(interval);
       try {
         const analysisResult = analyzeRoleMatch(resumeText, company, selectedRole);
         setResult(analysisResult);
@@ -321,7 +307,7 @@ export function CompanyRolesPage() {
 
       // Smooth scroll to top of analysis
       window.scrollTo({ top: 120, behavior: 'smooth' });
-    }, 3400);
+    }, 0);
   };
 
   const handleBackToRoles = () => {
@@ -567,8 +553,8 @@ export function CompanyRolesPage() {
                     </div>
                   )}
 
-                  {/* Empty state: No campus programs */}
-                  {companyPrograms.length === 0 && (
+                  {/* Empty state: no campus programs and no intern or entry roles */}
+                  {companyPrograms.length === 0 && fresherRoles.length === 0 && (
                     <div className="p-8 rounded-lg bg-[#141414] border border-charcoal text-center space-y-3">
                       <div className="w-10 h-10 rounded bg-black border border-charcoal text-pale-yellow mx-auto flex items-center justify-center font-mono font-bold text-sm">
                         i
@@ -615,6 +601,27 @@ export function CompanyRolesPage() {
                       />
                     );
                   })}
+
+                  {/* Intern and entry company roles */}
+                  {fresherRoles.length > 0 && (
+                    <div className="space-y-3" data-testid="fresher-company-roles">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-silver pt-2">
+                        Intern and entry roles at {company.name} ({fresherRoles.length})
+                      </h4>
+                      {fresherRoles.map((role) => (
+                        <ExperiencedRoleCard
+                          key={`fresher-${role.title}`}
+                          role={role}
+                          company={company}
+                          isSelected={selectedRole?.title === role.title}
+                          resumeText={resumeText}
+                          analyzing={analyzing}
+                          onSelect={() => selectRole(role)}
+                          onRunAnalysis={handleRunAnalysis}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -637,7 +644,13 @@ export function CompanyRolesPage() {
                     );
                   })}
 
-                  {filteredRoles.length === 0 && (
+                  {filteredRoles.length === 0 && company.roles.length === 0 && (company as any).noRolesNote && (
+                    <div className="text-center py-12 bg-[#141414] border border-charcoal rounded-lg p-6" data-testid="no-live-roles">
+                      <p className="text-sm text-silver">{(company as any).noRolesNote}</p>
+                    </div>
+                  )}
+
+                  {filteredRoles.length === 0 && company.roles.length > 0 && (
                     <div className="text-center py-12 bg-[#141414] border border-charcoal rounded-lg p-6">
                       <div className="inline-block px-3 py-1 rounded bg-black text-silver border border-charcoal font-mono text-[11px] uppercase tracking-wider mb-3">
                         Calibrated Roles

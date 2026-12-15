@@ -383,10 +383,43 @@ export function writeRoleProfile(role: Role, company: Company): Pick<Role, 'abou
 }
 
 /** Rewrite templated roles in place across the catalogue; real postings and campus programs are untouched. */
+const PROCESS_KEYS = ['hiringProcess', 'selectionProcess'] as const;
+/** A hiring process on more roles than this was copied from a template, not read from the employer. */
+export const MAX_SHARED_PROCESS_ROLES = 5;
+
+function sharedProcesses(companies: Company[]): Set<string> {
+  const counts = new Map<string, number>();
+  for (const c of companies) {
+    for (const r of c.roles || []) {
+      for (const key of PROCESS_KEYS) {
+        const v = (r as any)[key];
+        if (!v || (Array.isArray(v) && v.length === 0)) continue;
+        const k = `${key}:${JSON.stringify(v)}`;
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+    }
+  }
+  return new Set([...counts].filter(([, n]) => n > MAX_SHARED_PROCESS_ROLES).map(([k]) => k));
+}
+
+/** Drops hiring-process text shared by many roles (D3); no replacement is written. */
+function dropSharedProcess<R extends Record<string, any>>(r: R, shared: Set<string>): R {
+  let out = r;
+  for (const key of PROCESS_KEYS) {
+    const v = r[key];
+    if (v && shared.has(`${key}:${JSON.stringify(v)}`)) {
+      const { [key]: _drop, ...rest } = out as any;
+      out = rest;
+    }
+  }
+  return out;
+}
+
 export function rewriteTemplatedRoles(companies: Company[]): Company[] {
   const shared = sharedLines(companies);
+  const process = sharedProcesses(companies);
   return companies.map((c) => ({
     ...c,
-    roles: (c.roles || []).map((r) => (isTemplated(r, shared) ? { ...r, ...writeRoleProfile(r, c) } : r)),
+    roles: (c.roles || []).map((r) => dropSharedProcess(isTemplated(r, shared) ? { ...r, ...writeRoleProfile(r, c) } : r, process)),
   }));
 }
