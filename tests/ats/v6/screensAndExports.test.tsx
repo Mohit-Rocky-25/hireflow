@@ -171,3 +171,19 @@ describe('landing page sample report', () => {
     expect(landing).toContain('Grade C');
   });
 });
+
+import { RoasterNotices } from '../../../src/features/ats/components/v6/RoasterNotices';
+
+describe('AI fallback notice', () => {
+  it.each(['classic', 'spruce'] as const)('%s: shows next to the score when AI reading fell back to rules', (variant) => {
+    const result: any = { confidence: 'High', evidencePipeline: { mode: 'rules', reason: 'the AI service is busy right now' } };
+    const out = renderToString(<RoasterNotices result={result} variant={variant} />);
+    expect(out).toContain('Rule engine only for this scan');
+    expect(out).toContain('the AI service is busy right now');
+  });
+
+  it('stays hidden when AI reading ran', () => {
+    const result: any = { confidence: 'High', evidencePipeline: { mode: 'ai+rules' } };
+    expect(renderToString(<RoasterNotices result={result} variant="classic" />)).toBe('');
+  });
+});
