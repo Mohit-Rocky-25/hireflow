@@ -54,9 +54,9 @@ export function PrivacyPage() {
     <Layout title="Privacy policy" lead="HireFlow is built so that your resume stays with you. This page explains what we handle, where it goes, and how to remove it.">
       <S h="The short version">
         <ul className={ul}>
-          <li>Resume scoring runs in your browser. Without an account, your resume and results stay on your device.</li>
-          <li>AI reading is optional. When you turn it on, your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
-          <li>If you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
+          <li>Resume scoring runs in your browser. Without an account you get two free scans, and your resume and results stay on your device.</li>
+          <li>Signing in uses Google only. Once you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
+          <li>AI reading is for signed-in users and is on by default; you can turn it off before any scan. When it is on, your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
           <li>We don&apos;t sell your data or use it for advertising.</li>
         </ul>
       </S>
@@ -67,7 +67,7 @@ export function PrivacyPage() {
             <strong className="text-white">Resume and job text you paste or upload.</strong> Used only to score and explain the match you asked for. Without an account it is kept in your browser&apos;s storage on this device.
           </li>
           <li>
-            <strong className="text-white">Account details</strong> (only if you sign in): your email and sign-in provider, plus the scans, plans and files you choose to save. Stored with our database provider, Supabase, in your private account; other users can&apos;t see it.
+            <strong className="text-white">Account details</strong> (only if you sign in): the name and email from your Google account, plus the scans, plans and files you choose to save. Stored with our database provider, Supabase, in your private account; other users can&apos;t see it.
           </li>
           <li>
             <strong className="text-white">Usage counts:</strong> page visits and basic device information through Vercel Web Analytics, which doesn&apos;t use cookies or identify you.
@@ -76,7 +76,7 @@ export function PrivacyPage() {
             <strong className="text-white">Error reports:</strong> when something breaks, the page address, error message and browser type. Error reports never include resume or job text.
           </li>
           <li>
-            <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per visitor per day using a scrambled code made from your IP address and the date. The IP itself isn&apos;t stored, and the count is deleted after two days.
+            <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per account per day using a scrambled code made from your account ID and the date. The ID itself isn&apos;t stored with the count, and the count is deleted after two days.
           </li>
         </ul>
       </S>
@@ -87,7 +87,7 @@ export function PrivacyPage() {
             <strong className="text-white">Signing in:</strong> when you sign in with Google, our sign-in provider, Supabase, keeps a sign-in token in your browser&apos;s local storage so you stay signed in. Signing out removes it.
           </li>
           <li>
-            <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice and work you haven&apos;t saved to an account are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
+            <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice, the number of free scans used, and work you haven&apos;t saved to an account are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
           </li>
           <li>
             HireFlow sets no advertising or tracking cookies, so there is nothing to accept or decline. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
@@ -95,12 +95,12 @@ export function PrivacyPage() {
         </ul>
       </S>
 
-      <S h="Optional AI reading">
+      <S h="AI reading">
         <p>
-          When you choose AI reading in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume before we show it. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
+          AI reading is available after you sign in, and it is on unless you turn it off. When it is on in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume, and a line counts for a skill only when it names that skill; the AI cannot add a skill on its own guess. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
         </p>
         <p>
-          Each service processes this text under its own API terms. On free tiers, providers may keep or use submitted content to improve their products (Google says so for the Gemini free tier, and some free models on OpenRouter are run by providers that log prompts). If you don&apos;t want that, leave AI reading off: everything else works without it.
+          Each service processes this text under its own API terms. On free tiers, providers may keep or use submitted content to improve their products (Google says so for the Gemini free tier, and some free models on OpenRouter are run by providers that log prompts). If you don&apos;t want that, turn AI reading off: scoring still works on the rule engine alone, in your browser.
         </p>
       </S>
 
