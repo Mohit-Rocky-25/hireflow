@@ -741,9 +741,9 @@ export function CertificationsTab({
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Prep Duration</span>
-                  <span className="font-bold text-white truncate block flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-volt shrink-0" />
-                    <span className="truncate">{cert.estimatedPreparationTime}</span>
+                  <span className="font-bold text-white flex items-start gap-1">
+                    <Clock className="w-3 h-3 text-volt shrink-0 mt-[3px]" />
+                    <span className="line-clamp-2">{cert.estimatedPreparationTime}</span>
                   </span>
                 </div>
               </div>

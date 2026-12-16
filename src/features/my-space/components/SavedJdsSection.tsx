@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { scanUrlForSavedJd } from '../mySpaceLinks';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Search, Trash2, Compass } from 'lucide-react';
+import { Search, Trash2 } from 'lucide-react';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
@@ -49,14 +49,12 @@ export const SavedJdsSection: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--ms-border)] bg-[var(--ms-surface)] text-xs font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/40"
           >
             <span>Run ATS Scan</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             to="/jd-library"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] text-xs font-bold hover:bg-[var(--ms-accent-hover)]"
           >
             <span>Full JD Library</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -138,7 +136,6 @@ export const SavedJdsSection: React.FC = () => {
         <section className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-[var(--ms-ink)] flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[var(--ms-accent-text)]" />
               <span>Saved TalentLens Roles ({savedRoles.length})</span>
             </h2>
             <Link to="/demo" className="text-xs text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]">

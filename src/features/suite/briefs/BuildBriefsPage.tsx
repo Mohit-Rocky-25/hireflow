@@ -392,7 +392,7 @@ export function BuildBriefsPage() {
         <div className="space-y-6">
           {/* Filters Bar */}
           <div className="bg-near-black border border-charcoal rounded-lg p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-2 flex-1 max-w-md">
+            <div className="flex items-center gap-2 flex-1 w-full sm:max-w-md">
               <Search className="w-4 h-4 text-silver shrink-0" />
               <input
                 id="briefs-search"
@@ -403,12 +403,12 @@ export function BuildBriefsPage() {
                 className="w-full px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white placeholder-silver/60 focus:outline-none focus:border-volt focus:ring-2 focus:ring-volt font-medium"
               />
             </div>
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:items-center sm:gap-3 sm:flex-wrap">
               <select
                 id="filter-domain"
                 value={selectedDomain}
                 onChange={(e) => setSelectedDomain(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
+                className="col-span-2 sm:col-auto min-w-0 h-10 sm:h-auto px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
               >
                 <option value="all" className="bg-black text-white">All Domains ({uniqueDomains.length})</option>
                 {uniqueDomains.map((d) => (
@@ -419,7 +419,7 @@ export function BuildBriefsPage() {
                 id="filter-difficulty"
                 value={selectedDiff}
                 onChange={(e) => setSelectedDiff(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
+                className="min-w-0 h-10 sm:h-auto px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
               >
                 <option value="all" className="bg-black text-white">All Difficulties</option>
                 <option value="beginner" className="bg-black text-white">Beginner</option>
@@ -430,7 +430,7 @@ export function BuildBriefsPage() {
                 id="filter-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
+                className="min-w-0 h-10 sm:h-auto px-3 py-1.5 text-xs rounded bg-black border border-charcoal text-white focus:outline-none focus:border-volt font-medium cursor-pointer"
               >
                 <option value="default" className="bg-black text-white">Sort: Recommended Order</option>
                 <option value="title" className="bg-black text-white">Sort: Title (A-Z)</option>

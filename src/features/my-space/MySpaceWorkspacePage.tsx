@@ -2,31 +2,14 @@
 // HireFlow — My Space
 // Five places instead of nine: Home, Scans, Library, Plan, Account.
 // A top bar links every HireFlow tool; each section links back out to the tool that acts on it.
-// Colours come from the workspace tokens (--ms-*), so the page follows Classic, Spruce Light and
-// Spruce Dark.
+// One design: Neon Volt with a sky accent, pinned by the .ms-root tokens whatever the site design is.
 // ============================================================
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import {
-  ArrowUpRight,
-  Award,
-  Compass,
-  FileSearch,
-  FlaskConical,
-  Hammer,
-  Home,
-  Layers,
-  ListTodo,
-  LogOut,
-  Map as MapIcon,
-  Menu,
-  Moon,
-  Sparkles,
-  Sun,
-  User,
-  X,
-} from 'lucide-react';
+import { HireFlowMark } from '@/components/brand/HireFlowLogo';
+import { UserAvatar } from '@/components/common/UserAvatar';
+import { AccountMenu } from './components/AccountMenu';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { useAuditStore } from '@/features/journal/useAuditStore';
@@ -35,7 +18,6 @@ import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useSavedRoleStore } from '@/store/savedRoleStore';
 import { loadDemoIntoStores } from '@/features/demo/demoImporter';
-import { useTheme, DESIGN_REGISTRY } from '@/lib/theme/useTheme';
 import { OverviewSection } from './OverviewSection';
 import { ScansSection } from './ScansSection';
 import { PlanSection } from './PlanSection';
@@ -56,20 +38,20 @@ const LEGACY_SECTIONS: Record<string, { section: WorkspaceSectionId; tab?: Libra
   data: { section: 'account' },
 };
 
-const SECTIONS: { id: WorkspaceSectionId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'overview', label: 'Home', icon: Home },
-  { id: 'scans', label: 'Scans', icon: FileSearch },
-  { id: 'library', label: 'Library', icon: Layers },
-  { id: 'plan', label: 'Plan', icon: ListTodo },
-  { id: 'account', label: 'Account', icon: User },
+const SECTIONS: { id: WorkspaceSectionId; label: string }[] = [
+  { id: 'overview', label: 'Home' },
+  { id: 'scans', label: 'Scans' },
+  { id: 'library', label: 'Library' },
+  { id: 'plan', label: 'Plan' },
+  { id: 'account', label: 'Account' },
 ];
 
 const TOOLS = [
-  { label: 'ATS Roaster', to: '/tools/resume-checker', icon: FileSearch },
-  { label: 'TalentLens', to: '/demo', icon: Compass },
-  { label: 'Build Briefs', to: '/tools/build-briefs', icon: Hammer },
-  { label: 'Opportunities', to: '/tools/credential-engine', icon: Award },
-  { label: 'Career Path', to: '/tools/career-path', icon: MapIcon },
+  { label: 'ATS Roaster', to: '/tools/resume-checker' },
+  { label: 'TalentLens', to: '/demo' },
+  { label: 'Build Briefs', to: '/tools/build-briefs' },
+  { label: 'Opportunities', to: '/tools/credential-engine' },
+  { label: 'Career Path', to: '/tools/career-path' },
 ];
 
 const sectionPath = (id: WorkspaceSectionId) => (id === 'overview' ? '/my-space' : `/my-space/${id}`);
@@ -88,7 +70,6 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const versions = useResumeStore((s) => s.versions);
   const savedJds = useSavedJdStore((s) => s.jds);
   const savedRoles = useSavedRoleStore((s) => s.roles);
-  const { design, resolvedTheme, setMode, setDesign, supportsThemeToggle } = useTheme();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoadingSample, setIsLoadingSample] = useState(false);
@@ -174,113 +155,65 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const hasAnyAssets =
     Object.keys(entries).length > 0 || Object.keys(workspaces).length > 0 || Object.keys(watchlist).length > 0;
 
-  const initial = (displayName || 'C').charAt(0).toUpperCase();
-
-  const designControls = (
-    <div className="flex items-center gap-2">
-      <select
-        aria-label="Select design version"
-        value={design}
-        onChange={(e) => setDesign(e.target.value as (typeof DESIGN_REGISTRY)[number]['id'])}
-        className="h-9 px-2 rounded-lg bg-[var(--ms-surface)] border border-[var(--ms-border)] text-[12px] font-medium text-[var(--ms-ink)] cursor-pointer"
-      >
-        {DESIGN_REGISTRY.map((d) => (
-          <option key={d.id} value={d.id}>
-            {d.label}
-          </option>
-        ))}
-      </select>
-      {supportsThemeToggle() && (
-        <button
-          type="button"
-          aria-label="Toggle light or dark theme"
-          onClick={() => setMode(resolvedTheme === 'dark' ? 'light' : 'dark')}
-          className="w-9 h-9 rounded-lg border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-ink)] flex items-center justify-center hover:text-[var(--ms-accent-text)] cursor-pointer"
-        >
-          {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-        </button>
-      )}
-    </div>
-  );
-
   return (
-    <div className="min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-[var(--ms-accent)] selection:text-[var(--ms-on-accent)]">
+    <div className="ms-root min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-[var(--ms-accent)] selection:text-[var(--ms-on-accent)]">
       {/* ── Top bar: brand, every HireFlow tool, account ─────────── */}
-      <header className="sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/95 backdrop-blur-md">
-        <div className="max-w-[1240px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+      <header className="sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/90 backdrop-blur-md">
+        <div className="max-w-[1200px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open workspace navigation"
-            className="lg:hidden p-2 -ml-1 rounded-lg border border-[var(--ms-border)] text-[var(--ms-ink)]"
+            className="lg:hidden h-10 px-3 -ml-1 rounded-full border border-[var(--ms-border)] text-[12.5px] font-semibold text-[var(--ms-ink)] cursor-pointer"
           >
-            <Menu className="w-4 h-4" />
+            Menu
           </button>
 
           <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="HireFlow home">
-            <span className="w-8 h-8 rounded-lg bg-[var(--ms-accent)] text-[var(--ms-on-accent)] flex items-center justify-center font-black text-sm">
-              H
-            </span>
+            <HireFlowMark size={30} />
             <span className="hidden sm:inline text-[15px] font-bold tracking-tight text-[var(--ms-ink)]">HireFlow</span>
           </Link>
 
-          <nav aria-label="HireFlow tools" className="hidden lg:flex items-center gap-1 ml-4">
+          <nav aria-label="HireFlow tools" className="hidden lg:flex items-center gap-0.5 ml-4">
             {TOOLS.map((t) => (
               <Link
                 key={t.to}
                 to={t.to}
-                className="px-3 py-1.5 rounded-lg text-[13px] font-medium text-[var(--ms-body)] hover:text-[var(--ms-ink)] hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none"
+                className="px-3 py-1.5 rounded-full text-[13px] font-medium text-[var(--ms-muted)] hover:text-[var(--ms-ink)] hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none"
               >
                 {t.label}
               </Link>
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2.5">
-            <div className="hidden xl:block">{designControls}</div>
-            {!hasAnyAssets && (
+          <div className="ml-auto flex items-center gap-2">
+            {isDemo && !hasAnyAssets && (
               <button
                 type="button"
                 onClick={handleLoadSample}
                 disabled={isLoadingSample}
-                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[var(--ms-border)] text-[12.5px] font-semibold text-[var(--ms-body)] hover:text-[var(--ms-ink)] cursor-pointer"
+                className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-full border border-[var(--ms-border)] text-[12.5px] font-semibold text-[var(--ms-body)] hover:text-[var(--ms-ink)] cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
                 {isLoadingSample ? 'Loading…' : 'Load Sample Workspace'}
               </button>
             )}
             <Link
               to="/tools/resume-checker"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-semibold text-[13px] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none"
+              className="inline-flex items-center h-9 px-3.5 sm:px-4 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-semibold text-[13px] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none"
             >
-              Run ATS Scan
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              Run ATS scan
             </Link>
-            <div className="hidden lg:flex items-center gap-2 pl-2 ml-1 border-l border-[var(--ms-hairline)]">
-              <span
-                title={email || displayName || 'Candidate'}
-                className="w-9 h-9 rounded-full bg-[var(--ms-surface-2)] border border-[var(--ms-border)] text-[var(--ms-ink)] flex items-center justify-center font-semibold text-[13px]"
-              >
-                {initial}
-              </span>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                aria-label="Sign out"
-                title="Sign out"
-                className="w-9 h-9 rounded-full text-[var(--ms-muted)] hover:text-[var(--ms-ink)] flex items-center justify-center cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
+            <AccountMenu displayName={displayName} email={email} isDemo={isDemo} onAccount={() => handleSelectSection('account')} onSignOut={handleSignOut} />
           </div>
         </div>
 
-        {/* Section tabs */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="My Space navigation" className="flex gap-1 overflow-x-auto -mb-px [scrollbar-width:none]">
+        {/* Section tabs: a pill row that scrolls sideways on narrow screens, with room at both ends. */}
+        <div className="max-w-[1200px] mx-auto">
+          <nav
+            aria-label="My Space navigation"
+            className="flex gap-1.5 overflow-x-auto px-4 sm:px-6 lg:px-8 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {SECTIONS.map((s) => {
-              const Icon = s.icon;
               const active = s.id === activeSection;
               const count = countFor(s.id);
               return (
@@ -289,16 +222,19 @@ export const MySpaceWorkspacePage: React.FC = () => {
                   to={sectionPath(s.id)}
                   end
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-2 px-3.5 py-3 text-[13.5px] font-medium border-b-2 whitespace-nowrap transition-colors motion-reduce:transition-none ${
+                  className={`shrink-0 inline-flex items-center gap-2 h-9 px-4 rounded-full text-[13px] font-semibold whitespace-nowrap border transition-colors motion-reduce:transition-none ${
                     active
-                      ? 'border-[var(--ms-accent)] text-[var(--ms-ink)]'
-                      : 'border-transparent text-[var(--ms-muted)] hover:text-[var(--ms-ink)]'
+                      ? 'bg-[var(--ms-ink)] text-[var(--ms-canvas)] border-[var(--ms-ink)]'
+                      : 'border-[var(--ms-border)] text-[var(--ms-muted)] hover:text-[var(--ms-ink)] hover:border-[var(--ms-border-strong)]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${active ? 'text-[var(--ms-accent-text)]' : ''}`} />
                   {s.label}
                   {count !== undefined && count > 0 && (
-                    <span className="text-[11px] tabular-nums px-1.5 py-px rounded-full bg-[var(--ms-surface-2)] text-[var(--ms-muted)]">
+                    <span
+                      className={`text-[11px] tabular-nums min-w-[20px] text-center px-1.5 py-px rounded-full ${
+                        active ? 'bg-[var(--ms-canvas)]/15 text-[var(--ms-canvas)]' : 'bg-[var(--ms-surface-2)] text-[var(--ms-muted)]'
+                      }`}
+                    >
                       {count}
                     </span>
                   )}
@@ -309,72 +245,67 @@ export const MySpaceWorkspacePage: React.FC = () => {
         </div>
       </header>
 
-      {/* ── Mobile drawer ─────────────────────────────────────── */}
+      {/* ── Phone and tablet drawer ───────────────────────────── */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Workspace navigation drawer">
-          <div className="fixed inset-0 bg-black/60" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
-          <div className="relative z-10 w-[300px] max-w-[85vw] h-full bg-[var(--ms-surface)] border-r border-[var(--ms-border)] flex flex-col">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-[var(--ms-hairline)]">
-              <span className="font-bold text-[var(--ms-ink)]">My Space</span>
+          <div className="fixed inset-0 bg-black/70" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
+          <div className="relative z-10 w-[300px] max-w-[86vw] h-full bg-[var(--ms-surface)] border-r border-[var(--ms-border)] flex flex-col">
+            <div className="px-5 pt-5 pb-4 flex items-center gap-3 border-b border-[var(--ms-hairline)]">
+              <UserAvatar name={displayName} email={email} size={40} />
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold text-[var(--ms-ink)] truncate">{displayName || 'Candidate'}</div>
+                <div className="text-xs text-[var(--ms-muted)] truncate">{email || 'This browser only'}</div>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="p-2 rounded-lg border border-[var(--ms-border)] text-[var(--ms-ink)]"
+                className="h-9 px-3 rounded-full border border-[var(--ms-border)] text-[12px] font-semibold text-[var(--ms-ink)] cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                Close
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-3 space-y-6">
+            <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
               <div className="space-y-0.5">
                 {SECTIONS.map((s) => {
-                  const Icon = s.icon;
                   const active = s.id === activeSection;
+                  const count = countFor(s.id);
                   return (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => handleSelectSection(s.id)}
                       aria-current={active ? 'page' : undefined}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer ${
-                        active ? 'bg-[var(--ms-surface-2)] text-[var(--ms-ink)]' : 'text-[var(--ms-body)]'
+                      className={`w-full flex items-center justify-between px-3 py-3 rounded-xl text-[15px] font-semibold cursor-pointer ${
+                        active ? 'bg-[var(--ms-surface-2)] text-[var(--ms-ink)] shadow-[inset_3px_0_0_var(--ms-accent)]' : 'text-[var(--ms-body)]'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
                       {s.label}
+                      {count !== undefined && count > 0 && <span aria-hidden="true" className="text-[12px] tabular-nums text-[var(--ms-muted)]">{count}</span>}
                     </button>
                   );
                 })}
               </div>
               <div>
-                <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ms-muted)]">Tools</div>
-                {TOOLS.map((t) => {
-                  const Icon = t.icon;
-                  return (
-                    <Link
-                      key={t.to}
-                      to={t.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[var(--ms-body)] hover:text-[var(--ms-ink)]"
-                    >
-                      <Icon className="w-4 h-4" />
-                      {t.label}
-                    </Link>
-                  );
-                })}
+                <div className="px-3 pb-2 text-[12px] font-semibold text-[var(--ms-muted)]">Tools</div>
+                {TOOLS.map((t) => (
+                  <Link
+                    key={t.to}
+                    to={t.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-3 py-2.5 rounded-xl text-[14px] text-[var(--ms-body)] hover:text-[var(--ms-ink)] hover:bg-[var(--ms-surface-2)]"
+                  >
+                    {t.label}
+                  </Link>
+                ))}
               </div>
-              <div className="px-3">{designControls}</div>
             </div>
-            <div className="p-3 border-t border-[var(--ms-hairline)] space-y-2">
-              <div className="px-1 text-xs text-[var(--ms-muted)] truncate">
-                {displayName || 'Candidate'} · {email || 'In-session workspace'}
-              </div>
+            <div className="p-4 border-t border-[var(--ms-hairline)]">
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full flex items-center justify-center gap-2 h-10 rounded-lg border border-[var(--ms-border)] text-sm font-semibold text-[var(--ms-body)] cursor-pointer"
+                className="w-full h-11 rounded-full border border-[var(--ms-border)] text-sm font-semibold text-[var(--ms-body)] hover:text-[var(--ms-ink)] cursor-pointer"
               >
-                <LogOut className="w-4 h-4" />
                 Sign out
               </button>
             </div>
@@ -388,9 +319,8 @@ export const MySpaceWorkspacePage: React.FC = () => {
       {/* ── Demo notice ───────────────────────────────────────── */}
       {isDemo && (
         <div className="border-b border-[var(--ms-hairline)] bg-[var(--ms-surface)]">
-          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
-            <div className="flex items-center gap-2 text-[var(--ms-body)]">
-              <FlaskConical className="w-4 h-4 text-[var(--ms-accent-text)] shrink-0" />
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+            <div className="text-[var(--ms-body)]">
               <span>
                 <strong className="text-[var(--ms-ink)]">Demo Mode Active:</strong> signed in as {displayName}
                 {email ? ` (${email})` : ''}. Everything here lives in this browser session only, and sample records are labelled Sample / Demo.
@@ -404,7 +334,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
       )}
 
       {/* ── Section body ──────────────────────────────────────── */}
-      <main id="main-content" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
+      <main id="main-content" className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
         {activeSection === 'overview' && (
           <OverviewSection onNavigateSection={handleSelectSection} onSelectAudit={handleSelectAudit} />
         )}
@@ -425,7 +355,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
         {activeSection === 'plan' && (
           <div className="space-y-6">
             <div className="rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)] p-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[14px] text-[var(--ms-body)] max-w-[60ch]">
+              <p className="text-[14px] leading-relaxed text-[var(--ms-body)] max-w-[60ch]">
                 Turn each gap into proof: a project from Build Briefs, or a course or program from Opportunities. Mark it done, then re-scan to confirm.
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -433,13 +363,13 @@ export const MySpaceWorkspacePage: React.FC = () => {
                   to="/tools/build-briefs"
                   className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-[var(--ms-border)] text-[13px] font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/50"
                 >
-                  <Hammer className="w-3.5 h-3.5" /> Open Build Briefs
+                  Open Build Briefs
                 </Link>
                 <Link
                   to="/tools/credential-engine"
                   className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-[var(--ms-border)] text-[13px] font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/50"
                 >
-                  <Award className="w-3.5 h-3.5" /> Open Opportunities
+                  Open Opportunities
                 </Link>
               </div>
             </div>

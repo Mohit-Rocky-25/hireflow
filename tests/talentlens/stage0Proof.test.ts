@@ -140,9 +140,30 @@ describe('Stage 0 Proofs and Audits', () => {
     const zeroRoleCompanies = COMPANIES.filter(c => !c.roles || c.roles.length === 0);
     console.log(`[STAGE 0 g] Companies with 0 predefined roles (${zeroRoleCompanies.length}):`);
     console.log(zeroRoleCompanies.map(c => `  - ${c.name} (id: ${c.id}, tier: ${c.tier}, industry: ${c.industry})`).join('\n'));
-    // 12: Persistent Systems Limited (0 roles) was folded into Persistent; one more employer now has
-    // live openings from its public job board.
-    expect(zeroRoleCompanies.length).toBe(12);
+    // Employers whose roles come only from their public job board have 0 roles whenever the board has
+    // no matching openings. The 3-day market sync changes that set (Roblox's one opening closed on
+    // 16 Dec 2026), so a fixed total broke CI on data alone. Each kind is now checked by identity:
+    //  - live-board employers may show 0 roles only if their synced, verified board really reports 0;
+    //  - catalogue-only employers with 0 roles must be exactly this known list of basic listings.
+    const liveDir = path.resolve(__dirname, '../../src/data/market/live-companies');
+    const liveZeroIds: string[] = [];
+    const staticZeroIds: string[] = [];
+    for (const c of zeroRoleCompanies) {
+      const file = path.join(liveDir, `${c.id}.json`);
+      if (fs.existsSync(file)) {
+        const live = JSON.parse(fs.readFileSync(file, 'utf8'));
+        expect(live.status, `${c.id}: live board must be verified`).toBe('verified');
+        expect(live.liveRoleCount, `${c.id}: shows 0 roles but its board reports openings`).toBe(0);
+        expect(live.roles ?? [], `${c.id}: board file lists roles the catalogue dropped`).toHaveLength(0);
+        liveZeroIds.push(c.id);
+      } else {
+        staticZeroIds.push(c.id);
+      }
+    }
+    expect(staticZeroIds.sort()).toEqual(
+      ['bny_mellon_tech', 'bytexl', 'deshaw_india', 'fractal', 'san_radiance', 'syrma_sgs', 'visteon'].sort(),
+    );
+    console.log(`[STAGE 0 g] live boards with no current openings: ${liveZeroIds.join(', ') || 'none'}`);
 
     // Dropped concept tags tally
     const droppedCountsBySkill: Record<string, number> = {};

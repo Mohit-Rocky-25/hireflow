@@ -3,6 +3,7 @@
 // Step 2 & Step 3: Browse roles, select a role, inspect action panel,
 // and score fit with the V6 engine (same evidence rules as the Roaster)
 // ============================================================
+import { useScrollToResult } from '../../lib/useScrollToResult';
 import React, { useState, useEffect, useMemo } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
@@ -173,6 +174,8 @@ export function CompanyRolesPage() {
 
   // View state: 'roles' vs 'analysis'
   const isAnalysisView = searchParams.get('view') === 'analysis' && result !== null;
+  // New result: scroll so its first line sits under the navbar.
+  const resultTopRef = useScrollToResult<HTMLDivElement>(isAnalysisView ? result : null);
 
   // Fresher programs for company (Careers Data Platform)
   const companyPrograms = useMemo(() => {
@@ -306,9 +309,6 @@ export function CompanyRolesPage() {
         setAnalyzing(false);
         setAnalysisPhase('');
       }
-
-      // Smooth scroll to top of analysis
-      window.scrollTo({ top: 120, behavior: 'smooth' });
     }, 0);
   };
 
@@ -692,7 +692,7 @@ export function CompanyRolesPage() {
 
         {/* ── STEP 3: ANALYSIS RESULTS VIEW ── */}
         {isAnalysisView && result && selectedRole && (
-          <div>
+          <div ref={resultTopRef}>
             {latestTlAuditEntry && (
               <div className="p-4 rounded bg-[#10100d] border border-neutral-800 text-xs font-mono mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">

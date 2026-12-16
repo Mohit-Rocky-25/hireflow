@@ -76,7 +76,7 @@ export function ToastContainer() {
       role="region"
       aria-label="Notifications"
       aria-live="polite"
-      className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 max-w-sm w-full"
+      className="fixed bottom-[calc(env(safe-area-inset-bottom)+84px)] inset-x-4 md:inset-x-auto md:bottom-6 md:right-6 z-[9999] flex flex-col gap-3 md:max-w-sm md:w-full"
     >
       {toasts.map((t) => (
         <div

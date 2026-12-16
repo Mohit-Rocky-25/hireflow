@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Shield } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { WorkspaceStatusPill } from './WorkspaceStatusPill';
 
@@ -48,12 +47,10 @@ export const DataSessionSection: React.FC<DataSessionSectionProps> = ({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs hover:bg-[var(--ms-accent-hover)]"
         >
           <span>Open Full Data &amp; Storage Center</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
       <div className="p-4 rounded-xl border border-[var(--ms-border)] bg-[var(--ms-surface)] flex items-start gap-3 text-xs text-[var(--ms-muted)]">
-        <Shield className="w-4 h-4 text-[var(--ms-accent-text)] shrink-0 mt-0.5" />
         <p>
           {isDemo || status !== 'authenticated'
             ? 'Resume text and audits remain strictly in transient in-memory session stores during Demo/Guest usage and are not synced permanently to external storage.'

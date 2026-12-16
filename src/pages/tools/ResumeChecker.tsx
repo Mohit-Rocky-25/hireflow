@@ -3,6 +3,7 @@
 // Deterministic single source of truth with Quick Roast & Deep Roaster
 // ============================================================
 
+import { useScrollToResult } from '../../lib/useScrollToResult';
 import React, { useState, useRef, useEffect, useMemo, Suspense } from 'react';
 import { v6AuditParts } from '../../features/ats/v6/auditParts';
 import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
@@ -405,6 +406,8 @@ export function ResumeChecker() {
   }, [jobText, detectedTargetCompany, detectedRoleTitle]);
 
   const headerRef = useRef<HTMLDivElement>(null);
+  // New report: bring its top into view instead of leaving the window where the Analyse button was.
+  const reportTopRef = useScrollToResult<HTMLDivElement>(engineResult);
   const tabBarRef = useRef<HTMLDivElement>(null);
 
   const handleTabChange = (tab: ReportTabId) => {
@@ -548,7 +551,7 @@ export function ResumeChecker() {
                 />
               </div>
               {Object.keys(useMySpaceStore.getState().watchlist).length > 0 && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
                   <span className="text-neutral-400">Target from Watchlist:</span>
                   <select
                     onChange={async (e) => {
@@ -566,7 +569,7 @@ export function ResumeChecker() {
                         }
                       }
                     }}
-                    className="bg-[#141410] border border-neutral-800 text-neutral-300 rounded px-2.5 py-1 text-xs outline-none focus:border-[#faff69]"
+                    className="min-w-0 max-w-full w-full sm:w-auto bg-[#141410] border border-neutral-800 text-neutral-300 rounded px-2.5 py-1 text-xs outline-none focus:border-[#faff69]"
                   >
                     <option value="">Select saved target...</option>
                     {Object.values(useMySpaceStore.getState().watchlist).map((t) => (
@@ -658,7 +661,7 @@ export function ResumeChecker() {
             : baseAudit;
 
           return (
-          <div className="space-y-8 animate-fade-in">
+          <div ref={reportTopRef} className="space-y-8 animate-fade-in">
             {/* Quick Summary Card Pinned at the Top */}
             {quickSummary && (
               <QuickSummaryCard

@@ -1,3 +1,4 @@
+import { useScrollToResult } from '../../../../lib/useScrollToResult';
 import { Link } from 'react-router-dom';
 import { fixGapLabel } from '@/features/ats/reportLabels';
 import { SpruceRewrites, SpruceLearningPlan } from './RoasterPlanSections';
@@ -113,6 +114,8 @@ export function SpruceResumeCheckerPage() {
 
   const [inputTab, setInputTab] = useState<'paste' | 'upload'>('paste');
   const v6Tags = React.useMemo(() => (engineResult?.v6 ? tagIndex(engineResult.v6.requirements) : null), [engineResult]);
+
+  const reportTopRef = useScrollToResult<HTMLDivElement>(engineResult);
 
   const reportTabs = [
     { id: 'overview', label: 'Overview' },
@@ -382,7 +385,7 @@ export function SpruceResumeCheckerPage() {
                 </p>
               </Card>
             ) : (
-              <div className="space-y-6">
+              <div ref={reportTopRef} className="space-y-6">
                 {/* 0. Uploaded Resume & JD Document Preview Banners */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <ResumePreviewModal

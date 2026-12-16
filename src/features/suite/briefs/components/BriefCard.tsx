@@ -95,7 +95,7 @@ export function BriefCard({
             </div>
           </div>
         ) : (
-          <div className="space-y-1.5">
+          <div className="hidden sm:block space-y-1.5">
             <span className="text-[11px] font-semibold text-silver">Estimated Commitment:</span>
             <div className="text-xs text-white font-medium">{getBriefHoursRange(brief).label}</div>
           </div>
