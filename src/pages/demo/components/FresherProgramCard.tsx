@@ -133,17 +133,19 @@ export function FresherProgramCard({
             {prog.selectionProcess.map((stage, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-1.5 px-3 py-1 rounded bg-black border border-charcoal text-xs font-medium text-neutral-200"
+                className="w-full sm:w-auto flex items-start sm:items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded bg-black border border-charcoal text-xs font-medium text-neutral-200"
               >
                 <span className="text-volt font-bold">
                   {idx + 1}.
                 </span>
-                <span className="font-semibold text-white">{stage.stage}</span>
-                {stage.topics.length > 0 && (
-                  <span className="text-xs text-neutral-400">
-                    ({stage.topics.slice(0, 2).join(', ')})
-                  </span>
-                )}
+                <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 min-w-0">
+                  <span className="font-semibold text-white">{stage.stage}</span>
+                  {stage.topics.length > 0 && (
+                    <span className="text-xs text-neutral-400">
+                      {stage.topics.slice(0, 2).join(', ')}
+                    </span>
+                  )}
+                </span>
               </div>
             ))}
           </div>

@@ -116,9 +116,9 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
-          {/* Mini Stats (Null safe: prints 'Not available' / '—' instead of undefined/NaN) */}
-          <div className="flex items-center gap-2">
-            <div className="bg-black rounded-lg px-3.5 py-2 text-center border border-charcoal">
+          {/* Mini Stats (Null safe: prints 'Not available' / '—' instead of undefined/NaN). Three equal columns on phones. */}
+          <div className="grid grid-cols-3 w-full sm:w-auto sm:flex sm:items-center gap-2">
+            <div className="min-w-0 bg-black rounded-lg px-2 sm:px-3.5 py-2 text-center border border-charcoal">
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.hiring2024 != null ? company.hiring2024.toLocaleString() : 'Not available'}
               </div>
@@ -126,13 +126,13 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
                 Hires &lsquo;24 {company.trend ? <span className="font-bold text-volt uppercase">({company.trend})</span> : null}
               </div>
             </div>
-            <div className="bg-black rounded-lg px-3.5 py-2 text-center border border-charcoal">
+            <div className="min-w-0 bg-black rounded-lg px-2 sm:px-3.5 py-2 text-center border border-charcoal">
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.openRoles != null ? `${company.openRoles}+` : 'Not available'}
               </div>
               <div className="text-xs text-neutral-400 uppercase tracking-wider mt-0.5">Role Catalog</div>
             </div>
-            <div className="bg-black rounded-lg px-3.5 py-2 text-center border border-charcoal">
+            <div className="min-w-0 bg-black rounded-lg px-2 sm:px-3.5 py-2 text-center border border-charcoal">
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.glassdoor != null ? `${company.glassdoor} / 5` : 'Not available'}
               </div>
