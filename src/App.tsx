@@ -75,7 +75,6 @@ const AboutDataPage = React.lazy(() => import('./pathways/pages/AboutDataPage').
 import { ToastContainer } from './components/ui/Toast';
 import { ProfileProvider } from './features/suite/profile/ProfileContext';
 import { ProfileDrawer } from './features/suite/profile/components/ProfileDrawer';
-import { LocalhostNavigator } from './components/common/LocalhostNavigator';
 import { PwaUpdateToast } from './components/common/PwaUpdateToast';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
 import { ErrorState } from './components/ui/Components';
@@ -381,7 +380,6 @@ export default function App() {
         <MySpaceSheet />
         <SignInDialog isOpen={isSignInOpen} onClose={closeSignIn} />
         <ToastContainer />
-        {import.meta.env.DEV && <LocalhostNavigator />}
         <PwaUpdateToast />
         <OfflineIndicator />
         </BrowserRouter>
