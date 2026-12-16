@@ -62,7 +62,6 @@ const HIDDEN_ON = [/^\/auth\//, /^\/__spruce/];
 export function MobileTabBar() {
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
-  const reduce = useReducedMotion();
   const active = activeTabHref(pathname);
 
   useEffect(() => setMoreOpen(false), [pathname]);
@@ -88,19 +87,8 @@ export function MobileTabBar() {
                     isActive ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-muted)]'
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="sp-tab-pill"
-                      className="absolute top-2 h-8 w-14 rounded-full bg-[var(--app-accent)]"
-                      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 38 }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <Icon
-                    className={`relative w-[22px] h-[22px] ${isActive ? 'text-[var(--app-on-accent)]' : ''}`}
-                    strokeWidth={isActive ? 2.4 : 1.8}
-                  />
-                  <span className={`relative text-[11px] leading-none ${isActive ? 'font-bold' : 'font-medium'}`}>{t.label}</span>
+                  <Icon className="w-[22px] h-[22px]" strokeWidth={isActive ? 2.4 : 1.8} />
+                  <span className={`text-[11px] leading-none ${isActive ? 'font-bold' : 'font-medium'}`}>{t.label}</span>
                 </Link>
               </li>
             );
@@ -115,19 +103,8 @@ export function MobileTabBar() {
                 moreOpen || active === null ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-muted)]'
               }`}
             >
-              {(moreOpen || active === null) && (
-                <motion.span
-                  layoutId="sp-tab-pill"
-                  className="absolute top-2 h-8 w-14 rounded-full bg-[var(--app-accent)]"
-                  transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 38 }}
-                  aria-hidden="true"
-                />
-              )}
-              <LayoutGrid
-                className={`relative w-[22px] h-[22px] ${moreOpen || active === null ? 'text-[var(--app-on-accent)]' : ''}`}
-                strokeWidth={moreOpen || active === null ? 2.4 : 1.8}
-              />
-              <span className="relative text-[11px] leading-none font-medium">More</span>
+              <LayoutGrid className="w-[22px] h-[22px]" strokeWidth={moreOpen || active === null ? 2.4 : 1.8} />
+              <span className={`text-[11px] leading-none ${moreOpen || active === null ? 'font-bold' : 'font-medium'}`}>More</span>
             </button>
           </li>
         </ul>
