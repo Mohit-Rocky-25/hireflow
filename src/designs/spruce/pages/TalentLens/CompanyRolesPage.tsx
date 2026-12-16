@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { requireSignIn } from '../../../../features/auth/signInGate';
 import { useParams, useNavigate } from 'react-router-dom';
 import { SpruceShell } from '../../layout/SpruceShell';
 import { PageHeader } from '../../layout/PageHeader';
@@ -63,6 +64,7 @@ export function SpruceCompanyRolesPage() {
   }
 
   const handleRunAnalysis = () => {
+    if (!requireSignIn('talentlens_score')) return;
     if (!selectedRole) return;
     setIsAnalyzing(true);
     // Yield one frame so the button shows its busy state; the analysis itself is synchronous.
