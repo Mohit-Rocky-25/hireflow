@@ -7,7 +7,7 @@
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
-import { isBareSkillList, isNotUsage, levelForSkill, levelOfSection, type DirectMention } from './levels';
+import { isBareSkillList, isNotUsage, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
@@ -97,6 +97,7 @@ export function buildRequirementRows(
 ): RequirementRow[] {
   const mentionIndex = indexResumeMentions(sections);
   const { bareLines } = resumeSkillProfile(mentionIndex);
+  const resumeLines = sections.length > 0 ? resumeLinesFor(sections.map((x) => x.content || '')) : null;
   const sourceById = new Map<string, JdAnalysis['requiredSkills'][number]>();
   for (const r of jd.requiredSkills) {
     if (!sourceById.has(r.skillId)) sourceById.set(r.skillId, r);
@@ -131,7 +132,7 @@ export function buildRequirementRows(
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
     const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
-    const lv = levelForSkill(sr, mentions, bareLines);
+    const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
     // Mass campus post: the CS degree in Education is listed evidence for CS fundamentals.
     if (jd.jdKind === 'mass_campus' && lv.level === 'missing' && ids.some((id) => CAMPUS_FUNDAMENTALS.has(id))) {
       const degree = campusDegreeLine(sections);
