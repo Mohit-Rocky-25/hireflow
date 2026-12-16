@@ -37,7 +37,7 @@ export function LandingPage() {
                 Explore {TOTAL_COMPANIES} companies
               </Button>
             </div>
-            <p className="mt-3 sp-caption text-sp-muted">Free for students. Your first scan needs no sign-up.</p>
+            <p className="mt-3 sp-caption text-sp-muted">Free for students. Your first two scans need no sign-up.</p>
           </div>
           <div className="lg:col-span-6">
             <EvidenceLedger />

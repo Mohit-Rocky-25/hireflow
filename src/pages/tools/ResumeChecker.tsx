@@ -499,7 +499,7 @@ export function ResumeChecker() {
             Paste your resume and one job description. You get a score, the exact line that proves each requirement, and rewrites built only from your own facts.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px] text-silver/80">
-            <span>Free, first scan without sign-up</span>
+            <span>Free, 2 scans without sign-up</span>
             <span className="h-1 w-1 rounded-full bg-charcoal-deep" aria-hidden="true" />
             <span>Scoring runs in your browser</span>
             <span className="h-1 w-1 rounded-full bg-charcoal-deep" aria-hidden="true" />
