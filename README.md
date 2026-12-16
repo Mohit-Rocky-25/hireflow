@@ -1,105 +1,206 @@
+<div align="center">
+
 # HireFlow
 
-A free, candidate-side career platform for Indian B.Tech freshers: check a resume against a real job,
-see where you fit at the companies you want, and plan what to build and learn next.
+**A free, evidence-first career platform for Indian engineering freshers.**
 
-Live: https://hireflowco.vercel.app
+Check your resume against a real job post, see how you fit roles at 231 employers,
+and get a ranked plan for what to fix, build and learn next. Every score points to a line in your own resume.
 
-## Tools
+[**hireflowco.vercel.app**](https://hireflowco.vercel.app)
 
-| Tool | Route | What it does |
+[![CI](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/ci.yml)
+[![TalentLens verification](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/verify.yml/badge.svg)](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/verify.yml)
+[![Market data sync](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/sync-market-data.yml/badge.svg)](https://github.com/Mohit-Rocky-25/HireFlow/actions/workflows/sync-market-data.yml)
+
+![React 19](https://img.shields.io/badge/React-19-20232a?logo=react)
+![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e?logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
+
+---
+
+## Why HireFlow exists
+
+Most freshers are not rejected for lack of skill. They are rejected because their resume does not *show* the skill,
+in the words the job uses, within the few seconds a screener spends on it. Commercial ATS checkers answer this with
+an opaque number and keyword stuffing advice.
+
+HireFlow takes the opposite position:
+
+- **No score without proof.** Each requirement in a job post is matched to a quoted line from your resume, or marked missing.
+- **Work beats a skills list.** A skill shown in a job or project bullet earns far more credit than a skill that is only listed.
+- **AI can read, but cannot invent.** AI extraction is optional, and any quote it returns that is not in your resume is thrown away.
+- **Honest labels.** The scoring model is marked *provisional* until it is calibrated against human screeners; unaudited company data says so.
+
+## Product
+
+| Tool | Route | What you get |
 |---|---|---|
-| ATS Resume Roaster | `/tools/resume-checker` | Fit score (0–100), A–D grade and range, a separate Resume quality score, eligibility checks, requirement-by-requirement evidence quoted from your resume, Fix first, and rewrites. Exports to PDF, DOCX and Markdown. |
-| TalentLens | `/demo`, `/demo/company/:slug` | Your resume against real roles at the companies in the catalogue (live job-board openings, campus programs and representative profiles), scored with the same V6 engine as the Roaster. |
-| Pathways | `/tools/pathways` | Campus hiring programs: eligibility, rounds and dates, each linked to its official page. |
-| Career Path | `/tools/career-path/*` | Company levels, role ladders, switch paths and a dream-job roadmap. Pay is shown by how well each figure is sourced. |
-| Build Briefs | `/tools/build-briefs` | A fixed catalogue of portfolio project briefs, filterable by skill. |
-| Opportunities | `/tools/credential-engine` | Courses, certifications, hackathons and programs with official links; closed windows are hidden by default. |
-| My Space | `/portal` | Scans, saved job descriptions, resume versions and plan. Guests keep plans in this browser only; sign in with Google to keep them. |
+| **ATS Resume Roaster** | `/tools/resume-checker` | Fit score (0–100) with an A–D grade and a score range, a separate resume-quality score, eligibility checks, requirement-by-requirement evidence quoted from your resume, a ranked "Fix first" list and grounded rewrites. Export to PDF, DOCX or Markdown. |
+| **TalentLens** | `/demo`, `/demo/company/:slug` | Your resume scored against 2,173 roles at 231 employers (live job-board openings, campus programs and representative role profiles) with the same V6 engine as the Roaster. |
+| **Pathways** | `/tools/pathways` | 20 campus hiring programs: eligibility, rounds and timelines, each fact citing its official source. |
+| **Career Path** | `/tools/career-path/*` | Company levels, role ladders, switch paths and a dream-job roadmap; pay figures are labelled by how well they are sourced. |
+| **Build Briefs** | `/tools/build-briefs` | 164 portfolio project briefs, filterable by skill and matched to the gaps in your resume. |
+| **Opportunities** | `/tools/credential-engine` | Certifications, hackathons, fellowships and programs with official links; closed windows are hidden by default. |
+| **My Space** | `/portal` | Saved scans, job descriptions, resume versions and your plan, synced to your account. |
 
-Catalogue counts shown in the UI are generated from the data (`src/data/meta.generated.ts`, `npm run data:meta`).
+**Access model.** Browsing is open. Guests get two free Roaster scans; signing in with Google unlocks unlimited scans,
+AI reading and TalentLens scoring. The server, not just the UI, enforces sign-in for AI.
 
-## How scoring works
+The interface is built mobile-first as well as desktop-first: phones get an app-style shell with a bottom tab bar,
+paged lists and sheet navigation, and the app installs as a PWA.
 
-- **V6** (`src/features/ats/v6/`, parameters in `V6_PARAMS`, model `6.0.0-start`, not yet calibrated) is the only live score. Each requirement is rated work, project, listed, missing or contradicted. Fit is the weighted average credit (Required 0.70, Preferred 0.20, Duties 0.10). Grades: A ≥ 75, B ≥ 55, C ≥ 35, else D; a failed eligibility check forces D.
-- **V5** (`src/features/ats/engine/`) is the evidence layer: parsing, taxonomy, negation, quote checks and the AI merge.
-- **V5.1** (`src/features/ats/v51/`) is shadow-only and never shown as the score.
-- **AI reading** is optional and server-side (`api/ats/extract.ts`, `src/server/ai/`). Name, email, phone and links are replaced before any text is sent. Providers: Google Gemini first, then Groq, Cerebras, Mistral and OpenRouter. Every AI quote is checked word for word against the resume; without AI the rule engine scores alone.
+## Architecture
 
-## Setup (Windows PowerShell or Linux/macOS)
+```mermaid
+flowchart LR
+  subgraph Browser["Browser (React 19 SPA)"]
+    UI[Tools and pages] --> ENG[Deterministic engine<br/>parse, taxonomy, negation, quotes]
+    ENG --> V6[V6 scorer<br/>evidence levels, Fit, grade]
+    UI --> SYNC[Sync layer]
+  end
 
-Node 22 (CI uses 22.x).
+  subgraph Vercel["Vercel"]
+    STATIC[Static build + service worker]
+    API["/api/ats/extract<br/>AI reading (serverless)"]
+    LOG["/api/log-error"]
+  end
+
+  subgraph AI["AI providers (free tiers)"]
+    G[Gemini] -.fallback.-> Q[Groq] -.-> C[Cerebras / Mistral / OpenRouter]
+  end
+
+  SYNC <--> SB[(Supabase<br/>Postgres + RLS + Storage)]
+  UI -- "redacted text + Supabase JWT" --> API
+  API --> AI
+  API <--> R[(Upstash Redis<br/>per-account daily caps)]
+  API -- "candidate quotes" --> LOCK{{Evidence lock}}
+  LOCK --> V6
+  GH[GitHub Actions] -- "job boards every 3 days" --> DATA[(Market data JSON)]
+  DATA --> STATIC
+```
+
+### Scoring pipeline
+
+1. **Parse.** PDF (pdf.js) and DOCX (Mammoth) are read in the browser into sections and lines.
+2. **Tag the job post.** Each sentence becomes a *Required*, *Preferred*, *Duty*, *Eligibility* or *Context* requirement.
+3. **Find evidence.** The rule engine maps 388 recognised skills (with aliases, OR groups and parent/child skills) to resume lines, handling negation ("no experience with…") and bare skill lists.
+4. **Optional AI reading.** Server-side, after names, emails, phone numbers and links are replaced. The AI proposes quotes; it never sets a score.
+5. **Evidence lock.** An AI quote counts only if it appears verbatim on a single resume line, the engine itself finds the skill in that line, and it is long enough to be meaningful. Anything else is dropped and reported.
+6. **V6 score.** Each requirement gets an evidence level — work (1.0), project (0.75), listed (0.35), missing (0) — and Fit is the weighted average: Required 70%, Preferred 20%, Duties 10%. Listed-only credit is capped so a long skills list cannot inflate the score. Grades: A ≥ 75, B ≥ 55, C ≥ 35, otherwise D; a failed eligibility check forces D.
+
+Model parameters live in one place (`V6_PARAMS`, model `6.0.0-start`) and change only with calibration results from
+`scripts/v6/fit-params.ts` on a labelled set.
+
+### Engine layers
+
+| Layer | Path | Role |
+|---|---|---|
+| V6 | `src/features/ats/v6/` | The only live score shown for new scans |
+| V5 evidence layer | `src/features/ats/engine/` | Parsing, taxonomy, negation, quote checks, AI merge; legacy numbers kept only for old saved scans |
+| V5.1 | `src/features/ats/v51/` | Opt-in shadow diagnostics; never shown as the score |
+
+## Engineering
+
+- **Stack:** React 19, TypeScript 6, Vite 8, Tailwind CSS 4, Zustand, Zod, React Router 7; Supabase (Auth with Google, Postgres, private Storage); Vercel serverless functions; Upstash Redis.
+- **Privacy by design:** resume parsing and scoring run in the browser. Only redacted text goes to the AI endpoint, and only for signed-in users. Every Postgres table has row-level security scoped to `auth.uid()`, and one RPC (`erase_my_data`) erases everything a user owns.
+- **Security:** strict Content-Security-Policy and security headers (`vercel.json`), secret scanning, dependency audit, bundle scan for leaked keys and an AI red-team suite (`npm run security:check`). AI keys are server-only and never use the `VITE_` prefix.
+- **Verification:** 440+ Vitest test files and 18 Playwright end-to-end specs, metamorphic and property tests on the scorer (removing a skill can never raise Fit), 420 TalentLens golden records, a "lying AI" suite for the evidence lock, and a claims linter that blocks overstated UI copy.
+- **Live data:** GitHub Actions sync openings from official job boards every three days and rediscover employer boards monthly; catalogue counts in the UI are generated from the data, never typed by hand.
+- **Performance:** route-level code splitting, a lazy-loaded data layer, a precached app shell and per-chunk bundle budgets enforced in CI.
+
+## Repository layout
 
 ```
+api/                  Vercel serverless functions (AI reading, error logging)
+src/
+  features/ats/       Roaster: V6 scorer, V5 evidence engine, report UI
+  features/auth/      Google sign-in, guest allowance, sign-in gates
+  features/…          landing, my-space, career-path, suite (briefs, credentials), dossier exports
+  pages/              Route pages (TalentLens under pages/demo, tools, legal, methodology)
+  pathways/           Campus programs: facts, eligibility engine, pages
+  server/             Server-side AI router, provider fallback, quotas, Supabase user check
+  sync/               Supabase gateway and cloud sync
+  data/               Catalogues and generated metadata
+  designs/            Alternate design system (Spruce)
+supabase/migrations/  Database schema, RLS policies and storage rules (source of truth)
+tests/  e2e/          Vitest suites, goldens and fixtures; Playwright specs
+scripts/              Data builds, verification, security and calibration tooling
+config/  data/        Taxonomy and rule configs; research ledgers and calibration sets
+docs/                 Current reference docs; history in docs/archive/
+```
+
+## Getting started
+
+Requires Node 22.
+
+```bash
 git clone https://github.com/Mohit-Rocky-25/HireFlow.git
 cd HireFlow
 npm ci
-npm run dev        # http://localhost:5173
+cp .env.example .env.local   # fill in values; never commit them
+npm run dev                  # http://localhost:5173
 ```
 
-PowerShell 5.1 chains commands with `;`, not `&&`.
+The app runs without any environment variables (sign-in and AI reading switch off). On Windows PowerShell 5.1, chain commands with `;` instead of `&&`.
 
-### Environment variables (names only; values never go in the repo)
+### Environment variables
 
-Copy `.env.example` to `.env.local`.
-
-| Name | Where | Purpose |
+| Name | Scope | Purpose |
 |---|---|---|
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | browser | Supabase project (anon/publishable key only; RLS protects data) |
-| `VITE_PUBLIC_SITE_URL` | browser | canonical site URL for OAuth and share tags |
-| `GEMINI_API_KEYS`, `GROQ_API_KEYS`, `CEREBRAS_API_KEYS`, `MISTRAL_API_KEYS`, `OPENROUTER_API_KEYS` | server only | AI reading; never prefix with `VITE_` |
-| `AI_VISITOR_SALT` | server only | required in production for AI reading (salts the anonymous daily-cap key) |
-| `AI_DAILY_LIMIT`, `AI_DAILY_LIMIT_PER_VISITOR` | server only | AI caps |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | server only | optional shared caps across servers |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | browser | Supabase project (publishable key; RLS protects data) |
+| `VITE_PUBLIC_SITE_URL` | browser | Canonical site URL for OAuth redirects and share tags |
+| `GEMINI_API_KEYS`, `GROQ_API_KEYS`, `CEREBRAS_API_KEYS`, `MISTRAL_API_KEYS`, `OPENROUTER_API_KEYS` | server | AI reading providers, tried in that order |
+| `AI_VISITOR_SALT` | server | Required in production; salts the hashed daily-cap key |
+| `AI_DAILY_LIMIT`, `AI_DAILY_LIMIT_PER_VISITOR` | server | AI usage caps |
+| `AI_REQUIRE_SIGN_IN` | server | Defaults to on in production |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_*`) | server | Shared caps across serverless instances |
 
-Database schema: `supabase/migrations/0001..0005` (0005 drops the unused tailoring tables and is not yet applied to the live project).
+Apply the database schema from `supabase/migrations/` in order.
 
-## Checks
+## Quality gates
 
-| Command | What |
+| Command | Checks |
 |---|---|
-| `npx tsc --noEmit` | types |
-| `npm run build` | production build (also writes the service worker precache and sitemap) |
-| `npx vitest run --maxWorkers=1` | unit and integration tests (run `npm run build` first: some security tests read `dist/`) |
-| `npm run test:known-issues` | known-issue regression suite |
-| `npx playwright test` | end-to-end tests (system Chrome) |
-| `npm run verify:talentlens` | TalentLens verification suite (47 assertions) |
-| `npm run golden:check` | TalentLens goldens (420 records) |
-| `npm run check:claims` | no overstated claims in UI copy |
-| `npm run check:bundle`, `npm run bundle:check` | first-page size and per-chunk budgets |
-| `npm run data:meta:check` | generated counts and config packs are current |
+| `npx tsc --noEmit` | Types |
+| `npm run build` | Production build, service-worker precache and sitemap |
+| `npx vitest run --maxWorkers=1` | Unit and integration tests (build first; some security tests read `dist/`) |
+| `npx playwright test` | End-to-end tests on system Chrome |
+| `npm run test:known-issues` | Known-issue regression suite |
+| `npm run verify:talentlens` · `npm run golden:check` | TalentLens assertions and 420 golden records |
+| `npm run security:check` | Secrets, dependency audit, bundle scan, AI red-team |
+| `npm run check:claims` | No overstated claims in UI copy |
+| `npm run check:bundle` | Bundle size budgets |
+| `npm run data:meta:check` | Generated counts match the data |
 
-Test runs rewrite `docs/baseline.md`, `docs/baseline-scores.json`, `docs/pathways/fetch-log.jsonl` and `tests/fixtures/phase16_1/*`; revert that churn before committing.
+CI runs the core pipeline on every push and pull request; the long TalentLens suite runs on `main` and on pull requests that touch scoring.
 
-## Data
+## Documentation
 
-- TalentLens catalogue: `src/pages/demo/talentLensData.ts` (curated), `src/data/market/live-companies/*.json` (synced every 3 days from official job boards by `.github/workflows/sync-market-data.yml`), campus programs in `src/careers-core/data/fresherPrograms.ts`.
-- Trust is per role: "Sourced" only for a page-specific link; levels come from one closed set; hiring-process text copied onto many roles is dropped.
+- [`docs/README.md`](docs/README.md) — index of current docs
+- [`docs/AI_PIPELINE.md`](docs/AI_PIPELINE.md) — AI reading, providers, redaction and the evidence lock
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system architecture
+- [`SECURITY.md`](SECURITY.md) — security model and how to report a vulnerability
+- [`CHANGELOG.md`](CHANGELOG.md) — release history
+- `/methodology` on the live site — the scoring method in plain language
 
-## Contributing
+## Status and roadmap
 
-See `CLAUDE.md` for working rules (branches, commit style, verification) and `docs/claude-handover/` for history.
+HireFlow is live and in soft launch. Next up:
 
-## TalentLens Verification
+- Calibrate V6 against labelled screener decisions and publish the results
+- Error monitoring and uptime alerts
+- Source-audit the remaining company statistics
 
-HireFlow maintains an automated verification suite guarding mathematical evaluation consistency, rewrite safety, evidence grounding, domain compatibility, and output provenance.
+## Author
 
-### Verification Commands
+Built by **Y. Mohit Sai** ([@Mohit-Rocky-25](https://github.com/Mohit-Rocky-25)), B.Tech, India.
 
-- `npm run verify:talentlens`: Executes the end-to-end TalentLens verification suite via `scripts/runVerify.ts`. Writes complete stdout to `.verify/last-run.txt` and computes a SHA-256 provenance hash. Guards 47 deterministic assertions including AST static claim audits, substring rewrite integrity, grounding of project closes, score chain exactness, practice track sequences, and level normalization.
-- `npm run golden:check`: Compares fresh engine output on 420 evaluation pairs (30 synthetic resumes across 14 pinned roles) against checked-in golden records in `tests/goldens/talentlens/records/`. Reports field-level diffs and exits non-zero if discrepancies exist.
-- `npm run golden:update`: Generates proposed golden records for all 420 pairs into `tests/goldens/talentlens/pending/`. Requires `--approve-diff "<reason>"` to promote pending goldens into `records/`.
-- `npm run verify:all`: Executes the full local verification pipeline in sequence: `tsc --noEmit`, `npm run lint`, `npx vitest run`, `npm run verify:talentlens`, and `npm run golden:check`.
+## License
 
-### Golden Review and Approval
-
-The golden records manifest is tracked at `tests/goldens/talentlens/goldenManifest.json`. When engine changes alter golden outputs, fresh candidates are written to `tests/goldens/talentlens/pending/` with status `pending-human-review`. In CI, `golden:check` is non-blocking while review is pending, and blocking once approved. Approval requires explicit human review and execution of:
-```bash
-npm run golden:update -- --approve-diff "<reason>"
-```
-This updates `tests/goldens/talentlens/records/` and updates the manifest review status.
-
-### Baseline Metrics
-
-Historical baseline metrics against which regression deltas and attribution toggles are measured are stored at `scripts/baselines/verifyBaseline.json`.
-
+Released under the [MIT License](LICENSE). Company names and logos belong to their owners and are used only to identify employers; catalogue data comes from public sources listed in the app.

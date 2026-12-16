@@ -74,8 +74,8 @@ for (const [companyId, verifiedUrl] of Object.entries(VERIFIED_COMPANY_URLS)) {
 fs.writeFileSync(programsFilePath, programsContent, 'utf8');
 console.log('✓ Successfully normalized all Fresher Program URLs in fresherPrograms.ts to verified permanent portals.');
 
-// Also update data-research ledgers
-const researchDir = path.resolve('data-research');
+// Also update data/research ledgers
+const researchDir = path.resolve('data/research');
 const files = fs.readdirSync(researchDir).filter(f => f.endsWith('.json') && !f.startsWith('_'));
 let updatedCount = 0;
 
@@ -104,4 +104,4 @@ for (const file of files) {
   }
 }
 
-console.log(`✓ Updated ${updatedCount} research ledgers in data-research/ with verified persistent URLs.`);
+console.log(`✓ Updated ${updatedCount} research ledgers in data/research/ with verified persistent URLs.`);

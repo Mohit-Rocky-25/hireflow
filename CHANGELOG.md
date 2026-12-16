@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.0.0] - 2026-12-16
+
+### Changed
+- **V6 scoring is the only live score** (`src/features/ats/v6/`, model `6.0.0-start`, provisional): evidence levels per requirement (work, project, listed, missing), Fit 0–100 weighted Required 70% / Preferred 20% / Duties 10%, A–D grade with a score range and a separate resume-quality score. TalentLens uses the same engine, with a monotonic cap on listed-only credit.
+- **TalentLens results show one scoring system.** The old 6-layer, pillar and market-fit panels render only for results saved before V6.
+- **Neon Volt app shell for phones:** bottom tab bar, More sheet, paged lists and compact cards across Build Briefs, Opportunities, Pathways and company pages.
+
+### Added
+- **AI evidence lock:** AI quotes count only when verbatim on one resume line, confirmed by the rule engine and long enough to be meaningful; covered by a "lying AI" test suite.
+- **Google sign-in gates:** open browsing, two free guest Roaster scans; AI reading and TalentLens scoring require sign-in, enforced on the server.
+- Per-account AI daily caps backed by Upstash Redis.
+
+### Removed
+- Demo Mode and demo accounts.
+- Overstated copy ("6-Layer", "Calibrated") and stale public download files.
+- Generated reports, one-off patch scripts and duplicate root specs; historical docs moved to `docs/archive/`.
+
+### Fixed
+- Sign-in redirect after the production domain moved to `hireflowco.vercel.app`.
+- Security scan false positives, CI path filters and phone layout issues on long pages.
+
+---
+
 ## [3.0.0] - 2026-12-01
 
 ### Changed (Canonical 5-Pillar Scoring Unification)

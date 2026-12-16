@@ -1,42 +1,71 @@
-# HireFlow Architecture Reference
+# HireFlow architecture
 
-## Overview
-HireFlow is an enterprise candidate career intelligence and ATS evaluation platform built with React 19, TypeScript, Vite, Tailwind CSS, and Zustand.
+HireFlow is a single-page React application served as static files from Vercel, with two small serverless
+functions and a Supabase backend. Everything that scores a resume runs in the browser; the server only
+reads text with AI (optional) and stores data for signed-in users.
 
-For the authoritative post-Phase 10.7 ATS engine, persistence, export, and security subsystem classifications, see [CURRENT_ATS_ARCHITECTURE.md](./ats-engine/CURRENT_ATS_ARCHITECTURE.md).
+## Runtime components
 
-## Folder Directory (One Line Per Folder)
-- **`src/app/`**: Application shell, top header, sidebar navigation, public navbar, and role-based route guards.
-- **`src/pages/`**: Thin route-level page components for public routes, company portals, interviewer workflows, and admin portals.
-- **`src/features/ats/`**: Deterministic ATS resume evaluation engine, evidence scorer, format auditor, and benchmark tests.
-- **`src/features/career-path/`**: Career trajectory simulator, dream job roadmap generator, and company leveling explorer.
-- **`src/features/suite/`**: Candidate Decision Suite tools (Compare JDs, Resume Tailor, Outreach Generator, Project Briefs, Credentials Engine, Profile Drawer).
-- **`src/components/`**: Shared reusable UI primitives (PageNav, buttons, modals, badges, cards, charts, icons).
-- **`src/data/`**: Central shared data layer containing company databases, role competencies, academic calendars, and knowledge taxonomies.
-- **`src/lib/`**: Shared pure libraries, security hashing, file parsers, word counters, and deterministic AI scoring providers.
-- **`src/store/`**: Global state management with Zustand, seed datasets, demo fixtures, and local storage persistence.
-- **`src/types/`**: Global TypeScript definitions for users, companies, jobs, applications, interviews, and audits.
-- **`public/`**: Static production assets, favicons, SVG sprite icons, and HTTP security headers.
-- **`scripts/`**: Automation tools for security scanning, credential checks, and synthetic dataset generation.
-- **`docs/`**: Production specifications, security reports, and architectural blueprints.
+| Component | Where | Responsibility |
+|---|---|---|
+| SPA | `src/`, built by Vite | All tools, parsing, scoring, exports, offline shell |
+| AI reading | `api/ats/extract.ts`, `src/server/` | Verifies the Supabase session, enforces daily caps, routes the prompt across free AI providers, verifies quotes |
+| Error log | `api/log-error.ts` | Writes short, scrubbed client error lines to the Vercel function log |
+| Database | Supabase Postgres, `supabase/migrations/` | User data, every table under row-level security on `auth.uid()` |
+| File storage | Supabase Storage (private bucket) | Uploaded resumes, per-user folders |
+| Shared caps | Upstash Redis | Per-account AI counters and provider cool-downs across function instances |
+| Data jobs | `.github/workflows/sync-market-data.yml`, `discover-job-boards.yml` | Refresh live openings every 3 days; rediscover employer job boards monthly |
 
-## Shared Data Layer
-- All domain datasets live strictly under `src/data/` (or `src/careers-core/data/`).
-- Features import from the shared data layer via `@/data/...` — no component maintains private duplicated copies.
-- Heavy datasets (>500 KB) are loaded lazily or dynamically streamed to optimize client bundle size.
+## Source layout
 
-## Routing System
-- Client routing is orchestrated in `src/App.tsx` using `react-router-dom` v7.
-- Route protection is enforced through `src/app/ProtectedRoute.tsx`, gating views by role: `BHR_MANAGER`, `HR_RECRUITER`, `INTERVIEWER`, `PLATFORM_ADMIN`.
-- Candidate navigation is centralized under `/tools` (Decision Suite) with automatic backwards-compatible redirects for legacy candidate paths.
+| Path | Contents |
+|---|---|
+| `src/App.tsx` | Routes, lazy page loading, app-wide sign-in sheet and phone tab bar |
+| `src/features/ats/` | ATS Resume Roaster: `v6/` (live scorer), `engine/` (V5 evidence layer), `v51/` (shadow), report components |
+| `src/features/auth/` | Google sign-in, guest allowance (`src/config/guestAccess.ts`), sign-in gates |
+| `src/features/landing/`, `my-space/`, `career-path/`, `suite/`, `dossier/` | Landing page, saved work, career tools, briefs and opportunities, PDF/DOCX/Markdown exports |
+| `src/pages/` | Route pages; TalentLens lives under `pages/demo/` |
+| `src/pathways/` | Campus programs: generated facts, eligibility and readiness engines, pages |
+| `src/careers-core/` | Company and role catalogue schema, registry and derivations |
+| `src/server/` | AI provider router, quotas, Supabase user verification (imported by `api/`) |
+| `src/sync/` | Supabase gateway, cloud sync, account erasure |
+| `src/lib/` | Parsers, security helpers, Supabase client, PWA, theme |
+| `src/data/` | Catalogues and generated metadata (`meta.generated.ts`) |
+| `src/designs/spruce/` | Alternate design system and its page variants |
+| `src/config/` | Tunable values (AI pipeline, guest access, precache); no magic numbers in code |
 
-## How to Add a Feature
-1. Create a focused directory under `src/features/<feature-name>/`.
-2. Encapsulate business logic, subcomponents, and feature-specific tests within that directory.
-3. Expose a route entry page in `src/pages/` (or under `src/features/<feature-name>/`) and register the path in `src/App.tsx`.
-4. If reusable cross-feature utilities are required, place them in `src/lib/` or `src/components/`.
+## Scoring flow
 
-## How to Add a Dataset
-1. Place the canonical JSON or TypeScript data model in `src/data/<dataset-name>/`.
-2. Add corresponding Zod schema validation under `src/data/__tests__/` to guarantee data integrity.
-3. Export the typed dataset through a clean entry point in `src/data/index.ts` or directly via `@/data/<dataset-name>`.
+```
+resume file ──► parse (pdf.js / Mammoth) ──► sections + lines
+job post    ──► tag sentences: Required / Preferred / Duty / Eligibility / Context
+                    │
+                    ▼
+        V5 evidence layer: taxonomy (388 skills), aliases, OR groups,
+        negation, bare-list detection, quote checks
+                    │            ▲
+                    │            └── optional AI quotes ──► evidence lock
+                    ▼
+        V6: evidence level per requirement → Fit, grade, range, Fix first
+```
+
+The **evidence lock** (`src/features/ats/v6/levels.ts`) accepts an AI quote only when it is verbatim on one
+resume line, the rule engine independently finds the skill in that line, and it meets the minimum length in
+`src/config/aiPipeline.ts`. Rejected quotes never change a score.
+
+V6 parameters live in `V6_PARAMS` (`src/features/ats/v6/params.ts`). They change only with calibration
+results from `scripts/v6/fit-params.ts` or explicit owner approval.
+
+## Access and data
+
+- Guests can browse everything and run two Roaster scans; their work stays in this browser only.
+- Signing in (Google via Supabase Auth) enables unlimited scans, AI reading, TalentLens scoring and sync.
+- The AI endpoint rejects requests without a valid Supabase access token in production (`AI_REQUIRE_SIGN_IN`).
+- Daily AI caps are keyed by a salted hash of the user id and the date; the id itself is not stored.
+- `erase_my_data()` deletes every row the user owns; the client also removes their Storage objects.
+
+## Build and delivery
+
+- `npm run build` produces the static site, injects the service-worker precache (shell chunks only) and writes the sitemap.
+- Vercel serves `dist/` with a strict CSP and security headers (`vercel.json`); every pull request gets a preview deployment.
+- CI (`.github/workflows/ci.yml`) runs secret scanning, type checks, data checks, the build and tests on every push and pull request. `verify.yml` runs the TalentLens suite on `main` and on pull requests that touch scoring.
