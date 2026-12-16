@@ -46,7 +46,7 @@ export function SpruceCareerPathHubPage() {
               <div>
                 <span className="sp-eyebrow text-sp-primary-text font-bold">Market Tier Positioning</span>
                 <h3 className="sp-h2 text-sp-ink mt-0.5">
-                  Calibrated for {tierStatus.currentTier || 'Campus Entry'}
+                  Set for {tierStatus.currentTier || 'Campus Entry'}
                 </h3>
                 <p className="sp-body-sm text-sp-muted mt-1">
                   Based on skills parsed from your resume, plus your projects and education. Heuristic tiering, not a hiring prediction.

@@ -1181,11 +1181,11 @@ export function OpportunityDetailModal({
                     </h3>
                   </div>
                   <span className="px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                    Tier-1 Calibrated
+                    Proof templates
                   </span>
                 </div>
                 <p className="text-xs text-text-secondary leading-relaxed max-w-3xl">
-                  Calibrated against top engineering hiring bars (FAANG, Unicorns, Tier-1 Product). Choose from four section-specific formats below, customize the bracketed placeholders with your genuine metrics, and attach verified proof artifacts.
+                  Written with product-company hiring bars in mind. Choose from four section-specific formats below, customize the bracketed placeholders with your genuine metrics, and attach verified proof artifacts.
                 </p>
               </div>
 

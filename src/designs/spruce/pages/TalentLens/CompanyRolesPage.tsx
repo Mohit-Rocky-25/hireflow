@@ -21,7 +21,7 @@ import { TalentLensAiPanel } from '../../../../pages/demo/components/TalentLensA
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../../pages/demo/useTalentLensStore';
 import { ArrowLeft, Play, Sparkles, CheckCircle2, ShieldCheck, ChevronRight } from 'lucide-react';
 import { sortRolesForStudent } from '../../../../pages/demo/engine/roleOrder';
-import { V6FitHeader, V6FixFirst } from '../../../../features/ats/components/v6/V6Report';
+import { V6FitHeader, V6FixFirst, V6RequirementTable } from '../../../../features/ats/components/v6/V6Report';
 
 export function SpruceCompanyRolesPage() {
   const { companySlug = '' } = useParams<{ companySlug: string }>();
@@ -200,6 +200,9 @@ export function SpruceCompanyRolesPage() {
                 <V6FixFirst report={analysisResult.v6} variant="spruce" />
               </div>
             )}
+            {/* Old-engine verdict: only for results without V6; V6 shows its own header above. */}
+            {!analysisResult.v6 && (
+            <>
             {/* Short Summary First */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-sp-hairline">
               <div>
@@ -214,11 +217,14 @@ export function SpruceCompanyRolesPage() {
 
               <div className="px-6 py-4 rounded-sp-lg bg-sp-mint-50 border border-sp-mint-200 text-center shrink-0">
                 <span className="sp-h1 text-sp-primary-text font-black tabular-nums">
-                  {analysisResult.score}{analysisResult.v6 ? ` · Grade ${analysisResult.v6.fit.grade}` : "%"}
+                  {analysisResult.score}%
                 </span>
                 <p className="sp-caption text-sp-muted font-bold mt-0.5">Overall Fit Score</p>
               </div>
             </div>
+
+            </>
+            )}
 
             {!resumeText?.trim() && (
               <div className="p-3 rounded-sp-xs border border-sp-hairline bg-sp-info-bg text-sp-info-text sp-body-sm" role="status">
@@ -247,7 +253,10 @@ export function SpruceCompanyRolesPage() {
               />
 
               {/* Tab 1: Hard Skills */}
-              {activeAnalysisTab === 'skills' && (
+              {activeAnalysisTab === 'skills' && analysisResult.v6 && (
+                <V6RequirementTable report={analysisResult.v6} variant="spruce" />
+              )}
+              {activeAnalysisTab === 'skills' && !analysisResult.v6 && (
                 <div className="space-y-4">
                   <h4 className="sp-h3 text-sp-ink">Core Technical Competency Breakdown</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -304,7 +313,18 @@ export function SpruceCompanyRolesPage() {
 
               {/* Tab 3: Gaps to close (from the competency breakdown) */}
               {activeAnalysisTab === 'domain' && (() => {
-                const gaps = analysisResult.breakdown.filter((b) => b.analysis.status === 'absent' || b.analysis.status === 'working');
+                // V6 results list gaps from the same rows that make the Fit score, so the two never disagree.
+                const gaps = analysisResult.v6
+                  ? analysisResult.v6.requirements
+                      .filter((r) => !r.notScored && (r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted'))
+                      .map((r) => ({
+                        competency: r.label,
+                        analysis: {
+                          status: r.level === 'missing' || r.level === 'contradicted' ? 'absent' : 'working',
+                          gaps: [r.level === 'listed' ? 'Listed only, with no project or work line showing it.' : 'No line in your resume shows this yet.'],
+                        },
+                      }))
+                  : analysisResult.breakdown.filter((b) => b.analysis.status === 'absent' || b.analysis.status === 'working');
                 return (
                   <div className="p-6 rounded-sp-lg bg-sp-canvas-soft border border-sp-hairline space-y-3">
                     <h4 className="sp-h3 text-sp-ink">Gaps to Close for This Role</h4>

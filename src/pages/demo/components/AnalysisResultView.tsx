@@ -18,7 +18,7 @@ import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../useTalentLensStor
 import type { AuditEntry } from '@/domain/types';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import { slug } from '@/domain/ids';
-import { V6FitHeader, V6FixFirst } from '../../../features/ats/components/v6/V6Report';
+import { V6FitHeader, V6FixFirst, V6RequirementTable } from '../../../features/ats/components/v6/V6Report';
 
 export interface AnalysisResultViewProps {
   result: AnalysisResult;
@@ -96,6 +96,8 @@ export function AnalysisResultView({
   const partialComps = result.breakdown.filter((b) => b.analysis.status === 'working');
 
   const isInvalid = result.isValidResume === false;
+  // One scoring system per screen: V6 results hide the old engine's pillars, layers and market scores.
+  const useV6View = !!result.v6 && !isInvalid;
 
   const roleFitStatus = isInvalid
     ? 'Unscoreable — Non-Resume Document'
@@ -420,6 +422,9 @@ export function AnalysisResultView({
           </p>
         )}
 
+        {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
+        {!useV6View && (
+        <>
         {/* How this was calculated collapsible */}
         {(() => {
           const calcDetails: CalculationDetails = {
@@ -457,6 +462,8 @@ export function AnalysisResultView({
           return <CalculationBreakdownCollapsible details={calcDetails} />;
         })()}
 
+        </>
+        )}
         {/* Anti-gaming notice if detected */}
         {result.breakdown.some((b) => b.analysis.antiGamingFlag) && (
           <div className="p-4 bg-black border border-pale-yellow/40 rounded-xl text-sm text-pale-yellow">
@@ -472,6 +479,9 @@ export function AnalysisResultView({
         {/* Reality Factors (Stage 3D, Unscored) */}
         <RealityFactorsPanel className="my-4" />
 
+        {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
+        {!useV6View && (
+        <>
         {/* Explain-This-Score Collapsed Panel (Stage 5) */}
         <ExplainScorePanel
           trace={result.trace}
@@ -596,6 +606,8 @@ export function AnalysisResultView({
           })}
         </div>
 
+        </>
+        )}
         {/* Cross-Section Connection CTA */}
         <div className="p-4 rounded-lg bg-black border border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -683,6 +695,9 @@ export function AnalysisResultView({
         </div>
       )}
 
+      {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
+      {!useV6View && (
+      <>
       {/* Verified Strengths Block (Stage 6) */}
       {verifiedStrengths.length > 0 && (
         <div className="bg-[#141414] border border-volt/30 rounded-xl p-5 mb-5 space-y-3">
@@ -717,6 +732,8 @@ export function AnalysisResultView({
         </div>
       )}
 
+      {!useV6View && (
+      <>
         {/* 6-Layer analysis legend */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-4 sm:p-5 mb-5">
         <div className="flex flex-wrap gap-2.5 items-center">
@@ -744,8 +761,12 @@ export function AnalysisResultView({
         </div>
       </div>
 
+      </>
+      )}
       {!isInvalid && resumeText && <TalentLensAiPanel resumeText={resumeText} jdText={effectiveJdText} roleTitle={selectedRole.title} />}
 
+      </>
+      )}
       {/* Company context */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-5">
         <h3 className="font-bold text-white text-base sm:text-lg mb-4 flex items-center gap-2.5 uppercase tracking-wide">
@@ -790,6 +811,9 @@ export function AnalysisResultView({
         </div>
       </div>
 
+      {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
+      {!useV6View && (
+      <>
       {/* Deep skill breakdown */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-5">
         <h3 className="font-bold text-white text-base sm:text-lg mb-4 flex items-center gap-2 uppercase tracking-wide">
@@ -918,6 +942,13 @@ export function AnalysisResultView({
         </div>
       </div>
 
+      </>
+      )}
+      {useV6View && result.v6 && (
+        <div className="mb-5">
+          <V6RequirementTable report={result.v6} variant="classic" />
+        </div>
+      )}
       {/* Recommended Proof-of-Work Project Drops */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
@@ -1102,6 +1133,9 @@ export function AnalysisResultView({
         )}
       </div>
 
+      {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
+      {!useV6View && (
+      <>
       {/* Market Intelligence Report */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-7">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
@@ -1208,6 +1242,8 @@ export function AnalysisResultView({
         </div>
       </div>
 
+      </>
+      )}
       {/* Step 3 Action Buttons */}
       <div className="flex flex-wrap gap-3.5 justify-center items-center pt-2 pb-8">
         <button

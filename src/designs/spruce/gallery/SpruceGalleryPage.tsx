@@ -170,7 +170,7 @@ export function SpruceGalleryPage() {
             <Tile
               illustration={<SpruceIllustrations.resumeSheet />}
               title="ATS Resume Roaster"
-              description="Calibrated scoring with zero hallucinated metrics or inflated percentages."
+              description="Scores built only from quoted resume evidence, with no invented metrics."
             />
             <Tile
               illustration={<SpruceIllustrations.target />}

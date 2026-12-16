@@ -34,8 +34,8 @@ export function TargetRoleActionPanel({
             TL
           </div>
           <div>
-            <h3 className="font-bold text-white text-base uppercase tracking-tight">Target Calibration</h3>
-            <p className="text-xs text-neutral-400 font-mono">6-Layer Competency Framework</p>
+            <h3 className="font-bold text-white text-base uppercase tracking-tight">Target role</h3>
+            <p className="text-xs text-neutral-400 font-mono">Fit score from quoted resume evidence</p>
           </div>
         </div>
 
@@ -167,7 +167,7 @@ export function TargetRoleActionPanel({
               title={
                 !resumeText.trim()
                   ? 'Add resume first'
-                  : 'Run 6-layer deep screening analysis'
+                  : 'Score my fit for this role'
               }
               className="group w-full bg-volt !text-black py-3.5 px-5 rounded-lg font-bold text-xs uppercase tracking-wider border border-volt hover:bg-[#1d1d1d] hover:!text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 shadow-level-1 cursor-pointer"
             >

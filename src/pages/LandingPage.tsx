@@ -82,7 +82,7 @@ export function LandingPage() {
             >
               Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
               <strong className="text-white font-bold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
-              <strong className="text-white font-bold">{TOTAL_ROLES}</strong> calibrated roles across active recruiters, completely free.
+              <strong className="text-white font-bold">{TOTAL_ROLES}</strong> entry-level roles across active recruiters, completely free.
             </motion.p>
 
             {/* Hero CTAs */}
@@ -153,7 +153,7 @@ export function LandingPage() {
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
-                      Calibrated Roles
+                      Roles mapped
                     </span>
                     <span className="text-[12px] text-sky font-semibold">
                       Role by role
@@ -164,10 +164,10 @@ export function LandingPage() {
                       <CountUp value={TOTAL_ROLES} />
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
-                      Calibrated Roles
+                      Roles mapped
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      Deep 6-layer competency mapping across all companies.
+                      Each role lists its required and preferred skills, so your fit is scored role by role.
                     </p>
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export function LandingPage() {
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
-                      6-Layer
+                      Fit + grade
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
                       Proof-based ATS check

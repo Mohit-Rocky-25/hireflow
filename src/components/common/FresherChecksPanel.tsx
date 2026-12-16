@@ -71,7 +71,7 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-white uppercase tracking-tight">Fresher &amp; Student Quality Checks</h3>
               <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-[1px] bg-black text-silver border border-charcoal">
-                Stage 4 Calibrated
+                Fresher checks
               </span>
             </div>
             <p className="text-xs text-silver mt-0.5">

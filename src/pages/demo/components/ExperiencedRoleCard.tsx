@@ -200,7 +200,7 @@ export function ExperiencedRoleCard({
         <div className="lg:hidden mt-2.5 mb-3 bg-black border border-charcoal rounded-xl p-4 sm:p-5 shadow-level-2">
           <div className="flex items-center gap-2.5 mb-2.5">
             <span className="font-mono text-xs font-bold text-volt bg-near-black px-2.5 py-1 rounded border border-charcoal">
-              Calibrated Role
+              Selected role
             </span>
             <div>
               <div className="text-sm font-bold text-white uppercase tracking-tight">

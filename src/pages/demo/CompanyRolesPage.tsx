@@ -1,7 +1,7 @@
 // ============================================================
 // HireFlow — TalentLens™ Company Roles Page (/demo/company/:companySlug)
 // Step 2 & Step 3: Browse roles, select a role, inspect action panel,
-// and trigger 6-Layer Deep AI Analysis (Decomposed Architecture)
+// and score fit with the V6 engine (same evidence rules as the Roaster)
 // ============================================================
 import React, { useState, useEffect, useMemo } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
@@ -655,7 +655,7 @@ export function CompanyRolesPage() {
                   {filteredRoles.length === 0 && company.roles.length > 0 && (
                     <div className="text-center py-12 bg-[#141414] border border-charcoal rounded-lg p-6">
                       <div className="inline-block px-3 py-1 rounded bg-black text-silver border border-charcoal font-mono text-[11px] uppercase tracking-wider mb-3">
-                        Calibrated Roles
+                        Roles
                       </div>
                       <h4 className="text-sm font-bold text-white mb-1">
                         No matching roles found

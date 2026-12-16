@@ -425,7 +425,7 @@ Include:
                   <option value="full_only">Full Profiles Only ({fullProfilesCount})</option>
                   <option value="basic_only">Basic Directory Listings ({basicCount})</option>
                   <option value="live_ats">ATS Catalog ({liveCount})</option>
-                  <option value="benchmarks">Calibrated Benchmarks ({cleanCompanies.length - liveCount})</option>
+                  <option value="benchmarks">Reference profiles ({cleanCompanies.length - liveCount})</option>
                 </select>
                 <span className="text-xs text-silver ml-auto font-mono uppercase tracking-[1px] whitespace-nowrap">
                   {filteredCompanies.length} of {cleanCompanies.length} employer profiles

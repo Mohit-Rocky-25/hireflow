@@ -87,7 +87,7 @@ export const PathwaysRadarPage: React.FC = () => {
               Pathways Eligibility Radar
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
-              Deterministic evaluation against recorded official campus criteria. All facts backed by verified primary documents.
+              Rule-based checks against published campus criteria. Each fact cites the official source it came from.
             </p>
           </div>
 

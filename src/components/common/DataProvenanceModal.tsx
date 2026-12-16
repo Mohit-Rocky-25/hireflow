@@ -193,7 +193,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       3. Placement Reports
                     </div>
                     <p className="text-[12px] text-silver leading-normal">
-                      Campus hiring reality calibrated against published placement cell reports:
+                      Campus hiring context drawn from published placement cell reports:
                     </p>
                     <ul className="text-[11px] text-silver/80 space-y-1 list-disc pl-4">
                       <li><strong>IIT Bombay, IIT Delhi</strong>: Day-1/Day-2 domestic CTC distributions.</li>
@@ -252,9 +252,9 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       3
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">5-Pillar Calibrated Audit</h4>
+                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">Evidence-based Fit score</h4>
                       <p className="text-xs text-silver mt-0.5">
-                        Scores Requirement Coverage, Evidence Quality (action verbs & quantified metrics), Project Readiness, Parser-Friendliness, and Seniority Alignment according to our published Canonical Scoring Spec.
+                        Each requirement in the job post earns credit only for what your resume shows: a work line counts most, a project line less, a skill that is only listed counts a little (and only for a few skills). Required skills weigh 70%, preferred 20%, duties 10%. The score is provisional until it is checked against real screeners; the Methodology page shows the full rules.
                       </p>
                     </div>
                   </div>

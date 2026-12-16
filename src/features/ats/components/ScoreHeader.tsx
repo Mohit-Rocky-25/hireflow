@@ -294,7 +294,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
                   {bestFitTier}
                 </div>
                 <div className="text-[11px] text-silver mt-0.5">
-                  Calibrated bar
+                  Reference bar
                 </div>
               </div>
 
