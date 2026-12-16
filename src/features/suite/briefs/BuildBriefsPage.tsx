@@ -8,6 +8,8 @@
 //  - Greedy set-cover bundler + full library tab
 // ============================================================
 
+import { readSkillQuery } from '../skillQuery';
+import { briefsForSkill } from './briefSkillMatch';
 import React, { useState, useMemo, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
@@ -71,7 +73,13 @@ export function BuildBriefsPage() {
     const id = searchParams.get('brief');
     return id ? ALL_PROJECT_BRIEFS.find((b) => b.id === id)?.title || '' : '';
   })();
-  const incomingQuery = searchParams.get('query') || searchParams.get('skill') || searchParams.get('q') || incomingBriefTitle;
+  const rawQuery = searchParams.get('query') || searchParams.get('skill') || searchParams.get('q') || '';
+  // A link that names a skill ("?q=Kafka" from a gap) lists the briefs whose stack, skills, domain or
+  // title build that skill. A substring search found nothing for most skills ("REST APIs",
+  // "Machine Learning") and the wrong briefs for others ("Go" matched "Google").
+  const skillFilter = useMemo(() => (incomingBriefTitle ? null : readSkillQuery(rawQuery)), [rawQuery, incomingBriefTitle]);
+  const skillBriefs = useMemo(() => (skillFilter ? briefsForSkill(skillFilter) : null), [skillFilter]);
+  const incomingQuery = skillFilter ? '' : rawQuery || incomingBriefTitle;
 
   const [gapMode,         setGapMode]         = useState<'profile' | 'custom'>('profile');
   const [customGapsInput, setCustomGapsInput] = useState('Kafka, Go, Redis, Docker, System Design');
@@ -79,7 +87,7 @@ export function BuildBriefsPage() {
   const [selectedDiff,    setSelectedDiff]    = useState('all');
   const [sortBy,          setSortBy]          = useState<'default' | 'title' | 'difficulty' | 'hours'>('default');
   const [searchQuery,     setSearchQuery]     = useState(incomingQuery);
-  const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(incomingQuery || !canPersonalise ? 'library' : 'bundle');
+  const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(rawQuery || incomingBriefTitle || !canPersonalise ? 'library' : 'bundle');
   const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [activeBrief,     setActiveBrief]     = useState<ProjectBrief | null>(null);
   const plan = usePlanToggle('build_brief');
@@ -91,6 +99,23 @@ export function BuildBriefsPage() {
       setActiveTab('library');
     }
   }, [incomingQuery]);
+
+  useEffect(() => {
+    if (skillFilter) {
+      setSearchQuery('');
+      setActiveTab('library');
+    }
+  }, [skillFilter]);
+
+  const clearIncomingFilter = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('query');
+    next.delete('skill');
+    next.delete('q');
+    next.delete('brief');
+    setSearchParams(next);
+    setSearchQuery('');
+  };
 
   const activeGaps = useMemo<string[]>(() => {
     if (gapMode === 'profile') {
@@ -124,7 +149,9 @@ export function BuildBriefsPage() {
   const uniqueDomains = useMemo(() => Array.from(new Set(ALL_PROJECT_BRIEFS.map((b) => b.domain))).sort(), []);
 
   const filteredLibrary = useMemo(() => {
-    const list = ALL_PROJECT_BRIEFS.filter((b) => {
+    // Skill links with no matching brief fall back to the whole library (the banner says so).
+    const base = skillBriefs && skillBriefs.length > 0 ? skillBriefs : ALL_PROJECT_BRIEFS;
+    const list = base.filter((b) => {
       if (selectedDomain !== 'all' && b.domain !== selectedDomain) return false;
       if (selectedDiff   !== 'all' && b.difficulty !== selectedDiff) return false;
       if (searchQuery.trim()) {
@@ -150,8 +177,8 @@ export function BuildBriefsPage() {
       return [...list].sort((a, b) => a.estimatedHours - b.estimatedHours);
     }
     return list;
-  }, [selectedDomain, selectedDiff, searchQuery, sortBy]);
-  const libraryPage = usePagedList(filteredLibrary, `${selectedDomain}|${selectedDiff}|${searchQuery}|${sortBy}`, 12);
+  }, [selectedDomain, selectedDiff, searchQuery, sortBy, skillBriefs]);
+  const libraryPage = usePagedList(filteredLibrary, `${selectedDomain}|${selectedDiff}|${searchQuery}|${sortBy}|${skillFilter?.label ?? ''}`, 12);
 
   const domainCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -199,31 +226,45 @@ export function BuildBriefsPage() {
         </div>
       </div>
 
-      {/* Query filter banner */}
-      {incomingQuery && (
-        <div className="flex items-center justify-between p-3.5 bg-near-black border border-volt/40 rounded-lg text-xs font-mono text-white animate-fade-in shadow-level-1">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-volt shrink-0 animate-ping" />
-            <span>
-              <strong className="text-volt uppercase tracking-wider">Filtered by Requirement:</strong>{' '}
-              <span className="text-white font-black underline decoration-volt decoration-2">{incomingQuery}</span>{' '}
-              — showing matching 3-day project briefs.
-            </span>
+      {/* Skill filter banner: which briefs build the skill a gap asked for */}
+      {skillFilter && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-near-black border border-volt/40 rounded-xl text-sm text-white animate-fade-in">
+          <div className="min-w-0">
+            {skillBriefs && skillBriefs.length > 0 ? (
+              <>
+                <strong className="text-volt">{skillBriefs.length} {skillBriefs.length === 1 ? 'brief builds' : 'briefs build'} {skillFilter.label}</strong>
+                <span className="text-silver"> · each one uses it in its stack or makes it the point of the project. Easiest first.</span>
+              </>
+            ) : (
+              <>
+                <strong className="text-volt">No brief builds {skillFilter.label} yet.</strong>
+                <span className="text-silver"> Showing the whole library; pick one in the same area and add {skillFilter.label} to it.</span>
+              </>
+            )}
           </div>
           <button
-            onClick={() => {
-              const next = new URLSearchParams(searchParams);
-              next.delete('query');
-              next.delete('skill');
-              next.delete('q');
-              setSearchParams(next);
-              setSearchQuery('');
-            }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold uppercase rounded bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-silver hover:text-white transition-colors cursor-pointer shrink-0"
+            onClick={clearIncomingFilter}
+            className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold rounded-full bg-black border border-charcoal hover:border-volt text-silver hover:text-white transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-3 h-3" />
+            Show all briefs
+          </button>
+        </div>
+      )}
+
+      {/* Search filter banner (a brief opened from My Space, or a non-skill search) */}
+      {incomingQuery && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-near-black border border-volt/40 rounded-xl text-sm text-white animate-fade-in">
+          <span className="min-w-0">
+            <strong className="text-volt">Showing briefs for “{incomingQuery}”</strong>
+          </span>
+          <button
+            onClick={clearIncomingFilter}
+            className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold rounded-full bg-black border border-charcoal hover:border-volt text-silver hover:text-white transition-colors cursor-pointer shrink-0"
             title="Clear filter and show all briefs"
           >
-            <X className="w-3 h-3 text-silver" />
-            Clear Filter
+            <X className="w-3 h-3" />
+            Clear filter
           </button>
         </div>
       )}
@@ -247,7 +288,7 @@ export function BuildBriefsPage() {
         ))}
       </div>
 
-      {!canPersonalise && (
+      {!canPersonalise && !skillFilter && !incomingQuery && (
         <div className="rounded-xl border border-charcoal bg-near-black px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-[14.5px] text-silver">
             Showing all {ALL_PROJECT_BRIEFS.length} briefs. <span className="text-white">Sign in and scan your resume</span> to see the few projects that close your own gaps.

@@ -9,6 +9,7 @@
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserAvatar } from '@/components/common/UserAvatar';
+import { useSkillResourceCounts } from './useSkillResourceCounts';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuthStore } from '@/features/auth/useAuthStore';
@@ -206,6 +207,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const deltaPts = focusAudit?.delta?.overallDeltaPts ?? null;
   const focusTitle = focusAudit ? [focusAudit.jd.company, focusAudit.jd.roleTitle].filter(Boolean).join(' · ') || 'General scan' : '';
 
+  const gapCounts = useSkillResourceCounts(
+    openGaps.filter((g) => g.category === 'skill' || g.category === 'keyword').slice(0, 5).map((g) => gapSkillName(g)),
+  );
+
   const planDone = planList.filter((p) => p.status === 'done').length;
   const stats: { label: string; value: string; hint?: string }[] = [
     { label: 'Scans', value: String(auditsList.length) },
@@ -395,7 +400,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       {gap.detail && <p className="mt-1 text-[13px] text-[var(--ms-muted)] line-clamp-2">{gap.detail}</p>}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {actionsForGap(gap, focusAudit).map((a) => (
+                      {actionsForGap(gap, focusAudit, gapCounts[gapSkillName(gap)]).map((a) => (
                         <Link key={a.label} to={a.to} title={a.hint} className={chipBtn}>
                           {a.label}
                         </Link>
