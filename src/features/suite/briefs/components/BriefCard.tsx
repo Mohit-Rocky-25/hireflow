@@ -35,7 +35,7 @@ export function BriefCard({
 
   return (
     <div
-      className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between hover:border-volt transition-colors cursor-pointer space-y-4"
+      className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-4 sm:p-5 flex flex-col justify-between hover:border-volt transition-colors cursor-pointer space-y-3 sm:space-y-4"
       onClick={onOpen}
       role="button"
       tabIndex={0}
@@ -75,7 +75,7 @@ export function BriefCard({
         <h3 className="text-sm font-black text-white leading-snug mb-2 group-hover:text-volt transition-colors">
           {brief.title}
         </h3>
-        <p className="text-xs text-silver leading-relaxed line-clamp-3">
+        <p className="hidden sm:block text-xs text-silver leading-relaxed line-clamp-3">
           {brief.problemStatement}
         </p>
       </div>
@@ -101,7 +101,7 @@ export function BriefCard({
           </div>
         )}
 
-        <div className="space-y-1.5">
+        <div className="hidden sm:block space-y-1.5">
           <span className="text-[11px] font-semibold text-silver">Tech Stack:</span>
           <div className="flex flex-wrap gap-1">
             {brief.techStack.slice(0, 5).map((tech, i) => (
@@ -120,7 +120,7 @@ export function BriefCard({
 
       {/* Scale target (clamped to prevent lengthy card overflow) */}
       {(brief.summary || brief.scaleTargets) && (
-        <div className="bg-near-black p-2.5 rounded border border-charcoal text-[11px] text-silver leading-snug">
+        <div className="hidden sm:block bg-near-black p-2.5 rounded border border-charcoal text-[11px] text-silver leading-snug">
           <strong className="text-white">{brief.summary ? 'What you build: ' : 'Suggested target: '}</strong>
           <span className="line-clamp-2">{brief.summary ?? asList(brief.scaleTargets)[0]}</span>
         </div>
@@ -130,20 +130,20 @@ export function BriefCard({
       <div className="pt-2 border-t border-charcoal flex items-center gap-2">
         <button
           onClick={(e) => { e.stopPropagation(); onOpen(); }}
-          className="flex-1 py-2 text-xs font-bold rounded bg-near-black hover:bg-hover-gray text-white hover:text-volt border border-charcoal transition-colors flex items-center justify-center gap-1.5"
+          className="flex-1 min-h-[44px] sm:min-h-0 py-2 text-xs font-bold rounded bg-near-black hover:bg-hover-gray text-white hover:text-volt border border-charcoal transition-colors flex items-center justify-center gap-1.5"
         >
           View Full Brief <ChevronRight className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onCopyBullet(brief.id, brief.portfolioBulletFormula); }}
-          className="p-2 rounded bg-near-black hover:bg-hover-gray text-silver hover:text-volt border border-charcoal transition-colors"
+          className="p-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded bg-near-black hover:bg-hover-gray text-silver hover:text-volt border border-charcoal transition-colors"
           title="Copy portfolio bullet formula"
         >
           {copied ? <Check className="w-4 h-4 text-volt" /> : <Copy className="w-4 h-4" />}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); const blob = new Blob([buildBriefText(brief)], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `brief-${brief.id}.txt`; a.click(); URL.revokeObjectURL(url); }}
-          className="p-2 rounded bg-near-black hover:bg-hover-gray text-silver hover:text-volt border border-charcoal transition-colors"
+          className="p-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded bg-near-black hover:bg-hover-gray text-silver hover:text-volt border border-charcoal transition-colors"
           title="Download full brief"
         >
           <Download className="w-4 h-4" />
