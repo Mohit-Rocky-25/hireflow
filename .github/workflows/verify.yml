@@ -1,10 +1,31 @@
 name: TalentLens Verification
 
+# The full TalentLens suite takes about 50 minutes. It runs on every push to main, and on pull
+# requests only when they touch what it checks (scoring, TalentLens, company data, its own scripts,
+# goldens, dependencies, or the README section it reads). Other PRs rely on ci.yml (~5 minutes).
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
     branches: ['**']
+    paths:
+      - 'src/pages/demo/**'
+      - 'src/designs/spruce/pages/TalentLens/**'
+      - 'src/features/ats/**'
+      - 'src/features/suite/**'
+      - 'src/scoring/**'
+      - 'src/data/**'
+      - 'src/careers-core/**'
+      - 'src/lib/config/**'
+      - 'src/lib/companySearchEngine.ts'
+      - 'src/config/**'
+      - 'scripts/**'
+      - 'tests/goldens/**'
+      - 'tests/talentlens/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'README.md'
+      - '.github/workflows/verify.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
