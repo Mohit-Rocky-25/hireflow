@@ -6,6 +6,20 @@ across several providers, and to fall back to the rule engine whenever no key ca
 rule engine is always the score of record; the AI only adds evidence, and every quote it returns
 is checked word for word against the resume and JD before it is used.
 
+## Evidence lock
+
+AI answers are treated as suggestions. Before an AI quote can raise a requirement's evidence level, V6
+(`src/features/ats/v6/levels.ts`) checks that:
+
+1. the quote appears verbatim within a single line of the resume;
+2. the rule engine's own skill scan finds the requirement's skill (or an accepted alternative or child skill) in that quote;
+3. the quote has at least `minQuoteChars` characters and `minQuoteWords` words (`src/config/aiPipeline.ts`).
+
+A quote that fails any check is dropped and the requirement shows that an AI reading was not counted.
+`tests/ats/v6/aiEvidenceLock.test.ts` feeds the engine fabricated and loosely worded AI answers to keep this true.
+
+Only signed-in users can use AI reading; the server verifies the Supabase access token on every request.
+
 ## How a request flows
 
 1. The browser removes name, email, phone and links, then posts the resume and JD text.

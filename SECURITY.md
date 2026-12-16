@@ -1,73 +1,47 @@
-# HireFlow AI — Security Policy & Controls Register
+# Security policy
 
-## 1. Supported Versions
+## Supported versions
 
-Security updates and vulnerability remediation are actively maintained for the current release branch.
+Only the current `main` branch, deployed at https://hireflowco.vercel.app, receives security fixes.
 
-| Version / Branch | Supported | Security Audit Status |
-|---|---|---|
-| `security/hardening-audit` | :white_check_mark: Active | **Fully Audited & Hardened (Phases 0–11)** |
-| `main` | :white_check_mark: Supported | Scheduled for merge from hardening branch |
+## Reporting a vulnerability
 
----
+Please report vulnerabilities privately through GitHub's **Report a vulnerability** form on this repository's
+**Security** tab. Do not open a public issue for an unpatched problem.
 
-## 2. Reporting a Vulnerability
+Include what you found, how to reproduce it and the impact you expect. You will get an acknowledgement within
+three working days, and a fix or a plan before anything is made public.
 
-We practice responsible, coordinated vulnerability disclosure. If you discover a security vulnerability in HireFlow AI, please follow these guidelines:
+## Security model
 
-1. **Do not create public GitHub issues or discussions** detailing unpatched vulnerabilities.
-2. Email the maintainers with a detailed description of the vulnerability, reproduction steps, and proof of concept.
-3. We will acknowledge receipt within 48 hours and work on remediation prior to public disclosure.
+### Data and privacy
 
----
+- Resume parsing and scoring run in the browser. A resume leaves the device only when a signed-in user saves it or asks for AI reading.
+- Before AI reading, names, email addresses, phone numbers and links are removed in the browser and again on the server.
+- Every Postgres table has row-level security limited to the owner's `auth.uid()`, and grants are restricted to the operations each table needs (`supabase/migrations/`).
+- Uploaded files go to a private Storage bucket with per-user folder policies.
+- `erase_my_data()` deletes every row a user owns; the client also deletes their stored files.
 
-## 3. Security Architecture & Controls
+### Secrets
 
-HireFlow AI enforces multi-layered application security controls:
+- AI provider keys and server settings exist only as server environment variables. Browser variables use the `VITE_` prefix and hold only public values (the Supabase URL and publishable key).
+- A pre-commit hook (`.githooks/pre-commit`) and CI scan every change for keys, tokens and private keys; a build-time scan checks the bundle for leaked secrets.
+- `.env` files are ignored by git; `.env.example` lists names only.
 
-### 3.1 Credential & Secret Management
-- **Zero Plaintext Storage**: Plaintext passwords are NEVER stored in browser `localStorage` or `sessionStorage`. Registration and demo authentication use salted NIST FIPS 180-4 standard SHA-256 hashes (`src/utils/security.ts`).
-- **Pre-Commit Secret Scanning**: Local git hook (`.githooks/pre-commit`) and CI scanner (`scripts/security/scan-secrets.mjs`) automatically scan for API keys, private keys, JWTs, and database URLs on every commit.
-- **Client Bundle Protection**: Only explicit public variables are bundled; private keys (`GEMINI_API_KEY`) are restricted to the local backend proxy.
+### AI endpoint
 
-### 3.2 Web Application Security (OWASP Top 10)
-- **Anti-XSS & Tabnabbing**: All external links enforce `rel="noopener noreferrer"`. URLs are validated through `sanitizeUrl()` to block `javascript:`, `vbscript:`, and malformed protocol schemes.
-- **CSV Formula Injection Defense**: All exported tabular records pass through `sanitizeCsvCell()`, prepending a single quote to neutralise cells beginning with `=`, `+`, `-`, `@`, tab, or carriage return.
-- **Untrusted File Validation**: Resume uploads (PDF/DOCX/TXT) undergo binary magic-byte verification, file size caps (10 MB), execution timeouts, and DOCX ZIP path traversal defenses (`src/utils/secureFileValidator.ts`).
-- **Regular Expression Denial of Service (ReDoS)**: Strict character bounds (`MAX_INPUT_CHARS`) prevent unbounded input parsing.
-- **Decompression Bomb Defense**: Evidence Card share codec enforces a 500 KB uncompressed byte cap (`MAX_DECOMPRESSED_CARD_BYTES`) and prototype pollution defense via `safeJsonParse()`.
+- `POST /api/ats/extract` requires a valid Supabase access token in production.
+- Per-account daily caps are stored as salted hashes of the user id and date, shared across instances through Upstash Redis.
+- Requests are size-limited and time-limited. Providers are configured for free tiers, and OpenRouter accepts only `:free` model ids.
+- AI output is never trusted: quotes must match the resume verbatim and be confirmed by the rule engine before they affect a score.
 
-### 3.3 Adversarial AI & Prompt Injection Defenses
-- **Grounded Invariant Verification**: Scoring metrics are anchored to deterministic taxonomy parsing. AI output commentary is verified against resume text using verbatim-quote invariants (`enforceInvariants()`).
-- **12-Category Red-Team Suite**: Validated against direct instruction overrides, indirect prompt injections, jailbreaks, delimiter breaking, BiDi/Unicode homoglyphs, and multilingual attacks (`security/redteam/fixtures.json`).
-- **Zero Direct Egress**: Browser calls broker through local proxy (`/api/ats/analyze`) with fallback to deterministic evaluation; no API keys in URL query parameters.
+### Web application
 
-### 3.4 Privacy & Data Protection (DPDP Act 2023)
-- **Local-Only Processing**: Resumes, profiles, and candidate documents are processed in-memory and local browser storage.
-- **Zero External Telemetry**: Zero analytics tracking pixels, zero marketing cookies, and zero third-party script CDNs.
-- **Right to Erasure**: Candidates can permanently wipe all records anytime via the one-click `clearAllUserData()` control.
+- Strict Content-Security-Policy, `X-Frame-Options: DENY`, HSTS, `nosniff`, a restrictive Permissions-Policy and referrer policy (`vercel.json`).
+- File uploads are checked by content signature, size (5 MB), page count and parse time; DOCX archives are checked for path traversal.
+- External links use `rel="noopener noreferrer"`; URLs are sanitised to block script schemes; CSV exports are protected against formula injection.
 
----
+### Verification
 
-## 4. Audited Accepted Risks
-
-| ID | Category | Description | Technical Justification |
-|---|---|---|---|
-| **AR-1** | Authentication | Client-Side Demo Auth Boundary | In the client-side SPA demo environment without a dedicated backend server, client-side route guards provide workflow separation rather than cryptographic multi-tenant isolation. Production multi-tenant deployments require a backend API gateway with HTTP-only SameSite JWT cookies. |
-| **AR-2** | Dependencies | Transitive `sprintf-js` in `mammoth` | Advisory GHSA-hp3w-g68c-fv3c applies to the CLI argument formatter in `argparse`. Mammoth is executed purely in-browser via buffer extraction (`extractRawText`) and never executes the CLI wrapper. |
-
----
-
-## 5. Security Check Suite
-
-Run the full security test and scanning harness anytime:
-```bash
-# Full security verification suite (secrets, bundle, dependencies, adversarial tests)
-npm run security:check
-
-# Individual audit stages
-npm run security:secrets   # Scan working tree for credentials
-npm run security:bundle    # Inspect production distribution
-npm run security:audit     # Verify package dependencies
-npm run security:redteam   # Run 55-test security & adversarial suite
-```
+`npm run security:check` runs the secret scan, dependency audit, bundle scan and an AI red-team suite.
+Security regression tests live in `src/__tests__/security/` and `tests/`.

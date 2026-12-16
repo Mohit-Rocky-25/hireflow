@@ -1,6 +1,6 @@
 // ============================================================
 // Careers Data Platform — Research Builder & Master Ledger Generator
-// Generates data-research/<companyId>.json, data-research/_progress.json,
+// Generates data/research/<companyId>.json, data/research/_progress.json,
 // and src/careers-core/data/fresherPrograms.ts
 // ============================================================
 
@@ -17,7 +17,7 @@ import { coreEngineeringData } from './data/coreEngineering.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '../..');
-const researchDir = path.join(rootDir, 'data-research');
+const researchDir = path.join(rootDir, 'data', 'research');
 
 if (!fs.existsSync(researchDir)) {
   fs.mkdirSync(researchDir, { recursive: true });

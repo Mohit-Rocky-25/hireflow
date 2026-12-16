@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '../..');
 
-const researchDir = path.join(rootDir, 'data-research');
+const researchDir = path.join(rootDir, 'data', 'research');
 const manifestPath = path.join(rootDir, 'src/careers-core/data/manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
 const progress = JSON.parse(fs.readFileSync(path.join(researchDir, '_progress.json'), 'utf-8'));

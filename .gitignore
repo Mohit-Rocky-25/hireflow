@@ -86,3 +86,8 @@ scripts/_corpus_diff.ts
 scripts/jd-corpus/out/
 *.corpus.jsonl
 ai-eval-results.json
+
+# Generated reports from local scripts
+/out/
+# Stray Windows path folders created by tools
+/C:/
