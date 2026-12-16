@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useParams, Link } from 'react-router-dom';
 import { PATHWAYS_PROGRAMS } from '../facts/programs.generated';
 import { evaluateEligibility } from '../engine/eligibility';
@@ -29,7 +30,8 @@ export const ProgramDetailPage: React.FC = () => {
 
   if (!program || !evaluation) {
     return (
-      <div className="min-h-screen bg-black text-zinc-100 flex flex-col justify-between font-sans">
+      <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
+        <PublicNavbar />
         <main className="max-w-4xl mx-auto w-full p-6 text-center py-20 space-y-4">
           <h1 className="text-2xl font-bold text-white">Program Not Found</h1>
           <p className="text-zinc-400 text-sm">
@@ -58,7 +60,8 @@ export const ProgramDetailPage: React.FC = () => {
   const officialEvidence = program.evidence['officialName'] || Object.values(program.evidence)[0];
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col justify-between font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
+      <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
         {/* Navigation & Actions */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">

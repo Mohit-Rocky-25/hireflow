@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Check, AlertTriangle, X } from 'lucide-react';
 import { PATHWAYS_PROGRAMS } from '../facts/programs.generated';
@@ -78,7 +79,8 @@ export const ActionPlanPage: React.FC = () => {
   }, [planResult]);
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col font-sans">
+      <PublicNavbar />
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">

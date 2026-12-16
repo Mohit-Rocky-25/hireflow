@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { evaluateOffer, compareOffers } from '../engine/offer';
@@ -111,7 +112,8 @@ export const OfferEvaluatorPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col font-sans">
+      <PublicNavbar />
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
