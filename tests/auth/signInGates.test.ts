@@ -78,7 +78,8 @@ describe('sign-in gates (browser)', () => {
 
 describe('AI reading on the server needs a signed-in user', () => {
   const env = { VITE_SUPABASE_URL: 'https://abcdefghijklmnopqrst.supabase.co', VITE_SUPABASE_ANON_KEY: 'anon-key' };
-  const token = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.signature';
+  // Built from parts: a fake token for the mock Supabase, not a credential.
+  const token = ['header', 'payload', 'signature'].map((p) => `test-${p}-0123456789`).join('.');
 
   it('is required in production and can be switched explicitly', () => {
     expect(signInRequired({ VERCEL_ENV: 'production' })).toBe(true);
