@@ -5,6 +5,8 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { usePagedList } from '../../../../hooks/usePagedList';
+import { ShowMoreButton } from '../../../../components/common/ShowMoreButton';
 import {
   Search,
   GitBranch,
@@ -153,6 +155,7 @@ export function OpenSourceTab({
     }
     return filteredOpps;
   }, [filteredOpps, sortBy]);
+  const listPage = usePagedList(sortedOpps, sortedOpps, 10);
 
   const handleTogglePlan = (e: React.MouseEvent, oppId: string) => {
     e.stopPropagation();
@@ -478,8 +481,8 @@ export function OpenSourceTab({
       </div>
 
       {/* Programs Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {sortedOpps.map((opp) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {listPage.visible.map((opp) => {
           const isSaved = savedIds.has(opp.id);
           const portalUrl = opp.directPortalUrl || opp.officialUrl;
           const syllabusUrl = opp.syllabusUrl || portalUrl;
@@ -604,6 +607,8 @@ export function OpenSourceTab({
           );
         })}
       </div>
+
+      <ShowMoreButton remaining={listPage.remaining} nextCount={listPage.nextCount} onClick={listPage.showMore} noun="programs" />
 
       {/* Prominent Empty State with Instant Filter Reset */}
       {filteredOpps.length === 0 && (

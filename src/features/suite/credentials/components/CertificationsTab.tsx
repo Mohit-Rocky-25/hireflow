@@ -5,6 +5,8 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { usePagedList } from '../../../../hooks/usePagedList';
+import { ShowMoreButton } from '../../../../components/common/ShowMoreButton';
 import {
   Search,
   ExternalLink,
@@ -244,6 +246,9 @@ export function CertificationsTab({
     }
     return filteredCerts;
   }, [filteredCerts, sortBy]);
+  const certPage = usePagedList(sortedCerts, sortedCerts, 10);
+  // Phones: the six filters fold away behind one button so the list starts on the first screen.
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const handleTogglePlan = (e: React.MouseEvent, oppId: string) => {
     e.stopPropagation();
@@ -393,7 +398,7 @@ export function CertificationsTab({
       <DomainChips items={allCerts} selected={selectedCategory} onSelect={setSelectedCategory} />
 
       {/* Search & Comprehensive Filters Bar */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-surface/80 backdrop-blur-md border border-border space-y-4 shadow-sm relative overflow-hidden">
+      <div className="p-4 sm:p-6 rounded-2xl bg-surface/80 backdrop-blur-md border border-border space-y-4 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -mr-32 -mt-32" />
 
         <div className="relative">
@@ -407,7 +412,16 @@ export function CertificationsTab({
           />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((o) => !o)}
+          aria-expanded={filtersOpen}
+          className="md:hidden relative w-full h-11 rounded-xl border border-border bg-surface-2 text-sm font-bold text-foreground"
+        >
+          {filtersOpen ? 'Hide filters' : 'Filters and sort'}
+        </button>
+
+        <div className={`${filtersOpen ? 'grid' : 'hidden'} md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5`}>
           {/* Target Role */}
           <div className="space-y-1.5">
             <label className="text-xs font-black uppercase tracking-wider text-foreground block">
@@ -517,7 +531,7 @@ export function CertificationsTab({
         </div>
 
         {/* Sort & Freshness Filter Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/70">
+        <div className={`${filtersOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/70`}>
           <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs font-bold text-foreground cursor-pointer transition-colors select-none">
             <input
               type="checkbox"
@@ -661,8 +675,8 @@ export function CertificationsTab({
       </div>
 
       {/* Certifications Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {sortedCerts.map((cert) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {certPage.visible.map((cert) => {
           const isSaved = savedIds.has(cert.id);
           const theme = getProviderTheme(cert.issuer || cert.organizer);
           const portalUrl = cert.directPortalUrl || cert.officialUrl;
@@ -711,7 +725,7 @@ export function CertificationsTab({
                   <Award className="w-3.5 h-3.5 text-volt shrink-0" />
                   <span>{cert.issuer || cert.organizer}</span>
                 </p>
-                <p className="text-xs text-silver leading-relaxed line-clamp-2">
+                <p className="hidden sm:block text-xs text-silver leading-relaxed line-clamp-2">
                   {cert.whatItProves}
                 </p>
               </div>
@@ -735,7 +749,7 @@ export function CertificationsTab({
               </div>
 
               {/* Target Roles Pills */}
-              <div className="flex flex-wrap gap-1">
+              <div className="hidden sm:flex flex-wrap gap-1">
                 {cert.targetRoles.slice(0, 3).map((role, idx) => (
                   <span
                     key={idx}
@@ -777,6 +791,8 @@ export function CertificationsTab({
           );
         })}
       </div>
+
+      <ShowMoreButton remaining={certPage.remaining} nextCount={certPage.nextCount} onClick={certPage.showMore} noun="certifications" />
 
       {/* Prominent Empty State with Instant Filter Reset */}
       {filteredCerts.length === 0 && (
