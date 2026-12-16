@@ -3,7 +3,7 @@
 A free, candidate-side career platform for Indian B.Tech freshers: check a resume against a real job,
 see where you fit at the companies you want, and plan what to build and learn next.
 
-Live: https://hireflow-six-iota.vercel.app
+Live: https://hireflowco.vercel.app
 
 ## Tools
 

@@ -54,6 +54,17 @@
 
 html { -webkit-tap-highlight-color: transparent; }
 .app-tabbar { padding-bottom: env(safe-area-inset-bottom); }
+/* Tabs change state instantly: no colour fade, and never the site-wide yellow link hover. */
+.app-tabbar li > a,
+.app-tabbar li > a:hover,
+.app-tabbar li > a:active,
+.app-tabbar li > button,
+.app-sheet li > a,
+.app-sheet li > a:hover,
+.app-sheet li > a:active {
+  color: inherit !important;
+  transition: none !important;
+}
 .app-sheet {
   padding-bottom: calc(64px + env(safe-area-inset-bottom) + 8px);
   max-height: 85dvh;

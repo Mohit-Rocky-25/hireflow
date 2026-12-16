@@ -206,12 +206,15 @@ a:not([class*="text-"]):not([class*="bg-"]) {
   color: #ffffff;
 }
 
-a:not([class*="bg-"]):hover {
-  color: #faff69 !important;
-}
+/* Only on devices that really hover: on a phone a tap would leave the link stuck in yellow. */
+@media (hover: hover) {
+  a:not([class*="bg-"]):hover {
+    color: #faff69 !important;
+  }
 
-a:not([class*="bg-"]):active {
-  color: #f4f692 !important;
+  a:not([class*="bg-"]):active {
+    color: #f4f692 !important;
+  }
 }
 
 /* ── Universal Accessible Focus Ring (§1B, §6) ──
