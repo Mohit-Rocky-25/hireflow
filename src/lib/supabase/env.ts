@@ -80,13 +80,24 @@ function isValidSupabaseUrl(rawUrl: string): boolean {
   }
 }
 
+/**
+ * Where Supabase sends the browser after sign-in. In a browser on an http(s) page this is the
+ * page's own origin, so a renamed or extra domain (hireflowco.vercel.app, a preview URL) returns
+ * to itself instead of a configured address that may no longer exist. Supabase only follows it
+ * when the origin is in Authentication > URL Configuration > Redirect URLs. VITE_PUBLIC_SITE_URL
+ * is the fallback outside a browser.
+ */
 export function getAuthRedirectUrl(siteUrlOverride?: string): string {
-  const configuredSiteUrl = siteUrlOverride?.trim() || readEnvValue('VITE_PUBLIC_SITE_URL');
+  const override = siteUrlOverride?.trim();
+  if (override && isValidSupabaseUrl(override)) {
+    return `${override.replace(/\/+$/, '')}${AUTH_CALLBACK_PATH}`;
+  }
+  if (typeof window !== 'undefined' && /^https?:$/.test(window.location?.protocol ?? '') && window.location.origin) {
+    return `${window.location.origin.replace(/\/+$/, '')}${AUTH_CALLBACK_PATH}`;
+  }
+  const configuredSiteUrl = readEnvValue('VITE_PUBLIC_SITE_URL');
   if (configuredSiteUrl && isValidSupabaseUrl(configuredSiteUrl)) {
     return `${configuredSiteUrl.replace(/\/+$/, '')}${AUTH_CALLBACK_PATH}`;
-  }
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return `${window.location.origin.replace(/\/+$/, '')}${AUTH_CALLBACK_PATH}`;
   }
   return `http://localhost:5173${AUTH_CALLBACK_PATH}`;
 }
