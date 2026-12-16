@@ -54,6 +54,8 @@ import { DataProvenanceModal } from '../../../components/common/DataProvenanceMo
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './components/briefHelpers';
 import { BriefDetailModal } from './components/BriefDetailModal';
 import { BriefCard } from './components/BriefCard';
+import { usePagedList } from '../../../hooks/usePagedList';
+import { ShowMoreButton } from '../../../components/common/ShowMoreButton';
 import { useRevealOnChange } from '../../../lib/useRevealOnChange';
 
 // ── Main Page ─────────────────────────────────────────────
@@ -149,6 +151,7 @@ export function BuildBriefsPage() {
     }
     return list;
   }, [selectedDomain, selectedDiff, searchQuery, sortBy]);
+  const libraryPage = usePagedList(filteredLibrary, `${selectedDomain}|${selectedDiff}|${searchQuery}|${sortBy}`, 12);
 
   const domainCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -225,8 +228,8 @@ export function BuildBriefsPage() {
         </div>
       )}
 
-      {/* Domain quick-stats bar */}
-      <div className="flex flex-wrap gap-2">
+      {/* Domain quick-stats bar (a swipe rail on phones) */}
+      <div className="app-rail flex flex-wrap gap-2">
         {Object.entries(domainCounts)
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
           .map(([domain, count]) => (
@@ -447,8 +450,8 @@ export function BuildBriefsPage() {
           </div>
 
           {/* Library Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredLibrary.map((brief) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {libraryPage.visible.map((brief) => (
               <BriefCard
                 key={brief.id}
                 brief={brief}
@@ -460,6 +463,8 @@ export function BuildBriefsPage() {
               />
             ))}
           </div>
+
+          <ShowMoreButton remaining={libraryPage.remaining} nextCount={libraryPage.nextCount} onClick={libraryPage.showMore} noun="briefs" />
 
           {filteredLibrary.length === 0 && (
             <div className="text-center py-16 text-silver">

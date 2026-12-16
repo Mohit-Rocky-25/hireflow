@@ -4,6 +4,9 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { usePagedList } from '../../hooks/usePagedList';
+import { ShowMoreButton } from '../../components/common/ShowMoreButton';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
 import { Calculator, Check, X, AlertTriangle } from 'lucide-react';
 import { PATHWAYS_PROGRAMS } from '../facts/programs.generated';
@@ -51,6 +54,7 @@ export const PathwaysRadarPage: React.FC = () => {
       return item.evaluation.status === filterStatus;
     });
   }, [evaluatedPrograms, filterStatus, searchQuery]);
+  const programPage = usePagedList(filteredPrograms, filteredPrograms, 8);
 
   // Compute CGPA gap via pure engine
   const cgpaGapResult = useMemo(() => {
@@ -65,7 +69,8 @@ export const PathwaysRadarPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col font-sans">
+      <PublicNavbar />
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-8">
@@ -208,7 +213,7 @@ export const PathwaysRadarPage: React.FC = () => {
               No programs match your current filter. Try selecting 'All' or clearing search.
             </div>
           ) : (
-            filteredPrograms.map(({ program: p, evaluation: ev }) => {
+            programPage.visible.map(({ program: p, evaluation: ev }) => {
               const badge = statusBadges[ev.status] || statusBadges.unknown;
               const elig = p.facts.eligibility || {};
 
@@ -303,6 +308,7 @@ export const PathwaysRadarPage: React.FC = () => {
             })
           )}
         </section>
+        <ShowMoreButton remaining={programPage.remaining} nextCount={programPage.nextCount} onClick={programPage.showMore} noun="programs" />
       </main>
 
       <FeedbackModal

@@ -162,7 +162,7 @@ const PROMISES = [
   },
   {
     title: 'AI that has to show its work',
-    body: 'Optional. When you turn it on, it reads your whole resume against every line of the job, so experience in your own words counts. Every quote it gives is checked word for word before it touches your score.',
+    body: 'For signed-in users, AI reads your whole resume against every line of the job. It can only point at lines: the rule engine checks every quote word for word, and a line counts for a skill only when it names that skill. You can turn it off.',
   },
   {
     title: 'Your resume stays yours',
@@ -210,7 +210,7 @@ const AUDIENCES = [
 const FAQ = [
   {
     q: 'Is HireFlow really free?',
-    a: 'Yes. Every tool on this page is free to use, and scanning a resume needs no account. An account (or the demo profile) only adds My Space, where your scans and plan are kept.',
+    a: 'Yes. Every tool on this page is free. Your first two scans need no account; sign in with Google to keep scanning, turn on AI reading and use My Space, where your scans and plan are kept.',
   },
   {
     q: 'Is this what a real company ATS will see?',
@@ -545,7 +545,7 @@ function FinalCta({ v }: { v: Variant }) {
         <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-16`}>
           <CursorGlow color={GLOW[v]} size={560} />
           <div className="relative">
-          <p className={s.eyebrow}>Free · no account needed to scan</p>
+          <p className={s.eyebrow}>Free, and your first two scans need no account</p>
           <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px]`}>
             Make your next application your <span className={s.accent}>strongest</span> one.
           </h2>

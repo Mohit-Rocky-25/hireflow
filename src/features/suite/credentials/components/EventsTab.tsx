@@ -5,6 +5,8 @@
 // ============================================================
 
 import React, { useState, useMemo } from 'react';
+import { usePagedList } from '../../../../hooks/usePagedList';
+import { ShowMoreButton } from '../../../../components/common/ShowMoreButton';
 import {
   Search,
   Trophy,
@@ -224,6 +226,7 @@ export function EventsTab({
     // Default order: open and closing soon first, then upcoming, rolling; closed last.
     return sortByWindowOpenness(filteredEvents, today);
   }, [filteredEvents, sortBy, today]);
+  const listPage = usePagedList(sortedEvents, sortedEvents, 10);
 
   const handleCopyTemplate = (e: React.MouseEvent, event: OpportunityRecord) => {
     e.stopPropagation();
@@ -606,8 +609,8 @@ export function EventsTab({
       </div>
 
       {/* Events Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {sortedEvents.map((event) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {listPage.visible.map((event) => {
           const isSaved = savedIds.has(event.id);
           const portalUrl = event.directPortalUrl || event.officialUrl;
           const syllabusUrl = event.syllabusUrl || portalUrl;
@@ -741,6 +744,8 @@ export function EventsTab({
           );
         })}
       </div>
+
+      <ShowMoreButton remaining={listPage.remaining} nextCount={listPage.nextCount} onClick={listPage.showMore} noun="competitions" />
 
       {/* Prominent Empty State with Instant Filter Reset */}
       {filteredEvents.length === 0 && (

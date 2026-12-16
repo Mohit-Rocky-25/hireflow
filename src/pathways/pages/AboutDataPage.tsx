@@ -4,6 +4,7 @@
 // ============================================================
 
 import React, { useState } from 'react';
+import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
 import { PATHWAYS_MANIFEST } from '../facts/manifest.generated';
 import { PATHWAYS_STATUTORY_RULES } from '../facts/rules.generated';
@@ -15,7 +16,8 @@ export const AboutDataPage: React.FC = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col justify-between font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
+      <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
         {/* Navigation & Header */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">

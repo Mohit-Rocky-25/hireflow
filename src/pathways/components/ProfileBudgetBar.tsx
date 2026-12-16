@@ -10,10 +10,24 @@ import { usePathwaysProfileStore } from '../profile/profileStore';
 export const ProfileBudgetBar: React.FC = () => {
   const { profile, setProfile } = usePathwaysProfileStore();
   const [showUpgrades, setShowUpgrades] = useState(false);
+  // Phones: a one-line summary with Edit, so the programs are on the first screen.
+  const [editing, setEditing] = useState(false);
 
   return (
-    <div className="w-full bg-zinc-950/90 border-b border-zinc-800 p-4 sticky top-0 z-30 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto space-y-3">
+    <div className="w-full bg-zinc-950/90 border-b border-zinc-800 p-4 md:sticky md:top-[84px] z-30 backdrop-blur-md">
+      <div className={`md:hidden ${editing ? 'hidden' : 'flex'} max-w-6xl mx-auto items-center justify-between gap-3`}>
+        <p className="text-sm text-zinc-300 min-w-0 truncate">
+          <span className="text-white font-semibold">Your profile:</span> {profile.branch} · {profile.batchYear} · {profile.cgpa} / {profile.cgpaScale}
+        </p>
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className="shrink-0 h-10 px-4 rounded-lg border border-zinc-700 text-sm font-semibold text-volt"
+        >
+          Edit
+        </button>
+      </div>
+      <div className={`${editing ? 'block' : 'hidden'} md:block max-w-6xl mx-auto space-y-3`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-volt" />
@@ -165,6 +179,13 @@ export const ProfileBudgetBar: React.FC = () => {
             </div>
           </div>
         )}
+        <button
+          type="button"
+          onClick={() => setEditing(false)}
+          className="md:hidden w-full h-11 rounded-lg bg-volt text-black text-sm font-bold"
+        >
+          Done
+        </button>
       </div>
     </div>
   );
