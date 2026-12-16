@@ -18,6 +18,7 @@ and get a ranked plan for what to fix, build and learn next. Every score points 
 ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e?logo=supabase&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
@@ -198,6 +199,8 @@ HireFlow is live and in soft launch. Next up:
 
 ## Author
 
-Built by **Mohit** ([@Mohit-Rocky-25](https://github.com/Mohit-Rocky-25)), B.Tech, India.
+Built by **Y. Mohit Sai** ([@Mohit-Rocky-25](https://github.com/Mohit-Rocky-25)), B.Tech, India.
 
-© 2026 Mohit. All rights reserved. No open-source license has been granted yet.
+## License
+
+Released under the [MIT License](LICENSE). Company names and logos belong to their owners and are used only to identify employers; catalogue data comes from public sources listed in the app.
