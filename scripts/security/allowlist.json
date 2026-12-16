@@ -12,8 +12,17 @@
     },
     {
       "pattern": "AIza[0-9A-Za-z_\\-]{35}",
-      "files": ["scripts/security/scan-secrets.mjs"],
+      "files": [
+        "scripts/security/scan-secrets.mjs"
+      ],
       "reason": "Regex pattern used inside the security detector itself."
+    },
+    {
+      "pattern": "server-key",
+      "files": [
+        "src/lib/ai/__tests__/aiExtraction.test.ts"
+      ],
+      "reason": "Literal placeholder passed as GEMINI_API_KEY to a mocked fetch in unit tests; never a real key."
     }
   ]
 }
