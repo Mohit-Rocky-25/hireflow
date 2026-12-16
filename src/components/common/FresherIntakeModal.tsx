@@ -185,7 +185,7 @@ export function FresherIntakeModal({ isOpen, onClose, onSave }: FresherIntakeMod
 
           <p className="text-[11px] text-text-muted leading-relaxed bg-surface-2/40 p-2.5 rounded-xl border border-border">
             <ShieldCheck className="w-3.5 h-3.5 text-accent inline mr-1 align-sub" aria-hidden="true" />
-            <strong>Zero-Egress Privacy:</strong> This profile is saved strictly on your local browser. It is used only to show calibrated cutoffs and remove irrelevant experience requirements.
+            <strong>Zero-Egress Privacy:</strong> This profile is saved strictly on your local browser. It is used only to show published cutoffs and remove irrelevant experience requirements.
           </p>
 
           {/* Footer Buttons */}

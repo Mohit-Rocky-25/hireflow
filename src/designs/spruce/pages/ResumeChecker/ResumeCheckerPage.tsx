@@ -473,7 +473,7 @@ export function SpruceResumeCheckerPage() {
                       <span className="sp-eyebrow text-sp-muted">Calibration Verdict</span>
                       <h2 className="sp-h2 text-sp-ink mt-0.5">{bandLabel(engineResult.band)}</h2>
                       <p className="sp-caption text-sp-muted mt-1">
-                        Calibrated for {targetTier} • {experienceLevel} • Best fit: {engineResult.bestFitTier}
+                        Checked against {targetTier} • {experienceLevel} • Best fit: {engineResult.bestFitTier}
                         {engineResult.applicationGuidance && (
                           <>
                             {' '}• Guidance: <strong className="text-sp-ink">{engineResult.applicationGuidance}</strong>
@@ -622,7 +622,7 @@ export function SpruceResumeCheckerPage() {
                           <SpecCell
                             label="Tier Fit"
                             value={formatDimSpec('tierFit', engineResult.subscores.tierFit ?? 0)}
-                            hint={engineResult.bestFitTier || 'Calibrated bar'}
+                            hint={engineResult.bestFitTier || 'Reference bar'}
                           />
                         </>
                       )}
