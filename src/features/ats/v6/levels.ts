@@ -9,6 +9,39 @@
 import type { SkillResult, EvidenceQuote } from '../engine/types';
 import { analyzeStatement } from '../engine/statementExtractor';
 import type { EvidenceLevel, RequirementAdvice } from './types';
+import { scanSkillMentions } from '../engine/jdSpecification';
+import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { AI_PIPELINE } from '../../../config/aiPipeline';
+
+// ---- AI evidence lock ----------------------------------------------------------------------
+// An AI reading may only point at evidence; it never decides what a line means. A line the AI
+// quotes counts for a skill only when the engine itself finds that skill named in the line (its
+// name or alias, an OR alternative, or a child such as MySQL for SQL), the line is really in the
+// resume, and the quote is long enough to locate. Everything else is dropped and turned into
+// advice, so an AI guess can never raise the Fit score.
+
+const normForQuote = (t: string) => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+
+/** Skill ids a quote may back up for this result. */
+function acceptableIds(sr: SkillResult): Set<string> {
+  const ids = new Set<string>([sr.skillId, ...(sr.orAlternatives ?? [])]);
+  for (const id of [...ids]) for (const child of NAMED_BY_CHILD[id] ?? []) ids.add(child);
+  return ids;
+}
+
+/** True when the engine finds one of the skill's names in the AI quote and the quote is in the resume. */
+export function aiQuoteIsLocked(sr: SkillResult, quote: string, resumeLines: ReadonlySet<string> | null): boolean {
+  const q = normForQuote(quote);
+  if (q.length < AI_PIPELINE.minQuoteChars || q.split(' ').length < AI_PIPELINE.minQuoteWords) return false;
+  if (resumeLines && ![...resumeLines].some((line) => line.includes(q))) return false;
+  const ids = acceptableIds(sr);
+  return scanSkillMentions(quote, undefined, { keepBrandTails: true }).some((m) => ids.has(m.skill.id));
+}
+
+/** Normalised resume lines for the lock's "is it really in the resume" check. */
+export function resumeLinesFor(sectionsText: string[]): Set<string> {
+  return new Set(sectionsText.flatMap((t) => t.split(/\r?\n/)).map(normForQuote).filter((l) => l.length > 0));
+}
 
 const WORK_SECTIONS = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
 const PROJECT_SECTIONS = new Set(['projects', 'project', 'achievements', 'research', 'publications']);
@@ -83,9 +116,25 @@ function normLine(text: string): string {
   return text.replace(/^[\s\-*•▪●◦]+/, '').trim();
 }
 
-export function levelForSkill(sr: SkillResult, mentions: DirectMention[] = [], bareLines: ReadonlySet<string> = new Set()): LevelResult {
+export function levelForSkill(
+  sr: SkillResult,
+  mentions: DirectMention[] = [],
+  bareLines: ReadonlySet<string> = new Set(),
+  resumeLines: ReadonlySet<string> | null = null
+): LevelResult {
   const levelOfQuote = (q: EvidenceQuote): EvidenceLevel => (bareLines.has(normLine(q.quote)) ? 'listed' : levelOfSection(q.section));
   const advice: RequirementAdvice[] = [];
+  // AI evidence lock: drop AI-read quotes the engine cannot tie to this skill.
+  const aiQuotes = sr.evidence.filter((q) => q.sourceType === 'AI_READ');
+  const lockedOut = aiQuotes.filter((q) => !aiQuoteIsLocked(sr, q.quote, resumeLines));
+  if (lockedOut.length > 0) {
+    sr = { ...sr, evidence: sr.evidence.filter((q) => !lockedOut.includes(q)) };
+    if (sr.evidence.length === 0 && sr.status !== 'missing') sr = { ...sr, status: 'missing' };
+    advice.push({
+      kind: 'implied',
+      text: `The AI reading suggested "${lockedOut[0].quote.slice(0, 90)}" shows ${sr.canonical}, but that line does not name it, so it was not counted. Name ${sr.canonical} in the bullet where you used it.`,
+    });
+  }
   const method = sr.matchResult?.matchMethod ?? null;
   const isGroup = (sr.orAlternatives?.length ?? 0) > 0;
   // An OR group's own alternatives satisfy it ("PostgreSQL or MySQL"); only real substitutes don't.

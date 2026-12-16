@@ -21,6 +21,13 @@ export const AI_PIPELINE = {
   softNicePoints: 0.5,
   softMaxBonus: 2,
   maxSoftRequirements: 4,
+  /**
+   * AI evidence lock (owner decision, 16 Dec 2026: no AI guesses in the score). A line the AI quotes
+   * counts only when the engine finds the skill named in it and the line is in the resume. Quotes
+   * shorter than this cannot be located reliably and never count.
+   */
+  minQuoteChars: 12,
+  minQuoteWords: 2,
   /** Client timeout for the AI call; after it the scan runs on rules alone. */
   requestTimeoutMs: 30_000,
   /** Successful AI readings kept per browser session, keyed by resume + JD. */
