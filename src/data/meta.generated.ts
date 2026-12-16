@@ -7,7 +7,7 @@ export const GENERATED_COMPANY_COUNTS = {
   "basicListings": 5,
   "sourcedProfiles": 121,
   "legacyProfiles": 110,
-  "employersWithRoles": 219,
+  "employersWithRoles": 218,
   "totalRoles": 2173,
   "liveOpenings": 522,
   "campusProgramRoles": 57

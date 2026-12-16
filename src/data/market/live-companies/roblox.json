@@ -7,53 +7,9 @@
   "sector": "Immersive Virtual Worlds & Real-Time Engine",
   "headquarters": "Remote - India",
   "website": "https://www.roblox.com",
-  "lastSyncedAt": "2026-12-13T15:45:35.834Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-16T13:18:40.893Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "gh-7856888",
-      "title": "Senior Data Analyst- Scaled Moderation",
-      "level": "Senior",
-      "desc": "Senior Data Analyst- Scaled Moderation at Roblox, Business Operations (BizOps) (Gurugram, Haryana, India). The posting centres on Grafana, SQL, Git and Python, plus 2 more skills. It asks for 7+ years of experience.",
-      "location": "Gurugram, Haryana, India",
-      "workplaceType": "unspecified",
-      "department": "Business Operations (BizOps)",
-      "source": "Official Roblox Greenhouse job board",
-      "sourceUrl": "https://careers.roblox.com/jobs/7856888?gh_jid=7856888",
-      "lastVerified": "2026-12-13T15:45:35.834Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "71e3da292f188f7ae517af5a71d00ba026dac6486bcf0b0d3309f9dfa808f104",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "SQL",
-        "Git",
-        "Python",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Grafana",
-        "SQL",
-        "Git",
-        "Python",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 7
-      }
-    }
-  ]
+  "roles": []
 }

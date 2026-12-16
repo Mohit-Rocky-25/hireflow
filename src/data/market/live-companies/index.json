@@ -1,5 +1,5 @@
 {
-  "lastSyncTimestamp": "2026-12-13T15:45:35.834Z",
+  "lastSyncTimestamp": "2026-12-16T13:18:40.893Z",
   "totalLiveRoles": 522,
   "companyCount": 46,
   "cadence": "3-days",
@@ -9,7 +9,7 @@
       "companyName": "CRED",
       "ats": "lever",
       "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Machine Learning",
         "SQL",
@@ -21,7 +21,7 @@
       "companyName": "Meesho",
       "ats": "lever",
       "liveRoleCount": 16,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Python",
         "Machine Learning",
@@ -36,7 +36,7 @@
       "companyName": "Groww",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -44,7 +44,7 @@
       "companyName": "InMobi",
       "ats": "greenhouse",
       "liveRoleCount": 10,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Machine Learning",
         "Generative AI",
@@ -59,7 +59,7 @@
       "companyName": "Stripe India",
       "ats": "greenhouse",
       "liveRoleCount": 13,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Distributed Systems",
         "ETL Pipelines",
@@ -74,15 +74,15 @@
       "companyName": "Datadog India",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
       "companyId": "mongodb",
       "companyName": "MongoDB India",
       "ats": "greenhouse",
-      "liveRoleCount": 50,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 51,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "MongoDB",
         "AWS",
@@ -97,7 +97,7 @@
       "companyName": "Elastic India",
       "ats": "greenhouse",
       "liveRoleCount": 7,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Prometheus",
         "Elasticsearch",
@@ -111,23 +111,23 @@
       "companyId": "gitlab",
       "companyName": "GitLab India",
       "ats": "greenhouse",
-      "liveRoleCount": 10,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 8,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "DevSecOps",
-        "Ruby",
         "CI/CD Pipelines",
         "Continuous Delivery",
-        "Kubernetes",
-        "Root Cause Analysis & Debugging"
+        "Ruby",
+        "Linux",
+        "Kubernetes"
       ]
     },
     {
       "companyId": "rubrik",
       "companyName": "Rubrik India",
       "ats": "greenhouse",
-      "liveRoleCount": 20,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 21,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Distributed Systems",
         "System Design",
@@ -141,15 +141,15 @@
       "companyId": "coinbase",
       "companyName": "Coinbase India",
       "ats": "greenhouse",
-      "liveRoleCount": 5,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 4,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Generative AI",
         "Security Compliance",
         "Go",
         "Java",
-        "Airflow",
-        "Feature Engineering"
+        "Feature Engineering",
+        "System Design"
       ]
     },
     {
@@ -157,7 +157,7 @@
       "companyName": "Paytm",
       "ats": "lever",
       "liveRoleCount": 14,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Grafana",
         "SQL",
@@ -171,8 +171,8 @@
       "companyId": "zscaler_india",
       "companyName": "Zscaler (India)",
       "ats": "greenhouse",
-      "liveRoleCount": 56,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 54,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Machine Learning",
         "AWS",
@@ -187,7 +187,7 @@
       "companyName": "Zeta Suite",
       "ats": "lever",
       "liveRoleCount": 13,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "System Design",
         "OAuth2 & JWT",
@@ -202,7 +202,7 @@
       "companyName": "Slice",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -210,7 +210,7 @@
       "companyName": "Glance",
       "ats": "greenhouse",
       "liveRoleCount": 4,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Generative AI",
         "Machine Learning",
@@ -225,7 +225,7 @@
       "companyName": "Druva",
       "ats": "greenhouse",
       "liveRoleCount": 3,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Python",
         "Go",
@@ -240,7 +240,7 @@
       "companyName": "Cyware Labs",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -248,7 +248,7 @@
       "companyName": "Reddit",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -256,7 +256,7 @@
       "companyName": "Pinterest",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -264,7 +264,7 @@
       "companyName": "Airbnb",
       "ats": "greenhouse",
       "liveRoleCount": 2,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Technical Leadership & Mentorship",
         "Grafana",
@@ -279,7 +279,7 @@
       "companyName": "LinkedIn",
       "ats": "lever",
       "liveRoleCount": 3,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -287,7 +287,7 @@
       "companyName": "Discord",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -295,37 +295,37 @@
       "companyName": "Spotify",
       "ats": "lever",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
       "companyId": "twilio",
       "companyName": "Twilio India",
       "ats": "greenhouse",
-      "liveRoleCount": 9,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 10,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Python",
         "Natural Language Processing",
+        "Root Cause Analysis & Debugging",
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
-        "AWS",
-        "GCP"
+        "AWS"
       ]
     },
     {
       "companyId": "okta",
       "companyName": "Okta India",
       "ats": "greenhouse",
-      "liveRoleCount": 74,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 77,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "AWS",
         "OAuth2 & JWT",
         "Machine Learning",
         "Java",
-        "System Design",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "System Design"
       ]
     },
     {
@@ -333,22 +333,22 @@
       "companyName": "PagerDuty",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
       "companyId": "databricks",
       "companyName": "Databricks India",
       "ats": "greenhouse",
-      "liveRoleCount": 37,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 38,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "AWS",
         "Azure",
         "GCP",
         "Machine Learning",
         "Python",
-        "Apache Spark"
+        "Computer Science Fundamentals"
       ]
     },
     {
@@ -356,7 +356,7 @@
       "companyName": "Instacart",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -364,7 +364,7 @@
       "companyName": "Affirm",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
@@ -372,7 +372,7 @@
       "companyName": "Anthropic",
       "ats": "greenhouse",
       "liveRoleCount": 5,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Feature Engineering",
         "Computer Science Fundamentals",
@@ -386,38 +386,31 @@
       "companyId": "roblox",
       "companyName": "Roblox",
       "ats": "greenhouse",
-      "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
-      "topSkills": [
-        "Grafana",
-        "SQL",
-        "Git",
-        "Python",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
-      ]
+      "liveRoleCount": 0,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
+      "topSkills": []
     },
     {
       "companyId": "gusto",
       "companyName": "Gusto",
       "ats": "greenhouse",
       "liveRoleCount": 0,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
       "companyId": "swiggy",
       "companyName": "Swiggy",
       "ats": "smartrecruiters",
-      "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 2,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
-        "Data Warehousing",
-        "Machine Learning",
-        "Kafka",
-        "Snowflake",
-        "AWS",
-        "Feature Engineering"
+        "CI/CD Pipelines",
+        "Java",
+        "Kotlin",
+        "Python",
+        "TypeScript",
+        "JavaScript"
       ]
     },
     {
@@ -425,7 +418,7 @@
       "companyName": "Freshworks",
       "ats": "smartrecruiters",
       "liveRoleCount": 9,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "High Availability & Fault Tolerance",
         "Microservices",
@@ -440,7 +433,7 @@
       "companyName": "Safe Security",
       "ats": "lever",
       "liveRoleCount": 11,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Cybersecurity",
         "Operating Systems",
@@ -455,7 +448,7 @@
       "companyName": "AlphaGrep Securities Private Limited",
       "ats": "greenhouse",
       "liveRoleCount": 3,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Linux",
         "Python",
@@ -470,7 +463,7 @@
       "companyName": "WorldQuant Research (India) Private Limited",
       "ats": "greenhouse",
       "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Data Governance & Quality",
         "Git",
@@ -485,7 +478,7 @@
       "companyName": "Smarsh India Private Limited",
       "ats": "lever",
       "liveRoleCount": 2,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Java",
         "Cybersecurity",
@@ -499,15 +492,15 @@
       "companyId": "nielseniq",
       "companyName": "NielsenIQ India Private Limited",
       "ats": "smartrecruiters",
-      "liveRoleCount": 28,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 31,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Python",
         "CI/CD Pipelines",
         "SQL",
         "Azure",
         "Jira & Agile",
-        "Machine Learning"
+        "Git"
       ]
     },
     {
@@ -515,7 +508,7 @@
       "companyName": "SGS India Private Limited",
       "ats": "smartrecruiters",
       "liveRoleCount": 2,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "AWS"
       ]
@@ -525,7 +518,7 @@
       "companyName": "Continental Automotive Components (India) Private Limited",
       "ats": "smartrecruiters",
       "liveRoleCount": 7,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Cross-Functional Collaboration",
         "Ansible",
@@ -540,7 +533,7 @@
       "companyName": "KLA-Tencor Software India Private Limited",
       "ats": "smartrecruiters",
       "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Unit Testing",
         "C++",
@@ -552,15 +545,15 @@
       "companyId": "sigmoid",
       "companyName": "Sigmoid Analytics Private Limited",
       "ats": "greenhouse",
-      "liveRoleCount": 26,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 24,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Machine Learning",
         "Python",
         "AWS",
-        "GCP",
         "Azure",
-        "Generative AI"
+        "GCP",
+        "SQL"
       ]
     },
     {
@@ -568,19 +561,19 @@
       "companyName": "InterviewBit Software Services Private Limited",
       "ats": "smartrecruiters",
       "liveRoleCount": 1,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": []
     },
     {
       "companyId": "renesas_india",
       "companyName": "Renesas Electronics India Private Limited",
       "ats": "smartrecruiters",
-      "liveRoleCount": 77,
-      "lastSyncedAt": "2026-12-13T15:45:35.834Z",
+      "liveRoleCount": 74,
+      "lastSyncedAt": "2026-12-16T13:18:40.893Z",
       "topSkills": [
         "Python",
-        "C++",
         "Computer Science Fundamentals",
+        "C++",
         "Cross-Functional Collaboration",
         "Feature Engineering",
         "Shell Scripting"
