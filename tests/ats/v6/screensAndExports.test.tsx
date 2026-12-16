@@ -5,6 +5,7 @@ import path from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { runAtsEngine } from '../../../src/features/ats/engine';
+import { SAMPLE_FIT, SAMPLE_GRADE, SAMPLE_SUMMARY, SAMPLE_REQUIREMENTS } from '../../../src/features/landing/premium/sampleScan';
 import {
   V6ChangesPanel,
   V6FitHeader,
@@ -175,9 +176,16 @@ describe('landing page sample report', () => {
     expect(level('python')).toBe('work');
     expect(level('a_b_testing')).toBe('missing');
     expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('listed');
-    const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
-    expect(landing).toContain('<CountUp value={41}');
-    expect(landing).toContain('Grade C');
+    // The landing page's worked example is this pair; its numbers and levels must match the engine.
+    expect(SAMPLE_FIT).toBe(v6.fit.value);
+    expect(SAMPLE_GRADE).toBe(v6.fit.grade);
+    expect(SAMPLE_SUMMARY).toBe(v6.summary);
+    const bySkill = Object.fromEntries(SAMPLE_REQUIREMENTS.map((r) => [r.skill, r.level]));
+    expect(bySkill['Python']).toBe(level('python'));
+    expect(bySkill['A/B Testing']).toBe(level('a_b_testing'));
+    expect(bySkill['SQL']).toBe(level('sql'));
+    expect(bySkill['Pandas']).toBe(level('pandas'));
+    expect(bySkill['Machine Learning']).toBe(level('machine_learning'));
   });
 });
 

@@ -3,7 +3,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { activeTabHref, MobileTabBar, PRIMARY_TABS } from './MobileTabBar';
-import { LEDGER_ROWS, LEDGER_CREDIT, ledgerFit, ledgerGrade } from '../../features/landing/EvidenceLedger';
+import { SAMPLE_REQUIREMENTS, SAMPLE_CREDIT, SAMPLE_FIT, SAMPLE_GRADE, sampleFit, sampleGrade } from '../../features/landing/premium/sampleScan';
 import { fitFromLevels, gradeFor } from '../../features/ats/v6/score';
 import { V6_PARAMS } from '../../features/ats/v6/params';
 
@@ -29,14 +29,17 @@ describe('Spruce phone shell', () => {
 });
 
 describe('Landing example scan', () => {
-  it('shows the Fit score and grade the V6 engine gives for the same rows', () => {
-    const rows = LEDGER_ROWS.map((r) => ({ tag: r.tag, level: r.level }));
-    expect(ledgerFit(LEDGER_ROWS)).toBe(fitFromLevels(rows, V6_PARAMS));
-    expect(ledgerGrade(ledgerFit(LEDGER_ROWS)).letter).toBe(gradeFor(ledgerFit(LEDGER_ROWS), false, V6_PARAMS));
+  it('shows the Fit score and grade the V6 formula gives for the same rows', () => {
+    const rows = SAMPLE_REQUIREMENTS.map((r) => ({ tag: 'required' as const, level: r.level }));
+    expect(sampleFit(SAMPLE_REQUIREMENTS)).toBe(fitFromLevels(rows, V6_PARAMS));
+    expect(sampleFit(SAMPLE_REQUIREMENTS)).toBe(SAMPLE_FIT);
+    expect(sampleGrade(SAMPLE_FIT)).toBe(gradeFor(SAMPLE_FIT, false, V6_PARAMS));
+    expect(SAMPLE_GRADE).toBe(sampleGrade(SAMPLE_FIT));
   });
 
   it('uses V6 credits for each level', () => {
-    expect(LEDGER_CREDIT.project).toBe(V6_PARAMS.thetaProject);
-    expect(LEDGER_CREDIT.listed).toBe(V6_PARAMS.thetaListed);
+    expect(SAMPLE_CREDIT.project).toBe(V6_PARAMS.thetaProject);
+    expect(SAMPLE_CREDIT.listed).toBe(V6_PARAMS.thetaListed);
   });
 });
+
