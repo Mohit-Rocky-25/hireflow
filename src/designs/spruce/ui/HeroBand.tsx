@@ -24,11 +24,11 @@ export function HeroBand({
   return (
     <section
       className={`sp-hero-band w-full border-b border-sp-forest ${
-        compact ? 'py-8' : 'py-12 sm:py-16'
+        compact ? 'py-6 md:py-8' : 'py-10 sm:py-16'
       } ${className}`}
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {breadcrumb && <div className="mb-4">{breadcrumb}</div>}
+        {breadcrumb && <div className="md:mb-4">{breadcrumb}</div>}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className={rightCard ? 'lg:col-span-7' : 'lg:col-span-12'}>
             {eyebrow && <div className="mb-3">{eyebrow}</div>}

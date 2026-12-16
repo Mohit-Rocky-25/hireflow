@@ -1,18 +1,8 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SpruceShell } from '../layout/SpruceShell';
-import {
-  HeroBand,
-  EditorialBadge,
-  Button,
-  Card,
-  StatBlock,
-  StatChip,
-  MintPanel,
-  Eyebrow,
-  StatusChip,
-} from '../ui';
-import { SpruceIllustrations } from '../illustrations';
+import { Button } from '../ui';
+import { EvidenceLedger } from '../../../features/landing/EvidenceLedger';
 import { LANDING_TOP_COMPANIES } from '../../../data/landingCompanies';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
 import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
@@ -28,115 +18,77 @@ export function LandingPage() {
 
   return (
     <SpruceShell>
-      {/* ── 1. Marketing Hero Section ── */}
-      <HeroBand
-        eyebrow={
-          <div className="flex items-center gap-2">
-            <EditorialBadge>Candidate Career Decision Suite</EditorialBadge>
+      {/* ── 1. Hero: what HireFlow does, shown on a sample scan ── */}
+      <section className="sp-landing-hero relative overflow-hidden border-b border-sp-hairline">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-10 md:pt-16 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6">
+            <h1 className="sp-landing-title text-sp-ink text-balance">
+              Your resume, read the way a screener reads it.
+            </h1>
+            <p className="mt-4 md:mt-5 sp-body-lg text-sp-body max-w-[34rem] text-pretty">
+              Paste a job post. HireFlow checks every skill it asks for against what your resume shows: at work, in a
+              project, or only in a list. Then it tells you what to fix first.
+            </p>
+            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3">
+              <Button variant="primary" className="w-full sm:w-auto h-12" onClick={() => navigate('/tools/resume-checker')}>
+                Check my resume
+              </Button>
+              <Button variant="outline" className="w-full sm:w-auto h-12" onClick={() => navigate('/demo')}>
+                Explore {TOTAL_COMPANIES} companies
+              </Button>
+            </div>
+            <p className="mt-3 sp-caption text-sp-muted">Free for students. No sign-up needed to scan.</p>
           </div>
-        }
-        headline={
-          <>
-            Take control of your <span className="text-sp-lime-hero">career</span>.
-          </>
-        }
-        lead={
-          <>
-            Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
-            <strong className="text-white font-semibold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
-            <strong className="text-white font-semibold">{TOTAL_ROLES}</strong> calibrated roles across active recruiters — all completely free.
-          </>
-        }
-        actions={
-          <>
-            <Button variant="primary" onClick={() => navigate('/demo')}>
-              Try TalentLens
-            </Button>
-            <Button variant="onBand" onClick={() => navigate('/tools/resume-checker')}>
-              ATS Roaster
-            </Button>
-            <Button variant="onBand" onClick={() => navigate('/tools')}>
-              Decision Suite
-            </Button>
-          </>
-        }
-        rightCard={
-          <Card className="shadow-sp-4 p-6 bg-sp-surface text-sp-ink border-sp-hairline">
-            <div className="flex items-center justify-between pb-3 border-b border-sp-hairline">
-              <span className="sp-caption text-sp-muted uppercase font-semibold">Live ATS Preview</span>
-              <StatusChip status="partial" label="Scan Complete" />
-            </div>
-            <div className="my-5">
-              <StatBlock figure="42%" label="Example JD Match (estimate)" isScore withArrowMotif />
-            </div>
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-sp-body">Webpack / Bundler</span>
-                <StatusChip status="missing" label="Missing Gap" />
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-sp-body">Distributed Systems Proof</span>
-                <StatusChip status="partial" label="Partial Metric" />
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-sp-body">Core TypeScript</span>
-                <StatusChip status="matched" label="Verified" />
-              </div>
-            </div>
-          </Card>
-        }
-      />
-
-      {/* ── 2. Stats Strip ── */}
-      <section className="py-12 bg-sp-canvas">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <MintPanel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              <StatBlock
-                figure={`${TOTAL_COMPANIES}`}
-                label="Employer Profiles"
-                withArrowMotif
-              />
-              <StatChip
-                figure={TOTAL_ROLES}
-                label="Calibrated Roles"
-              />
-              <StatChip
-                figure="6-Layer"
-                label="Deep ATS Audit"
-              />
-              <StatChip
-                figure={`${TOTAL_CAMPUS_PROGRAMS}`}
-                label="Campus Programs"
-              />
-            </div>
-          </MintPanel>
+          <div className="lg:col-span-6">
+            <EvidenceLedger />
+          </div>
         </div>
       </section>
 
-      {/* ── 3. Calibrated Employers ── */}
-      <section className="py-8 bg-sp-canvas border-b border-sp-hairline">
+      {/* ── 2. What is inside, as numbers ── */}
+      <section className="py-8 md:py-12 bg-sp-canvas" aria-label="What HireFlow covers">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <Eyebrow>
-              {PLATFORM_DATA_META.companyCounts.fullProfiles} Detailed Company Profiles &amp;{' '}
-              {PLATFORM_DATA_META.companyCounts.basicListings} Directory Listings
-            </Eyebrow>
-            <Link to="/demo" className="sp-caption text-sp-primary-text font-semibold hover:underline">
-              View Data Disclosures
+          <dl className="app-rail grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {[
+              { figure: `${TOTAL_COMPANIES}`, label: 'Employer profiles from public sources' },
+              { figure: TOTAL_ROLES, label: 'Roles you can score against' },
+              { figure: `${TOTAL_CAMPUS_PROGRAMS}`, label: 'Campus programs and hiring drives' },
+              { figure: '4', label: 'Evidence levels per skill' },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="min-w-[11rem] flex flex-col-reverse rounded-sp-xl border border-sp-hairline bg-sp-canvas-soft px-4 py-4"
+              >
+                <dt className="sp-caption text-sp-muted">{stat.label}</dt>
+                <dd className="font-[family-name:var(--font-sp-serif)] text-[30px] md:text-[34px] leading-none font-semibold text-sp-ink tabular-nums mb-2">
+                  {stat.figure}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ── 3. Companies with full profiles ── */}
+      <section className="pb-10 md:pb-12 bg-sp-canvas border-b border-sp-hairline">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="flex items-baseline justify-between mb-3 gap-3">
+            <h2 className="sp-ui-label text-sp-ink">Start with a company</h2>
+            <Link to="/demo" className="sp-caption text-sp-primary-text font-semibold hover:underline shrink-0">
+              See all
             </Link>
           </div>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="app-rail flex flex-wrap items-center gap-2 sm:gap-2.5">
             {TOP_COMPANIES.map((company) => (
               <Link
                 key={company.id}
                 to={`/demo/company/${company.id}`}
-                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-sp-lg border border-sp-hairline-strong bg-sp-surface sp-ui-sm text-sp-ink hover:border-sp-primary-text hover:bg-sp-mint-50 transition-colors select-none"
+                className="inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-sp-hairline-strong bg-sp-surface sp-ui-sm text-sp-ink hover:border-sp-primary-text hover:bg-sp-mint-50 active:bg-sp-mint-100 transition-colors select-none"
               >
-                <span className="w-5 h-5 rounded-full bg-sp-mint-100 text-sp-primary-text flex items-center justify-center font-bold text-[10px]">
+                <span className="w-6 h-6 rounded-full bg-sp-mint-100 text-sp-primary-text flex items-center justify-center font-bold text-[11px]">
                   {company.name.charAt(0)}
                 </span>
-                <span className="font-medium">{company.name}</span>
+                <span className="font-medium whitespace-nowrap">{company.name}</span>
               </Link>
             ))}
           </div>

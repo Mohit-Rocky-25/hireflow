@@ -254,7 +254,7 @@ export function PublicNavbar() {
       {/* ── Right: Compact Nav Menu (under 1100px) + Sign In or My Space + Account Chip ── */}
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
         {/* Compact dropdown trigger below 1100px */}
-        <div className="relative min-[1100px]:hidden" ref={compactRef}>
+        <div className="relative max-md:hidden min-[1100px]:hidden" ref={compactRef}>
           <button
             type="button"
             aria-label="Open the tools menu"

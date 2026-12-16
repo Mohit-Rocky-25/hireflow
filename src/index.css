@@ -7,6 +7,7 @@
 @import "./designs/spruce/tokens.css";
 @import "./styles/workspace-tokens.css";
 @import "./styles/density.css";
+@import "./styles/appShell.css";
 
 /* ── Fluid Typography Roles (R-TYPE-2, R-TYPE-3) ── */
 .text-role-display {

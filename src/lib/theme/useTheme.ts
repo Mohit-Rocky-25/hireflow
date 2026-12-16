@@ -40,6 +40,9 @@ export function applyThemeAndDesign(mode: Mode, design: Design): 'light' | 'dark
 
   document.documentElement.setAttribute('data-theme', resolved);
   document.documentElement.setAttribute('data-design', design);
+  // The phone's status bar takes the page's own top colour.
+  const bar = design === 'spruce' ? (resolved === 'light' ? '#FFFFFF' : '#0B1410') : '#090907';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
   return resolved;
 }
 

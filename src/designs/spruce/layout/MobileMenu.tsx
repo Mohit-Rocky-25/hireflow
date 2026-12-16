@@ -72,9 +72,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
         {/* Quick Action CTAs */}
         <div className="flex flex-col gap-2.5 pt-4 border-t border-sp-hairline">
-          <Link to="/demo" onClick={onClose} className="w-full">
+          <Link to="/tools/resume-checker" onClick={onClose} className="w-full">
             <Button variant="primary" className="w-full">
-              Try TalentLens
+              Check my resume
             </Button>
           </Link>
           <Link to="/tools" onClick={onClose} className="w-full">
