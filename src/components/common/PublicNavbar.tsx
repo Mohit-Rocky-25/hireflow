@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { UserAvatar } from './UserAvatar';
 import { demoModeAvailable } from '../../features/auth/demoAvailability';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
@@ -53,7 +54,7 @@ import { useCloudSyncStore } from '@/lib/cloud/useCloudSyncStore';
 export function PublicNavbar() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { status, email, displayName, avatarUrl, isDemo, signOut, deleteAllCloudData, openSignIn } = useAuthStore();
+  const { status, email, displayName, isDemo, signOut, deleteAllCloudData, openSignIn } = useAuthStore();
   const { workspaces, activeWorkspaceId, setActive } = useResumeStore();
   const cloudSyncPhase = useCloudSyncStore((s) => s.phase);
 
@@ -339,13 +340,7 @@ export function PublicNavbar() {
                 aria-label="Account menu"
                 className="h-[38px] pl-1 pr-3 max-sm:pr-1 rounded-full border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 flex items-center gap-2 transition-colors cursor-pointer"
               >
-                {avatarUrl ? (
-                  <img src={avatarUrl} alt="" className="w-7 h-7 rounded-full object-cover" />
-                ) : (
-                  <div className="w-7 h-7 rounded-full bg-[#faff69]/10 text-[#faff69] flex items-center justify-center font-bold text-xs">
-                    {firstName.charAt(0).toUpperCase()}
-                  </div>
-                )}
+                <UserAvatar name={displayName} email={email} size={30} />
                 <span className="text-[13px] font-semibold text-[#f1f1e8] max-sm:hidden">
                   {firstName}
                 </span>
@@ -354,13 +349,12 @@ export function PublicNavbar() {
               {/* Account Chip Menu */}
               {chipMenuOpen && (
                 <div className="absolute right-0 top-12 w-64 p-3 rounded-2xl border border-[#24241c] bg-[#10100d] shadow-2xl text-xs z-50 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="pb-2.5 mb-2.5 border-b border-[#24241c]">
-                    <div className="font-semibold text-sm text-[#f1f1e8]">{displayName || 'Candidate'}</div>
-                    {email && (
-                      <div className="text-[11px] text-[#9b9b8c] font-mono truncate mt-0.5">
-                        {email}
-                      </div>
-                    )}
+                  <div className="pb-3 mb-2.5 border-b border-[#24241c] flex items-center gap-3">
+                    <UserAvatar name={displayName} email={email} size={40} />
+                    <div className="min-w-0">
+                      <div className="font-semibold text-sm text-[#f1f1e8] truncate">{displayName || 'Candidate'}</div>
+                      {email && <div className="text-[11px] text-[#9b9b8c] truncate mt-0.5">{email}</div>}
+                    </div>
                   </div>
 
                   {/* Active Resume Track Select */}

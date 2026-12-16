@@ -5,7 +5,7 @@ import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useBriefProgressStore } from '@/store/briefProgressStore';
 import { humanizeEnum } from '@/lib/ui/copy';
 import { toast } from '@/components/ui/Toast';
-import { Plus, Trash2, Search, FolderGit2, ArrowUpRight } from 'lucide-react';
+import { Plus, Trash2, Search } from 'lucide-react';
 import type { PlanItem, PlanStatus, PlanKind } from '@/domain/types';
 import { rescanUrlForAudit } from './mySpaceLinks';
 
@@ -303,7 +303,6 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
         <section className="border border-[var(--ms-border)] rounded-xl bg-[var(--ms-surface)] p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-[var(--ms-border)] pb-3">
             <h3 className="text-base font-bold text-[var(--ms-ink)] inline-flex items-center gap-2">
-              <FolderGit2 className="w-4 h-4 text-[var(--ms-accent-text)]" />
               <span>Projects &amp; Verification Briefs</span>
             </h3>
             <Link
@@ -311,7 +310,6 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
               className="text-xs font-semibold text-[var(--ms-accent-text)] hover:underline inline-flex items-center gap-1"
             >
               <span>Manage in Build Briefs</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           <div className="divide-y divide-[var(--ms-hairline)]">

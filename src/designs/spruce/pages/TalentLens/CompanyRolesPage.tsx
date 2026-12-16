@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useScrollToResult } from '../../../../lib/useScrollToResult';
 import { requireSignIn } from '../../../../features/auth/signInGate';
 import { useParams, useNavigate } from 'react-router-dom';
 import { SpruceShell } from '../../layout/SpruceShell';
@@ -72,9 +73,10 @@ export function SpruceCompanyRolesPage() {
       const res = analyzeRoleMatch(activeResumeText, company, selectedRole);
       setAnalysisResult(res);
       setIsAnalyzing(false);
-      window.scrollTo({ top: 400, behavior: 'smooth' });
     }, 0);
   };
+
+  const resultTopRef = useScrollToResult<HTMLDivElement>(analysisResult);
 
   const roleTableData = company.roles.map((role) => ({
     title: role.title,
@@ -192,6 +194,7 @@ export function SpruceCompanyRolesPage() {
 
         {/* 6-Dimension Deep Analysis Result View per Appendix 5.10 */}
         {analysisResult && (
+          <div ref={resultTopRef}>
           <Card className="p-8 bg-sp-surface space-y-8 animate-fade-in border-2 border-sp-primary/40">
             {/* The Roaster's V6 report for this role (D2): same Fit, grade and fixes as the Roaster. */}
             {analysisResult.v6 && (
@@ -428,6 +431,7 @@ export function SpruceCompanyRolesPage() {
               </Accordion>
             </div>
           </Card>
+          </div>
         )}
       </div>
     </SpruceShell>

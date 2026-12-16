@@ -62,3 +62,26 @@
   background-color: var(--sp-mint-100) !important;
   color: var(--sp-ink) !important;
 }
+
+/* My Space has one design (owner decision, 16 Dec 2026): Neon Volt with a sky accent, whatever
+   design the rest of the site is set to. Declared on the page root so it beats the Spruce mapping. */
+.ms-root {
+  --ms-canvas: #090907;
+  --ms-surface: #10100d;
+  --ms-surface-2: #16160f;
+  --ms-hairline: #1b1b15;
+  --ms-border: #24241c;
+  --ms-border-strong: #34342a;
+  --ms-ink: #f1f1e8;
+  --ms-body: #b6b6a8;
+  --ms-muted: #9b9b8c;
+  --ms-accent: #faff69;
+  --ms-accent-hover: #ebf059;
+  --ms-accent-text: #faff69;
+  --ms-on-accent: #090907;
+  --ms-sky: #7cc8ff;
+  --ms-success: #34d399;
+  --ms-danger: #ff8a70;
+  --ms-warning: #fbbf24;
+  color-scheme: dark;
+}

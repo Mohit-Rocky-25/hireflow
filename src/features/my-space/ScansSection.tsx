@@ -6,7 +6,6 @@ import { formatDelta } from '@/features/journal/deltaEngine';
 import { InspectorView } from '@/features/inspector/HistoricalResumeInspector';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import type { AuditEntry } from '@/domain/types';
-import { Zap, Eye, ShieldCheck, ArrowUpRight, FileSearch } from 'lucide-react';
 
 interface ScansSectionProps {
   selectedAuditId: string | null;
@@ -99,7 +98,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                 <div
                   key={audit.id}
                   onClick={() => onSelectAudit(audit.id)}
-                  className="py-3.5 px-3 -mx-3 rounded-lg flex items-center justify-between gap-4 hover:bg-[var(--ms-surface-2)] cursor-pointer transition-colors group"
+                  className="py-3.5 px-3 -mx-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[var(--ms-surface-2)] cursor-pointer transition-colors group"
                 >
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-[var(--ms-ink)] group-hover:text-[var(--ms-accent-text)] transition-colors truncate">
@@ -119,7 +118,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:shrink-0">
                     {(audit.findingsJson as { v6?: { fit?: { withheld?: boolean } } } | null)?.v6?.fit?.withheld ? (
                     <span className="text-base font-bold text-[var(--ms-ink)]">Not scored</span>
                     ) : (
@@ -157,8 +156,8 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                       />
                     </div>
 
-                    <span className="text-xs text-[var(--ms-muted)] group-hover:text-[var(--ms-ink)] transition-colors ml-1 font-mono">
-                      Inspect &rarr;
+                    <span className="text-xs font-semibold text-[var(--ms-muted)] group-hover:text-[var(--ms-ink)] transition-colors ml-1">
+                      Inspect
                     </span>
                   </div>
                 </div>
@@ -209,7 +208,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   : 'text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]'
               }`}
             >
-              <Zap className="w-3 h-3 text-[var(--ms-accent-text)]" />
               ATS Scans ({atsAudits.length})
             </button>
             <button
@@ -221,7 +219,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   : 'text-[var(--ms-muted)] hover:text-[var(--ms-success)]]'
               }`}
             >
-              <Eye className="w-3 h-3 text-[var(--ms-success)]" />
               TalentLens ({talentLensAudits.length})
             </button>
           </div>
@@ -230,7 +227,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
 
       {auditsList.length === 0 ? (
         <div className="py-12 text-center border border-[var(--ms-border)] rounded-xl bg-[var(--ms-surface)] p-8 space-y-4">
-          <FileSearch className="w-10 h-10 text-[var(--ms-muted)] mx-auto" />
           <div>
             <h3 className="text-base font-bold text-[var(--ms-ink)]">No Scans Recorded Yet</h3>
             <p className="text-[var(--ms-muted)] text-xs mt-1 max-w-md mx-auto leading-relaxed">
@@ -262,7 +258,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--ms-border)]">
                 <div className="flex items-center gap-2.5">
                   <div className="w-6 h-6 rounded-md bg-[var(--ms-accent)]/10 border border-[var(--ms-accent)]/30 flex items-center justify-center shrink-0">
-                    <Zap className="w-3.5 h-3.5 text-[var(--ms-accent-text)]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -284,7 +279,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   className="text-xs font-mono font-bold text-[var(--ms-accent-text)] hover:underline flex items-center gap-1 self-start sm:self-auto shrink-0"
                 >
                   <span>New scan</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -312,7 +306,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--ms-border)]">
                 <div className="flex items-center gap-2.5">
                   <div className="w-6 h-6 rounded-md bg-[var(--ms-success)]/10 border border-[var(--ms-success)]/30 flex items-center justify-center shrink-0">
-                    <Eye className="w-3.5 h-3.5 text-[var(--ms-success)]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -334,7 +327,6 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   className="text-xs font-mono font-bold text-[var(--ms-success)] hover:underline flex items-center gap-1 self-start sm:self-auto shrink-0"
                 >
                   <span>New TalentLens scan</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 

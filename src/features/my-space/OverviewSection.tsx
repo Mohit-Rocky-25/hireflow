@@ -8,17 +8,7 @@
 
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  Compass,
-  FileSearch,
-  Hammer,
-  Map as MapIcon,
-  TrendingDown,
-  TrendingUp,
-} from 'lucide-react';
+import { UserAvatar } from '@/components/common/UserAvatar';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuthStore } from '@/features/auth/useAuthStore';
@@ -47,12 +37,24 @@ interface OverviewSectionProps {
   briefProgressOverride?: ReturnType<typeof useBriefProgressStore.getState>['progress'];
 }
 
-const card = 'rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)]';
-const eyebrow = 'text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ms-muted)]';
+const card = 'rounded-[20px] border border-[var(--ms-border)] bg-[var(--ms-surface)]';
+const label = 'text-[12.5px] font-semibold text-[var(--ms-muted)]';
 const linkBtn =
-  'inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--ms-accent-text)] hover:underline underline-offset-4 cursor-pointer';
+  'inline-flex items-center text-[13px] font-semibold text-[var(--ms-accent-text)] hover:underline underline-offset-4 cursor-pointer';
+const chipBtn =
+  'inline-flex items-center h-8 px-3 rounded-full border border-[var(--ms-border)] text-[12.5px] font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)] hover:text-[var(--ms-accent-text)] transition-colors motion-reduce:transition-none';
 
 const SEVERITY_LABEL: Record<number, string> = { 3: 'High impact', 2: 'Medium impact', 1: 'Low impact' };
+const SEVERITY_TONE: Record<number, string> = {
+  3: 'text-[var(--ms-danger)] bg-[var(--ms-danger)]/10',
+  2: 'text-[var(--ms-warning)] bg-[var(--ms-warning)]/10',
+  1: 'text-[var(--ms-muted)] bg-[var(--ms-surface-2)]',
+};
+
+function greeting(now = new Date()): string {
+  const h = now.getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
 
 function fmtPts(pts: number): string {
   return `${pts > 0 ? '+' : pts < 0 ? '−' : ''}${Math.abs(pts)} pts`;
@@ -69,8 +71,8 @@ function fmtDate(iso: string): string {
 
 function SectionHeading({ title, action }: { title: string; action?: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 mb-3">
-      <h2 className="text-[15px] font-semibold text-[var(--ms-ink)]">{title}</h2>
+    <div className="flex items-baseline justify-between gap-3 mb-3.5">
+      <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ms-ink)]">{title}</h2>
       {action}
     </div>
   );
@@ -89,15 +91,20 @@ function Sparkline({ scores }: { scores: number[] }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-14" role="img" aria-label={`Score trend: ${scores.join(', ')}`}>
       <line x1="0" y1={h - 4} x2={w} y2={h - 4} stroke="var(--ms-hairline)" />
+      <polygon
+        points={`${pts[0][0]},${h - 4} ${pts.map((p) => p.join(',')).join(' ')} ${last[0]},${h - 4}`}
+        fill="var(--ms-sky)"
+        opacity="0.08"
+      />
       <polyline
         points={pts.map((p) => p.join(',')).join(' ')}
         fill="none"
-        stroke="var(--ms-accent)"
+        stroke="var(--ms-sky)"
         strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      <circle cx={last[0]} cy={last[1]} r="3.5" fill="var(--ms-accent)" />
+      <circle cx={last[0]} cy={last[1]} r="4" fill="var(--ms-accent)" />
     </svg>
   );
 }
@@ -199,17 +206,23 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const deltaPts = focusAudit?.delta?.overallDeltaPts ?? null;
   const focusTitle = focusAudit ? [focusAudit.jd.company, focusAudit.jd.roleTitle].filter(Boolean).join(' · ') || 'General scan' : '';
 
+  const planDone = planList.filter((p) => p.status === 'done').length;
+  const stats: { label: string; value: string; hint?: string }[] = [
+    { label: 'Scans', value: String(auditsList.length) },
+    { label: 'Best fit', value: bestAudit ? String(bestAudit.overallScore) : '–', hint: bestAudit ? 'of 100' : undefined },
+    { label: 'Open gaps', value: focusAudit ? String(openGaps.length) : '–', hint: focusAudit ? 'best job' : undefined },
+    { label: 'Plan', value: planList.length ? `${planDone}/${planList.length}` : '0', hint: planList.length ? 'done' : undefined },
+  ];
+
   // Tools, each with a line about where the user stands in it.
   const tools = [
     {
       label: 'ATS Roaster',
-      icon: FileSearch,
       to: focusAudit ? rescanUrlForAudit(focusAudit) : '/tools/resume-checker',
       line: focusAudit ? `Last scan ${fmtDate(focusAudit.createdAt)} · ${focusAudit.overallScore}/100` : 'Score your resume against a job',
     },
     {
       label: 'Build Briefs',
-      icon: Hammer,
       to: topSkillGap ? `/tools/build-briefs?q=${encodeURIComponent(gapSkillName(topSkillGap))}` : '/tools/build-briefs',
       line: buildingBriefs > 0
         ? `${buildingBriefs} in progress`
@@ -217,99 +230,115 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     },
     {
       label: 'Opportunities',
-      icon: Award,
       to: topSkillGap ? `/tools/credential-engine?q=${encodeURIComponent(gapSkillName(topSkillGap))}` : '/tools/credential-engine',
       line: topSkillGap ? `Courses and programs for ${gapSkillName(topSkillGap)}` : 'Courses, programs and fellowships',
     },
     {
       label: 'TalentLens',
-      icon: Compass,
       to: '/demo',
       line: 'See how you match roles at real companies',
     },
     {
       label: 'Career Path',
-      icon: MapIcon,
       to: '/tools/career-path',
       line: 'Levels, ladders and a roadmap to your target role',
     },
   ];
 
+
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {/* ── Greeting ─────────────────────────────────────────── */}
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2.5 mb-2">
-            <span className={eyebrow}>My Space</span>
+      <header className="flex flex-col sm:flex-row sm:items-center gap-5">
+        <UserAvatar name={displayName} size={64} className="max-sm:hidden" />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+            <span className={label}>My Space</span>
             <WorkspaceStatusPill isDemoOverride={authOverride?.isDemo} statusOverride={authOverride?.status} />
           </div>
-          <h1 className="text-[34px] sm:text-[40px] leading-[1.1] tracking-[-0.02em] font-bold text-[var(--ms-ink)]">
-            {firstName}
+          <h1 className="text-[30px] sm:text-[40px] leading-[1.08] tracking-[-0.025em] font-bold text-[var(--ms-ink)] break-words">
+            {greeting()}, {firstName}
           </h1>
-          <p className="text-[16px] leading-[1.6] text-[var(--ms-body)] max-w-[64ch] mt-2">{summarySentence}</p>
+          <p className="text-[15px] sm:text-[16px] leading-[1.6] text-[var(--ms-body)] max-w-[62ch] mt-2">{summarySentence}</p>
         </div>
       </header>
 
+      {/* ── At a glance ──────────────────────────────────────── */}
+      <section aria-label="At a glance" className={`${card} grid grid-cols-2 lg:grid-cols-4 overflow-hidden`}>
+        {stats.map((st, i) => (
+          <div
+            key={st.label}
+            className={`px-5 py-4 sm:px-6 sm:py-5 min-w-0 border-[var(--ms-hairline)] ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'max-lg:border-t' : ''} ${i === 2 ? 'lg:border-l' : ''}`}
+          >
+            <div className={label}>{st.label}</div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="text-[28px] sm:text-[32px] leading-none font-bold tabular-nums tracking-[-0.02em] text-[var(--ms-ink)]">{st.value}</span>
+              {st.hint && <span className="text-[12px] text-[var(--ms-muted)] truncate">{st.hint}</span>}
+            </div>
+          </div>
+        ))}
+      </section>
+
       {/* ── Next step + where you stand ──────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-4">
-        <section aria-label="Your next step" className={`${card} p-6 sm:p-7 flex flex-col justify-between gap-6 border-[var(--ms-accent)]/35`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-4">
+        <section
+          aria-label="Your next step"
+          className="relative overflow-hidden rounded-[20px] border border-[var(--ms-accent)]/30 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(250,255,105,0.10),transparent_55%),var(--ms-surface)] p-6 sm:p-8 flex flex-col justify-between gap-7"
+        >
           <div>
-            <div className={`${eyebrow} text-[var(--ms-accent-text)]`}>Your next step</div>
-            <h2 className="mt-2 text-[22px] leading-snug font-bold text-[var(--ms-ink)]">{nextAction.title}</h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--ms-body)] max-w-[56ch]">{nextAction.description}</p>
+            <div className="text-[12.5px] font-semibold text-[var(--ms-accent-text)]">Your next step</div>
+            <h2 className="mt-2 text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] font-bold text-[var(--ms-ink)]">{nextAction.title}</h2>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--ms-body)] max-w-[54ch]">{nextAction.description}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => goToAction(nextAction.actionUrl)}
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-full font-semibold text-sm bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none cursor-pointer"
+              className="inline-flex items-center h-11 px-6 rounded-full font-semibold text-sm bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none cursor-pointer"
             >
               {nextAction.buttonText}
-              <ArrowRight className="w-4 h-4" />
             </button>
             {auditsList.length > 0 && (
-              <button type="button" onClick={() => onNavigateSection('plan')} className={linkBtn}>
+              <button type="button" onClick={() => onNavigateSection('plan')} className={chipBtn + ' h-11 px-5'}>
                 Open my plan
               </button>
             )}
           </div>
         </section>
 
-        <section aria-label="Where you stand" className={`${card} p-6`}>
-          <div className={eyebrow}>Where you stand</div>
+        <section aria-label="Where you stand" className={`${card} p-6 sm:p-7 flex flex-col`}>
+          <div className={label}>Where you stand</div>
           {focusAudit ? (
             <>
-              <div className="mt-1.5 text-[13px] text-[var(--ms-muted)] truncate" title={focusTitle}>{focusTitle}</div>
-              <div className="mt-3 flex items-end gap-3">
-                <div className="text-[52px] leading-none font-bold tabular-nums text-[var(--ms-ink)]">{focusAudit.overallScore}</div>
-                <div className="pb-1.5 text-sm text-[var(--ms-muted)]">of 100</div>
+              <div className="mt-1 text-[13.5px] font-medium text-[var(--ms-body)] truncate" title={focusTitle}>{focusTitle}</div>
+              <div className="mt-4 flex items-end gap-2.5">
+                <div className="text-[64px] leading-[0.85] font-bold tabular-nums tracking-[-0.04em] text-[var(--ms-ink)]">{focusAudit.overallScore}</div>
+                <div className="pb-1 text-sm text-[var(--ms-muted)]">of 100</div>
                 {deltaPts !== null && deltaPts !== 0 && (
                   <span
-                    className={`mb-1.5 ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                    className={`mb-1 ml-auto rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${
                       deltaPts > 0
                         ? 'text-[var(--ms-success)] bg-[var(--ms-success)]/10'
                         : 'text-[var(--ms-danger)] bg-[var(--ms-danger)]/10'
                     }`}
                     title="Change since your previous scan for this job"
                   >
-                    {deltaPts > 0 ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
                     {fmtPts(deltaPts)}
                   </span>
                 )}
               </div>
-              <div className="mt-3">
+              <div className="mt-4 flex-1">
                 <Sparkline scores={focusHistory} />
                 {focusHistory.length < 2 && (
                   <p className="text-xs text-[var(--ms-muted)]">Scan this job again after you update your resume to see your trend.</p>
                 )}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className={linkBtn}>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className={chipBtn}>
                   Open report
                 </button>
-                <Link to={rescanUrlForAudit(focusAudit)} className={linkBtn}>
-                  Re-scan <ArrowUpRight className="w-3.5 h-3.5" />
+                <Link to={rescanUrlForAudit(focusAudit)} className={chipBtn}>
+                  Re-scan
                 </Link>
               </div>
             </>
@@ -334,7 +363,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           <SectionHeading
             title={openGaps.length > 0 ? `Gaps to close (${openGaps.length})` : 'Gaps to close'}
             action={
-              <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+              <button type="button" onClick={() => onSelectAudit(focusAudit.id)} className="text-[13px] font-medium text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
                 Full report
               </button>
             }
@@ -349,28 +378,25 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 const inPlan = plannedGapIds.has(gap.id);
                 const pending = gapOverlay[gap.id]?.status === 'addressed_pending_rescan';
                 return (
-                  <li key={gap.id} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                  <li key={gap.id} className="px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          aria-hidden="true"
-                          className={`w-2 h-2 rounded-full ${gap.severity === 3 ? 'bg-[var(--ms-danger)]' : gap.severity === 2 ? 'bg-[var(--ms-warning)]' : 'bg-[var(--ms-muted)]'}`}
-                        />
-                        <span className="font-semibold text-[14.5px] text-[var(--ms-ink)]">{gapSkillName(gap)}</span>
-                        <span className="text-[11.5px] text-[var(--ms-muted)]">
-                          {humanizeEnum(gap.category)} · {SEVERITY_LABEL[gap.severity]}
+                        <span className="font-semibold text-[15px] text-[var(--ms-ink)] break-words">{gapSkillName(gap)}</span>
+                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${SEVERITY_TONE[gap.severity] || SEVERITY_TONE[1]}`}>
+                          {SEVERITY_LABEL[gap.severity]}
                         </span>
+                        <span className="text-[12px] text-[var(--ms-muted)]">{humanizeEnum(gap.category)}</span>
                         {(inPlan || pending) && (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ms-accent)]/10 text-[var(--ms-accent-text)]">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ms-sky)]/10 text-[var(--ms-sky)]">
                             {pending ? 'Done, re-scan to confirm' : 'In your plan'}
                           </span>
                         )}
                       </div>
                       {gap.detail && <p className="mt-1 text-[13px] text-[var(--ms-muted)] line-clamp-2">{gap.detail}</p>}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       {actionsForGap(gap, focusAudit).map((a) => (
-                        <Link key={a.label} to={a.to} title={a.hint} className={linkBtn}>
+                        <Link key={a.label} to={a.to} title={a.hint} className={chipBtn}>
                           {a.label}
                         </Link>
                       ))}
@@ -384,8 +410,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       )}
 
       {/* ── Continue + plan ──────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <section aria-label="Continue where you left off">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-12">
+        <section aria-label="Continue where you left off" className="min-w-0">
           <SectionHeading title="Continue where you left off" />
           {continueItems.length === 0 ? (
             <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>
@@ -395,16 +421,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           ) : (
             <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
               {continueItems.map((item) => (
-                <li key={item.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
+                <li key={item.id} className="px-5 py-4 flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">{item.title}</div>
                     <div className="text-[12.5px] text-[var(--ms-muted)] truncate">
                       {item.subtitle} · <span className="capitalize">{item.statusLabel}</span>
                     </div>
                   </div>
-                  <Link to={item.to} className={`${linkBtn} shrink-0`}>
+                  <Link to={item.to} className={`${chipBtn} shrink-0`}>
                     {item.actionLabel}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </li>
               ))}
@@ -412,11 +437,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           )}
         </section>
 
-        <section aria-label="In your plan">
+        <section aria-label="In your plan" className="min-w-0">
           <SectionHeading
             title="In your plan"
             action={
-              <button type="button" onClick={() => onNavigateSection('plan')} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+              <button type="button" onClick={() => onNavigateSection('plan')} className="text-[13px] font-medium text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
                 Open plan
               </button>
             }
@@ -428,7 +453,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           ) : (
             <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
               {recentPlanItems.map((p) => (
-                <li key={p.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
+                <li key={p.id} className="px-5 py-4 flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">{p.title}</div>
                     <div className="text-[12.5px] text-[var(--ms-muted)]">
@@ -436,10 +461,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       {p.linkedGapIds.length > 0 ? ` · closes ${p.linkedGapIds.length} ${p.linkedGapIds.length === 1 ? 'gap' : 'gaps'}` : ''}
                     </div>
                   </div>
-                  <span className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                  <span className={`text-[11.5px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${
                     p.status === 'done'
                       ? 'bg-[var(--ms-success)]/10 text-[var(--ms-success)]'
-                      : 'bg-[var(--ms-surface-2)] text-[var(--ms-body)]'
+                      : p.status === 'in_progress'
+                        ? 'bg-[var(--ms-sky)]/10 text-[var(--ms-sky)]'
+                        : 'bg-[var(--ms-surface-2)] text-[var(--ms-body)]'
                   }`}>
                     {humanizeEnum(p.status)}
                   </span>
@@ -451,12 +478,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       </div>
 
       {/* ── Recent scans + activity ──────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <section aria-label="Recent scans">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-12">
+        <section aria-label="Recent scans" className="min-w-0">
           <SectionHeading
             title="Recent scans"
             action={
-              <button type="button" onClick={() => onNavigateSection('scans')} className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
+              <button type="button" onClick={() => onNavigateSection('scans')} className="text-[13px] font-medium text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)] cursor-pointer">
                 All scans
               </button>
             }
@@ -464,7 +491,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           {recentScans.length === 0 ? (
             <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>No scans recorded yet.</div>
           ) : (
-            <ul className={`${card} divide-y divide-[var(--ms-hairline)]`}>
+            <ul className={`${card} divide-y divide-[var(--ms-hairline)] overflow-hidden`}>
               {recentScans.map((audit) => {
                 const d = audit.delta?.overallDeltaPts ?? null;
                 return (
@@ -472,27 +499,33 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectAudit(audit.id)}
-                      className="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none cursor-pointer first:rounded-t-2xl last:rounded-b-2xl"
+                      className="w-full text-left px-5 py-4 flex items-center gap-4 hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none cursor-pointer"
                     >
-                      <div className="min-w-0">
+                      <span
+                        className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center text-[17px] font-bold tabular-nums ${
+                          audit.overallScore >= 75
+                            ? 'bg-[var(--ms-accent)] text-[var(--ms-on-accent)]'
+                            : audit.overallScore >= 55
+                              ? 'bg-[var(--ms-sky)]/15 text-[var(--ms-sky)]'
+                              : 'bg-[var(--ms-surface-2)] text-[var(--ms-ink)]'
+                        }`}
+                        aria-label={`Score ${audit.overallScore} of 100`}
+                      >
+                        {audit.overallScore}
+                      </span>
+                      <div className="min-w-0 flex-1">
                         <div className="text-[14px] font-medium text-[var(--ms-ink)] truncate">
                           {[audit.jd.company, audit.jd.roleTitle].filter(Boolean).join(', ') || 'General scan'}
                         </div>
                         <div className="text-[12.5px] text-[var(--ms-muted)] truncate">
-                          {toolLabel(audit.kind)} · {audit.resume.label} · {fmtDate(audit.createdAt)}
+                          {toolLabel(audit.kind)} · {fmtDate(audit.createdAt)}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                        <span className="text-[15px] font-semibold text-[var(--ms-ink)]">
-                          {audit.overallScore}
-                          <span className="text-[12px] font-normal text-[var(--ms-muted)]"> / 100</span>
+                      {d !== null && d !== 0 && (
+                        <span className={`text-[12px] font-semibold tabular-nums shrink-0 ${d > 0 ? 'text-[var(--ms-success)]' : 'text-[var(--ms-danger)]'}`}>
+                          {fmtPts(d)}
                         </span>
-                        {d !== null && d !== 0 && (
-                          <span className={`text-[12px] font-semibold ${d > 0 ? 'text-[var(--ms-success)]' : 'text-[var(--ms-danger)]'}`}>
-                            {fmtPts(d)}
-                          </span>
-                        )}
-                      </div>
+                      )}
                     </button>
                   </li>
                 );
@@ -501,22 +534,22 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           )}
         </section>
 
-        <section aria-label="Recent activity">
+        <section aria-label="Recent activity" className="min-w-0">
           <SectionHeading title="Recent activity" />
           {activityFeed.length === 0 ? (
             <div className={`${card} p-5 text-sm text-[var(--ms-muted)]`}>
               No activity recorded yet. Resumes, scans, saved JDs and exports appear here.
             </div>
           ) : (
-            <ol className="relative border-l border-[var(--ms-border)] ml-1.5 space-y-4">
+            <ol className={`${card} divide-y divide-[var(--ms-hairline)]`}>
               {activityFeed.map((a) => (
-                <li key={a.id} className="pl-5 relative">
-                  <span aria-hidden="true" className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--ms-border-strong)]" />
-                  <div className="text-[13.5px] text-[var(--ms-ink)]">
-                    <span className="text-[var(--ms-muted)]">{a.actionType}</span> {a.title}
-                  </div>
-                  <div className="text-[12px] text-[var(--ms-muted)]">
-                    {readable(a.detail)} · {fmtDate(a.timestamp)}
+                <li key={a.id} className="px-5 py-3.5 grid grid-cols-[52px_minmax(0,1fr)] gap-3">
+                  <span className="text-[12px] font-semibold tabular-nums text-[var(--ms-muted)] pt-0.5">{fmtDate(a.timestamp)}</span>
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] text-[var(--ms-ink)] break-words">
+                      <span className="text-[var(--ms-muted)]">{a.actionType}</span> {a.title}
+                    </div>
+                    <div className="text-[12px] text-[var(--ms-muted)] truncate">{readable(a.detail)}</div>
                   </div>
                 </li>
               ))}
@@ -529,26 +562,21 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       <section aria-label="Connected HireFlow Tools">
         <SectionHeading
           title="Your HireFlow tools"
-          action={<Link to="/tools" className="text-[13px] text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]">All tools</Link>}
+          action={<Link to="/tools" className="text-[13px] font-medium text-[var(--ms-muted)] hover:text-[var(--ms-accent-text)]">All tools</Link>}
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {tools.map((t) => {
-            const Icon = t.icon;
-            return (
-              <Link
-                key={t.label}
-                to={t.to}
-                className={`${card} p-4 flex flex-col gap-2 hover:border-[var(--ms-accent)]/45 transition-colors motion-reduce:transition-none group`}
-              >
-                <div className="flex items-center justify-between">
-                  <Icon className="w-[18px] h-[18px] text-[var(--ms-accent-text)]" />
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ms-muted)] group-hover:text-[var(--ms-accent-text)]" />
-                </div>
-                <div className="text-[14px] font-semibold text-[var(--ms-ink)]">{t.label}</div>
-                <div className="text-[12.5px] leading-snug text-[var(--ms-muted)]">{t.line}</div>
-              </Link>
-            );
-          })}
+          {tools.map((t, i) => (
+            <Link
+              key={t.label}
+              to={t.to}
+              className={`${card} relative overflow-hidden p-5 flex flex-col gap-1.5 min-h-[124px] hover:border-[var(--ms-border-strong)] hover:bg-[var(--ms-surface-2)] transition-colors motion-reduce:transition-none`}
+            >
+              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[3px] ${i % 2 === 0 ? 'bg-[var(--ms-accent)]' : 'bg-[var(--ms-sky)]'}`} />
+              <div className="text-[15px] font-semibold text-[var(--ms-ink)]">{t.label}</div>
+              <div className="text-[12.5px] leading-snug text-[var(--ms-muted)]">{t.line}</div>
+              <div className={`mt-auto pt-2 text-[12.5px] font-semibold ${i % 2 === 0 ? 'text-[var(--ms-accent-text)]' : 'text-[var(--ms-sky)]'}`}>Open</div>
+            </Link>
+          ))}
         </div>
       </section>
     </div>
