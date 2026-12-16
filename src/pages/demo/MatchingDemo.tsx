@@ -138,13 +138,13 @@ export function MatchingDemo() {
         </div>
 
         {/* Step Progress */}
-        <div ref={sectionSwitcherRef} className="flex items-center gap-2 mb-10 scroll-mt-28">
+        <div ref={sectionSwitcherRef} className="grid grid-cols-3 gap-2 sm:flex sm:items-center mb-10 scroll-mt-28">
           {[
             { n: 1, label: "Your Resume" },
             { n: 2, label: "Company & Role" },
             { n: 3, label: "Readiness Calibration" }
           ].map((s, i) => (
-            <div key={s.n} className="flex items-center">
+            <div key={s.n} className="flex items-center min-w-0">
               <button
                 type="button"
                 onClick={() => {
@@ -153,7 +153,7 @@ export function MatchingDemo() {
                   }
                   setStep(s.n as 1 | 2 | 3);
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer ${
+                className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center sm:justify-start gap-2 px-2 sm:px-4 py-2 rounded text-[11px] sm:text-xs leading-tight text-left font-semibold sm:uppercase sm:tracking-[1px] transition-colors cursor-pointer ${
                   step === s.n
                     ? "bg-near-black text-volt border border-volt shadow-level-4 font-bold"
                     : step > s.n || (s.n === 1 && resumeText.trim())
@@ -178,7 +178,7 @@ export function MatchingDemo() {
               </button>
               {i < 2 && (
                 <div
-                  className={`w-8 h-[1px] mx-2 ${
+                  className={`hidden sm:block w-8 h-[1px] mx-2 ${
                     step > s.n || (s.n === 1 && resumeText.trim()) ? "bg-volt" : "bg-charcoal"
                   }`}
                 />

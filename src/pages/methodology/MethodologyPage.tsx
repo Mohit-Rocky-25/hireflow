@@ -281,7 +281,7 @@ export function MethodologyPage() {
             <span className="text-charcoal">&bull;</span>
             <span>Engine Version: <strong className="text-white">{spec.engineVersion}</strong></span>
             <span className="text-charcoal">&bull;</span>
-            <span>Spec Fingerprint: <strong className="text-volt">{specFingerprint}</strong></span>
+            <span className="min-w-0">Spec Fingerprint: <strong className="text-volt break-all">{specFingerprint}</strong></span>
             <span className="text-charcoal">&bull;</span>
             <span>Provenance Datasets: <strong className="text-white">{provenanceData.datasets.length} Audited</strong></span>
             {feedbackStats.total > 0 && (
