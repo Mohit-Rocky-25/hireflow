@@ -3,6 +3,7 @@
 // ============================================================
 
 import React from 'react';
+import { demoModeAvailable } from './demoAvailability';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuthStore } from './useAuthStore';
 import { SignInButton } from './SignInButton';
@@ -19,7 +20,7 @@ interface RequireAuthProps {
 export const RequireAuth: React.FC<RequireAuthProps> = ({
   children,
   title = 'Workspace access required',
-  description = 'Enter Demo Mode with a temporary session profile, or sign in with Google once cloud credentials are configured.',
+  description = 'Sign in with Google to open your workspace.',
   returnTo,
 }) => {
   const status = useAuthStore((s) => s.status);
@@ -50,13 +51,15 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
         <h2 className="text-lg font-bold text-[#f1f1e8]">{title}</h2>
         <p className="text-xs text-[#9b9b8c] leading-relaxed">{description}</p>
         <div className="flex flex-col gap-2.5 pt-1">
-          <Link
-            to={registerUrl}
-            className="w-full py-2.5 px-4 rounded-full bg-[#faff69] hover:bg-[#ebf059] text-[#090907] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
-          >
-            <span>Register Demo Session</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          {demoModeAvailable() && (
+            <Link
+              to={registerUrl}
+              className="w-full py-2.5 px-4 rounded-full bg-[#faff69] hover:bg-[#ebf059] text-[#090907] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Register Demo Session</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
           {cloudConfigured && <SignInButton returnTo={effectiveReturnTo} />}
         </div>
       </div>

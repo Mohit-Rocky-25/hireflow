@@ -269,6 +269,8 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   },
 
   registerDemoSession: async (fullName, email, options) => {
+    const { demoModeAvailable } = await import('./demoAvailability');
+    if (!demoModeAvailable()) throw new Error('Demo Mode is retired. Sign in with Google instead.');
     // Switching away from another signed-in identity must start clean. A guest registering a demo
     // session keeps the work already done in this tab (e.g. the scan that led them to My Space).
     if (get().status === 'authenticated' && get().userId) {

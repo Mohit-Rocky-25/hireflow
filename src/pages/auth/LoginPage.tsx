@@ -5,6 +5,7 @@
 // ============================================================
 
 import React, { useState } from 'react';
+import { demoModeAvailable } from '../../features/auth/demoAvailability';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Mail,
@@ -287,6 +288,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
           </form>
 
           <div className="pt-2 border-t border-white/5 space-y-3 text-center">
+            {demoModeAvailable() && (
             <Link
               to={`/register${redirectTo ? `?returnTo=${encodeURIComponent(redirectTo === '/portal' ? '/my-space' : redirectTo)}` : ''}`}
               className="w-full py-2.5 px-4 rounded-xl bg-[#faff69] hover:bg-[#ebf059] text-[#090907] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
@@ -294,6 +296,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               <span>Enter Demo Mode (No Credentials Required)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
+            )}
             <button
               type="button"
               onClick={handleGuestContinue}

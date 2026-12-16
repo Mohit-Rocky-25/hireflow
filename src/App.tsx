@@ -57,6 +57,7 @@ import { MySpaceSheet } from './features/my-space/MySpaceSheet';
 import { SignInDialog } from './features/auth/SignInDialog';
 import { useAuthStore } from './features/auth/useAuthStore';
 import { DemoRegisterPage } from './pages/auth/DemoRegisterPage';
+import { demoModeAvailable } from './features/auth/demoAvailability';
 import { MySpaceWorkspacePage } from './features/my-space/MySpaceWorkspacePage';
 const AuthCallbackPage = React.lazy(() => import('./features/auth/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage })));
 const ResumeMatrixPage = React.lazy(() => import('./features/resumes/ResumeMatrixPage').then((m) => ({ default: m.ResumeMatrixPage })));
@@ -370,7 +371,7 @@ export default function App() {
             <Route path="/candidate/*" element={<Navigate to="/tools" replace />} />
             <Route path="/candidate" element={<Navigate to="/tools" replace />} />
             <Route path="/login" element={<LoginPage initialMode="signin" />} />
-            <Route path="/register" element={<DemoRegisterPage />} />
+            <Route path="/register" element={demoModeAvailable() ? <DemoRegisterPage /> : <Navigate to="/login" replace />} />
 
             {/* Catch-all: robust 404 handler with ErrorState primitive (R-WAY-3) */}
             <Route path="*" element={<NotFoundPage />} />

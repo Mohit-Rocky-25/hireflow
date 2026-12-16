@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { demoModeAvailable } from '../../features/auth/demoAvailability';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { LogOut, ChevronDown, Menu, X, Trash2, Home, ArrowLeft } from 'lucide-react';
@@ -280,22 +281,26 @@ export function PublicNavbar() {
               <Link to="/tools" onClick={() => setCompactLinksOpen(false)} className="block rounded-xl px-3.5 py-2.5 text-[13.5px] text-sky hover:bg-[#1a1a14]">
                 See every tool →
               </Link>
-              <Link to="/register" onClick={() => setCompactLinksOpen(false)} className="sm:hidden block rounded-xl px-3.5 py-2.5 text-[13.5px] text-volt hover:bg-[#1a1a14]">
-                Try Demo Mode
-              </Link>
+              {demoModeAvailable() && (
+                <Link to="/register" onClick={() => setCompactLinksOpen(false)} className="sm:hidden block rounded-xl px-3.5 py-2.5 text-[13.5px] text-volt hover:bg-[#1a1a14]">
+                  Try Demo Mode
+                </Link>
+              )}
             </div>
           )}
         </div>
 
         {!isAuthenticated ? (
-          /* Case 1: Guest -> Demo Mode + Sign in */
+          /* Case 1: Guest -> Sign in (Demo Mode only in local builds without Supabase) */
           <div className="flex items-center gap-2">
-            <Link
-              to="/register"
-              className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
-            >
-              Demo Mode
-            </Link>
+            {demoModeAvailable() && (
+              <Link
+                to="/register"
+                className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
+              >
+                Demo Mode
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => openSignIn()}
