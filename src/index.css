@@ -209,11 +209,11 @@ a:not([class*="text-"]):not([class*="bg-"]) {
 /* Only on devices that really hover: on a phone a tap would leave the link stuck in yellow. */
 @media (hover: hover) {
   a:not([class*="bg-"]):hover {
-    color: #faff69 !important;
+    color: var(--link-hover, #faff69) !important;
   }
 
   a:not([class*="bg-"]):active {
-    color: #f4f692 !important;
+    color: var(--link-active, #f4f692) !important;
   }
 }
 

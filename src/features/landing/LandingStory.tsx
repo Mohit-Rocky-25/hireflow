@@ -9,7 +9,9 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CountUp, CursorGlow, EASE, Reveal, Stagger, StaggerItem, trackCursor } from './landingMotion';
+import { CountUp, CursorGlow, EASE, Magnetic, MaskLines, Reveal, Stagger, StaggerItem, trackCursor, useSectionProgress } from './landingMotion';
+import { useRef } from 'react';
+import { useTransform } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'lucide-react';
 import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
@@ -29,19 +31,19 @@ const STYLE = {
     section: 'bg-black border-t border-charcoal',
     sectionAlt: 'bg-[#070707] border-t border-charcoal',
     eyebrow: 'text-[13px] font-semibold text-sky',
-    h2: 'text-[34px] sm:text-[48px] font-semibold text-white leading-[1.08]',
+    h2: 'lp-h2 text-[34px] font-semibold text-white leading-[1.08]',
     h3: 'text-[20px] font-semibold text-white',
     lead: 'text-[17px] sm:text-[18px] text-silver leading-relaxed',
     body: 'text-[14.5px] text-silver leading-relaxed',
     muted: 'text-[13px] text-silver/70',
     card: 'rounded-2xl bg-near-black border border-charcoal',
     cardHover: 'hover:border-sky/50 hover:-translate-y-1 transition-all duration-300',
-    accent: 'text-volt',
+    accent: 'lp-gradient-text',
     accentBg: 'bg-volt text-black',
     soft: 'bg-black border border-charcoal',
     rule: 'border-charcoal',
     btnPrimary:
-      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-volt !text-black font-semibold text-[15px] border border-volt hover:bg-[#ebf059] transition-colors',
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-volt !text-black font-semibold text-[15px] border border-volt hover:bg-[var(--color-volt-hover)] transition-colors shadow-[0_18px_50px_-18px_var(--color-volt)]',
     btnGhost:
       'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl border border-charcoal text-white font-semibold text-[15px] hover:border-sky/60 hover:text-sky transition-colors',
     num: 'font-mono text-sky',
@@ -49,7 +51,7 @@ const STYLE = {
     paperInk: 'text-white',
     paperBody: 'text-silver',
     paperRule: 'border-charcoal',
-    paperAccent: 'text-volt',
+    paperAccent: 'text-[var(--color-volt)]',
     paperGood: 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30',
     paperMid: 'bg-sky/10 text-sky border border-sky/30',
     paperBad: 'bg-[#ff8a70]/10 text-[#ff8a70] border border-[#ff8a70]/30',
@@ -87,7 +89,7 @@ const STYLE = {
   },
 } as const;
 
-const GLOW = { classic: 'rgba(124,200,255,0.10)', spruce: 'rgba(16,185,129,0.10)' } as const;
+const GLOW = { classic: 'rgba(169,155,255,0.12)', spruce: 'rgba(16,185,129,0.10)' } as const;
 
 function Wrap({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
@@ -96,11 +98,19 @@ function Wrap({ children, className = '' }: { children: React.ReactNode; classNa
 function Heading({ v, eyebrow, title, lead, center = false }: { v: Variant; eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
   const s = STYLE[v];
   return (
-    <Reveal className={`max-w-[760px] ${center ? 'mx-auto text-center' : ''}`}>
-      <p className={s.eyebrow}>{eyebrow}</p>
-      <h2 className={`${s.h2} mt-3`}>{title}</h2>
-      {lead && <p className={`${s.lead} mt-4`}>{lead}</p>}
-    </Reveal>
+    <div className={`max-w-[760px] ${center ? 'mx-auto text-center' : ''}`}>
+      <Reveal y={14}>
+        <p className={s.eyebrow}>{eyebrow}</p>
+      </Reveal>
+      <h2 className={`${s.h2} mt-3`}>
+        <MaskLines lines={[title]} delay={0.05} />
+      </h2>
+      {lead && (
+        <Reveal y={18} delay={0.15}>
+          <p className={`${s.lead} mt-4`}>{lead}</p>
+        </Reveal>
+      )}
+    </div>
   );
 }
 
@@ -240,7 +250,7 @@ function Problem({ v }: { v: Variant }) {
           <Reveal className="lg:col-span-5">
             <p className={s.eyebrow}>Why you are not hearing back</p>
             <h2 id="lp-problem" className={`${s.h2} mt-3`}>
-              Most resumes don&apos;t fail on skill. They fail on <span className={s.accent}>proof</span>.
+              <MaskLines lines={[<>Most resumes don&apos;t fail on skill.</>, <>They fail on <span className={s.accent}>proof</span>.</>]} />
             </h2>
             <p className={`${s.lead} mt-5`}>
               You have done the work. The question a screener asks in a few seconds is whether your resume shows it, in the words this job uses.
@@ -248,7 +258,7 @@ function Problem({ v }: { v: Variant }) {
           </Reveal>
           <Stagger as="ol" className="lg:col-span-7 space-y-4" gap={0.12}>
             {PROBLEMS.map((p, i) => (
-              <StaggerItem as="li" key={p.title} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 sm:p-7 flex gap-5`}>
+              <StaggerItem as="li" key={p.title} tilt={3} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 sm:p-7 flex gap-5`}>
                 <CursorGlow color={GLOW[v]} />
                 <span className={`${s.num} relative text-[13px] pt-1 shrink-0`}>0{i + 1}</span>
                 <div className="relative">
@@ -266,6 +276,9 @@ function Problem({ v }: { v: Variant }) {
 
 function HowItWorks({ v }: { v: Variant }) {
   const s = STYLE[v];
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const progress = useSectionProgress(stepsRef);
+  const lineScale = useTransform(progress, [0, 1], [0, 1]);
   return (
     <section id="features" className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-how">
       <Wrap>
@@ -275,9 +288,14 @@ function HowItWorks({ v }: { v: Variant }) {
           title={<span id="lp-how">From &ldquo;no reply&rdquo; to ready, in four steps.</span>}
           lead="Each step is a tool, and each tool hands its results to the next. You never start over."
         />
-        <Stagger as="ol" className="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" gap={0.12}>
+        <div ref={stepsRef} className="relative mt-14">
+        {/* A line that fills from step 1 to step 4 as you scroll through them. */}
+        <div aria-hidden="true" className="hidden xl:block absolute left-[12.5%] right-[12.5%] -top-6 h-[2px] rounded-full bg-[var(--color-charcoal,#24241c)] overflow-hidden">
+          <motion.div className="h-full origin-left bg-[linear-gradient(90deg,var(--color-sky),var(--color-volt))]" style={{ scaleX: lineScale }} />
+        </div>
+        <Stagger as="ol" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" gap={0.12}>
           {STEPS.map((st, i) => (
-            <StaggerItem as="li" key={st.title} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 flex flex-col`}>
+            <StaggerItem as="li" key={st.title} tilt={5} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} group relative overflow-hidden p-6 flex flex-col`}>
               <CursorGlow color={GLOW[v]} />
               <div className="relative flex items-center justify-between">
                 <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[14px] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${s.accentBg}`}>{i + 1}</span>
@@ -294,6 +312,7 @@ function HowItWorks({ v }: { v: Variant }) {
             </StaggerItem>
           ))}
         </Stagger>
+        </div>
       </Wrap>
     </section>
   );
@@ -313,7 +332,9 @@ function SampleReport({ v }: { v: Variant }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <Reveal className="lg:col-span-5">
             <p className={s.eyebrow}>What you actually get</p>
-            <h2 id="lp-sample" className={`${s.h2} mt-3`}>A report that points at your own lines.</h2>
+            <h2 id="lp-sample" className={`${s.h2} mt-3`}>
+              <MaskLines lines={['A report that points', 'at your own lines.']} />
+            </h2>
             <p className={`${s.lead} mt-5`}>
               Not a vague score and a list of buzzwords. For every requirement you see the exact proof, or the gap, and the next step to close it.
             </p>
@@ -439,7 +460,7 @@ function Toolkit({ v }: { v: Variant }) {
         </div>
         <Stagger className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" gap={0.08}>
           {TOOLKIT.map((t) => (
-            <StaggerItem key={t.name} className="h-full">
+            <StaggerItem key={t.name} tilt={5} className="h-full">
               <Link to={t.to} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} relative overflow-hidden h-full p-7 flex flex-col group`}>
                 <CursorGlow color={GLOW[v]} />
                 <div className="relative flex items-center justify-between">
@@ -547,18 +568,22 @@ function FinalCta({ v }: { v: Variant }) {
           <div className="relative">
           <p className={s.eyebrow}>Free for students, with one Google sign-in</p>
           <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px]`}>
-            Make your next application your <span className={s.accent}>strongest</span> one.
+            <MaskLines lines={['Make your next application', <>your <span className={s.accent}>strongest</span> one.</>]} />
           </h2>
           <p className={`${s.lead} mt-5 max-w-[620px]`}>
             Bring one resume and one job you want. In a few minutes you will know what it shows, what it hides, and what to do next.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3">
-            <Link to="/tools/resume-checker" className={`${s.btnPrimary} group/btn hover:-translate-y-0.5 transition-transform`}>
-              Scan my resume <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-            </Link>
-            <Link to="/demo" className={s.btnGhost}>
-              Explore TalentLens
-            </Link>
+            <Magnetic>
+              <Link to="/tools/resume-checker" className={`${s.btnPrimary} group/btn`}>
+                Scan my resume <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link to="/demo" className={s.btnGhost}>
+                Explore TalentLens
+              </Link>
+            </Magnetic>
           </div>
           <p className={`${s.muted} mt-6 flex items-center gap-1.5`}>
             <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No forms: sign in with Google.

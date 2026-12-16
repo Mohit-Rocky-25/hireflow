@@ -107,6 +107,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "@vercel/analytics": "^2.0.1",
     "docx": "^9.9.0",
+    "lenis": "^1.3.31",
     "lucide-react": "^1.47.0",
     "mammoth": "^1.13.0",
     "motion": "^12.43.0",

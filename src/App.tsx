@@ -15,7 +15,6 @@ import { DesignGate } from './components/common/DesignGate';
 import { MobileTabBar } from './components/common/MobileTabBar';
 import { SignInSheet } from './features/auth/SignInSheet';
 import {
-  SpruceLandingPage,
   SpruceToolsHubPage,
   SpruceResumeCheckerPage,
   SpruceBuildBriefsPage,
@@ -304,7 +303,7 @@ export default function App() {
               <Route path="/portal/*" element={<PortalRedirect />} />
 
               {/* Public Landing & Interactive Company Demo */}
-              <Route path="/" element={<DesignGate spruce={SpruceLandingPage} default={LandingPage} />} />
+              <Route path="/" element={<LandingPage />} />
               <Route path="/demo" element={<DesignGate spruce={SpruceTalentLensPage} default={MatchingDemo} />} />
               <Route path="/demo/company/:companySlug" element={<DesignGate spruce={SpruceCompanyRolesPage} default={CompanyRolesPage} />} />
 

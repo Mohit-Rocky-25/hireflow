@@ -1,0 +1,76 @@
+/* ============================================================
+   Landing page palette (owner decision, 17 Dec 2026): no yellow on the landing page.
+   Midnight: near-black with HireFlow's sky blue and a soft iris violet, warm coral for gaps.
+   The page keeps its layout; this file only re-points the colour variables its classes already
+   use, inside .lp-theme, so every other page keeps Neon Volt.
+   ============================================================ */
+/* On html while the landing page is shown, so the navbar, phone tab bar and toasts match it. */
+html:has(.lp-theme),
+.lp-theme {
+  --lp-iris: #a99bff;
+  --lp-iris-hover: #bcb1ff;
+  --lp-sky: #7cc8ff;
+  --lp-coral: #ff8a70;
+
+  /* Tailwind colour tokens used by bg-volt / text-volt / border-volt and friends */
+  --color-volt: var(--lp-iris);
+  --color-volt-hover: var(--lp-iris-hover);
+  --color-accent: var(--lp-iris);
+  --color-sky: var(--lp-sky);
+
+  /* App shell tokens used by the example scan */
+  --app-accent: var(--lp-iris);
+  --app-accent-text: var(--lp-iris);
+  --app-accent-soft: rgba(169, 155, 255, 0.08);
+  --app-level-work: var(--lp-sky);
+  --app-level-project: var(--lp-iris);
+  --app-level-listed: #5d5d68;
+
+  /* Global link hover (index.css) */
+  --link-hover: var(--lp-sky);
+  --link-active: #a9dcff;
+  --card-glow: rgba(169, 155, 255, 0.12);
+
+}
+
+.lp-theme {
+  background: #050507;
+}
+
+.lp-theme ::selection {
+  background: var(--lp-iris);
+  color: #050507;
+}
+
+/* "career." and other accent words: a sky-to-iris sweep instead of a flat colour. */
+.lp-gradient-text {
+  background: linear-gradient(100deg, var(--lp-sky) 0%, var(--lp-iris) 55%, #e3dcff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lp-sheen 8s ease-in-out infinite alternate;
+}
+
+@keyframes lp-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* The app sets overflow-x: hidden on html and body, which makes body a scroll box that never
+   scrolls; scroll-linked motion and sticky elements need the viewport to be the scroller. */
+html:has(.lp-theme) body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-gradient-text { animation: none; }
+}
+
+/* Fluid heading sizes. The app's density rules pin .text-[34px]-style classes without their
+   breakpoints, which flattened these headings to their phone size on large screens. */
+.lp-theme .lp-h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.025em; }
+.lp-theme .lp-h2 { font-size: clamp(32px, 3.7vw, 52px); line-height: 1.08; letter-spacing: -0.018em; }
+.lp-theme .lp-stat { font-size: clamp(52px, 5vw, 72px); }

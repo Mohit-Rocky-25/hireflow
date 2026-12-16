@@ -14,48 +14,60 @@ import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
 import { EvidenceLedger } from '../features/landing/EvidenceLedger';
-import { MotionConfig, motion } from 'motion/react';
-import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor } from '../features/landing/landingMotion';
+import { MotionConfig, motion, useScroll, useTransform } from 'motion/react';
+import { CountUp, CursorGlow, EASE, Magnetic, RiseWords, ScrollProgress, Stagger, StaggerItem, Tilt, trackCursor, useLenis } from '../features/landing/landingMotion';
+import '../features/landing/landingTheme.css';
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
 const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
+const GRID_STYLE: React.CSSProperties = {
+  backgroundImage: 'linear-gradient(#1c1c24 1px, transparent 1px), linear-gradient(90deg, #1c1c24 1px, transparent 1px)',
+  backgroundSize: '64px 64px',
+  maskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
+  WebkitMaskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
+};
+
 export function LandingPage() {
+  useLenis();
+  // Hero depth: the glows drift slower than the page and the headline block eases away as you scroll.
+  const { scrollY } = useScroll();
+  const glowY = useTransform(scrollY, [0, 900], [0, 220]);
+  const gridY = useTransform(scrollY, [0, 900], [0, 120]);
+  const heroFade = useTransform(scrollY, [0, 700], [1, 0.35]);
+  const heroLift = useTransform(scrollY, [0, 700], [0, -40]);
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-volt selection:text-black">
+    <div className="lp-theme min-h-screen text-white font-sans overflow-x-clip">
       <ScrollProgress />
       <PublicNavbar />
 
       {/* ── 1. Marketing Hero Section ── */}
       <section className="relative overflow-hidden pt-[120px] pb-[72px] sm:pt-[140px] sm:pb-[96px] bg-black">
         {/* Fine grid that fades out, and a slow volt glow drifting behind the headline */}
-        <div
+        <motion.div
           aria-hidden="true"
+          style={{ y: gridY, ...GRID_STYLE }}
           className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: 'linear-gradient(#282824 1px, transparent 1px), linear-gradient(90deg, #282824 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
-          }}
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[60px] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-volt/[0.07] blur-[130px]"
+          style={{ y: glowY }}
+          className="pointer-events-none absolute left-1/2 top-[60px] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-volt/[0.10] blur-[130px]"
           animate={{ scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-8%] top-[240px] h-[420px] w-[520px] rounded-full bg-sky/[0.08] blur-[130px]"
+          style={{ y: glowY }}
+          className="pointer-events-none absolute right-[-8%] top-[240px] h-[420px] w-[520px] rounded-full bg-sky/[0.10] blur-[130px]"
           animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
         />
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-[960px] mx-auto flex flex-col items-center">
+          <motion.div style={{ opacity: heroFade, y: heroLift }} className="max-w-[960px] mx-auto flex flex-col items-center">
             
             {/* Uppercase Section Overline */}
             <motion.p
@@ -68,9 +80,9 @@ export function LandingPage() {
             </motion.p>
 
             {/* Display Mega Headline */}
-            <h1 className="text-[44px] sm:text-[64px] md:text-[78px] lg:text-[88px] font-semibold text-white leading-[1.02] mb-8">
+            <h1 className="lp-h1 text-[44px] font-semibold text-white leading-[1.02] mb-8">
               <RiseWords text="Take control of your" delay={0.1} />
-              <RiseWords text="career." delay={0.5} className="text-volt" />
+              <RiseWords text="career." delay={0.5} className="lp-gradient-text" />
             </h1>
 
             {/* Subtitle */}
@@ -92,18 +104,24 @@ export function LandingPage() {
               transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
             >
+              <Magnetic className="w-full sm:w-auto">
               <Link
                 to="/tools/resume-checker"
                 className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none"
               >
                 Check my resume
               </Link>
+              </Magnetic>
+              <Magnetic className="w-full sm:w-auto">
               <Link to="/demo" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
                 Browse companies
               </Link>
+              </Magnetic>
+              <Magnetic className="w-full sm:w-auto">
               <Link to="/tools" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
                 All tools
               </Link>
+              </Magnetic>
             </motion.div>
 
             {/* Example scan: the hero's live piece, in Neon Volt colours */}
@@ -113,16 +131,20 @@ export function LandingPage() {
               transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
               className="mt-12 sm:mt-16 w-full max-w-[580px] mx-auto text-left"
             >
-              <EvidenceLedger startDelayMs={1500} />
+              <Tilt max={5}>
+                <div className="rounded-2xl shadow-[0_40px_120px_-40px_rgba(124,200,255,0.35)]">
+                  <EvidenceLedger startDelayMs={1500} />
+                </div>
+              </Tilt>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* ── 2. Stats Bento Grid (High-Density Telemetry) ── */}
           <div className="mt-16 sm:mt-24 max-w-[1280px] mx-auto">
             <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left" gap={0.1}>
               
               {/* Card 1: Employers (Wide 2-col) */}
-              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(169,155,255,0.45)]" onMouseMove={trackCursor} tilt={4}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
@@ -134,7 +156,7 @@ export function LandingPage() {
                     </span>
                   </div>
                   <div>
-                    <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
+                    <div className="lp-stat text-[52px] font-black text-white tracking-tight leading-none mb-3">
                       <CountUp value={TOTAL_COMPANIES} />
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
@@ -148,7 +170,7 @@ export function LandingPage() {
               </StaggerItem>
 
               {/* Card 2: Roles */}
-              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(169,155,255,0.45)]" onMouseMove={trackCursor} tilt={4}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
@@ -160,7 +182,7 @@ export function LandingPage() {
                     </span>
                   </div>
                   <div>
-                    <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
+                    <div className="lp-stat text-[52px] font-black text-white tracking-tight leading-none mb-3">
                       <CountUp value={TOTAL_ROLES} />
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
@@ -174,7 +196,7 @@ export function LandingPage() {
               </StaggerItem>
 
               {/* Card 3: Proof-based ATS check */}
-              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(169,155,255,0.45)]" onMouseMove={trackCursor} tilt={4}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
@@ -186,7 +208,7 @@ export function LandingPage() {
                     </span>
                   </div>
                   <div>
-                    <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
+                    <div className="lp-stat text-[52px] font-black text-white tracking-tight leading-none mb-3">
                       Fit + grade
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
@@ -200,7 +222,7 @@ export function LandingPage() {
               </StaggerItem>
 
               {/* Card 4: Campus Intelligence (Wide 2-col) */}
-              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
+              <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(169,155,255,0.45)]" onMouseMove={trackCursor} tilt={4}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
@@ -212,7 +234,7 @@ export function LandingPage() {
                     </span>
                   </div>
                   <div>
-                    <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
+                    <div className="lp-stat text-[52px] font-black text-white tracking-tight leading-none mb-3">
                       &apos;26-27
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">

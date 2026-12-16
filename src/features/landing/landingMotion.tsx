@@ -9,10 +9,15 @@ import {
   animate,
   motion,
   useInView,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
+  type MotionValue,
 } from 'motion/react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -75,25 +80,149 @@ export function StaggerItem({
   className = '',
   as = 'div',
   onMouseMove,
+  tilt = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   as?: 'div' | 'li';
   onMouseMove?: (e: React.MouseEvent<HTMLElement>) => void;
+  /** Degrees the card leans toward the cursor (0 = flat). Mouse only; off for reduced motion. */
+  tilt?: number;
 }) {
   const Tag = motion[as] as typeof motion.div;
+  const t = useTilt(tilt);
   return (
     <Tag
       className={className}
       onMouseMove={onMouseMove}
+      onPointerMove={t.onPointerMove}
+      onPointerLeave={t.onPointerLeave}
+      style={tilt ? { rotateX: t.rotateX, rotateY: t.rotateY, transformPerspective: 1000 } : undefined}
       variants={{
-        hide: { opacity: 0, y: 26, scale: 0.98 },
-        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },
+        hide: { opacity: 0, y: 34, scale: 0.97, filter: 'blur(6px)' },
+        show: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
       }}
     >
       {children}
     </Tag>
   );
+}
+
+/** Springs that lean an element toward the cursor by up to `max` degrees. */
+export function useTilt(max: number) {
+  const reduce = useReducedMotion();
+  const rotateX = useSpring(0, { stiffness: 180, damping: 18, mass: 0.5 });
+  const rotateY = useSpring(0, { stiffness: 180, damping: 18, mass: 0.5 });
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!max || reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 2 * max);
+    rotateX.set(-((e.clientY - r.top) / r.height - 0.5) * 2 * max);
+  };
+  const onPointerLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+  return { rotateX, rotateY, onPointerMove, onPointerLeave };
+}
+
+/** Leans its content toward the cursor (for blocks that are not StaggerItems). */
+export function Tilt({ children, max = 6, className = '' }: { children: React.ReactNode; max?: number; className?: string }) {
+  const t = useTilt(max);
+  return (
+    <motion.div
+      className={className}
+      onPointerMove={t.onPointerMove}
+      onPointerLeave={t.onPointerLeave}
+      style={{ rotateX: t.rotateX, rotateY: t.rotateY, transformPerspective: 1100 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Pulls its child toward the cursor while hovered, then springs back. */
+export function Magnetic({ children, strength = 0.3, className = '' }: { children: React.ReactNode; strength?: number; className?: string }) {
+  const reduce = useReducedMotion();
+  const x = useSpring(0, { stiffness: 250, damping: 17, mass: 0.4 });
+  const y = useSpring(0, { stiffness: 250, damping: 17, mass: 0.4 });
+  return (
+    <motion.div
+      className={`inline-flex ${className}`}
+      style={{ x, y }}
+      onPointerMove={(e) => {
+        if (reduce || e.pointerType !== 'mouse') return;
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - (r.left + r.width / 2)) * strength);
+        y.set((e.clientY - (r.top + r.height / 2)) * strength);
+      }}
+      onPointerLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** A heading whose lines rise out of a mask when it scrolls into view. Pass lines as an array. */
+export function MaskLines({ lines, delay = 0 }: { lines: React.ReactNode[]; delay?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+  return (
+    <span ref={ref} className="block">
+      {lines.map((line, i) => (
+        <span key={i} className="block overflow-hidden pb-[0.1em] -mb-[0.1em]">
+          <motion.span
+            className="block"
+            initial={{ y: '110%', rotate: 1.5 }}
+            animate={inView ? { y: '0%', rotate: 0 } : undefined}
+            transition={{ duration: 1, ease: EASE, delay: delay + i * 0.1 }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Moves its content vertically at a different speed from the page while it scrolls past. */
+export function Parallax({ children, distance = 60, className = '' }: { children: React.ReactNode; distance?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  return (
+    <motion.div ref={ref} className={className} style={{ y }}>
+      {children}
+    </motion.div>
+  );
+}
+
+/** Scroll progress of an element through the screen, for lines that draw as you read. */
+export function useSectionProgress(ref: React.RefObject<HTMLElement | null>, offset: ['start end' | 'start center' | 'start 80%', 'end center' | 'end start' | 'end 60%'] = ['start 80%', 'end 60%']): MotionValue<number> {
+  const { scrollYProgress } = useScroll({ target: ref, offset });
+  return useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+}
+
+/** Eased wheel scrolling on the landing page only; touch scrolling stays native. */
+export function useLenis(): void {
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    let frame = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, []);
 }
 
 /** Counts up to a number when it scrolls into view. Non-numeric values are shown as they are. */
@@ -141,8 +270,8 @@ export function RiseWords({ text, className = '', delay = 0 }: { text: string; c
         <motion.span
           key={`${w}-${i}`}
           className={`inline-block ${className}`}
-          initial={{ opacity: 0, y: '0.6em', rotate: 3 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          initial={{ opacity: 0, y: '0.6em', rotate: 3, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, rotate: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.85, delay: delay + i * 0.09, ease: EASE }}
         >
           {w}
@@ -153,7 +282,7 @@ export function RiseWords({ text, className = '', delay = 0 }: { text: string; c
   );
 }
 
-/** Thin volt bar at the top of the window that fills as the page is read. */
+/** Thin accent bar at the top of the window that fills as the page is read. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.3 });
@@ -171,7 +300,7 @@ export function trackCursor(e: React.MouseEvent<HTMLElement>) {
 }
 
 /** Absolutely positioned glow that follows the cursor inside a card using trackCursor. */
-export function CursorGlow({ color = 'rgba(250,255,105,0.10)', size = 380 }: { color?: string; size?: number }) {
+export function CursorGlow({ color = 'var(--card-glow, rgba(250,255,105,0.10))', size = 380 }: { color?: string; size?: number }) {
   return (
     <span
       aria-hidden="true"

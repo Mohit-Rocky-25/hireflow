@@ -3,7 +3,6 @@ import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { ProfileProvider } from '../../features/suite/profile/ProfileContext';
-import { LandingPage } from './pages/LandingPage';
 import { ToolsHubPage } from './pages/ToolsHubPage';
 import { SpruceResumeCheckerPage } from './pages/ResumeChecker/ResumeCheckerPage';
 import { SpruceBuildBriefsPage } from './pages/BuildBriefs/BuildBriefsPage';
@@ -13,7 +12,6 @@ import { SpruceTalentLensPage } from './pages/TalentLens/TalentLensPage';
 
 describe('Spruce Stage 9: Accessibility & Smoke Test Matrix', () => {
   const pages = [
-    { name: 'LandingPage', Component: LandingPage },
     { name: 'ToolsHubPage', Component: ToolsHubPage },
     { name: 'ResumeCheckerPage', Component: SpruceResumeCheckerPage },
     { name: 'BuildBriefsPage', Component: SpruceBuildBriefsPage },

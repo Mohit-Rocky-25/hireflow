@@ -262,7 +262,7 @@ export function PublicNavbar() {
             type="button"
             aria-label="Open the tools menu"
             onClick={() => setCompactLinksOpen(!compactLinksOpen)}
-            className="w-9 h-9 rounded-full border border-[#24241c] flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[#faff69]/40 transition-colors"
+            className="w-9 h-9 rounded-full border border-[#24241c] flex items-center justify-center text-[#9b9b8c] hover:text-[#f1f1e8] hover:border-[var(--color-volt)]/40 transition-colors"
           >
             {compactLinksOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -298,7 +298,7 @@ export function PublicNavbar() {
             {demoModeAvailable() && (
               <Link
                 to="/register"
-                className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
+                className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[var(--color-volt)]/40 bg-[var(--color-volt)]/10 text-[var(--color-volt)] font-semibold text-[12px] flex items-center hover:bg-[var(--color-volt)]/20 transition-colors"
               >
                 Demo Mode
               </Link>
@@ -306,7 +306,7 @@ export function PublicNavbar() {
             <button
               type="button"
               onClick={() => openSignIn()}
-              className="h-[38px] px-4 rounded-full border border-[#24241c] bg-[#16160f] text-[#f1f1e8] font-semibold text-[13px] hover:border-[#faff69]/50 hover:text-[#faff69] transition-colors cursor-pointer"
+              className="h-[38px] px-4 rounded-full border border-[#24241c] bg-[#16160f] text-[#f1f1e8] font-semibold text-[13px] hover:border-[var(--color-volt)]/50 hover:text-[var(--color-volt)] transition-colors cursor-pointer"
             >
               Sign in
             </button>
@@ -320,13 +320,13 @@ export function PublicNavbar() {
               aria-expanded={isMySpaceOpen}
               className={`h-[38px] px-3.5 sm:px-4 rounded-full border text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isMySpaceOpen
-                  ? 'border-[#faff69] text-[#faff69] bg-[#16160f]'
-                  : 'border-[#24241c] bg-[#16160f] text-[#f1f1e8] hover:border-[#faff69]/50 hover:text-[#faff69]'
+                  ? 'border-[var(--color-volt)] text-[var(--color-volt)] bg-[#16160f]'
+                  : 'border-[#24241c] bg-[#16160f] text-[#f1f1e8] hover:border-[var(--color-volt)]/50 hover:text-[var(--color-volt)]'
               }`}
             >
               <span>My Space</span>
               {isDemo && (
-                <span className="px-1.5 py-0.5 rounded bg-[#faff69]/15 text-[#faff69] font-mono text-[9px] uppercase tracking-wider">
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-volt)]/15 text-[var(--color-volt)] font-mono text-[9px] uppercase tracking-wider">
                   Demo
                 </span>
               )}
@@ -339,7 +339,7 @@ export function PublicNavbar() {
                 onClick={() => setChipMenuOpen(!chipMenuOpen)}
                 aria-expanded={chipMenuOpen}
                 aria-label="Account menu"
-                className="h-[38px] pl-1 pr-3 max-sm:pr-1 rounded-full border border-[#24241c] bg-[#10100d] hover:border-[#faff69]/40 flex items-center gap-2 transition-colors cursor-pointer"
+                className="h-[38px] pl-1 pr-3 max-sm:pr-1 rounded-full border border-[#24241c] bg-[#10100d] hover:border-[var(--color-volt)]/40 flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <UserAvatar name={displayName} email={email} size={30} />
                 <span className="text-[13px] font-semibold text-[#f1f1e8] max-sm:hidden">
@@ -367,7 +367,7 @@ export function PublicNavbar() {
                       <select
                         value={activeWorkspaceId || workspaceList[0]?.id}
                         onChange={(e) => setActive(e.target.value)}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-xs outline-none focus:border-[#faff69]"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#16160f] border border-[#24241c] text-[#f1f1e8] text-xs outline-none focus:border-[var(--color-volt)]"
                       >
                         {workspaceList.map((ws) => (
                           <option key={ws.id} value={ws.id}>
@@ -380,7 +380,7 @@ export function PublicNavbar() {
 
                   {/* Sync Status in Plain Words */}
                   <div className="mb-3 px-2 py-1.5 rounded-lg bg-[#16160f] border border-[#24241c] text-[#9b9b8c] flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#faff69] shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--color-volt)] shrink-0" />
                     <span className="text-[11.5px] leading-tight">{syncStatusText}</span>
                   </div>
 
