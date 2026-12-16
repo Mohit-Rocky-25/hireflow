@@ -4,6 +4,8 @@
 // Schema 2.0: Trust levels, branch edge, live FX rate, and verified student waivers
 // ============================================================
 
+import { readSkillQuery } from '../../skillQuery';
+import { credentialsForSkill } from '../credentialSkillMatch';
 import React, { useState, useMemo } from 'react';
 import { usePagedList } from '../../../../hooks/usePagedList';
 import { ShowMoreButton } from '../../../../components/common/ShowMoreButton';
@@ -61,13 +63,21 @@ export function CertificationsTab({
   today: todayProp,
 }: CertificationsTabProps) {
   const today = useMemo(() => todayProp ?? new Date(), [todayProp]);
-  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
+  // A link that names a skill ("?q=Docker" from a gap) lists the certifications whose skills or name
+  // teach it, instead of a text search that missed most of them.
+  const skillFilter = useMemo(() => readSkillQuery(initialSearchQuery), [initialSearchQuery]);
+  const skillMatches = useMemo(() => (skillFilter ? credentialsForSkill(skillFilter) : null), [skillFilter]);
+  const [skillActive, setSkillActive] = useState(!!skillFilter);
+  const [searchQuery, setSearchQuery] = useState(skillFilter ? '' : initialSearchQuery);
 
   React.useEffect(() => {
-    if (initialSearchQuery) {
+    if (skillFilter) {
+      setSkillActive(true);
+      setSearchQuery('');
+    } else if (initialSearchQuery) {
       setSearchQuery(initialSearchQuery);
     }
-  }, [initialSearchQuery]);
+  }, [initialSearchQuery, skillFilter]);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedRole, setSelectedRole] = useState<string>('All');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
@@ -95,7 +105,8 @@ export function CertificationsTab({
   }, [allCerts]);
 
   const filteredCerts = useMemo(() => {
-    return allCerts.filter((cert) => {
+    const base = skillActive && skillMatches && skillMatches.length > 0 ? skillMatches : allCerts;
+    return base.filter((cert) => {
       // Search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
@@ -222,6 +233,8 @@ export function CertificationsTab({
     });
   }, [
     allCerts,
+    skillActive,
+    skillMatches,
     searchQuery,
     selectedCategory,
     selectedRole,
@@ -394,6 +407,34 @@ export function CertificationsTab({
 
   return (
     <div className="space-y-6 animate-fade-in">
+      {skillActive && skillFilter && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-volt/40 bg-near-black text-sm">
+          <div className="min-w-0">
+            {skillMatches && skillMatches.length > 0 ? (
+              <>
+                <strong className="text-volt">
+                  {skillMatches.length} {skillMatches.length === 1 ? 'course or certification teaches' : 'courses and certifications teach'} {skillFilter.label}
+                </strong>
+                <span className="text-silver"> · matched on their listed skills and name.</span>
+              </>
+            ) : (
+              <>
+                <strong className="text-volt">No course or certification here teaches {skillFilter.label} yet.</strong>
+                <span className="text-silver"> Showing all of them; a Build Brief may be the faster proof.</span>
+              </>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setSkillActive(false)}
+            className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold rounded-full bg-black border border-charcoal hover:border-volt text-silver hover:text-white transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-3 h-3" />
+            Show all
+          </button>
+        </div>
+      )}
+
       {/* Domain chips (counts per domain) */}
       <DomainChips items={allCerts} selected={selectedCategory} onSelect={setSelectedCategory} />
 

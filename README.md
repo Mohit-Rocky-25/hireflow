@@ -180,6 +180,29 @@ Apply the database schema from `supabase/migrations/` in order.
 
 CI runs the core pipeline on every push and pull request; the long TalentLens suite runs on `main` and on pull requests that touch scoring.
 
+## TalentLens Verification
+
+TalentLens has its own verification suite guarding score consistency, rewrite safety, evidence grounding, domain compatibility and output provenance. CI runs it in `.github/workflows/verify.yml`.
+
+### Verification commands
+
+- `npm run verify:talentlens` runs the end-to-end suite (`scripts/runVerify.ts`): deterministic assertions covering static claim audits, rewrite integrity, grounding of project matches, score-chain exactness, practice tracks and level normalisation. Output goes to `.verify/last-run.txt` with a SHA-256 provenance hash.
+- `npm run golden:check` compares fresh engine output on 420 pairs (30 synthetic resumes × 14 pinned roles) with the checked-in records in `tests/goldens/talentlens/records/`, reports field-level diffs and exits non-zero on any difference.
+- `npm run golden:update` writes proposed records to `tests/goldens/talentlens/pending/`; promoting them needs `--approve-diff "<reason>"`.
+- `npm run verify:all` runs `tsc --noEmit`, `npm run lint`, `npx vitest run`, `npm run verify:talentlens` and `npm run golden:check` in sequence.
+
+### Golden review and approval
+
+The records manifest is `tests/goldens/talentlens/goldenManifest.json`. When an engine change alters outputs, candidates land in `pending/` with status `pending-human-review`; in CI `golden:check` is non-blocking while review is pending and blocking once approved. After a human review:
+
+```bash
+npm run golden:update -- --approve-diff "<reason>"
+```
+
+### Baseline metrics
+
+Baseline metrics for regression deltas and attribution toggles live in `scripts/baselines/verifyBaseline.json`.
+
 ## Documentation
 
 - [`docs/README.md`](docs/README.md) — index of current docs

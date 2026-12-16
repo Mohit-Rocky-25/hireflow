@@ -45,14 +45,36 @@ export function gapSkillName(gap: Pick<Gap, 'label'>): string {
 }
 
 /** What to do about one gap, by kind: build proof, find a credential, or fix the resume itself. */
-export function actionsForGap(gap: Pick<Gap, 'label' | 'category'>, audit?: Pick<AuditEntry, 'jd'> | null): GapAction[] {
+/** How many briefs and courses build a skill, when known (see useSkillResourceCounts). */
+export interface GapResourceCounts {
+  briefs: number;
+  credentials: number;
+  label: string;
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+export function actionsForGap(
+  gap: Pick<Gap, 'label' | 'category'>,
+  audit?: Pick<AuditEntry, 'jd'> | null,
+  counts?: GapResourceCounts | null,
+): GapAction[] {
   const skill = gapSkillName(gap);
   const rescan = rescanUrlForAudit(audit);
   if (gap.category === 'skill' || gap.category === 'keyword') {
-    return [
-      { label: 'Find a project', to: `/tools/build-briefs?q=${enc(skill)}`, hint: `Build Briefs that prove ${skill}` },
-      { label: 'Find a course or credential', to: `/tools/credential-engine?q=${enc(skill)}`, hint: `Opportunities that teach ${skill}` },
-    ];
+    // With counts, each button says how many items build this skill, and turns into "browse"
+    // when the library has none, so it never opens an empty list.
+    const project: GapAction = !counts
+      ? { label: 'Find a project', to: `/tools/build-briefs?q=${enc(skill)}`, hint: `Build Briefs that prove ${skill}` }
+      : counts.briefs > 0
+        ? { label: plural(counts.briefs, 'project', 'projects'), to: `/tools/build-briefs?q=${enc(skill)}`, hint: `Build Briefs that use ${counts.label}` }
+        : { label: 'Browse projects', to: '/tools/build-briefs', hint: `No brief builds ${counts.label} yet; pick one in the same area` };
+    const course: GapAction = !counts
+      ? { label: 'Find a course or credential', to: `/tools/credential-engine?q=${enc(skill)}`, hint: `Opportunities that teach ${skill}` }
+      : counts.credentials > 0
+        ? { label: plural(counts.credentials, 'course', 'courses'), to: `/tools/credential-engine?q=${enc(skill)}`, hint: `Courses and certifications that teach ${counts.label}` }
+        : { label: 'Browse courses', to: '/tools/credential-engine', hint: `No course here teaches ${counts.label} yet` };
+    return [project, course];
   }
   if (gap.category === 'impact' || gap.category === 'format') {
     return [{ label: 'Fix it in the Roaster', to: rescan, hint: 'See the rewrite suggestions for this line' }];
