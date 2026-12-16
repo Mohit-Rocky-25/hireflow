@@ -322,49 +322,11 @@ html[data-design="spruce"] #root {
   font-weight: 400;
 }
 
-/* ── Phone app shell (below 768px): bottom tab bar, safe areas, touch feel ── */
-html[data-design="spruce"] {
-  -webkit-tap-highlight-color: transparent;
-}
-html[data-design="spruce"] .sp-tabbar {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-html[data-design="spruce"] .sp-sheet {
-  padding-bottom: calc(64px + env(safe-area-inset-bottom) + 8px);
-  max-height: 85dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
+/* ── Spruce phone app bar: safe area at the top ── */
 @media (max-width: 767px) {
-  html[data-design="spruce"] body {
-    /* Room for the tab bar so the last thing on every page can be reached. */
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
-    overflow-x: hidden;
-  }
   html[data-design="spruce"] .sp-appbar {
     padding-top: env(safe-area-inset-top);
     height: calc(56px + env(safe-area-inset-top));
-  }
-  html[data-design="spruce"] .sp-footer-desktop {
-    display: none;
-  }
-  /* Horizontal rails: swipe through chips and cards instead of wrapping into tall stacks. */
-  html[data-design="spruce"] .sp-rail {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: -1rem;
-    padding-inline: 1rem;
-    scroll-padding-inline: 1rem;
-  }
-  html[data-design="spruce"] .sp-rail::-webkit-scrollbar {
-    display: none;
-  }
-  html[data-design="spruce"] .sp-rail > * {
-    scroll-snap-align: start;
-    flex: 0 0 auto;
   }
 }
 

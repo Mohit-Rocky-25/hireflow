@@ -61,17 +61,17 @@ const STEP_MS = 650;
 function barClass(level: LedgerLevel): string {
   switch (level) {
     case 'work':
-      return 'bg-sp-primary';
+      return 'bg-[var(--app-level-work)]';
     case 'project':
-      return 'bg-sp-primary/70';
+      return 'bg-[var(--app-level-project)]';
     case 'listed':
-      return 'bg-sp-lime-hero';
+      return 'bg-[var(--app-level-listed)]';
     default:
       return 'bg-transparent';
   }
 }
 
-export function EvidenceLedger() {
+export function EvidenceLedger({ startDelayMs = 500 }: { startDelayMs?: number } = {}) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? LEDGER_ROWS.length : 0);
   const [run, setRun] = useState(0);
@@ -85,9 +85,9 @@ export function EvidenceLedger() {
       return;
     }
     setShown(0);
-    const timers = LEDGER_ROWS.map((_, i) => window.setTimeout(() => setShown(i + 1), 500 + i * STEP_MS));
+    const timers = LEDGER_ROWS.map((_, i) => window.setTimeout(() => setShown(i + 1), (run > 0 ? 300 : startDelayMs) + i * STEP_MS));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [run, reduce]);
+  }, [run, reduce, startDelayMs]);
 
   const target = ledgerFit(LEDGER_ROWS.slice(0, shown));
   useEffect(() => {
@@ -105,20 +105,20 @@ export function EvidenceLedger() {
 
   return (
     <figure
-      className="relative w-full rounded-sp-2xl border border-sp-hairline bg-sp-surface shadow-sp-4 overflow-hidden"
+      className="relative w-full rounded-[24px] border border-[var(--app-line)] bg-[var(--app-surface)] shadow-lg overflow-hidden"
       aria-label="Example scan of a sample fresher resume against an SDE-1 job post"
     >
-      <figcaption className="flex items-start justify-between gap-3 px-4 sm:px-5 pt-4 pb-3 border-b border-sp-hairline">
+      <figcaption className="flex items-start justify-between gap-3 px-4 sm:px-5 pt-4 pb-3 border-b border-[var(--app-line)]">
         <div className="min-w-0">
-          <p className="sp-ui-label text-sp-ink">SDE-1, backend</p>
-          <p className="sp-caption text-sp-muted">Example scan of a sample fresher resume</p>
+          <p className="text-[15px] font-semibold text-[var(--app-ink)]">SDE-1, backend</p>
+          <p className="text-[13px] text-[var(--app-muted)]">Example scan of a sample fresher resume</p>
         </div>
         <div className="text-right shrink-0" aria-live="polite">
           <p className="leading-none">
-            <span className="font-[family-name:var(--font-sp-serif)] text-[40px] sm:text-[44px] font-semibold text-sp-ink tabular-nums">{display}</span>
-            <span className="sp-caption text-sp-muted ml-1">Fit</span>
+            <span className="font-[family-name:var(--app-score-font)] text-[40px] sm:text-[44px] font-semibold text-[var(--app-ink)] tabular-nums">{display}</span>
+            <span className="text-[13px] text-[var(--app-muted)] ml-1">Fit</span>
           </p>
-          <p className={`sp-caption mt-1 transition-opacity duration-300 ${done ? 'opacity-100 text-sp-primary-text' : 'opacity-0'}`}>
+          <p className={`text-[13px] mt-1 transition-opacity duration-300 ${done ? 'opacity-100 text-[var(--app-accent-text)]' : 'opacity-0'}`}>
             Grade {grade.letter}: {grade.text.toLowerCase()}
           </p>
         </div>
@@ -129,20 +129,20 @@ export function EvidenceLedger() {
           const visible = i < shown;
           const isOpen = open === row.skill && row.quote !== null;
           return (
-            <li key={row.skill} className="border-b border-sp-hairline last:border-b-0">
+            <li key={row.skill} className="border-b border-[var(--app-line)] last:border-b-0">
               <button
                 type="button"
                 disabled={!visible || row.quote === null}
                 aria-expanded={row.quote ? isOpen : undefined}
                 onClick={() => setOpen(isOpen ? null : row.skill)}
-                className="w-full text-left px-2 py-2.5 rounded-sp-lg grid grid-cols-[4.75rem_1fr_auto] items-center gap-3 enabled:cursor-pointer enabled:hover:bg-sp-canvas-soft focus-visible:outline-2 focus-visible:outline-sp-primary-text"
+                className="w-full text-left px-2 py-2.5 rounded-xl grid grid-cols-[4.75rem_1fr_auto] items-center gap-3 enabled:cursor-pointer enabled:hover:bg-[var(--app-surface-2)] focus-visible:outline-2 focus-visible:outline-[var(--app-accent-text)]"
               >
-                <span className={`sp-ui-label truncate transition-colors duration-300 ${visible ? 'text-sp-ink' : 'text-sp-faint'}`}>
+                <span className={`text-[15px] font-semibold truncate transition-colors duration-300 ${visible ? 'text-[var(--app-ink)]' : 'text-[var(--app-faint)]'}`}>
                   {row.skill}
-                  {row.tag === 'preferred' && <span className="block sp-micro text-sp-muted font-medium">Preferred</span>}
+                  {row.tag === 'preferred' && <span className="block text-[11px] text-[var(--app-muted)] font-medium">Preferred</span>}
                 </span>
                 <span
-                  className={`relative h-2.5 rounded-full ${row.level === 'missing' && visible ? 'border border-dashed border-sp-hairline-strong' : 'bg-sp-canvas-soft'}`}
+                  className={`relative h-2.5 rounded-full ${row.level === 'missing' && visible ? 'border border-dashed border-[var(--app-line-strong)]' : 'bg-[var(--app-surface-2)]'}`}
                   aria-hidden="true"
                 >
                   <motion.span
@@ -154,15 +154,21 @@ export function EvidenceLedger() {
                 </span>
                 <span className="flex items-center gap-1 justify-end min-w-[7.5rem]">
                   <span
-                    className={`sp-caption transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'} ${
-                      row.level === 'missing' ? 'text-sp-error-text' : row.level === 'listed' ? 'text-sp-body' : 'text-sp-primary-text'
+                    className={`text-[13px] transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'} ${
+                      row.level === 'missing'
+                        ? 'text-[var(--app-error)]'
+                        : row.level === 'listed'
+                        ? 'text-[var(--app-body)]'
+                        : row.level === 'project'
+                        ? 'text-[var(--app-info)]'
+                        : 'text-[var(--app-accent-text)]'
                     }`}
                   >
                     {LEVEL_TEXT[row.level]}
                   </span>
                   {row.quote && (
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-sp-muted transition-transform duration-200 ${isOpen ? 'rotate-180' : ''} ${visible ? 'opacity-100' : 'opacity-0'}`}
+                      className={`w-3.5 h-3.5 text-[var(--app-muted)] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''} ${visible ? 'opacity-100' : 'opacity-0'}`}
                       aria-hidden="true"
                     />
                   )}
@@ -177,7 +183,7 @@ export function EvidenceLedger() {
                     transition={{ duration: reduce ? 0 : 0.2 }}
                     className="overflow-hidden"
                   >
-                    <span className="block mx-2 mb-2.5 pl-3 border-l-2 border-sp-primary sp-body-sm text-sp-body font-[family-name:var(--font-sp-serif)] italic">
+                    <span className="block mx-2 mb-2.5 pl-3 border-l-2 border-[var(--app-accent)] text-sm text-[var(--app-body)] italic">
                       “{row.quote}”
                     </span>
                   </motion.p>
@@ -188,8 +194,8 @@ export function EvidenceLedger() {
         })}
       </ul>
 
-      <div className="px-4 sm:px-5 py-3 bg-sp-mint-50 border-t border-sp-hairline flex items-center justify-between gap-3 min-h-[52px]">
-        <p className={`sp-body-sm text-sp-ink transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
+      <div className="px-4 sm:px-5 py-3 bg-[var(--app-accent-soft)] border-t border-[var(--app-line)] flex items-center justify-between gap-3 min-h-[52px]">
+        <p className={`text-sm text-[var(--app-ink)] transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
           <span className="font-semibold">Fix first:</span> add a project bullet that shows where you used Docker.
         </p>
         {!reduce && (
@@ -200,7 +206,7 @@ export function EvidenceLedger() {
               setRun((r) => r + 1);
             }}
             aria-label="Replay the example scan"
-            className={`shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-sp-muted hover:text-sp-primary-text hover:bg-sp-surface focus-visible:outline-2 focus-visible:outline-sp-primary-text transition-opacity ${
+            className={`shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-[var(--app-muted)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] focus-visible:outline-2 focus-visible:outline-[var(--app-accent-text)] transition-opacity ${
               done ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
           >

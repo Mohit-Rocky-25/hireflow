@@ -11,7 +11,7 @@ import { CinematicLoader } from './components/Loader/CinematicLoader';
 import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
 import { DesignGate } from './components/common/DesignGate';
-import { MobileTabBar } from './designs/spruce/layout/MobileTabBar';
+import { MobileTabBar } from './components/common/MobileTabBar';
 import {
   SpruceLandingPage,
   SpruceToolsHubPage,
@@ -388,8 +388,7 @@ export default function App() {
   );
 }
 
-/** Spruce on phones: the app-style tab bar on every route. */
+/** Phones: the app-style tab bar on every route, in the active design's colours. */
 function SpruceTabBarGate() {
-  const design = useTheme((s) => s.design);
-  return design === 'spruce' ? <MobileTabBar /> : null;
+  return <MobileTabBar />;
 }

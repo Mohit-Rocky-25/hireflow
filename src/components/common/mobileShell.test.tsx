@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { activeTabHref, MobileTabBar, PRIMARY_TABS } from './layout/MobileTabBar';
-import { LEDGER_ROWS, LEDGER_CREDIT, ledgerFit, ledgerGrade } from './pages/landing/EvidenceLedger';
+import { activeTabHref, MobileTabBar, PRIMARY_TABS } from './MobileTabBar';
+import { LEDGER_ROWS, LEDGER_CREDIT, ledgerFit, ledgerGrade } from '../../features/landing/EvidenceLedger';
 import { fitFromLevels, gradeFor } from '../../features/ats/v6/score';
 import { V6_PARAMS } from '../../features/ats/v6/params';
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, ArrowLeft } from 'lucide-react';
-import { PRIMARY_TABS, MORE_LINKS } from './MobileTabBar';
+import { PRIMARY_TABS, MORE_LINKS } from '../../../components/common/MobileTabBar';
 import { Logo } from '../ui/Logo';
 import { Button } from '../ui/Button';
 import { useTheme, DESIGN_REGISTRY, Design } from '../theme';

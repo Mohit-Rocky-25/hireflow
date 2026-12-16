@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SpruceShell } from '../layout/SpruceShell';
 import { Button } from '../ui';
-import { EvidenceLedger } from './landing/EvidenceLedger';
+import { EvidenceLedger } from '../../../features/landing/EvidenceLedger';
 import { LANDING_TOP_COMPANIES } from '../../../data/landingCompanies';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
 import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
@@ -48,7 +48,7 @@ export function LandingPage() {
       {/* ── 2. What is inside, as numbers ── */}
       <section className="py-8 md:py-12 bg-sp-canvas" aria-label="What HireFlow covers">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <dl className="sp-rail grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <dl className="app-rail grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {[
               { figure: `${TOTAL_COMPANIES}`, label: 'Employer profiles from public sources' },
               { figure: TOTAL_ROLES, label: 'Roles you can score against' },
@@ -78,7 +78,7 @@ export function LandingPage() {
               See all
             </Link>
           </div>
-          <div className="sp-rail flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="app-rail flex flex-wrap items-center gap-2 sm:gap-2.5">
             {TOP_COMPANIES.map((company) => (
               <Link
                 key={company.id}

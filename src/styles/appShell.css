@@ -1,0 +1,83 @@
+/*
+ * Phone app shell + landing example scan, shared by both designs.
+ * Neon Volt (default): black, volt yellow, sky blue. Spruce: its own tokens.
+ */
+:root,
+:root[data-design="neon-volt"] {
+  --app-surface: #10100d;
+  --app-surface-2: #161613;
+  --app-canvas: #090907;
+  --app-ink: #f2f2ef;
+  --app-body: #c9c9c2;
+  --app-muted: #a5a59e;
+  --app-faint: #55554d;
+  --app-line: #282824;
+  --app-line-strong: #3d3d37;
+  --app-accent: #faff69;        /* volt */
+  --app-on-accent: #090907;
+  --app-accent-text: #faff69;
+  --app-accent-soft: rgba(250, 255, 105, 0.1);
+  --app-info: #7cc8ff;          /* sky */
+  --app-error: #f87171;
+  --app-scrim: rgba(0, 0, 0, 0.7);
+  --app-bar: rgba(9, 9, 7, 0.94);
+  /* Evidence levels */
+  --app-level-work: #faff69;
+  --app-level-project: #7cc8ff;
+  --app-level-listed: #72726a;
+  --app-score-font: var(--font-sans, Inter, system-ui, sans-serif);
+}
+
+:root[data-design="spruce"] {
+  --app-surface: var(--sp-surface);
+  --app-surface-2: var(--sp-canvas-soft);
+  --app-canvas: var(--sp-canvas);
+  --app-ink: var(--sp-ink);
+  --app-body: var(--sp-body);
+  --app-muted: var(--sp-muted);
+  --app-faint: var(--sp-faint);
+  --app-line: var(--sp-hairline);
+  --app-line-strong: var(--sp-hairline-strong);
+  --app-accent: var(--sp-primary);
+  --app-on-accent: var(--sp-on-primary);
+  --app-accent-text: var(--sp-primary-text);
+  --app-accent-soft: var(--sp-mint-100);
+  --app-info: var(--sp-primary-text);
+  --app-error: var(--sp-error-text);
+  --app-scrim: var(--sp-scrim);
+  --app-bar: color-mix(in srgb, var(--sp-surface) 95%, transparent);
+  --app-level-work: var(--sp-primary);
+  --app-level-project: color-mix(in srgb, var(--sp-primary) 70%, transparent);
+  --app-level-listed: var(--sp-lime-hero);
+  --app-score-font: var(--font-sp-serif);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+.app-tabbar { padding-bottom: env(safe-area-inset-bottom); }
+.app-sheet {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom) + 8px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 767px) {
+  body {
+    /* Room for the tab bar so the last thing on every page can be reached. */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  /* Horizontal rails: swipe through chips and cards instead of wrapping into tall stacks. */
+  .app-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+  }
+  .app-rail::-webkit-scrollbar { display: none; }
+  .app-rail > * { scroll-snap-align: start; flex: 0 0 auto; }
+}
