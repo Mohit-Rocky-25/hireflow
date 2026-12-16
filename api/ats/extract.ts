@@ -11,6 +11,14 @@ import { createHash } from 'node:crypto';
 import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from '../../src/server/atsExtractHandler.js';
 import { utcDay } from '../../src/server/aiQuota.js';
 import { pickAiEnv } from '../../src/server/ai/env.js';
+import { verifySupabaseUser } from '../../src/server/supabaseUser.js';
+
+/** AI reading answers only for signed-in users in production (owner decision, 16 Dec 2026). */
+export function signInRequired(env: Record<string, string | undefined>): boolean {
+  if (env.AI_REQUIRE_SIGN_IN === '0') return false;
+  if (env.AI_REQUIRE_SIGN_IN === '1') return true;
+  return env.VERCEL_ENV === 'production' || env.NODE_ENV === 'production';
+}
 
 /**
  * Salt for the anonymous per-visitor key. Production must set AI_VISITOR_SALT (a constant fallback
@@ -88,7 +96,23 @@ export default async function handler(req: any, res: any): Promise<void> {
       send(res, 200, { available: false, reason: 'server_misconfigured', message: 'AI reading is not configured on this server yet. The rule engine still scores your resume.' });
       return;
     }
-    const visitorKey = ip ? createHash('sha256').update(`${salt}|${utcDay()}|${ip}`).digest('hex').slice(0, 24) : null;
+    let visitorKey = ip ? createHash('sha256').update(`${salt}|${utcDay()}|${ip}`).digest('hex').slice(0, 24) : null;
+    if (signInRequired(process.env)) {
+      const who = await verifySupabaseUser(headerValue(req.headers || {}, 'authorization'), process.env);
+      if (!who.ok) {
+        send(res, 200, {
+          available: false,
+          reason: who.reason,
+          message:
+            who.reason === 'sign_in_required'
+              ? 'Sign in with Google to use AI reading. The rule engine still scores your resume.'
+              : 'AI reading is not configured on this server yet. The rule engine still scores your resume.',
+        });
+        return;
+      }
+      // The daily cap follows the person, not the network they are on.
+      visitorKey = createHash('sha256').update(`${salt}|${utcDay()}|user:${who.userId}`).digest('hex').slice(0, 24);
+    }
     const result = await handleAtsExtract(body, { ...pickAiEnv(process.env), VISITOR_KEY: visitorKey });
     send(res, result.status, result.body);
   } catch {
