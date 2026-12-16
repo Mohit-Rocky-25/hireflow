@@ -10,6 +10,18 @@ import type { AiExtraction } from './extractionContract';
 import type { AtsExtractResponse } from '@/server/atsExtractHandler';
 import { AI_PIPELINE } from '@/config/aiPipeline';
 
+/** The signed-in user's Supabase access token, or null for a guest (AI reading needs sign-in). */
+async function currentAccessToken(): Promise<string | null> {
+  try {
+    const { isSupabaseRuntimeConfigured, getSupabase } = await import('@/features/auth/supabaseClient');
+    if (!isSupabaseRuntimeConfigured()) return null;
+    const { data } = await (await getSupabase()).auth.getSession();
+    return data.session?.access_token ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Session cache: the same resume + JD is read once, which keeps free-tier quota for new scans. */
 const cache = new Map<string, AiEvidenceOutcome & { ok: true }>();
 function cacheKey(a: string, b: string): string {
@@ -38,7 +50,7 @@ function restoreExtraction(extraction: AiExtraction, replacements: PiiReplacemen
 export async function requestAiEvidence(
   resumeText: string,
   jdText: string,
-  options?: { candidateName?: string | null; fetchImpl?: typeof fetch; timeoutMs?: number }
+  options?: { candidateName?: string | null; fetchImpl?: typeof fetch; timeoutMs?: number; accessToken?: string | null }
 ): Promise<AiEvidenceOutcome> {
   const fetchImpl = options?.fetchImpl ?? fetch;
   let detectedName: string | null = null;
@@ -55,13 +67,14 @@ export async function requestAiEvidence(
   const cached = cache.get(key);
   if (cached) return cached;
 
+  const token = options?.accessToken !== undefined ? options.accessToken : await currentAccessToken();
   let response: Response;
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), options?.timeoutMs ?? AI_PIPELINE.requestTimeoutMs) : null;
   try {
     response = await fetchImpl('/api/ats/extract', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify({ resumeText: resume.text, jdText: jd.text }),
       signal: controller?.signal,
     });

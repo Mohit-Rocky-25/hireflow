@@ -166,7 +166,7 @@ const PROMISES = [
   },
   {
     title: 'Your resume stays yours',
-    body: 'Scanning needs no account. With AI reading off, your resume never leaves your browser. With it on, your name, email, phone and links are removed before anything is sent.',
+    body: 'Your first two scans need no account and run in your browser. AI reading is for signed-in users: your name, email, phone and links are removed before anything is sent, and you can turn it off.',
   },
   {
     title: 'Built for Indian early careers',
@@ -561,7 +561,7 @@ function FinalCta({ v }: { v: Variant }) {
             </Link>
           </div>
           <p className={`${s.muted} mt-6 flex items-center gap-1.5`}>
-            <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No sign-up to scan.
+            <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> First two scans need no sign-up.
           </p>
           </div>
         </div>

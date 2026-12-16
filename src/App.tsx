@@ -12,6 +12,7 @@ import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
 import { DesignGate } from './components/common/DesignGate';
 import { MobileTabBar } from './components/common/MobileTabBar';
+import { SignInSheet } from './features/auth/SignInSheet';
 import {
   SpruceLandingPage,
   SpruceToolsHubPage,
@@ -273,6 +274,7 @@ export default function App() {
           <CloudSyncBanner />
           <RouteChangeHandler />
           <SpruceTabBarGate />
+          <SignInSheet />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               {import.meta.env.DEV && <Route path="/__spruce" element={<SpruceGalleryPage />} />}

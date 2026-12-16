@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { allowRoasterScan, recordGuestRoasterScan, requireSignIn, gatesActive } from '../../auth/signInGate';
+import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { requestAiEvidence } from '@/lib/ai/aiExtractionClient';
@@ -155,17 +157,23 @@ export function useAtsRoasterController() {
   const [fileError, setFileError] = useState<string | null>(null);
 
   const [isScanning, setIsScanning] = useState(false);
-  // AI reading needs the user's one-time consent: until they turn it on, the resume never leaves the
-  // browser and the scan runs on rules alone. The choice is kept per browser.
-  const [useAiReading, setUseAiReadingState] = useState<boolean>(() => {
+  // AI reading is for signed-in users (owner decision, 16 Dec 2026). For them it is on unless they
+  // turned it off; the engine re-checks every AI quote (see the V6 AI evidence lock). Guests scan on
+  // rules alone and see a sign-in prompt when they try to turn AI on.
+  const authStatus = useAuthStatusStore((s) => s.status);
+  const signedIn = authStatus === 'authenticated' || !gatesActive();
+  const [aiPreference, setAiPreference] = useState<'on' | 'off' | null>(() => {
     try {
-      return typeof localStorage !== 'undefined' && localStorage.getItem('hireflow:ai-reading') === 'on';
+      const v = typeof localStorage !== 'undefined' ? localStorage.getItem('hireflow:ai-reading') : null;
+      return v === 'on' || v === 'off' ? v : null;
     } catch {
-      return false;
+      return null;
     }
   });
+  const useAiReading = signedIn && gatesActive() ? aiPreference !== 'off' : signedIn && aiPreference === 'on';
   const setUseAiReading = (on: boolean) => {
-    setUseAiReadingState(on);
+    if (on && !requireSignIn('ai_reading')) return;
+    setAiPreference(on ? 'on' : 'off');
     try {
       localStorage.setItem('hireflow:ai-reading', on ? 'on' : 'off');
     } catch {
@@ -397,6 +405,9 @@ export function useAtsRoasterController() {
   };
 
   const executeAnalysis = (confirmedList?: ConfirmedRequirement[]) => {
+    // Guests get GUEST_ACCESS.freeRoasterScans rule-based scans, then the sign-in sheet.
+    if (!allowRoasterScan()) return;
+    recordGuestRoasterScan();
     const currentScanId = ++activeScanIdRef.current;
     setIsScanning(true);
     setFileError(null);
@@ -432,7 +443,7 @@ export function useAtsRoasterController() {
         // re-checks every quote; if the AI is off, out of quota or slow, the scan runs on rules alone.
         const aiOutcome = useAiReading
           ? await requestAiEvidence(normalizedResume, normalizedJd)
-          : ({ ok: false, reason: 'off', message: 'AI reading is off, so your resume stayed in this browser. Turn it on above the scan button to have AI read every line.' } as const);
+          : ({ ok: false, reason: 'off', message: signedIn ? 'AI reading is off, so your resume stayed in this browser. Turn it on above the scan button to have AI read every line.' : 'This scan used the rule engine in your browser. Sign in with Google to add AI reading.' } as const);
         if (activeScanIdRef.current !== currentScanId) {
           return;
         }

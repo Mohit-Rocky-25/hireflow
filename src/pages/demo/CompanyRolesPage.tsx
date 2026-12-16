@@ -4,6 +4,7 @@
 // and trigger 6-Layer Deep AI Analysis (Decomposed Architecture)
 // ============================================================
 import React, { useState, useEffect, useMemo } from 'react';
+import { requireSignIn } from '../../features/auth/signInGate';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Check, Star } from 'lucide-react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -262,6 +263,7 @@ export function CompanyRolesPage() {
 
   // Handle analysis
   const handleRunAnalysis = () => {
+    if (!requireSignIn('talentlens_score')) return;
     if (!selectedRole || !company || !resumeText.trim()) return;
 
     setAnalyzing(true);
