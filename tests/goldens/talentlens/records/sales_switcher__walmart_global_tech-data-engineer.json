@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 32,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,38 +40,23 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "Python",
-        "System Design"
-      ],
-      "relevance": 0.6
-    },
-    {
-      "id": "brief-columnar-compactor",
-      "closes": [
         "AWS"
       ],
-      "relevance": 0.3
+      "relevance": 0.6
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
         "Python",
-        "System Design"
-      ],
-      "beforeScore": 32,
-      "afterScore": 40,
-      "delta": 8
-    },
-    {
-      "skills": [
         "AWS"
       ],
-      "beforeScore": 40,
-      "afterScore": 43,
-      "delta": 3
+      "beforeScore": 33,
+      "afterScore": 45,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 32,
+  "score": 27,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,14 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 32,
-      "afterScore": 32,
+      "beforeScore": 27,
+      "afterScore": 27,
       "delta": 0
     },
     {
-      "skills": [],
-      "beforeScore": 32,
-      "afterScore": 32,
+      "skills": [
+        "React"
+      ],
+      "beforeScore": 27,
+      "afterScore": 27,
       "delta": 0
     }
   ],

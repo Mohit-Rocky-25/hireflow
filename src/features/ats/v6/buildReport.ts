@@ -8,8 +8,8 @@ import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
 import { orderLearningByTag } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
-import { buildRequirementRows } from './requirements';
-import { countLevels, fitFromLevels, fitWithRange, gradeFor } from './score';
+import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
+import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, type ListedCap } from './score';
 import { stepLevel } from './levels';
 import { findUnrecognizedTerms, type UnrecognizedTerm } from './unrecognized';
 import { qualityChecks, qualityScore } from './quality';
@@ -153,6 +153,8 @@ function summaryLine(rows: RequirementRow[]): string {
 
 export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
   const p = input.params ?? V6_PARAMS;
+  const profile = resumeSkillProfile(indexResumeMentions(input.sections ?? []));
+  const allowance = listedAllowanceFor(profile.evidenced, p);
   const lines = tagJdLines(input.jd.specification);
   const rows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
   const eligibility = extractEligibility({
@@ -163,7 +165,17 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
   });
   const notEligible = eligibility.some((e) => e.status === 'fail');
   const scoredRows = rows.filter((r) => !r.notScored);
-  const fitRange = { ...(fitWithRange(scoredRows, p) ?? { value: 0, low: 0, high: 0 }) };
+  const fitRange = { ...(fitWithRange(scoredRows, p, allowance) ?? { value: 0, low: 0, high: 0 }) };
+  // Listed rows past the allowance earn no credit: say so on the row.
+  const counted = countedListedRows(scoredRows, allowance, p);
+  let uncounted = 0;
+  scoredRows.forEach((r, i) => {
+    if (r.level !== 'listed' || counted.has(i)) return;
+    uncounted++;
+    r.listedUncounted = true;
+    r.fix = `Only listed, and past the ${allowance} listed-only skills that count for this resume. Add one work or project bullet that shows where you used ${r.label}.`;
+  });
+  const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
   const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
   const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
@@ -176,7 +188,8 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
         ...scoredRows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
         ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
       ],
-      p
+      p,
+      allowance
     );
     if (low !== null) fitRange.low = Math.min(fitRange.low, low);
   }
@@ -196,6 +209,13 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
 
   const limits: string[] = [];
   if (!p.calibrated) limits.push('Provisional score: its values have not yet been checked against human screeners.');
+  if (listedCap.uncounted > 0) {
+    limits.push(
+      `Your resume names ${listedCap.listedOnly} skills only in lists and shows ${listedCap.evidenced} in work or project lines, ` +
+        `so only ${allowance} listed-only skills count here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). ` +
+        `${listedCap.uncounted} more count once a bullet shows where you used them.`
+    );
+  }
   if (unsectioned) limits.push('The post has no section headings, so every skill in it is treated as Required.');
   if (coverage.linesRead > 0 && coverage.linesTagged / coverage.linesRead < 0.8) {
     limits.push('HireFlow understood less than 80% of the post, so the score range may be wider than shown.');
@@ -239,6 +259,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
     unrecognized,
+    listedCap,
     limits,
   };
 }

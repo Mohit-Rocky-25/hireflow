@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "google-software-engineer-l3",
-  "score": 63,
+  "score": 65,
   "band": "Moderate",
   "perSkill": [
     {
@@ -40,22 +40,35 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 65,
+      "afterScore": 65,
+      "delta": 0
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 63,
-      "afterScore": 63,
+      "beforeScore": 65,
+      "afterScore": 65,
       "delta": 0
     }
   ],

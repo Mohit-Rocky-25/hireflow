@@ -1,7 +1,7 @@
 {
   "resumeId": "non_cs_academic",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 29,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,7 +46,7 @@
       "relevance": 0.6
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,17 +59,17 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 29,
-      "afterScore": 35,
-      "delta": 6
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 35,
-      "afterScore": 38,
-      "delta": 3
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

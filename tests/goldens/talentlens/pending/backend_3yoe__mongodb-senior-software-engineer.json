@@ -1,20 +1,14 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 43,
-  "band": "Developing",
+  "score": 57,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "java",
       "status": "demonstrated",
       "confidenceTag": "High",
       "score": 85
-    },
-    {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
     },
     {
       "id": "react",
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "demonstrated",
       "confidenceTag": "High",
@@ -67,40 +67,46 @@
   },
   "projectsShown": [
     {
-      "id": "brief-ci-cd-from-scratch",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "Go",
-        "DevOps & CI/CD"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.23
+      "relevance": 0.43
     },
     {
-      "id": "brief-fullstack-ecommerce",
+      "id": "brief-nextjs-ecommerce-webhook",
       "closes": [
-        "React",
-        "TypeScript"
+        "React"
       ],
-      "relevance": 0.23
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
-        "DevOps & CI/CD"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 43,
-      "afterScore": 46,
-      "delta": 3
+      "beforeScore": 57,
+      "afterScore": 59,
+      "delta": 2
     },
     {
       "skills": [
-        "React",
-        "TypeScript"
+        "React"
       ],
-      "beforeScore": 46,
-      "afterScore": 49,
-      "delta": 3
+      "beforeScore": 59,
+      "afterScore": 61,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "DevOps & CI/CD"
+      ],
+      "beforeScore": 61,
+      "afterScore": 61,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 32,
+  "score": 26,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
@@ -48,9 +48,9 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 32,
-      "afterScore": 36,
-      "delta": 4
+      "beforeScore": 26,
+      "afterScore": 29,
+      "delta": 3
     }
   ],
   "first3Rewrites": [

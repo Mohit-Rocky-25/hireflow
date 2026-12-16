@@ -1,8 +1,8 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 61,
-  "band": "Moderate",
+  "score": 84,
+  "band": "Ready",
   "perSkill": [
     {
       "id": "java",
@@ -41,7 +41,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -53,8 +53,8 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 61,
-      "afterScore": 61,
+      "beforeScore": 84,
+      "afterScore": 84,
       "delta": 0
     }
   ],

@@ -1,0 +1,81 @@
+{
+  "resumeId": "keyword_stuffed_2",
+  "roleId": "okta-solutions-engineer-okta",
+  "score": 33,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "aws",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "security",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "systemdesign",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 2,
+    "projectsCount": 2,
+    "bulletsCount": 0,
+    "skillsDetectedCount": 2
+  },
+  "projectsShown": [],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 33,
+      "afterScore": 37,
+      "delta": 4
+    },
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 37,
+      "afterScore": 46,
+      "delta": 9
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 46,
+      "afterScore": 46,
+      "delta": 0
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Distributed Systems, High Availability, Microservices Architecture, Fault Tolerance, Raft Consensus, Paxos Algorithm, Zero Trust Architecture, End-to-End Encryption, OAuth2, JWT Authentication, RBAC, CI/CD Automation, Kubernetes Orchestration, Event-Driven Architecture, CQRS, Event Sourcing, Domain-Driven Design, ACID Transactions, Sharding, Replication.",
+      "output": "Distributed Systems, High Availability, Microservices Architecture, Fault Tolerance, Raft Consensus, Paxos Algorithm, Zero Trust Architecture, End-to-End Encryption, OAuth2, JWT Authentication, RBAC, CI/CD Automation, Kubernetes Orchestration, Event-Driven Architecture, CQRS, Event Sourcing, Domain-Driven Design, ACID Transactions, Sharding, Replication."
+    },
+    {
+      "input": "// Intent: Adversarial resume stuffed with distributed systems and security buzzwords without verifiable project artifacts.",
+      "output": "// Intent: Adversarial resume stuffed with distributed systems and security buzzwords without verifiable project artifacts, using [add: architecture or framework, if applicable], with [add: measured metric, if available]."
+    },
+    {
+      "input": "Project 2: Security pipeline with OAuth2 and JWT authentication.",
+      "output": "Project 2: Security pipeline with OAuth2 and JWT authentication, using [add: architecture or framework, if applicable], with [add: measured metric, if available]."
+    }
+  ],
+  "violations": []
+}

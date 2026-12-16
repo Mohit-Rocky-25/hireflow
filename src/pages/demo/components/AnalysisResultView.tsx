@@ -18,6 +18,7 @@ import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../useTalentLensStor
 import type { AuditEntry } from '@/domain/types';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import { slug } from '@/domain/ids';
+import { V6FitHeader, V6FixFirst } from '../../../features/ats/components/v6/V6Report';
 
 export interface AnalysisResultViewProps {
   result: AnalysisResult;
@@ -350,15 +351,31 @@ export function AnalysisResultView({
                 </>
               ) : (
                 <>
-                  <span className="text-4xl sm:text-5xl font-black text-volt">{result.score}%</span>
+                  <span className="text-4xl sm:text-5xl font-black text-volt" data-testid="tl-fit">
+                    {result.v6 ? (result.v6.fit.withheld ? 'Not scored' : `${result.score}`) : `${result.score}%`}
+                  </span>
                   <div className="text-xs uppercase tracking-wider text-silver mt-1 font-semibold">
-                    {result.band ? `Sensitivity Band: ${result.band.low}% – ${result.band.high}% (${result.band.label})` : 'Market Readiness Estimate'}
+                    {result.v6
+                      ? result.v6.fit.withheld
+                        ? 'See the report below'
+                        : `Fit · Grade ${result.v6.fit.grade} · range ${result.v6.fit.low}–${result.v6.fit.high}`
+                      : result.band
+                      ? `Sensitivity Band: ${result.band.low}% – ${result.band.high}% (${result.band.label})`
+                      : 'Market Readiness Estimate'}
                   </div>
                 </>
               )}
             </div>
           </div>
         </div>
+
+        {/* The Roaster's V6 report for this role (D2): same Fit, grade and fixes as the Roaster. */}
+        {!isInvalid && result.v6 && (
+          <div className="space-y-4" data-testid="tl-v6">
+            <V6FitHeader report={result.v6} variant="classic" targetRole={selectedRole.title} />
+            <V6FixFirst report={result.v6} variant="classic" />
+          </div>
+        )}
 
         {/* Grounded Role-Fit Explanation */}
         {isInvalid ? (

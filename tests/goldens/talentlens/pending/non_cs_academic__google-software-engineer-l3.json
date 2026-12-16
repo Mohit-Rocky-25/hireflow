@@ -1,7 +1,7 @@
 {
   "resumeId": "non_cs_academic",
   "roleId": "google-software-engineer-l3",
-  "score": 16,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,19 +55,18 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "beforeScore": 16,
-      "afterScore": 23,
-      "delta": 7
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
-        "Java"
+        "Python"
       ],
-      "beforeScore": 23,
-      "afterScore": 27,
+      "beforeScore": 4,
+      "afterScore": 8,
       "delta": 4
     }
   ],

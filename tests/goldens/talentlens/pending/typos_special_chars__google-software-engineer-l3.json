@@ -1,7 +1,7 @@
 {
   "resumeId": "typos_special_chars",
   "roleId": "google-software-engineer-l3",
-  "score": 16,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,20 +55,27 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 6,
+      "afterScore": 35,
+      "delta": 29
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 16,
-      "afterScore": 37,
-      "delta": 21
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 37,
-      "afterScore": 48,
-      "delta": 11
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

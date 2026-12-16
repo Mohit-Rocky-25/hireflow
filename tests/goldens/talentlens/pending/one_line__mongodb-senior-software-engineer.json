@@ -11,12 +11,6 @@
       "score": 0
     },
     {
-      "id": "golang",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
       "id": "react",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -42,6 +36,12 @@
     },
     {
       "id": "devops",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "concurrency",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0

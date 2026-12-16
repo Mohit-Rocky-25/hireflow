@@ -1,8 +1,8 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 53,
-  "band": "Moderate",
+  "score": 18,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
@@ -41,7 +41,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -53,9 +53,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 53,
-      "afterScore": 57,
-      "delta": 4
+      "beforeScore": 18,
+      "afterScore": 18,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

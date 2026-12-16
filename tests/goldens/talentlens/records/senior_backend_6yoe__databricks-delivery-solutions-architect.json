@@ -1,0 +1,53 @@
+{
+  "resumeId": "senior_backend_6yoe",
+  "roleId": "databricks-delivery-solutions-architect",
+  "score": 67,
+  "band": "Moderate",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "databases",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 85
+    },
+    {
+      "id": "systemdesign",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 85
+    }
+  ],
+  "strengths": [
+    "databases",
+    "systemdesign"
+  ],
+  "parseSummary": {
+    "sectionsCount": 4,
+    "projectsCount": 2,
+    "bulletsCount": 16,
+    "skillsDetectedCount": 3
+  },
+  "projectsShown": [],
+  "scorePathSteps": [],
+  "first3Rewrites": [
+    {
+      "input": "Engineered distributed backend services in Java and Python with PostgreSQL and Redis, cutting database query latency by 50%.",
+      "output": "Engineered distributed backend services in Java and Python with PostgreSQL and Redis, cutting database query latency by 50%."
+    },
+    {
+      "input": "Languages: Go, Golang, Java, Python, SQL, C++, TypeScript, JavaScript",
+      "output": "Languages: Go, Golang, Java, Python, SQL, C++, TypeScript, JavaScript"
+    },
+    {
+      "input": "Storage & Streaming: Apache Kafka, Apache Cassandra, PostgreSQL, Redis, MongoDB, Databases",
+      "output": "Storage & Streaming: Apache Kafka, Apache Cassandra, PostgreSQL, Redis, MongoDB, Databases"
+    }
+  ],
+  "violations": []
+}

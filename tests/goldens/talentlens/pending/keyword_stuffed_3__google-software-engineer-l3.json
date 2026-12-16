@@ -1,8 +1,8 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "google-software-engineer-l3",
-  "score": 38,
-  "band": "Developing",
+  "score": 26,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "dsa",
@@ -38,7 +38,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -50,9 +50,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 38,
-      "afterScore": 46,
-      "delta": 8
+      "beforeScore": 26,
+      "afterScore": 39,
+      "delta": 13
     }
   ],
   "first3Rewrites": [

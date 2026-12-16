@@ -1,7 +1,7 @@
 {
   "resumeId": "very_long",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 28,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "Python",
         "AWS"
@@ -54,9 +54,9 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 28,
-      "afterScore": 35,
-      "delta": 7
+      "beforeScore": 17,
+      "afterScore": 28,
+      "delta": 11
     }
   ],
   "first3Rewrites": [

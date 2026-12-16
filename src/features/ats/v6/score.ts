@@ -23,22 +23,60 @@ export function levelCredit(level: EvidenceLevel, p: V6Params = V6_PARAMS): numb
   }
 }
 
+export interface ListedCap {
+  /** Skills the resume shows in a work or project line (whole resume). */
+  evidenced: number;
+  /** Skills the resume only names in lists (whole resume). */
+  listedOnly: number;
+  /** Listed-only requirement rows that can earn listed credit. */
+  allowance: number;
+  /** Listed requirement rows past the allowance, which earn no credit. */
+  uncounted: number;
+}
+
+/** How many listed-only requirement rows may earn credit (see V6Params.listedAllowanceBase). */
+export function listedAllowanceFor(evidenced: number, p: V6Params = V6_PARAMS): number {
+  return p.listedAllowanceBase + p.listedAllowancePerEvidenced * evidenced;
+}
+
+type LevelRow = Pick<RequirementRow, 'tag'> & { level: EvidenceLevel };
+
+/**
+ * Indexes of the listed rows that earn credit: the `allowance` rows worth most to the Fit score
+ * (per-row weight, then Required > Preferred > Duties, then post order). Choosing the most valuable
+ * rows first keeps the cap monotonic: removing a listed skill never raises the score.
+ */
+export function countedListedRows(rows: LevelRow[], allowance: number, p: V6Params = V6_PARAMS): Set<number> {
+  const w = tagWeights(p);
+  const n: Record<ScoredTag, number> = { required: 0, preferred: 0, duties: 0 };
+  for (const r of rows) n[r.tag]++;
+  const order: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
+  const listed = rows
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => r.level === 'listed')
+    .sort((a, b) => w[b.r.tag] / n[b.r.tag] - w[a.r.tag] / n[a.r.tag] || order[a.r.tag] - order[b.r.tag] || a.i - b.i);
+  return new Set(listed.slice(0, Math.max(0, allowance)).map((x) => x.i));
+}
+
 function tagWeights(p: V6Params): Record<ScoredTag, number> {
   return { required: 1 - p.wPreferred - p.wDuties, preferred: p.wPreferred, duties: p.wDuties };
 }
 
 /** Fit score (0-100) for a set of levels per row. Returns null when the post has no scored rows. */
 export function fitFromLevels(
-  rows: Array<Pick<RequirementRow, 'tag'> & { level: EvidenceLevel }>,
-  p: V6Params = V6_PARAMS
+  rows: LevelRow[],
+  p: V6Params = V6_PARAMS,
+  listedAllowance: number = Infinity
 ): number | null {
   const w = tagWeights(p);
+  const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
+  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : levelCredit(r.level, p));
   let num = 0;
   let den = 0;
   for (const tag of ['required', 'preferred', 'duties'] as ScoredTag[]) {
-    const group = rows.filter((r) => r.tag === tag);
+    const group = rows.map((r, i) => ({ r, i })).filter(({ r }) => r.tag === tag);
     if (group.length === 0 || w[tag] <= 0) continue;
-    const avg = group.reduce((s, r) => s + levelCredit(r.level, p), 0) / group.length;
+    const avg = group.reduce((s, { r, i }) => s + credit(r, i), 0) / group.length;
     num += w[tag] * avg;
     den += w[tag];
   }
@@ -54,11 +92,11 @@ export function gradeFor(fit: number, notEligible: boolean, p: V6Params = V6_PAR
   return 'D';
 }
 
-export function fitWithRange(rows: RequirementRow[], p: V6Params = V6_PARAMS): ScoreWithRange | null {
-  const value = fitFromLevels(rows, p);
+export function fitWithRange(rows: RequirementRow[], p: V6Params = V6_PARAMS, listedAllowance: number = Infinity): ScoreWithRange | null {
+  const value = fitFromLevels(rows, p, listedAllowance);
   if (value === null) return null;
-  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p) ?? value;
-  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p) ?? value;
+  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p, listedAllowance) ?? value;
+  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p, listedAllowance) ?? value;
   return { value, low: Math.min(low, value), high: Math.max(high, value) };
 }
 

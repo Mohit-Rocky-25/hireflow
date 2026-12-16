@@ -1,17 +1,11 @@
 {
   "resumeId": "typos_special_chars",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 21,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "not-found",
-      "confidenceTag": "Low",
-      "score": 0
-    },
-    {
-      "id": "golang",
       "status": "not-found",
       "confidenceTag": "Low",
       "score": 0
@@ -47,6 +41,12 @@
       "score": 0
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "not-found",
       "confidenceTag": "Low",
@@ -62,64 +62,41 @@
   },
   "projectsShown": [
     {
-      "id": "brief-multi-region-url-shortener",
+      "id": "brief-fintech-idempotent-ledger",
       "closes": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
       "relevance": 0.33
+    },
+    {
+      "id": "brief-nextjs-ecommerce-webhook",
+      "closes": [
+        "React",
+        "TypeScript"
+      ],
+      "relevance": 0.22
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Go",
+        "Java",
         "Databases & SQL",
-        "System Design"
+        "Concurrency"
       ],
-      "beforeScore": 21,
-      "afterScore": 36,
-      "delta": 15
-    },
-    {
-      "skills": [
-        "Java"
-      ],
-      "beforeScore": 36,
-      "afterScore": 40,
+      "beforeScore": 0,
+      "afterScore": 4,
       "delta": 4
     },
     {
       "skills": [
-        "React"
-      ],
-      "beforeScore": 40,
-      "afterScore": 49,
-      "delta": 9
-    },
-    {
-      "skills": [
+        "React",
         "TypeScript"
       ],
-      "beforeScore": 49,
-      "afterScore": 54,
-      "delta": 5
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 54,
-      "afterScore": 59,
-      "delta": 5
-    },
-    {
-      "skills": [
-        "DevOps & CI/CD"
-      ],
-      "beforeScore": 59,
-      "afterScore": 63,
+      "beforeScore": 4,
+      "afterScore": 8,
       "delta": 4
     }
   ],

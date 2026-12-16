@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 25,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,16 +38,15 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-cdc-pipeline",
       "closes": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "relevance": 0.7
+      "relevance": 0.43
     },
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
@@ -58,20 +57,19 @@
     {
       "skills": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "beforeScore": 25,
-      "afterScore": 41,
-      "delta": 16
+      "beforeScore": 6,
+      "afterScore": 12,
+      "delta": 6
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 41,
-      "afterScore": 48,
-      "delta": 7
+      "beforeScore": 12,
+      "afterScore": 12,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "non_cs_academic",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 21,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,17 +52,9 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 21,
-      "afterScore": 29,
-      "delta": 8
-    },
-    {
-      "skills": [
-        "Application Security"
-      ],
-      "beforeScore": 29,
-      "afterScore": 32,
-      "delta": 3
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

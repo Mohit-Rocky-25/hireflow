@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 34,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,36 +38,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-api-gateway-scratch",
-      "closes": [
-        "System Design"
-      ],
-      "relevance": 0.42
-    },
-    {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
       "relevance": 0.42
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.21
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "System Design"
+        "AWS"
       ],
-      "beforeScore": 34,
-      "afterScore": 35,
-      "delta": 1
+      "beforeScore": 25,
+      "afterScore": 37,
+      "delta": 12
     },
     {
       "skills": [
-        "AWS"
+        "System Design"
       ],
-      "beforeScore": 35,
-      "afterScore": 46,
-      "delta": 11
+      "beforeScore": 37,
+      "afterScore": 50,
+      "delta": 13
     }
   ],
   "first3Rewrites": [

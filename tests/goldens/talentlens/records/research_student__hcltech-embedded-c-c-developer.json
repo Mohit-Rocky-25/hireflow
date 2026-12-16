@@ -1,8 +1,8 @@
 {
   "resumeId": "research_student",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 42,
-  "band": "Developing",
+  "score": 11,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "systemdesign",
@@ -34,11 +34,11 @@
   },
   "projectsShown": [
     {
-      "id": "brief-ab-experimentation",
+      "id": "brief-database-engine",
       "closes": [
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
@@ -46,9 +46,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 42,
-      "afterScore": 52,
-      "delta": 10
+      "beforeScore": 11,
+      "afterScore": 16,
+      "delta": 5
     }
   ],
   "first3Rewrites": [

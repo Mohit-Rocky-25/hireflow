@@ -1,8 +1,8 @@
 {
   "resumeId": "mern_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 41,
-  "band": "Developing",
+  "score": 22,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "react",
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
@@ -48,8 +48,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 41,
-      "afterScore": 41,
+      "beforeScore": 22,
+      "afterScore": 22,
       "delta": 0
     }
   ],

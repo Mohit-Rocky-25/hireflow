@@ -1,8 +1,8 @@
 {
   "resumeId": "data_analyst",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 41,
-  "band": "Developing",
+  "score": 33,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -41,42 +41,42 @@
   },
   "projectsShown": [
     {
-      "id": "brief-api-gateway-scratch",
-      "closes": [
-        "System Design"
-      ],
-      "relevance": 0.42
-    },
-    {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
       "relevance": 0.42
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.21
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "System Design"
+        "AWS"
       ],
-      "beforeScore": 41,
-      "afterScore": 43,
-      "delta": 2
+      "beforeScore": 33,
+      "afterScore": 39,
+      "delta": 6
     },
     {
       "skills": [
-        "AWS"
+        "System Design"
       ],
-      "beforeScore": 43,
-      "afterScore": 46,
-      "delta": 3
+      "beforeScore": 39,
+      "afterScore": 45,
+      "delta": 6
     },
     {
       "skills": [],
-      "beforeScore": 46,
-      "afterScore": 50,
-      "delta": 4
+      "beforeScore": 45,
+      "afterScore": 45,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

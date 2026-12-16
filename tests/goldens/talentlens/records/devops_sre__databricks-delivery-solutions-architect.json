@@ -1,0 +1,70 @@
+{
+  "resumeId": "devops_sre",
+  "roleId": "databricks-delivery-solutions-architect",
+  "score": 20,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 85
+    },
+    {
+      "id": "databases",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "demonstrated",
+      "confidenceTag": "High",
+      "score": 70
+    }
+  ],
+  "strengths": [
+    "python",
+    "systemdesign"
+  ],
+  "parseSummary": {
+    "sectionsCount": 3,
+    "projectsCount": 0,
+    "bulletsCount": 5,
+    "skillsDetectedCount": 2
+  },
+  "projectsShown": [
+    {
+      "id": "brief-database-engine",
+      "closes": [
+        "Databases & SQL"
+      ],
+      "relevance": 1
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Databases & SQL"
+      ],
+      "beforeScore": 20,
+      "afterScore": 27,
+      "delta": 7
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Observability & Scripting: Prometheus, Grafana, Alertmanager, ELK Stack, Python, Bash, Linux",
+      "output": "Observability & Scripting: Prometheus, Grafana, Alertmanager, ELK Stack, Python, Bash, Linux"
+    },
+    {
+      "input": "// Intent: DevOps & Site Reliability Engineer with Kubernetes, Terraform, CI/CD pipelines, and observability focus.",
+      "output": "// Intent: DevOps & Site Reliability Engineer with Kubernetes, Terraform, CI/CD pipelines, and observability focus, with [add: measured metric, if available]."
+    },
+    {
+      "input": "Authored Infrastructure as Code (IaC) modules using Terraform to provision VPCs, security groups, RDS instances, and IAM roles across 3 regions.",
+      "output": "Authored Infrastructure as Code (IaC) modules using Terraform to provision VPCs, security groups, with [add: measured metric or scale, if applicable].\nRDS instances, and IAM roles across 3 regions, with [add: measured metric or scale, if applicable]."
+    }
+  ],
+  "violations": []
+}

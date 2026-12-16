@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 31,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-epoll-async-eventloop",
+      "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
@@ -46,9 +46,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 31,
-      "afterScore": 39,
-      "delta": 8
+      "beforeScore": 14,
+      "afterScore": 24,
+      "delta": 10
     }
   ],
   "first3Rewrites": [

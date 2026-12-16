@@ -1,8 +1,8 @@
 {
   "resumeId": "mern_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 35,
-  "band": "Developing",
+  "score": 24,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -41,23 +41,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-cdc-pipeline",
       "closes": [
-        "Python",
+        "Python"
+      ],
+      "relevance": 0.4
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
         "System Design"
       ],
-      "relevance": 1
+      "relevance": 0.21
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Python",
+        "Python"
+      ],
+      "beforeScore": 24,
+      "afterScore": 30,
+      "delta": 6
+    },
+    {
+      "skills": [
         "System Design"
       ],
-      "beforeScore": 35,
-      "afterScore": 43,
-      "delta": 8
+      "beforeScore": 30,
+      "afterScore": 36,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

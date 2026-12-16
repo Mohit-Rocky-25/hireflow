@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 24,
+  "score": 5,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,17 +52,17 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 24,
-      "afterScore": 38,
-      "delta": 14
+      "beforeScore": 5,
+      "afterScore": 10,
+      "delta": 5
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 38,
-      "afterScore": 45,
-      "delta": 7
+      "beforeScore": 10,
+      "afterScore": 10,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

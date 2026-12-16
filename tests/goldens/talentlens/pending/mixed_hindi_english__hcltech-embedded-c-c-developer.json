@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 22,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,23 +32,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-database-engine",
       "closes": [
-        "System Design",
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.42
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "System Design",
         "Databases & SQL"
       ],
-      "beforeScore": 22,
-      "afterScore": 45,
-      "delta": 23
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
+    },
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

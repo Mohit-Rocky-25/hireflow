@@ -1,8 +1,8 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 49,
-  "band": "Developing",
+  "score": 75,
+  "band": "Ready",
   "perSkill": [
     {
       "id": "java",
@@ -41,7 +41,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -53,9 +53,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 49,
-      "afterScore": 52,
-      "delta": 3
+      "beforeScore": 75,
+      "afterScore": 84,
+      "delta": 9
     }
   ],
   "first3Rewrites": [

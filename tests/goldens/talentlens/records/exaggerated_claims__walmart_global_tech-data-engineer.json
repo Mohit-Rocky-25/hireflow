@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 23,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,16 +38,15 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-cdc-pipeline",
       "closes": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "relevance": 0.7
+      "relevance": 0.43
     },
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
@@ -58,20 +57,19 @@
     {
       "skills": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "beforeScore": 23,
-      "afterScore": 54,
-      "delta": 31
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 54,
-      "afterScore": 65,
-      "delta": 11
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

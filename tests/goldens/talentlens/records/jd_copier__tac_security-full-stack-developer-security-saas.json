@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 13,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,12 +32,19 @@
   },
   "projectsShown": [
     {
-      "id": "brief-merkle-airdrop-verifier",
+      "id": "brief-zero-trust-proxy",
       "closes": [
         "TypeScript",
         "Node.js"
       ],
       "relevance": 0.6
+    },
+    {
+      "id": "brief-oidc-pkce-server",
+      "closes": [
+        "React"
+      ],
+      "relevance": 0.25
     }
   ],
   "scorePathSteps": [
@@ -46,17 +53,17 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 13,
-      "afterScore": 35,
-      "delta": 22
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 35,
-      "afterScore": 46,
-      "delta": 11
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

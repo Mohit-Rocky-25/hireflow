@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 28,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,7 +40,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-homomorphic-encryption",
+      "id": "brief-oidc-pkce-server",
       "closes": [
         "Databases & SQL",
         "Application Security"
@@ -54,9 +54,9 @@
         "Databases & SQL",
         "Application Security"
       ],
-      "beforeScore": 28,
-      "afterScore": 52,
-      "delta": 24
+      "beforeScore": 14,
+      "afterScore": 29,
+      "delta": 15
     }
   ],
   "first3Rewrites": [

@@ -7,7 +7,7 @@
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
-import { levelForSkill, type DirectMention } from './levels';
+import { isBareSkillList, isNotUsage, levelForSkill, levelOfSection, type DirectMention } from './levels';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
@@ -53,14 +53,40 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     for (const raw of (sec.content || '').split(/\r?\n/)) {
       const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
       if (line.length < 2) continue;
-      for (const m of scanSkillMentions(line, undefined, { keepBrandTails: true })) {
+      const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
+      const bareList = isBareSkillList(line, found);
+      for (const m of found) {
         const list = out.get(m.skill.id) ?? [];
-        if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line });
+        if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line, ...(bareList ? { bareList: true } : {}) });
         out.set(m.skill.id, list);
       }
     }
   }
   return out;
+}
+
+/**
+ * How the whole resume backs up the skills it names, whatever the post asks for.
+ * evidenced: skills used in a work or project line; listedOnly: skills only named in lists.
+ */
+export interface ResumeSkillProfile {
+  evidenced: number;
+  listedOnly: number;
+  bareLines: Set<string>;
+}
+
+export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>): ResumeSkillProfile {
+  let evidenced = 0;
+  let listedOnly = 0;
+  const bareLines = new Set<string>();
+  for (const mentions of mentionIndex.values()) {
+    for (const m of mentions) if (m.bareList) bareLines.add(m.line);
+    const used = mentions.filter((m) => !isNotUsage(m.line));
+    if (used.length === 0) continue;
+    if (used.some((m) => !m.bareList && levelOfSection(m.section) !== 'listed')) evidenced++;
+    else listedOnly++;
+  }
+  return { evidenced, listedOnly, bareLines };
 }
 
 export function buildRequirementRows(
@@ -70,6 +96,7 @@ export function buildRequirementRows(
   sections: ParsedSection[] = []
 ): RequirementRow[] {
   const mentionIndex = indexResumeMentions(sections);
+  const { bareLines } = resumeSkillProfile(mentionIndex);
   const sourceById = new Map<string, JdAnalysis['requiredSkills'][number]>();
   for (const r of jd.requiredSkills) {
     if (!sourceById.has(r.skillId)) sourceById.set(r.skillId, r);
@@ -104,7 +131,7 @@ export function buildRequirementRows(
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
     const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
-    const lv = levelForSkill(sr, mentions);
+    const lv = levelForSkill(sr, mentions, bareLines);
     // Mass campus post: the CS degree in Education is listed evidence for CS fundamentals.
     if (jd.jdKind === 'mass_campus' && lv.level === 'missing' && ids.some((id) => CAMPUS_FUNDAMENTALS.has(id))) {
       const degree = campusDegreeLine(sections);

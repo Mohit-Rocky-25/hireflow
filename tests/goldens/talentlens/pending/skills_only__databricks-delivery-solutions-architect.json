@@ -1,0 +1,84 @@
+{
+  "resumeId": "skills_only",
+  "roleId": "databricks-delivery-solutions-architect",
+  "score": 14,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "databases",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "systemdesign",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 1,
+    "projectsCount": 0,
+    "bulletsCount": 0,
+    "skillsDetectedCount": 2
+  },
+  "projectsShown": [
+    {
+      "id": "brief-supply-chain-optimization",
+      "closes": [
+        "Python",
+        "Databases & SQL"
+      ],
+      "relevance": 0.6
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.25
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "Python",
+        "Databases & SQL"
+      ],
+      "beforeScore": 14,
+      "afterScore": 14,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 14,
+      "afterScore": 14,
+      "delta": 0
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Languages: Java, Python, C++, JavaScript, Go, SQL",
+      "output": "Languages: Java, Python, C++, JavaScript, Go, SQL"
+    },
+    {
+      "input": "// Intent: Adversarial resume containing only a list of skills, no experience, education, or projects.",
+      "output": "// Intent: Adversarial resume containing only a list of skills, no experience, education, or projects, [add: specific role or leadership contribution], with [add: outcome or impact, if applicable]."
+    },
+    {
+      "input": "DevOps: Docker, Kubernetes, AWS, Git, Linux",
+      "output": "DevOps: Docker, Kubernetes, AWS, Git, Linux"
+    }
+  ],
+  "violations": []
+}

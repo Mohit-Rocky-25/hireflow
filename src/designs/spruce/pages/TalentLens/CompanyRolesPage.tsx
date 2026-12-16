@@ -20,6 +20,7 @@ import { TalentLensAiPanel } from '../../../../pages/demo/components/TalentLensA
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../../pages/demo/useTalentLensStore';
 import { ArrowLeft, Play, Sparkles, CheckCircle2, ShieldCheck, ChevronRight } from 'lucide-react';
 import { sortRolesForStudent } from '../../../../pages/demo/engine/roleOrder';
+import { V6FitHeader, V6FixFirst } from '../../../../features/ats/components/v6/V6Report';
 
 export function SpruceCompanyRolesPage() {
   const { companySlug = '' } = useParams<{ companySlug: string }>();
@@ -192,12 +193,19 @@ export function SpruceCompanyRolesPage() {
         {/* 6-Dimension Deep Analysis Result View per Appendix 5.10 */}
         {analysisResult && (
           <Card className="p-8 bg-sp-surface space-y-8 animate-fade-in border-2 border-sp-primary/40">
+            {/* The Roaster's V6 report for this role (D2): same Fit, grade and fixes as the Roaster. */}
+            {analysisResult.v6 && (
+              <div className="space-y-4" data-testid="tl-v6">
+                <V6FitHeader report={analysisResult.v6} variant="spruce" targetRole={selectedRole?.title ?? null} />
+                <V6FixFirst report={analysisResult.v6} variant="spruce" />
+              </div>
+            )}
             {/* Short Summary First */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-sp-hairline">
               <div>
                 <span className="sp-eyebrow text-sp-primary-text font-bold">Placement Calibration Verdict</span>
                 <h2 className="sp-h2 text-sp-ink mt-0.5">
-                  {analysisResult.score >= 75 ? 'Strong Placement Candidate' : 'Developing Match with Evidence Gaps'}
+                  {analysisResult.readinessLabel === 'Within reach' ? 'Strong Placement Candidate' : 'Developing Match with Evidence Gaps'}
                 </h2>
                 <p className="sp-body-sm text-sp-muted mt-1 leading-relaxed max-w-2xl">
                   Candidate match evaluated at {analysisResult.readinessLabel} ({analysisResult.band?.label} sensitivity) against {company.name} engineering rubrics.
@@ -206,7 +214,7 @@ export function SpruceCompanyRolesPage() {
 
               <div className="px-6 py-4 rounded-sp-lg bg-sp-mint-50 border border-sp-mint-200 text-center shrink-0">
                 <span className="sp-h1 text-sp-primary-text font-black tabular-nums">
-                  {analysisResult.score}%
+                  {analysisResult.score}{analysisResult.v6 ? ` · Grade ${analysisResult.v6.fit.grade}` : "%"}
                 </span>
                 <p className="sp-caption text-sp-muted font-bold mt-0.5">Overall Fit Score</p>
               </div>

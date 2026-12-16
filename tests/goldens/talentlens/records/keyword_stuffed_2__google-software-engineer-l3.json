@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_2",
   "roleId": "google-software-engineer-l3",
-  "score": 10,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -38,17 +38,16 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "relevance": 0.67
+      "relevance": 0.28
     },
     {
-      "id": "brief-event-recon",
+      "id": "brief-credit-risk-model",
       "closes": [
-        "Java"
+        "Python"
       ],
       "relevance": 0.26
     }
@@ -56,20 +55,19 @@
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
-        "Python"
+        "DSA"
       ],
-      "beforeScore": 10,
-      "afterScore": 34,
-      "delta": 24
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
-        "Java"
+        "Python"
       ],
-      "beforeScore": 34,
-      "afterScore": 44,
-      "delta": 10
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

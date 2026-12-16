@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 26,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fullstack-ecommerce",
+      "id": "brief-feature-flag-platform",
       "closes": [
         "React",
         "TypeScript"
@@ -48,9 +48,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 26,
-      "afterScore": 49,
-      "delta": 23
+      "beforeScore": 9,
+      "afterScore": 26,
+      "delta": 17
     }
   ],
   "first3Rewrites": [

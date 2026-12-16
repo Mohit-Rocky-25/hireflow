@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 22,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,23 +32,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-database-engine",
       "closes": [
-        "System Design",
         "Databases & SQL"
       ],
-      "relevance": 0.5
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-work-stealing-pool",
+      "closes": [
+        "System Design"
+      ],
+      "relevance": 0.42
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "System Design",
         "Databases & SQL"
       ],
-      "beforeScore": 22,
-      "afterScore": 56,
-      "delta": 34
+      "beforeScore": 10,
+      "afterScore": 10,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "System Design"
+      ],
+      "beforeScore": 10,
+      "afterScore": 10,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

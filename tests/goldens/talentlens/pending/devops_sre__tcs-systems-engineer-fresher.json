@@ -1,8 +1,8 @@
 {
   "resumeId": "devops_sre",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 37,
-  "band": "Developing",
+  "score": 0,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
@@ -46,7 +46,7 @@
       "relevance": 0.6
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,17 +59,17 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 37,
-      "afterScore": 42,
-      "delta": 5
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 42,
-      "afterScore": 45,
-      "delta": 3
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

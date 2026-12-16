@@ -1,8 +1,8 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 48,
-  "band": "Developing",
+  "score": 51,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "java",
@@ -81,25 +81,25 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 48,
-      "afterScore": 52,
-      "delta": 4
+      "beforeScore": 51,
+      "afterScore": 53,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 52,
-      "afterScore": 52,
+      "beforeScore": 53,
+      "afterScore": 53,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 52,
-      "afterScore": 54,
-      "delta": 2
+      "beforeScore": 53,
+      "afterScore": 53,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

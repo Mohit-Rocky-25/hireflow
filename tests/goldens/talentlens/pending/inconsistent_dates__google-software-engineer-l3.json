@@ -1,8 +1,8 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "google-software-engineer-l3",
-  "score": 27,
-  "band": "Not Ready",
+  "score": 35,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "dsa",
@@ -40,23 +40,36 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 35,
+      "afterScore": 41,
+      "delta": 6
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 27,
-      "afterScore": 35,
-      "delta": 8
+      "beforeScore": 41,
+      "afterScore": 41,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

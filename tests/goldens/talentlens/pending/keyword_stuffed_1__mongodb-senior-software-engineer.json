@@ -1,17 +1,11 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 19,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
       "id": "java",
-      "status": "mentioned",
-      "confidenceTag": "Low",
-      "score": 40
-    },
-    {
-      "id": "golang",
       "status": "mentioned",
       "confidenceTag": "Low",
       "score": 40
@@ -47,6 +41,12 @@
       "score": 40
     },
     {
+      "id": "concurrency",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
       "id": "systemdesign",
       "status": "mentioned",
       "confidenceTag": "Low",
@@ -58,40 +58,42 @@
     "sectionsCount": 2,
     "projectsCount": 2,
     "bulletsCount": 0,
-    "skillsDetectedCount": 8
+    "skillsDetectedCount": 7
   },
   "projectsShown": [
     {
-      "id": "brief-event-sourcing",
+      "id": "brief-dag-task-runner",
       "closes": [
-        "TypeScript"
+        "TypeScript",
+        "Concurrency"
       ],
-      "relevance": 0.26
+      "relevance": 0.43
     },
     {
-      "id": "brief-api-gateway-scratch",
+      "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
-      "relevance": 0.25
+      "relevance": 0.2
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "TypeScript"
+        "TypeScript",
+        "Concurrency"
       ],
-      "beforeScore": 19,
-      "afterScore": 42,
-      "delta": 23
+      "beforeScore": 4,
+      "afterScore": 13,
+      "delta": 9
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 42,
-      "afterScore": 45,
-      "delta": 3
+      "beforeScore": 13,
+      "afterScore": 27,
+      "delta": 14
     }
   ],
   "first3Rewrites": [

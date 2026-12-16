@@ -1,8 +1,8 @@
 {
   "resumeId": "ece_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 35,
-  "band": "Developing",
+  "score": 18,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -38,16 +38,15 @@
   },
   "projectsShown": [
     {
-      "id": "brief-schema-registry",
+      "id": "brief-cdc-pipeline",
       "closes": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "relevance": 0.7
+      "relevance": 0.43
     },
     {
-      "id": "brief-columnar-compactor",
+      "id": "brief-streaming-data-pipeline",
       "closes": [
         "AWS"
       ],
@@ -58,20 +57,19 @@
     {
       "skills": [
         "Python",
-        "Databases & SQL",
-        "System Design"
+        "Databases & SQL"
       ],
-      "beforeScore": 35,
-      "afterScore": 42,
-      "delta": 7
+      "beforeScore": 18,
+      "afterScore": 18,
+      "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 42,
-      "afterScore": 46,
-      "delta": 4
+      "beforeScore": 18,
+      "afterScore": 24,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

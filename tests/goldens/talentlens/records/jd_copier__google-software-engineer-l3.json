@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "google-software-engineer-l3",
-  "score": 40,
+  "score": 35,
   "band": "Developing",
   "perSkill": [
     {
@@ -40,31 +40,44 @@
   },
   "projectsShown": [
     {
-      "id": "brief-bloom-filter-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
-        "DSA",
+        "DSA"
+      ],
+      "relevance": 0.42
+    },
+    {
+      "id": "brief-credit-risk-model",
+      "closes": [
         "Python"
       ],
-      "relevance": 1
+      "relevance": 0.4
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "DSA",
+        "DSA"
+      ],
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
+    },
+    {
+      "skills": [
         "Python"
       ],
-      "beforeScore": 40,
-      "afterScore": 52,
-      "delta": 12
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 52,
-      "afterScore": 60,
-      "delta": 8
+      "beforeScore": 35,
+      "afterScore": 35,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

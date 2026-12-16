@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 22,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -32,7 +32,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-epoll-async-eventloop",
+      "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
@@ -44,9 +44,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 22,
-      "afterScore": 33,
-      "delta": 11
+      "beforeScore": 11,
+      "afterScore": 32,
+      "delta": 21
     }
   ],
   "first3Rewrites": [

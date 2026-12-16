@@ -1,0 +1,87 @@
+{
+  "resumeId": "keyword_stuffed_3",
+  "roleId": "coinbase-senior-machine-learning-engineer",
+  "score": 9,
+  "band": "Not Ready",
+  "perSkill": [
+    {
+      "id": "python",
+      "status": "mentioned",
+      "confidenceTag": "Low",
+      "score": 40
+    },
+    {
+      "id": "aws",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "ml",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "security",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    },
+    {
+      "id": "systemdesign",
+      "status": "not-found",
+      "confidenceTag": "Low",
+      "score": 0
+    }
+  ],
+  "strengths": [],
+  "parseSummary": {
+    "sectionsCount": 5,
+    "projectsCount": 2,
+    "bulletsCount": 1,
+    "skillsDetectedCount": 1
+  },
+  "projectsShown": [],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 9,
+      "afterScore": 19,
+      "delta": 10
+    },
+    {
+      "skills": [
+        "Machine Learning"
+      ],
+      "beforeScore": 19,
+      "afterScore": 28,
+      "delta": 9
+    },
+    {
+      "skills": [
+        "Application Security"
+      ],
+      "beforeScore": 28,
+      "afterScore": 28,
+      "delta": 0
+    }
+  ],
+  "first3Rewrites": [
+    {
+      "input": "Built application using Java, Python, SQL, Docker, React, PostgreSQL, Spring Boot.",
+      "output": "Built application using Java, Python, SQL, Docker, React, PostgreSQL, Spring Boot, with [add: measured metric, if available]."
+    },
+    {
+      "input": "Java, Python, SQL, Docker, React, PostgreSQL, Spring Boot",
+      "output": "Java, Python, SQL, Docker, React, PostgreSQL, Spring Boot"
+    },
+    {
+      "input": "// Intent: Adversarial resume repeating identical skills block 4 times in different sections.",
+      "output": "// Intent: Adversarial resume repeating identical skills block 4 times in different sections, [add: specific role or leadership contribution]."
+    }
+  ],
+  "violations": []
+}

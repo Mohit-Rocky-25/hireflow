@@ -1,8 +1,8 @@
 {
   "resumeId": "jd_copier",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 46,
-  "band": "Developing",
+  "score": 50,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "java",
@@ -47,7 +47,7 @@
       "relevance": 0.42
     },
     {
-      "id": "brief-search-engine",
+      "id": "brief-l2-orderbook-matcher",
       "closes": [
         "DSA"
       ],
@@ -59,25 +59,25 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 46,
-      "afterScore": 55,
-      "delta": 9
+      "beforeScore": 50,
+      "afterScore": 75,
+      "delta": 25
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 55,
-      "afterScore": 56,
-      "delta": 1
+      "beforeScore": 75,
+      "afterScore": 75,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 56,
-      "afterScore": 61,
-      "delta": 5
+      "beforeScore": 75,
+      "afterScore": 75,
+      "delta": 0
     }
   ],
   "first3Rewrites": [
