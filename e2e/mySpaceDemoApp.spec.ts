@@ -93,6 +93,8 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     // 7. Sign out & verify protected My Space is no longer accessible
     await page.getByRole('button', { name: /Open workspace navigation/i }).click();
     await page.locator('button:visible', { hasText: /Sign out/i }).first().click();
+    // Sign-out asks first (17 Dec 2026); confirm in the dialog.
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page).toHaveURL(/\/$/);
     await page.goto('/my-space');
     await expect(page.getByText(/Workspace access required/i)).toBeVisible({ timeout: 15_000 });

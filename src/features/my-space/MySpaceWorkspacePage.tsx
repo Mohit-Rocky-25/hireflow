@@ -5,6 +5,7 @@
 // One design: Neon Volt with a sky accent, pinned by the .ms-root tokens whatever the site design is.
 // ============================================================
 
+import { useSignOutConfirm } from '@/features/auth/SignOutConfirm';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { HireFlowMark } from '@/components/brand/HireFlowLogo';
@@ -203,7 +204,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
             >
               Run ATS scan
             </Link>
-            <AccountMenu displayName={displayName} email={email} isDemo={isDemo} onAccount={() => handleSelectSection('account')} onSignOut={handleSignOut} />
+            <AccountMenu displayName={displayName} email={email} isDemo={isDemo} onAccount={() => handleSelectSection('account')} onSignOut={() => useSignOutConfirm.getState().ask(handleSignOut)} />
           </div>
         </div>
 
@@ -303,7 +304,10 @@ export const MySpaceWorkspacePage: React.FC = () => {
             <div className="p-4 border-t border-[var(--ms-hairline)]">
               <button
                 type="button"
-                onClick={handleSignOut}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  useSignOutConfirm.getState().ask(handleSignOut);
+                }}
                 className="w-full h-11 rounded-full border border-[var(--ms-border)] text-sm font-semibold text-[var(--ms-body)] hover:text-[var(--ms-ink)] cursor-pointer"
               >
                 Sign out

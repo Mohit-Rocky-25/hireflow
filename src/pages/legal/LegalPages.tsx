@@ -54,7 +54,7 @@ export function PrivacyPage() {
     <Layout title="Privacy policy" lead="HireFlow is built so that your resume stays with you. This page explains what we handle, where it goes, and how to remove it.">
       <S h="The short version">
         <ul className={ul}>
-          <li>Resume scoring runs in your browser. Without an account you get two free scans, and your resume and results stay on your device.</li>
+          <li>Browsing HireFlow needs no account. Checking a resume needs a Google sign-in; the parsing and scoring still run in your browser.</li>
           <li>Signing in uses Google only. Once you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
           <li>AI reading is for signed-in users and is on by default; you can turn it off before any scan. When it is on, your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
           <li>We don&apos;t sell your data or use it for advertising.</li>
@@ -64,7 +64,7 @@ export function PrivacyPage() {
       <S h="What we handle and why">
         <ul className={ul}>
           <li>
-            <strong className="text-white">Resume and job text you paste or upload.</strong> Used only to score and explain the match you asked for. Without an account it is kept in your browser&apos;s storage on this device.
+            <strong className="text-white">Resume and job text you paste or upload.</strong> Used only to score and explain the match you asked for. The scans you run are saved to your account so you can come back to them.
           </li>
           <li>
             <strong className="text-white">Account details</strong> (only if you sign in): the name and email from your Google account, plus the scans, plans and files you choose to save. Stored with our database provider, Supabase, in your private account; other users can&apos;t see it.
@@ -87,7 +87,7 @@ export function PrivacyPage() {
             <strong className="text-white">Signing in:</strong> when you sign in with Google, our sign-in provider, Supabase, keeps a sign-in token in your browser&apos;s local storage so you stay signed in. Signing out removes it.
           </li>
           <li>
-            <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice, the number of free scans used, and work you haven&apos;t saved to an account are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
+            <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice and filter choices are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
           </li>
           <li>
             HireFlow sets no advertising or tracking cookies, so there is nothing to accept or decline. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
@@ -112,7 +112,7 @@ export function PrivacyPage() {
 
       <S h="How long we keep it">
         <ul className={ul}>
-          <li>Without an account: until you clear it on the <Link to="/data" className="text-sky hover:underline">Your data</Link> page or clear your browser data. Session data is cleared when you close the tab.</li>
+          <li>Settings in your browser: until you clear them on the <Link to="/data" className="text-sky hover:underline">Your data</Link> page or clear your browser data.</li>
           <li>With an account: until you delete the item or ask us to delete your account.</li>
           <li>Analytics and error reports: kept by Vercel for its standard retention period.</li>
         </ul>

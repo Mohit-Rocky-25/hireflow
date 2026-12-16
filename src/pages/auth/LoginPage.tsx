@@ -302,7 +302,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               onClick={handleGuestContinue}
               className="text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer font-medium"
             >
-              Continue as Guest (In-Memory Session Only)
+              Keep browsing without signing in
             </button>
             <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 justify-center">
               <ShieldCheck className="w-3.5 h-3.5 text-neutral-400" />

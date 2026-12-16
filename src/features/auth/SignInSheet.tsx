@@ -4,7 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useSignInSheet } from './signInGate';
 import { useAuthStore } from './useAuthStore';
-import { SIGN_IN_REASON_TEXT } from '../../config/guestAccess';
+import { SIGN_IN_BENEFITS, SIGN_IN_REASON_TEXT, SIGN_IN_REASON_TITLE } from '../../config/guestAccess';
+import { HireFlowMark } from '../../components/brand/HireFlowLogo';
 
 /** Google's four-colour mark, drawn inline so no external image is loaded. */
 function GoogleMark() {
@@ -73,26 +74,38 @@ export function SignInSheet() {
               <X className="w-5 h-5" />
             </button>
 
-            <blockquote className="pr-8">
-              <p id="signin-title" className="font-serif text-[26px] leading-[1.15] font-semibold text-[var(--app-ink)]">
-                Your resume, read the way a screener reads it.
-              </p>
-            </blockquote>
-            <p className="mt-3 text-[15px] leading-relaxed text-[var(--app-body)]">
-              {reason ? SIGN_IN_REASON_TEXT[reason] : 'Sign in to keep your scans and use every tool.'}
+            <div className="flex items-center gap-2 pr-10">
+              <HireFlowMark size={26} />
+              <span className="text-[14px] font-bold tracking-tight text-[var(--app-ink)]">HireFlow</span>
+            </div>
+
+            <h2 id="signin-title" className="mt-5 font-sans text-[26px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] font-bold text-[var(--app-ink)]">
+              {reason ? SIGN_IN_REASON_TITLE[reason] : 'Sign in to HireFlow'}
+            </h2>
+            <p className="mt-2.5 text-[15.5px] leading-[1.55] text-[var(--app-ink)] opacity-80">
+              {reason ? SIGN_IN_REASON_TEXT[reason] : 'Check resumes, score your fit for roles and keep your plan in one place.'}
             </p>
+
+            <ul className="mt-5 space-y-2.5">
+              {SIGN_IN_BENEFITS.map((line) => (
+                <li key={line} className="flex items-start gap-3 text-[14.5px] leading-snug text-[var(--app-ink)]">
+                  <span aria-hidden="true" className="mt-[7px] h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--app-accent)]" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
 
             <button
               type="button"
               onClick={go}
               disabled={busy}
-              className="mt-6 w-full h-12 inline-flex items-center justify-center gap-3 rounded-xl bg-white text-[#1f1f1f] text-[15px] font-semibold border border-[#dadce0] hover:bg-[#f8f9fa] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[var(--app-accent-text)]"
+              className="mt-7 w-full h-[52px] inline-flex items-center justify-center gap-3 rounded-2xl bg-white text-[#1f1f1f] text-[16px] font-semibold border border-[#dadce0] hover:bg-[#f8f9fa] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent-text)] cursor-pointer"
             >
               <GoogleMark />
               {busy ? 'Opening Google…' : 'Continue with Google'}
             </button>
-            <p className="mt-3 text-[12px] leading-relaxed text-[var(--app-muted)]">
-              Free. We only use your Google name and email to keep your scans in your account.
+            <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[var(--app-ink)] opacity-60">
+              Free, no password. We use only your Google name and email.
             </p>
           </motion.div>
         </div>

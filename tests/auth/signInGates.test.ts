@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { allowRoasterScan, recordGuestRoasterScan, requireSignIn, useSignInSheet, gatesActive } from '../../src/features/auth/signInGate';
+import { requireSignIn, useSignInSheet, gatesActive } from '../../src/features/auth/signInGate';
 import { useAuthStore } from '../../src/features/auth/useAuthStore';
-import { GUEST_ACCESS } from '../../src/config/guestAccess';
+import { addToPlan, useMySpaceStore } from '../../src/features/my-space/useMySpaceStore';
 import { verifySupabaseUser, bearerToken } from '../../src/server/supabaseUser';
 import { signInRequired } from '../../api/ats/extract';
 
-// Owner decision, 16 Dec 2026: browse freely, one free rule-based Roaster scan, then Google sign-in;
-// AI reading and TalentLens "Score my fit" need sign-in, enforced on the server for AI.
+// Owner decision, 17 Dec 2026: browse freely; every resume check (Roaster, TalentLens, AI reading)
+// and every save to the plan needs a Google sign-in. No guest scans, nothing kept for guests.
+// AI reading is also enforced on the server.
 
 class MemoryStorage {
   private m = new Map<string, string>();
@@ -32,10 +33,7 @@ describe('sign-in gates (browser)', () => {
     vi.stubEnv('VITE_SUPABASE_URL', '');
     vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
     expect(gatesActive()).toBe(false);
-    for (let i = 0; i < 5; i++) {
-      expect(allowRoasterScan()).toBe(true);
-      recordGuestRoasterScan();
-    }
+    expect(requireSignIn('roaster')).toBe(true);
     expect(requireSignIn('ai_reading')).toBe(true);
     expect(useSignInSheet.getState().open).toBe(false);
   });
@@ -47,13 +45,18 @@ describe('sign-in gates (browser)', () => {
       useAuthStore.setState({ status: 'guest' } as any);
     });
 
-    it('gives a guest the free scans, then opens the sign-in sheet', () => {
-      for (let i = 0; i < GUEST_ACCESS.freeRoasterScans; i++) {
-        expect(allowRoasterScan()).toBe(true);
-        recordGuestRoasterScan();
-      }
-      expect(allowRoasterScan()).toBe(false);
-      expect(useSignInSheet.getState()).toMatchObject({ open: true, reason: 'roaster_limit' });
+    it('asks a guest to sign in before the first Roaster scan, with no free allowance', () => {
+      expect(requireSignIn('roaster')).toBe(false);
+      expect(useSignInSheet.getState()).toMatchObject({ open: true, reason: 'roaster' });
+      expect(localStorage.length).toBe(0);
+    });
+
+    it('asks a guest to sign in before adding to the plan, and keeps nothing', () => {
+      useMySpaceStore.setState({ planItems: {} } as any);
+      expect(addToPlan('build_brief', 'b1', 'Brief')).toBeNull();
+      expect(useSignInSheet.getState().reason).toBe('save');
+      expect(Object.keys(useMySpaceStore.getState().planItems)).toHaveLength(0);
+      expect(localStorage.length).toBe(0);
     });
 
     it('asks a guest to sign in for AI reading and TalentLens scoring', () => {
@@ -63,15 +66,10 @@ describe('sign-in gates (browser)', () => {
       expect(useSignInSheet.getState().reason).toBe('talentlens_score');
     });
 
-    it('lets a signed-in user through everything, without counting scans', () => {
+    it('lets a signed-in user through everything', () => {
       useAuthStore.setState({ status: 'authenticated' } as any);
-      for (let i = 0; i < 5; i++) {
-        expect(allowRoasterScan()).toBe(true);
-        recordGuestRoasterScan();
-      }
-      expect(requireSignIn('ai_reading')).toBe(true);
-      expect(requireSignIn('talentlens_score')).toBe(true);
-      expect(localStorage.getItem(GUEST_ACCESS.scanCountKey)).toBeNull();
+      for (const r of ['roaster', 'ai_reading', 'talentlens_score', 'save'] as const) expect(requireSignIn(r)).toBe(true);
+      expect(useSignInSheet.getState().open).toBe(false);
     });
   });
 });
