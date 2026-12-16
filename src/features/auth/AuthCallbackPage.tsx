@@ -119,10 +119,10 @@ export const AuthCallbackPage: React.FC = () => {
             )}
             <button
               type="button"
-              onClick={() => navigate('/portal')}
+              onClick={() => navigate('/')}
               className="px-4 py-2 rounded-lg border border-white/15 bg-white/5 text-white text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer"
             >
-              Continue as Guest
+              Back to home
             </button>
           </div>
         </div>

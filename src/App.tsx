@@ -1,6 +1,7 @@
 // ============================================================
 // HireFlow v3 — Candidate Career Decision Suite (Client-Side)
 // ============================================================
+import { SignOutConfirmDialog } from './features/auth/SignOutConfirm';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { reportError } from './lib/monitoring/errorReporter';
 // Loaded only on Vercel production builds, so dev servers and other hosts never request it.
@@ -275,6 +276,7 @@ export default function App() {
           <RouteChangeHandler />
           <SpruceTabBarGate />
           <SignInSheet />
+          <SignOutConfirmDialog />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               {import.meta.env.DEV && <Route path="/__spruce" element={<SpruceGalleryPage />} />}

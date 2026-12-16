@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useSignOutConfirm } from '../../features/auth/SignOutConfirm';
 import { UserAvatar } from './UserAvatar';
 import { demoModeAvailable } from '../../features/auth/demoAvailability';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -80,7 +81,7 @@ export function PublicNavbar() {
     (typeof window !== 'undefined' && window.location.pathname.startsWith('/my-space'));
 
   const syncStatusText = !isAuthenticated
-    ? 'Guest session (in-memory only)'
+    ? 'Not signed in'
     : isDemo
     ? 'Demo Mode (in-session only, not cloud-backed)'
     : cloudSyncPhase === 'hydrating'
@@ -397,7 +398,10 @@ export function PublicNavbar() {
                     )}
                     <button
                       type="button"
-                      onClick={handleSignOut}
+                      onClick={() => {
+                        setChipMenuOpen(false);
+                        useSignOutConfirm.getState().ask(handleSignOut);
+                      }}
                       className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#9b9b8c] hover:text-[#f1f1e8] hover:bg-[#16160f] transition-colors text-left"
                     >
                       <LogOut className="w-3.5 h-3.5" />

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
-import { allowRoasterScan, recordGuestRoasterScan, requireSignIn, gatesActive } from '../../auth/signInGate';
+import { requireSignIn, gatesActive } from '../../auth/signInGate';
 import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
@@ -405,9 +405,8 @@ export function useAtsRoasterController() {
   };
 
   const executeAnalysis = (confirmedList?: ConfirmedRequirement[]) => {
-    // Guests get GUEST_ACCESS.freeRoasterScans rule-based scans, then the sign-in sheet.
-    if (!allowRoasterScan()) return;
-    recordGuestRoasterScan();
+    // Scans need a Google sign-in (owner decision, 17 Dec 2026): the result is saved to My Space.
+    if (!requireSignIn('roaster')) return;
     const currentScanId = ++activeScanIdRef.current;
     setIsScanning(true);
     setFileError(null);

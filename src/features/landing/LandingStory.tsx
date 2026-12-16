@@ -166,7 +166,7 @@ const PROMISES = [
   },
   {
     title: 'Your resume stays yours',
-    body: 'Your first two scans need no account and run in your browser. AI reading is for signed-in users: your name, email, phone and links are removed before anything is sent, and you can turn it off.',
+    body: 'Sign in with Google to scan; parsing and scoring run in your browser. AI reading is for signed-in users: your name, email, phone and links are removed before anything is sent, and you can turn it off.',
   },
   {
     title: 'Built for Indian early careers',
@@ -210,7 +210,7 @@ const AUDIENCES = [
 const FAQ = [
   {
     q: 'Is HireFlow really free?',
-    a: 'Yes. Every tool on this page is free. Your first two scans need no account; sign in with Google to keep scanning, turn on AI reading and use My Space, where your scans and plan are kept.',
+    a: 'Yes. Every tool on this page is free. Browsing needs no account; sign in with Google to scan your resume, use AI reading and keep everything in My Space, where your scans and plan are kept.',
   },
   {
     q: 'Is this what a real company ATS will see?',
@@ -545,7 +545,7 @@ function FinalCta({ v }: { v: Variant }) {
         <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-16`}>
           <CursorGlow color={GLOW[v]} size={560} />
           <div className="relative">
-          <p className={s.eyebrow}>Free, and your first two scans need no account</p>
+          <p className={s.eyebrow}>Free for students, with one Google sign-in</p>
           <h2 id="lp-cta" className={`${s.h2} mt-4 max-w-[760px]`}>
             Make your next application your <span className={s.accent}>strongest</span> one.
           </h2>
@@ -561,7 +561,7 @@ function FinalCta({ v }: { v: Variant }) {
             </Link>
           </div>
           <p className={`${s.muted} mt-6 flex items-center gap-1.5`}>
-            <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> First two scans need no sign-up.
+            <X className="w-3.5 h-3.5" aria-hidden="true" /> No credit card. <X className="w-3.5 h-3.5 ml-2" aria-hidden="true" /> No forms: sign in with Google.
           </p>
           </div>
         </div>

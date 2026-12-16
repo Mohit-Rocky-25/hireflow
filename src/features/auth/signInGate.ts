@@ -5,7 +5,7 @@
 // ============================================================
 
 import { create } from 'zustand';
-import { GUEST_ACCESS, type SignInReason } from '../../config/guestAccess';
+import type { SignInReason } from '../../config/guestAccess';
 import { getSupabaseConfigStatus } from '../../lib/supabase/env';
 import { useAuthStore } from './useAuthStore';
 
@@ -40,33 +40,4 @@ export function requireSignIn(reason: SignInReason): boolean {
   if (!gatesActive() || isSignedIn()) return true;
   useSignInSheet.getState().show(reason);
   return false;
-}
-
-function readCount(): number {
-  try {
-    return Number(localStorage.getItem(GUEST_ACCESS.scanCountKey) || '0') || 0;
-  } catch {
-    return 0;
-  }
-}
-
-/** True when a guest still has a free Roaster scan (always true for signed-in users). */
-export function allowRoasterScan(): boolean {
-  if (!gatesActive() || isSignedIn()) return true;
-  if (readCount() < GUEST_ACCESS.freeRoasterScans) return true;
-  useSignInSheet.getState().show('roaster_limit');
-  return false;
-}
-
-export function recordGuestRoasterScan(): void {
-  if (!gatesActive() || isSignedIn()) return;
-  try {
-    localStorage.setItem(GUEST_ACCESS.scanCountKey, String(readCount() + 1));
-  } catch {
-    /* storage unavailable: the limit applies per page load */
-  }
-}
-
-export function guestScansLeft(): number {
-  return Math.max(0, GUEST_ACCESS.freeRoasterScans - readCount());
 }
