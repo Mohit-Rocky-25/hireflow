@@ -10,6 +10,7 @@
 
 import type { ConfidenceLevel, OpportunityFlag, OpportunityRecord, OpportunityWindow, TrustLevel } from '../types';
 import { VERIFIED_CORRECTIONS, VERIFIED_ON, type VerifiedCorrection } from './verifiedCorrections';
+import DAILY_UPDATES from './dailyUpdates.json';
 
 export const UNKNOWN_FEE_TEXT = 'Fee not published here, check the official site';
 
@@ -218,5 +219,47 @@ export function applyVerifiedCorrection(o: OpportunityRecord): OpportunityRecord
     r.suitabilityNotes = `No longer offered: ${c.notes} ${r.suitabilityNotes ?? ''}`.trim();
     r.windows = [{ label: 'Discontinued', status: 'closed', confidence: 'high' }];
   }
+  return r;
+}
+
+/** A next-cycle window found by the daily check and approved by the owner in a pull request. */
+export interface DailyWindowUpdate {
+  label: string;
+  opens: string | null;
+  closes: string | null;
+  source: string;
+  quote: string;
+  foundOn: string;
+}
+
+const DAILY_WINDOWS = (DAILY_UPDATES as { windows: Record<string, DailyWindowUpdate> }).windows;
+
+/**
+ * Applies dates from dailyUpdates.json (scripts/daily). Runs after the December fact-check,
+ * so a newer approved window replaces an older one. The quote it was found in stays
+ * with the record as its evidence.
+ */
+export function applyDailyUpdate(o: OpportunityRecord, updates: Record<string, DailyWindowUpdate> = DAILY_WINDOWS): OpportunityRecord {
+  const u = updates[o.id];
+  if (!u) return o;
+  const w: OpportunityWindow = { label: u.label, opens: u.opens, closes: u.closes, status: 'upcoming', confidence: 'medium' };
+  const r: OpportunityRecord = { ...o, windows: [w], typicalWindow: u.label };
+  if (r.recurrence === 'rolling') r.recurrence = 'annual';
+  const existing = r.richDetails?.sources ?? [];
+  const source = { title: 'Official page (daily check)', url: u.source, type: 'official' as const, retrieved: u.foundOn, supports: ['dates'] };
+  r.richDetails = {
+    ...(r.richDetails ?? {}),
+    timeline: [w],
+    sources: [source, ...existing.filter((e) => e.url !== u.source)],
+  };
+  r.lastVerified = u.foundOn;
+  r.lastVerifiedAt = u.foundOn;
+  r.verificationStatus = 'verified';
+  r.verification = {
+    status: 'verified_official',
+    lastChecked: u.foundOn,
+    basis: 'Daily official-page check, confirmed by the owner',
+    notes: `Dates from the official page: "${u.quote}"`,
+  };
   return r;
 }

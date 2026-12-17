@@ -1,9 +1,9 @@
-name: 3-Day Live Market Data Sync
+name: Daily Live Market Data Sync
 
 on:
   schedule:
-    # Runs every 3 days at 02:00 UTC
-    - cron: '0 2 */3 * *'
+    # Runs every day at 00:17 UTC (05:47 IST), before the daily data check
+    - cron: '17 0 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub Actions UI
 
 concurrency:
@@ -58,7 +58,8 @@ jobs:
             echo "No live market data changes detected. Working tree is clean."
           else
             echo "Detected live market data updates. Committing..."
-            git commit -m "data(market): sync 3-day live verified jobs [skip ci]"
+            git commit -m "data(market): sync daily live verified jobs [skip ci]"
+            git pull --rebase origin ${{ github.ref_name }}
             git push origin ${{ github.ref_name }}
             echo "Successfully pushed updated market data to ${{ github.ref_name }}."
           fi

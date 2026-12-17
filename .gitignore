@@ -91,3 +91,8 @@ ai-eval-results.json
 /out/
 # Stray Windows path folders created by tools
 /C:/
+
+# Daily data check outputs (posted by the workflow, never committed)
+/daily-report.md
+/date-proposals.json
+/date-proposals.md
