@@ -4,6 +4,7 @@
 // Zero network egress, zero floating point inaccuracies.
 // ============================================================
 
+import { EPF_MONTHLY_CAP, EPF_RATE, EPF_WAGE_CEILING_EFFECTIVE, EPF_WAGE_CEILING_MONTHLY } from './statutoryConfig';
 import type {
   OfferInput,
   OfferResult,
@@ -119,9 +120,9 @@ export function evaluateOffer(input: OfferInput): OfferResult {
   const pfMode = input.pfMode || 'statutory_ceiling';
   let employerPfMonthly = 0;
   if (pfMode === 'statutory_ceiling') {
-    employerPfMonthly = Math.min(roundHalfUp(basicMonthly * 0.12), 1800);
+    employerPfMonthly = Math.min(roundHalfUp(basicMonthly * EPF_RATE), EPF_MONTHLY_CAP);
   } else if (pfMode === 'actual_basic') {
-    employerPfMonthly = roundHalfUp(basicMonthly * 0.12);
+    employerPfMonthly = roundHalfUp(basicMonthly * EPF_RATE);
   }
 
   const employerPfAnnual = input.employerPfAnnual
@@ -358,13 +359,13 @@ export function evaluateOffer(input: OfferInput): OfferResult {
       'tax.standardDeduction:75000',
       'tax.newRegime.slabs:FY26-27',
       'tax.rebate87A:1200000',
-      'epf.statutoryCeiling:15000',
+      `epf.statutoryCeiling:${EPF_WAGE_CEILING_MONTHLY} (from ${EPF_WAGE_CEILING_EFFECTIVE})`,
       'labour.wageDefinition.minRatio:0.50'
     ],
     evidenceRefs: [
       'govt-incometax-tax-standardDeduction-0',
       'govt-incometax-tax-rebate87A-threshold-14',
-      'govt-epfo-epf-wageCeiling-1'
+      'statutoryConfig:EPF_WAGE_CEILING_MONTHLY'
     ],
     assumptionsUsed: [],
     unknowns: []
