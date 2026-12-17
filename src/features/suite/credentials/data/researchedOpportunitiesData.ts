@@ -1416,15 +1416,6 @@ export const RESEARCHED_MARKET_OPPORTUNITIES: RawOpportunityRecord[] = [
             "exam_dates",
             "grading"
           ]
-        },
-        {
-          "title": "Government Polytechnic Ahilyanagar circular (Jul 2026 timeline)",
-          "url": "https://gpnagar.ac.in/admin/Upload/NEWS/news_6a6062ed60a656.63357277.pdf",
-          "type": "secondary",
-          "retrieved": "2026-10-14",
-          "supports": [
-            "jul_2026_dates"
-          ]
         }
       ]
     },
@@ -2104,9 +2095,9 @@ export const RESEARCHED_MARKET_OPPORTUNITIES: RawOpportunityRecord[] = [
           ]
         },
         {
-          "title": "Velonx: GRiD 8.0 guide",
-          "url": "https://velonx.in/blog/flipkart-grid-80-complete-guide",
-          "type": "secondary",
+          "title": "Flipkart Early Careers: GRiD 8.0",
+          "url": "https://flipkartearlycareers.hirepro.in/grid8.0.html",
+          "type": "official",
           "retrieved": "2026-10-14",
           "supports": [
             "fee",

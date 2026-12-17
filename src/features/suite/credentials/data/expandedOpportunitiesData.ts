@@ -148,8 +148,8 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       },
       "sources": [
         {
-          "title": "CAHIMS Candidate Handbook (HIMSS, 2024 file)",
-          "url": "https://www.himss.org/sites/hde/files/media/file/2024/01/05/cahims-handbook.pdf",
+          "title": "HIMSS: CAHIMS certification (links the current Candidate Handbook)",
+          "url": "https://www.himss.org/health-it-certification/cahims",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
@@ -6884,13 +6884,6 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
           "supports": []
         },
         {
-          "title": "Shell Eco-marathon – Qatar programme",
-          "url": "https://www.shellecomarathon.com/programme/qatar.html",
-          "type": "official",
-          "retrieved": "2026-12-05",
-          "supports": []
-        },
-        {
           "title": "Shell Eco-marathon FAQ",
           "url": "https://www.shellecomarathon.com/about/faq.html",
           "type": "official",
@@ -7461,9 +7454,9 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
     "cost": "Fee not published here, check the official site",
     "costInr": "Fee not published here, check the official site",
     "studentDiscountNote": "Not confirmed; check the official site.",
-    "directPortalUrl": "https://www.efests.asme.org",
-    "officialUrl": "https://www.efests.asme.org",
-    "sourceUrl": "https://www.efests.asme.org",
+    "directPortalUrl": "https://efests.asme.org/",
+    "officialUrl": "https://efests.asme.org/",
+    "sourceUrl": "https://efests.asme.org/",
     "resumeValue": "high",
     "evidenceValue": "high",
     "portfolioValue": "high",
@@ -7564,14 +7557,14 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       "sources": [
         {
           "title": "ASME E-Fests",
-          "url": "https://www.efests.asme.org",
+          "url": "https://efests.asme.org/",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": []
         },
         {
           "title": "ASME E-Fests: Technical Digital Poster Competition",
-          "url": "https://efests.asme.org/competitions/old-guard-competitions-(1)",
+          "url": "https://www.asme.org/events/competitions/old-guard-competitions",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
@@ -8106,8 +8099,8 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
           "supports": []
         },
         {
-          "title": "2026 design competition Owner's Project Requirements (PDF)",
-          "url": "https://www.ashrae.org/file%20library/communities/student%20zone/design%20competition/2026-design-comp_owners-project-requirements.pdf",
+          "title": "ASHRAE Student Design Competition (current edition)",
+          "url": "https://www.ashrae.org/communities/student-zone/competitions/design-competition",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
@@ -12208,7 +12201,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       "sources": [
         {
           "title": "Tata Crucible Campus Quiz (India)",
-          "url": "https://www.tatacrucible.com/campus-quiz-in/",
+          "url": "https://www.tatacrucible.com/campus-quiz/",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
@@ -16409,9 +16402,9 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
           ]
         },
         {
-          "title": "AI-103 replaces AI-102 (DEV Community)",
-          "url": "https://dev.to/victoria_meisel_d65e0bad3/ai-103-replaces-ai-102-microsofts-new-azure-ai-certification-path-explained-16la",
-          "type": "secondary",
+          "title": "Microsoft Learn: Azure AI Apps and Agents Developer Associate (Exam AI-103)",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+          "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
             "format"

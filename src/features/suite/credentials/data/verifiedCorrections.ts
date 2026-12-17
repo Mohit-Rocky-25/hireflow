@@ -364,8 +364,8 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "sources": [
       {
-        "title": "CompTIA Security+ India landing page",
-        "url": "https://comptia.org/landing/certificationsecurityplus_india/index.html",
+        "title": "CompTIA Security+ (official certification page)",
+        "url": "https://www.comptia.org/certifications/security",
         "type": "official"
       },
       {
@@ -691,9 +691,9 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
         "type": "official"
       },
       {
-        "title": "TF forum: Certification phasing out",
-        "url": "https://discuss.tensorflow.org/t/tensorflow-certification-phasing-out/23372",
-        "type": "secondary"
+        "title": "TensorFlow: Updates to the TensorFlow Developer Certificate (exam closed)",
+        "url": "https://www.tensorflow.org/certificate",
+        "type": "official"
       }
     ],
     "notes": "TensorFlow says the certificate exam is closed while it evaluates next steps; existing credentials valid 3 years. officialUrl should point to tensorflow.org/certificate, not the Coursera specialization. 'Retired into TF Pathways' claim not supported; remove. Drop from active listings."
@@ -824,7 +824,7 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     "sources": [
       {
         "title": "MLH Fellowship – Production Engineering",
-        "url": "https://fellowship.mlh.io/programs/production-engineering",
+        "url": "https://fellowship.mlh.com/programs/production-engineering-sre",
         "type": "official"
       },
       {
@@ -1855,13 +1855,13 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "sources": [
       {
-        "title": "SWAYAM: NPTEL",
-        "url": "https://swayam.gov.in/nc_details/NPTEL",
+        "title": "NPTEL (official site)",
+        "url": "https://nptel.ac.in/",
         "type": "official"
       },
       {
         "title": "NPTEL online courses",
-        "url": "https://onlinecourses.nptel.ac.in/noc25_mg05/announcements",
+        "url": "https://onlinecourses.nptel.ac.in/",
         "type": "official"
       }
     ],
@@ -3442,9 +3442,9 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "sources": [
       {
-        "title": "KubeStellar docs - IFoS programme (Netlify preview)",
-        "url": "https://deploy-preview-1224--kubestellar-docs.netlify.app/en/programs/ifos",
-        "type": "official"
+        "title": "IBM Research: From Classroom to Cloud (describes Interns for Open Source, IFoS)",
+        "url": "https://research.ibm.com/publications/from-classroom-to-cloud-bridging-academia-and-the-open-source-ecosystem",
+        "type": "secondary"
       }
     ],
     "notes": "IFoS page found only on a docs preview deploy; production URL likely under kubestellar docs '/programs/ifos' but not confirmed. 'Priority for GSoC/LFX' is unconfirmed - GSoC/LFX selection is independent; remove."
