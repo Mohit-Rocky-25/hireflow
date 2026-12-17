@@ -5,7 +5,7 @@ import type { Company, Role } from '../talentLensData';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
-import { formatCompetencyName } from '../talentLensEngine';
+import { formatCompetencyName } from '../talentLensUi';
 
 export interface TargetRoleActionPanelProps {
   company: Company;

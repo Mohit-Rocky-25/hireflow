@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import { computeScoreChain } from '../engine/scoreChain';
-import { formatCompetencyName } from '../talentLensEngine';
+import { formatCompetencyName } from '../talentLensUi';
 
 export interface ExplainScorePanelProps {
   trace: any;

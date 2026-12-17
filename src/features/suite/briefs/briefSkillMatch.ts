@@ -2,7 +2,8 @@
 // title names the skill (read with the ATS engine's taxonomy, one entry at a time).
 
 import { idsIn, overlaps, type SkillQuery } from '../skillQuery';
-import { ALL_PROJECT_BRIEFS, type ProjectBrief } from './bundleBriefs';
+import type { ProjectBrief } from './briefCore';
+import { BRIEF_LIST } from './briefIndex';
 
 let briefIndex: Map<string, Set<string>> | null = null;
 
@@ -23,7 +24,7 @@ function briefSkills(brief: ProjectBrief): Set<string> {
 }
 
 /** Briefs that build the skill, beginner-friendly first, then shortest. */
-export function briefsForSkill(query: SkillQuery, briefs: ProjectBrief[] = ALL_PROJECT_BRIEFS): ProjectBrief[] {
+export function briefsForSkill(query: SkillQuery, briefs: ProjectBrief[] = BRIEF_LIST): ProjectBrief[] {
   const order: Record<string, number> = { beginner: 0, intermediate: 1, advanced: 2 };
   return briefs
     .filter((b) => overlaps(briefSkills(b), query.ids))

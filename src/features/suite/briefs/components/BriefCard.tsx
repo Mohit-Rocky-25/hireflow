@@ -7,8 +7,9 @@ import {
   Check,
   Download,
 } from 'lucide-react';
-import { ProjectBrief, getBriefHoursRange , asList } from '../bundleBriefs';
+import { ProjectBrief, getBriefHoursRange , asList } from '../briefCore';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './briefHelpers';
+import { loadFullBrief } from '../briefIndex';
 
 export function BriefCard({
   brief,
@@ -142,7 +143,7 @@ export function BriefCard({
           {copied ? <Check className="w-4 h-4 text-volt" /> : <Copy className="w-4 h-4" />}
         </button>
         <button
-          onClick={(e) => { e.stopPropagation(); const blob = new Blob([buildBriefText(brief)], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `brief-${brief.id}.txt`; a.click(); URL.revokeObjectURL(url); }}
+          onClick={async (e) => { e.stopPropagation(); const full = (await loadFullBrief(brief.id)) ?? brief; const blob = new Blob([buildBriefText(full)], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `brief-${brief.id}.txt`; a.click(); URL.revokeObjectURL(url); }}
           className="p-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded bg-near-black hover:bg-hover-gray text-silver hover:text-volt border border-charcoal transition-colors"
           title="Download full brief"
         >
