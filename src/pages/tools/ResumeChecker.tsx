@@ -47,7 +47,7 @@ import { SkillsTab } from '../../features/ats/components/SkillsTab';
 import { AuditTab } from '../../features/ats/components/AuditTab';
 import { LearningPathTab } from '../../features/ats/components/LearningPathTab';
 import { DebugDrawer } from '../../features/ats/components/DebugDrawer';
-import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../demo/useTalentLensStore';
+import { useTalentLensStore } from '../demo/useTalentLensStore';
 import { useAtsToolStore } from '../../store/tools/atsStore';
 import { WordLimitSource } from '../../lib/config/limits';
 import { ConfirmRequirementsModal, ConfirmedRequirement } from '../../features/ats/components/ConfirmRequirementsModal';

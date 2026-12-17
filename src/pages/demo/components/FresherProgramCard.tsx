@@ -17,7 +17,6 @@ export interface FresherProgramCardProps {
   analyzing: boolean;
   onSelect: () => void;
   onRunAnalysis: () => void;
-  onLoadSampleResume: () => void;
 }
 
 export function FresherProgramCard({
@@ -30,7 +29,6 @@ export function FresherProgramCard({
   analyzing,
   onSelect,
   onRunAnalysis,
-  onLoadSampleResume,
 }: FresherProgramCardProps) {
   const ctcStr = prog.compensation?.fixedMinLPA
     ? `₹${prog.compensation.fixedMinLPA}${prog.compensation.fixedMaxLPA ? ` - ₹${prog.compensation.fixedMaxLPA}` : ''} LPA`
@@ -199,13 +197,9 @@ export function FresherProgramCard({
               <div className="font-semibold text-pale-yellow flex items-center gap-1.5 uppercase tracking-[1px] font-mono">
                 <span className="text-volt font-bold">[!]</span> Resume needed for calibration
               </div>
-              <button
-                type="button"
-                onClick={onLoadSampleResume}
-                className="group w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-[1.4px] hover:bg-hover-gray transition-colors cursor-pointer"
-              >
-                <span className="!text-white font-black">Load Sample Resume &amp; Verify Now</span>
-              </button>
+              <Link to="/demo?step=1" className="inline-flex w-full items-center justify-center gap-1.5 py-2 px-3 rounded bg-black !text-white border border-white/25 font-bold text-xs uppercase tracking-wider hover:border-white/50 hover:bg-hover-gray transition-colors">
+                <span className="!text-white font-black">Add your resume (Step 1)</span>
+              </Link>
             </div>
           ) : (
             <div className="p-2.5 bg-near-black border border-charcoal rounded mb-3 flex items-center justify-between text-xs text-volt font-bold uppercase tracking-[1px] font-mono">

@@ -18,6 +18,28 @@ export const DEMO_TALENTLENS_RESUME = {
   text: `Senior Software Engineer with 5+ years of experience building high-scale distributed systems in enterprise production environments. Architected and deployed cloud-native microservices using Java, Spring Boot, and Kubernetes on AWS, processing 15M+ requests daily with 99.99% uptime. Led full-stack feature delivery with TypeScript and React, reducing p99 API latency by 42% and accelerating page performance. Designed resilient event-driven data pipelines and solved complex DSA problems for algorithmic optimization and system design bottlenecks across distributed clusters. Mentored 4 engineers and established automated CI/CD deployment pipelines. Collaborated closely with cross-functional product stakeholders to deliver robust enterprise software architectures.`,
 } as const;
 
+export type TalentLensStep = 1 | 2 | 3;
+
+/**
+ * TalentLens opens one step at a time: 1 your resume, 2 company and role (needs a resume),
+ * 3 evaluation and report (needs a resume, a chosen role and its result). This is the furthest step
+ * the visitor may see; every way into a step goes through it.
+ */
+export function maxAllowedStep(s: {
+  resumeText: string;
+  selectedRoleTitle: string | null;
+  result: unknown;
+}): TalentLensStep {
+  if (!s.resumeText.trim()) return 1;
+  if (!s.selectedRoleTitle || !s.result) return 2;
+  return 3;
+}
+
+/** The sample resume once filled in automatically. A copy left in a visitor's session is cleared. */
+function isOldAutoSample(text: string): boolean {
+  return text.trim() === DEMO_TALENTLENS_RESUME.text.trim();
+}
+
 export interface TalentLensState {
   resumeText: string;
   resumeFileName: string;
@@ -112,7 +134,7 @@ export const useTalentLensStore = create<TalentLensState>()(
         set({ result }),
 
       setStep: (step: 1 | 2 | 3) =>
-        set({ step }),
+        set((state) => ({ step: Math.min(step, maxAllowedStep(state)) as TalentLensStep })),
 
       resetToNewResume: () =>
         set({
@@ -187,6 +209,15 @@ export const useTalentLensStore = create<TalentLensState>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (!state) return;
+        // TalentLens no longer fills in a sample resume. A session still holding the old auto-filled
+        // one starts again from step 1 with an empty resume.
+        if (isOldAutoSample(state.resumeText)) {
+          state.resumeText = '';
+          state.resumeFileName = '';
+          state.selectedRoleTitle = null;
+          state.result = null;
+        }
+        state.step = Math.min(state.step, maxAllowedStep(state)) as TalentLensStep;
         // A result without its role can't be shown; fall back to choosing the role again.
         if (state.step === 3 && (!state.result || !state.selectedRoleTitle)) state.step = state.selectedCompanyId ? 2 : 1;
       },

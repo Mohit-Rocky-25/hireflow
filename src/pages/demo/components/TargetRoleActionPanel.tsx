@@ -14,7 +14,6 @@ export interface TargetRoleActionPanelProps {
   analyzing: boolean;
   analysisPhase: string;
   onRunAnalysis: () => void;
-  onLoadSampleResume: () => void;
 }
 
 export function TargetRoleActionPanel({
@@ -24,7 +23,6 @@ export function TargetRoleActionPanel({
   analyzing,
   analysisPhase,
   onRunAnalysis,
-  onLoadSampleResume,
 }: TargetRoleActionPanelProps) {
   return (
     <div className="hidden lg:block w-[380px] shrink-0 sticky top-[96px]">
@@ -91,23 +89,11 @@ export function TargetRoleActionPanel({
                   <span className="text-xs font-bold text-pale-yellow">[i]</span> Resume needed for calibration
                 </div>
                 <p className="text-xs text-neutral-300 leading-relaxed">
-                  Benchmark your profile against {company.name}&rsquo;s criteria. Add your resume or test immediately with our verified engineering sample resume.
+                  Step 1 comes first: add your own resume, then come back to benchmark it against {company.name}&rsquo;s criteria.
                 </p>
-                <div className="flex flex-col gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={onLoadSampleResume}
-                    className="group w-full flex items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-wider hover:bg-hover-gray transition-colors cursor-pointer"
-                  >
-                    <span className="!text-white font-black">Load Sample Resume &amp; Verify</span>
-                  </button>
-                  <Link
-                    to="/demo"
-                    className="inline-flex items-center justify-center gap-1 text-xs font-semibold uppercase tracking-wider text-neutral-400 hover:text-white py-1"
-                  >
-                    <span className="text-xs">TXT</span> Or upload custom in Step 1
-                  </Link>
-                </div>
+                <Link to="/demo?step=1" className="inline-flex w-full items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-black !text-white border border-white/25 font-bold text-xs uppercase tracking-wider hover:border-white/50 hover:bg-hover-gray transition-colors">
+                  <span className="!text-white font-black">Add your resume (Step 1)</span>
+                </Link>
               </div>
             ) : (() => {
               const validity = validateResumeAuthenticity(resumeText);
@@ -123,14 +109,12 @@ export function TargetRoleActionPanel({
                         </div>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={onLoadSampleResume}
-                      title="Switch to standard sample resume"
+                    <Link
+                      to="/demo?step=1"
                       className="text-xs font-bold underline uppercase tracking-wider text-neutral-400 hover:text-white cursor-pointer"
                     >
-                      Reset Sample
-                    </button>
+                      Change resume
+                    </Link>
                   </div>
                 );
               }
@@ -148,13 +132,12 @@ export function TargetRoleActionPanel({
                   <p className="text-xs text-neutral-300 font-mono leading-relaxed mb-2">
                     {validity.reason}
                   </p>
-                  <button
-                    type="button"
-                    onClick={onLoadSampleResume}
-                    className="w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-white/25 rounded-lg !text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  <Link
+                    to="/demo?step=1"
+                    className="block text-center w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-white/25 rounded-lg !text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    Load Sample Resume
-                  </button>
+                    Use a different resume
+                  </Link>
                 </div>
               );
             })()}
