@@ -8,9 +8,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand/HireFlowLogo';
 import './CinematicLoader.css';
 
-const MIN_MS = 1300;
-const MAX_MS = 3000;
-const LEAVE_MS = 420;
+const MIN_MS = 950;
+const MAX_MS = 2000;
+const LEAVE_MS = 280;
 
 export interface CinematicLoaderProps {
   onFinish: () => void;
@@ -31,6 +31,8 @@ export const CinematicLoader: React.FC<CinematicLoaderProps> = ({ onFinish, isAp
       /* private mode: show again next time, harmless */
     }
     setLeaving(true);
+    // Lets the landing hero start its entrance while this screen fades out.
+    window.dispatchEvent(new Event('hf:intro-done'));
     window.setTimeout(onFinish, LEAVE_MS);
   }, [onFinish]);
 
@@ -51,7 +53,7 @@ export const CinematicLoader: React.FC<CinematicLoaderProps> = ({ onFinish, isAp
 
   useEffect(() => {
     if (minDone && isAppReady) {
-      const t = window.setTimeout(finish, 380);
+      const t = window.setTimeout(finish, 120);
       return () => window.clearTimeout(t);
     }
   }, [minDone, isAppReady, finish]);

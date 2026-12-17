@@ -9,7 +9,6 @@
   background-clip: text;
   color: transparent;
   animation: hf3d-sheen 5.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 1px rgba(124,200,255,0.45));
 }
 @keyframes hf3d-sheen {
   0%, 35% { background-position: 120% 0, 0 0; }

@@ -20,10 +20,11 @@ function sideColour(i: number, total: number): string {
 }
 
 function useLayerCount(): number {
-  const [n, setN] = useState(30);
+  // Fewer, wider-spaced layers keep the same depth for far less painting.
+  const [n, setN] = useState(16);
   useEffect(() => {
     const narrow = window.matchMedia('(max-width: 640px)');
-    const set = () => setN(narrow.matches ? 16 : 30);
+    const set = () => setN(narrow.matches ? 9 : 16);
     set();
     narrow.addEventListener('change', set);
     return () => narrow.removeEventListener('change', set);
@@ -67,7 +68,7 @@ export function Footer3DWordmark() {
   }, [reduce, px, py]);
 
   // Depth between layers scales with the letters, so phones and desktops get the same solid look.
-  const depthStep = layers >= 30 ? 2.6 : 2.2;
+  const depthStep = layers >= 16 ? 4.8 : 3.9;
 
   return (
     <div
@@ -83,17 +84,18 @@ export function Footer3DWordmark() {
       <div className="relative flex justify-center [perspective:1100px]">
         <motion.div
           aria-hidden="true"
-          style={reduce ? { rotateX: 16, rotateY: -8 } : { rotateX, rotateY }}
+          style={reduce ? { rotateX: 16, rotateY: -8 } : { rotateX, rotateY, willChange: 'transform' }}
           className="relative flex leading-none font-black tracking-[-0.055em] text-[21vw] sm:text-[19vw] xl:text-[260px] [transform-style:preserve-3d]"
         >
           {WORD.split('').map((ch, i) => (
             <motion.span
               key={i}
               className="relative inline-block [transform-style:preserve-3d] cursor-default"
-              initial={reduce ? false : { rotateX: -100, y: '0.4em', opacity: 0 }}
+              initial={reduce ? false : { rotateX: -90, y: '0.3em', opacity: 0 }}
               whileInView={{ rotateX: 0, y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-              transition={{ type: 'spring', stiffness: 120, damping: 14, delay: reduce ? 0 : i * 0.07 }}
+              // Starts just before the footer enters the screen, so it is already moving when seen.
+              viewport={{ once: true, margin: '0px 0px 25% 0px' }}
+              transition={{ type: 'spring', stiffness: 240, damping: 20, delay: reduce ? 0 : i * 0.035 }}
               whileHover={reduce ? undefined : { z: 60, y: '-0.06em', transition: { type: 'spring', stiffness: 300, damping: 15 } }}
             >
               {/* Extrusion: copies pushed back, darkening with depth */}

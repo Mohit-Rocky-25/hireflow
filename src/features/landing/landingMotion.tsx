@@ -4,7 +4,7 @@
 // Everything honours the visitor's "reduce motion" setting (MotionConfig reducedMotion="user"
 // switches transforms off; counters jump straight to their value).
 // ============================================================
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   animate,
   motion,
@@ -133,8 +133,29 @@ export function CountUp({ value, from = 0, duration = 1.6, className = '' }: { v
   );
 }
 
+/**
+ * True once the opening screen has gone (or straight away when it is not shown), so the hero's
+ * entrance plays where people can see it instead of underneath the opening screen.
+ */
+export function useIntroDone(): boolean {
+  const [done, setDone] = useState(() => typeof document === 'undefined' || !document.querySelector('.hf-loader:not(.is-leaving)'));
+  useEffect(() => {
+    if (done) return;
+    const go = () => setDone(true);
+    window.addEventListener('hf:intro-done', go);
+    // Safety net: never hold the hero back for long.
+    const t = window.setTimeout(go, 2500);
+    if (!document.querySelector('.hf-loader:not(.is-leaving)')) go();
+    return () => {
+      window.removeEventListener('hf:intro-done', go);
+      window.clearTimeout(t);
+    };
+  }, [done]);
+  return done;
+}
+
 /** Words that rise into place one by one (hero headline). */
-export function RiseWords({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) {
+export function RiseWords({ text, className = '', delay = 0, play = true }: { text: string; className?: string; delay?: number; play?: boolean }) {
   return (
     <>
       {text.split(' ').map((w, i) => (
@@ -142,8 +163,8 @@ export function RiseWords({ text, className = '', delay = 0 }: { text: string; c
           key={`${w}-${i}`}
           className={`inline-block ${className}`}
           initial={{ opacity: 0, y: '0.6em', rotate: 3 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.85, delay: delay + i * 0.09, ease: EASE }}
+          animate={play ? { opacity: 1, y: 0, rotate: 0 } : undefined}
+          transition={{ duration: 0.7, delay: delay + i * 0.07, ease: EASE }}
         >
           {w}
           {' '}
