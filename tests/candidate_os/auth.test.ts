@@ -71,10 +71,10 @@ describe('Cloud-First Authentication Lifecycle (Phase 10.8)', () => {
     // Purge clears legacy keys while preserving UI theme preferences
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('hireflow_sim_cloud_u1', '{}');
-      localStorage.setItem('hireflow:v4:design', 'spruce');
+      localStorage.setItem('hireflow:v4:design', 'neon-volt');
       purgeLegacyBrowserUserData();
       expect(localStorage.getItem('hireflow_sim_cloud_u1')).toBeNull();
-      expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+      expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     }
   });
 });

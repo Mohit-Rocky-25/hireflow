@@ -1,6 +1,6 @@
 // ============================================================
 // HireFlow — landing page story (everything below the employer strip).
-// One set of words for both designs, so Classic and Spruce never say different things.
+// The landing page below the employer strip: copy and sections.
 // Rules for this copy: every number comes from the data (src/data/meta.ts, checked by
 // tests/unit/catalogCounts.test.ts), every claim describes something the product actually does
 // today, and limits are stated plainly. The sample report is a fictional candidate scored by the
@@ -15,7 +15,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'l
 import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
 import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
 
-type Variant = 'classic' | 'spruce';
+type Variant = 'classic';
 
 const C = PLATFORM_DATA_META.companyCounts;
 const K = PLATFORM_DATA_META.catalogCounts;
@@ -23,7 +23,7 @@ const EMPLOYERS = C.totalPlatformListings;
 const ROLES = formatCount(C.totalRoles);
 const PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 
-// ---- Style map: one structure, two skins -----------------------------------------------------
+// ---- Style map -----------------------------------------------------
 const STYLE = {
   classic: {
     section: 'bg-black border-t border-charcoal',
@@ -54,40 +54,9 @@ const STYLE = {
     paperMid: 'bg-sky/10 text-sky border border-sky/30',
     paperBad: 'bg-[#ff8a70]/10 text-[#ff8a70] border border-[#ff8a70]/30',
   },
-  spruce: {
-    section: 'bg-sp-canvas border-t border-sp-hairline',
-    sectionAlt: 'bg-sp-canvas-soft border-t border-sp-hairline',
-    eyebrow: 'sp-eyebrow text-sp-primary-text',
-    h2: 'sp-h1 text-sp-ink',
-    h3: 'sp-h3 text-sp-ink',
-    lead: 'sp-body text-sp-body text-[17px] leading-relaxed',
-    body: 'sp-body-sm text-sp-body leading-relaxed',
-    muted: 'sp-caption text-sp-muted',
-    card: 'rounded-sp-lg bg-sp-surface border border-sp-hairline',
-    cardHover: 'hover:border-sp-primary-text hover:-translate-y-1 transition-all duration-300',
-    accent: 'text-sp-primary-text',
-    accentBg: 'bg-sp-primary text-sp-on-primary',
-    soft: 'bg-sp-canvas-soft border border-sp-hairline',
-    rule: 'border-sp-hairline',
-    btnPrimary:
-      'inline-flex items-center justify-center gap-2 h-12 px-6 rounded-sp-pill bg-sp-primary text-sp-on-primary font-semibold text-[14px] hover:bg-sp-primary-hover transition-colors',
-    btnGhost:
-      'inline-flex items-center justify-center gap-2 h-12 px-6 rounded-sp-pill border border-sp-hairline-strong text-sp-ink font-semibold text-[14px] hover:border-sp-primary-text transition-colors',
-    num: 'font-mono text-sp-primary-text',
-    // An intentional "paper" preview of a report (CLAUDE.md: bg-white + neutral ink, never sp-* ink).
-    paper: 'rounded-sp-lg bg-white border border-neutral-200 shadow-sp-4',
-    paperInk: 'text-neutral-900',
-    paperBody: 'text-neutral-600',
-    paperRule: 'border-neutral-200',
-    // Fixed light colours: the paper stays white in Spruce Dark too.
-    paperAccent: 'text-emerald-700',
-    paperGood: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
-    paperMid: 'bg-amber-50 text-amber-800 border border-amber-200',
-    paperBad: 'bg-rose-50 text-rose-700 border border-rose-200',
-  },
 } as const;
 
-const GLOW = { classic: 'rgba(124,200,255,0.10)', spruce: 'rgba(16,185,129,0.10)' } as const;
+const GLOW = { classic: 'rgba(124,200,255,0.10)' } as const;
 
 function Wrap({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
@@ -352,7 +321,7 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade C</div>
                 </div>
               </div>
-              <Stagger as="ul" className={`divide-y ${v === 'spruce' ? 'divide-neutral-200' : 'divide-charcoal'}`} gap={0.18}>
+              <Stagger as="ul" className={`divide-y divide-charcoal`} gap={0.18}>
                 {rows.map((r) => (
                   <StaggerItem as="li" key={r.skill} className="px-6 sm:px-7 py-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -447,7 +416,7 @@ function Toolkit({ v }: { v: Variant }) {
                   <ArrowUpRight className={`w-4 h-4 ${s.accent} opacity-60 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
                 </div>
                 <div className="relative mt-6 flex items-baseline gap-2">
-                  <span className={`text-[34px] font-bold leading-none tabular-nums ${v === 'spruce' ? 'text-sp-ink' : 'text-white'}`}><CountUp value={t.figure} /></span>
+                  <span className={`text-[34px] font-bold leading-none tabular-nums text-white`}><CountUp value={t.figure} /></span>
                   <span className={s.muted}>{t.unit}</span>
                 </div>
                 <p className={`${s.body} relative mt-4`}>{t.body}</p>

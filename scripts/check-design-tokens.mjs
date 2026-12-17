@@ -24,10 +24,6 @@ const DOCUMENTED_EXCEPTIONS = [
     reason: 'TypeScript token bridge and semantic color definitions',
   },
   {
-    pattern: 'src/designs/spruce/',
-    reason: 'Design 2 (Spruce) isolated alternative design system protected under Rule A5 and Rule A6',
-  },
-  {
     pattern: 'src/components/auth/AuthModal.tsx',
     reason: 'Official Google Identity Services OAuth button brand specifications',
   },

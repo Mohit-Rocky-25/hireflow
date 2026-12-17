@@ -1,5 +1,5 @@
 // ============================================================
-// ATS Resume Roaster V6 — report components (Classic and Spruce)
+// ATS Resume Roaster V6 — report components
 // Every number comes from RoasterReportV6; nothing here computes a score.
 // ============================================================
 

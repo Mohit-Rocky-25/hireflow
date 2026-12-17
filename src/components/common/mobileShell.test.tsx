@@ -7,7 +7,7 @@ import { LEDGER_ROWS, LEDGER_CREDIT, ledgerFit, ledgerGrade } from '../../featur
 import { fitFromLevels, gradeFor } from '../../features/ats/v6/score';
 import { V6_PARAMS } from '../../features/ats/v6/params';
 
-describe('Spruce phone shell', () => {
+describe('Phone shell', () => {
   it('maps routes to the right tab', () => {
     expect(activeTabHref('/')).toBe('/');
     expect(activeTabHref('/tools/resume-checker')).toBe('/tools/resume-checker');

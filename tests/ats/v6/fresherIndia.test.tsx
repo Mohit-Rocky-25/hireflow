@@ -75,7 +75,7 @@ describe('Indian fresher regression suite', () => {
     expect([...cacheRows[0].skillIds].sort()).toEqual(['caching_strategies', 'redis']);
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: shows an OR row once with every option named', (variant) => {
+  it.each(['classic'] as const)('%s: shows an OR row once with every option named', (variant) => {
     const out = renderToString(
       <MemoryRouter>
         <V6RequirementTable report={v6('R1', 'J2')} variant={variant} />

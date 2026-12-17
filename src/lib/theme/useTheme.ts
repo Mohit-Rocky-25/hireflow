@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 
 export type Mode = 'light' | 'dark' | 'system';
-export type Design = 'spruce' | 'slush' | 'neon-volt';
+// One design (owner decision, 17 Dec 2026): Neon Volt, dark only. Spruce and Slush were removed.
+export type Design = 'neon-volt';
 
 interface ThemeState {
   mode: Mode;
@@ -16,34 +17,15 @@ interface ThemeState {
 export const THEME_KEY = 'hireflow:v4:theme-mode';
 export const DESIGN_KEY = 'hireflow:v4:design';
 
-export const DESIGN_REGISTRY = [
-  { id: 'spruce', label: 'Design 3: Spruce', supportsModes: true },
-  { id: 'slush', label: 'Design 2: Slush', supportsModes: true },
-  { id: 'neon-volt', label: 'Design 1: Neon Volt', supportsModes: false },
-] as const;
+export const DESIGN_REGISTRY = [{ id: 'neon-volt', label: 'Neon Volt', supportsModes: false }] as const;
 
-function getSystemTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-export function applyThemeAndDesign(mode: Mode, design: Design): 'light' | 'dark' {
+export function applyThemeAndDesign(_mode: Mode, _design: Design = 'neon-volt'): 'light' | 'dark' {
   if (typeof document === 'undefined') return 'dark';
-
-  let resolved: 'light' | 'dark' = 'dark';
-  if (design === 'spruce') {
-    resolved = mode === 'system' ? getSystemTheme() : mode;
-  } else {
-    // Design 1: Neon Volt is strictly dark-only (supportsModes: false)
-    resolved = 'dark';
-  }
-
-  document.documentElement.setAttribute('data-theme', resolved);
-  document.documentElement.setAttribute('data-design', design);
-  // The phone's status bar takes the page's own top colour.
-  const bar = design === 'spruce' ? (resolved === 'light' ? '#FFFFFF' : '#0B1410') : '#090907';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
-  return resolved;
+  // Neon Volt is dark only; a design saved by an older version (spruce, slush) is ignored.
+  document.documentElement.setAttribute('data-theme', 'dark');
+  document.documentElement.setAttribute('data-design', 'neon-volt');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090907');
+  return 'dark';
 }
 
 export const useTheme = create<ThemeState>((set, get) => {
@@ -51,10 +33,7 @@ export const useTheme = create<ThemeState>((set, get) => {
     (typeof localStorage !== 'undefined'
       ? (localStorage.getItem(THEME_KEY) as Mode)
       : null) || 'dark';
-  const initialDesign =
-    (typeof localStorage !== 'undefined'
-      ? (localStorage.getItem(DESIGN_KEY) as Design)
-      : null) || 'neon-volt';
+  const initialDesign: Design = 'neon-volt';
 
   const resolved =
     typeof document !== 'undefined'

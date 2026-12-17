@@ -177,14 +177,14 @@ describe('Phase 10.6 Workstream A: CSP, Theme Init, SW Build Hash & Dev API Hard
       expect(def.attrs['data-theme']).toBe('dark');
       expect(def.style.colorScheme).toBe('dark');
 
-      // Spruce light
-      const spruceLight = runWithStorage({
+      // A design saved before Spruce was removed still opens Neon Volt, dark
+      const oldSpruce = runWithStorage({
         'hireflow:v4:design': 'spruce',
         'hireflow:v4:theme-mode': 'light',
       });
-      expect(spruceLight.attrs['data-design']).toBe('spruce');
-      expect(spruceLight.attrs['data-theme']).toBe('light');
-      expect(spruceLight.style.colorScheme).toBe('light');
+      expect(oldSpruce.attrs['data-design']).toBe('neon-volt');
+      expect(oldSpruce.attrs['data-theme']).toBe('dark');
+      expect(oldSpruce.style.colorScheme).toBe('dark');
 
       // Neon-volt forces dark if theme-mode was light
       const neonLight = runWithStorage({

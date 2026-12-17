@@ -9,15 +9,13 @@ import { Sparkles } from 'lucide-react';
 export interface AiReadingToggleProps {
   checked: boolean;
   onChange: (on: boolean) => void;
-  variant: 'classic' | 'spruce';
+  /** Kept for callers; there is one design. */
+  variant?: 'classic';
 }
 
-export const AiReadingToggle: React.FC<AiReadingToggleProps> = ({ checked, onChange, variant }) => {
-  const box =
-    variant === 'spruce'
-      ? 'border-sp-hairline bg-sp-canvas-soft text-sp-body'
-      : 'border-charcoal bg-near-black/60 text-silver';
-  const strong = variant === 'spruce' ? 'text-sp-ink' : 'text-white';
+export const AiReadingToggle: React.FC<AiReadingToggleProps> = ({ checked, onChange }) => {
+  const box = 'border-charcoal bg-near-black/60 text-silver';
+  const strong = 'text-white';
   return (
     <label className={`flex items-start gap-3 rounded-lg border p-3 text-xs leading-relaxed cursor-pointer select-none ${box}`}>
       <input

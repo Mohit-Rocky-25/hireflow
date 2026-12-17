@@ -1,4 +1,4 @@
-// Read-quality and domain notices shown above the V6 Fit score (Classic and Spruce).
+// Read-quality and domain notices shown above the V6 Fit score.
 import React from 'react';
 import type { AtsEngineResult } from '../../engine/types';
 import { V6_STYLES, type V6Variant } from './styles';

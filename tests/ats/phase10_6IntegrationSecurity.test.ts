@@ -119,7 +119,7 @@ describe('Phase 10.6 Cross-Workstream Security & Privacy Integration', () => {
     expect(docxCheck.valid).toBe(true);
 
     // 2. Populate candidate state + theme preference
-    localStorage.setItem('hireflow:v4:design', 'spruce');
+    localStorage.setItem('hireflow:v4:design', 'neon-volt');
     localStorage.setItem('hireflow:v4:theme-mode', 'light');
     useAuthStore.setState({ status: 'authenticated', userId: 'user-a', email: 'a@example.com' });
     useAtsToolStore.getState().setResumeText('Confidential Resume User A', 'resume.docx');
@@ -143,7 +143,7 @@ describe('Phase 10.6 Cross-Workstream Security & Privacy Integration', () => {
 
     // 3. Zero unencrypted application state persisted to localStorage (only UI theme prefs remain)
     expect(localStorage.getItem('hireflow_tool_ats_v3')).toBeNull();
-    expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+    expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
 
     // 4. Logout wipes sensitive in-memory data while preserving UI design prefs
     await useAuthStore.getState().signOut();
@@ -152,7 +152,7 @@ describe('Phase 10.6 Cross-Workstream Security & Privacy Integration', () => {
     expect(useAtsToolStore.getState().rawResumeText).toBe('');
     expect(useResumeStore.getState().workspaces).toEqual({});
     expect(localStorage.getItem('hireflow_tool_ats_v3')).toBeNull();
-    expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+    expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     expect(localStorage.getItem('hireflow:v4:theme-mode')).toBe('light');
   });
 });

@@ -29,7 +29,7 @@ const READING = {
   },
 };
 
-for (const design of ['neon-volt', 'spruce'] as const) {
+for (const design of ['neon-volt'] as const) {
   test(`AI reading (${design}): off sends nothing; on feeds the checked reading into the report`, async ({ page }) => {
     test.setTimeout(120_000);
     const calls: string[] = [];

@@ -20,7 +20,6 @@ import {
   deriveApplicationGuidance,
   buildFallbackAuditEntry,
 } from '../../src/pages/tools/ResumeChecker';
-import { SpruceResumeCheckerPage } from '../../src/designs/spruce/pages/ResumeChecker/ResumeCheckerPage';
 import { createAuthoritativeReportSnapshot } from '../../src/features/ats/engine/authoritativeSnapshot';
 
 const FRESHER_RESUME = `
@@ -440,7 +439,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       expect(controllerSrc).toContain('setEngineResult(null)');
     });
 
-    it('renders ResumeChecker and SpruceResumeCheckerPage via SSR without throwing', () => {
+    it('renders ResumeChecker via SSR without throwing', () => {
       const resumeCheckerHtml = renderToString(
         React.createElement(
           ProfileProvider,
@@ -449,15 +448,6 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
         )
       );
       expect(resumeCheckerHtml).toContain('ATS Resume Roaster');
-
-      const spruceHtml = renderToString(
-        React.createElement(
-          ProfileProvider,
-          null,
-          React.createElement(MemoryRouter, null, React.createElement(SpruceResumeCheckerPage))
-        )
-      );
-      expect(spruceHtml).toContain('ATS Resume Roaster');
     });
   });
 });

@@ -40,7 +40,7 @@ const html = (el: React.ReactElement) => renderToString(<MemoryRouter>{el}</Memo
 describe('V6 report screens', () => {
   const v6 = v6For('01');
 
-  it.each(['classic', 'spruce'] as const)('%s: header shows the Fit score, range, grade and quality score from the report', (variant) => {
+  it.each(['classic'] as const)('%s: header shows the Fit score, range, grade and quality score from the report', (variant) => {
     const out = html(<V6FitHeader report={v6} variant={variant} />);
     expect(out).toContain('data-testid="v6-fit-score"');
     expect(out).toMatch(new RegExp(`>${v6.fit.value}<`));
@@ -61,7 +61,7 @@ describe('V6 report screens', () => {
     return links.length;
   };
 
-  it.each(['classic', 'spruce'] as const)('%s: requirement table lists every row and its brief links open in a new tab', (variant) => {
+  it.each(['classic'] as const)('%s: requirement table lists every row and its brief links open in a new tab', (variant) => {
     const out = html(<V6RequirementTable report={v6} variant={variant} />);
     expect((out.match(/data-testid="v6-requirement-row"/g) || []).length).toBe(v6.requirements.length);
     expect(v6.requirements.some((r) => ['missing', 'listed', 'contradicted'].includes(r.level))).toBe(true);
@@ -74,7 +74,7 @@ describe('V6 report screens', () => {
     expect(v6Markdown(v6).join('\n')).not.toMatch(/Project Brief/);
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: Fix first and the Overview changes list never navigate away in the same tab', (variant) => {
+  it.each(['classic'] as const)('%s: Fix first and the Overview changes list never navigate away in the same tab', (variant) => {
     expect(v6.fixFirst.length).toBeGreaterThan(0);
     const out = html(<V6FixFirst report={v6} variant={variant} />) + html(<V6ChangesPanel report={v6} variant={variant} />);
     expect(out).toContain('data-testid="v6-change-skill"');
@@ -82,7 +82,7 @@ describe('V6 report screens', () => {
   });
 
   it('breakdown, fix first and quality render without V5 points', () => {
-    for (const variant of ['classic', 'spruce'] as const) {
+    for (const variant of ['classic'] as const) {
       const out =
         html(<V6LevelBreakdown report={v6} variant={variant} />) +
         html(<V6FixFirst report={v6} variant={variant} />) +
@@ -91,7 +91,7 @@ describe('V6 report screens', () => {
     }
   });
 
-  it.each(['classic', 'spruce'] as const)('%s: Overview lists the concrete changes: rewrites, skills to show, format fixes', (variant) => {
+  it.each(['classic'] as const)('%s: Overview lists the concrete changes: rewrites, skills to show, format fixes', (variant) => {
     const out = html(<V6ChangesPanel report={v6} variant={variant} />);
     const rewrites = v6.learning.rewrites;
     const gaps = v6.requirements.filter((r) => ['missing', 'listed', 'contradicted'].includes(r.level) || r.advice.length > 0);
@@ -107,12 +107,6 @@ describe('V6 report screens', () => {
     const listed = v6.requirements.find((r) => r.level === 'listed' && r.resumeQuote);
     if (listed) expect(out).toContain('Your resume only says');
     expect(out).not.toMatch(/\bpts\b/);
-  });
-
-  it('Spruce classes use theme tokens only and never pair bg-white with sp-* ink', () => {
-    const all = JSON.stringify(V6_STYLES.spruce);
-    expect(all).not.toMatch(/bg-white|text-white|volt|charcoal|#[0-9a-f]{3,6}/i);
-    expect(all).toMatch(/sp-/);
   });
 });
 
@@ -184,7 +178,7 @@ describe('landing page sample report', () => {
 import { RoasterNotices } from '../../../src/features/ats/components/v6/RoasterNotices';
 
 describe('AI fallback notice', () => {
-  it.each(['classic', 'spruce'] as const)('%s: shows next to the score when AI reading fell back to rules', (variant) => {
+  it.each(['classic'] as const)('%s: shows next to the score when AI reading fell back to rules', (variant) => {
     const result: any = { confidence: 'High', evidencePipeline: { mode: 'rules', reason: 'the AI service is busy right now' } };
     const out = renderToString(<RoasterNotices result={result} variant={variant} />);
     expect(out).toContain('Rule engine only for this scan');

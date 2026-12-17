@@ -1,7 +1,7 @@
 // ============================================================
 // HIREFLOW PHASE 10.7 — WORKSTREAM A (SECTIONS 4 & 5: A1–A9)
 // Real Chrome E2E Workflows, Format Uploads, JD & Evidence Semantics,
-// Multi-Candidate Isolation, Classic + Spruce Parity, and Deep Binary
+// Multi-Candidate Isolation and Deep Binary
 // PDF / DOCX / Markdown Export Parity Verification.
 // ============================================================
 
@@ -629,91 +629,6 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
   });
 
   // =========================================================================
-  // A6: Classic vs Spruce Design Parity Check
-  // =========================================================================
-  test('A6: Classic vs Spruce ResumeChecker V6 Fit score, grade, rows & parity', async ({ page }) => {
-    const telemetry = attachTelemetry(page);
-
-    // 1. Run authoritative scan on Primary/Classic UI
-    await initClassicPage(page);
-    await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, CANDIDATE_A_JD);
-
-    const classicScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)![0]);
-    const classicGrade = (await page.getByTestId('v6-grade').first().innerText()).trim();
-    const classicSummary = (await page.getByTestId('v6-summary').first().innerText()).trim();
-    const classicQuality = (await page.getByTestId('v6-quality-score').first().innerText()).trim();
-    await page.getByRole('button', { name: /2\. Skills/i }).click();
-    const classicRows = await page.getByTestId('v6-requirement-row').allInnerTexts();
-
-    // 2. Switch to Spruce design via localStorage ('hireflow:v4:design = spruce')
-    await page.evaluate(() => {
-      window.localStorage.setItem('hireflow:v4:design', 'spruce');
-    });
-    await page.reload();
-
-    await expect(page.getByRole('heading', { name: 'ATS Resume Roaster' })).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator('html')).toHaveAttribute('data-design', 'spruce');
-
-    // Run exact same Candidate A + JD in Spruce UI
-    await page.getByPlaceholder(/Paste your raw text or Markdown resume content here/i).fill(CANDIDATE_A_RESUME);
-    await page.getByPlaceholder(/Paste target job description and requirements here/i).fill(CANDIDATE_A_JD);
-    await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
-
-    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
-    const spruceUiScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)![0]);
-    expect(spruceUiScore).toBe(classicScore);
-    expect((await page.getByTestId('v6-grade').first().innerText()).trim()).toBe(classicGrade);
-    expect((await page.getByTestId('v6-summary').first().innerText()).trim()).toBe(classicSummary);
-    expect((await page.getByTestId('v6-quality-score').first().innerText()).trim()).toBe(classicQuality);
-
-    // Verify Spruce Skills & Gaps tab & Actionability Plan tab
-    const skillsTabBtn = page.getByRole('tab', { name: /Skills & Gaps/i });
-    await skillsTabBtn.click();
-    expect(await page.getByTestId('v6-requirement-row').allInnerTexts()).toEqual(classicRows);
-    await expect(page.getByText('Evidence detail for each skill')).toBeVisible();
-    await expect(page.getByText('Apache Airflow').first()).toBeVisible();
-
-    await page.getByRole('tab', { name: /Actionability Plan/i }).click();
-    await expect(page.getByText('Recommended Priority Fixes')).toBeVisible();
-
-    // Verify zero browser localStorage persistence during Spruce scan
-    const spruceStoredRaw = await page.evaluate(() => window.localStorage.getItem('hireflow_tool_ats_v3'));
-    expect(spruceStoredRaw).toBeNull();
-
-    // Probe Spruce UI differences / parity gaps empirically
-    await page.getByRole('tab', { name: /^Overview$/i }).click();
-    const spruceHasExportButton =
-      (await page.getByRole('button', { name: /Download|Export|PDF|DOCX|Markdown/i }).count()) > 0;
-    const spruceHasCandidateName = await page.getByText(CANDIDATE_A_NAME).count();
-    const spruceHasDoubleMinus = (await page.getByText('−-4pts:').count()) > 0;
-    const spruceShowsRealCitationOnOverview =
-      (await page.getByText(/18 million records per day/i).count()) > 0;
-
-    // Emit structured comparison BEFORE strict 5-pillar parity assertion
-    console.log(
-      JSON.stringify({
-        test: 'A6_CLASSIC_VS_SPRUCE',
-        classicScore,
-        spruceUiScore,
-        classicGrade,
-        spruceHasExportButton,
-        spruceHasCandidateName,
-        spruceHasDoubleMinus,
-        spruceShowsRealCitationOnOverview,
-        consoleErrors: telemetry.consoleErrors.length,
-        pageErrors: telemetry.pageErrors.length,
-      })
-    );
-
-
-    expect(telemetry.consoleErrors).toHaveLength(0);
-    expect(telemetry.pageErrors).toHaveLength(0);
-  });
-
-  // =========================================================================
-  // DEFECT REPRODUCTIONS: Genuine src/ bugs observed during Phase 10.7 Chrome E2E
-  // (Kept isolated so A1-A5 / A7-A9 execute end-to-end without masking src/ defects)
-  // =========================================================================
   test('DEFECT-REPRO-1: JD prose "About the Role:\\nAt <Employer>..." must not corrupt targetRoleTitle', async ({ page }) => {
     await initClassicPage(page);
     await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, CANDIDATE_A_JD_ABOUT_THE_ROLE);
@@ -758,48 +673,4 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     expect(staleFileChipVisible).toBe(false);
   });
 
-  test('DEFECT-REPRO-3: Spruce ResumeChecker full feature parity (Export button, no double-minus, Clear resets scan, audit store)', async ({
-    page,
-  }) => {
-    await initClassicPage(page);
-    await page.evaluate(() => {
-      window.localStorage.setItem('hireflow:v4:design', 'spruce');
-    });
-    await page.reload();
-    await expect(page.getByRole('heading', { name: 'ATS Resume Roaster' })).toBeVisible({ timeout: 15_000 });
-
-    await page.getByPlaceholder(/Paste your raw text or Markdown resume content here/i).fill(CANDIDATE_A_RESUME);
-    await page.getByPlaceholder(/Paste target job description and requirements here/i).fill(CANDIDATE_A_JD);
-    await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
-    await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
-
-    const spruceHasExportButton =
-      (await page.getByRole('button', { name: /Download|Export|PDF|DOCX|Markdown/i }).count()) > 0;
-    const spruceHasDoubleMinus = (await page.getByText(/−-\d+\s*pts:/).count()) > 0;
-    const spruceMd = await downloadReportFormat(page, /Markdown Report/i, '.md');
-    const spruceMdText = spruceMd.buffer.toString('utf-8');
-    expect(spruceMdText).toContain(CANDIDATE_A_NAME);
-    expect(spruceMdText).toContain(CANDIDATE_A_EMPLOYER);
-    // The exported Fit score must equal the one Spruce shows on screen.
-    const spruceOnScreenScore = Number(((await page.getByTestId('v6-fit-score').first().innerText()) || '').match(/\d+/)?.[0] ?? NaN);
-    expect(Number.isFinite(spruceOnScreenScore)).toBe(true);
-    expect(spruceMdText).toContain(`## Fit score: ${spruceOnScreenScore} / 100`);
-
-    await page.getByRole('button', { name: /^Clear$/i }).first().click();
-    const spruceScoreStillVisibleAfterClear = await page.getByTestId('v6-fit-score').isVisible();
-
-    console.log(
-      JSON.stringify({
-        test: 'DEFECT_REPRO_3_SPRUCE_PARITY',
-        spruceHasExportButton,
-        spruceHasDoubleMinus,
-        spruceMdBytes: spruceMd.buffer.length,
-        spruceScoreStillVisibleAfterClear,
-      })
-    );
-
-    expect(spruceHasExportButton).toBe(true);
-    expect(spruceHasDoubleMinus).toBe(false);
-    expect(spruceScoreStillVisibleAfterClear).toBe(false);
-  });
 });

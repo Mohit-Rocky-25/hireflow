@@ -3,6 +3,7 @@
 // Complete original copy and sections with pure dark styling
 // Clean Linear-style typography & telemetry (No vibe-coded icons)
 // ============================================================
+import { Footer3DWordmark } from '../features/landing/Footer3DWordmark';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../components/common/PublicNavbar';
@@ -257,7 +258,8 @@ export function LandingPage() {
       <LandingStory variant="classic" />
 
       {/* ── 7. Minimal Footer ── */}
-      <footer className="py-12 border-t border-charcoal bg-black">
+      <footer className="border-t border-charcoal bg-black pb-24 md:pb-12">
+        <Footer3DWordmark />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <HireFlowLogo size={28} />
