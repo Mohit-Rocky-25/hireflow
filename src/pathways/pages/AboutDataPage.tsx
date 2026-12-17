@@ -13,6 +13,8 @@ import { PATHWAYS_STATUTORY_RULES } from '../facts/rules.generated';
 import { EDITORIAL_ASSUMPTIONS } from '../models/assumptions';
 import { NonAffiliationFooter } from '../components/NonAffiliationFooter';
 import { FeedbackModal } from '../components/FeedbackModal';
+import { EvidenceChip } from '../components/EvidenceChip';
+import { EPF_WAGE_CEILING_MONTHLY, EPF_WAGE_CEILING_EFFECTIVE } from '../engine/statutoryConfig';
 
 export const AboutDataPage: React.FC = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -112,7 +114,7 @@ export const AboutDataPage: React.FC = () => {
           </div>
 
           <div className="space-y-2 text-xs">
-            {PATHWAYS_STATUTORY_RULES.slice(0, 8).map((rule) => (
+            {PATHWAYS_STATUTORY_RULES.map((rule) => (
               <div
                 key={rule.rowId}
                 className="p-3 bg-zinc-950/60 rounded-lg border border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
@@ -125,10 +127,18 @@ export const AboutDataPage: React.FC = () => {
                     </div>
                   )}
                 </div>
-                <div className="text-right shrink-0">
+                <div className="text-right shrink-0 flex items-center gap-2">
+                  {/* The evaluator uses the ceiling raised from ₹15,000 to ₹25,000 (statutoryConfig.ts); show that, not the older stored row. */}
                   <span className="font-mono text-volt bg-volt/10 border border-volt/20 px-2 py-0.5 rounded text-[11px]">
-                    {String(rule.value)} {rule.unit || ''}
+                    {rule.field === 'epf.wageCeiling'
+                      ? `${EPF_WAGE_CEILING_MONTHLY} (from ${EPF_WAGE_CEILING_EFFECTIVE})`
+                      : `${String(rule.value)} ${rule.unit || ''}`}
                   </span>
+                  {rule.field === 'epf.wageCeiling' ? (
+                    <EvidenceChip label="Not verified" />
+                  ) : (
+                    <EvidenceChip evidence={rule} />
+                  )}
                 </div>
               </div>
             ))}

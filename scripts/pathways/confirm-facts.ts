@@ -227,6 +227,8 @@ async function main() {
         console.warn(`${subjectId}: ${(e as Error).message}`);
       }
     }
+    // Stay under the free Gemini rate limit.
+    if (pages.length && factRows.length) await new Promise((res) => setTimeout(res, 6000));
     const byId = new Map(findings.map((f) => [f.rowId, f]));
     const counts: Record<string, number> = {};
     for (const r of factRows) {
