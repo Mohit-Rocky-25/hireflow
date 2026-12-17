@@ -315,7 +315,7 @@ export const CURATED_FLAGSHIP_BRIEFS: Record<string, Partial<OpportunityRecord>>
       sources: [
         {
           title: 'JPMorgan Chase Code for Good Information',
-          url: 'https://www.jpmorganchase.com/about/our-businesses/technology/code-for-good',
+          url: 'https://www.jpmorganchase.com/careers/explore-opportunities/programs/tfsg-hackathons',
           type: 'official',
           retrieved: '2026-10-14',
           supports: ['program_details', 'careers'],
