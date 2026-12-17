@@ -19,6 +19,7 @@ import path from 'node:path';
 import { ALL_OPPORTUNITIES } from '../../src/features/suite/credentials/data/opportunitiesData';
 import { computeOpportunityWindows } from '../../src/features/suite/credentials/engine/timelineEngine';
 import { DEFAULT_GEMINI_MODEL } from '../../src/server/ai/providers';
+import { CAMPUS_FACTS_VERIFIED } from '../../src/pathways/dataStatus';
 import {
   dateLines,
   fingerprint,
@@ -89,7 +90,9 @@ for (const o of ALL_OPPORTUNITIES) {
     watch.set(portal.trim(), list);
   }
 }
-if (fs.existsSync(LEDGER_DIR)) {
+// Campus program sources are known not to be real pages (see src/pathways/dataStatus.ts) and the
+// site no longer links them, so they are only checked again once that data is rebuilt.
+if (CAMPUS_FACTS_VERIFIED && fs.existsSync(LEDGER_DIR)) {
   for (const f of fs.readdirSync(LEDGER_DIR).filter((x) => x.endsWith('.json'))) {
     const rows = readJson<Array<{ url?: string; subjectId?: string }>>(path.join(LEDGER_DIR, f), []);
     for (const r of rows) addLink(r.url, `Campus program: ${r.subjectId ?? f.replace('.json', '')}`);
@@ -287,6 +290,7 @@ async function main() {
   }
   md.push(`**Links:** ${urls.length} checked, ${counts.ok} working, ${counts.broken} broken, ${counts.blocked} blocked our checker (not necessarily broken), ${counts.error} timed out or errored.`);
   md.push(`**Official pages watched:** ${watch.size}. ${firstRun ? 'First run: saved today\'s dated text as the baseline, so changes show from tomorrow.' : `${changed.length} changed their dates since the last check.`} ${thin} have no readable dates (pages built by scripts, or no dates published).`);
+  if (!CAMPUS_FACTS_VERIFIED) md.push('**Campus program sources:** skipped while that data is marked not verified (the site does not link them).');
   md.push(`**Date proposals:** ${aiOn ? `${proposals.length} passed the checks${rejected.length ? `, ${rejected.length} rejected` : ''}.` : 'off (add a GEMINI_API_KEY repository secret to turn on).'}`, '');
   if (confirmedBroken.length) {
     md.push('### Broken two days running (the site now shows a note on these)');

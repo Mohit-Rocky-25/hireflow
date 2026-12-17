@@ -828,8 +828,8 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
         "type": "official"
       },
       {
-        "title": "MLH Help: Is there a stipend?",
-        "url": "https://help.mlh.io/en/articles/646017",
+        "title": "MLH Fellowship (official page: educational stipend for fellows)",
+        "url": "https://fellowship.mlh.io/",
         "type": "official"
       }
     ],

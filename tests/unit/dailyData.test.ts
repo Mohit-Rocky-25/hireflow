@@ -55,6 +55,24 @@ describe('page text and date lines', () => {
   });
 });
 
+describe('date-line noise (seen in the 17 Dec run)', () => {
+  it('ignores review dates, clocks and "may" used as a verb', () => {
+    const text = [
+      '· Reviewed on Oct 16, 2025',
+      'Server time: Dec/17/2026 17:54:43 (i1).',
+      'Current time: 1797518521852 | Dec 17, 2026, 9:42:01 AM',
+      'We are performing maintenance. Some features, including submitting an application, may be temporarily unavailable.',
+      '© 2026 Google',
+    ].join('\n');
+    expect(dateLines(text, 2026)).toEqual([]);
+  });
+
+  it('still keeps real window lines, including May as a month', () => {
+    const text = ['Registrations close on 4 May 2027', 'Results announced May 20', 'Applications open 15 March 2027'].join('\n');
+    expect(dateLines(text, 2026)).toEqual(['Applications open 15 March 2027', 'Registrations close on 4 May 2027', 'Results announced May 20']);
+  });
+});
+
 describe('link health', () => {
   it('only calls a link broken when the page or domain is gone', () => {
     expect(classifyLink({ status: 200 })).toBe('ok');

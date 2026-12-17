@@ -32,7 +32,10 @@ export function htmlToText(html: string): string {
 }
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-const MONTH_RE = /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/i;
+// "may" only counts as a month next to a number ("4 May", "May 4", "May 2027"), not in "may be".
+const MONTH_RE = /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b|\b\d{1,2}(st|nd|rd|th)?\s+may\b|\bmay\s+(\d{1,2}|20\d{2})\b/i;
+/** Text that changes on its own and says nothing about an application window. */
+const NOISE_RE = /\b(reviewed on|server time|current time|last updated|updated on|posted on|published on|copyright)\b|©|\b\d{1,2}:\d{2}(:\d{2})?\s*(am|pm)?\b/i;
 const NUMERIC_DATE_RE = /\b(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\b/;
 const KEYWORD_RE = /\b(regist(er|ration)s?|deadline|apply|applications?|last date|opens?|closes?|submissions?|timeline|round|results?|announce[ds]?|launch(es)?|starts?|begins?|kick[- ]?off)\b/i;
 const YEAR_RE = /\b(20\d{2})\b/g;
@@ -46,6 +49,7 @@ export function dateLines(text: string, thisYear: number): string[] {
   const out = new Set<string>();
   for (const raw of text.split('\n')) {
     const line = raw.length > 240 ? raw.slice(0, 240) : raw;
+    if (NOISE_RE.test(line)) continue;
     const years = [...line.matchAll(YEAR_RE)].map((m) => Number(m[1]));
     const recentYear = years.some((y) => y >= thisYear - 1 && y <= thisYear + 2);
     const hasDate = MONTH_RE.test(line) || NUMERIC_DATE_RE.test(line);
