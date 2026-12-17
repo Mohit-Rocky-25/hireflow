@@ -45,12 +45,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: npx tsx scripts/pathways/confirm-facts.ts
+        run: |
+          npx tsx scripts/pathways/confirm-facts.ts
+          cat pathways-confirm-report.md
 
       - name: Check the result builds
         run: |
           npx tsc --noEmit
           npx vitest run tests/pathways
+          # Test runs rewrite these logs; they are not part of the result.
+          git restore docs/baseline.md docs/pathways/fetch-log.jsonl 2>/dev/null || true
 
       - name: Keep the fetched page text (30 days)
         if: always()
@@ -60,6 +64,7 @@ jobs:
           path: |
             .evidence-cache/
             pathways-confirm-report.md
+            src/pathways/facts/confirmations.generated.json
           retention-days: 30
           if-no-files-found: ignore
 
@@ -86,6 +91,6 @@ jobs:
               --body-file pathways-confirm-report.md
           else
             git commit -m "data(pathways): confirm facts on official pages [skip confirm]"
-            git pull --rebase origin "${{ github.ref_name }}"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
             git push origin "HEAD:${{ github.ref_name }}"
           fi

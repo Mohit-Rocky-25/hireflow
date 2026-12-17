@@ -9,7 +9,28 @@
 //
 // Flip a flag to true only when that data has been rebuilt from pages that were
 // actually fetched (real fetch log, cached text from the live page).
+//
+// Individual facts can be confirmed before that: scripts/pathways/confirm-facts.ts fetches
+// the official pages live and writes facts/confirmations.generated.json. A fact listed there
+// as "confirmed" shows the page's own quote; "differs" shows what the official page says.
 // ============================================================
+
+import confirmationsFile from './facts/confirmations.generated.json';
+
+export interface FactConfirmation {
+  status: 'confirmed' | 'differs' | 'not_stated' | 'page_unavailable' | 'skipped';
+  url?: string;
+  quote?: string;
+  pageValue?: string;
+  checkedOn: string;
+}
+
+const CONFIRMATIONS = (confirmationsFile as { rows: Record<string, FactConfirmation> }).rows;
+
+/** What the latest live check found for one fact, if it was checked. */
+export function confirmationFor(rowId: string | undefined): FactConfirmation | undefined {
+  return rowId ? CONFIRMATIONS[rowId] : undefined;
+}
 
 /** Campus program facts: cutoffs, backlogs, gaps, stages, bonds, stipends. */
 export const CAMPUS_FACTS_VERIFIED = false;
@@ -23,8 +44,9 @@ export const CAMPUS_FACTS_NOTE =
 export const STATUTORY_RULES_NOTE =
   'These tax and EPF figures are being checked against official government pages. Treat the result as an estimate and confirm with a tax professional or your employer’s HR.';
 
-/** Whether a piece of evidence belongs to data that has been verified. */
-export function isEvidenceVerified(subjectId: string | undefined): boolean {
+/** Whether a piece of evidence has been verified: the fact itself was confirmed live, or its whole data set was. */
+export function isEvidenceVerified(subjectId: string | undefined, rowId?: string): boolean {
+  if (confirmationFor(rowId)?.status === 'confirmed') return true;
   if (subjectId?.startsWith('govt-')) return STATUTORY_RULES_VERIFIED;
   return CAMPUS_FACTS_VERIFIED;
 }
