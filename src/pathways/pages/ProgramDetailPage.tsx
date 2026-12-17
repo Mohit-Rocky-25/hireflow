@@ -82,7 +82,7 @@ export const ProgramDetailPage: React.FC = () => {
               href={program.facts.programPageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-volt hover:underline flex items-center gap-1 border border-volt/30 px-3 py-1.5 rounded bg-volt/10"
+              className="text-xs font-mono !text-white hover:underline flex items-center gap-1 border border-white/25 px-3 py-1.5 rounded bg-black font-bold"
             >
               Official Portal
             </a>

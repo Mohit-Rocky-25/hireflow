@@ -252,7 +252,7 @@ export function AnalysisResultView({
                   useTalentLensStore.getState().setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName);
                   window.location.reload();
                 }}
-                className="px-5 py-2.5 rounded bg-volt !text-black font-bold text-xs uppercase tracking-[1px] hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-all cursor-pointer font-mono shadow-sm"
+                className="px-5 py-2.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-[1px] hover:bg-[#1a1a1a] transition-all cursor-pointer font-mono shadow-sm"
               >
                 Load Sample Engineering Resume
               </button>
@@ -330,7 +330,7 @@ export function AnalysisResultView({
               <button
                 type="button"
                 onClick={() => setIsWhyScoreOpen(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-volt py-2 px-3.5 rounded-lg border border-volt/40 bg-black hover:bg-volt/10 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider !text-white py-2 px-3.5 rounded-lg border border-white/25 bg-black hover:bg-hover-gray transition-colors cursor-pointer"
               >
                 <span className="text-xs font-black text-volt">?</span>
                 <span>Why this score</span>
@@ -404,7 +404,7 @@ export function AnalysisResultView({
               <button
                 type="button"
                 onClick={onNewResume}
-                className="px-4 py-2 rounded bg-volt text-black font-bold text-xs hover:bg-volt/90 transition-colors uppercase tracking-wider cursor-pointer"
+                className="px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs hover:bg-hover-gray transition-colors uppercase tracking-wider cursor-pointer"
               >
                 Upload Real Resume
               </button>
@@ -624,9 +624,9 @@ export function AnalysisResultView({
             to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(
               selectedRole.title
             )}`}
-            className="group px-4 py-2 bg-volt !text-black text-xs font-bold rounded hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs font-mono uppercase tracking-wider"
+            className="group px-4 py-2 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold rounded hover:bg-[#1a1a1a] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs font-mono uppercase tracking-wider"
           >
-            <span className="!text-black group-hover:!text-volt font-black">Open ATS Roaster</span>
+            <span className="!text-white font-black">Open ATS Roaster</span>
           </Link>
         </div>
 
@@ -1290,7 +1290,7 @@ export function AnalysisResultView({
         </div>
         <DataProvenanceModal
           triggerButtonText="Data Sources & Disclosures"
-          triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-volt rounded text-xs font-semibold uppercase tracking-[1px] text-volt hover:text-white transition-colors cursor-pointer"
+          triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors cursor-pointer"
         />
       </div>
 

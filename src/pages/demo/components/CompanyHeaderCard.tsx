@@ -170,7 +170,7 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
           {/* Sourcing & Legal Provenance Modal */}
           <DataProvenanceModal
             triggerButtonText="Data Sources & Disclosures"
-            triggerButtonClassName="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-volt font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            triggerButtonClassName="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-white/50 !text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
           />
 
           {/* Back to Companies Button */}

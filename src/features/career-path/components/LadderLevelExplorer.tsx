@@ -151,10 +151,10 @@ export function LadderLevelExplorer({
             type="button"
             onClick={() => setSelectedSegment('ALL')}
             className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
-              selectedSegment === 'ALL'
-                ? 'bg-volt text-black shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]'
-                : 'bg-surface-2 text-muted border border-border hover:text-foreground'
-            }`}
+ selectedSegment === 'ALL'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]'
+ : 'bg-surface-2 text-muted border-border hover:text-foreground'
+ }`}
           >
             All Segments ({allCompanies.length})
           </button>
@@ -166,10 +166,10 @@ export function LadderLevelExplorer({
                 type="button"
                 onClick={() => setSelectedSegment(seg)}
                 className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
-                  selectedSegment === seg
-                    ? 'bg-volt text-black shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]'
-                    : 'bg-surface-2 text-muted border border-border hover:text-foreground'
-                }`}
+ selectedSegment === seg
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]'
+ : 'bg-surface-2 text-muted border-border hover:text-foreground'
+ }`}
               >
                 {seg} ({count})
               </button>
@@ -242,10 +242,10 @@ export function LadderLevelExplorer({
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-9 h-9 rounded flex items-center justify-center font-mono font-black text-xs shrink-0 ${
-                        isSelected
-                          ? 'bg-volt text-black shadow-sm font-bold'
-                          : 'bg-surface-2 border border-border text-foreground group-hover:border-volt/50'
-                      }`}
+ isSelected
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-sm font-bold'
+ : 'bg-surface-2 border-border text-foreground group-hover:border-volt/50'
+ }`}
                     >
                       {lvl.levelCode}
                     </div>
@@ -308,7 +308,7 @@ export function LadderLevelExplorer({
               <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-border">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded bg-volt text-black font-mono font-black text-xs">
+                    <span className="px-2.5 py-0.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-mono font-black text-xs">
                       {activeDetailLevel.levelCode}
                     </span>
                     <span className="text-xs text-muted font-mono font-bold">
@@ -340,7 +340,7 @@ export function LadderLevelExplorer({
                   <div className="pt-2">
                     <Link
                       to="/tools/resume-checker"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-volt/10 hover:bg-volt/20 text-volt border border-volt/30 text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black hover:bg-hover-gray !text-white border border-white/25 text-xs font-bold transition-colors"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       Check my resume against this level
@@ -377,10 +377,10 @@ export function LadderLevelExplorer({
                     type="button"
                     onClick={() => { setViewMode('tabbed'); setDetailTab('comp'); }}
                     className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 cursor-pointer ${
-                      viewMode === 'tabbed' && detailTab === 'comp'
-                        ? 'bg-volt text-black font-black shadow-sm'
-                        : 'text-silver hover:text-white'
-                    }`}
+ viewMode === 'tabbed' && detailTab === 'comp'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-sm'
+ : 'text-silver '
+ }`}
                   >
                     <TrendingUp className="w-3.5 h-3.5" />
                     <span>Compensation & Velocity</span>
@@ -389,10 +389,10 @@ export function LadderLevelExplorer({
                     type="button"
                     onClick={() => { setViewMode('tabbed'); setDetailTab('requirements'); }}
                     className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 cursor-pointer ${
-                      viewMode === 'tabbed' && detailTab === 'requirements'
-                        ? 'bg-volt text-black font-black shadow-sm'
-                        : 'text-silver hover:text-white'
-                    }`}
+ viewMode === 'tabbed' && detailTab === 'requirements'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-sm'
+ : 'text-silver '
+ }`}
                   >
                     <Target className="w-3.5 h-3.5" />
                     <span>Promotion Criteria</span>
@@ -401,10 +401,10 @@ export function LadderLevelExplorer({
                     type="button"
                     onClick={() => { setViewMode('tabbed'); setDetailTab('process'); }}
                     className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 cursor-pointer ${
-                      viewMode === 'tabbed' && detailTab === 'process'
-                        ? 'bg-volt text-black font-black shadow-sm'
-                        : 'text-silver hover:text-white'
-                    }`}
+ viewMode === 'tabbed' && detailTab === 'process'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-sm'
+ : 'text-silver '
+ }`}
                   >
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Process & Blockers</span>

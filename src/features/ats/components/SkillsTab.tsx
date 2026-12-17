@@ -217,7 +217,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations, ta
             onClick={() => setFilter(chip.id)}
             className={`px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer ${
               filter === chip.id
-                ? 'bg-near-black text-volt border border-volt shadow-level-4 font-bold'
+                ? 'bg-near-black !text-white border border-white/25 shadow-level-4 font-bold'
                 : 'bg-black text-silver hover:text-white hover:bg-hover-gray border border-charcoal'
             }`}
           >

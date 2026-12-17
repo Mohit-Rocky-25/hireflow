@@ -218,7 +218,7 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
                     setIsCustomMode(true);
                     setCustomBranchText(searchQuery);
                   }}
-                  className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary font-bold text-xs flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-black hover:bg-hover-gray !text-white font-bold text-xs flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" /> Other (type your own discipline)
@@ -252,7 +252,7 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
                     <button
                       type="button"
                       onClick={handleApplyCustom}
-                      className="px-3 py-1 rounded-lg bg-primary hover:bg-primary-hover text-black text-xs font-bold cursor-pointer transition-colors"
+                      className="px-3 py-1 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray text-xs font-bold cursor-pointer transition-colors"
                     >
                       Apply Discipline
                     </button>

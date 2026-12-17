@@ -298,7 +298,7 @@ export function PublicNavbar() {
             {demoModeAvailable() && (
               <Link
                 to="/register"
-                className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-[#faff69]/40 bg-[#faff69]/10 text-[#faff69] font-semibold text-[12px] flex items-center hover:bg-[#faff69]/20 transition-colors"
+                className="max-sm:hidden h-[38px] px-3.5 rounded-full border border-white/25 bg-black !text-white font-bold text-[12px] flex items-center hover:bg-hover-gray transition-colors"
               >
                 Demo Mode
               </Link>
@@ -318,10 +318,10 @@ export function PublicNavbar() {
               type="button"
               onClick={toggleMySpace}
               aria-expanded={isMySpaceOpen}
-              className={`h-[38px] px-3.5 sm:px-4 rounded-full border text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`h-[38px] px-3.5 sm:px-4 rounded-full border text-[13px] font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isMySpaceOpen
-                  ? 'border-[#faff69] text-[#faff69] bg-[#16160f]'
-                  : 'border-[#24241c] bg-[#16160f] text-[#f1f1e8] hover:border-[#faff69]/50 hover:text-[#faff69]'
+                  ? 'border-white/25 !text-white bg-[#16160f]'
+                  : 'border-[#24241c] bg-[#16160f] text-[#f1f1e8] hover:border-white/50 hover:!text-white'
               }`}
             >
               <span>My Space</span>

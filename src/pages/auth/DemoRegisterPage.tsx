@@ -111,7 +111,7 @@ export function DemoRegisterPage() {
           </Link>
           <Link
             to="/tools"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#090907] bg-[#faff69] hover:bg-[#ebf059] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors"
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>Tools Hub</span>
@@ -165,7 +165,7 @@ export function DemoRegisterPage() {
               <button
                 type="button"
                 onClick={handleResumeExistingDemo}
-                className="shrink-0 px-3 py-1.5 rounded-full bg-[#faff69] text-[#090907] font-bold text-xs hover:bg-[#ebf059] transition-colors cursor-pointer"
+                className="shrink-0 px-3 py-1.5 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs hover:bg-hover-gray transition-colors cursor-pointer"
               >
                 Continue
               </button>
@@ -234,7 +234,7 @@ export function DemoRegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-full bg-[#faff69] hover:bg-[#ebf059] text-[#090907] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 px-4 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>{isSubmitting ? 'Creating Demo Workspace...' : 'Enter Demo My Space'}</span>

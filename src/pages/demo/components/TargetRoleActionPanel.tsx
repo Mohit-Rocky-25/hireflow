@@ -97,9 +97,9 @@ export function TargetRoleActionPanel({
                   <button
                     type="button"
                     onClick={onLoadSampleResume}
-                    className="group w-full flex items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-volt !text-black font-bold text-xs uppercase tracking-wider border border-volt hover:bg-[#1d1d1d] hover:!text-white transition-colors cursor-pointer"
+                    className="group w-full flex items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-wider hover:bg-hover-gray transition-colors cursor-pointer"
                   >
-                    <span className="!text-black group-hover:!text-white font-black">Load Sample Resume &amp; Verify</span>
+                    <span className="!text-white font-black">Load Sample Resume &amp; Verify</span>
                   </button>
                   <Link
                     to="/demo"
@@ -151,7 +151,7 @@ export function TargetRoleActionPanel({
                   <button
                     type="button"
                     onClick={onLoadSampleResume}
-                    className="w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-volt rounded-lg text-volt text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-white/25 rounded-lg !text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Load Sample Resume
                   </button>
@@ -169,15 +169,15 @@ export function TargetRoleActionPanel({
                   ? 'Add resume first'
                   : 'Score my fit for this role'
               }
-              className="group w-full bg-volt !text-black py-3.5 px-5 rounded-lg font-bold text-xs uppercase tracking-wider border border-volt hover:bg-[#1d1d1d] hover:!text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 shadow-level-1 cursor-pointer"
+              className="group w-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 py-3.5 px-5 rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-hover-gray disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 shadow-level-1 cursor-pointer"
             >
               {analyzing ? (
                 <>
                   <span className="inline-block w-4 h-4 border-2 border-black group-hover:border-white border-t-transparent rounded-full animate-spin" />
-                  <span className="!text-black group-hover:!text-white font-black">Calibrating...</span>
+                  <span className="!text-white font-black">Calibrating...</span>
                 </>
               ) : (
-                <span className="!text-black group-hover:!text-white font-black">
+                <span className="!text-white font-black">
                   {!validateResumeAuthenticity(resumeText).isValid ? 'Evaluate Fit (Score: 0%)' : 'Analyse My Fit'}
                 </span>
               )}

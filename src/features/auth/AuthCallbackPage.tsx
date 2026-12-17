@@ -112,7 +112,7 @@ export const AuthCallbackPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRetryGoogle}
-                className="px-4 py-2 rounded-lg bg-volt text-black text-xs font-semibold hover:bg-volt-hover transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold hover:bg-hover-gray transition-colors cursor-pointer"
               >
                 Try Google sign-in again
               </button>

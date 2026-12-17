@@ -63,12 +63,12 @@ export function CareerTrajectoryPage({ view }: { view: TrajectoryView }) {
                 key={v.id}
                 to={`/tools/career-path/${v.id}`}
                 className={({ isActive }) =>
-                  `relative rounded-xl px-4 py-2.5 text-[14px] font-semibold transition-colors ${isActive ? 'text-black' : 'text-silver hover:text-white'}`
+                  `relative rounded-xl px-4 py-2.5 text-[14px] font-bold transition-colors ${isActive ? '!text-white' : 'text-silver hover:text-white'}`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    {isActive && <motion.span layoutId="traj-tab" className="absolute inset-0 rounded-xl bg-volt" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                    {isActive && <motion.span layoutId="traj-tab" className="absolute inset-0 rounded-xl bg-black border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                     <span className="relative">{v.label}</span>
                   </>
                 )}
@@ -115,8 +115,8 @@ function PlanButton({ inPlan, onClick }: { inPlan: boolean; onClick: () => void 
       type="button"
       onClick={onClick}
       aria-pressed={inPlan}
-      className={`rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition-colors cursor-pointer ${
-        inPlan ? 'border-volt/50 bg-volt/10 text-volt' : 'border-charcoal text-white hover:border-volt/60 hover:text-volt'
+      className={`rounded-lg border px-2.5 py-1 text-[13px] font-bold transition-colors cursor-pointer ${
+        inPlan ? 'border-white/25 bg-black !text-white' : 'border-charcoal text-white hover:border-white/50 hover:!text-white'
       }`}
     >
       {inPlan ? 'In your plan' : 'Add to plan'}
@@ -457,7 +457,7 @@ function MyTrajectory() {
               <p className="mt-1 text-[14.5px] leading-relaxed text-silver">
                 Scan your resume once and this page will check which next-step skills your resume already shows. Until then, pick your role and step below.
               </p>
-              <Link to="/tools/resume-checker" className="mt-4 inline-flex h-10 items-center rounded-xl bg-volt px-4 text-[14px] font-semibold !text-black">
+              <Link to="/tools/resume-checker" className="mt-4 inline-flex h-10 items-center rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 px-4 text-[14px] font-bold">
                 Check my resume
               </Link>
             </>

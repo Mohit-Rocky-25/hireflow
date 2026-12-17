@@ -208,7 +208,7 @@ export function Top30DirectoryModal({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => handleExternalRedirect(e, portalUrl)}
-                          className="p-1 rounded-md text-primary hover:bg-primary/10 inline-flex items-center gap-1 font-bold cursor-pointer"
+                          className="p-1 rounded-md !text-white hover:bg-hover-gray inline-flex items-center gap-1 font-bold cursor-pointer bg-black"
                           title={`Open official portal for ${opp.name} (${getDomainFromUrl(portalUrl)})`}
                         >
                           <span>Portal</span>

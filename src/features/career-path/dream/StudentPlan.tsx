@@ -408,7 +408,7 @@ function StudentResult({ a }: { a: Answers }) {
                         type="button"
                         aria-pressed={inPlan}
                         onClick={() => skillPlan.toggle(ref, `Learn ${skill}`)}
-                        className={`rounded-lg border px-2.5 py-1 font-semibold transition-colors cursor-pointer ${inPlan ? 'border-volt/50 bg-volt/10 text-volt' : 'border-charcoal text-white hover:border-volt/60'}`}
+                        className={`rounded-lg border px-2.5 py-1 font-bold transition-colors cursor-pointer ${inPlan ? 'border-white/25 bg-black !text-white' : 'border-charcoal text-white hover:border-white/50'}`}
                       >
                         {inPlan ? 'In your plan' : 'Add to plan'}
                       </button>

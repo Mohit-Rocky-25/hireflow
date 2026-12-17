@@ -162,7 +162,7 @@ function ProgramDetail({ p }: { p: FresherProgram }) {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to={`/tools/resume-checker?company=${p.companyId}&role=${encodeURIComponent(p.roleTitle)}&program=${encodeURIComponent(p.id)}`}
-            className="inline-flex h-12 items-center rounded-xl bg-volt px-5 text-[15px] font-semibold !text-black"
+            className="inline-flex h-12 items-center rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 px-5 text-[15px] font-bold"
           >
             Check my resume for this role
           </Link>

@@ -243,11 +243,11 @@ export function ProfileDrawer() {
                         key={String(lvl)}
                         type="button"
                         onClick={() => setFilterLevel(lvl)}
-                        className={`px-2.5 py-1 rounded font-semibold uppercase tracking-[1px] transition-colors ${
-                          filterLevel === lvl
-                            ? 'bg-volt text-text-on-accent border border-volt'
-                            : 'bg-black text-silver border border-charcoal hover:border-volt hover:text-white'
-                        }`}
+                        className={`px-2.5 py-1 rounded font-bold uppercase tracking-[1px] transition-colors ${
+ filterLevel === lvl
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'bg-black text-silver border-charcoal hover:border-white/50 '
+ }`}
                       >
                         {lvl === 'all' ? 'All' : `Lvl ${lvl}`}
                       </button>

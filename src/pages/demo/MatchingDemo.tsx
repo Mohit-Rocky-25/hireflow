@@ -155,18 +155,18 @@ export function MatchingDemo() {
                 }}
                 className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center sm:justify-start gap-2 px-2 sm:px-4 py-2 rounded text-[11px] sm:text-xs leading-tight text-left font-semibold sm:uppercase sm:tracking-[1px] transition-colors cursor-pointer ${
                   step === s.n
-                    ? "bg-near-black text-volt border border-volt shadow-level-4 font-bold"
+                    ? "bg-near-black !text-white border border-white/25 shadow-level-4 font-bold"
                     : step > s.n || (s.n === 1 && resumeText.trim())
-                    ? "bg-black text-white border border-charcoal hover:border-volt"
+                    ? "bg-black text-white border border-charcoal hover:border-white/50"
                     : "bg-black text-silver border border-charcoal"
                 }`}
               >
                 <span
                   className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-mono font-black ${
-                    step === s.n
-                      ? "bg-volt !text-black"
-                      : "bg-near-black text-silver"
-                  }`}
+ step === s.n
+ ? "bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 "
+ : "bg-near-black text-silver"
+ }`}
                 >
                   {s.n === 1 && resumeText.trim() && step !== 1 ? (
                     <Check className="w-2.5 h-2.5" aria-hidden="true" />
@@ -241,7 +241,7 @@ export function MatchingDemo() {
                     type="button"
                     onClick={() => setUploadMode(mode)}
                     className={`px-4 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer ${
-                      uploadMode === mode ? "bg-near-black text-volt border border-volt shadow-level-4 font-bold" : "text-silver hover:text-white"
+                      uploadMode === mode ? "bg-near-black !text-white border border-white/25 shadow-level-4 font-bold" : "text-silver hover:text-white"
                     }`}
                   >
                     {mode === "paste" ? "Paste Text" : "Upload File"}
@@ -301,7 +301,7 @@ Include:
                       fileName={resumeFileName}
                       documentType="resume"
                       triggerButtonText="Inspect Full Paper"
-                      triggerClassName="px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal hover:border-volt text-[11px] font-mono font-semibold text-volt inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      triggerClassName="px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal hover:border-white/50 text-[11px] font-mono font-bold !text-white inline-flex items-center gap-1 cursor-pointer transition-colors"
                     />
                   </div>
                   <div className="p-4 max-h-[220px] overflow-y-auto bg-white text-neutral-900 font-mono text-xs leading-relaxed whitespace-pre-wrap selection:bg-volt selection:text-black">
@@ -349,7 +349,7 @@ Include:
                       <button
                         type="button"
                         onClick={() => setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName)}
-                        className="px-3 py-1 rounded bg-volt !text-black font-bold text-xs font-mono uppercase tracking-wider hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-colors cursor-pointer"
+                        className="px-3 py-1 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs font-mono uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors cursor-pointer"
                       >
                         Load Sample Resume
                       </button>
@@ -367,9 +367,9 @@ Include:
                     }
                     setStep(2);
                   }}
-                  className="group px-6 py-2.5 text-xs font-bold uppercase tracking-[1.4px] rounded bg-volt !text-black border border-volt hover:bg-[#1d1d1d] hover:!text-white transition-colors flex items-center gap-2 cursor-pointer shadow-level-1"
+                  className="group px-6 py-2.5 text-xs font-bold uppercase tracking-[1.4px] rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors flex items-center gap-2 cursor-pointer shadow-level-1"
                 >
-                  <span className="!text-black group-hover:!text-white font-black">Select Company &amp; Role</span>
+                  <span className="!text-white font-black">Select Company &amp; Role</span>
                 </button>
               </div>
             </div>
@@ -438,22 +438,22 @@ Include:
                 <button
                   type="button"
                   onClick={() => setDepthFilter('full_only')}
-                  className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer border ${
-                    depthFilter === 'full_only'
-                      ? 'bg-volt text-black border-volt shadow-[0_0_10px_rgba(245,255,0,0.2)]'
-                      : 'bg-black text-silver border-charcoal hover:text-white hover:border-neutral-600'
-                  }`}
+                  className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
+ depthFilter === 'full_only'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[0_0_10px_rgba(245,255,0,0.2)]'
+ : 'bg-black text-silver border-charcoal hover:border-neutral-600'
+ }`}
                 >
                   Full Profiles Only ({fullProfilesCount})
                 </button>
                 <button
                   type="button"
                   onClick={() => setDepthFilter('All')}
-                  className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer border ${
-                    depthFilter === 'All'
-                      ? 'bg-volt text-black border-volt shadow-[0_0_10px_rgba(245,255,0,0.2)]'
-                      : 'bg-black text-silver border-charcoal hover:text-white hover:border-neutral-600'
-                  }`}
+                  className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
+ depthFilter === 'All'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[0_0_10px_rgba(245,255,0,0.2)]'
+ : 'bg-black text-silver border-charcoal hover:border-neutral-600'
+ }`}
                 >
                   All Employers ({cleanCompanies.length})
                 </button>
@@ -494,7 +494,7 @@ Include:
                   <button
                     type="button"
                     onClick={() => setCompanySearch(searchResult.didYouMean!)}
-                    className="text-xs font-bold text-volt hover:underline px-2.5 py-1 rounded bg-near-black border border-volt/60 transition-colors uppercase tracking-[1px]"
+                    className="text-xs font-bold !text-white hover:underline px-2.5 py-1 rounded bg-near-black border border-white/25 transition-colors uppercase tracking-[1px]"
                   >
                     Exact match &lsquo;{searchResult.didYouMean}&rsquo;
                   </button>
@@ -769,7 +769,7 @@ Include:
             <span className="text-silver/60">Nominative Fair Use | Non-Affiliated</span>
             <DataProvenanceModal
               triggerButtonText="Data Sources & Disclosures"
-              triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-volt rounded text-xs font-semibold uppercase tracking-[1px] text-volt hover:text-white transition-colors cursor-pointer"
+              triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors cursor-pointer"
             />
           </div>
         </div>

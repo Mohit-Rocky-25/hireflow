@@ -285,7 +285,7 @@ export function YourDataPage() {
                   type="button"
                   onClick={handleManualResync}
                   disabled={isResyncing}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-volt hover:bg-volt-hover text-black text-xs font-mono font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray text-xs font-mono font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${isResyncing ? 'animate-spin' : ''}`} />
                   <span>{isResyncing ? 'Syncing...' : 'Refresh from Cloud'}</span>
@@ -393,7 +393,7 @@ export function YourDataPage() {
                 type="button"
                 disabled={!isSignedIn || isImportingLegacy}
                 onClick={handleImportLegacyData}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-volt hover:bg-volt-hover text-black font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
               >
                 <Upload className="h-4 w-4" />
                 <span>

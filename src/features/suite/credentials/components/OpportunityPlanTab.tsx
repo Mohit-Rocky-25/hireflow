@@ -354,10 +354,10 @@ export function OpportunityPlanTab({
         <button
           onClick={() => setActiveSubTab('roadmap')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-            activeSubTab === 'roadmap'
-              ? 'bg-primary !text-black font-black shadow-xs'
-              : 'text-text-secondary hover:text-foreground'
-          }`}
+ activeSubTab === 'roadmap'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground'
+ }`}
         >
           1. 30-60-90D Career Roadmap
         </button>
@@ -365,10 +365,10 @@ export function OpportunityPlanTab({
         <button
           onClick={() => setActiveSubTab('saved_items')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-            activeSubTab === 'saved_items'
-              ? 'bg-primary !text-black font-black shadow-xs'
-              : 'text-text-secondary hover:text-foreground'
-          }`}
+ activeSubTab === 'saved_items'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground'
+ }`}
         >
           2. My Tracked Opportunities ({savedItems.length})
         </button>
@@ -376,10 +376,10 @@ export function OpportunityPlanTab({
         <button
           onClick={() => setActiveSubTab('role_paths')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-            activeSubTab === 'role_paths'
-              ? 'bg-primary !text-black font-black shadow-xs'
-              : 'text-text-secondary hover:text-foreground'
-          }`}
+ activeSubTab === 'role_paths'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground'
+ }`}
         >
           3. Role-Based Paths (11 Domains)
         </button>
@@ -922,7 +922,7 @@ export function OpportunityPlanTab({
                           item.status === 'completed'
                             ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                             : item.status === 'in_progress'
-                            ? 'bg-primary/15 text-primary border-primary/30'
+                            ? 'bg-black !text-white border-white/25'
                             : 'bg-surface border-border text-text-secondary'
                         }`}
                       >
@@ -965,11 +965,11 @@ export function OpportunityPlanTab({
               <button
                 key={path.roleId}
                 onClick={() => setSelectedPathRoleId(path.roleId)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
-                  selectedPathRoleId === path.roleId
-                    ? 'bg-primary !text-black font-black border-primary shadow-xs'
-                    : 'bg-surface-2 border-border text-text-secondary hover:text-foreground'
-                }`}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+ selectedPathRoleId === path.roleId
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'bg-surface-2 border-border text-text-secondary hover:text-foreground'
+ }`}
               >
                 {path.roleDisplayName}
               </button>
@@ -1056,7 +1056,7 @@ export function OpportunityPlanTab({
 
                         <button
                           onClick={() => handleAddRecommendationToPlan(opp, '30_day')}
-                          className="px-3 py-1.5 rounded-lg bg-surface hover:bg-primary hover:text-black border border-border text-xs font-bold text-foreground transition-all cursor-pointer shrink-0"
+                          className="px-3 py-1.5 rounded-lg bg-surface hover:bg-black hover:!text-white border border-border text-xs font-bold text-foreground transition-all cursor-pointer shrink-0"
                         >
                           + Add to Plan
                         </button>

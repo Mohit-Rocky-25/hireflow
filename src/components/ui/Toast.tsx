@@ -92,7 +92,7 @@ export function ToastContainer() {
                 t.action?.onClick();
                 removeToast(t.id);
               }}
-              className="shrink-0 px-2.5 py-1 text-xs font-semibold rounded bg-[#faff69] text-[#090907] hover:bg-[#e6eb55] transition-colors cursor-pointer"
+              className="shrink-0 px-2.5 py-1 text-xs font-bold rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors cursor-pointer"
             >
               {t.action.label}
             </button>

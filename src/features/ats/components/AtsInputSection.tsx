@@ -315,11 +315,11 @@ export const AtsInputSection: React.FC<Props> = ({
               type="button"
               onClick={onAnalyze}
               disabled={!canAnalyze}
-              className={`inline-flex items-center justify-center gap-2.5 px-8 h-12 rounded-xl text-[15px] font-semibold transition-colors duration-150 cursor-pointer ${
-                !canAnalyze
-                  ? 'bg-near-black border border-charcoal text-silver/40 cursor-not-allowed shadow-none'
-                  : 'bg-volt text-[#151515] border border-volt hover:bg-[#1d1d1d] hover:text-white active:text-pale-yellow shadow-level-1'
-              }`}
+              className={`inline-flex items-center justify-center gap-2.5 px-8 h-12 rounded-xl text-[15px] font-bold transition-colors duration-150 cursor-pointer ${
+ !canAnalyze
+ ? 'bg-near-black border-charcoal text-silver/40 cursor-not-allowed shadow-none'
+ : 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray shadow-level-1'
+ }`}
             >
               <span>Check my resume</span>
             </button>

@@ -796,9 +796,9 @@ export function ResumeChecker() {
                   <button
                     type="button"
                     onClick={() => setPresentationMode('quick')}
-                    className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-[1px] rounded transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold uppercase tracking-[1px] rounded transition-all cursor-pointer ${
                       presentationMode === 'quick'
-                        ? 'bg-near-black text-volt border border-volt shadow-level-4'
+                        ? 'bg-near-black !text-white border border-white/25 shadow-level-4'
                         : 'text-silver hover:text-white'
                     }`}
                   >
@@ -807,9 +807,9 @@ export function ResumeChecker() {
                   <button
                     type="button"
                     onClick={() => setPresentationMode('deep')}
-                    className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-[1px] rounded transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold uppercase tracking-[1px] rounded transition-all cursor-pointer ${
                       presentationMode === 'deep'
-                        ? 'bg-near-black text-volt border border-volt shadow-level-4'
+                        ? 'bg-near-black !text-white border border-white/25 shadow-level-4'
                         : 'text-silver hover:text-white'
                     }`}
                   >
@@ -1195,7 +1195,7 @@ export function ResumeChecker() {
           </div>
           <DataProvenanceModal
             triggerButtonText="Data Sources & Disclosures"
-            triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-volt rounded text-xs font-semibold uppercase tracking-[1px] text-volt hover:text-white transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
+            triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
           />
         </div>
       </div>

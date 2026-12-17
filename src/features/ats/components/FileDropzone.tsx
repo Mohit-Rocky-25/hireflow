@@ -182,10 +182,10 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           <button
             type="button"
             onClick={() => setMode('paste')}
-            className={`px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-all cursor-pointer select-none ${
+            className={`px-3 py-1.5 rounded text-xs font-bold uppercase tracking-[1px] transition-all cursor-pointer select-none ${
               mode === 'paste'
-                ? 'bg-near-black text-volt border border-volt shadow-level-4'
-                : 'text-silver hover:text-white font-medium'
+                ? 'bg-near-black !text-white border border-white/25 shadow-level-4'
+                : 'text-silver hover:text-white font-bold'
             }`}
           >
             Paste text
@@ -193,10 +193,10 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           <button
             type="button"
             onClick={() => setMode('upload')}
-            className={`px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-all cursor-pointer select-none ${
+            className={`px-3 py-1.5 rounded text-xs font-bold uppercase tracking-[1px] transition-all cursor-pointer select-none ${
               mode === 'upload'
-                ? 'bg-near-black text-volt border border-volt shadow-level-4'
-                : 'text-silver hover:text-white font-medium'
+                ? 'bg-near-black !text-white border border-white/25 shadow-level-4'
+                : 'text-silver hover:text-white font-bold'
             }`}
           >
             Upload file
@@ -212,7 +212,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
               <button
                 type="button"
                 onClick={onImportTalentLens}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black text-volt border border-charcoal hover:border-volt text-[11px] font-semibold uppercase tracking-[1px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black !text-white border border-charcoal hover:border-white/50 text-[11px] font-bold uppercase tracking-[1px] transition-colors cursor-pointer"
                 title="Load active resume from TalentLens"
               >
                 <span>Use TalentLens ({talentLensResume.fileName || 'Active'})</span>
@@ -347,7 +347,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                   : 'border-charcoal bg-black hover:border-volt hover:bg-near-black'
               }`}
             >
-              <div className="w-12 h-12 rounded bg-near-black border border-charcoal flex items-center justify-center text-volt mb-3 group-hover:border-volt transition-colors">
+              <div className="w-12 h-12 rounded bg-near-black border border-charcoal flex items-center justify-center !text-white mb-3 group-hover:border-volt transition-colors font-bold">
                 <Upload className="w-6 h-6 stroke-[1.5px]" />
               </div>
               <p className="text-[16px] font-bold text-white uppercase tracking-tight">
@@ -433,7 +433,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                   fileName={fileName}
                   documentType={type === 'job' ? 'jd' : 'resume'}
                   triggerButtonText="Inspect Full Extracted Text (Pure English)"
-                  triggerClassName="w-full mt-2 py-2 px-3 rounded bg-black hover:bg-near-black border border-charcoal hover:border-volt text-volt text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer uppercase tracking-wider"
+                  triggerClassName="w-full mt-2 py-2 px-3 rounded bg-black hover:bg-near-black border border-charcoal hover:border-white/50 !text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer uppercase tracking-wider"
                 />
               </div>
 

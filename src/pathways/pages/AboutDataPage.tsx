@@ -29,7 +29,7 @@ export const AboutDataPage: React.FC = () => {
           </Link>
           <button
             onClick={() => setFeedbackOpen(true)}
-            className="text-xs font-mono text-volt border border-volt/30 bg-volt/10 hover:bg-volt/20 px-3 py-1.5 rounded transition-colors"
+            className="text-xs font-mono !text-white border border-white/25 bg-black hover:bg-hover-gray px-3 py-1.5 rounded transition-colors font-bold"
           >
             Submit Data Correction
           </button>

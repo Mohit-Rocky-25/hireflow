@@ -305,7 +305,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                     <div className="flex items-center gap-1 shrink-0 self-end sm:self-center">
                       <button
                         onClick={() => handleAdoptUnrecognized(item, 'must')}
-                        className="px-2 py-0.5 rounded bg-black text-volt border border-volt/60 hover:bg-hover-gray text-[11px] font-semibold transition-colors uppercase"
+                        className="px-2 py-0.5 rounded bg-black !text-white border border-white/25 hover:bg-hover-gray text-[11px] font-bold transition-colors uppercase"
                       >
                         + Must
                       </button>
@@ -365,7 +365,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           </button>
           <button
             onClick={handleSubmit}
-            className="px-5 py-2.5 text-[14px] font-semibold rounded-lg bg-volt text-[#151515] border border-volt hover:bg-[#1d1d1d] hover:text-white transition-colors"
+            className="px-5 py-2.5 text-[14px] font-bold rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors"
           >
             Run the check ({mustHaves.length} must-haves)
           </button>

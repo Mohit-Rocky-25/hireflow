@@ -343,9 +343,9 @@ export function CompanyRolesPage() {
             </p>
             <Link
               to="/demo"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded bg-volt !text-black font-bold text-xs hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-colors"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs hover:bg-[#1a1a1a] transition-colors"
             >
-              <span className="!text-black group-hover:!text-volt font-black">Back to Company Directory</span>
+              <span className="!text-white font-black">Back to Company Directory</span>
             </Link>
           </div>
         </div>
@@ -393,9 +393,9 @@ export function CompanyRolesPage() {
                     to="/demo"
                     className={`flex items-center gap-2 px-4 py-2 rounded font-mono text-xs uppercase tracking-wider transition-all ${
                       resumeText.trim()
-                        ? 'bg-black text-volt border border-charcoal hover:border-volt'
+                        ? 'bg-black !text-white border border-charcoal hover:border-white/50'
                         : 'text-silver hover:text-white'
-                    }`}
+                    } font-bold`}
                   >
                     <Check className="w-3.5 h-3.5 text-volt inline shrink-0" aria-hidden="true" />
                     {s.label}
@@ -404,10 +404,10 @@ export function CompanyRolesPage() {
                   <button
                     onClick={s.onClick}
                     className={`flex items-center gap-2 px-4 py-2 rounded font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                      activeStep === 2
-                        ? 'bg-volt !text-black font-black'
-                        : 'bg-black text-volt border border-charcoal'
-                    }`}
+ activeStep === 2
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black'
+ : 'bg-black text-volt border-charcoal'
+ }`}
                   >
                     {activeStep > 2 ? <Check className="w-3.5 h-3.5 inline shrink-0" aria-hidden="true" /> : null}
                     {s.label}
@@ -419,12 +419,12 @@ export function CompanyRolesPage() {
                       if (result) setSearchParams({ view: 'analysis' });
                     }}
                     className={`flex items-center gap-2 px-4 py-2 rounded font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                      activeStep === 3
-                        ? 'bg-volt !text-black font-black'
-                        : result
-                        ? 'bg-black text-silver border border-charcoal hover:border-volt hover:text-white'
-                        : 'text-silver/40 cursor-not-allowed'
-                    }`}
+ activeStep === 3
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black'
+ : result
+ ? 'bg-black text-silver border-charcoal hover:border-white/50 '
+ : 'text-silver/40 cursor-not-allowed'
+ }`}
                   >
                     {s.label}
                   </button>
@@ -449,7 +449,7 @@ export function CompanyRolesPage() {
                   onClick={() => setRoleMode('fresher')}
                   className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded text-xs font-bold font-mono uppercase tracking-wider transition-all cursor-pointer ${
                     roleMode === 'fresher'
-                      ? 'bg-black text-volt border border-volt'
+                      ? 'bg-black !text-white border border-white/25'
                       : 'text-silver hover:text-white hover:bg-black/50'
                   }`}
                 >
@@ -463,7 +463,7 @@ export function CompanyRolesPage() {
                   onClick={() => setRoleMode('experienced')}
                   className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded text-xs font-bold font-mono uppercase tracking-wider transition-all cursor-pointer ${
                     roleMode === 'experienced'
-                      ? 'bg-black text-volt border border-volt'
+                      ? 'bg-black !text-white border border-white/25'
                       : 'text-silver hover:text-white hover:bg-black/50'
                   }`}
                 >
@@ -570,9 +570,9 @@ export function CompanyRolesPage() {
                       <button
                         type="button"
                         onClick={() => setRoleMode('experienced')}
-                        className="group px-5 py-2 rounded bg-volt !text-black font-black text-xs hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-colors cursor-pointer"
+                        className="group px-5 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black text-xs hover:bg-[#1a1a1a] transition-colors cursor-pointer"
                       >
-                        <span className="!text-black group-hover:!text-volt font-black">Explore Experienced Roles ({company.roles.length})</span>
+                        <span className="!text-white font-black">Explore Experienced Roles ({company.roles.length})</span>
                       </button>
                     </div>
                   )}
@@ -794,7 +794,7 @@ export function CompanyRolesPage() {
             <span className="text-silver/60">Nominative Fair Use • Non-Affiliated</span>
             <DataProvenanceModal
               triggerButtonText="Data Sources & Disclosures"
-              triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-volt rounded text-xs font-semibold uppercase tracking-[1px] text-volt hover:text-white transition-colors cursor-pointer"
+              triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors cursor-pointer"
             />
           </div>
         </div>

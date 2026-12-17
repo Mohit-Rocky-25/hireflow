@@ -83,7 +83,7 @@ export function ActionabilityPlanPanel({ plan, className = '', hideScoreGain = f
               onClick={() => setEffortTier(tier.id)}
               className={`px-2.5 py-1 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer ${
                 effortTier === tier.id
-                  ? 'bg-near-black text-volt border border-volt shadow-level-4 font-bold'
+                  ? 'bg-near-black !text-white border border-white/25 shadow-level-4 font-bold'
                   : 'text-silver hover:text-white'
               }`}
             >
@@ -106,7 +106,7 @@ export function ActionabilityPlanPanel({ plan, className = '', hideScoreGain = f
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3 py-2 font-bold whitespace-nowrap uppercase tracking-[1px] transition-colors cursor-pointer border-b-2 ${
               activeTab === tab.id
-                ? 'border-volt text-volt bg-black'
+                ? 'border-white !text-white bg-black'
                 : 'border-transparent text-silver hover:text-white'
             }`}
           >
@@ -145,9 +145,9 @@ export function ActionabilityPlanPanel({ plan, className = '', hideScoreGain = f
                       onClick={() => toggleComplete(gap.id)}
                       className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-colors cursor-pointer ${
                         isDone
-                          ? 'bg-black border-volt text-volt'
-                          : 'border-charcoal hover:border-volt text-transparent'
-                      }`}
+                          ? 'bg-black border-white/25 !text-white'
+                          : 'border-charcoal hover:border-white/50 text-transparent'
+                      } font-bold`}
                     >
                       {isDone && <Check className="w-3 h-3 stroke-[2px]" />}
                     </button>

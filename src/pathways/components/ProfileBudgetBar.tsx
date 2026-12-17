@@ -182,7 +182,7 @@ export const ProfileBudgetBar: React.FC = () => {
         <button
           type="button"
           onClick={() => setEditing(false)}
-          className="md:hidden w-full h-11 rounded-lg bg-volt text-black text-sm font-bold"
+          className="md:hidden w-full h-11 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-sm font-bold"
         >
           Done
         </button>

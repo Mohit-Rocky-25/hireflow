@@ -86,7 +86,7 @@ export const SignOutConfirmDialog: React.FC = () => {
             type="button"
             onClick={confirm}
             disabled={busy}
-            className="h-11 rounded-full bg-[#faff69] text-[#090907] text-[14px] font-bold hover:bg-[#ebf059] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#faff69] cursor-pointer disabled:opacity-60"
+            className="h-11 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-[14px] font-bold hover:bg-hover-gray focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#faff69] cursor-pointer disabled:opacity-60"
           >
             {busy ? 'Signing out…' : 'Sign out'}
           </button>

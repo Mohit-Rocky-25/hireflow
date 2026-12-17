@@ -37,11 +37,11 @@ const STYLE = {
     card: 'rounded-2xl bg-near-black border border-charcoal',
     cardHover: 'hover:border-sky/50 hover:-translate-y-1 transition-all duration-300',
     accent: 'text-volt',
-    accentBg: 'bg-volt text-black',
+    accentBg: 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold',
     soft: 'bg-black border border-charcoal',
     rule: 'border-charcoal',
     btnPrimary:
-      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-volt !text-black font-semibold text-[15px] border border-volt hover:bg-[#ebf059] transition-colors',
+      'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-[15px] hover:bg-hover-gray transition-colors',
     btnGhost:
       'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl border border-charcoal text-white font-semibold text-[15px] hover:border-sky/60 hover:text-sky transition-colors',
     num: 'font-mono text-sky',

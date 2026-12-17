@@ -864,10 +864,10 @@ export function CertificationsTab({
                 setSelectedTime('All');
                 setSelectedTier('All');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary/90 !text-black font-black text-sm shadow-lg shadow-primary/25 cursor-pointer transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-black text-sm shadow-lg shadow-primary/25 cursor-pointer transition-all hover:scale-[1.02]"
             >
-              <RotateCcw className="w-4 h-4 !text-black stroke-[2px]" />
-              <span className="!text-black font-black">Reset All Filters & Show All {allCerts.length} Certifications</span>
+              <RotateCcw className="w-4 h-4 !text-white stroke-[2px]" />
+              <span className="!text-white font-black">Reset All Filters & Show All {allCerts.length} Certifications</span>
             </button>
 
             {selectedTrust === 'unverified_recurring' && (

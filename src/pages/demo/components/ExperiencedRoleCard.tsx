@@ -114,7 +114,7 @@ export function ExperiencedRoleCard({
               </span>
               <DataProvenanceModal
                 triggerButtonText="How & Where Extracted"
-                triggerButtonClassName="px-2.5 py-0.5 bg-black hover:bg-hover-gray border border-charcoal hover:border-volt rounded text-xs font-semibold uppercase tracking-wide text-volt transition-colors cursor-pointer"
+                triggerButtonClassName="px-2.5 py-0.5 bg-black hover:bg-hover-gray border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-wide !text-white transition-colors cursor-pointer"
               />
             </div>
             <div className="flex gap-2">
@@ -233,15 +233,15 @@ export function ExperiencedRoleCard({
             type="button"
             onClick={onRunAnalysis}
             disabled={analyzing || !resumeText.trim()}
-            className="group w-full bg-volt !text-black py-3 px-5 rounded-lg font-bold text-xs uppercase tracking-wider border border-volt hover:bg-[#1d1d1d] hover:!text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="group w-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 py-3 px-5 rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-hover-gray transition-colors flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             {analyzing ? (
               <>
                 <span className="inline-block w-4 h-4 border-2 border-black group-hover:border-white border-t-transparent rounded-full animate-spin" />
-                <span className="!text-black group-hover:!text-white font-black">Calibrating...</span>
+                <span className="!text-white font-black">Calibrating...</span>
               </>
             ) : (
-              <span className="!text-black group-hover:!text-white font-black">Analyse My Fit</span>
+              <span className="!text-white font-black">Analyse My Fit</span>
             )}
           </button>
         </div>
@@ -273,7 +273,7 @@ function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
           )}
           <Link
             to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(role.title)}`}
-            className="px-3.5 py-1.5 bg-volt rounded text-xs font-semibold !text-black"
+            className="px-3.5 py-1.5 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 rounded text-xs font-bold"
           >
             Scan in ATS Roaster
           </Link>

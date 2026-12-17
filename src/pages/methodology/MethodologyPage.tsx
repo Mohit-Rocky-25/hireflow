@@ -309,10 +309,10 @@ export function MethodologyPage() {
             type="button"
             onClick={() => setActiveTab('simulator')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === 'simulator'
-                ? 'bg-volt text-black font-bold shadow-sm'
-                : 'bg-surface text-neutral-300 hover:text-white border border-charcoal'
-            }`}
+ activeTab === 'simulator'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'bg-surface text-neutral-300 border-charcoal'
+ }`}
           >
             <Play className="h-3.5 w-3.5" />
             <span>Try the Engine (Live Trace)</span>
@@ -321,10 +321,10 @@ export function MethodologyPage() {
             type="button"
             onClick={() => setActiveTab('pillars')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === 'pillars'
-                ? 'bg-volt text-black font-bold shadow-sm'
-                : 'bg-surface text-neutral-300 hover:text-white border border-charcoal'
-            }`}
+ activeTab === 'pillars'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'bg-surface text-neutral-300 border-charcoal'
+ }`}
           >
             <Layers className="h-3.5 w-3.5" />
             <span>5 V5 Pillars (TalentLens)</span>
@@ -333,10 +333,10 @@ export function MethodologyPage() {
             type="button"
             onClick={() => setActiveTab('validation')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === 'validation'
-                ? 'bg-volt text-black font-bold shadow-sm'
-                : 'bg-surface text-neutral-300 hover:text-white border border-charcoal'
-            }`}
+ activeTab === 'validation'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'bg-surface text-neutral-300 border-charcoal'
+ }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Validation &amp; Invariants</span>
@@ -345,10 +345,10 @@ export function MethodologyPage() {
             type="button"
             onClick={() => setActiveTab('provenance')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === 'provenance'
-                ? 'bg-volt text-black font-bold shadow-sm'
-                : 'bg-surface text-neutral-300 hover:text-white border border-charcoal'
-            }`}
+ activeTab === 'provenance'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'bg-surface text-neutral-300 border-charcoal'
+ }`}
           >
             <Database className="h-3.5 w-3.5" />
             <span>Data Provenance (P-6)</span>
@@ -534,16 +534,16 @@ export function MethodologyPage() {
                 <button
                   type="button"
                   onClick={handleCopyTraceJson}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-volt text-black hover:bg-volt-hover transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors cursor-pointer"
                 >
                   {copiedTrace ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-black" />
+                      <Check className="h-3.5 w-3.5 !text-white" />
                       <span>Copied Trace JSON!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-black" />
+                      <Copy className="h-3.5 w-3.5 !text-white" />
                       <span>Copy Sanitized Trace</span>
                     </>
                   )}
@@ -1059,7 +1059,7 @@ export function MethodologyPage() {
                         }}
                         className={`w-full text-left px-3.5 py-2.5 text-xs font-mono flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-volt/15 text-volt font-bold'
+                            ? 'bg-black !text-white font-bold'
                             : 'text-neutral-200 hover:bg-[#1f1f1f] hover:text-white'
                         }`}
                       >
@@ -1084,16 +1084,16 @@ export function MethodologyPage() {
             <button
               type="button"
               onClick={() => handleCopyDiagnostic(selectedDiagnosticMetric)}
-              className="inline-flex items-center justify-center gap-1.5 rounded bg-volt px-4 py-2 text-xs font-mono font-bold text-black hover:bg-volt-hover active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 px-4 py-2 text-xs font-mono font-bold hover:bg-hover-gray active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] transition-all shadow-sm cursor-pointer"
             >
               {copiedDiagnostic ? (
                 <>
-                  <Check className="h-4 w-4 text-black" />
+                  <Check className="h-4 w-4 !text-white" />
                   <span>Copied to Clipboard!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4 text-black" />
+                  <Copy className="h-4 w-4 !text-white" />
                   <span>Copy Diagnostic JSON</span>
                 </>
               )}

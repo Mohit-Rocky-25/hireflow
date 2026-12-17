@@ -277,11 +277,11 @@ export function BuildBriefsPage() {
           <button
             key={domain}
             onClick={() => { setSelectedDomain(domain); setActiveTab('library'); }}
-            className={`text-[11px] font-bold px-2.5 py-1 rounded border transition-colors ${
-              selectedDomain === domain
-                ? 'bg-volt text-[#151515] border-volt'
-                : 'bg-near-black text-silver border-charcoal hover:text-white hover:border-silver'
-            }`}
+            className={`text-[11px] font-bold px-2.5 py-1 rounded transition-colors ${
+ selectedDomain === domain
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'bg-near-black text-silver border-charcoal hover:border-silver'
+ }`}
           >
             {domain} ({count})
           </button>
@@ -310,8 +310,8 @@ export function BuildBriefsPage() {
               id="gap-mode-profile"
               onClick={() => setGapMode('profile')}
               className={`px-3 py-1 text-xs rounded transition-colors ${
-                gapMode === 'profile' ? 'bg-volt text-[#151515] font-black' : 'text-silver hover:text-white'
-              }`}
+ gapMode === 'profile' ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black' : 'text-silver '
+ }`}
             >
               My Profile Gaps
             </button>
@@ -319,8 +319,8 @@ export function BuildBriefsPage() {
               id="gap-mode-custom"
               onClick={() => setGapMode('custom')}
               className={`px-3 py-1 text-xs rounded transition-colors ${
-                gapMode === 'custom' ? 'bg-volt text-[#151515] font-black' : 'text-silver hover:text-white'
-              }`}
+ gapMode === 'custom' ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black' : 'text-silver '
+ }`}
             >
               Custom Skills
             </button>

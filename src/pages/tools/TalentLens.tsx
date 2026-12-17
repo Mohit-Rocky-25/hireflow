@@ -382,7 +382,7 @@ export function TalentLens() {
           <div className="mt-4 flex items-center justify-center">
             <Link
               to="/demo"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-volt/10 hover:bg-volt/20 text-volt border border-volt/30 text-xs font-mono font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-black hover:bg-hover-gray !text-white border border-white/25 text-xs font-mono font-bold uppercase tracking-wider transition-colors"
             >
               <span>Browse all {PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers ({PLATFORM_DATA_META.companyCounts.fullProfiles} full profiles) in the TalentLens catalogue</span>
             </Link>
@@ -424,12 +424,12 @@ export function TalentLens() {
           <button
             onClick={runAnalysis}
             disabled={!selectedJobId || !profile || analyzing}
-            className="group h-10 px-5 bg-volt !text-black text-xs font-bold font-mono uppercase tracking-wider rounded hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer"
+            className="group h-10 px-5 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold font-mono uppercase tracking-wider rounded hover:bg-[#1a1a1a] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer"
           >
             {analyzing && (
-              <RefreshCw className="w-4 h-4 animate-spin !text-black group-hover:!text-volt" />
+              <RefreshCw className="w-4 h-4 animate-spin !text-white" />
             )}
-            <span className="!text-black group-hover:!text-volt font-black">
+            <span className="!text-white font-black">
               {analyzing ? 'Analyzing…' : match ? 'Re-Analyze' : 'Analyze'}
             </span>
           </button>
@@ -460,8 +460,8 @@ export function TalentLens() {
         <div className="bg-[#141414] border border-charcoal rounded-lg p-16 text-center">
           <h3 className="text-base font-bold text-white mb-2">Ready to analyze against "{selectedJob?.title}"</h3>
           <p className="text-xs text-silver max-w-md mx-auto leading-relaxed mb-6">The engine will assess each job requirement individually with evidence from the candidate's profile.</p>
-          <button onClick={runAnalysis} className="group h-10 px-6 bg-volt !text-black text-xs font-bold font-mono uppercase tracking-wider rounded hover:bg-[#1a1a1a] hover:!text-volt border border-volt transition-all flex items-center gap-2 mx-auto cursor-pointer">
-            <span className="!text-black group-hover:!text-volt font-black">Run Evidence Analysis</span>
+          <button onClick={runAnalysis} className="group h-10 px-6 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold font-mono uppercase tracking-wider rounded hover:bg-[#1a1a1a] transition-all flex items-center gap-2 mx-auto cursor-pointer">
+            <span className="!text-white font-black">Run Evidence Analysis</span>
           </button>
         </div>
       )}
@@ -517,7 +517,7 @@ export function TalentLens() {
                   <button
                     type="button"
                     onClick={() => setIsWhyScoreOpen(true)}
-                    className="ml-2 px-2.5 py-1 bg-black hover:border-volt border border-volt/40 text-xs font-mono uppercase rounded text-volt hover:text-white transition-colors cursor-pointer"
+                    className="ml-2 px-2.5 py-1 bg-black hover:border-white/50 border border-white/25 text-xs font-mono uppercase rounded !text-white hover:text-white transition-colors cursor-pointer font-bold"
                   >
                     Why this score
                   </button>
@@ -622,7 +622,7 @@ export function TalentLens() {
                 onClick={() => setActiveTab(tab.key as typeof activeTab)}
                 className={`px-4 py-3 text-xs font-mono uppercase tracking-wider transition-all border-b-2 cursor-pointer ${
                   activeTab === tab.key
-                    ? 'border-volt text-volt font-bold'
+                    ? 'border-white !text-white font-bold'
                     : 'border-transparent text-silver hover:text-white'
                 }`}
               >

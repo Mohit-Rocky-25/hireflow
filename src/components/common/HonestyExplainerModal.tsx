@@ -142,7 +142,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
         <div className="mt-8 flex justify-end">
           <button
             onClick={handleClose}
-            className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-colors shadow-xs"
+            className="px-5 py-2.5 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs hover:bg-hover-gray transition-colors shadow-xs"
           >
             I understand — return to report
           </button>

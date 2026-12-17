@@ -128,7 +128,7 @@ export function CareersDataExplorer() {
             type="button"
             onClick={() => setTab('programs')}
             className={`pb-3 text-xs font-mono font-bold uppercase tracking-wider transition-colors relative ${
-              tab === 'programs' ? 'text-volt border-b-2 border-volt' : 'text-neutral-400 hover:text-white'
+              tab === 'programs' ? '!text-white border-b-2 border-white' : 'text-neutral-400 hover:text-white'
             }`}
           >
             Fresher / Campus Programs ({allPrograms.length})
@@ -137,7 +137,7 @@ export function CareersDataExplorer() {
             type="button"
             onClick={() => setTab('companies')}
             className={`pb-3 text-xs font-mono font-bold uppercase tracking-wider transition-colors relative ${
-              tab === 'companies' ? 'text-volt border-b-2 border-volt' : 'text-neutral-400 hover:text-white'
+              tab === 'companies' ? '!text-white border-b-2 border-white' : 'text-neutral-400 hover:text-white'
             }`}
           >
             Companies Master ({allCompanies.length})
@@ -146,7 +146,7 @@ export function CareersDataExplorer() {
             type="button"
             onClick={() => setTab('integrity')}
             className={`pb-3 text-xs font-mono font-bold uppercase tracking-wider transition-colors relative ${
-              tab === 'integrity' ? 'text-volt border-b-2 border-volt' : 'text-neutral-400 hover:text-white'
+              tab === 'integrity' ? '!text-white border-b-2 border-white' : 'text-neutral-400 hover:text-white'
             }`}
           >
             Integrity Health Check

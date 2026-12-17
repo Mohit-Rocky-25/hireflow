@@ -265,7 +265,7 @@ export function ProfessionalPromotionResult({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-volt text-black text-xs font-mono font-black flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-mono font-black flex items-center justify-center">
                     {step.stepIndex}
                   </span>
                   <h4 className="text-sm font-black text-foreground">

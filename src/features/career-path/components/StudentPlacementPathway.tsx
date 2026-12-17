@@ -76,7 +76,7 @@ export function SkillsToClosePanel() {
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               to="/tools/resume-checker"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-volt text-black text-xs font-mono font-black uppercase tracking-wider hover:bg-[#1d1d1d] hover:!text-white transition-colors cursor-pointer select-none"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-mono font-black uppercase tracking-wider hover:bg-hover-gray transition-colors cursor-pointer select-none"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Run ATS Resume Scan
@@ -357,10 +357,10 @@ export function StudentPlacementPathway({
                     type="button"
                     onClick={() => setCampusCategoryFilter(cat)}
                     className={`px-4 py-2 rounded text-xs font-mono font-bold transition-all uppercase cursor-pointer select-none ${
-                      campusCategoryFilter === cat
-                        ? 'bg-volt !text-black shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] font-black'
-                        : 'bg-black text-silver border border-charcoal hover:text-white hover:border-volt/60'
-                    }`}
+ campusCategoryFilter === cat
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] font-black'
+ : 'bg-black text-silver border-charcoal hover:border-volt/60'
+ }`}
                   >
                     {cat === 'all' ? `All (${branchPrograms.length})` : cat.replace('-', ' ')}
                   </button>
@@ -503,10 +503,10 @@ export function StudentPlacementPathway({
                   <div className="pt-3.5 border-t border-charcoal flex items-center justify-between gap-3">
                     <Link
                       to={`/tools/resume-checker?company=${prog.companyId}&role=${encodeURIComponent(prog.roleTitle)}&program=${encodeURIComponent(prog.id)}`}
-                      className="px-4 py-2 rounded bg-volt hover:bg-[#1d1d1d] active:shadow-inset !text-black hover:!text-white text-xs font-mono font-black uppercase tracking-wider transition-colors shadow-sm flex items-center gap-2 group/btn cursor-pointer select-none"
+                      className="px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray active:shadow-inset text-xs font-mono font-black uppercase tracking-wider transition-colors shadow-sm flex items-center gap-2 group/btn cursor-pointer select-none"
                     >
-                      <FileText className="w-3.5 h-3.5 stroke-[2px] !text-black group-hover/btn:!text-white" />
-                      <span className="!text-black group-hover/btn:!text-white font-black">Roast Resume Against Program</span>
+                      <FileText className="w-3.5 h-3.5 stroke-[2px] !text-white" />
+                      <span className="!text-white font-black">Roast Resume Against Program</span>
                     </Link>
 
                     <Link
@@ -750,7 +750,7 @@ export function StudentPlacementPathway({
                                 studentFuzzySuggestion.level.levelCode,
                                 studentFuzzySuggestion.level.track
                               )}
-                              className="px-3 py-1.5 rounded bg-volt text-black font-black uppercase font-mono text-xs hover:bg-volt-hover shrink-0 cursor-pointer"
+                              className="px-3 py-1.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black uppercase font-mono text-xs hover:bg-hover-gray shrink-0 cursor-pointer"
                             >
                               Select
                             </button>
@@ -808,7 +808,7 @@ export function StudentPlacementPathway({
             type="button"
             onClick={handleSimulateStudent}
             disabled={isCalculating}
-            className="w-full h-[54px] py-3.5 rounded bg-volt hover:bg-volt-hover active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] text-black font-black uppercase tracking-wider text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-[54px] py-3.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] font-black uppercase tracking-wider text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             {isCalculating ? (
               <span className="flex items-center gap-2.5 font-mono text-sm">
@@ -1128,7 +1128,7 @@ export function StudentPlacementPathway({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-full bg-volt text-black text-xs font-black flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-black flex items-center justify-center">
                           {step.stepIndex}
                         </span>
                         <h4 className="text-base font-bold text-white">
