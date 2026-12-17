@@ -26,7 +26,6 @@ const CareerPathHub = React.lazy(() => import('./pages/tools/career-path/CareerP
 const DreamJobRoadmapPage = React.lazy(() => import('./pages/tools/career-path/DreamJobRoadmapPage').then((m) => ({ default: m.DreamJobRoadmapPage })));
 const CompanyLevelsPage = React.lazy(() => import('./pages/tools/career-path/CompanyLevelsPage').then((m) => ({ default: m.CompanyLevelsPage })));
 const CareerTrajectoryPage = React.lazy(() => import('./pages/tools/career-path/CareerTrajectoryPage').then((m) => ({ default: m.CareerTrajectoryPage })));
-const TalentLens = React.lazy(() => import('./pages/tools/TalentLens').then((m) => ({ default: m.TalentLens })));
 const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then((m) => ({ default: m.ToolsHubPage })));
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
 const CredentialOpportunityEnginePage = React.lazy(() => import('./features/suite/credentials/CredentialOpportunityEnginePage').then((m) => ({ default: m.CredentialOpportunityEnginePage })));
@@ -84,7 +83,6 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools/career-path/company-ladders': 'Compare Company Ladders | HireFlow',
   '/tools/career-path/my-trajectory': 'My Career Trajectory | HireFlow',
   '/tools/career-path/switch-paths': 'Switch Paths Between Roles | HireFlow',
-  '/tools/talent-lens': 'TalentLens Workspace | HireFlow',
   '/tools/credential-engine': 'Credential & Opportunity Engine | HireFlow',
   '/data': 'Data Management & Zero-Egress Privacy | HireFlow',
   '/history': 'Scan History & Audit Log | HireFlow',
@@ -322,7 +320,7 @@ export default function App() {
             <Route path="/compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/pathways" element={<RedirectWithSearch to="/tools/pathways" />} />
-            <Route path="/tools/talent-lens" element={<TalentLens />} />
+            <Route path="/tools/talent-lens" element={<Navigate to="/demo" replace />} />
             <Route path="/tools/credential-engine" element={<CredentialOpportunityEnginePage />} />
             <Route path="/tools/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/tools/opportunity-engine" element={<RedirectWithSearch to="/tools/credential-engine" />} />

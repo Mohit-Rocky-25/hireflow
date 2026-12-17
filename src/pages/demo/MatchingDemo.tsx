@@ -748,7 +748,7 @@ Include:
         <div className="mt-8 p-4 rounded-lg bg-[#0e0e0e] border border-charcoal/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="flex items-center gap-3">
             <span>
-              <strong>Company & Role Data Provenance:</strong> Job descriptions, compensation bands, and interview rounds are extracted from public corporate career portals, verified campus placement reports, and anonymous employee submissions.
+              <strong>About this role data:</strong> Role descriptions, pay bands and interview rounds are HireFlow&rsquo;s own summaries, written from public information and common hiring patterns. They are not copies of live job posts and have not been checked against each company&rsquo;s careers site, so confirm current openings, pay and rounds there.
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">

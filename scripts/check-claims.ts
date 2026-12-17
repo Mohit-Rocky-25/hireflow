@@ -17,7 +17,6 @@ const TARGET_PATHS = [
   'src/features/ats',
   'src/pages/demo',
   'src/pages/tools/ResumeChecker.tsx',
-  'src/pages/tools/TalentLens.tsx',
   'src/data/ats',
   'docs/technical-depth.md',
 ];
