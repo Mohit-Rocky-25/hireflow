@@ -3,6 +3,8 @@
 // Wireframe C13 Screen 4. Zero component arithmetic (Constitution E6).
 // ============================================================
 
+import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
@@ -115,6 +117,7 @@ export const OfferEvaluatorPage: React.FC = () => {
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col font-sans">
       <PublicNavbar />
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
@@ -128,7 +131,7 @@ export const OfferEvaluatorPage: React.FC = () => {
               Offer Evaluator & Take-Home Simulator
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-              Stays in your browser. Never uploaded. Sourced from official Income Tax, EPFO, and Labour Gazette notifications.
+              Stays in your browser. Never uploaded. Uses income tax, EPF and labour rules for FY 2026-27.
             </p>
           </div>
 

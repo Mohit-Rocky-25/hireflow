@@ -3,6 +3,8 @@
 // Wireframe C13 Screen 5. Zero component arithmetic (Constitution E6).
 // ============================================================
 
+import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState } from 'react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
@@ -19,6 +21,8 @@ export const AboutDataPage: React.FC = () => {
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
       <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+        {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
+        {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Navigation & Header */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <Link
@@ -48,7 +52,7 @@ export const AboutDataPage: React.FC = () => {
             Pathways: Data & Methodology
           </h1>
           <p className="text-sm text-zinc-300 mt-1 max-w-2xl leading-relaxed font-medium">
-            Deterministic career facts and compensation rules for Indian engineering graduates. Every fact in the ledger is backed by an official primary document with an audit trail.
+            Campus program facts and compensation rules for Indian engineering graduates, and how HireFlow uses them.
           </p>
         </div>
 
@@ -60,11 +64,11 @@ export const AboutDataPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
-              <div className="text-zinc-400 font-mono text-xs font-semibold">Verified Programs</div>
+              <div className="text-zinc-400 font-mono text-xs font-semibold">Programs</div>
               <div className="text-2xl font-black font-mono text-white">
                 {PATHWAYS_MANIFEST.totalPrograms}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">Campus Tracks</div>
+              <div className="text-xs text-zinc-400 font-medium">{CAMPUS_FACTS_VERIFIED ? 'Campus tracks' : 'Not yet verified'}</div>
             </div>
 
             <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
@@ -72,7 +76,7 @@ export const AboutDataPage: React.FC = () => {
               <div className="text-2xl font-black font-mono text-volt">
                 {PATHWAYS_MANIFEST.totalLedgerRows}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">Primary Evidence Rows</div>
+              <div className="text-xs text-zinc-400 font-medium">Recorded facts</div>
             </div>
 
             <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
@@ -80,7 +84,7 @@ export const AboutDataPage: React.FC = () => {
               <div className="text-2xl font-black font-mono text-emerald-400">
                 {PATHWAYS_MANIFEST.totalStatutoryRules}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">Govt Notifications</div>
+              <div className="text-xs text-zinc-400 font-medium">{STATUTORY_RULES_VERIFIED ? 'Govt notifications' : 'Being checked'}</div>
             </div>
 
             <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
@@ -104,7 +108,7 @@ export const AboutDataPage: React.FC = () => {
             <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
               Statutory Government Rules Used in Evaluator
             </h2>
-            <span className="text-[11px] font-mono text-zinc-500">Government Gazette</span>
+            <span className="text-[11px] font-mono text-zinc-500">{STATUTORY_RULES_VERIFIED ? 'Government Gazette' : 'Being checked against official sources'}</span>
           </div>
 
           <div className="space-y-2 text-xs">
@@ -115,9 +119,11 @@ export const AboutDataPage: React.FC = () => {
               >
                 <div>
                   <div className="font-mono text-zinc-200 font-medium">{rule.field}</div>
-                  <div className="text-zinc-500 text-[11px] italic">
-                    &quot;{rule.snippet}&quot;
-                  </div>
+                  {STATUTORY_RULES_VERIFIED && (
+                    <div className="text-zinc-500 text-[11px] italic">
+                      &quot;{rule.snippet}&quot;
+                    </div>
+                  )}
                 </div>
                 <div className="text-right shrink-0">
                   <span className="font-mono text-volt bg-volt/10 border border-volt/20 px-2 py-0.5 rounded text-[11px]">
@@ -164,7 +170,7 @@ export const AboutDataPage: React.FC = () => {
 
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-zinc-300">
             <li>
-              <strong>College Tier & Referrals:</strong> Campus criteria recorded here represent published baseline criteria. Institute tier positioning, internal referrals, and specific drive adjustments are not modelled.
+              <strong>College Tier & Referrals:</strong> Campus criteria recorded here are baseline criteria and are not yet verified on official pages. Institute tier positioning, internal referrals, and specific drive adjustments are not modelled.
             </li>
             <li>
               <strong>Drive & Batch Changes:</strong> Companies may modify cutoff percentages, backlog rules, or test platforms between individual campus drives or batches.

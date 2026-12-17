@@ -3,6 +3,8 @@
 // Wireframe C13 Screen 2. Zero component arithmetic (Constitution E6).
 // ============================================================
 
+import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useParams, Link } from 'react-router-dom';
@@ -35,7 +37,7 @@ export const ProgramDetailPage: React.FC = () => {
         <main className="max-w-4xl mx-auto w-full p-6 text-center py-20 space-y-4">
           <h1 className="text-2xl font-bold text-white">Program Not Found</h1>
           <p className="text-zinc-400 text-sm">
-            We could not find a verified campus program with ID &quot;{id}&quot;.
+            We could not find a campus program with ID &quot;{id}&quot;.
           </p>
           <Link
             to="/tools/pathways"
@@ -50,10 +52,10 @@ export const ProgramDetailPage: React.FC = () => {
   }
 
   const statusBadges: Record<string, { label: string; className: string }> = {
-    meets: { label: 'Meets Published Criteria', className: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300' },
+    meets: { label: 'Meets Recorded Criteria', className: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300' },
     check: { label: 'Check These Details', className: 'bg-amber-950/80 border-amber-500/50 text-amber-300' },
     fails: { label: 'Does Not Meet a Criterion', className: 'bg-rose-950/80 border-rose-500/50 text-rose-300' },
-    unknown: { label: 'No Criteria Published', className: 'bg-zinc-800 border-zinc-600 text-zinc-300' }
+    unknown: { label: 'No Criteria Recorded', className: 'bg-zinc-800 border-zinc-600 text-zinc-300' }
   };
 
   const currentBadge = statusBadges[evaluation.status] || statusBadges.unknown;
@@ -63,6 +65,7 @@ export const ProgramDetailPage: React.FC = () => {
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
       <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+        {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Navigation & Actions */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <Link
@@ -78,14 +81,14 @@ export const ProgramDetailPage: React.FC = () => {
             >
               Report an Error
             </button>
-            <a
+            {CAMPUS_FACTS_VERIFIED && <a
               href={program.facts.programPageUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono !text-white hover:underline flex items-center gap-1 border border-white/25 px-3 py-1.5 rounded bg-black font-bold"
             >
               Official Portal
-            </a>
+            </a>}
           </div>
         </div>
 
@@ -112,7 +115,7 @@ export const ProgramDetailPage: React.FC = () => {
         {/* Published Criteria Section */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-4">
           <h2 className="text-sm font-mono uppercase tracking-wider text-zinc-400 font-semibold">
-            Published Eligibility Criteria
+            Eligibility Criteria
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -214,9 +217,9 @@ export const ProgramDetailPage: React.FC = () => {
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-mono uppercase tracking-wider text-zinc-400 font-semibold">
-              Selection Stages (Published)
+              Selection Stages
             </h2>
-            <span className="text-[11px] font-mono text-zinc-500">Official Process</span>
+            <span className="text-[11px] font-mono text-zinc-500">{CAMPUS_FACTS_VERIFIED ? 'Official process' : 'Not yet verified'}</span>
           </div>
 
           {program.facts.stages && program.facts.stages.length > 0 ? (
@@ -244,7 +247,7 @@ export const ProgramDetailPage: React.FC = () => {
             </div>
           ) : (
             <p className="text-xs text-zinc-400 italic">
-              Selection stages are not explicitly published on the primary portal.
+              No selection stages are recorded for this program.
             </p>
           )}
 

@@ -7,6 +7,7 @@
 import React, { useState } from 'react';
 import { X, ExternalLink } from 'lucide-react';
 import type { EvidenceRef } from '../schema/types';
+import { CAMPUS_FACTS_NOTE, STATUTORY_RULES_NOTE, isEvidenceVerified } from '../dataStatus';
 
 interface EvidenceChipProps {
   evidence?: EvidenceRef;
@@ -21,6 +22,39 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
       <span className="inline-flex items-center text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">
         {label || 'Unstated'}
       </span>
+    );
+  }
+
+  // Data that was never confirmed on an official page shows no quote, no date and no
+  // "official" link: only what is known about it (see ../dataStatus.ts).
+  if (!isEvidenceVerified(evidence.subjectId)) {
+    const note = evidence.subjectId?.startsWith('govt-') ? STATUTORY_RULES_NOTE : CAMPUS_FACTS_NOTE;
+    return (
+      <div className="relative inline-block text-left">
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded bg-amber-950/50 border border-amber-500/40 text-amber-200 hover:bg-amber-900/50 transition-colors cursor-pointer"
+          title="This figure has not been verified"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span>Not verified</span>
+        </button>
+        {isOpen && (
+          <>
+            <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
+            <div role="dialog" aria-label="About this figure" className="absolute z-50 left-0 mt-2 w-72 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 shadow-2xl text-left text-xs text-zinc-200">
+              <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <span className="font-semibold text-amber-300 text-[12px]">Not verified</span>
+                <button type="button" onClick={() => setIsOpen(false)} className="text-zinc-400 hover:text-white p-0.5 cursor-pointer" aria-label="Close">
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+              <p className="mt-2 leading-relaxed text-zinc-300">{note}</p>
+            </div>
+          </>
+        )}
+      </div>
     );
   }
 

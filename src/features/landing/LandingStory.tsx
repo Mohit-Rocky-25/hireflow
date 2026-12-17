@@ -152,7 +152,7 @@ const TOOLKIT = [
   { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
   { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
   { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
-  { name: 'Pathways', to: '/tools/pathways', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Eligibility, rounds and dates for the campus programs freshers apply to, each linked to its official page.' },
+  { name: 'Pathways', to: '/tools/pathways', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Eligibility checks and rounds for the campus programs freshers apply to. The figures are being re-checked against official pages.' },
   { name: 'Career Path', to: '/tools/career-path', figure: '4', unit: 'views: levels, ladders, switches, roadmap', body: 'Levels, ladders and a year-by-year roadmap from campus to the role you want.' },
   { name: 'My Space', to: '/my-space', figure: '5', unit: 'views: home, scans, library, plan, account', body: 'Every scan, saved job description, resume version and plan item, linked back to the tool that made it.' },
 ];

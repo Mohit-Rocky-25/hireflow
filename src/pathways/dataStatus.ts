@@ -1,0 +1,30 @@
+// ============================================================
+// Pathways data status (owner decision, 17 Dec 2026).
+//
+// The 20 campus programs and the 3 statutory rule sets were created by seed
+// scripts (scripts/pathways/seed-*.mjs) that wrote their own "official page"
+// text and fetch-log entries instead of fetching real pages. Their figures were
+// never confirmed on an official page, so the UI must not call them verified or
+// show their snippets as quotes.
+//
+// Flip a flag to true only when that data has been rebuilt from pages that were
+// actually fetched (real fetch log, cached text from the live page).
+// ============================================================
+
+/** Campus program facts: cutoffs, backlogs, gaps, stages, bonds, stipends. */
+export const CAMPUS_FACTS_VERIFIED = false;
+
+/** Income tax, EPF and labour rules used by the Offer Evaluator. */
+export const STATUTORY_RULES_VERIFIED = false;
+
+export const CAMPUS_FACTS_NOTE =
+  'These campus figures have not been confirmed on the companies’ own pages yet. Check with your placement cell or the company’s campus notice before you rely on a cutoff, stipend or bond.';
+
+export const STATUTORY_RULES_NOTE =
+  'These tax and EPF figures are being checked against official government pages. Treat the result as an estimate and confirm with a tax professional or your employer’s HR.';
+
+/** Whether a piece of evidence belongs to data that has been verified. */
+export function isEvidenceVerified(subjectId: string | undefined): boolean {
+  if (subjectId?.startsWith('govt-')) return STATUTORY_RULES_VERIFIED;
+  return CAMPUS_FACTS_VERIFIED;
+}
