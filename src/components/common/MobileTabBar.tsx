@@ -16,7 +16,6 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import { useTheme, DESIGN_REGISTRY, type Design } from '../../lib/theme/useTheme';
 
 /**
  * Phone navigation for every design (below 768 px); colours come from --app-* in styles/appShell.css: an app-style tab bar fixed to the bottom of the
@@ -57,7 +56,7 @@ export function activeTabHref(pathname: string): string | null {
 }
 
 /** Routes where the bar would cover a full-screen task. */
-const HIDDEN_ON = [/^\/auth\//, /^\/__spruce/];
+const HIDDEN_ON = [/^\/auth\//];
 
 export function MobileTabBar() {
   const { pathname } = useLocation();
@@ -117,7 +116,6 @@ export function MobileTabBar() {
 function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
-  const { design, setDesign, resolvedTheme, setMode } = useTheme();
 
   useEffect(() => {
     if (!open) return;
@@ -196,33 +194,6 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                 );
               })}
             </ul>
-            <div className="flex items-center gap-2 py-4 mt-1 border-t border-[var(--app-line)]">
-              {design === 'spruce' && (
-              <button
-                type="button"
-                onClick={() => setMode(resolvedTheme === 'dark' ? 'light' : 'dark')}
-                className="h-11 px-4 inline-flex items-center gap-2 rounded-full border border-[var(--app-line-strong)] text-[var(--app-ink)] text-sm font-medium focus-visible:outline-2 focus-visible:outline-[var(--app-accent-text)]"
-              >
-                {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                {resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}
-              </button>
-              )}
-              <label className="sr-only" htmlFor="app-sheet-design">
-                Design
-              </label>
-              <select
-                id="app-sheet-design"
-                value={design}
-                onChange={(e) => setDesign(e.target.value as Design)}
-                className="h-11 flex-1 min-w-0 px-3 rounded-full border border-[var(--app-line-strong)] bg-[var(--app-surface)] text-[var(--app-ink)] text-sm font-medium"
-              >
-                {DESIGN_REGISTRY.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.label}
-                  </option>
-                ))}
-              </select>
-            </div>
           </motion.div>
         </div>
       )}

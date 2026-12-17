@@ -171,7 +171,7 @@ describe('Phase 10.6 Workstream C: Privacy, Cloud Isolation & Service Worker Har
 
       localStorage.setItem('hireflow:v5:demo-mode', 'local');
       localStorage.setItem('hireflow:v4:profile', '{"x":1}');
-      localStorage.setItem('hireflow:v4:design', 'spruce');
+      localStorage.setItem('hireflow:v4:design', 'neon-volt');
       localStorage.setItem('hireflow:v4:theme-mode', 'dark');
       sessionStorage.setItem('secret_session', '123');
 
@@ -184,7 +184,7 @@ describe('Phase 10.6 Workstream C: Privacy, Cloud Isolation & Service Worker Har
       expect(useResumeStore.getState().activeWorkspaceId).toBeNull();
       expect(localStorage.getItem('hireflow:v5:demo-mode')).toBeNull();
       expect(localStorage.getItem('hireflow:v4:profile')).toBeNull();
-      expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+      expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
       expect(localStorage.getItem('hireflow:v4:theme-mode')).toBe('dark');
       expect(localStorage.length).toBe(2);
     });
@@ -199,13 +199,13 @@ describe('Phase 10.6 Workstream C: Privacy, Cloud Isolation & Service Worker Har
 
       localStorage.setItem('hireflow:v4:profile', JSON.stringify({ name: 'Legacy User' }));
       localStorage.setItem('hireflo_sim_cloud_u1', '{}');
-      localStorage.setItem('hireflow:v4:design', 'spruce');
+      localStorage.setItem('hireflow:v4:design', 'neon-volt');
 
       purgeLegacyBrowserUserData();
 
       expect(localStorage.getItem('hireflow:v4:profile')).toBeNull();
       expect(localStorage.getItem('hireflo_sim_cloud_u1')).toBeNull();
-      expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+      expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     });
   });
 

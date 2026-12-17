@@ -1,6 +1,6 @@
 /*
  * Phone app shell + landing example scan, shared by both designs.
- * Neon Volt (default): black, volt yellow, sky blue. Spruce: its own tokens.
+ * Neon Volt: black, volt yellow, sky blue.
  */
 :root,
 :root[data-design="neon-volt"] {
@@ -26,30 +26,6 @@
   --app-level-project: #7cc8ff;
   --app-level-listed: #72726a;
   --app-score-font: var(--font-sans, Inter, system-ui, sans-serif);
-}
-
-:root[data-design="spruce"] {
-  --app-surface: var(--sp-surface);
-  --app-surface-2: var(--sp-canvas-soft);
-  --app-canvas: var(--sp-canvas);
-  --app-ink: var(--sp-ink);
-  --app-body: var(--sp-body);
-  --app-muted: var(--sp-muted);
-  --app-faint: var(--sp-faint);
-  --app-line: var(--sp-hairline);
-  --app-line-strong: var(--sp-hairline-strong);
-  --app-accent: var(--sp-primary);
-  --app-on-accent: var(--sp-on-primary);
-  --app-accent-text: var(--sp-primary-text);
-  --app-accent-soft: var(--sp-mint-100);
-  --app-info: var(--sp-primary-text);
-  --app-error: var(--sp-error-text);
-  --app-scrim: var(--sp-scrim);
-  --app-bar: color-mix(in srgb, var(--sp-surface) 95%, transparent);
-  --app-level-work: var(--sp-primary);
-  --app-level-project: color-mix(in srgb, var(--sp-primary) 70%, transparent);
-  --app-level-listed: var(--sp-lime-hero);
-  --app-score-font: var(--font-sp-serif);
 }
 
 html { -webkit-tap-highlight-color: transparent; }

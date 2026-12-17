@@ -4,7 +4,6 @@
 @import "@fontsource/inconsolata/600.css";
 @import "tailwindcss";
 @import "./styles/tokens.css";
-@import "./designs/spruce/tokens.css";
 @import "./styles/workspace-tokens.css";
 @import "./styles/density.css";
 @import "./styles/appShell.css";

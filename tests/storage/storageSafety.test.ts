@@ -38,13 +38,13 @@ describe('Phase 10.8 Legacy Browser Storage Non-Persistence & Corrupt Payload Sa
 
   it('purges leftover legacy keys safely while keeping non-PII theme preferences', () => {
     localStorage.setItem('hireflow-storage-v4', '{"state":{"currentUser":{}}}');
-    localStorage.setItem('hireflow:v4:design', 'spruce');
+    localStorage.setItem('hireflow:v4:design', 'neon-volt');
     localStorage.setItem('hireflow:v4:theme-mode', 'dark');
 
     purgeLegacyBrowserUserData();
 
     expect(localStorage.getItem('hireflow-storage-v4')).toBeNull();
-    expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+    expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     expect(localStorage.getItem('hireflow:v4:theme-mode')).toBe('dark');
   });
 });

@@ -66,7 +66,7 @@ describe('Cloud-First Storage & Auth Security (Phase 10.8 + SEC-001)', () => {
     localStorage.setItem('hireflow:v4:profile', '{"name":"Alice"}');
     localStorage.setItem('hireflow_sim_cloud_u1', '{}');
     localStorage.setItem('hireflo_sim_cloud_u1', '{}');
-    localStorage.setItem('hireflow:v4:design', 'spruce');
+    localStorage.setItem('hireflow:v4:design', 'neon-volt');
     localStorage.setItem('hireflow:v4:theme-mode', 'dark');
     sessionStorage.setItem('hireflow:temp', 'val');
     sessionStorage.setItem('hf_seen_cinematic', 'true');
@@ -79,7 +79,7 @@ describe('Cloud-First Storage & Auth Security (Phase 10.8 + SEC-001)', () => {
     expect(localStorage.getItem('hireflow:v4:profile')).toBeNull();
     expect(localStorage.getItem('hireflow_sim_cloud_u1')).toBeNull();
     expect(localStorage.getItem('hireflo_sim_cloud_u1')).toBeNull();
-    expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+    expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     expect(localStorage.getItem('hireflow:v4:theme-mode')).toBe('dark');
     expect(sessionStorage.getItem('hireflow:temp')).toBeNull();
     expect(sessionStorage.getItem('hf_seen_cinematic')).toBe('true');
@@ -101,7 +101,7 @@ describe('Cloud-First Storage & Auth Security (Phase 10.8 + SEC-001)', () => {
     useAtsToolStore.getState().setResumeText('Sensitive resume text', 'secret.pdf');
     useAtsToolStore.getState().setJdText('Confidential JD');
     localStorage.setItem('hireflow_tool_ats_v3', '{"rawResumeText":"secret"}');
-    localStorage.setItem('hireflow:v4:design', 'spruce');
+    localStorage.setItem('hireflow:v4:design', 'neon-volt');
 
     await useAuthStore.getState().signOut();
 
@@ -110,7 +110,7 @@ describe('Cloud-First Storage & Auth Security (Phase 10.8 + SEC-001)', () => {
     expect(useAtsToolStore.getState().rawResumeText).toBe('');
     expect(useAtsToolStore.getState().jdText).toBe('');
     expect(localStorage.getItem('hireflow_tool_ats_v3')).toBeNull();
-    expect(localStorage.getItem('hireflow:v4:design')).toBe('spruce');
+    expect(localStorage.getItem('hireflow:v4:design')).toBe('neon-volt');
     expect(postMessageMock).toHaveBeenCalledWith({ type: 'CLEAR_USER_CACHES' });
   });
 

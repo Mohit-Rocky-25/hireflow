@@ -11,20 +11,8 @@ import { useStore } from './store/useStore';
 import { CinematicLoader } from './components/Loader/CinematicLoader';
 import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
-import { DesignGate } from './components/common/DesignGate';
 import { MobileTabBar } from './components/common/MobileTabBar';
 import { SignInSheet } from './features/auth/SignInSheet';
-import {
-  SpruceLandingPage,
-  SpruceToolsHubPage,
-  SpruceResumeCheckerPage,
-  SpruceBuildBriefsPage,
-  SpruceCredentialEnginePage,
-  SpruceCareerPathHubPage,
-  SpruceTalentLensPage,
-  SpruceCompanyRolesPage,
-  SpruceGalleryPage,
-} from './designs/spruce';
 import { CloudSyncBanner } from './components/common/CloudSyncBanner';
 
 // Lazy-loaded Pages & Tools (C13: Code-splitting)
@@ -274,12 +262,11 @@ export default function App() {
           )}
           <CloudSyncBanner />
           <RouteChangeHandler />
-          <SpruceTabBarGate />
+          <MobileTabBar />
           <SignInSheet />
           <SignOutConfirmDialog />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              {import.meta.env.DEV && <Route path="/__spruce" element={<SpruceGalleryPage />} />}
               {/* Candidate Career Operating System (v5) */}
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
               <Route
@@ -304,16 +291,16 @@ export default function App() {
               <Route path="/portal/*" element={<PortalRedirect />} />
 
               {/* Public Landing & Interactive Company Demo */}
-              <Route path="/" element={<DesignGate spruce={SpruceLandingPage} default={LandingPage} />} />
-              <Route path="/demo" element={<DesignGate spruce={SpruceTalentLensPage} default={MatchingDemo} />} />
-              <Route path="/demo/company/:companySlug" element={<DesignGate spruce={SpruceCompanyRolesPage} default={CompanyRolesPage} />} />
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/demo" element={<MatchingDemo />} />
+              <Route path="/demo/company/:companySlug" element={<CompanyRolesPage />} />
 
               {/* Free ATS & Career Decision Suite Tools */}
-              <Route path="/tools" element={<DesignGate spruce={SpruceToolsHubPage} default={ToolsHubPage} />} />
-              <Route path="/tools/resume-checker" element={<DesignGate spruce={SpruceResumeCheckerPage} default={ResumeChecker} />} />
+              <Route path="/tools" element={<ToolsHubPage />} />
+              <Route path="/tools/resume-checker" element={<ResumeChecker />} />
               <Route path="/tools/jd-compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
-              <Route path="/tools/build-briefs" element={<DesignGate spruce={SpruceBuildBriefsPage} default={BuildBriefsPage} />} />
-              <Route path="/tools/career-path" element={<DesignGate spruce={SpruceCareerPathHubPage} default={CareerPathHub} />} />
+              <Route path="/tools/build-briefs" element={<BuildBriefsPage />} />
+              <Route path="/tools/career-path" element={<CareerPathHub />} />
             <Route path="/tools/career-path/dream-job-roadmap" element={<DreamJobRoadmapPage />} />
             <Route path="/tools/career-path/company-levels" element={<CompanyLevelsPage />} />
             <Route path="/tools/career-path/role-ladders" element={<CareerTrajectoryPage view="role-ladders" />} />
@@ -333,7 +320,7 @@ export default function App() {
             <Route path="/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/pathways" element={<RedirectWithSearch to="/tools/pathways" />} />
             <Route path="/tools/talent-lens" element={<TalentLens />} />
-            <Route path="/tools/credential-engine" element={<DesignGate spruce={SpruceCredentialEnginePage} default={CredentialOpportunityEnginePage} />} />
+            <Route path="/tools/credential-engine" element={<CredentialOpportunityEnginePage />} />
             <Route path="/tools/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/tools/opportunity-engine" element={<RedirectWithSearch to="/tools/credential-engine" />} />
             <Route path="/tools/project-briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
@@ -391,7 +378,3 @@ export default function App() {
   );
 }
 
-/** Phones: the app-style tab bar on every route, in the active design's colours. */
-function SpruceTabBarGate() {
-  return <MobileTabBar />;
-}

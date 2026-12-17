@@ -2,7 +2,6 @@ import './zodConfig'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import './designs/spruce/fonts'
 import { registerServiceWorker } from './lib/pwa/registerServiceWorker'
 import { installErrorReporting } from './lib/monitoring/errorReporter'
 

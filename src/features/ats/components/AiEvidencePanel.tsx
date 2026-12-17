@@ -17,7 +17,8 @@ export interface AiEvidencePanelProps {
   onToggleAiReading: (on: boolean) => void;
   /** Re-run the scan, e.g. right after turning the AI reading on. */
   onRescan?: () => void;
-  variant: 'classic' | 'spruce';
+  /** Kept for callers; there is one design. */
+  variant?: 'classic';
 }
 
 const STATUS_LABEL: Record<MatchStatus, string> = {
@@ -48,7 +49,7 @@ interface Styles {
   error: string;
 }
 
-const STYLES: Record<'classic' | 'spruce', Styles> = {
+const STYLES: Record<'classic', Styles> = {
   classic: {
     card: 'rounded-xl border border-neutral-800 bg-neutral-950/60 p-5 space-y-4',
     title: 'text-sm font-bold text-white',
@@ -67,28 +68,10 @@ const STYLES: Record<'classic' | 'spruce', Styles> = {
     },
     error: 'rounded border border-red-900/60 bg-red-950/30 p-3 text-xs text-red-300',
   },
-  spruce: {
-    card: 'rounded-xl border border-sp-hairline bg-sp-surface p-5 space-y-4',
-    title: 'text-sm font-bold text-sp-ink',
-    body: 'text-xs text-sp-body leading-relaxed',
-    muted: 'text-[11px] text-sp-muted',
-    button:
-      'inline-flex items-center gap-2 px-3 py-2 rounded-full border border-sp-primary text-sp-primary-text text-xs font-semibold hover:bg-sp-mint-50 disabled:opacity-50 disabled:cursor-not-allowed',
-    tableHead: 'text-[10px] uppercase tracking-wider text-sp-muted',
-    row: 'border-t border-sp-hairline align-top',
-    quote: 'text-[11px] text-sp-muted italic',
-    chip: 'px-2 py-0.5 rounded border border-sp-hairline text-[11px] text-sp-ink',
-    status: {
-      demonstrated: 'text-sp-primary-text',
-      mentioned: 'text-sp-ink',
-      missing: 'text-sp-error-text',
-    },
-    error: 'rounded border border-sp-error-text bg-sp-error-bg p-3 text-xs text-sp-error-text',
-  },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiReading, onToggleAiReading, onRescan, variant }) => {
-  const s = STYLES[variant];
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiReading, onToggleAiReading, onRescan }) => {
+  const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
   const softSet = new Set((report?.softSkills || []).map((x) => x.requirement));
   const other = [...(report?.otherRequirements || [])]

@@ -148,23 +148,23 @@ test.describe('Phase 10.7 Workstream C: Live Production Build (dist/) Security &
     expect(domCspAndTheme.colorScheme).toBe('dark');
     expect(domCspAndTheme.cspEventsBeforeProbe).toEqual([]);
 
-    // Verify spruce + light theme init works across reload
+    // A design saved before Spruce was removed (spruce, light) still opens Neon Volt, dark
     await page.evaluate(() => {
       localStorage.setItem('hireflow:v4:design', 'spruce');
       localStorage.setItem('hireflow:v4:theme-mode', 'light');
     });
     await page.reload({ waitUntil: 'networkidle' });
     await dismissLoaderIfVisible(page);
-    const spruceTheme = await page.evaluate(() => ({
+    const oldSavedTheme = await page.evaluate(() => ({
       dataDesign: document.documentElement.getAttribute('data-design'),
       dataTheme: document.documentElement.getAttribute('data-theme'),
       colorScheme: document.documentElement.style.colorScheme,
       cspEvents: (window as any).__cspEvents || [],
     }));
-    expect(spruceTheme.dataDesign).toBe('spruce');
-    expect(spruceTheme.dataTheme).toBe('light');
-    expect(spruceTheme.colorScheme).toBe('light');
-    expect(spruceTheme.cspEvents).toEqual([]);
+    expect(oldSavedTheme.dataDesign).toBe('neon-volt');
+    expect(oldSavedTheme.dataTheme).toBe('dark');
+    expect(oldSavedTheme.colorScheme).toBe('dark');
+    expect(oldSavedTheme.cspEvents).toEqual([]);
     expect(cspViolations).toEqual([]);
     expect(pageErrors).toEqual([]);
     expect(failedRequests).toEqual([]);

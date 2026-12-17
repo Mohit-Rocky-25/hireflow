@@ -76,7 +76,7 @@ function extractBand(text: string): string {
 
 async function runThemeScenario(
   browser: Browser,
-  theme: 'neon-volt' | 'spruce',
+  theme: 'neon-volt',
   resume: string,
   jd: string
 ): Promise<NormalizedParitySnapshot> {
@@ -143,7 +143,7 @@ async function runThemeScenario(
   };
 }
 
-test.describe('Phase 14B.1 — Complete Default & Spruce Analytical Parity (5 Scenarios)', () => {
+test.describe('Phase 14B.1 — Roaster analytical checks (5 Scenarios)', () => {
   test.setTimeout(120_000);
 
   test('PARITY-01: Normal supported technical JD matches Fit score, grade, summary, guidance & skills', async ({
@@ -160,33 +160,23 @@ Required Qualifications:
 Preferred Qualifications:
 - Redis`;
     const def = await runThemeScenario(browser, 'neon-volt', SAMPLE_RESUME, jd);
-    const spr = await runThemeScenario(browser, 'spruce', SAMPLE_RESUME, jd);
 
-    expect(spr.score).toBe(def.score);
-    expect(spr.guidance).toBe(def.guidance);
-    // V6: same Fit score, grade and one-line summary in both designs; no pillar points anywhere.
+    // V6: Fit score, grade and one-line summary are shown; no pillar points anywhere.
     const grade = (b: string) => b.match(/GRADE ([A-D])\b/)?.[1];
     expect(grade(def.bodyUpper)).toBeTruthy();
-    expect(grade(spr.bodyUpper)).toBe(grade(def.bodyUpper));
     const summary = (b: string) => b.match(/SHOWS \d+ OF \d+ REQUIRED ITEMS[^\n]*/)?.[0];
     expect(summary(def.bodyUpper)).toBeTruthy();
-    expect(summary(spr.bodyUpper)).toBe(summary(def.bodyUpper));
     for (const token of ['40 / 40', '16.5 / 25', ' PTS:']) {
       expect(def.bodyUpper).not.toContain(token);
-      expect(spr.bodyUpper).not.toContain(token);
     }
     for (const skill of ['GO', 'POSTGRESQL', 'DOCKER', 'REST APIS', 'REDIS']) {
       expect(def.skillsBodyUpper).toContain(skill);
-      expect(spr.skillsBodyUpper).toContain(skill);
     }
     // Candidate evidence provenance (verbatim resume quote + explanation) & Fix-First recommendation parity
     expect(def.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
-    expect(spr.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
     // Explanation names where the work happened; it no longer claims the experience was "verified".
     expect(def.skillsBodyUpper).toContain('DEMONSTRATED IN PROFESSIONAL WORK AT');
-    expect(spr.skillsBodyUpper).toContain('DEMONSTRATED IN PROFESSIONAL WORK AT');
     expect(def.skillsBodyUpper).not.toContain('VERIFIED PRODUCTION EXPERIENCE');
-    expect(spr.skillsBodyUpper).not.toContain('VERIFIED PRODUCTION EXPERIENCE');
   });
 
   test('PARITY-02: Preferred-only JD preserves preferred_only state and never shows Ready to apply', async ({
@@ -199,13 +189,9 @@ Preferred / Nice to have:
 - Docker
 - Redis`;
     const def = await runThemeScenario(browser, 'neon-volt', SAMPLE_RESUME, jd);
-    const spr = await runThemeScenario(browser, 'spruce', SAMPLE_RESUME, jd);
 
-    expect(spr.score).toBe(def.score);
-    expect(spr.guidance).toBe(def.guidance);
     expect(def.guidance).not.toBe('Ready to apply');
     expect(def.bodyUpper).toContain('PREFERRED-ONLY JD');
-    expect(spr.bodyUpper).toContain('PREFERRED-ONLY JD');
   });
 
   test('PARITY-03: Unsupported HR domain surfaces limitation banner and Insufficient evidence to evaluate', async ({
@@ -220,12 +206,9 @@ Required Qualifications:
 - HRIS Workday
 - Compensation Benchmarking`;
     const def = await runThemeScenario(browser, 'neon-volt', SAMPLE_RESUME, jd);
-    const spr = await runThemeScenario(browser, 'spruce', SAMPLE_RESUME, jd);
 
-    expect(spr.guidance).toBe('Insufficient evidence to evaluate');
     expect(def.guidance).toBe('Insufficient evidence to evaluate');
     expect(def.bodyUpper).toContain('UNSUPPORTED');
-    expect(spr.bodyUpper).toContain('UNSUPPORTED');
   });
 
   test('PARITY-04: Unrecognizable / insufficient JD surfaces Insufficient evidence to evaluate in both themes', async ({
@@ -233,12 +216,9 @@ Required Qualifications:
   }) => {
     const jd = `Looking for a motivated self-starter with great synergy, energy, curiosity, and ownership across dynamic cross-team business initiatives, stakeholder alignment, operational excellence, strategic planning, executive reporting, and continuous improvement programs across global offices worldwide.`;
     const def = await runThemeScenario(browser, 'neon-volt', SAMPLE_RESUME, jd);
-    const spr = await runThemeScenario(browser, 'spruce', SAMPLE_RESUME, jd);
 
-    expect(spr.guidance).toBe('Insufficient evidence to evaluate');
     expect(def.guidance).toBe('Insufficient evidence to evaluate');
     expect(def.bodyUpper).toContain('INSUFFICIENT EVIDENCE TO EVALUATE');
-    expect(spr.bodyUpper).toContain('INSUFFICIENT EVIDENCE TO EVALUATE');
   });
 
   test('PARITY-05: Compound AND/OR JD shows identical score and OR-alternative satisfaction in both themes', async ({
@@ -250,13 +230,9 @@ We are seeking an engineer to design reliable backend services, storage layers, 
 Required Qualifications:
 - Python AND (PostgreSQL OR MySQL) AND (Docker OR Kubernetes)`;
     const def = await runThemeScenario(browser, 'neon-volt', COMPOUND_RESUME, jd);
-    const spr = await runThemeScenario(browser, 'spruce', COMPOUND_RESUME, jd);
 
-    expect(spr.score).toBe(def.score);
-    expect(spr.guidance).toBe(def.guidance);
     for (const token of ['PYTHON', 'SATISFIED VIA MYSQL', 'SATISFIED VIA KUBERNETES', 'ENGINEERED PYTHON APIS BACKED BY MYSQL']) {
       expect(def.skillsBodyUpper).toContain(token);
-      expect(spr.skillsBodyUpper).toContain(token);
     }
     // Fix first is the same list, in the same rule order, in both designs.
     const fixFirst = (b: string) => {
@@ -264,9 +240,7 @@ Required Qualifications:
       return b.slice(i, i + 1500).split('\n').map((l) => l.trim()).filter((l) => l.length > 30 && /\.$/.test(l)).slice(0, 3);
     };
     expect(fixFirst(def.recommendationsUpper).length).toBeGreaterThan(0);
-    expect(fixFirst(spr.recommendationsUpper)).toEqual(fixFirst(def.recommendationsUpper));
     // Simulated point gains were removed: recommendations never promise an invented score change.
     expect(def.recommendationsUpper).not.toContain('PTS (SIM)');
-    expect(spr.recommendationsUpper).not.toContain('PTS (SIM)');
   });
 });
