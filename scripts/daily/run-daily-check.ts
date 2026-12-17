@@ -209,6 +209,23 @@ async function proposeDates(name: string, url: string, lines: string[]): Promise
   }
 }
 
+/** Whether Google accepts the key (a model lookup, which costs no tokens). */
+async function geminiKeyStatus(): Promise<string> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return 'off (add a GEMINI_API_KEY repository secret to turn on)';
+  const model = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}`, {
+      signal: AbortSignal.timeout(20_000),
+      headers: { 'x-goog-api-key': key },
+    });
+    if (res.ok) return `on (Gemini key works, model ${model})`;
+    return `**the Gemini key was rejected (HTTP ${res.status})**. Check or replace the GEMINI_API_KEY secret; no dates can be drafted until then`;
+  } catch (e) {
+    return `could not reach Gemini today (${(e as Error).name})`;
+  }
+}
+
 // ── Run ───────────────────────────────────────────────────────
 
 async function main() {
@@ -254,7 +271,8 @@ async function main() {
   // 3. Proposals for pages that changed and belong to opportunities without current dates
   const proposals: DateProposal[] = [];
   const rejected: string[] = [];
-  const aiOn = Boolean(process.env.GEMINI_API_KEY);
+  const keyStatus = await geminiKeyStatus();
+  const aiOn = keyStatus.startsWith('on');
   if (aiOn) {
     for (const c of changed.filter((x) => x.owners.some((o) => o.needsDates)).slice(0, MAX_AI_PAGES)) {
       const owner = c.owners.find((o) => o.needsDates)!;
@@ -291,7 +309,8 @@ async function main() {
   md.push(`**Links:** ${urls.length} checked, ${counts.ok} working, ${counts.broken} broken, ${counts.blocked} blocked our checker (not necessarily broken), ${counts.error} timed out or errored.`);
   md.push(`**Official pages watched:** ${watch.size}. ${firstRun ? 'First run: saved today\'s dated text as the baseline, so changes show from tomorrow.' : `${changed.length} changed their dates since the last check.`} ${thin} have no readable dates (pages built by scripts, or no dates published).`);
   if (!CAMPUS_FACTS_VERIFIED) md.push('**Campus program sources:** skipped while that data is marked not verified (the site does not link them).');
-  md.push(`**Date proposals:** ${aiOn ? `${proposals.length} passed the checks${rejected.length ? `, ${rejected.length} rejected` : ''}.` : 'off (add a GEMINI_API_KEY repository secret to turn on).'}`, '');
+  md.push(`**Gemini:** ${keyStatus}.`);
+  md.push(`**Date proposals:** ${aiOn ? `${proposals.length} passed the checks${rejected.length ? `, ${rejected.length} rejected` : ''}.` : 'none (Gemini is not available).'}`, '');
   if (confirmedBroken.length) {
     md.push('### Broken two days running (the site now shows a note on these)');
     for (const [u, p] of confirmedBroken) md.push(`- ${u} (${p.httpStatus ?? 'domain not found'}, since ${p.firstFailedOn}): ${ownersOf(u)}`);
