@@ -1,600 +1,672 @@
 {
   "checkedOn": "2026-12-17",
-  "checked": 553,
+  "checked": 609,
   "problems": {
     "https://amazonwowindia.splashthat.com/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://analyticsindiamag.com/ai-news-updates/microsoft-research-india-opens-applications-for-its-fellow-program": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://autodesk.com/certification/all-certifications/civil-3d-infrastructure-design-professional": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://autodesk.com/certification/all-certifications/revit-architectural-design-professional": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://blogs.oracle.com/oracleuniversity/post/announcing-oracle-certified-professional-java-se-21-developer-exam-and-java-se-21-programming-complete-course": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://brandstorm.loreal.com/en": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://careers.cognizant.com/": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
+    },
+    "https://careers.pypl.com": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://codeforces.com/blog/entry/146883": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://cxotoday.com/media-coverage/coursera-introduces-region-aligned-pricing-to-make-learning-up-to-60-more-affordable-in-india/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://d1.awsstatic.com/training-and-certification/docs-ml-engineer-associate/AWS-Certified-Machine-Learning-Engineer-Associate_Exam-Guide.pdf": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://daad.de/go/en/stipa50015295": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://dyson.co.uk/discover/sustainability/james-dyson-award/2026-james-dyson-award-open-for-entries": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://effi.saenis.org/": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://effi.saenis.org/award-winners-list/": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://geekwire.com/2026/microsoft-opens-imagine-cup-to-startups-and-the-new-rules-show-how-its-ai-strategy-has-changed/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://goldmansachs.com/careers/students/programs-and-internships/india/hackathon": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://helpcentre.grihaindia.org/hc/en-us/articles/115003456949-How-much-is-the-registration-fee-for-Certified-Professionals-exam": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://helpcentre.grihaindia.org/hc/en-us/articles/360000294854-Mandatory-to-attend-GRIHA-3-Day-training-programme-before-the-Certified-Professional-s-exam": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://in.mathworks.com/academia/student-competitions/minidrones.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://in.mathworks.com/academia/students/competitions/student-challenge/simulink-student-challenge/submission-form.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://in.mathworks.com/content/dam/mathworks/mathworks-dot-com/academia/student-competitions/minidrone-competition/mathworks-minidrone-competition-guidelines.pdf": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://in.mathworks.com/matlabcentral/answers/2049937-what-is-the-price-of-the-matlab-and-simulink-associate-and-professional-exams": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
-    },
-    "https://insaindia.res.in/scroll_news_pdf/SRFP-2026-Announcement.pdf": {
-      "state": "error",
-      "httpStatus": 502,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
+      "failCount": 5
     },
     "https://leapscholar.com/blog/?p=82099": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://learn.snowflake.com/courses/course-v1:snowflake+CERT-FAQ+A/about": {
       "state": "error",
       "httpStatus": 530,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://learningcontent.cisco.com/cln_storage/text/cln/marketing/exam-topics/200-301-CCNA.pdf": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://leetcode.com/contest/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://mirror.codeforces.com/topic/147085/en1": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://mirror.codeforces.com/topic/152562/en10": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
-    },
-    "https://news.samsung.com/in/igniting-gen-z-innovation-samsung-india-launches-solve-for-tomorrow-2025-competition-with-over-inr-1-crore-in-grants": {
-      "state": "error",
-      "httpStatus": null,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
+      "failCount": 5
     },
     "https://news.samsung.com/in/samsung-solve-for-tomorrow-announces-40-semi-finalist-teams-driving-grassroots-innovation-across-india": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 3
+      "failCount": 4
     },
     "https://niti.gov.in/internship": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://opportunitiesforyouth.org/2026/10/15/2027-processing-foundation-fellowship/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 1
+      "failCount": 2
     },
     "https://papersadda.com/article/flipkart-grid-2026-guide/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://parisjetaime.com/eng/convention/event/igem-giant-jamboree-e1331": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://picoctf.org/competitions/2026-spring.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://public.walmart.com/content/converge/en_in/sparkathon.html": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://sih.gov.in/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://store.pmi.org/default/capm-exam-cbt.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://suprasaeindia.org/important-documents": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://tableau.com/learn/certification/desktop-specialist": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://uk.mathworks.com/training-schedule/certifications": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://vsrp.ncra.tifr.res.in/VSRP2026/apply-online": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://wiki.linuxfoundation.org/lkmp": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.americanexpress.com/en-in/careers/": {
+      "state": "error",
+      "httpStatus": null,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.ashrae.org/about/news/2026/2026-ashrae-student-design-competition-winners-highlight-next-generation-building-solutions": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.ashrae.org/communities/student-zone/competitions/design-competition": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.ashrae.org/communities/student-zone/competitions/hvac-design-calculations": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.ashrae.org/communities/student-zone/competitions/hvac-system-selection": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.ashrae.org/communities/student-zone/competitions/setty-family-foundation-net-zero-energy-design": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/certification/all-certifications/autocad-design-drafting-professional": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/certification/all-certifications/design-manufacturing-professional": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/certification/learn/course/civil3d-infrastructure-design-cert-prep": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/certification/learn/course/fusion360-design-for-manufacturing-cert-prep/6T5V2JIOMyyzjYeqdRFwVU": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/certification/learn/course/revit-architectural-design-cert-prep": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.autodesk.com/learn/ondemand/curated/autocad-design-drafting-cert-prep": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.biotecnika.org/2020/10/biotecnika-times-newsletter-07-10-2020-%F0%9F%92%B0rs-15-lakh-birac-sitare-gandhian-grant-nicpr": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.biotecnika.org/2026/06/google-student-researcher-2026-opportunity-bengaluru/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.biotecnika.org/2026/11/jncasr-summer-research-fellowship-2027/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.bloomberg.com/company/press/bloombergs-global-trading-challenge-sets-participation-record/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.dyson.in/discover/2026-james-dyson-award-open-for-entries": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.eccouncil.org": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.foundit.in/career-advice/google-summer-of-code-gsoc-apply/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.goldmansachs.com/careers/students/programs/": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.hashicorp.com/certification/terraform-associate": {
       "state": "blocked",
       "httpStatus": 429,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.hcltech.com/careers": {
+      "state": "error",
+      "httpStatus": null,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.himss.org/certifications/cahims": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.himss.org/health-it-certification/cahims": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 3
+      "failCount": 4
     },
     "https://www.himss.org/news-center/himss-expands-cahims-eligibility-to-health-informatics-cte-students/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
-    },
-    "https://www.imsc.res.in/node/3369": {
-      "state": "blocked",
-      "httpStatus": 403,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 2
+      "failCount": 5
     },
     "https://www.imsc.res.in/summer_research_programme": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.infosys.com/careers/": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.infosys.com/careers/hackwithinfy.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.infosys.com/careers/hackwithinfy/2026/hwi-terms-conditions.pdf": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/academia/student-challenge.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/academia/students/competitions/student-challenge/simulink-student-challenge.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/academia/superstar-students.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/certification": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/learn/training.html": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.mathworks.com/training-schedule/certifications": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.meesho.com/careers": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
+    },
+    "https://www.morganstanley.com/careers": {
+      "state": "error",
+      "httpStatus": null,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.niti.gov.in/internship": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.olacabs.com/careers": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
+    },
+    "https://www.oracle.com/careers": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.oracle.com/in/education/certification/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2201244": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.pmi.org/certifications/become-a-project-manager/capm": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.pv-magazine-india.com/press-releases/solar-decathlon-india-opens-registrations-for-net-zero-building-challenge/": {
+      "state": "error",
+      "httpStatus": 504,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.scrum.org/assessments/professional-scrum-master-i-certification": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.sih.gov.in/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.snowflake.com/certifications/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.snowflake.com/en/resources/learn/certifications/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solardecathlon.gov/international/india": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/EDUCERTIFICATION": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/certification": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/certifications": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/certifications/cswa-exam": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/certifications/solidworks-design-professional": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.solidworks.com/certifications/taking-certified-solidworks-associate-cswp-academic-exam": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.spaceappschallenge.org/": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.spaceappschallenge.org/2026/": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://www.tableau.com/learn/certification/desktop-specialist": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.tcs.com/careers": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.tcs.com/careers/india": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.tcs.com/careers/india/tcs-fresher-hiring": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www.tcs.com/tcs-way/codevita-online-programming-competitions-students": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
+    },
+    "https://www.uber.com/careers": {
+      "state": "blocked",
+      "httpStatus": 403,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
+    },
+    "https://www.zomato.com/careers": {
+      "state": "error",
+      "httpStatus": null,
+      "firstFailedOn": "2026-12-17",
+      "failCount": 1
     },
     "https://www2.fundsforngos.org/innovation/call-for-entries-james-dyson-award/": {
       "state": "blocked",
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     },
     "https://yuxi.bsky.elektrine.com/remote/outreachy@hachyderm.io": {
       "state": "error",
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
-      "failCount": 4
+      "failCount": 5
     }
   }
 }
