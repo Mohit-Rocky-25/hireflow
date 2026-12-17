@@ -16,7 +16,7 @@ import {
   formatCompetencyName,
 } from "./talentLensEngine";
 import { COMPANIES, findCompanyBySlug } from "./talentLensData";
-import { useTalentLensStore, DEMO_TALENTLENS_RESUME, setCompaniesResolver } from "./useTalentLensStore";
+import { useTalentLensStore, setCompaniesResolver } from "./useTalentLensStore";
 import { useProfileStore } from "../../store/profileStore";
 import { toast } from "../../components/ui/Toast";
 import { parseResumeFile } from "../../features/ats/fileParser";
@@ -147,13 +147,11 @@ export function MatchingDemo() {
             <div key={s.n} className="flex items-center min-w-0">
               <button
                 type="button"
-                onClick={() => {
-                  if (s.n === 2 && !resumeText.trim()) {
-                    setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName);
-                  }
-                  setStep(s.n as 1 | 2 | 3);
-                }}
-                className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center sm:justify-start gap-2 px-2 sm:px-4 py-2 rounded text-[11px] sm:text-xs leading-tight text-left font-semibold sm:uppercase sm:tracking-[1px] transition-colors cursor-pointer ${
+                // A step opens only after the one before it: resume, then company and role, then the report.
+                disabled={(s.n === 2 && !resumeText.trim()) || (s.n === 3 && step < 3)}
+                title={s.n === 2 && !resumeText.trim() ? 'Add your resume first' : s.n === 3 && step < 3 ? 'Choose a company and role, then run the evaluation' : undefined}
+                onClick={() => setStep(s.n as 1 | 2 | 3)}
+                className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center sm:justify-start gap-2 px-2 sm:px-4 py-2 rounded text-[11px] sm:text-xs leading-tight text-left font-semibold sm:uppercase sm:tracking-[1px] transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   step === s.n
                     ? "bg-near-black !text-white border border-white/25 shadow-level-4 font-bold"
                     : step > s.n || (s.n === 1 && resumeText.trim())
@@ -342,18 +340,9 @@ Include:
                     <p className="text-xs text-silver leading-relaxed font-mono">
                       {validity.reason || 'Missing standard sections (Experience, Skills, Education) or sufficient technical vocabulary. TalentLens will mark this document as unscoreable (0%).'}
                     </p>
-                    <div className="pt-2 flex items-center justify-between flex-wrap gap-2">
-                      <span className="text-[11px] text-silver/70">
-                        Want to test with a verified technical profile?
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName)}
-                        className="px-3 py-1 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs font-mono uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors cursor-pointer"
-                      >
-                        Load Sample Resume
-                      </button>
-                    </div>
+                    <p className="pt-2 text-[11px] text-silver/70">
+                      Upload your full resume (PDF or DOCX) or paste the whole text, including experience, skills and education.
+                    </p>
                   </div>
                 );
               })()}
@@ -361,13 +350,10 @@ Include:
               <div className="mt-6 flex justify-end">
                 <button
                   type="button"
-                  onClick={() => {
-                    if (!resumeText.trim()) {
-                      setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName);
-                    }
-                    setStep(2);
-                  }}
-                  className="group px-6 py-2.5 text-xs font-bold uppercase tracking-[1.4px] rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors flex items-center gap-2 cursor-pointer shadow-level-1"
+                  disabled={!resumeText.trim()}
+                  title={!resumeText.trim() ? 'Upload or paste your resume first' : undefined}
+                  onClick={() => setStep(2)}
+                  className="disabled:cursor-not-allowed disabled:opacity-50 group px-6 py-2.5 text-xs font-bold uppercase tracking-[1.4px] rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors flex items-center gap-2 cursor-pointer shadow-level-1"
                 >
                   <span className="!text-white font-black">Select Company &amp; Role</span>
                 </button>
@@ -377,7 +363,7 @@ Include:
         )}
 
         {/* ── STEP 2: COMPANY SELECTION GRID ── */}
-        {step >= 2 && (
+        {step >= 2 && resumeText.trim() && (
           <div className="animate-fade-in">
             {/* Filter Bar with Intelligent Search */}
             <div className="bg-near-black border border-charcoal rounded-lg p-4 mb-6 shadow-level-1">

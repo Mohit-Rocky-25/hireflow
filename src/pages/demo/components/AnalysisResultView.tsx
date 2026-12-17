@@ -14,7 +14,7 @@ import { CalculationBreakdownCollapsible, CalculationDetails } from '../../../co
 import { RealityFactorsPanel } from '../../../components/common/RealityFactorsPanel';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { WhyThisScoreDrawer, StaleVersionBanner } from '../../../components/scoring';
-import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../useTalentLensStore';
+import { useTalentLensStore } from '../useTalentLensStore';
 import type { AuditEntry } from '@/domain/types';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import { slug } from '@/domain/ids';
@@ -243,19 +243,9 @@ export function AnalysisResultView({
 
           <div className="mt-6 flex flex-wrap gap-4 items-center justify-between pt-6 border-t border-charcoal">
             <div className="text-xs text-silver font-mono">
-              Calibrate {company.name} — {selectedRole.title} with a verified engineering resume:
+              Add a resume with your experience, skills and projects, then run {company.name} — {selectedRole.title} again:
             </div>
             <div className="flex gap-3 flex-wrap">
-              <button
-                type="button"
-                onClick={() => {
-                  useTalentLensStore.getState().setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName);
-                  window.location.reload();
-                }}
-                className="px-5 py-2.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-[1px] hover:bg-[#1a1a1a] transition-all cursor-pointer font-mono shadow-sm"
-              >
-                Load Sample Engineering Resume
-              </button>
               <button
                 type="button"
                 onClick={onBackToRoles}
@@ -268,7 +258,7 @@ export function AnalysisResultView({
                 onClick={onNewResume}
                 className="px-4 py-2.5 rounded bg-black text-silver hover:text-white border border-charcoal hover:border-silver text-xs font-mono uppercase tracking-[1px] transition-colors cursor-pointer"
               >
-                Paste Real Resume
+                Upload a different resume
               </button>
             </div>
           </div>

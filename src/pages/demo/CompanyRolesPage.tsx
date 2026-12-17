@@ -6,7 +6,7 @@
 import { useScrollToResult } from '../../lib/useScrollToResult';
 import React, { useState, useEffect, useMemo } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
-import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { Check, Star } from 'lucide-react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { careers } from '../../careers-core';
@@ -20,7 +20,7 @@ import {
   roleJdText,
 } from './talentLensEngine';
 import { COMPANIES, findCompanyBySlug, type Company, type Role } from './talentLensData';
-import { useTalentLensStore, DEMO_TALENTLENS_RESUME, setCompaniesResolver } from './useTalentLensStore';
+import { useTalentLensStore, setCompaniesResolver } from './useTalentLensStore';
 import { useProfileStore } from '../../store/profileStore';
 import { talentlensToAuditInput } from '../../features/talentlens/journalAdapter';
 import { useAuditStore } from '../../features/journal/useAuditStore';
@@ -327,6 +327,11 @@ export function CompanyRolesPage() {
     navigate('/demo?step=1');
   };
 
+  // Step 1 comes first: companies and roles open only once a resume has been added.
+  if (!resumeText.trim()) {
+    return <Navigate to="/demo?step=1" replace />;
+  }
+
   // Unknown company state
   if (!company) {
     return (
@@ -597,9 +602,6 @@ export function CompanyRolesPage() {
                         analyzing={analyzing}
                         onSelect={() => handleSelectProgram(prog)}
                         onRunAnalysis={handleRunAnalysis}
-                        onLoadSampleResume={() =>
-                          setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName)
-                        }
                       />
                     );
                   })}
@@ -683,9 +685,6 @@ export function CompanyRolesPage() {
               analyzing={analyzing}
               analysisPhase={analysisPhase}
               onRunAnalysis={handleRunAnalysis}
-              onLoadSampleResume={() =>
-                setResume(DEMO_TALENTLENS_RESUME.text, DEMO_TALENTLENS_RESUME.fileName)
-              }
             />
           </div>
         )}

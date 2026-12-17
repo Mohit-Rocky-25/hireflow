@@ -12,7 +12,7 @@ import { runAtsEngine, AtsEngineResult, TargetTierId, ExperienceLevelId } from '
 import { runAtsWithShadowDiagnostics } from '../engine';
 import type { NormalizedCompetencyReport } from '../v51/types';
 import { ReportTabId } from '../components/TabBar';
-import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../pages/demo/useTalentLensStore';
+import { useTalentLensStore } from '../../../pages/demo/useTalentLensStore';
 import { useAtsToolStore } from '../../../store/tools/atsStore';
 import { WordLimitSource } from '../../../lib/config/limits';
 import { ConfirmedRequirement } from '../components/ConfirmRequirementsModal';
@@ -419,7 +419,7 @@ export function useAtsRoasterController() {
   const handleImportTalentLensResume = (text: string, fileName: string) => {
     userClearedResumeRef.current = false;
     setResumeText(text);
-    setResumeFileName(fileName || DEMO_TALENTLENS_RESUME.fileName);
+    setResumeFileName(fileName || 'TalentLens resume');
     setResumePageCount(1);
     setResumeSource('talentlens');
     setFileError(null);
