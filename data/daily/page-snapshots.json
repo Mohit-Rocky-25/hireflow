@@ -181,7 +181,7 @@
     "checkedOn": "2026-12-17"
   },
   "https://codeforces.com/": {
-    "hash": "92c1ab15352d8c67",
+    "hash": "5445ad359ea892ec",
     "lines": [
       "Computer Science and AI BSc program at Neapolis University Pafos invites school students to the JetBrains Youth Math Challenge on February 14, 2027, from 09:00 to 13:00 UTC .",
       "Educational Codeforces Round 197 (Rated for Div. 2) will start on Dec/14/2026 17:35 (Moscow time) .",
@@ -195,7 +195,7 @@
       "Polygon: What's New, January–December 2026",
       "Register before February 13, 2027 . Each team member must register individually.",
       "Register your team by 30 December for the €147 Osijek early-bird fee . As a reminder, our Hong Kong edition runs on 2–8 January . Both sites use the same contests, so please choose one.",
-      "Server time: Dec/17/2026 17:13:37 (g1).",
+      "Server time: Dec/17/2026 17:54:43 (i1).",
       "Start: December 8, 2026 at 11:00 UTC (UTC+0)",
       "Supported by We're happy to invite you back to OCPC 2027 Winter in Osijek ! This winter we'll meet at the University of Osijek, Croatia, from 30 January to 7 February . Join us onsite or online for seven five-hour ICPC-style contests, follo",
       "The API grew from 54 methods at the start of January to 80. New methods cover access management, materials, notes, issues, stress tests, deleting objects, invocation results, warnings and statement rendering. The new API documentation is at",
@@ -248,6 +248,11 @@
     "checkedOn": "2026-12-17"
   },
   "https://developers.google.com/season-of-docs": {
+    "hash": "da39a3ee5e6b4b0d",
+    "lines": [],
+    "checkedOn": "2026-12-17"
+  },
+  "https://efests.asme.org/": {
     "hash": "da39a3ee5e6b4b0d",
     "lines": [],
     "checkedOn": "2026-12-17"
@@ -950,17 +955,6 @@
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/ai-engineer": {
-    "hash": "fbf23fd438a0e1f0",
-    "lines": [
-      "All other job roles (12/1/2025 - 12/1/2026)",
-      "Enroll for free Starts Dec 17",
-      "· Reviewed on Apr 18, 2026",
-      "· Reviewed on Jan 21, 2026",
-      "· Reviewed on Jul 10, 2026"
-    ],
-    "checkedOn": "2026-12-17"
-  },
-  "https://www.coursera.org/professional-certificates/facebook-social-media-marketing": {
     "hash": "2f282b00980c7979",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
@@ -968,88 +962,97 @@
     ],
     "checkedOn": "2026-12-17"
   },
-  "https://www.coursera.org/professional-certificates/google-cybersecurity": {
-    "hash": "b38c51958605b372",
+  "https://www.coursera.org/professional-certificates/facebook-social-media-marketing": {
+    "hash": "e4d14e4dd404a7d2",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
       "Enroll for free Starts Dec 17",
-      "· Reviewed on Feb 16, 2026",
-      "· Reviewed on Jun 8, 2026",
-      "· Reviewed on Mar 23, 2026"
+      "· Reviewed on Jan 13, 2026",
+      "· Reviewed on May 25, 2026",
+      "· Reviewed on Sep 10, 2026"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "https://www.coursera.org/professional-certificates/google-cybersecurity": {
+    "hash": "2f282b00980c7979",
+    "lines": [
+      "All other job roles (12/1/2025 - 12/1/2026)",
+      "Enroll for free Starts Dec 17"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/google-ux-design": {
-    "hash": "7697153ca4d35b4d",
+    "hash": "c479b2c5e2925499",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
       "Enroll for free Starts Dec 17",
+      "· Reviewed on Aug 26, 2026",
+      "· Reviewed on Oct 19, 2026",
+      "· Reviewed on Oct 2, 2026",
       "¹ Lightcast™ US Job Postings (2025: Jan. 1, 2025 - Dec. 31, 2025)"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/ibm-data-science": {
-    "hash": "302650f53e204b05",
+    "hash": "34e57853f0e92696",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
       "Enroll for free Starts Dec 17",
-      "This Professional Certificate is open to everyone with any work and academic background. No prior computer programming experience is necessary, however, it may be helpful to be familiar with computers and high school math. For the last few ",
-      "· Reviewed on Jan 31, 2026",
-      "· Reviewed on Jun 7, 2026",
-      "· Reviewed on Mar 3, 2026"
+      "This Professional Certificate is open to everyone with any work and academic background. No prior computer programming experience is necessary, however, it may be helpful to be familiar with computers and high school math. For the last few "
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer": {
-    "hash": "2f282b00980c7979",
+    "hash": "3ac9d1a420bc70a6",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
-      "Enroll for free Starts Dec 17"
+      "Enroll for free Starts Dec 17",
+      "· Reviewed on Aug 1, 2026",
+      "· Reviewed on Feb 27, 2026",
+      "· Reviewed on Sep 18, 2026"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/meta-back-end-developer": {
-    "hash": "051e9206036a977e",
+    "hash": "42f7096b2c0fa960",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
       "Enroll for free Starts Dec 17",
-      "· Reviewed on Apr 6, 2026",
-      "· Reviewed on Jan 3, 2026",
-      "· Reviewed on Mar 26, 2026"
+      "· Reviewed on Jul 4, 2025"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/professional-certificates/meta-front-end-developer": {
-    "hash": "c4e29d874e6ef4c5",
+    "hash": "cc8b8e6c9e2bdef3",
     "lines": [
       "All other job roles (12/1/2025 - 12/1/2026)",
       "Enroll for free Starts Dec 17",
-      "· Reviewed on Apr 6, 2026",
-      "· Reviewed on Jan 18, 2026",
-      "· Reviewed on Jun 29, 2026"
+      "· Reviewed on Oct 16, 2025"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/specializations/ai-healthcare": {
-    "hash": "3a6fa9c9b9008402",
+    "hash": "828044eecc1998e3",
     "lines": [
-      "Enroll for free Starts Dec 17",
-      "· Reviewed on Jan 23, 2026",
-      "· Reviewed on Jul 21, 2026"
+      "Enroll for free Starts Dec 17"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/specializations/bioinformatics": {
-    "hash": "828044eecc1998e3",
+    "hash": "21e632bf0dff8e81",
     "lines": [
-      "Enroll for free Starts Dec 17"
+      "Enroll for free Starts Dec 17",
+      "· Reviewed on Jan 17, 2025"
     ],
     "checkedOn": "2026-12-17"
   },
   "https://www.coursera.org/specializations/genomic-data-science": {
-    "hash": "828044eecc1998e3",
+    "hash": "d44509ff53e62f00",
     "lines": [
-      "Enroll for free Starts Dec 17"
+      "Enroll for free Starts Dec 17",
+      "· Reviewed on Feb 1, 2025",
+      "· Reviewed on Feb 20, 2025",
+      "· Reviewed on May 31, 2026"
     ],
     "checkedOn": "2026-12-17"
   },
@@ -1074,9 +1077,9 @@
     "checkedOn": "2026-12-17"
   },
   "https://www.garp.org/frm": {
-    "hash": "a70bf7017eaaac64",
+    "hash": "69e27fc82120d21c",
     "lines": [
-      "Current time: 1797512855653 | Dec 17, 2026, 8:07:35 AM",
+      "Current time: 1797518521852 | Dec 17, 2026, 9:42:01 AM",
       "Early registration for the May 2027 FRM Exam is now open.",
       "End date: 1746748800000 | May 8, 2025, 8:00:00 PM",
       "Start date: 1744761600000 | Apr 15, 2025, 8:00:00 PM",
@@ -1145,8 +1148,10 @@
     "checkedOn": "2026-12-17"
   },
   "https://www.jpmorganchase.com/careers/explore-opportunities/programs/tfsg-hackathons": {
-    "hash": "da39a3ee5e6b4b0d",
-    "lines": [],
+    "hash": "104365a02475b37c",
+    "lines": [
+      "We are performing maintenance to improve your experience. During this time, some features of the career site, including submitting an application, may be temporarily unavailable."
+    ],
     "checkedOn": "2026-12-17"
   },
   "https://www.kaggle.com/competitions": {
