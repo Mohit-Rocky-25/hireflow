@@ -1,7 +1,8 @@
 // ============================================================
 // Careers Data Platform — Canonical Fresher & Campus Programs Master Dataset
 // Platform-wide source of truth for campus hiring, bands, CTC, eligibility & trajectories
-// Zero fabrication: all fields sourced from recorded official company portals & university JDs
+// Each program records the public pages it was written from (provenance.sources). The figures have not been
+// checked line by line against those pages; the UI says so (see DataBadge and CampusPrograms).
 // Generated on: 2026-10-10
 // ============================================================
 
