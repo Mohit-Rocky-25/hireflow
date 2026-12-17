@@ -1,0 +1,38 @@
+{
+  "_about": "Official pages the Pathways confirmation job (scripts/pathways/confirm-facts.ts) fetches for each subject. A fact counts as confirmed only if one of these pages, fetched live, states it in a quote the job finds word for word. Pages that fail to load are reported, never assumed. Add better official pages here and run the job again.",
+  "tcs-ninja": ["https://www.tcs.com/careers/india/tcs-fresher-hiring-nqt-2025", "https://www.tcs.com/careers/india/tcs-campus-hiring-dummy", "https://www.tcsion.com/hub/national-qualifier-test/"],
+  "tcs-digital": ["https://www.tcs.com/careers/india/tcs-fresher-hiring-nqt-2025", "https://www.tcs.com/careers/india/tcs-campus-hiring-dummy", "https://www.tcsion.com/hub/national-qualifier-test/"],
+  "infosys-se": ["https://www.infosys.com/careers/graduates.html", "https://www.infosys.com/careers.html"],
+  "infosys-sp": ["https://www.infosys.com/careers/graduates.html", "https://www.infosys.com/careers.html"],
+  "wipro-elite": ["https://careers.wipro.com/elite", "https://careers.wipro.com/careers-home"],
+  "cognizant-genc": ["https://careers.cognizant.com/in-en/genc/", "https://careers.cognizant.com/global-en/genc/", "https://careers.cognizant.com/in-en/"],
+  "cognizant-genc-elevate": ["https://careers.cognizant.com/in-en/genc/", "https://careers.cognizant.com/global-en/genc/", "https://careers.cognizant.com/in-en/"],
+  "accenture-ase": ["https://www.accenture.com/in-en/careers/local/freshers", "https://www.accenture.com/in-en/careers"],
+  "capgemini-analyst": ["https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/", "https://www.capgemini.com/in-en/careers/"],
+  "hcltech-get": ["https://www.hcltech.com/careers/freshers", "https://www.hcltech.com/careers"],
+  "ltimindtree-graduate": ["https://www.ltimindtree.com/careers/", "https://www.ltimindtree.com/careers/campus/"],
+  "tech-mahindra-ase": ["https://careers.techmahindra.com/", "https://www.techmahindra.com/careers/"],
+  "zoho-se": ["https://www.zoho.com/careers/", "https://www.zoho.com/careers/students.html"],
+  "freshworks-ase": ["https://www.freshworks.com/company/careers/", "https://careers.smartrecruiters.com/Freshworks"],
+  "bosch-get": ["https://www.bosch.in/careers/", "https://www.bosch.in/careers/students-and-graduates/"],
+  "tatamotors-get": ["https://www.tatamotors.com/careers/", "https://www.tatamotors.com/careers/campus/"],
+  "cisco-assoc-se": ["https://www.cisco.com/c/en/us/about/careers/working-at-cisco/students-and-new-graduate-programs.html", "https://jobs.cisco.com/"],
+  "american-express-analyst": ["https://www.americanexpress.com/en-in/careers/", "https://www.americanexpress.com/en-us/careers/students/"],
+  "target-engineer": ["https://india.target.com/careers", "https://corporate.target.com/careers"],
+  "walmart-sde": ["https://careers.walmart.com/", "https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html"],
+  "govt-incometax": [
+    "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "https://www.indiabudget.gov.in/budget2025-26/doc/Budget_Speech.pdf",
+    "https://incometaxindia.gov.in/Pages/i-am/individual.aspx"
+  ],
+  "govt-epfo": [
+    "https://www.pmindia.gov.in/en/latest-news/cabinet-approves-enhancement-of-epfo-wage-ceiling-from-rs-15000-to-rs-25000-per-month/",
+    "https://www.epfindia.gov.in/site_en/For_Employers.php",
+    "https://www.epfindia.gov.in/site_en/Contribution_Rates.php"
+  ],
+  "govt-labour": [
+    "https://labour.gov.in/sites/default/files/ss_code_gazette.pdf",
+    "https://labour.gov.in/sites/default/files/the_code_on_wages_2019_no._29_of_2019.pdf",
+    "https://labour.gov.in/whatsnew/labour-codes"
+  ]
+}
