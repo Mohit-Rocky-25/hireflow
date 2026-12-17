@@ -4,6 +4,7 @@
 // student waivers, timeline windows, verifiable resume evidence, & official citations.
 // ============================================================
 
+import { brokenLink } from '../../../../lib/linkHealth/linkHealth';
 import { DialogNav } from '../../../../components/common/DialogNav';
 import React, { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import {
@@ -244,6 +245,7 @@ export function OpportunityDetailModal({
   };
 
   const portalUrl = opportunity.directPortalUrl || opportunity.officialUrl;
+  const linkIssue = brokenLink(portalUrl);
   const syllabusUrl = opportunity.syllabusUrl || portalUrl;
   const isIndian = opportunity.isIndianFlagship || opportunity.id.includes('sih') || opportunity.id.includes('grid');
 
@@ -340,6 +342,14 @@ export function OpportunityDetailModal({
             <DialogNav onClose={onClose} closeLabel="Close detail view" className="shrink-0" />
           </div>
         </div>
+
+        {linkIssue && (
+          <div role="note" className="border-t border-amber-500/30 bg-amber-500/10">
+            <p className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-xs sm:text-sm text-amber-200">
+              The official link did not work in our daily checks since {linkIssue.since} ({linkIssue.reason}). Search the organiser&apos;s website if it still fails.
+            </p>
+          </div>
+        )}
 
         {/* 6 Tab Navigation Bar inside Sticky Bar */}
         <div className="border-t border-border/80 bg-surface-2/40">

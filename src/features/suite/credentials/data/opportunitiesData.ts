@@ -8,7 +8,7 @@ import { OpportunityRecord, RawOpportunityRecord } from '../types';
 import { INDIAN_FLAGSHIP_OPPORTUNITIES } from './indianOpportunitiesData';
 import { RESEARCHED_MARKET_OPPORTUNITIES } from './researchedOpportunitiesData';
 import { enrichOpportunityWithCuratedBrief } from './curatedBriefsPayload';
-import { applyVerifiedCorrection, mergeDuplicates, normaliseRecord } from './catalogNormalize';
+import { applyDailyUpdate, applyVerifiedCorrection, mergeDuplicates, normaliseRecord } from './catalogNormalize';
 import { EXPANDED_OPPORTUNITIES } from './expandedOpportunitiesData';
 
 export { INDIAN_FLAGSHIP_OPPORTUNITIES, RESEARCHED_MARKET_OPPORTUNITIES };
@@ -1977,7 +1977,7 @@ const assembled = mergeDuplicates([
   ...INDIAN_FLAGSHIP_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
   ...RESEARCHED_MARKET_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
   ...EXPANDED_OPPORTUNITIES.map(enrichOpportunityWithCuratedBrief),
-]).map(applyVerifiedCorrection).map(normaliseRecord);
+]).map(applyVerifiedCorrection).map((o) => applyDailyUpdate(o)).map(normaliseRecord);
 
 // Removed after the December 2026 fact-check: no organiser page could be found
 // (only aggregator listings or posts), or the exam was retired and replaced.

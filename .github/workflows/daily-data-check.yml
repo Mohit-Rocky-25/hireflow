@@ -1,0 +1,99 @@
+name: Daily data check
+
+# Every morning: checks every opportunity and campus-program link, watches the dated text on
+# official pages, and posts a report on the "Daily data report" issue. New dates are never
+# published by this workflow: with a GEMINI_API_KEY secret it opens a pull request with
+# proposed dates (each with the quote it came from), and the owner merges it.
+# Script and rules: scripts/daily/. Notes: docs/DAILY_DATA_CHECK.md.
+
+on:
+  schedule:
+    - cron: '47 0 * * *' # 00:47 UTC = 06:17 IST, after the daily job sync
+  workflow_dispatch:
+
+concurrency:
+  group: daily-data-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  check:
+    name: Check links and official-page dates
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Check links and watch official pages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npx tsx scripts/daily/run-daily-check.ts
+
+      - name: Type check (exit without pushing on failure)
+        run: npx tsc --noEmit
+
+      - name: Commit link health and page snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/linkHealth.generated.json data/daily/page-snapshots.json
+          if git diff --staged --quiet; then
+            echo "No changes."
+          else
+            git commit -m "data(daily): link health and official-page watch [skip ci]"
+            git pull --rebase origin ${{ github.ref_name }}
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
+      - name: Open a pull request with proposed dates
+        if: hashFiles('date-proposals.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="data/dates-$(date -u +%F)"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Branch $branch already exists; skipping."
+            exit 0
+          fi
+          git switch -c "$branch"
+          npx tsx scripts/daily/apply-proposals.ts date-proposals.json
+          npx tsc --noEmit
+          npx vitest run tests/unit/dailyData.test.ts
+          git add src/features/suite/credentials/data/dailyUpdates.json
+          git commit -m "data(dates): proposed next-cycle dates from official pages"
+          git push -u origin "$branch"
+          url=$(gh pr create --base "${{ github.ref_name }}" --head "$branch" \
+            --title "data(dates): new dates found on official pages ($(date -u +%F))" \
+            --body-file date-proposals.md)
+          printf '\n**Pull request with proposed dates:** %s\n' "$url" >> daily-report.md
+
+      - name: Post the daily report
+        if: always() && hashFiles('daily-report.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create daily-data-report --color 0E8A16 --description "Daily data check reports" --force
+          issue=$(gh issue list --label daily-data-report --state open --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then
+            gh issue create --title "Daily data report" --label daily-data-report \
+              --body "The daily data check (.github/workflows/daily-data-check.yml) adds a comment here every morning."
+            issue=$(gh issue list --label daily-data-report --state open --json number --jq '.[0].number')
+          fi
+          gh issue comment "$issue" --body-file daily-report.md
