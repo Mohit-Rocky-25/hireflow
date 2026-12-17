@@ -4,7 +4,7 @@
 // Clean Linear-style typography & telemetry (No vibe-coded icons)
 // ============================================================
 import { Footer3DWordmark } from '../features/landing/Footer3DWordmark';
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../components/common/PublicNavbar';
 import { HireFlowLogo } from '../components/brand/HireFlowLogo';
@@ -14,9 +14,9 @@ import { CompanyLogo } from '../components/common/CompanyLogo';
 import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
-import { EvidenceLedger } from '../features/landing/EvidenceLedger';
+import { HeroScan } from '../features/landing/HeroScan';
 import { MotionConfig, motion } from 'motion/react';
-import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor } from '../features/landing/landingMotion';
+import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor, useIntroDone } from '../features/landing/landingMotion';
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
@@ -24,6 +24,8 @@ const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
 export function LandingPage() {
+  const heroRef = useRef<HTMLElement>(null);
+  const play = useIntroDone();
   return (
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-volt selection:text-black">
@@ -31,90 +33,95 @@ export function LandingPage() {
       <PublicNavbar />
 
       {/* ── 1. Marketing Hero Section ── */}
-      <section className="relative overflow-hidden pt-[120px] pb-[72px] sm:pt-[140px] sm:pb-[96px] bg-black">
-        {/* Fine grid that fades out, and a slow volt glow drifting behind the headline */}
+      <section ref={heroRef} className="relative overflow-hidden pt-[112px] pb-[72px] sm:pt-[136px] sm:pb-[96px] bg-black">
+        {/* Fine grid fading out from the headline, and two slow glows */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-40"
           style={{
             backgroundImage: 'linear-gradient(#282824 1px, transparent 1px), linear-gradient(90deg, #282824 1px, transparent 1px)',
             backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 15%, transparent 75%)',
+            maskImage: 'radial-gradient(ellipse 70% 55% at 30% 30%, black 10%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 30% 30%, black 10%, transparent 75%)',
           }}
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[60px] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-volt/[0.07] blur-[130px]"
+          className="pointer-events-none absolute left-[-10%] top-[40px] h-[520px] w-[760px] rounded-full bg-volt/[0.06] blur-[120px] will-change-transform"
           animate={{ scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-8%] top-[240px] h-[420px] w-[520px] rounded-full bg-sky/[0.08] blur-[130px]"
+          className="pointer-events-none absolute right-[-6%] top-[120px] h-[460px] w-[560px] rounded-full bg-sky/[0.09] blur-[120px] will-change-transform"
           animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-[960px] mx-auto flex flex-col items-center">
-            
-            {/* Uppercase Section Overline */}
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE }}
-              className="text-[14px] sm:text-[15px] font-medium text-sky mb-6 select-none"
-            >
-              Candidate Career Decision Suite
-            </motion.p>
-
-            {/* Display Mega Headline */}
-            <h1 className="text-[44px] sm:text-[64px] md:text-[78px] lg:text-[88px] font-semibold text-white leading-[1.02] mb-8">
-              <RiseWords text="Take control of your" delay={0.1} />
-              <RiseWords text="career." delay={0.5} className="text-volt" />
-            </h1>
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.75, ease: EASE }}
-              className="text-[16px] sm:text-[18px] md:text-[20px] text-silver leading-relaxed mb-10 max-w-[680px] mx-auto font-normal"
-            >
-              Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
-              <strong className="text-white font-bold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
-              <strong className="text-white font-bold">{TOTAL_ROLES}</strong> entry-level roles across active recruiters, completely free.
-            </motion.p>
-
-            {/* Hero CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
-            >
-              <Link
-                to="/tools/resume-checker"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none"
+        <div className="relative max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-14 lg:gap-12 xl:gap-20 items-center">
+            {/* Left: the pitch */}
+            <div className="flex flex-col items-start text-left">
+              <motion.p
+                initial={{ opacity: 0, x: -12 }}
+                animate={play ? { opacity: 1, x: 0 } : undefined}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="inline-flex items-center gap-2 rounded-full border border-charcoal bg-near-black/70 pl-2 pr-3.5 py-1.5 text-[13.5px] sm:text-[14px] font-medium text-sky mb-7 select-none"
               >
-                Check my resume
-              </Link>
-              <Link to="/demo" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
-                Browse companies
-              </Link>
-              <Link to="/tools" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
-                All tools
-              </Link>
-            </motion.div>
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-sky" />
+                </span>
+                Candidate Career Decision Suite
+              </motion.p>
 
-            {/* Example scan: the hero's live piece, in Neon Volt colours */}
+              <h1 className="text-[44px] sm:text-[62px] lg:text-[68px] xl:text-[80px] font-semibold text-white leading-[1.02] tracking-[-0.02em] mb-7">
+                <RiseWords text="Take control of" delay={0.05} play={play} />
+                <br />
+                <RiseWords text="your" delay={0.23} play={play} />
+                <RiseWords text="career." delay={0.29} className="hf-hero-shine" play={play} />
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={play ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: 0.6, delay: 0.35, ease: EASE }}
+                className="text-[16px] sm:text-[18px] text-silver leading-relaxed mb-9 max-w-[560px] font-normal"
+              >
+                Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
+                <strong className="text-white font-bold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
+                <strong className="text-white font-bold">{TOTAL_ROLES}</strong> entry-level roles across active recruiters, completely free.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={play ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
+                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto"
+              >
+                <Link
+                  to="/tools/resume-checker"
+                  className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-sky select-none"
+                >
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-black/10 to-transparent translate-x-0 group-hover:translate-x-[320%] transition-transform duration-700 ease-out" />
+                  Check my resume
+                </Link>
+                <Link to="/demo" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-7 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
+                  Browse companies
+                </Link>
+                <Link to="/tools" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-7 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">
+                  All tools
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Right: the example scan, reading live */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
-              className="mt-12 sm:mt-16 w-full max-w-[580px] mx-auto text-left"
+              initial={{ opacity: 0, y: 30, rotateX: 12, scale: 0.96 }}
+              animate={play ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : undefined}
+              transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+              className="w-full max-w-[580px] mx-auto lg:mx-0 lg:justify-self-end pb-20"
             >
-              <EvidenceLedger startDelayMs={1500} />
+              <HeroScan trackRef={heroRef} play={play} />
             </motion.div>
           </div>
 

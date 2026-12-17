@@ -71,7 +71,19 @@ function barClass(level: LedgerLevel): string {
   }
 }
 
-export function EvidenceLedger({ startDelayMs = 500 }: { startDelayMs?: number } = {}) {
+export function EvidenceLedger({
+  startDelayMs = 500,
+  stepMs = STEP_MS,
+  onProgress,
+  paused = false,
+}: {
+  startDelayMs?: number;
+  stepMs?: number;
+  /** Called with the number of rows read so far (used by the hero's floating quote chip). */
+  onProgress?: (shown: number) => void;
+  /** Hold the scan until the page is visible (the hero waits for the opening screen). */
+  paused?: boolean;
+} = {}) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? LEDGER_ROWS.length : 0);
   const [run, setRun] = useState(0);
@@ -85,9 +97,14 @@ export function EvidenceLedger({ startDelayMs = 500 }: { startDelayMs?: number }
       return;
     }
     setShown(0);
-    const timers = LEDGER_ROWS.map((_, i) => window.setTimeout(() => setShown(i + 1), (run > 0 ? 300 : startDelayMs) + i * STEP_MS));
+    if (paused) return;
+    const timers = LEDGER_ROWS.map((_, i) => window.setTimeout(() => setShown(i + 1), (run > 0 ? 300 : startDelayMs) + i * stepMs));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [run, reduce, startDelayMs]);
+  }, [run, reduce, startDelayMs, stepMs, paused]);
+
+  useEffect(() => {
+    onProgress?.(shown);
+  }, [shown, onProgress]);
 
   const target = ledgerFit(LEDGER_ROWS.slice(0, shown));
   useEffect(() => {
@@ -118,9 +135,25 @@ export function EvidenceLedger({ startDelayMs = 500 }: { startDelayMs?: number }
             <span className="font-[family-name:var(--app-score-font)] text-[40px] sm:text-[44px] font-semibold text-[var(--app-ink)] tabular-nums">{display}</span>
             <span className="text-[13px] text-[var(--app-muted)] ml-1">Fit</span>
           </p>
-          <p className={`text-[13px] mt-1 transition-opacity duration-300 ${done ? 'opacity-100 text-[var(--app-accent-text)]' : 'opacity-0'}`}>
-            Grade {grade.letter}: {grade.text.toLowerCase()}
-          </p>
+          {done ? (
+            <motion.p
+              key={`grade-${run}`}
+              initial={reduce ? false : { opacity: 0, y: 6, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+              className="text-[13px] mt-1 text-[var(--app-accent-text)]"
+            >
+              Grade {grade.letter}: {grade.text.toLowerCase()}
+            </motion.p>
+          ) : (
+            <p className="text-[13px] mt-1 text-[var(--app-muted)] flex items-center justify-end gap-1.5">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--app-info)] opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--app-info)]" />
+              </span>
+              Reading resume
+            </p>
+          )}
         </div>
       </figcaption>
 
@@ -128,8 +161,20 @@ export function EvidenceLedger({ startDelayMs = 500 }: { startDelayMs?: number }
         {LEDGER_ROWS.map((row, i) => {
           const visible = i < shown;
           const isOpen = open === row.skill && row.quote !== null;
+          const justRead = !reduce && i === shown - 1;
           return (
-            <li key={row.skill} className="border-b border-[var(--app-line)] last:border-b-0">
+            <li key={row.skill} className="relative overflow-hidden rounded-xl border-b border-[var(--app-line)] last:border-b-0">
+              {/* A light sweeps across the row the moment it is read */}
+              {justRead && (
+                <motion.span
+                  key={`sweep-${run}-${i}`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky/25 to-transparent"
+                  initial={{ x: '-100%', opacity: 1 }}
+                  animate={{ x: '220%', opacity: 0.2 }}
+                  transition={{ duration: 0.7, ease: 'easeOut' }}
+                />
+              )}
               <button
                 type="button"
                 disabled={!visible || row.quote === null}

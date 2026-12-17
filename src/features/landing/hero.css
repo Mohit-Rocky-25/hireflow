@@ -1,0 +1,40 @@
+/* Hero scan frame (HeroScan.tsx). A large conic gradient spins behind a 1px gap round the card,
+   so a light travels along the edge. Only transform animates. */
+.hf-hero-frame {
+  overflow: hidden;
+  background: #262620;
+  isolation: isolate;
+}
+.hf-hero-beam {
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 230deg, rgba(124, 200, 255, 0.95) 300deg, rgba(250, 255, 105, 0.95) 335deg, transparent 360deg);
+  animation: hf-hero-spin 5s linear infinite;
+  will-change: transform;
+}
+@keyframes hf-hero-spin {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-hero-beam { animation: none; opacity: 0.4; }
+}
+
+/* "career." in the headline: the volt word with a light that passes over it now and then. */
+.hf-hero-shine {
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%),
+    linear-gradient(90deg, var(--color-volt), var(--color-volt));
+  background-size: 250% 100%, 100% 100%;
+  background-position: 130% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hf-hero-shine 6s ease-in-out 1.2s infinite;
+}
+@keyframes hf-hero-shine {
+  0%, 30% { background-position: 130% 0, 0 0; }
+  60%, 100% { background-position: -30% 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-hero-shine { animation: none; }
+}
