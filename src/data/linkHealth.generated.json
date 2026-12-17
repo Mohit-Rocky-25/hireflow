@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-17",
-  "checked": 620,
+  "checked": 606,
   "problems": {
     "https://amazonwowindia.splashthat.com/": {
       "state": "blocked",
@@ -98,23 +98,11 @@
       "firstFailedOn": "2026-12-17",
       "failCount": 6
     },
-    "https://effi.saenis.org/?p=1837": {
-      "state": "broken",
-      "httpStatus": 404,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
-    },
     "https://effi.saenis.org/award-winners-list/": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
       "failCount": 6
-    },
-    "https://effi.saenis.org/documentation-package/": {
-      "state": "broken",
-      "httpStatus": 404,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
     },
     "https://fitt-iitd.in": {
       "state": "error",
@@ -284,23 +272,11 @@
       "firstFailedOn": "2026-12-17",
       "failCount": 6
     },
-    "https://public.walmart.com/content/converge/en_in.html": {
-      "state": "broken",
-      "httpStatus": 404,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
-    },
     "https://public.walmart.com/content/converge/en_in/sparkathon.html": {
       "state": "broken",
       "httpStatus": 404,
       "firstFailedOn": "2026-12-17",
       "failCount": 6
-    },
-    "https://public.walmart.com/content/converge/en_in/sparkathon/terms-conditions.html": {
-      "state": "broken",
-      "httpStatus": 404,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
     },
     "https://sih.gov.in/": {
       "state": "blocked",
@@ -433,24 +409,6 @@
       "httpStatus": 403,
       "firstFailedOn": "2026-12-17",
       "failCount": 6
-    },
-    "https://www.daad.de/en/": {
-      "state": "error",
-      "httpStatus": null,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
-    },
-    "https://www.daad.in/en/": {
-      "state": "error",
-      "httpStatus": null,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
-    },
-    "https://www.daad.in/en/find-funding/scholarship-database/": {
-      "state": "error",
-      "httpStatus": null,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
     },
     "https://www.dyson.in/discover/2026-james-dyson-award-open-for-entries": {
       "state": "blocked",
@@ -757,12 +715,6 @@
       "httpStatus": null,
       "firstFailedOn": "2026-12-17",
       "failCount": 2
-    },
-    "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015295": {
-      "state": "error",
-      "httpStatus": null,
-      "firstFailedOn": "2026-12-17",
-      "failCount": 1
     },
     "https://www2.fundsforngos.org/innovation/call-for-entries-james-dyson-award/": {
       "state": "blocked",

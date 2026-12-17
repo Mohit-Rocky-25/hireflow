@@ -91,10 +91,6 @@ for (const o of ALL_OPPORTUNITIES) {
     watch.set(portal.trim(), list);
   }
 }
-// Temporary: candidate replacement pages to test live (file removed once the links are fixed).
-const PROBE_FILE = path.join('scripts', 'daily', 'probe-urls.json');
-if (fs.existsSync(PROBE_FILE)) for (const u of readJson<string[]>(PROBE_FILE, [])) addLink(u, 'Probe: candidate replacement');
-
 // Campus programs shown on company pages (careers-core, 60 programs): their cited source pages.
 for (const p of PLATFORM_FRESHER_PROGRAMS) {
   for (const src of p.provenance?.sources ?? []) addLink(src.url, `Company campus program: ${p.programName}`);

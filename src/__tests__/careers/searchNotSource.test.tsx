@@ -22,8 +22,10 @@ describe('a web search is not a source', () => {
     expect(html).toMatch(/Estimated/);
   });
 
-  it('still labels a real high-confidence source Verified', () => {
+  it('labels a real high-confidence source Sourced, never Verified (figures are not checked against it)', () => {
     const html = renderToString(<DataBadge provenance={prov('https://www.tcs.com/careers/india') as any} />);
-    expect(html).toMatch(/Verified/);
+    expect(html).toMatch(/Sourced/);
+    expect(html).not.toMatch(/Verified/);
+    expect(html).not.toMatch(/Estimated/);
   });
 });

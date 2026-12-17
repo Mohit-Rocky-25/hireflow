@@ -2922,7 +2922,7 @@ export const RESEARCHED_MARKET_OPPORTUNITIES: RawOpportunityRecord[] = [
     "directPortalUrl": "https://www.outreachy.org",
     "validity": "Valid credential with verifiable transcript",
     "officialUrl": "https://www.outreachy.org",
-    "sourceUrl": "https://yuxi.bsky.elektrine.com/remote/outreachy@hachyderm.io",
+    "sourceUrl": "https://www.outreachy.org/docs/applicant/",
     "resumeValue": "high",
     "evidenceValue": "high",
     "portfolioValue": "high",
@@ -3026,10 +3026,10 @@ export const RESEARCHED_MARKET_OPPORTUNITIES: RawOpportunityRecord[] = [
       ],
       "sources": [
         {
-          "title": "Outreachy posts ($7,000 stipend; May 2026 window)",
-          "url": "https://yuxi.bsky.elektrine.com/remote/outreachy@hachyderm.io",
-          "type": "secondary",
-          "retrieved": "2026-10-14",
+          "title": "Outreachy applicant guide ($7,000 stipend; May-August and December-March cohorts)",
+          "url": "https://www.outreachy.org/docs/applicant/",
+          "type": "official",
+          "retrieved": "2026-12-17",
           "supports": [
             "stipend",
             "timeline"
