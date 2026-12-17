@@ -12,7 +12,7 @@
 //
 // Individual facts can be confirmed before that: scripts/pathways/confirm-facts.ts fetches
 // the official pages live and writes facts/confirmations.generated.json. A fact listed there
-// as "confirmed" shows the page's own quote; "differs" shows what the official page says.
+// as "confirmed" shows the page's own quote. "differs" goes to the review report only.
 // ============================================================
 
 import confirmationsFile from './facts/confirmations.generated.json';
@@ -42,7 +42,7 @@ export const CAMPUS_FACTS_NOTE =
   'These campus figures have not been confirmed on the companies’ own pages yet. Check with your placement cell or the company’s campus notice before you rely on a cutoff, stipend or bond.';
 
 export const STATUTORY_RULES_NOTE =
-  'These tax and EPF figures are being checked against official government pages. Treat the result as an estimate and confirm with a tax professional or your employer’s HR.';
+  'Most new-regime income-tax figures are confirmed on incometax.gov.in (look for the Confirmed tag). The EPF and gratuity figures could not be checked automatically because those government sites block automated checks. Treat the result as an estimate and confirm with a tax professional or your employer’s HR.';
 
 /** Whether a piece of evidence has been verified: the fact itself was confirmed live, or its whole data set was. */
 export function isEvidenceVerified(subjectId: string | undefined, rowId?: string): boolean {
