@@ -90,7 +90,7 @@ export function PrivacyPage() {
             <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice and filter choices are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
           </li>
           <li>
-            HireFlow sets no advertising or tracking cookies, so there is nothing to accept or decline. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
+            HireFlow sets no advertising or tracking cookies. The Privacy choices pop-up (also linked in the footer) lets you turn off the AI resume reading and the anonymous usage counts; both are remembered in this browser. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
           </li>
         </ul>
       </S>

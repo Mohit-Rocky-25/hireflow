@@ -170,6 +170,19 @@ export function useAtsRoasterController() {
       return null;
     }
   });
+  // A change made in the Privacy choices pop-up applies straight away.
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const v = localStorage.getItem('hireflow:ai-reading');
+        setAiPreference(v === 'on' || v === 'off' ? v : null);
+      } catch {
+        /* storage unavailable */
+      }
+    };
+    window.addEventListener('hireflow:privacy-change', sync);
+    return () => window.removeEventListener('hireflow:privacy-change', sync);
+  }, []);
   const useAiReading = signedIn && gatesActive() ? aiPreference !== 'off' : signedIn && aiPreference === 'on';
   const setUseAiReading = (on: boolean) => {
     if (on && !requireSignIn('ai_reading')) return;
