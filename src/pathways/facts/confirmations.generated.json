@@ -1,1 +1,1491 @@
-{ "generatedAt": null, "model": null, "rows": {} }
+{
+  "generatedAt": "2026-12-17T20:44:15.209Z",
+  "model": "gemini-3.5-flash-lite",
+  "rows": {
+    "accenture-ase-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-stage-name-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-bondMonths-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-bondAmount-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "accenture-ase-stipend-17": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-stage-name-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-bondMonths-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-bondAmount-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "american-express-analyst-stipend-16": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-stage-name-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-bondMonths-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-bondAmount-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "bosch-get-stipend-16": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "capgemini-analyst-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-maxActiveBacklogs-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-maxGapMonths-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-branches-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-degrees-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-eligibility-batchYears-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-stage-name-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-bondMonths-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-bondAmount-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cisco-assoc-se-stipend-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-percent10Min-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-percent12Min-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-maxActiveBacklogs-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-maxGapMonths-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-branches-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-degrees-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-eligibility-batchYears-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-stage-name-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-stage-name-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-bondMonths-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-bondAmount-16": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-stipend-17": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-bondMonths-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-bondAmount-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "cognizant-genc-elevate-stipend-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "freshworks-ase-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-epfo-epf-employeeRate-0": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-epfo-epf-wageCeiling-1": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-standardDeduction-0": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab1Max-1": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "Up to ₹ 4,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab1Rate-2": {
+      "status": "not_stated",
+      "note": "quote not found on the fetched page",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab2Max-3": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 8,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab2Rate-4": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "5% above ₹ 4,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab3Max-5": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 12,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab3Rate-6": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 20,000 + 10% above ₹ 8,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab4Max-7": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 16,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab4Rate-8": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 60,000 + 15% above ₹ 12,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab5Max-9": {
+      "status": "not_stated",
+      "note": "quote not found on the fetched page",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab5Rate-10": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 1,20,000 + 20% above ₹ 16,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab6Max-11": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 24,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab6Rate-12": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 2,00,000 + 25% above ₹ 20,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-newRegime-slab7Rate-13": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 3,00,000 + 30% above ₹ 24,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-rebate87A-threshold-14": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "Taxable income shall not exceed 12,00,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-rebate87A-maxRebate-15": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "₹ 60,000",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-incometax-tax-cessRate-16": {
+      "status": "confirmed",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+      "quote": "Health & Education cess @ 4%",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-labour-labour-wageDefinition-minRatio-0": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-labour-labour-wageDefinition-gratuityDays-1": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-labour-labour-wageDefinition-gratuityDivisor-2": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "govt-labour-labour-wageDefinition-gratuityVestingYears-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-bondMonths-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-bondAmount-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "hcltech-get-stipend-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-percent10Min-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-percent12Min-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-maxActiveBacklogs-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-maxGapMonths-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-branches-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-degrees-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-eligibility-batchYears-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-stage-name-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-stage-name-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-bondMonths-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-bondAmount-16": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-se-stipend-17": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-stage-name-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-bondMonths-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-bondAmount-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "infosys-sp-stipend-16": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-cgpaMin-3": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-cgpaScale-4": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-percentAggregateMin-5": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-maxActiveBacklogs-6": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-maxGapMonths-7": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-branches-8": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-degrees-9": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-eligibility-batchYears-10": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-stage-name-11": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-stage-name-12": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-bondMonths-13": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-bondAmount-14": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "ltimindtree-graduate-stipend-15": {
+      "status": "page_unavailable",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "target-engineer-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tatamotors-get-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-bondMonths-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-bondAmount-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-digital-stipend-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-percent10Min-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-percent12Min-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-maxActiveBacklogs-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-maxGapMonths-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-branches-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-degrees-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-eligibility-batchYears-12": {
+      "status": "differs",
+      "url": "https://www.tcsion.com/hub/national-qualifier-test/",
+      "quote": "Students passing between 2022-2028, who are looking for a job",
+      "pageValue": "2022-2028",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-stage-name-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-stage-name-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-bondMonths-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-bondAmount-17": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tcs-ninja-stipend-18": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-maxActiveBacklogs-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-maxGapMonths-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-branches-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-degrees-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-eligibility-batchYears-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "tech-mahindra-ase-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-maxActiveBacklogs-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-maxGapMonths-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-branches-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-degrees-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-eligibility-batchYears-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-stage-name-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-bondMonths-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-bondAmount-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "walmart-sde-stipend-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-percentAggregateMin-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-percent10Min-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-percent12Min-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-maxActiveBacklogs-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-maxGapMonths-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-branches-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-degrees-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-eligibility-batchYears-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-stage-name-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-bondMonths-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-bondAmount-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "wipro-elite-stipend-17": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-officialName-0": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-programName-1": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-programPageUrl-2": {
+      "status": "skipped",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-cgpaMin-3": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-cgpaScale-4": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-maxActiveBacklogs-5": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-maxGapMonths-6": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-branches-7": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-degrees-8": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-eligibility-batchYears-9": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-stage-name-10": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-stage-name-11": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-stage-name-12": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-stage-name-13": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-bondMonths-14": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-bondAmount-15": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    },
+    "zoho-se-stipend-16": {
+      "status": "not_stated",
+      "checkedOn": "2026-12-17"
+    }
+  }
+}
