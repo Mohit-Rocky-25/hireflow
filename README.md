@@ -43,7 +43,7 @@ HireFlow takes the opposite position:
 |---|---|---|
 | **ATS Resume Roaster** | `/tools/resume-checker` | Fit score (0–100) with an A–D grade and a score range, a separate resume-quality score, eligibility checks, requirement-by-requirement evidence quoted from your resume, a ranked "Fix first" list and grounded rewrites. Export to PDF, DOCX or Markdown. |
 | **TalentLens** | `/demo`, `/demo/company/:slug` | Your resume scored against 2,173 roles at 231 employers (live job-board openings, campus programs and representative role profiles) with the same V6 engine as the Roaster. |
-| **Pathways** | `/tools/pathways` | 20 campus hiring programs: eligibility, rounds and timelines, each fact citing its official source. |
+| **Pathways** | `/tools/pathways` | 20 campus hiring programs: eligibility checks and rounds. The program figures are not yet verified on official pages and are labelled so on the site (see `src/pathways/dataStatus.ts`). |
 | **Career Path** | `/tools/career-path/*` | Company levels, role ladders, switch paths and a dream-job roadmap; pay figures are labelled by how well they are sourced. |
 | **Build Briefs** | `/tools/build-briefs` | 164 portfolio project briefs, filterable by skill and matched to the gaps in your resume. |
 | **Opportunities** | `/tools/credential-engine` | Certifications, hackathons, fellowships and programs with official links; closed windows are hidden by default. |

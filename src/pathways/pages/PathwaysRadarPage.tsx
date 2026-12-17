@@ -3,6 +3,8 @@
 // Wireframe C13 Screen 1. Zero component arithmetic (Constitution E6).
 // ============================================================
 
+import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { usePagedList } from '../../hooks/usePagedList';
 import { ShowMoreButton } from '../../components/common/ShowMoreButton';
@@ -65,7 +67,7 @@ export const PathwaysRadarPage: React.FC = () => {
     meets: { label: 'Meets Criteria', className: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300' },
     check: { label: 'Check Details', className: 'bg-amber-950/80 border-amber-500/50 text-amber-300' },
     fails: { label: 'Does Not Meet', className: 'bg-rose-950/80 border-rose-500/50 text-rose-300' },
-    unknown: { label: 'No Data Published', className: 'bg-zinc-800 border-zinc-600 text-zinc-300' }
+    unknown: { label: 'No Data Recorded', className: 'bg-zinc-800 border-zinc-600 text-zinc-300' }
   };
 
   return (
@@ -74,6 +76,7 @@ export const PathwaysRadarPage: React.FC = () => {
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-8">
+        {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
           <div>
@@ -81,13 +84,13 @@ export const PathwaysRadarPage: React.FC = () => {
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
                 Fresher Campus Intelligence
               </span>
-              <span className="text-zinc-500 text-xs font-mono">{PATHWAYS_MANIFEST.totalPrograms} Verified Programs</span>
+              <span className="text-zinc-500 text-xs font-mono">{PATHWAYS_MANIFEST.totalPrograms} programs{CAMPUS_FACTS_VERIFIED ? '' : ', not yet verified'}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
               Pathways Eligibility Radar
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
-              Rule-based checks against published campus criteria. Each fact cites the official source it came from.
+              Rule-based checks against the campus criteria HireFlow has collected for each program.
             </p>
           </div>
 
@@ -286,7 +289,7 @@ export const PathwaysRadarPage: React.FC = () => {
 
                   <div className="pt-3 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono">
                     <div className="flex items-center gap-1.5">
-                      <EvidenceChip evidence={p.evidence['officialName']} label="Evidence" />
+                      <EvidenceChip evidence={p.evidence['officialName']} label="Source" />
                       <button
                         type="button"
                         onClick={() => setFeedbackSubjectId(p.id)}

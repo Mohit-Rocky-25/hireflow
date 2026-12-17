@@ -3,6 +3,8 @@
 // Wireframe C13 Screen 3. Zero component arithmetic (Constitution E6).
 // ============================================================
 
+import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
@@ -84,6 +86,7 @@ export const ActionPlanPage: React.FC = () => {
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
@@ -97,7 +100,7 @@ export const ActionPlanPage: React.FC = () => {
               Action Plan: Engineering Career Path
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-              Stays in your browser. Never uploaded. Derived from official stage types and your current profile.
+              Stays in your browser. Never uploaded. Built from the program's recorded stages and your current profile.
             </p>
           </div>
 
