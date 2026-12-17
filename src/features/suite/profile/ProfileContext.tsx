@@ -5,7 +5,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { CandidateProfile } from './types';
 import { SuiteStorage } from './storage';
-import { buildProfile, ManualProfileFields } from './buildProfile';
+import type { ManualProfileFields } from './buildProfile';
 
 interface ProfileContextType {
   profile: CandidateProfile | null;
@@ -14,7 +14,8 @@ interface ProfileContextType {
   setIsDrawerOpen: (open: boolean) => void;
   openDrawer: () => void;
   closeDrawer: () => void;
-  saveFromResumeText: (resumeText: string, manual?: ManualProfileFields) => CandidateProfile;
+  /** Builds the profile from resume text. The parser loads on first use, so it stays out of every page's start-up code. */
+  saveFromResumeText: (resumeText: string, manual?: ManualProfileFields) => Promise<CandidateProfile>;
   updateProfile: (updated: CandidateProfile) => void;
   clearProfile: () => void;
   exportAllData: () => void;
@@ -40,7 +41,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     reloadProfile();
   }, [reloadProfile]);
 
-  const saveFromResumeText = useCallback((resumeText: string, manual?: ManualProfileFields): CandidateProfile => {
+  const saveFromResumeText = useCallback(async (resumeText: string, manual?: ManualProfileFields): Promise<CandidateProfile> => {
+    const { buildProfile } = await import('./buildProfile');
     const built = buildProfile(resumeText, manual);
     SuiteStorage.saveProfile(built);
     setProfileState(built);

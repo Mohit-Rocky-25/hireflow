@@ -445,8 +445,15 @@ export default defineConfig({
           // forced into named chunks:
           // when they were, the bundler placed Vite's shared preload helper inside the 14 MB TalentLens chunk, so
           // every page preloaded it. Left alone, they become lazy chunks loaded only by the pages that use them.
-          if (id.includes('src/scoring') || id.includes('src/data/ats') || id.includes('src/config/scoring')) {
+          // Only the scoring spec that the site config reads at start-up is grouped. The scoring engine, its trace
+          // builder and fixtures used to be forced in here too, which put ~46 KB (gzip) on every page.
+          if (id.includes('src/scoring/spec') || id.includes('src/config/scoring')) {
             return 'ats-scoring-spec';
+          }
+          // Small config modules every page reads. Left alone they were bundled with the DOCX validator and its XML
+          // library, so every page downloaded that too.
+          if (id.includes('/src/config/')) {
+            return 'app-config';
           }
           if (id.includes('node_modules')) {
             if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {

@@ -11,7 +11,7 @@
 // JSZip is loaded only when a .docx is actually validated, so pages that merely import this module
 // (navbar, My Space) do not download the zip library.
 import type JSZip from 'jszip';
-import { DOMParser } from '@xmldom/xmldom';
+import type { DOMParser as XmlDomParser } from '@xmldom/xmldom';
 import { LIMITS } from '../config/limits';
 import { PARSING_THRESHOLDS } from '../config/thresholds';
 
@@ -355,7 +355,11 @@ async function streamVerifyZipEntry(
 /**
  * Validates all Relationship elements inside a `.rels` XML payload.
  */
-function validateRelationshipsXml(relsXml: string, entryName: string): { valid: boolean; error?: string } {
+function validateRelationshipsXml(
+  DOMParser: typeof XmlDomParser,
+  relsXml: string,
+  entryName: string,
+): { valid: boolean; error?: string } {
   let relsDoc: Document;
   try {
     relsDoc = new DOMParser().parseFromString(relsXml, 'text/xml');
@@ -427,6 +431,8 @@ export async function validateDocxArchive(
   } catch {
     return { valid: false, error: 'File is corrupt or not a valid ZIP/DOCX archive.' };
   }
+  // Loaded here, not at the top of the file, so pages that never check a DOCX don't download the XML parser.
+  const { DOMParser } = await import('@xmldom/xmldom');
 
   const fileEntries = Object.entries(zip.files);
   if (fileEntries.length > DOCX_SECURITY_LIMITS.maxEntries) {
@@ -534,7 +540,7 @@ export async function validateDocxArchive(
       }
 
       if (lowerName.endsWith('.rels')) {
-        const relCheck = validateRelationshipsXml(xmlText, entry.name);
+        const relCheck = validateRelationshipsXml(DOMParser, xmlText, entry.name);
         if (!relCheck.valid) {
           return relCheck;
         }

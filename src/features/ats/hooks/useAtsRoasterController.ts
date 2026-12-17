@@ -15,7 +15,6 @@ import { ReportTabId } from '../components/TabBar';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../../../pages/demo/useTalentLensStore';
 import { useAtsToolStore } from '../../../store/tools/atsStore';
 import { WordLimitSource } from '../../../lib/config/limits';
-import { resolveTargetJob } from '../../career-path/resolveTargetJob';
 import { ConfirmedRequirement } from '../components/ConfirmRequirementsModal';
 import { analyzeJobDescription } from '../engine/jdAnalyzer';
 import type { JdAnalysis } from '../engine/types';
@@ -105,7 +104,9 @@ export function useAtsRoasterController() {
       const saved = useSavedJdStore.getState().getJdById(querySavedJdId);
       if (saved) return { text: saved.text, fileName: saved.title };
     }
-    return resolveTargetJob(queryCompanyId, queryRoleTitle, queryProgramId);
+    // A company/role/program link is resolved by the effect below, which loads the 2 MB company catalogue
+    // only when such a link is used.
+    return { text: '', fileName: null as string | null };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryCompanyId, queryRoleTitle, queryProgramId, querySavedJdId]);
 
@@ -241,15 +242,22 @@ export function useAtsRoasterController() {
         setResumeFileName(storedFile || null);
         setResumeSource('talentlens');
       }
+    }
 
-      if (!userClearedJobRef.current && !jobText) {
+    if ((compId || rTitle || pId) && !userClearedJobRef.current && !jobText) {
+      let cancelled = false;
+      void import('../../career-path/resolveTargetJob').then(({ resolveTargetJob }) => {
+        if (cancelled || userClearedJobRef.current) return;
         const resolved = resolveTargetJob(compId, rTitle, pId);
         if (resolved.text) {
-          setJobText(resolved.text);
+          setJobText((current) => current || resolved.text);
           setJobFileName(resolved.fileName);
           setJobSource('prefilled');
         }
-      }
+      });
+      return () => {
+        cancelled = true;
+      };
     }
   }, [searchParams]);
 

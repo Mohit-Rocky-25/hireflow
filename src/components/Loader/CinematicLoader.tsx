@@ -8,8 +8,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand/HireFlowLogo';
 import './CinematicLoader.css';
 
-const MIN_MS = 950;
-const MAX_MS = 2000;
+const MIN_MS = 600;
+const MAX_MS = 1600;
 const LEAVE_MS = 280;
 
 export interface CinematicLoaderProps {
@@ -53,7 +53,7 @@ export const CinematicLoader: React.FC<CinematicLoaderProps> = ({ onFinish, isAp
 
   useEffect(() => {
     if (minDone && isAppReady) {
-      const t = window.setTimeout(finish, 120);
+      const t = window.setTimeout(finish, 60);
       return () => window.clearTimeout(t);
     }
   }, [minDone, isAppReady, finish]);
