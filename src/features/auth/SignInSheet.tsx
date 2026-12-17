@@ -99,7 +99,7 @@ export function SignInSheet() {
               type="button"
               onClick={go}
               disabled={busy}
-              className="mt-7 w-full h-[52px] inline-flex items-center justify-center gap-3 rounded-2xl bg-white text-[#1f1f1f] text-[16px] font-semibold border border-[#dadce0] hover:bg-[#f8f9fa] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent-text)] cursor-pointer"
+              /* design-exception: Google sign-in button follows Google brand rules (white) */ className="mt-7 w-full h-[52px] inline-flex items-center justify-center gap-3 rounded-2xl bg-white text-[#1f1f1f] text-[16px] font-semibold border border-[#dadce0] hover:bg-[#f8f9fa] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent-text)] cursor-pointer"
             >
               <GoogleMark />
               {busy ? 'Opening Google…' : 'Continue with Google'}

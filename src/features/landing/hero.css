@@ -22,8 +22,8 @@
 /* "career." in the headline: the volt word with a light that passes over it now and then. */
 .hf-hero-shine {
   background-image:
-    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%),
-    linear-gradient(90deg, var(--color-volt), var(--color-volt));
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%), /* design-exception: hero headline shine */
+    linear-gradient(90deg, var(--color-volt), var(--color-volt)); /* design-exception: hero headline underline */
   background-size: 250% 100%, 100% 100%;
   background-position: 130% 0, 0 0;
   -webkit-background-clip: text;

@@ -137,7 +137,7 @@ export function CompanyRolesPage() {
         id: platformComp.id,
         name: platformComp.name,
         logo: platformComp.name[0]?.toUpperCase() || 'C',
-        gradient: 'from-zinc-900 via-zinc-800 to-black',
+        gradient: 'from-near-black via-hover-gray to-black',
         industry: platformComp.marketSegment || 'Technology',
         hq: platformComp.indiaOffices?.[0] || 'India',
         tier: platformComp.marketTier || 'Tier-1',
@@ -693,18 +693,18 @@ export function CompanyRolesPage() {
         {isAnalysisView && result && selectedRole && (
           <div ref={resultTopRef}>
             {latestTlAuditEntry && (
-              <div className="p-4 rounded bg-[#10100d] border border-neutral-800 text-xs font-mono mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 rounded bg-[#10100d] border border-charcoal text-xs font-mono mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {latestTlAuditEntry.delta ? (
                     <span className="px-2.5 py-1 rounded font-bold text-sm bg-[#faff69]/10 text-[#faff69] border border-[#faff69]/30">
                       {latestTlAuditEntry.delta.overallDeltaPts >= 0 ? `+${latestTlAuditEntry.delta.overallDeltaPts}%` : `${latestTlAuditEntry.delta.overallDeltaPts}%`}
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-400 text-[10px] uppercase">
+                    <span className="px-2 py-0.5 rounded bg-hover-gray text-silver text-[10px] uppercase">
                       Baseline Evaluation
                     </span>
                   )}
-                  <span className="text-neutral-300 font-semibold">
+                  <span className="text-foreground font-semibold">
                     {latestTlAuditEntry.delta
                       ? `${latestTlAuditEntry.delta.resolvedGapIds.length} gaps resolved · ${latestTlAuditEntry.delta.newGapIds.length} new`
                       : `${latestTlAuditEntry.gaps.length} target gaps identified`}
@@ -713,7 +713,7 @@ export function CompanyRolesPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     to="/my-space/scans"
-                    className="px-3 py-1.5 rounded border border-neutral-700 bg-[#141410] text-neutral-300 hover:text-white transition-colors"
+                    className="px-3 py-1.5 rounded border border-border-default bg-[#141410] text-foreground hover:text-white transition-colors"
                   >
                     Open in My Space
                   </Link>
@@ -800,7 +800,7 @@ export function CompanyRolesPage() {
 
         {/* Affirmative Trademark & Affiliation Disclaimer Footer */}
         <footer className="mt-6 pt-4 border-t border-charcoal text-center text-xs text-silver space-y-2 pb-6">
-          <p className="max-w-2xl mx-auto leading-relaxed text-zinc-400">
+          <p className="max-w-2xl mx-auto leading-relaxed text-silver">
             HireFlow is not affiliated with or endorsed by any company named. Names are used only to identify employers; trademarks belong to their owners.
           </p>
           <div className="flex items-center justify-center gap-4 text-[11px]">

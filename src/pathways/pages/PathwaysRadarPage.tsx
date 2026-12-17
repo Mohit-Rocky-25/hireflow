@@ -64,32 +64,32 @@ export const PathwaysRadarPage: React.FC = () => {
   }, [profile.cgpa, calcCompletedSems, calcTotalSems, calcTargetCgpa]);
 
   const statusBadges: Record<string, { label: string; className: string }> = {
-    meets: { label: 'Meets Criteria', className: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300' },
-    check: { label: 'Check Details', className: 'bg-amber-950/80 border-amber-500/50 text-amber-300' },
-    fails: { label: 'Does Not Meet', className: 'bg-rose-950/80 border-rose-500/50 text-rose-300' },
-    unknown: { label: 'No Data Recorded', className: 'bg-zinc-800 border-zinc-600 text-zinc-300' }
+    meets: { label: 'Meets Criteria', className: 'bg-success-bg/80 border-success-text/50 text-success-text' },
+    check: { label: 'Check Details', className: 'bg-warning-bg/80 border-warning-text/50 text-warning-text' },
+    fails: { label: 'Does Not Meet', className: 'bg-danger-bg/80 border-danger-text/50 text-danger-text' },
+    unknown: { label: 'No Data Recorded', className: 'bg-hover-gray border-border-strong text-foreground' }
   };
 
   return (
-    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col font-sans">
       <PublicNavbar />
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-8">
         {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-6">
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
                 Fresher Campus Intelligence
               </span>
-              <span className="text-zinc-500 text-xs font-mono">{PATHWAYS_MANIFEST.totalPrograms} programs{CAMPUS_FACTS_VERIFIED ? '' : ', not yet verified'}</span>
+              <span className="text-silver text-xs font-mono">{PATHWAYS_MANIFEST.totalPrograms} programs{CAMPUS_FACTS_VERIFIED ? '' : ', not yet verified'}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
               Pathways Eligibility Radar
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm text-silver mt-1 max-w-2xl">
               Rule-based checks against the campus criteria HireFlow has collected for each program.
             </p>
           </div>
@@ -97,13 +97,13 @@ export const PathwaysRadarPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/tools/pathways/offers"
-              className="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono text-white transition-colors"
+              className="px-3 py-2 rounded-lg bg-near-black hover:bg-hover-gray border border-border-default text-xs font-mono text-white transition-colors"
             >
               Offer Evaluator
             </Link>
             <Link
               to="/tools/pathways/plan"
-              className="px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-mono text-emerald-300 transition-colors"
+              className="px-3 py-2 rounded-lg bg-success-text/20 hover:bg-success-text/30 border border-success-text/40 text-xs font-mono text-success-text transition-colors"
             >
               Action Plan
             </Link>
@@ -111,25 +111,25 @@ export const PathwaysRadarPage: React.FC = () => {
         </div>
 
         {/* Section 1: CGPA Gap Calculator Widget */}
-        <section className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4">
+        <section className="p-5 rounded-2xl bg-black border border-charcoal space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-volt" aria-hidden="true" />
                 <span>CGPA Gap Bridge Calculator</span>
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-silver mt-0.5">
                 Calculates required future semester GPA using exact formula: R = (T·N - C·n) / (N - n)
               </p>
             </div>
-            <span className="text-[11px] font-mono text-zinc-400 bg-zinc-900 px-2 py-1 rounded">
+            <span className="text-[11px] font-mono text-silver bg-near-black px-2 py-1 rounded">
               Current: {profile.cgpa.toFixed(2)} CGPA
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div>
-              <label className="block text-[11px] font-mono text-zinc-400 mb-1">Target Cutoff CGPA</label>
+              <label className="block text-[11px] font-mono text-silver mb-1">Target Cutoff CGPA</label>
               <input
                 type="number"
                 step="0.1"
@@ -137,16 +137,16 @@ export const PathwaysRadarPage: React.FC = () => {
                 max="10"
                 value={calcTargetCgpa}
                 onChange={(e) => setCalcTargetCgpa(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs focus:border-volt"
+                className="w-full px-3 py-2 rounded-lg bg-near-black border border-border-default text-white font-mono text-xs focus:border-volt"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-zinc-400 mb-1">Completed Semesters (n)</label>
+              <label className="block text-[11px] font-mono text-silver mb-1">Completed Semesters (n)</label>
               <select
                 value={calcCompletedSems}
                 onChange={(e) => setCalcCompletedSems(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs focus:border-volt"
+                className="w-full px-3 py-2 rounded-lg bg-near-black border border-border-default text-white font-mono text-xs focus:border-volt"
               >
                 <option value={1}>Semester 1 (7 left)</option>
                 <option value={2}>Semester 2 (6 left)</option>
@@ -158,16 +158,16 @@ export const PathwaysRadarPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col justify-center">
-              <span className="text-[10px] font-mono uppercase text-zinc-400">Required Future Average</span>
+            <div className="p-3 rounded-xl bg-near-black border border-charcoal flex flex-col justify-center">
+              <span className="text-[10px] font-mono uppercase text-silver">Required Future Average</span>
               {cgpaGapResult.isAchieved ? (
-                <div className="text-emerald-400 font-bold text-sm font-mono mt-1 flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                <div className="text-success-text font-bold text-sm font-mono mt-1 flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-success-text" aria-hidden="true" />
                   <span>Already Achieved ({profile.cgpa} ≥ {calcTargetCgpa})</span>
                 </div>
               ) : !cgpaGapResult.isPossible ? (
-                <div className="text-rose-400 font-bold text-xs font-mono mt-1 flex items-center gap-1.5">
-                  <X className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
+                <div className="text-danger-text font-bold text-xs font-mono mt-1 flex items-center gap-1.5">
+                  <X className="w-3.5 h-3.5 text-danger-text" aria-hidden="true" />
                   <span>Exceeds 10.0 scale ({cgpaGapResult.requiredRemainingCgpa})</span>
                 </div>
               ) : (
@@ -189,8 +189,8 @@ export const PathwaysRadarPage: React.FC = () => {
                 onClick={() => setFilterStatus(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase transition-colors whitespace-nowrap cursor-pointer ${
                   filterStatus === st
-                    ? 'bg-white text-black font-semibold'
-                    : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
+                    ? 'bg-black !text-white border border-white/50 font-semibold'
+                    : 'bg-near-black text-silver hover:text-white border border-charcoal'
                 }`}
               >
                 {st}
@@ -204,7 +204,7 @@ export const PathwaysRadarPage: React.FC = () => {
               placeholder="Search companies or roles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-volt"
+              className="w-full px-3 py-1.5 rounded-lg bg-near-black border border-charcoal text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-volt"
             />
           </div>
         </div>
@@ -212,7 +212,7 @@ export const PathwaysRadarPage: React.FC = () => {
         {/* Section 3: Programs Grid */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredPrograms.length === 0 ? (
-            <div className="col-span-full p-8 text-center rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs font-mono">
+            <div className="col-span-full p-8 text-center rounded-2xl bg-black border border-charcoal text-silver text-xs font-mono">
               No programs match your current filter. Try selecting 'All' or clearing search.
             </div>
           ) : (
@@ -223,12 +223,12 @@ export const PathwaysRadarPage: React.FC = () => {
               return (
                 <div
                   key={p.id}
-                  className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800/80 hover:border-zinc-700 transition-all space-y-4 flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-black border border-charcoal/80 hover:border-border-default transition-all space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-silver">
                           {p.facts.officialName}
                         </span>
                         <h3 className="text-lg font-black text-white leading-snug">
@@ -241,27 +241,27 @@ export const PathwaysRadarPage: React.FC = () => {
                     </div>
 
                     {/* Criteria Snapshot */}
-                    <div className="grid grid-cols-2 gap-2.5 text-xs font-mono bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800/50">
+                    <div className="grid grid-cols-2 gap-2.5 text-xs font-mono bg-near-black/60 p-3.5 rounded-xl border border-charcoal/50">
                       <div>
-                        <span className="text-xs font-bold text-zinc-400 block mb-0.5">CGPA Cutoff</span>
+                        <span className="text-xs font-bold text-silver block mb-0.5">CGPA Cutoff</span>
                         <span className="text-sm font-bold text-white">
                           {elig.cgpaMin !== undefined ? `${elig.cgpaMin} / ${elig.cgpaScale || 10}` : 'Unstated'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-zinc-400 block mb-0.5">Active Backlogs</span>
+                        <span className="text-xs font-bold text-silver block mb-0.5">Active Backlogs</span>
                         <span className="text-sm font-bold text-white">
                           {elig.maxActiveBacklogs !== undefined ? `Max ${elig.maxActiveBacklogs}` : 'Unstated'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-zinc-400 block mb-0.5">Service Agreement</span>
+                        <span className="text-xs font-bold text-silver block mb-0.5">Service Agreement</span>
                         <span className="text-sm font-bold text-white">
                           {p.facts.bondMonths ? `${p.facts.bondMonths} Mo (${formatRupees(p.facts.bondAmount || 0)})` : 'Nil (0 Bond)'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-zinc-400 block mb-0.5">Stipend</span>
+                        <span className="text-xs font-bold text-silver block mb-0.5">Stipend</span>
                         <span className="text-sm font-bold text-volt">
                           {p.facts.stipend ? formatRupees(p.facts.stipend) : 'Unstated'}
                         </span>
@@ -270,10 +270,10 @@ export const PathwaysRadarPage: React.FC = () => {
 
                     {/* Caveats or Blocking Inputs */}
                     {ev.caveats.length > 0 && (
-                      <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs space-y-1 font-medium">
+                      <div className="p-3 rounded-lg bg-warning-bg/40 border border-warning-text/30 text-warning-text text-xs space-y-1 font-medium">
                         {ev.caveats.map((c, idx) => (
                           <p key={idx} className="leading-relaxed flex items-start gap-1.5">
-                            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+                            <AlertTriangle className="w-3.5 h-3.5 text-warning-text shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{c}</span>
                           </p>
                         ))}
@@ -281,19 +281,19 @@ export const PathwaysRadarPage: React.FC = () => {
                     )}
 
                     {ev.blockingInputs.length > 0 && (
-                      <div className="text-xs font-mono font-bold text-amber-300">
+                      <div className="text-xs font-mono font-bold text-warning-text">
                         Check these details: add {ev.blockingInputs.join(', ')} to settle this evaluation.
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono">
+                  <div className="pt-3 border-t border-charcoal/60 flex items-center justify-between text-xs font-mono">
                     <div className="flex items-center gap-1.5">
                       <EvidenceChip evidence={p.evidence['officialName']} label="Source" />
                       <button
                         type="button"
                         onClick={() => setFeedbackSubjectId(p.id)}
-                        className="text-zinc-400 hover:text-white text-[11px] underline cursor-pointer"
+                        className="text-silver hover:text-white text-[11px] underline cursor-pointer"
                       >
                         Report Error
                       </button>
@@ -301,7 +301,7 @@ export const PathwaysRadarPage: React.FC = () => {
 
                     <Link
                       to={`/tools/pathways/program/${p.id}`}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-near-black hover:bg-hover-gray text-foreground border border-border-default transition-colors"
                     >
                       View Details
                     </Link>

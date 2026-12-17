@@ -22,10 +22,10 @@ export function FreshnessBadge({
   if (verificationStatus === 'expired') {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-rose-500/15 text-rose-400 border-rose-500/30 ${className}`}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-danger-text/15 text-danger-text border-danger-text/30 ${className}`}
         title="Cycle ended or archived. Verify upcoming dates on official portal."
       >
-        {showIcon && <AlertCircle className="w-3 h-3 text-rose-400" />}
+        {showIcon && <AlertCircle className="w-3 h-3 text-danger-text" />}
         <span>Expired / Past Cycle</span>
       </span>
     );
@@ -34,10 +34,10 @@ export function FreshnessBadge({
   if (hasManualCheck) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-emerald-500/15 text-emerald-400 border-emerald-500/30 ${className}`}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-success-text/15 text-success-text border-success-text/30 ${className}`}
         title={`Manually checked on ${checkedOn}${checkedBy ? ` by ${checkedBy}` : ''}. Dates and eligibility subject to employer change.`}
       >
-        {showIcon && <ShieldCheck className="w-3 h-3 text-emerald-400" />}
+        {showIcon && <ShieldCheck className="w-3 h-3 text-success-text" />}
         <span>Last checked: {checkedOn}</span>
       </span>
     );
@@ -46,10 +46,10 @@ export function FreshnessBadge({
   // Honest default: details may be outdated
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-amber-500/15 text-amber-400 border-amber-500/30 ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border bg-warning-text/15 text-warning-text border-warning-text/30 ${className}`}
       title="Details may be outdated. Check the official page before applying."
     >
-      {showIcon && <Clock className="w-3 h-3 text-amber-400" />}
+      {showIcon && <Clock className="w-3 h-3 text-warning-text" />}
       <span>Details may be outdated</span>
     </span>
   );
@@ -94,10 +94,10 @@ export function DatesChangeNotice({ datesChangeYearly, className = '' }: DatesCh
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-medium ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-warning-text/10 border border-warning-text/25 text-warning-text dark:text-warning-text text-xs font-medium ${className}`}
       title="Dates change every year, check the official page before planning."
     >
-      <Calendar className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+      <Calendar className="w-3.5 h-3.5 text-warning-text shrink-0" />
       <span>Dates change every year, check the official page before planning.</span>
     </div>
   );

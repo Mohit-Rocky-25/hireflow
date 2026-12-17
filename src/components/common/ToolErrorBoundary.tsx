@@ -46,13 +46,13 @@ export class ToolErrorBoundary extends Component<Props, State> {
           <div className="flex items-center gap-3 pt-2">
             <button
               onClick={() => window.history.back()}
-              className="px-3 py-1.5 text-xs font-medium text-gray-300 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700 transition-colors"
+              className="px-3 py-1.5 text-xs font-medium text-foreground bg-hover-gray hover:bg-charcoal rounded-lg border border-border-default transition-colors"
             >
               Go Back
             </button>
             <a
               href="/"
-              className="px-3 py-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 underline"
+              className="px-3 py-1.5 text-xs font-medium text-info-text hover:text-info-text underline"
             >
               Return to Candidate Hub
             </a>

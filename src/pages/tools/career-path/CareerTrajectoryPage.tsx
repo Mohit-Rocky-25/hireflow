@@ -226,7 +226,7 @@ function RoleLadders() {
           variants={{ show: { transition: { staggerChildren: 0.1 } }, hide: {} }}
           className={`relative mt-10 grid grid-cols-1 gap-5 ${shown.length >= 4 ? 'lg:grid-cols-4' : shown.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}
         >
-          <span aria-hidden="true" className="absolute left-0 right-0 top-[22px] hidden h-px bg-gradient-to-r from-volt/60 via-sky/60 to-sky/0 lg:block" />
+          <span aria-hidden="true" className="absolute left-0 right-0 top-[22px] hidden h-px bg-volt/40 lg:block" />
           {shown.map((s) => (
             <motion.li
               key={s.step.index}
@@ -620,7 +620,7 @@ function SwitchPaths() {
                 <p className="font-serif text-[34px] text-white">{Math.round(path.overlap * 100)}%</p>
                 <div className="h-2 overflow-hidden rounded-full bg-charcoal">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-volt to-sky"
+                    className="h-full rounded-full bg-volt"
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.round(path.overlap * 100)}%` }}
                     transition={{ duration: 0.9, ease: EASE }}

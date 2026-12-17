@@ -100,10 +100,10 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
   const isLow = prov.confidence === 'low' || prov.confidence === 'unverified';
 
   const badgeColor = isHigh
-    ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+    ? 'bg-success-text/10 border-success-text/20 text-success-text'
     : isMed
-    ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
-    : 'bg-amber-500/10 border-amber-500/20 text-amber-400';
+    ? 'bg-info-text/10 border-info-text/20 text-info-text'
+    : 'bg-warning-text/10 border-warning-text/20 text-warning-text';
 
   return (
     <div className="relative inline-block text-left">
@@ -114,7 +114,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
         title={`Last checked ${prov.lastVerified} · ${prov.sources?.length || 0} sources`}
       >
         {isHigh ? (
-          <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" />
+          <ShieldCheck className="w-3 h-3 text-success-text shrink-0" />
         ) : (
           <Info className="w-3 h-3 text-current shrink-0" />
         )}
@@ -129,35 +129,35 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
       {/* Interactive Sources Popover */}
       {showPopover && showSources && (
         <div
-          className="absolute z-50 left-0 mt-1.5 w-72 rounded-xl bg-neutral-900 border border-neutral-800 p-3 shadow-xl text-xs text-neutral-200 animate-fade-in"
+          className="absolute z-50 left-0 mt-1.5 w-72 rounded-xl bg-near-black border border-charcoal p-3 shadow-xl text-xs text-foreground animate-fade-in"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-neutral-800">
-            <span className="font-semibold text-neutral-100">Data Provenance</span>
-            <span className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-charcoal">
+            <span className="font-semibold text-foreground">Data Provenance</span>
+            <span className="text-[10px] uppercase font-bold text-silver tracking-wider">
               {prov.confidence} Confidence
             </span>
           </div>
 
           <div className="space-y-1.5 mb-2">
-            <div className="text-[11px] text-neutral-400">
-              Last verified: <span className="text-neutral-200">{prov.lastVerified}</span>
+            <div className="text-[11px] text-silver">
+              Last verified: <span className="text-foreground">{prov.lastVerified}</span>
             </div>
             {prov.stale && (
-              <div className="flex items-center gap-1 text-[11px] text-amber-400">
+              <div className="flex items-center gap-1 text-[11px] text-warning-text">
                 <AlertCircle className="w-3 h-3" />
                 <span>Notice: Record may be pending next cycle review.</span>
               </div>
             )}
           </div>
 
-          <div className="font-medium text-neutral-300 text-[11px] mb-1">Recorded Sources:</div>
+          <div className="font-medium text-foreground text-[11px] mb-1">Recorded Sources:</div>
           <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
             {prov.sources && prov.sources.length > 0 ? (
               prov.sources.map((src, i) => (
-                <div key={i} className="p-2 rounded-lg bg-neutral-800/60 border border-neutral-700/50 space-y-1">
-                  <div className="font-medium text-neutral-200 text-xs leading-snug">{src.title}</div>
-                  <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-0.5">
+                <div key={i} className="p-2 rounded-lg bg-hover-gray/60 border border-border-default/50 space-y-1">
+                  <div className="font-medium text-foreground text-xs leading-snug">{src.title}</div>
+                  <div className="flex items-center justify-between text-[10px] text-silver pt-0.5">
                     <span>{src.publisher} ({isSearchUrl(src.url) ? "web search" : src.type})</span>
                     <div className="flex items-center gap-2">
                       {src.url && (
@@ -165,7 +165,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 text-blue-400 hover:text-blue-300 font-semibold underline"
+                          className="inline-flex items-center gap-0.5 text-info-text hover:text-info-text font-semibold underline"
                           title={isSearchUrl(src.url) ? 'Search the web for this' : 'Open the source page'}
                         >
                           {isSearchUrl(src.url) ? 'Search the web' : 'Source page'} <ExternalLink className="w-2.5 h-2.5" />
@@ -175,7 +175,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
                         href={`https://www.google.com/search?q=${encodeURIComponent(`${src.publisher} ${src.title} campus careers official`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-emerald-400 hover:text-emerald-300 font-medium"
+                        className="inline-flex items-center gap-0.5 text-success-text hover:text-success-text font-medium"
                         title="If company season page moved, search live campus drive"
                       >
                         Search Live
@@ -185,18 +185,18 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
                 </div>
               ))
             ) : (
-              <div className="text-neutral-400 italic">No external sources listed.</div>
+              <div className="text-silver italic">No external sources listed.</div>
             )}
           </div>
 
-          <div className="mt-2 text-[10px] text-neutral-400 leading-tight border-t border-neutral-800 pt-1.5">
-            Tip: Corporate portals frequently archive past seasonal links. If an employer's URL moved, click <span className="text-emerald-400 font-semibold">Search Live</span> for the latest recruitment cycle.
+          <div className="mt-2 text-[10px] text-silver leading-tight border-t border-charcoal pt-1.5">
+            Tip: Corporate portals frequently archive past seasonal links. If an employer's URL moved, click <span className="text-success-text font-semibold">Search Live</span> for the latest recruitment cycle.
           </div>
 
           <button
             type="button"
             onClick={() => setShowPopover(false)}
-            className="mt-2.5 w-full py-1 text-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors"
+            className="mt-2.5 w-full py-1 text-center rounded-lg bg-hover-gray hover:bg-charcoal text-foreground text-[11px] transition-colors"
           >
             Close
           </button>

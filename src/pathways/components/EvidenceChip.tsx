@@ -19,7 +19,7 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
 
   if (!evidence) {
     return (
-      <span className="inline-flex items-center text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">
+      <span className="inline-flex items-center text-xs px-2 py-0.5 rounded bg-hover-gray text-silver font-mono">
         {label || 'Unstated'}
       </span>
     );
@@ -34,23 +34,23 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded bg-amber-950/50 border border-amber-500/40 text-amber-200 hover:bg-amber-900/50 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded bg-warning-bg/50 border border-warning-text/40 text-warning-text hover:bg-warning-bg/50 transition-colors cursor-pointer"
           title="This figure has not been verified"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-warning-text" />
           <span>Not verified</span>
         </button>
         {isOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-            <div role="dialog" aria-label="About this figure" className="absolute z-50 left-0 mt-2 w-72 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 shadow-2xl text-left text-xs text-zinc-200">
-              <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
-                <span className="font-semibold text-amber-300 text-[12px]">Not verified</span>
-                <button type="button" onClick={() => setIsOpen(false)} className="text-zinc-400 hover:text-white p-0.5 cursor-pointer" aria-label="Close">
+            <div role="dialog" aria-label="About this figure" className="absolute z-50 left-0 mt-2 w-72 p-3.5 rounded-xl bg-black border border-border-default shadow-2xl text-left text-xs text-foreground">
+              <div className="flex items-center justify-between pb-2 border-b border-charcoal">
+                <span className="font-semibold text-warning-text text-[12px]">Not verified</span>
+                <button type="button" onClick={() => setIsOpen(false)} className="text-silver hover:text-white p-0.5 cursor-pointer" aria-label="Close">
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
-              <p className="mt-2 leading-relaxed text-zinc-300">{note}</p>
+              <p className="mt-2 leading-relaxed text-foreground">{note}</p>
             </div>
           </>
         )}
@@ -63,10 +63,10 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60 transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded bg-success-bg/60 border border-success-text/40 text-success-text hover:bg-success-bg/60 transition-colors cursor-pointer"
         title="Click to view primary source evidence"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
         <span>{label || 'Sourced'}</span>
       </button>
 
@@ -76,15 +76,15 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="absolute z-50 left-0 mt-2 w-80 p-4 rounded-xl bg-zinc-950 border border-zinc-700 shadow-2xl text-left text-xs font-sans text-zinc-200 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
-              <span className="font-semibold text-emerald-400 font-mono uppercase tracking-wider text-[11px]">
+          <div className="absolute z-50 left-0 mt-2 w-80 p-4 rounded-xl bg-black border border-border-default shadow-2xl text-left text-xs font-sans text-foreground animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-2 border-b border-charcoal">
+              <span className="font-semibold text-success-text font-mono uppercase tracking-wider text-[11px]">
                 Primary Source Evidence
               </span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-zinc-400 hover:text-white p-0.5 cursor-pointer"
+                className="text-silver hover:text-white p-0.5 cursor-pointer"
                 aria-label="Close evidence"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -93,29 +93,29 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
 
             <div className="mt-2.5 space-y-2">
               <div>
-                <span className="text-[10px] text-zinc-400 uppercase font-mono block">Verbatim Sourced Snippet</span>
-                <blockquote className="mt-1 p-2 rounded bg-zinc-900 border-l-2 border-emerald-500 italic text-zinc-300 font-mono text-[11px] leading-relaxed">
+                <span className="text-[10px] text-silver uppercase font-mono block">Verbatim Sourced Snippet</span>
+                <blockquote className="mt-1 p-2 rounded bg-near-black border-l-2 border-success-text italic text-foreground font-mono text-[11px] leading-relaxed">
                   "{evidence.snippet}"
                 </blockquote>
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                 <div>
-                  <span className="text-[10px] text-zinc-400 uppercase font-mono block">Publisher Type</span>
-                  <span className="text-zinc-200 capitalize font-medium">{evidence.publisherType} ({evidence.sourceKind})</span>
+                  <span className="text-[10px] text-silver uppercase font-mono block">Publisher Type</span>
+                  <span className="text-foreground capitalize font-medium">{evidence.publisherType} ({evidence.sourceKind})</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-zinc-400 uppercase font-mono block">Extraction Method</span>
-                  <span className="text-zinc-200 capitalize font-medium">{evidence.extractedBy} (Deterministic Check)</span>
+                  <span className="text-[10px] text-silver uppercase font-mono block">Extraction Method</span>
+                  <span className="text-foreground capitalize font-medium">{evidence.extractedBy} (Deterministic Check)</span>
                 </div>
               </div>
 
               <div className="pt-1">
-                <span className="text-[10px] text-zinc-400 uppercase font-mono block">Last Verified Date</span>
-                <span className="text-zinc-300 font-mono text-[11px]">{evidence.retrievedAt.slice(0, 10)}</span>
+                <span className="text-[10px] text-silver uppercase font-mono block">Last Verified Date</span>
+                <span className="text-foreground font-mono text-[11px]">{evidence.retrievedAt.slice(0, 10)}</span>
               </div>
 
-              <div className="pt-2 border-t border-zinc-800/80">
+              <div className="pt-2 border-t border-charcoal/80">
                 <a
                   href={evidence.url}
                   target="_blank"

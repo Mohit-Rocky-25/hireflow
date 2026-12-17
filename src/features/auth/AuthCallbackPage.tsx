@@ -102,11 +102,11 @@ export const AuthCallbackPage: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-white p-6">
         <div className="max-w-md w-full rounded-xl border border-white/10 bg-[#121216] p-6 space-y-4">
-          <div className="text-xs font-mono uppercase tracking-wider text-rose-400">
+          <div className="text-xs font-mono uppercase tracking-wider text-danger-text">
             Authentication Notice
           </div>
           <h1 className="text-lg font-semibold">{errorInfo.title}</h1>
-          <p className="text-sm text-neutral-300 leading-relaxed">{errorInfo.detail}</p>
+          <p className="text-sm text-foreground leading-relaxed">{errorInfo.detail}</p>
           <div className="flex flex-wrap items-center gap-2 pt-2">
             {errorInfo.recoverable && (
               <button
@@ -134,7 +134,7 @@ export const AuthCallbackPage: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-white p-6">
       <div className="text-center space-y-3">
         <div className="w-8 h-8 rounded-full border-2 border-volt border-t-transparent animate-spin mx-auto" />
-        <p className="text-sm text-neutral-300">Verifying Google session &amp; syncing cloud data...</p>
+        <p className="text-sm text-foreground">Verifying Google session &amp; syncing cloud data...</p>
       </div>
     </div>
   );

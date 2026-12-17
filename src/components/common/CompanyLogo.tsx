@@ -46,7 +46,7 @@ export function CompanyLogo({
     config.rounded,
     'flex items-center justify-center flex-shrink-0 select-none overflow-hidden relative transition-all duration-200',
     lightTile
-      ? 'border border-neutral-300 bg-white'
+      ? 'border border-silver bg-white' /* design-exception: light tile behind dark brand logos */
       : showBorder ? 'border border-charcoal bg-[#141416]' : 'bg-transparent',
     interactive ? 'group-hover:border-volt/60 group-hover:scale-105' : '',
     className,

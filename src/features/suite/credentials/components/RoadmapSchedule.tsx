@@ -73,7 +73,7 @@ export function RoadmapSchedule({ roadmap, onSelectOpportunity }: Props) {
                 <p className="text-sm font-bold text-foreground">{w.focus}</p>
                 <ul className="mt-1 space-y-0.5">
                   {w.tasks.map((t, k) => (
-                    <li key={k} className={`text-xs ${t.startsWith('Deadline') ? 'text-amber-500 font-bold' : 'text-text-secondary'}`}>• {t}</li>
+                    <li key={k} className={`text-xs ${t.startsWith('Deadline') ? 'text-warning-text font-bold' : 'text-text-secondary'}`}>• {t}</li>
                   ))}
                 </ul>
               </div>
@@ -105,7 +105,7 @@ export function RoadmapSchedule({ roadmap, onSelectOpportunity }: Props) {
       )}
 
       {roadmap.notes.map((n) => (
-        <p key={n} className="flex items-start gap-2 text-xs text-text-secondary"><AlertTriangle className="w-3.5 h-3.5 mt-0.5 text-amber-500 shrink-0" />{n}</p>
+        <p key={n} className="flex items-start gap-2 text-xs text-text-secondary"><AlertTriangle className="w-3.5 h-3.5 mt-0.5 text-warning-text shrink-0" />{n}</p>
       ))}
     </section>
   );

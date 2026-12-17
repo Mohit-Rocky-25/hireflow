@@ -35,7 +35,7 @@ export function Skeleton({
       role="status"
       aria-label="Loading content..."
       style={style}
-      className={`animate-pulse bg-slate-800/80 ${variantClass} ${className}`}
+      className={`animate-pulse bg-hover-gray/80 ${variantClass} ${className}`}
     >
       <span className="sr-only">Loading...</span>
     </div>

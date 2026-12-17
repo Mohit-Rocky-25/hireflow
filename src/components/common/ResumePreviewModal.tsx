@@ -206,8 +206,8 @@ export function ResumePreviewModal({
             )}
 
             {/* Document Paper Content Area */}
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto bg-neutral-200">
-              <div className="bg-white text-neutral-900 border border-neutral-300 rounded-lg shadow-md p-5 sm:p-7 text-xs sm:text-sm font-mono leading-relaxed selection:bg-volt selection:text-black space-y-1 min-h-full">
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto bg-foreground">
+              <div /* design-exception: resume shown on paper, as it prints */ className="bg-white text-text-on-accent border border-silver rounded-lg shadow-md p-5 sm:p-7 text-xs sm:text-sm font-mono leading-relaxed selection:bg-volt selection:text-black space-y-1 min-h-full">
                 {resumeText ? (
                   highlightedLines.map((line, idx) => {
                     const isMatch = matchesSearch(line);
@@ -216,10 +216,10 @@ export function ResumePreviewModal({
                         key={idx}
                         className={`px-2 py-0.5 rounded transition-colors ${
                           isMatch
-                            ? 'bg-amber-200 text-neutral-950 font-bold border-l-4 border-amber-500'
+                            ? 'bg-warning-text text-text-on-accent font-bold border-l-4 border-warning-text'
                             : line.trim() === ''
                             ? 'h-3'
-                            : 'hover:bg-neutral-100'
+                            : 'hover:bg-foreground'
                         }`}
                       >
                         {line || '\u00A0'}
@@ -227,12 +227,12 @@ export function ResumePreviewModal({
                     );
                   })
                 ) : (
-                  <div className="text-center py-16 text-neutral-600">
+                  <div className="text-center py-16 text-silver">
                     <AlertTriangle className="w-8 h-8 text-danger mx-auto mb-2" />
-                    <p className="font-bold text-neutral-900">
+                    <p className="font-bold text-text-on-accent">
                       {isJd ? 'No job description text detected' : 'No resume text detected'}
                     </p>
-                    <p className="text-xs text-neutral-600 mt-1">
+                    <p className="text-xs text-silver mt-1">
                       {isJd ? 'Please attach or paste a job description to inspect.' : 'Please attach or paste a valid resume to inspect.'}
                     </p>
                   </div>

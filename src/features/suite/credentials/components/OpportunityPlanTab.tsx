@@ -263,7 +263,7 @@ export function OpportunityPlanTab({
 
           <div className="p-3 rounded-2xl bg-surface-2 border border-border space-y-1">
             <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
-              <IndianRupee className="w-3.5 h-3.5 text-emerald-500" />
+              <IndianRupee className="w-3.5 h-3.5 text-success-text" />
               <span>Student Budget Threshold</span>
             </label>
             <select
@@ -300,7 +300,7 @@ export function OpportunityPlanTab({
 
           <div className="w-full h-2 rounded-full bg-surface overflow-hidden border border-border/80 flex">
             <div
-              className="h-full bg-emerald-500 transition-all duration-500"
+              className="h-full bg-success-text transition-all duration-500"
               style={{ width: `${completionPercentage}%` }}
             />
             <div
@@ -314,10 +314,10 @@ export function OpportunityPlanTab({
 
         {/* Overload Warning if user has >= 3 disparate certifications */}
         {planResult.overloadWarning && (
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-warning-text/10 border border-warning-text/30 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-warning-text dark:text-warning-text">
                 Avoid Credential Overload
               </h4>
               <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -329,10 +329,10 @@ export function OpportunityPlanTab({
 
         {/* Unrecognized Role Warning — shown when typed role didn't match any path */}
         {planResult.unrecognizedRoleWarning && (
-          <div className="p-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-warning-text/10 border border-warning-text/30 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-warning-text dark:text-warning-text">
                 Role Not Recognized
               </h4>
               <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -394,7 +394,7 @@ export function OpportunityPlanTab({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black text-xs border border-emerald-500/30">
+                <span className="w-8 h-8 rounded-xl bg-success-text/10 text-success-text dark:text-success-text flex items-center justify-center font-black text-xs border border-success-text/30">
                   30D
                 </span>
                 <div>
@@ -414,13 +414,13 @@ export function OpportunityPlanTab({
                 return (
                   <div
                     key={idx}
-                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-emerald-500/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
+                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-success-text/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
                   >
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-500/80" />
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-success-text/80" />
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-success-text/10 text-success-text dark:text-success-text border border-success-text/20">
                           Priority: {rec.priority.toUpperCase()}
                         </span>
                         <span className="text-xs text-text-secondary font-medium flex items-center gap-1">
@@ -440,20 +440,20 @@ export function OpportunityPlanTab({
                       {/* Interactive Verified Timeline & Year Placement */}
                       <div
                         onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                        className="p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all cursor-pointer group/time"
+                        className="p-3 rounded-2xl bg-success-text/10 hover:bg-success-text/20 border border-success-text/30 transition-all cursor-pointer group/time"
                         title="Click to view verified timeline schedule and official data sources"
                       >
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span className="text-[10px] font-black uppercase tracking-wider text-success-text dark:text-success-text flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                             <span>Verified Schedule</span>
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center group-hover/time:translate-x-0.5 transition-transform">
+                          <span className="text-[11px] font-bold text-success-text dark:text-success-text flex items-center group-hover/time:translate-x-0.5 transition-transform">
                             Timeline & Sources <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                           </span>
                         </div>
                         <p className="text-xs font-black text-foreground flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <Calendar className="w-3.5 h-3.5 text-success-text shrink-0" />
                           <span>{timeline.seasonLabel}</span>
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
@@ -487,7 +487,7 @@ export function OpportunityPlanTab({
                         <button
                           type="button"
                           onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                          className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-bold text-success-text dark:text-success-text hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Calendar className="w-3 h-3" />
                           <span>Timeline</span>
@@ -508,7 +508,7 @@ export function OpportunityPlanTab({
 
                       <button
                         onClick={() => handleAddRecommendationToPlan(rec.opportunity, '30_day')}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-bold hover:bg-hover-gray transition-colors cursor-pointer shrink-0 border border-white/25"
                       >
                         {savedItems.some((s) => s.opportunityId === rec.opportunity.id)
                           ? 'Saved in Plan'
@@ -525,7 +525,7 @@ export function OpportunityPlanTab({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-black text-xs border border-indigo-500/30">
+                <span className="w-8 h-8 rounded-xl bg-info-text/10 text-info-text dark:text-info-text flex items-center justify-center font-black text-xs border border-info-text/30">
                   60D
                 </span>
                 <div>
@@ -545,13 +545,13 @@ export function OpportunityPlanTab({
                 return (
                   <div
                     key={idx}
-                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-indigo-500/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
+                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-info-text/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
                   >
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-indigo-500/80" />
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-info-text/80" />
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-info-text/10 text-info-text dark:text-info-text border border-info-text/20">
                           Priority: {rec.priority.toUpperCase()}
                         </span>
                         <span className="text-xs text-text-secondary font-medium flex items-center gap-1">
@@ -571,20 +571,20 @@ export function OpportunityPlanTab({
                       {/* Interactive Verified Timeline & Year Placement */}
                       <div
                         onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                        className="p-3 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition-all cursor-pointer group/time"
+                        className="p-3 rounded-2xl bg-info-text/10 hover:bg-info-text/20 border border-info-text/30 transition-all cursor-pointer group/time"
                         title="Click to view verified timeline schedule and official data sources"
                       >
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span className="text-[10px] font-black uppercase tracking-wider text-info-text dark:text-info-text flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                             <span>Verified Schedule</span>
                           </span>
-                          <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 flex items-center group-hover/time:translate-x-0.5 transition-transform">
+                          <span className="text-[11px] font-bold text-info-text dark:text-info-text flex items-center group-hover/time:translate-x-0.5 transition-transform">
                             Timeline & Sources <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                           </span>
                         </div>
                         <p className="text-xs font-black text-foreground flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                          <Calendar className="w-3.5 h-3.5 text-info-text shrink-0" />
                           <span>{timeline.seasonLabel}</span>
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
@@ -618,7 +618,7 @@ export function OpportunityPlanTab({
                         <button
                           type="button"
                           onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                          className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-bold text-info-text dark:text-info-text hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Calendar className="w-3 h-3" />
                           <span>Timeline</span>
@@ -639,7 +639,7 @@ export function OpportunityPlanTab({
 
                       <button
                         onClick={() => handleAddRecommendationToPlan(rec.opportunity, '60_day')}
-                        className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-bold hover:bg-hover-gray transition-colors cursor-pointer shrink-0 border border-white/25"
                       >
                         {savedItems.some((s) => s.opportunityId === rec.opportunity.id)
                           ? 'Saved in Plan'
@@ -656,7 +656,7 @@ export function OpportunityPlanTab({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-black text-xs border border-blue-500/30">
+                <span className="w-8 h-8 rounded-xl bg-info-text/10 text-info-text dark:text-info-text flex items-center justify-center font-black text-xs border border-info-text/30">
                   90D
                 </span>
                 <div>
@@ -676,13 +676,13 @@ export function OpportunityPlanTab({
                 return (
                   <div
                     key={idx}
-                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-blue-500/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
+                    className="p-6 rounded-3xl bg-surface border-2 border-border shadow-xs hover:border-info-text/60 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
                   >
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500/80" />
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-info-text/80" />
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-info-text/10 text-info-text dark:text-info-text border border-info-text/20">
                           Priority: {rec.priority.toUpperCase()}
                         </span>
                         <span className="text-xs text-text-secondary font-medium flex items-center gap-1">
@@ -702,20 +702,20 @@ export function OpportunityPlanTab({
                       {/* Interactive Verified Timeline & Year Placement */}
                       <div
                         onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                        className="p-3 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 transition-all cursor-pointer group/time"
+                        className="p-3 rounded-2xl bg-info-text/10 hover:bg-info-text/20 border border-info-text/30 transition-all cursor-pointer group/time"
                         title="Click to view verified timeline schedule and official data sources"
                       >
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span className="text-[10px] font-black uppercase tracking-wider text-info-text dark:text-info-text flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                             <span>Verified Schedule</span>
                           </span>
-                          <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 flex items-center group-hover/time:translate-x-0.5 transition-transform">
+                          <span className="text-[11px] font-bold text-info-text dark:text-info-text flex items-center group-hover/time:translate-x-0.5 transition-transform">
                             Timeline & Sources <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                           </span>
                         </div>
                         <p className="text-xs font-black text-foreground flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                          <Calendar className="w-3.5 h-3.5 text-info-text shrink-0" />
                           <span>{timeline.seasonLabel}</span>
                         </p>
                         <div className="flex items-center justify-between text-[10px] text-text-secondary mt-1">
@@ -749,7 +749,7 @@ export function OpportunityPlanTab({
                         <button
                           type="button"
                           onClick={() => onSelectOpportunity(rec.opportunity, 'timeline')}
-                          className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-bold text-info-text dark:text-info-text hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Calendar className="w-3 h-3" />
                           <span>Timeline</span>
@@ -770,7 +770,7 @@ export function OpportunityPlanTab({
 
                       <button
                         onClick={() => handleAddRecommendationToPlan(rec.opportunity, '90_day')}
-                        className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-bold hover:bg-hover-gray transition-colors cursor-pointer shrink-0 border border-white/25"
                       >
                         {savedItems.some((s) => s.opportunityId === rec.opportunity.id)
                           ? 'Saved in Plan'
@@ -806,7 +806,7 @@ export function OpportunityPlanTab({
                     reloadSaved();
                   }
                 }}
-                className="text-xs font-bold text-red-500 hover:underline cursor-pointer"
+                className="text-xs font-bold text-danger-text hover:underline cursor-pointer"
               >
                 Clear All Tracked
               </button>
@@ -856,10 +856,10 @@ export function OpportunityPlanTab({
                       <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                         <span
                           onClick={() => onSelectOpportunity(opp, 'timeline')}
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 font-bold cursor-pointer hover:bg-emerald-500/20"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-success-text/10 text-success-text dark:text-success-text border border-success-text/25 font-bold cursor-pointer hover:bg-success-text/20"
                           title="Click to view verified timeline schedule"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                           <Calendar className="w-3 h-3" />
                           <span>{timeline.seasonLabel}</span>
                         </span>
@@ -899,7 +899,7 @@ export function OpportunityPlanTab({
                         <button
                           type="button"
                           onClick={() => onSelectOpportunity(opp, 'timeline')}
-                          className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
+                          className="text-xs font-bold text-success-text dark:text-success-text hover:underline cursor-pointer flex items-center gap-1"
                         >
                           <Calendar className="w-3 h-3" />
                           <span>Timeline</span>
@@ -920,7 +920,7 @@ export function OpportunityPlanTab({
                         onChange={(e) => handleStatusChange(item.opportunityId, e.target.value as OpportunityPlanStatus)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold border focus:outline-none cursor-pointer ${
                           item.status === 'completed'
-                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                            ? 'bg-success-text/15 text-success-text dark:text-success-text border-success-text/30'
                             : item.status === 'in_progress'
                             ? 'bg-black !text-white border-white/25'
                             : 'bg-surface border-border text-text-secondary'
@@ -934,7 +934,7 @@ export function OpportunityPlanTab({
 
                       <button
                         onClick={() => handleRemoveSaved(item.opportunityId)}
-                        className="p-2 rounded-xl text-text-muted hover:text-red-500 hover:bg-surface border border-transparent hover:border-border transition-colors cursor-pointer"
+                        className="p-2 rounded-xl text-text-muted hover:text-danger-text hover:bg-surface border border-transparent hover:border-border transition-colors cursor-pointer"
                         title="Remove from plan"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1020,7 +1020,7 @@ export function OpportunityPlanTab({
                             <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
                               <span
                                 onClick={() => onSelectOpportunity(opp, 'timeline')}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 font-bold cursor-pointer hover:bg-emerald-500/20"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-success-text/10 text-success-text dark:text-success-text border border-success-text/25 font-bold cursor-pointer hover:bg-success-text/20"
                                 title="Click to view verified timeline schedule"
                               >
                                 <Calendar className="w-3 h-3" />
@@ -1045,7 +1045,7 @@ export function OpportunityPlanTab({
                               <button
                                 type="button"
                                 onClick={() => onSelectOpportunity(opp, 'timeline')}
-                                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
+                                className="text-xs font-bold text-success-text dark:text-success-text hover:underline cursor-pointer flex items-center gap-1"
                               >
                                 <Calendar className="w-3 h-3" />
                                 <span>Timeline</span>

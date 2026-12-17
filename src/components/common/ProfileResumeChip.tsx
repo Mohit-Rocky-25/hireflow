@@ -86,7 +86,7 @@ export function ProfileResumeChip({
   // If no resume exists in profile, render unified empty state
   if (!currentEffective) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 my-4">
+      <div className="rounded-xl border border-charcoal bg-near-black/40 p-6 my-4">
         <EmptyState
           title="No Resume Added Yet"
           message="Add your engineering resume once to use it across the ATS Roaster, TalentLens and Career Trajectory."
@@ -102,29 +102,29 @@ export function ProfileResumeChip({
         >
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-slate-300 font-medium mb-1">Resume Version Label</label>
+              <label className="block text-foreground font-medium mb-1">Resume Version Label</label>
               <input
                 type="text"
                 placeholder="e.g. SDE Fresher 2026, Core ECE"
                 value={newResumeLabel}
                 onChange={(e) => setNewResumeLabel(e.target.value)}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-md border border-border-default bg-near-black px-3 py-2 text-white placeholder-slate-500 focus:border-success-text focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-slate-300 font-medium mb-1">Resume Text</label>
+              <label className="block text-foreground font-medium mb-1">Resume Text</label>
               <textarea
                 rows={12}
                 placeholder="Paste the full text of your resume here..."
                 value={newResumeText}
                 onChange={(e) => setNewResumeText(e.target.value)}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-white font-mono placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-md border border-border-default bg-near-black px-3 py-2 text-white font-mono placeholder-slate-500 focus:border-success-text focus:outline-none"
               />
             </div>
             <button
               type="button"
               onClick={handleAddNewResume}
-              className="w-full rounded-md bg-emerald-600 hover:bg-emerald-500 py-2.5 text-sm font-semibold text-white transition-colors"
+              className="w-full rounded-md bg-black hover:bg-hover-gray py-2.5 text-sm font-semibold text-white transition-colors border border-white/25"
             >
               Save Resume to Profile
             </button>
@@ -137,15 +137,15 @@ export function ProfileResumeChip({
   // Active resume exists: render compact context chip
   return (
     <>
-      <div className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-xs text-slate-300 shadow-sm">
-        <span className="font-mono text-[10px] px-1 py-0.2 bg-emerald-500/20 text-emerald-400 rounded font-bold">DOC</span>
+      <div className="inline-flex items-center gap-2 rounded-full border border-charcoal bg-near-black/90 px-3 py-1 text-xs text-foreground shadow-sm">
+        <span className="font-mono text-[10px] px-1 py-0.2 bg-success-text/20 text-success-text rounded font-bold">DOC</span>
         <span>
           Using: <strong className="text-white font-medium">{currentEffective.label}</strong>
         </span>
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="ml-1 text-emerald-400 hover:text-emerald-300 underline font-medium focus:outline-none"
+          className="ml-1 text-success-text hover:text-success-text underline font-medium focus:outline-none"
         >
           (change)
         </button>
@@ -161,7 +161,7 @@ export function ProfileResumeChip({
         <div className="space-y-5 text-xs">
           {/* Version list */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-2">
               Saved Versions ({resumeVersions.length}/5)
             </h4>
             <div className="space-y-2">
@@ -172,21 +172,21 @@ export function ProfileResumeChip({
                     key={v.id}
                     className={`flex items-center justify-between rounded-lg border p-3 transition-colors ${
                       isSelected
-                        ? 'border-emerald-600/70 bg-emerald-950/20'
-                        : 'border-slate-800 bg-slate-900/40 hover:bg-slate-900'
+                        ? 'border-success-border/70 bg-success-bg/20'
+                        : 'border-charcoal bg-near-black/40 hover:bg-near-black'
                     }`}
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-white text-sm">{v.label}</span>
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] bg-emerald-900/60 text-emerald-300 font-mono">
+                          <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] bg-success-bg/60 text-success-text font-mono">
                             <Check className="w-3 h-3" aria-hidden="true" />
                             Active
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-slate-400 text-[11px] font-mono">
+                      <p className="mt-0.5 text-silver text-[11px] font-mono">
                         Hash: {v.textHash.slice(0, 16)}...
                       </p>
                     </div>
@@ -196,7 +196,7 @@ export function ProfileResumeChip({
                         <button
                           type="button"
                           onClick={() => handleSelectVersion(v.id)}
-                          className="rounded px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-colors"
+                          className="rounded px-2.5 py-1 bg-black hover:bg-hover-gray text-white font-medium transition-colors border border-white/25"
                         >
                           Make Active
                         </button>
@@ -205,7 +205,7 @@ export function ProfileResumeChip({
                         <button
                           type="button"
                           onClick={() => handleUseThisScanOnly(v.id)}
-                          className="rounded px-2 py-1 border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+                          className="rounded px-2 py-1 border border-border-default bg-hover-gray hover:bg-charcoal text-foreground transition-colors"
                           title="Use for this scan without modifying profile"
                         >
                           This scan only
@@ -220,8 +220,8 @@ export function ProfileResumeChip({
 
           {/* Add new version */}
           {resumeVersions.length < 5 && (
-            <div className="pt-4 border-t border-slate-800 space-y-3">
-              <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+            <div className="pt-4 border-t border-charcoal space-y-3">
+              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
                 Add Another Version
               </h4>
               <input
@@ -229,19 +229,19 @@ export function ProfileResumeChip({
                 placeholder="Version label (e.g. Backend Focus)"
                 value={newResumeLabel}
                 onChange={(e) => setNewResumeLabel(e.target.value)}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-md border border-border-default bg-near-black px-3 py-1.5 text-white placeholder-slate-500 focus:border-success-text focus:outline-none"
               />
               <textarea
                 rows={6}
                 placeholder="Paste new resume text..."
                 value={newResumeText}
                 onChange={(e) => setNewResumeText(e.target.value)}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-white font-mono placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-md border border-border-default bg-near-black px-3 py-1.5 text-white font-mono placeholder-slate-500 focus:border-success-text focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddNewResume}
-                className="w-full rounded-md border border-slate-700 bg-slate-800 hover:bg-slate-700 py-2 text-xs font-medium text-slate-200 transition-colors flex items-center justify-center gap-1.5"
+                className="w-full rounded-md border border-border-default bg-hover-gray hover:bg-charcoal py-2 text-xs font-medium text-foreground transition-colors flex items-center justify-center gap-1.5"
               >
                 <span className="font-mono text-sm leading-none">+</span>
                 <span>Add Version</span>

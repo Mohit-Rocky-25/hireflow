@@ -27,7 +27,7 @@ function Layout({ title, lead, children }: { title: string; lead: string; childr
         <p className="text-[14px] text-sky">Effective {LEGAL.effectiveDate}</p>
         <h1 className="mt-2 text-[40px] leading-tight text-white sm:text-[52px]">{title}</h1>
         <p className="mt-4 text-[17px] leading-relaxed text-silver">{lead}</p>
-        <div className="legal-prose mt-12 space-y-10 text-[16px] leading-[1.75] text-neutral-200">{children}</div>
+        <div className="legal-prose mt-12 space-y-10 text-[16px] leading-[1.75] text-foreground">{children}</div>
         <p className="mt-16 border-t border-charcoal pt-6 text-[14px] text-silver">
           See also: <Link to="/privacy" className="text-sky hover:underline">Privacy policy</Link> ·{' '}
           <Link to="/terms" className="text-sky hover:underline">Terms of use</Link> ·{' '}

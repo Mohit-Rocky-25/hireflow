@@ -56,14 +56,14 @@ export function ExplainScorePanel({
           <h3 className="font-bold text-white text-sm sm:text-base uppercase tracking-wide">
             How this score was calculated
           </h3>
-          <span className="text-xs text-neutral-400 font-mono hidden sm:inline">
+          <span className="text-xs text-silver font-mono hidden sm:inline">
             ({scoreChain.chainSum.toFixed(0)}% = pillars + adjustments)
           </span>
         </div>
         {isOpen ? (
-          <ChevronUp className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+          <ChevronUp className="w-4 h-4 text-silver" aria-hidden="true" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+          <ChevronDown className="w-4 h-4 text-silver" aria-hidden="true" />
         )}
       </button>
 
@@ -77,12 +77,12 @@ export function ExplainScorePanel({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {scoreChain.pillars.map((p, pIdx) => (
                 <div key={pIdx} className="bg-[#141414] p-3 rounded-lg border border-charcoal" data-testid={`pillar-${pIdx}`}>
-                  <div className="text-xs text-neutral-400 font-medium truncate">{p.label}</div>
+                  <div className="text-xs text-silver font-medium truncate">{p.label}</div>
                   <div className="flex items-baseline justify-between mt-1">
                     <span className="text-base font-bold text-white font-mono">
                       {`+${p.contribution.toFixed(1)}`}
                     </span>
-                    <span className="text-[11px] text-neutral-500 font-mono">
+                    <span className="text-[11px] text-silver font-mono">
                       {`raw: ${p.rawScore} × ${(p.effectiveWeight * 100).toFixed(0)}%`}
                     </span>
                   </div>
@@ -92,7 +92,7 @@ export function ExplainScorePanel({
             {scoreChain.adjustments.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-2">
                 {scoreChain.adjustments.map((adj, aIdx) => (
-                  <span key={aIdx} className="text-xs font-mono px-2.5 py-1 rounded bg-[#181818] border border-charcoal text-neutral-300">
+                  <span key={aIdx} className="text-xs font-mono px-2.5 py-1 rounded bg-[#181818] border border-charcoal text-foreground">
                     {adj.name}: <strong className={adj.value >= 0 ? 'text-volt' : 'text-danger'}>{adj.value >= 0 ? '+' : ''}{adj.value.toFixed(1)}</strong>
                   </span>
                 ))}
@@ -105,14 +105,14 @@ export function ExplainScorePanel({
 
           {/* 2. Evidence Sentences Used */}
           <div className="pt-2 border-t border-charcoal/40">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1" data-testid="evidence-sentences-count">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1" data-testid="evidence-sentences-count">
               Evidence Sentences Used: <span className="text-white font-mono">{`${evidenceSentencesCount} verified sentences`}</span>
             </div>
           </div>
 
           {/* 3. Per-Skill Status */}
           <div className="pt-2 border-t border-charcoal/40 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver">
               {`Per-Skill Evaluation Status (${breakdown.length} skills)`}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" data-testid="per-skill-status-grid">

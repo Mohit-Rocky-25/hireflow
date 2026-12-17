@@ -421,7 +421,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                     {showPreview ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
                   {showPreview && (
-                    <div className="p-3.5 max-h-[160px] overflow-y-auto text-xs text-neutral-900 font-mono leading-relaxed bg-white border-t border-charcoal whitespace-pre-wrap selection:bg-volt selection:text-black">
+                    <div /* design-exception: resume text shown on paper, as it prints */ className="p-3.5 max-h-[160px] overflow-y-auto text-xs text-text-on-accent font-mono leading-relaxed bg-white border-t border-charcoal whitespace-pre-wrap selection:bg-volt selection:text-black">
                       {text}
                     </div>
                   )}

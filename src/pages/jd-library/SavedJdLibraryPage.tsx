@@ -87,7 +87,7 @@ export function SavedJdLibraryPage() {
           <Briefcase className="h-6 w-6 text-volt" />
           <span>Saved Job Description Library</span>
         </h1>
-        <p className="mt-1 text-sm font-mono text-neutral-400">
+        <p className="mt-1 text-sm font-mono text-silver">
           Target postings, cross-posting skill demand aggregation, and fast multi-JD comparisons.
         </p>
       </header>
@@ -102,24 +102,24 @@ export function SavedJdLibraryPage() {
                 Demanded Skills Across Your Saved JDs
               </h2>
             </div>
-            <span className="text-xs text-neutral-400 font-mono">
+            <span className="text-xs text-silver font-mono">
               Based on {jds.length} saved JD{jds.length === 1 ? '' : 's'}
             </span>
           </div>
 
           {!demandResult.eligible ? (
-            <div className="rounded border border-charcoal bg-surface-elevated p-4 text-xs text-neutral-400 flex items-center gap-3">
-              <AlertCircle className="h-5 w-5 text-amber-400 shrink-0" />
+            <div className="rounded border border-charcoal bg-surface-elevated p-4 text-xs text-silver flex items-center gap-3">
+              <AlertCircle className="h-5 w-5 text-warning-text shrink-0" />
               <div>
-                <p className="text-neutral-200 font-medium font-mono">{demandResult.message}</p>
-                <p className="mt-0.5 text-neutral-500 font-mono text-[11px]">
+                <p className="text-foreground font-medium font-mono">{demandResult.message}</p>
+                <p className="mt-0.5 text-silver font-mono text-[11px]">
                   Save 3 or more postings to reveal overlapping skill requirements and evidence gaps.
                 </p>
               </div>
             </div>
           ) : (
             <div className="space-y-4 overflow-x-auto">
-              <p className="text-xs font-mono text-neutral-400">
+              <p className="text-xs font-mono text-silver">
                 Sorted by weighted demand (mandatory requirements count 3x). Click any metric info icon to inspect calculation.
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -137,7 +137,7 @@ export function SavedJdLibraryPage() {
                           <Tag variant="danger" size="sm">Gap</Tag>
                         )}
                       </div>
-                      <span className="text-[11px] text-neutral-500 font-mono block mt-1">
+                      <span className="text-[11px] text-silver font-mono block mt-1">
                         In {skill.jdCount} JD{skill.jdCount === 1 ? '' : 's'}
                       </span>
                     </div>
@@ -161,7 +161,7 @@ export function SavedJdLibraryPage() {
         {/* Filter and Search Controls */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-72">
-            <Search className="h-4 w-4 text-neutral-500 absolute left-3 top-2.5" />
+            <Search className="h-4 w-4 text-silver absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search title, company, skills..."
@@ -191,9 +191,9 @@ export function SavedJdLibraryPage() {
         {/* JD Cards List */}
         {filteredJds.length === 0 ? (
           <div className="rounded border border-charcoal bg-surface p-8 text-center space-y-2">
-            <Briefcase className="h-8 w-8 text-neutral-600 mx-auto" />
+            <Briefcase className="h-8 w-8 text-silver mx-auto" />
             <h3 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">No Job Descriptions Match</h3>
-            <p className="text-xs font-mono text-neutral-400">
+            <p className="text-xs font-mono text-silver">
               Save job descriptions during ATS scanning or paste them into your library.
             </p>
           </div>
@@ -203,7 +203,7 @@ export function SavedJdLibraryPage() {
               return (
                 <div
                   key={jd.id}
-                  className="rounded border p-5 flex flex-col justify-between space-y-4 transition-all border-charcoal bg-surface hover:border-neutral-500"
+                  className="rounded border p-5 flex flex-col justify-between space-y-4 transition-all border-charcoal bg-surface hover:border-mid-gray"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -222,14 +222,14 @@ export function SavedJdLibraryPage() {
                           type="button"
                           onClick={() => setJdToDelete(jd.id)}
                           aria-label="Delete JD"
-                          className="rounded p-1 text-neutral-500 hover:text-rose-400 hover:bg-surface-elevated transition-colors"
+                          className="rounded p-1 text-silver hover:text-danger-text hover:bg-surface-elevated transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
 
-                    <p className="mt-2 text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+                    <p className="mt-2 text-xs text-silver line-clamp-3 leading-relaxed">
                       {jd.text}
                     </p>
 
@@ -238,9 +238,9 @@ export function SavedJdLibraryPage() {
                         {jd.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center gap-1 rounded bg-surface-elevated px-2 py-0.5 text-[10px] text-neutral-300 font-mono border border-charcoal"
+                            className="inline-flex items-center gap-1 rounded bg-surface-elevated px-2 py-0.5 text-[10px] text-foreground font-mono border border-charcoal"
                           >
-                            <TagIcon className="h-2.5 w-2.5 text-neutral-500" />
+                            <TagIcon className="h-2.5 w-2.5 text-silver" />
                             <span>{tag}</span>
                           </span>
                         ))}
@@ -249,7 +249,7 @@ export function SavedJdLibraryPage() {
                   </div>
 
                   <div className="pt-3 border-t border-charcoal flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-neutral-500 font-mono">
+                    <span className="text-[11px] text-silver font-mono">
                       Added: {jd.addedAt.slice(0, 10)}
                     </span>
                     <button

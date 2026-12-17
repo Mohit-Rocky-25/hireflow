@@ -133,8 +133,8 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
       {/* Domain Coverage & JD State Disclosure */}
       {((result.domainCapability && result.domainCapability.tier !== 'supported') ||
         (result.jdState && result.jdState !== 'supported_technical')) && (
-        <div className="p-4 rounded-lg bg-near-black border border-amber-400/50 flex items-start gap-3.5 text-amber-200">
-          <ShieldAlert className="w-5 h-5 text-amber-300 shrink-0 mt-0.5 stroke-[1.5px]" />
+        <div className="p-4 rounded-lg bg-near-black border border-warning-text/50 flex items-start gap-3.5 text-warning-text">
+          <ShieldAlert className="w-5 h-5 text-warning-text shrink-0 mt-0.5 stroke-[1.5px]" />
           <div className="text-sm">
             <span className="font-bold uppercase tracking-wider">
               {result.domainCapability?.label || 'Domain Coverage'} ({result.domainCapability?.tier || 'limited'}):{' '}
@@ -145,7 +145,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
                 : (result.domainCapability?.reason || result.quickRoast?.oneLineVerdict)}
             </span>
             {result.jobAnalysis?.unresolvedRequirements && result.jobAnalysis.unresolvedRequirements.length > 0 && (
-              <div className="mt-1.5 text-xs text-amber-300/90">
+              <div className="mt-1.5 text-xs text-warning-text/90">
                 Unresolved JD clause(s): {result.jobAnalysis.unresolvedRequirements.map((u) => u.rawText).join('; ')}
               </div>
             )}

@@ -9,11 +9,11 @@ import type { OpportunityRecord } from '../types';
 import { getEffectiveTrustBadge } from '../engine/trustBadge';
 
 const TONE_CLASSES: Record<string, string> = {
-  verified: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-  reported: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
-  recheck: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
-  unverified: 'bg-slate-500/15 text-slate-500 dark:text-slate-400 border-slate-500/30',
-  expired: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
+  verified: 'bg-success-text/15 text-success-text dark:text-success-text border-success-text/30',
+  reported: 'bg-warning-text/15 text-warning-text dark:text-warning-text border-warning-text/30',
+  recheck: 'bg-warning-text/15 text-warning-text dark:text-warning-text border-warning-text/30',
+  unverified: 'bg-mid-gray/15 text-silver dark:text-silver border-mid-gray/30',
+  expired: 'bg-danger-text/15 text-danger-text dark:text-danger-text border-danger-text/30',
 };
 
 export function TrustBadge({ opportunity }: { opportunity: OpportunityRecord }) {

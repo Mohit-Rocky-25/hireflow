@@ -4,10 +4,10 @@ import { AlertTriangle } from 'lucide-react';
 
 export function UnverifiedBanner({ note }: { note: string }) {
   return (
-    <div role="note" className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-100">
-      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+    <div role="note" className="flex items-start gap-2.5 rounded-xl border border-warning-text/35 bg-warning-text/10 px-4 py-3 text-xs sm:text-sm text-warning-text">
+      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-text" aria-hidden="true" />
       <p>
-        <strong className="font-semibold text-amber-200">Not yet verified. </strong>
+        <strong className="font-semibold text-warning-text">Not yet verified. </strong>
         {note}
       </p>
     </div>

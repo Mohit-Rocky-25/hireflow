@@ -61,7 +61,7 @@
 .hf-loader__fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #faff69, #7cc8ff);
+  background: linear-gradient(90deg, #faff69, #7cc8ff); /* design-exception: loader progress bar in brand colours */
   transform: translateX(-60%) scaleX(0.4);
   transform-origin: left;
   animation: hf-wait 1.2s ease-in-out infinite;

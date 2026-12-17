@@ -60,8 +60,8 @@ export function MetricFeedbackWidget({
 
   return (
     <div className={`inline-flex flex-col gap-1.5 ${className}`}>
-      <div className="inline-flex items-center gap-1 bg-slate-900/80 border border-slate-800 rounded-lg p-1 text-xs">
-        <span className="text-[11px] text-slate-400 px-1 font-medium select-none">Helpful?</span>
+      <div className="inline-flex items-center gap-1 bg-near-black/80 border border-charcoal rounded-lg p-1 text-xs">
+        <span className="text-[11px] text-silver px-1 font-medium select-none">Helpful?</span>
 
         {/* Thumbs Up */}
         <button
@@ -71,8 +71,8 @@ export function MetricFeedbackWidget({
           title="Accurate finding"
           className={`rounded p-1 transition-colors ${
             currentFeedback?.verdict === 'up'
-              ? 'bg-emerald-500/20 text-emerald-400 font-semibold'
-              : 'text-slate-400 hover:text-emerald-400 hover:bg-slate-800'
+              ? 'bg-success-text/20 text-success-text font-semibold'
+              : 'text-silver hover:text-success-text hover:bg-hover-gray'
           }`}
         >
           <ThumbsUp className="h-3.5 w-3.5" />
@@ -86,8 +86,8 @@ export function MetricFeedbackWidget({
           title="Inaccurate finding"
           className={`rounded p-1 transition-colors ${
             currentFeedback?.verdict === 'down'
-              ? 'bg-rose-500/20 text-rose-400 font-semibold'
-              : 'text-slate-400 hover:text-rose-400 hover:bg-slate-800'
+              ? 'bg-danger-text/20 text-danger-text font-semibold'
+              : 'text-silver hover:text-danger-text hover:bg-hover-gray'
           }`}
         >
           <ThumbsDown className="h-3.5 w-3.5" />
@@ -101,15 +101,15 @@ export function MetricFeedbackWidget({
           title="Add feedback note"
           className={`rounded p-1 transition-colors ${
             currentFeedback?.note
-              ? 'text-sky-400 bg-sky-500/10'
-              : 'text-slate-400 hover:text-sky-400 hover:bg-slate-800'
+              ? 'text-info-text bg-info-text/10'
+              : 'text-silver hover:text-info-text hover:bg-hover-gray'
           }`}
         >
           <MessageSquare className="h-3.5 w-3.5" />
         </button>
 
         {savedBadge && (
-          <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-400 px-1 font-medium">
+          <span className="inline-flex items-center gap-0.5 text-[10px] text-success-text px-1 font-medium">
             <Check className="h-3 w-3" /> Saved
           </span>
         )}
@@ -124,11 +124,11 @@ export function MetricFeedbackWidget({
             onChange={(e) => setNote(e.target.value)}
             maxLength={LIMITS.maxFindingNoteChars}
             placeholder="Why is this wrong or right? (Max 280 chars)"
-            className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="flex-1 rounded border border-border-default bg-black px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:border-success-text focus:outline-none focus:ring-1 focus:ring-success-text"
           />
           <button
             type="submit"
-            className="rounded bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-emerald-500 transition-colors"
+            className="rounded bg-black px-2.5 py-1 text-xs font-medium text-white hover:bg-hover-gray transition-colors border border-white/25"
           >
             Save
           </button>

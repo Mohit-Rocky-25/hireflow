@@ -39,14 +39,14 @@ export function Metric({
   return (
     <div className={`flex flex-col ${className}`}>
       {/* Label and Info Trigger */}
-      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-silver">
         <span>{label}</span>
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-label={`Inspect calculation for ${label}`}
           title="How is this calculated?"
-          className="rounded p-0.5 text-slate-500 hover:text-emerald-400 hover:bg-slate-800 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="rounded p-0.5 text-silver hover:text-success-text hover:bg-hover-gray transition-colors focus:outline-none focus:ring-1 focus:ring-success-text"
         >
           <HelpCircle className="h-3.5 w-3.5" />
         </button>
@@ -55,7 +55,7 @@ export function Metric({
       {/* Numerical display */}
       <div className="mt-1 flex items-baseline gap-1">
         <span className={`font-mono text-white ${valueSizeClass}`}>{value}</span>
-        {unit && <span className="text-xs font-medium text-emerald-400">{unit}</span>}
+        {unit && <span className="text-xs font-medium text-success-text">{unit}</span>}
       </div>
 
       {/* Drawer */}

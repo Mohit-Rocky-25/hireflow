@@ -169,7 +169,7 @@ export function EvidenceLedger({
                 <motion.span
                   key={`sweep-${run}-${i}`}
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky/25 to-transparent"
+                  /* design-exception: one-off scan shimmer on the landing proof card */ className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky/25 to-transparent"
                   initial={{ x: '-100%', opacity: 1 }}
                   animate={{ x: '220%', opacity: 0.2 }}
                   transition={{ duration: 0.7, ease: 'easeOut' }}

@@ -49,7 +49,7 @@ export function RoasterV6Method() {
           {p.calibrated ? `Model ${p.modelVersion}` : `Provisional · model ${p.modelVersion}`}
         </span>
       </div>
-      <p className="text-sm text-neutral-300 leading-relaxed max-w-4xl">
+      <p className="text-sm text-foreground leading-relaxed max-w-4xl">
         The Roaster gives two separate numbers. The <strong className="text-white">Fit score</strong> (0–100, with an A–D grade and a range)
         says how much of this job post your resume shows, with a quoted line for each item. The{' '}
         <strong className="text-white">Resume quality score</strong> (0–100) checks the resume itself and never changes the Fit score.
@@ -59,7 +59,7 @@ export function RoasterV6Method() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="rounded-md border border-charcoal bg-surface p-5 space-y-3">
           <h3 className="text-sm font-bold text-white uppercase tracking-wider">1. The post is read in its own groups</h3>
-          <ul className="text-xs text-neutral-300 space-y-1.5">
+          <ul className="text-xs text-foreground space-y-1.5">
             {TAG_ORDER.map((t) => (
               <li key={t}>
                 <strong className="text-white">{TAG_LABEL[t]}</strong> ({Math.round(weights[t] * 100)}% of the score): {TAG_HINT[t]}
@@ -68,13 +68,13 @@ export function RoasterV6Method() {
             <li><strong className="text-white">Eligibility</strong> ({Object.values(ELIGIBILITY_LABEL).join(', ')}): checked as meets / check / does not meet, never scored. Failing one makes the grade D.</li>
             <li><strong className="text-white">Company context</strong> (&ldquo;our teams use…&rdquo;): never scored.</li>
           </ul>
-          <p className="text-[11px] text-neutral-500">A post with no headings is read as all Required, and the report says so.</p>
+          <p className="text-[11px] text-silver">A post with no headings is read as all Required, and the report says so.</p>
         </div>
 
         <div className="rounded-md border border-charcoal bg-surface p-5 space-y-3">
           <h3 className="text-sm font-bold text-white uppercase tracking-wider">2. Each item gets one evidence level</h3>
-          <table className="w-full text-left text-xs text-neutral-300">
-            <thead className="text-neutral-500 uppercase font-mono text-[10px]">
+          <table className="w-full text-left text-xs text-foreground">
+            <thead className="text-silver uppercase font-mono text-[10px]">
               <tr><th className="py-1">Level</th><th className="py-1">Credit</th><th className="py-1">Meaning</th></tr>
             </thead>
             <tbody className="divide-y divide-charcoal">
@@ -87,7 +87,7 @@ export function RoasterV6Method() {
               ))}
             </tbody>
           </table>
-          <p className="text-[11px] text-neutral-500">
+          <p className="text-[11px] text-silver">
             &ldquo;Any of&rdquo; lists (Kafka or RabbitMQ) take the best one you show. A skill your resume only implies, or a
             related tool, becomes advice on the row, never credit. An item is marked &ldquo;unsure&rdquo; when only AI wording or a
             loose match supports it.
@@ -97,23 +97,23 @@ export function RoasterV6Method() {
 
       <div className="rounded-md border border-charcoal bg-surface p-5 space-y-3">
         <h3 className="text-sm font-bold text-white uppercase tracking-wider">3. How the numbers are worked out</h3>
-        <ul className="text-xs text-neutral-300 list-disc pl-5 space-y-1">
+        <ul className="text-xs text-foreground list-disc pl-5 space-y-1">
           {fitMethodLines().map((l) => <li key={l}>{l}</li>)}
         </ul>
-        <div className="mt-3 rounded border border-charcoal bg-black p-4 text-xs text-neutral-300 space-y-1 font-mono">
-          <div className="text-neutral-500">Worked example: 8 Required (4 work, 2 project with one unsure, 1 listed, 1 missing), 3 Preferred, 4 Duties</div>
+        <div className="mt-3 rounded border border-charcoal bg-black p-4 text-xs text-foreground space-y-1 font-mono">
+          <div className="text-silver">Worked example: 8 Required (4 work, 2 project with one unsure, 1 listed, 1 missing), 3 Preferred, 4 Duties</div>
           <div>Fit score = <span className="text-white font-bold">{workedFit}</span> · Grade <span className="text-white font-bold">{gradeFor(workedFit, false)}</span> · Range {rangeText(worked)}</div>
         </div>
       </div>
 
       <div className="rounded-md border border-charcoal bg-surface p-5 space-y-2">
         <h3 className="text-sm font-bold text-white uppercase tracking-wider">4. What is still provisional</h3>
-        <p className="text-xs text-neutral-300 leading-relaxed">
+        <p className="text-xs text-foreground leading-relaxed">
           {p.calibrated
             ? 'The level credits, group weights and grade cut-offs were fitted to decisions by human screeners on a labelled set.'
             : `The seven values above (project ${p.thetaProject}, listed ${p.thetaListed}, Preferred ${p.wPreferred}, Duties ${p.wDuties}, grade cut-offs ${p.cutA}/${p.cutB}/${p.cutC}) are starting values. They will be fitted to decisions by human screeners on a labelled set of resume and job pairs; until then every report is marked provisional.`}
         </p>
-        <p className="text-[11px] text-neutral-500">
+        <p className="text-[11px] text-silver">
           Scans saved before 11 Dec 2026 keep the V5 score they were given. TalentLens still uses the V5 pillar specification described below.
         </p>
       </div>

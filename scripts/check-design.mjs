@@ -44,7 +44,8 @@ const PATTERNS = {
   externalFont: /(https?:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.[a-z0-9.-]+\/))/i,
   tailwindDefaultPalette: /\b(bg|text|border|ring|from|to|via)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]+\b/,
   gradient: /\b(bg-gradient-|linear-gradient\(|gradient-to-)/,
-  lightBackground: /\b(bg-white|bg-gray-50|bg-gray-100|bg-slate-50|bg-slate-100|bg-\[#fff\w*\]|bg-\[#f9f\w*\])\b/,
+  // A faint white overlay on the dark canvas (bg-white/5) is not a light background.
+  lightBackground: /\b(bg-white(?!\/)|bg-gray-50|bg-gray-100|bg-slate-50|bg-slate-100|bg-\[#fff\w*\]|bg-\[#f9f\w*\])(?![\w/-])/,
 };
 
 for (const f of files) {
@@ -55,6 +56,9 @@ for (const f of files) {
     // Skip comments
     const trimmed = line.trim();
     if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) return;
+    // A deliberate exception names itself on the line or the line above:
+    //   design-exception: <why this needs a gradient / white surface>
+    if (line.includes('design-exception:') || (idx > 0 && lines[idx - 1].includes('design-exception:'))) return;
 
     if (PATTERNS.externalFont.test(line)) {
       violations.push({ file: f, line: idx + 1, rule: 'No external font/CDN URL', match: line.trim() });

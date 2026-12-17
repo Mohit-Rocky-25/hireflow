@@ -1,8 +1,8 @@
 /* Front face of the 3D footer wordmark (Footer3DWordmark.tsx). */
 .hf3d-face {
   background-image:
-    linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.85) 48%, transparent 58%),
-    linear-gradient(180deg, #ffffff 0%, #dfe2d6 46%, #9fa496 100%);
+    linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.85) 48%, transparent 58%), /* design-exception: metallic 3D footer lettering */
+    linear-gradient(180deg, #ffffff 0%, #dfe2d6 46%, #9fa496 100%); /* design-exception: metallic 3D footer lettering */
   background-size: 260% 100%, 100% 100%;
   background-position: 120% 0, 0 0;
   -webkit-background-clip: text;

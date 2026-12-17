@@ -33,13 +33,13 @@ export function ExplainDrawer({
       description={`Metric ID: ${explained.id}`}
       widthClass="sm:max-w-md md:max-w-lg"
     >
-      <div className="space-y-6 text-sm text-slate-300">
+      <div className="space-y-6 text-sm text-foreground">
         {/* Calculated Value Highlight */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-          <span className="text-xs uppercase font-semibold tracking-wider text-slate-400">Current Computed Value</span>
+        <div className="rounded-xl border border-charcoal bg-black/70 p-4">
+          <span className="text-xs uppercase font-semibold tracking-wider text-silver">Current Computed Value</span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-3xl font-bold tracking-tight text-white font-mono">{explained.value}</span>
-            {explained.unit && <span className="text-lg font-medium text-emerald-400">{explained.unit}</span>}
+            {explained.unit && <span className="text-lg font-medium text-success-text">{explained.unit}</span>}
             {explained.confidence && (
               <span className="ml-auto">
                 <Tag
@@ -61,32 +61,32 @@ export function ExplainDrawer({
 
         {/* Dynamic Formula */}
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-            <Calculator className="h-4 w-4 text-emerald-400" />
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-silver mb-2">
+            <Calculator className="h-4 w-4 text-success-text" />
             <span>Calculation Formula</span>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs text-emerald-300 leading-relaxed overflow-x-auto">
+          <div className="rounded-lg border border-charcoal bg-black p-3 font-mono text-xs text-success-text leading-relaxed overflow-x-auto">
             {explained.formula}
           </div>
         </div>
 
         {/* Breakdown of Inputs */}
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-            <FileText className="h-4 w-4 text-sky-400" />
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-silver mb-2">
+            <FileText className="h-4 w-4 text-info-text" />
             <span>Contributing Inputs & Sources</span>
           </div>
           <div className="space-y-2">
             {explained.inputs.map((inp, idx) => (
               <div
                 key={idx}
-                className="flex items-start justify-between rounded-lg border border-slate-800/80 bg-slate-900/60 p-2.5 text-xs"
+                className="flex items-start justify-between rounded-lg border border-charcoal/80 bg-near-black/60 p-2.5 text-xs"
               >
                 <div>
                   <span className="font-medium text-white">{inp.name}</span>
-                  {inp.source && <p className="mt-0.5 text-slate-400 text-[11px]">{inp.source}</p>}
+                  {inp.source && <p className="mt-0.5 text-silver text-[11px]">{inp.source}</p>}
                 </div>
-                <span className="font-mono font-semibold text-slate-200 shrink-0 ml-3">{inp.value}</span>
+                <span className="font-mono font-semibold text-foreground shrink-0 ml-3">{inp.value}</span>
               </div>
             ))}
           </div>
@@ -94,20 +94,20 @@ export function ExplainDrawer({
 
         {/* Data Period */}
         {explained.dataPeriod && (
-          <div className="rounded-lg border border-slate-800 bg-slate-900/40 p-3 text-xs flex items-center justify-between">
-            <span className="text-slate-400">Underlying Data Period:</span>
-            <span className="font-medium text-slate-200">{explained.dataPeriod}</span>
+          <div className="rounded-lg border border-charcoal bg-near-black/40 p-3 text-xs flex items-center justify-between">
+            <span className="text-silver">Underlying Data Period:</span>
+            <span className="font-medium text-foreground">{explained.dataPeriod}</span>
           </div>
         )}
 
         {/* Honest Limitations */}
         {explained.limitations.length > 0 && (
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-warning-text mb-2">
               <AlertCircle className="h-4 w-4" />
               <span>What this number does NOT mean</span>
             </div>
-            <ul className="list-disc pl-4 space-y-1.5 text-xs text-slate-400">
+            <ul className="list-disc pl-4 space-y-1.5 text-xs text-silver">
               {explained.limitations.map((lim, idx) => (
                 <li key={idx} className="leading-relaxed">{lim}</li>
               ))}
@@ -116,11 +116,11 @@ export function ExplainDrawer({
         )}
 
         {/* Actions & Report Wrong Result */}
-        <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+        <div className="pt-4 border-t border-charcoal flex items-center justify-between">
           <Link
             to="/methodology"
             onClick={onClose}
-            className="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-medium"
+            className="text-xs text-success-text hover:underline flex items-center gap-1 font-medium"
           >
             <Info className="h-3.5 w-3.5" />
             <span>Full Methodology</span>
@@ -130,9 +130,9 @@ export function ExplainDrawer({
             <button
               type="button"
               onClick={() => onReportWrongResult(explained.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border-default bg-hover-gray px-2.5 py-1 text-xs text-foreground hover:bg-charcoal hover:text-white transition-colors"
             >
-              <Flag className="h-3.5 w-3.5 text-rose-400" />
+              <Flag className="h-3.5 w-3.5 text-danger-text" />
               <span>Report a wrong result</span>
             </button>
           )}

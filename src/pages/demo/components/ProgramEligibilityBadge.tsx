@@ -11,8 +11,8 @@ export function ProgramEligibilityBadge({ programId, facts }: ProgramEligibility
   const result = useEligibility(facts, programId);
   if (result.status === 'eligible') {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-        <Check className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-success-text/15 border border-success-text/30 text-success-text">
+        <Check className="w-3 h-3 text-success-text" aria-hidden="true" />
         Eligible
       </span>
     );
@@ -20,7 +20,7 @@ export function ProgramEligibilityBadge({ programId, facts }: ProgramEligibility
   if (result.status === 'ineligible') {
     return (
       <span
-        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 border border-rose-500/30 text-rose-400"
+        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-danger-text/15 border border-danger-text/30 text-danger-text"
         title={result.reasons.join('; ')}
       >
         <span className="font-mono text-[10px] font-bold leading-none">[!]</span>
@@ -29,7 +29,7 @@ export function ProgramEligibilityBadge({ programId, facts }: ProgramEligibility
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-800 text-neutral-400">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-hover-gray text-silver">
       Unknown
     </span>
   );

@@ -290,10 +290,10 @@ export function EventsTab({
       <DomainChips items={eventOpportunities} selected={selectedDomain} onSelect={setSelectedDomain} />
 
       {/* Category Definitions Showcase Banner */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-orange-500/10 via-primary/10 to-indigo-500/10 border border-orange-500/25 shadow-sm relative overflow-hidden">
+      <div className="p-5 sm:p-6 rounded-3xl bg-warning-bg border border-warning-text/25 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 text-xs font-black uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning-text/15 border border-warning-text/30 text-warning-text dark:text-warning-text text-xs font-black uppercase tracking-wider">
               <span>National & Collegiate Flagship Hub</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
@@ -309,7 +309,7 @@ export function EventsTab({
               onClick={() => setOnlyHiringPipeline(!onlyHiringPipeline)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 onlyHiringPipeline
-                  ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+                  ? 'bg-black text-white border-success-text shadow-md shadow-emerald-500/20'
                   : 'bg-surface border-border text-foreground hover:bg-surface-2'
               }`}
             >
@@ -321,7 +321,7 @@ export function EventsTab({
               onClick={() => setOnlyIndianFlagships(!onlyIndianFlagships)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 onlyIndianFlagships
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white border-orange-500 shadow-md shadow-orange-500/20'
+                  ? 'bg-black !text-white border-white/50 font-bold'
                   : 'bg-surface border-border text-foreground hover:bg-surface-2'
               }`}
             >
@@ -354,7 +354,7 @@ export function EventsTab({
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Formats</option>
               <option value="hackathon" className="bg-surface text-foreground font-semibold">Hackathon (Prototype MVP)</option>
@@ -374,7 +374,7 @@ export function EventsTab({
             <select
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Branches</option>
               <option value="CSE" className="bg-surface text-foreground font-semibold">CSE / IT</option>
@@ -391,7 +391,7 @@ export function EventsTab({
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Roles</option>
               {roles.map((r) => (
@@ -410,7 +410,7 @@ export function EventsTab({
             <select
               value={selectedTrust}
               onChange={(e) => setSelectedTrust(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Trust Levels</option>
               {EFFECTIVE_TRUST_OPTIONS.map((o) => (
@@ -427,7 +427,7 @@ export function EventsTab({
             <select
               value={selectedEligibility}
               onChange={(e) => setSelectedEligibility(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Eligibility</option>
               <option value="open" className="bg-surface text-foreground font-semibold">Open to All</option>
@@ -444,7 +444,7 @@ export function EventsTab({
             <select
               value={selectedFlag}
               onChange={(e) => setSelectedFlag(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-orange-500/50 focus:border-orange-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Flags</option>
               <option value="hiring_pipeline" className="bg-surface text-foreground font-semibold">PPO / PPI Pipeline</option>
@@ -463,7 +463,7 @@ export function EventsTab({
               type="checkbox"
               checked={hideUnverified}
               onChange={(e) => setHideUnverified(e.target.checked)}
-              className="rounded text-orange-500 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+              className="rounded text-warning-text focus:ring-warning-text w-4 h-4 cursor-pointer"
             />
             <span>Hide unverified listings</span>
           </label>
@@ -472,7 +472,7 @@ export function EventsTab({
               type="checkbox"
               checked={showClosed}
               onChange={(e) => setShowClosed(e.target.checked)}
-              className="rounded text-orange-500 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+              className="rounded text-warning-text focus:ring-warning-text w-4 h-4 cursor-pointer"
               data-testid="show-closed"
             />
             <span>Show closed</span>
@@ -504,14 +504,14 @@ export function EventsTab({
           searchQuery) && (
           <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3 animate-fade-in">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1.5 rounded-xl bg-orange-500/15 border-2 border-orange-500/30 text-xs sm:text-sm font-black text-orange-600 dark:text-orange-400">
+              <span className="px-3.5 py-1.5 rounded-xl bg-warning-text/15 border-2 border-warning-text/30 text-xs sm:text-sm font-black text-warning-text dark:text-warning-text">
                 Showing {sortedEvents.length} of {eventOpportunities.length} Competitions
               </span>
 
               {selectedType !== 'All' && (
                 <button
                   onClick={() => setSelectedType('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Event Type filter"
                 >
                   <span>Type: <strong>{selectedType}</strong></span>
@@ -522,7 +522,7 @@ export function EventsTab({
               {selectedBranch !== 'All' && (
                 <button
                   onClick={() => setSelectedBranch('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Branch filter"
                 >
                   <span>Branch: <strong>{selectedBranch}</strong></span>
@@ -533,7 +533,7 @@ export function EventsTab({
               {selectedRole !== 'All' && (
                 <button
                   onClick={() => setSelectedRole('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Target Role filter"
                 >
                   <span>Role: <strong>{selectedRole}</strong></span>
@@ -544,7 +544,7 @@ export function EventsTab({
               {selectedTrust !== 'All' && (
                 <button
                   onClick={() => setSelectedTrust('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Trust filter"
                 >
                   <span>Trust: <strong>{selectedTrust.replace('_', ' ')}</strong></span>
@@ -555,7 +555,7 @@ export function EventsTab({
               {selectedFlag !== 'All' && (
                 <button
                   onClick={() => setSelectedFlag('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Flag filter"
                 >
                   <span>Flag: <strong>{selectedFlag.replace('_', ' ')}</strong></span>
@@ -566,7 +566,7 @@ export function EventsTab({
               {hideUnverified && (
                 <button
                   onClick={() => setHideUnverified(false)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Show unverified listings"
                 >
                   <span>Only Verified</span>
@@ -577,7 +577,7 @@ export function EventsTab({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Clear search query"
                 >
                   <span>Search: "{searchQuery}"</span>
@@ -599,7 +599,7 @@ export function EventsTab({
                 setHideUnverified(false);
                 setSortBy('default');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border-2 border-rose-500/30 font-black text-xs sm:text-sm text-rose-600 dark:text-rose-400 transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger-text/15 hover:bg-danger-text/25 border-2 border-danger-text/30 font-black text-xs sm:text-sm text-danger-text dark:text-danger-text transition-all cursor-pointer shadow-2xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>
@@ -643,19 +643,19 @@ export function EventsTab({
                       </span>
                     )}
                     {isPPO && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-success-text/10 text-success-text border border-success-text/30 flex items-center gap-1">
                         <Briefcase className="w-3 h-3" />
                         <span className="truncate max-w-[130px]">{event.ppoOffered || 'PPI / PPO'}</span>
                       </span>
                     )}
                     {renderTrustBadge(event)}
                     {event.genderRestricted === 'women_only' && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-pink-500/10 text-pink-400 border border-pink-500/30">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-danger-text/10 text-danger-text border border-danger-text/30">
                         Women Only
                       </span>
                     )}
                     {(event.genderRestricted === 'women_only' || (event.eligibleBatches && event.eligibleBatches.length > 0)) && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30" title="Check eligibility before applying: specific branch, batch, or gender criteria apply">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-warning-text/10 text-warning-text border border-warning-text/30" title="Check eligibility before applying: specific branch, batch, or gender criteria apply">
                         Check Eligibility
                       </span>
                     )}
@@ -750,7 +750,7 @@ export function EventsTab({
       {/* Prominent Empty State with Instant Filter Reset */}
       {filteredEvents.length === 0 && (
         <div className="p-10 sm:p-14 text-center rounded-3xl bg-surface border-2 border-dashed border-border/90 space-y-5 shadow-sm animate-fade-in">
-          <div className="w-16 h-16 rounded-2xl bg-orange-500/10 border-2 border-orange-500/25 flex items-center justify-center text-orange-500 mx-auto shadow-inner">
+          <div className="w-16 h-16 rounded-2xl bg-warning-text/10 border-2 border-warning-text/25 flex items-center justify-center text-warning-text mx-auto shadow-inner">
             <Filter className="w-8 h-8" />
           </div>
           <div className="space-y-2">
@@ -774,7 +774,7 @@ export function EventsTab({
                 setOnlyHiringPipeline(false);
                 setOnlyIndianFlagships(false);
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-black text-sm shadow-lg shadow-orange-500/25 cursor-pointer transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-black !text-white border border-white/25 hover:border-white/50 font-black text-sm cursor-pointer transition-all hover:scale-[1.02]"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters & Show All {eventOpportunities.length} Competitions</span>

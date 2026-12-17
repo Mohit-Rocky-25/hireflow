@@ -102,12 +102,12 @@ export function CredentialOpportunityEnginePage() {
                   <span>Credential & Opportunity Engine</span>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-charcoal text-neutral-300 text-xs font-mono font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-charcoal text-foreground text-xs font-mono font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-volt" />
                   <span>1 USD ≈ ₹{USD_TO_INR_EXCHANGE_RATE} INR (Oct 2026 Reference)</span>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-charcoal text-neutral-400 text-xs font-mono font-medium">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-charcoal text-silver text-xs font-mono font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-volt" />
                   <span>Official links · last-checked dates on every entry</span>
                 </span>
@@ -117,7 +117,7 @@ export function CredentialOpportunityEnginePage() {
                 Verifiable Career Evidence & Opportunity Engine
               </h1>
 
-              <p className="text-sm sm:text-base text-neutral-400 font-medium leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-silver font-medium leading-relaxed max-w-2xl">
                 Certifications, competitions, open-source programmes and research fellowships across {domainCount} domains, from software and cloud to healthcare, core engineering and finance. Each entry links to the organiser's own page and shows when we last checked its fee and dates; where a fee or date is not published, we say so.
               </p>
             </div>
@@ -157,7 +157,7 @@ export function CredentialOpportunityEnginePage() {
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
  activeTab === 'certifications'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
- : 'bg-surface border-charcoal text-neutral-400 hover:bg-surface-elevated'
+ : 'bg-surface border-charcoal text-silver hover:bg-surface-elevated'
  }`}
             >
               <Award className="w-4 h-4" />
@@ -166,7 +166,7 @@ export function CredentialOpportunityEnginePage() {
                 className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold ${
                   activeTab === 'certifications'
                     ? 'bg-black/20 !text-white'
-                    : 'bg-surface-elevated text-neutral-400'
+                    : 'bg-surface-elevated text-silver'
                 }`}
               >
                 {certCount}
@@ -179,7 +179,7 @@ export function CredentialOpportunityEnginePage() {
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
  activeTab === 'events'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
- : 'bg-surface border-charcoal text-neutral-400 hover:bg-surface-elevated'
+ : 'bg-surface border-charcoal text-silver hover:bg-surface-elevated'
  }`}
             >
               <Trophy className="w-4 h-4" />
@@ -188,7 +188,7 @@ export function CredentialOpportunityEnginePage() {
                 className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold ${
                   activeTab === 'events'
                     ? 'bg-black/20 !text-white'
-                    : 'bg-surface-elevated text-neutral-400'
+                    : 'bg-surface-elevated text-silver'
                 }`}
               >
                 {eventCount}
@@ -201,7 +201,7 @@ export function CredentialOpportunityEnginePage() {
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
  activeTab === 'open_source'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
- : 'bg-surface border-charcoal text-neutral-400 hover:bg-surface-elevated'
+ : 'bg-surface border-charcoal text-silver hover:bg-surface-elevated'
  }`}
             >
               <GitBranch className="w-4 h-4" />
@@ -210,7 +210,7 @@ export function CredentialOpportunityEnginePage() {
                 className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold ${
                   activeTab === 'open_source'
                     ? 'bg-black/20 !text-white'
-                    : 'bg-surface-elevated text-neutral-400'
+                    : 'bg-surface-elevated text-silver'
                 }`}
               >
                 {ossCount}
@@ -223,7 +223,7 @@ export function CredentialOpportunityEnginePage() {
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
  activeTab === 'opportunity_plan'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
- : 'bg-surface border-charcoal text-neutral-400 hover:bg-surface-elevated'
+ : 'bg-surface border-charcoal text-silver hover:bg-surface-elevated'
  }`}
             >
               <Target className="w-4 h-4" />
@@ -232,7 +232,7 @@ export function CredentialOpportunityEnginePage() {
                 className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold ${
                   activeTab === 'opportunity_plan'
                     ? 'bg-black/20 !text-white'
-                    : 'bg-surface-elevated text-neutral-400'
+                    : 'bg-surface-elevated text-silver'
                 }`}
               >
                 {savedCount > 0 ? `${savedCount} Saved` : '30-60-90D'}
@@ -240,7 +240,7 @@ export function CredentialOpportunityEnginePage() {
             </button>
           </div>
           {savedCount > 0 && (
-            <p className="text-[11px] font-mono text-neutral-400 text-center sm:text-right pb-2" data-testid="plan-storage-caption">
+            <p className="text-[11px] font-mono text-silver text-center sm:text-right pb-2" data-testid="plan-storage-caption">
               {devicePersistence ? 'Saved on this device' : 'Saved for this session only (browser storage unavailable)'}
             </p>
           )}

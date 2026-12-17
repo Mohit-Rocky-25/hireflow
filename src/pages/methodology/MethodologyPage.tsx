@@ -267,16 +267,16 @@ export function MethodologyPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white uppercase">
             Scoring Methodology &amp; Provenance
           </h1>
-          <p className="mt-3 text-base text-neutral-400 max-w-4xl leading-relaxed">
+          <p className="mt-3 text-base text-silver max-w-4xl leading-relaxed">
             The ATS Resume Roaster scores with the V6 Fit model, read from{' '}
             <code className="text-volt font-mono">V6_PARAMS</code>: evidence levels per job-post group, an A–D grade and a range,
             plus a separate Resume quality score. TalentLens and scans saved before V6 use the V5 pillar specification,{' '}
             <code className="text-volt font-mono">CANONICAL_SCORING_SPEC</code>, documented below. Both run client-side with zero
             UI arithmetic.
           </p>
-          <p className="mt-2 text-xs font-mono text-neutral-400 max-w-4xl">{SCORE_DESCRIPTOR}</p>
+          <p className="mt-2 text-xs font-mono text-silver max-w-4xl">{SCORE_DESCRIPTOR}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-400 bg-surface p-3.5 rounded-md border border-charcoal">
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-silver bg-surface p-3.5 rounded-md border border-charcoal">
             <span>Spec Version: <strong className="text-white">{spec.specVersion}</strong></span>
             <span className="text-charcoal">&bull;</span>
             <span>Engine Version: <strong className="text-white">{spec.engineVersion}</strong></span>
@@ -298,7 +298,7 @@ export function MethodologyPage() {
 
         <div className="border-t border-charcoal pt-6">
           <h2 className="text-lg font-bold text-white uppercase tracking-wider">TalentLens and saved V5 scans: pillar specification</h2>
-          <p className="text-xs text-neutral-400 mt-1">
+          <p className="text-xs text-silver mt-1">
             Everything below describes the V5 specification. It no longer scores new Roaster scans.
           </p>
         </div>
@@ -311,7 +311,7 @@ export function MethodologyPage() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
  activeTab === 'simulator'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
- : 'bg-surface text-neutral-300 border-charcoal'
+ : 'bg-surface text-foreground border-charcoal'
  }`}
           >
             <Play className="h-3.5 w-3.5" />
@@ -323,7 +323,7 @@ export function MethodologyPage() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
  activeTab === 'pillars'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
- : 'bg-surface text-neutral-300 border-charcoal'
+ : 'bg-surface text-foreground border-charcoal'
  }`}
           >
             <Layers className="h-3.5 w-3.5" />
@@ -335,7 +335,7 @@ export function MethodologyPage() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
  activeTab === 'validation'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
- : 'bg-surface text-neutral-300 border-charcoal'
+ : 'bg-surface text-foreground border-charcoal'
  }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -347,7 +347,7 @@ export function MethodologyPage() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
  activeTab === 'provenance'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
- : 'bg-surface text-neutral-300 border-charcoal'
+ : 'bg-surface text-foreground border-charcoal'
  }`}
           >
             <Database className="h-3.5 w-3.5" />
@@ -363,7 +363,7 @@ export function MethodologyPage() {
               Canonical Index Architecture &amp; Single-Counting Guarantees
             </h2>
           </div>
-          <p className="text-sm text-neutral-400 leading-relaxed">
+          <p className="text-sm text-silver leading-relaxed">
             The V5 specification powered both estimates below. TalentLens still uses it; the Roaster moved to V6:
           </p>
 
@@ -376,7 +376,7 @@ export function MethodologyPage() {
                 </span>
               </div>
               <h3 className="text-base font-bold text-white">Resume Match Estimate (V5, saved scans only)</h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
+              <p className="text-xs text-foreground leading-relaxed">
                 The Roaster score before V6. Scans saved before 11 Dec 2026 still show it; new scans show the V6 Fit score
                 described above instead.
               </p>
@@ -390,7 +390,7 @@ export function MethodologyPage() {
                 </span>
               </div>
               <h3 className="text-base font-bold text-white">Market Readiness Estimate</h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
+              <p className="text-xs text-foreground leading-relaxed">
                 Evaluates candidate resume evidence across 6 distinct market archetypes (Big Tech, Quant Trading,
                 Indian Scale-Ups, Enterprise GCCs, IT Services, and Early Startups) with calibrated archetype weightings.
               </p>
@@ -405,14 +405,14 @@ export function MethodologyPage() {
                 Rule A3: Single-Counting Architectural Guarantee
               </h3>
             </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-xs text-silver leading-relaxed">
               Every resume feature is evaluated in <strong className="text-white">exactly ONE pillar</strong>.
               No signal is counted twice, and no parallel duplicate indices measure the same candidate attribute.
             </p>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-neutral-300">
-                <thead className="bg-surface-elevated text-neutral-400 uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
+              <table className="w-full text-left text-xs text-foreground">
+                <thead className="bg-surface-elevated text-silver uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
                   <tr>
                     <th className="p-3">Candidate Signal / Feature</th>
                     <th className="p-3">Exclusive Home Pillar</th>
@@ -425,8 +425,8 @@ export function MethodologyPage() {
                     <tr key={idx} className="hover:bg-surface-elevated/40 transition-colors">
                       <td className="p-3 font-semibold text-white">{item.feature}</td>
                       <td className="p-3 font-mono text-volt">{item.pillar}</td>
-                      <td className="p-3 text-neutral-300">{item.howEvaluated}</td>
-                      <td className="p-3 text-neutral-500 font-mono text-[11px]">{item.prohibitedIn}</td>
+                      <td className="p-3 text-foreground">{item.howEvaluated}</td>
+                      <td className="p-3 text-silver font-mono text-[11px]">{item.prohibitedIn}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -447,14 +447,14 @@ export function MethodologyPage() {
                 <h2 className="text-xl font-bold text-white uppercase tracking-wider">
                   Live Trace Inspector
                 </h2>
-                <p className="text-xs text-neutral-400 mt-1">
-                  Select any of the 24 canonical synthetic fixtures. The core engine executes client-side and produces an authoritative <code className="text-neutral-200">ScoreTrace</code>.
+                <p className="text-xs text-silver mt-1">
+                  Select any of the 24 canonical synthetic fixtures. The core engine executes client-side and produces an authoritative <code className="text-foreground">ScoreTrace</code>.
                 </p>
               </div>
 
               {/* Fixture Selector Dropdown */}
               <div className="w-full sm:w-80 space-y-1.5">
-                <label htmlFor="fixture-select" className="text-[11px] font-mono text-neutral-400 uppercase block">
+                <label htmlFor="fixture-select" className="text-[11px] font-mono text-silver uppercase block">
                   Select Synthetic Fixture:
                 </label>
                 <select
@@ -476,29 +476,29 @@ export function MethodologyPage() {
             {/* Fixture Info Card */}
             <div className="p-4 rounded bg-surface-elevated border border-charcoal grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs font-mono">
               <div>
-                <span className="text-neutral-500 uppercase block text-[10px]">Experience Level</span>
+                <span className="text-silver uppercase block text-[10px]">Experience Level</span>
                 <span className="text-white font-bold">{selectedFixture.experienceLevel}</span>
               </div>
               <div>
-                <span className="text-neutral-500 uppercase block text-[10px]">Role Family</span>
+                <span className="text-silver uppercase block text-[10px]">Role Family</span>
                 <span className="text-white font-bold">{selectedFixture.roleFamily}</span>
               </div>
               <div>
-                <span className="text-neutral-500 uppercase block text-[10px]">Category</span>
+                <span className="text-silver uppercase block text-[10px]">Category</span>
                 <span className="text-volt font-bold">{selectedFixture.category}</span>
               </div>
               <div>
-                <span className="text-neutral-500 uppercase block text-[10px]">Target Tier</span>
-                <span className="text-neutral-300 font-bold">{selectedFixture.targetTier || 'Standard Technology Track'}</span>
+                <span className="text-silver uppercase block text-[10px]">Target Tier</span>
+                <span className="text-foreground font-bold">{selectedFixture.targetTier || 'Standard Technology Track'}</span>
               </div>
-              <div className="sm:col-span-4 text-neutral-400 font-sans text-xs border-t border-charcoal pt-2">
-                <strong className="text-neutral-300 font-mono text-xs">Profile Description: </strong>
+              <div className="sm:col-span-4 text-silver font-sans text-xs border-t border-charcoal pt-2">
+                <strong className="text-foreground font-mono text-xs">Profile Description: </strong>
                 {selectedFixture.description}
               </div>
             </div>
 
             {/* Live Trace Score Summary Banner */}
-            <div className="p-6 rounded-md border border-volt/30 bg-gradient-to-r from-black via-surface-elevated to-black flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="p-6 rounded-md border border-volt/30 bg-near-black flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1">
                 <span className="text-[11px] font-mono uppercase text-volt font-bold tracking-wider">
                   Authoritative ScoreTrace Estimate
@@ -507,12 +507,12 @@ export function MethodologyPage() {
                   <span className="text-4xl sm:text-5xl font-black text-white font-mono">
                     {liveTrace.compositeDisplay}
                   </span>
-                  <span className="text-lg text-neutral-400 font-mono">/ 100</span>
+                  <span className="text-lg text-silver font-mono">/ 100</span>
                   <span className="text-xs px-2.5 py-1 rounded-full font-mono font-bold bg-volt/15 text-volt border border-volt/30 ml-2">
                     {liveTrace.band.label}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 pt-1">
+                <div className="flex items-center gap-2 text-xs font-mono text-silver pt-1">
                   <span>Sensitivity Band:</span>
                   <span className="text-white font-bold">[{liveTrace.band.low} &ndash; {liveTrace.band.high}]</span>
                   <span className="text-charcoal">&bull;</span>
@@ -526,7 +526,7 @@ export function MethodologyPage() {
                 <button
                   type="button"
                   onClick={() => setShowDiagnosticJson((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-medium border border-charcoal bg-black text-neutral-200 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-medium border border-charcoal bg-black text-foreground hover:text-white hover:border-mid-gray transition-colors cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5 text-volt" />
                   <span>{showDiagnosticJson ? 'Hide Trace Payload' : 'Inspect Zero-PII Payload'}</span>
@@ -553,12 +553,12 @@ export function MethodologyPage() {
 
             {/* Live Trace 5 Pillars Breakdown Table */}
             <div className="space-y-3">
-              <h3 className="text-xs font-mono uppercase text-neutral-400 font-bold tracking-wider">
+              <h3 className="text-xs font-mono uppercase text-silver font-bold tracking-wider">
                 Live Pillar Trace Breakdown (Dynamic Renormalization)
               </h3>
               <div className="overflow-x-auto rounded-md border border-charcoal bg-black">
-                <table className="w-full text-left text-xs text-neutral-300">
-                  <thead className="bg-surface text-neutral-400 uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
+                <table className="w-full text-left text-xs text-foreground">
+                  <thead className="bg-surface text-silver uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
                     <tr>
                       <th className="p-3">Pillar Name</th>
                       <th className="p-3">Status</th>
@@ -576,19 +576,19 @@ export function MethodologyPage() {
                           <td className="p-3 font-sans font-semibold text-white">
                             {p.label}
                             {!isApplicable && p.notApplicableReason && (
-                              <span className="block text-[11px] font-sans text-neutral-500 font-normal">
+                              <span className="block text-[11px] font-sans text-silver font-normal">
                                 {p.notApplicableReason}
                               </span>
                             )}
                           </td>
                           <td className="p-3">
                             {isApplicable ? (
-                              <span className="text-emerald-400 text-[11px] uppercase font-bold">Evaluated</span>
+                              <span className="text-success-text text-[11px] uppercase font-bold">Evaluated</span>
                             ) : (
-                              <span className="text-neutral-500 text-[11px] uppercase">Excluded</span>
+                              <span className="text-silver text-[11px] uppercase">Excluded</span>
                             )}
                           </td>
-                          <td className="p-3 text-neutral-400">{p.nominalWeight}%</td>
+                          <td className="p-3 text-silver">{p.nominalWeight}%</td>
                           <td className="p-3 text-volt font-bold">{Math.round(p.effectiveWeight * 100)}%</td>
                           <td className="p-3 text-white font-bold">{p.rawScore} / 100</td>
                           <td className="p-3 text-volt font-bold">
@@ -602,7 +602,7 @@ export function MethodologyPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-neutral-500 font-mono">
+              <p className="text-[11px] text-silver font-mono">
                 * When Experience Fit is excluded for fresher roles, effective weights dynamically renormalize to guarantee a 100-point composite sum.
                 {spec.roasterParameters.domainRelevanceScaling && (
                   <>
@@ -621,7 +621,7 @@ export function MethodologyPage() {
             {/* Zero-PII Payload Preview */}
             {showDiagnosticJson && (
               <div className="space-y-2 pt-2 animate-fade-in">
-                <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-xs font-mono text-silver">
                   <span>Zero-PII Diagnostic Snapshot (Scrubbed Names, Emails, Phones):</span>
                   <span className="text-volt">Stamped: {liveTrace.specFingerprint}</span>
                 </div>
@@ -643,8 +643,8 @@ export function MethodologyPage() {
                   The Five Canonical Evaluation Pillars
                 </h2>
               </div>
-              <p className="text-sm text-neutral-400 leading-relaxed">
-                Rendered directly from <code className="text-neutral-300">CANONICAL_SCORING_SPEC.pillars</code>.
+              <p className="text-sm text-silver leading-relaxed">
+                Rendered directly from <code className="text-foreground">CANONICAL_SCORING_SPEC.pillars</code>.
                 Weights adapt dynamically based on candidate experience level and market context:
               </p>
             </div>
@@ -658,23 +658,23 @@ export function MethodologyPage() {
                         {idx + 1}
                       </span>
                       <h3 className="text-base font-bold text-white">{pillar.label}</h3>
-                      <code className="text-[11px] font-mono text-neutral-500">({pillar.id})</code>
+                      <code className="text-[11px] font-mono text-silver">({pillar.id})</code>
                     </div>
                     <div className="flex items-center gap-3 text-xs font-mono">
-                      <span className="text-neutral-400">
+                      <span className="text-silver">
                         Fresher: <strong className="text-volt">{pillar.nominalWeights.fresher}%</strong>
                       </span>
                       <span className="text-charcoal">&bull;</span>
-                      <span className="text-neutral-400">
+                      <span className="text-silver">
                         Experienced: <strong className="text-white">{pillar.nominalWeights.experienced}%</strong>
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-neutral-300 leading-relaxed">{pillar.plainDescription}</p>
+                  <p className="text-xs text-foreground leading-relaxed">{pillar.plainDescription}</p>
 
                   <div className="space-y-2 pt-2">
-                    <span className="text-[11px] font-mono text-neutral-400 uppercase font-bold tracking-wider block">
+                    <span className="text-[11px] font-mono text-silver uppercase font-bold tracking-wider block">
                       Sub-Features &amp; Rubric Components:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -684,10 +684,10 @@ export function MethodologyPage() {
                             <span className="text-[10px] font-mono uppercase text-volt font-bold">
                               {sub.nominalWeight}% Sub-Weight
                             </span>
-                            <span className="text-[9px] font-mono text-neutral-500 uppercase">{sub.sourceKind}</span>
+                            <span className="text-[9px] font-mono text-silver uppercase">{sub.sourceKind}</span>
                           </div>
                           <h4 className="text-xs font-bold text-white">{sub.label}</h4>
-                          <p className="text-[11px] text-neutral-400 leading-normal">{sub.description}</p>
+                          <p className="text-[11px] text-silver leading-normal">{sub.description}</p>
                         </div>
                       ))}
                     </div>
@@ -704,7 +704,7 @@ export function MethodologyPage() {
                   Dynamic Market Archetypes (TalentLens)
                 </h3>
               </div>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-silver">
                 TalentLens calibrates pillar weights against 6 distinct hiring archetypes:
               </p>
 
@@ -713,10 +713,10 @@ export function MethodologyPage() {
                   <div key={key} className="p-4 rounded-md border border-charcoal bg-surface space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-volt font-bold uppercase">{arch.label}</span>
-                      <span className="text-[10px] font-mono text-neutral-500">{arch.id}</span>
+                      <span className="text-[10px] font-mono text-silver">{arch.id}</span>
                     </div>
-                    <p className="text-xs text-neutral-300">{arch.note}</p>
-                    <div className="space-y-1 text-xs font-mono border-t border-charcoal pt-2 text-neutral-400">
+                    <p className="text-xs text-foreground">{arch.note}</p>
+                    <div className="space-y-1 text-xs font-mono border-t border-charcoal pt-2 text-silver">
                       <div className="flex justify-between">
                         <span>Req Coverage:</span>
                         <span className="text-white font-bold">{arch.weights.requirement_coverage}%</span>
@@ -748,20 +748,20 @@ export function MethodologyPage() {
                 </h4>
                 <dl className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Experience Section</dt>
+                    <dt className="text-silver">Experience Section</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.contextWeight.experience}x</dd>
                   </div>
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Project with Live Link</dt>
+                    <dt className="text-silver">Project with Live Link</dt>
                     <dd className="text-white font-bold">{spec.evidenceTables.contextWeight.projectWithLink}x</dd>
                   </div>
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Academic Project</dt>
-                    <dd className="text-neutral-300 font-bold">{spec.evidenceTables.contextWeight.academicProject}x</dd>
+                    <dt className="text-silver">Academic Project</dt>
+                    <dd className="text-foreground font-bold">{spec.evidenceTables.contextWeight.academicProject}x</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-neutral-400">Skills Block Only</dt>
-                    <dd className="text-neutral-500 font-bold">{spec.evidenceTables.contextWeight.skillsBlockOnly}x</dd>
+                    <dt className="text-silver">Skills Block Only</dt>
+                    <dd className="text-silver font-bold">{spec.evidenceTables.contextWeight.skillsBlockOnly}x</dd>
                   </div>
                 </dl>
               </div>
@@ -773,16 +773,16 @@ export function MethodologyPage() {
                 </h4>
                 <dl className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Mandatory / Must-Have</dt>
+                    <dt className="text-silver">Mandatory / Must-Have</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.priorityWeights.mandatory}x</dd>
                   </div>
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Preferred / Good-to-Have</dt>
+                    <dt className="text-silver">Preferred / Good-to-Have</dt>
                     <dd className="text-white font-bold">{spec.evidenceTables.priorityWeights.preferred}x</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-neutral-400">Mentioned in Passing</dt>
-                    <dd className="text-neutral-400 font-bold">{spec.evidenceTables.priorityWeights.mentioned}x</dd>
+                    <dt className="text-silver">Mentioned in Passing</dt>
+                    <dd className="text-silver font-bold">{spec.evidenceTables.priorityWeights.mentioned}x</dd>
                   </div>
                 </dl>
               </div>
@@ -794,19 +794,19 @@ export function MethodologyPage() {
                 </h4>
                 <dl className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Decisive Action Verb</dt>
+                    <dt className="text-silver">Decisive Action Verb</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.bulletScoring.actionVerbMax} pts</dd>
                   </div>
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Measured Numerical Metric</dt>
+                    <dt className="text-silver">Measured Numerical Metric</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.bulletScoring.measuredResultMax} pts</dd>
                   </div>
                   <div className="flex justify-between border-b border-charcoal pb-1">
-                    <dt className="text-neutral-400">Technology in Action</dt>
+                    <dt className="text-silver">Technology in Action</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.bulletScoring.techInContextMax} pts</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-neutral-400">Outcome &amp; Business Impact</dt>
+                    <dt className="text-silver">Outcome &amp; Business Impact</dt>
                     <dd className="text-volt font-bold">{spec.evidenceTables.bulletScoring.outcomeImpactMax} pts</dd>
                   </div>
                 </dl>
@@ -825,58 +825,58 @@ export function MethodologyPage() {
                   Validation Status &amp; Invariant Verification
                 </h2>
               </div>
-              <p className="text-sm text-neutral-400 leading-relaxed">
+              <p className="text-sm text-silver leading-relaxed">
                 Clear and honest documentation of what the HireFlow scoring suite programmatically verifies versus its boundaries and limitations:
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Box 1: What IS Programmatically Checked */}
-              <div className="rounded-md border border-emerald-500/30 bg-surface p-6 space-y-4">
-                <div className="flex items-center gap-2 text-emerald-400">
+              <div className="rounded-md border border-success-text/30 bg-surface p-6 space-y-4">
+                <div className="flex items-center gap-2 text-success-text">
                   <CheckCircle2 className="h-5 w-5 shrink-0" />
                   <h3 className="text-base font-bold text-white uppercase tracking-wider">
                     Programmatically Checked &amp; Enforced
                   </h3>
                 </div>
-                <ul className="space-y-3 text-xs text-neutral-300">
+                <ul className="space-y-3 text-xs text-foreground">
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">Boundary-Safe Tokenization:</strong>
                       <span>Word-boundary regular expressions prevent false-positive substring matches (e.g., &ldquo;Go&rdquo; vs &ldquo;Google&rdquo;).</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">Metamorphic Monotonicity:</strong>
                       <span>Adding authentic requirement evidence or measured engineering outcomes never decreases candidate scores.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">Rule A3 Single-Counting Invariant:</strong>
                       <span>Every feature lives in exactly one pillar. Unit tests enforce zero duplicate signal accumulation.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">Continuous Piecewise Seniority:</strong>
                       <span>Smooth experience curve prevents cliff-edge score penalties for minor tenure differences.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">100% Client-Side Evaluation:</strong>
                       <span>Zero network requests during scoring. All tokenization, parsing, and math execute in your local browser sandbox.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white block font-mono">Zero-PII Diagnostic Redaction:</strong>
                       <span>Names, phone numbers, email addresses, URLs, and street addresses are systematically scrubbed prior to any export.</span>
@@ -886,37 +886,37 @@ export function MethodologyPage() {
               </div>
 
               {/* Box 2: What IS NOT Checked & Honest Limitations */}
-              <div className="rounded-md border border-neutral-700 bg-surface p-6 space-y-4">
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-amber-400" />
+              <div className="rounded-md border border-border-default bg-surface p-6 space-y-4">
+                <div className="flex items-center gap-2 text-silver">
+                  <AlertCircle className="h-5 w-5 shrink-0 text-warning-text" />
                   <h3 className="text-base font-bold text-white uppercase tracking-wider">
                     Boundaries &amp; Honest Limitations
                   </h3>
                 </div>
-                <ul className="space-y-3 text-xs text-neutral-300">
+                <ul className="space-y-3 text-xs text-foreground">
                   <li className="flex items-start gap-2.5">
-                    <span className="text-amber-400 font-mono font-bold shrink-0">&times;</span>
+                    <span className="text-warning-text font-mono font-bold shrink-0">&times;</span>
                     <div>
                       <strong className="text-white block font-mono">No Real Callback Probabilities:</strong>
                       <span>HireFlow provides an internal estimate of requirement coverage; we do not claim to predict real-world employer interview callbacks.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-amber-400 font-mono font-bold shrink-0">&times;</span>
+                    <span className="text-warning-text font-mono font-bold shrink-0">&times;</span>
                     <div>
                       <strong className="text-white block font-mono">No Live Code Execution:</strong>
                       <span>We evaluate claimed skills and metrics in text; we do not run unit tests on candidate code or execute remote repositories.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-amber-400 font-mono font-bold shrink-0">&times;</span>
+                    <span className="text-warning-text font-mono font-bold shrink-0">&times;</span>
                     <div>
                       <strong className="text-white block font-mono">Heuristic Layout Extraction:</strong>
                       <span>Text extractors cannot assess visual PDF typography bounding boxes; parser checks are heuristic benchmarks.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-amber-400 font-mono font-bold shrink-0">&times;</span>
+                    <span className="text-warning-text font-mono font-bold shrink-0">&times;</span>
                     <div>
                       <strong className="text-white block font-mono">Unverified External Data:</strong>
                       <span>Any dataset lacking direct automated verification is marked as &ldquo;Source pending&rdquo; in our provenance registry.</span>
@@ -938,15 +938,15 @@ export function MethodologyPage() {
                   Data Provenance &amp; Calibration Baselines (P-6)
                 </h2>
               </div>
-              <p className="text-sm text-neutral-400 leading-relaxed">
-                Rendered strictly from <code className="text-neutral-300">src/data/provenance.generated.json</code>.
+              <p className="text-sm text-silver leading-relaxed">
+                Rendered strictly from <code className="text-foreground">src/data/provenance.generated.json</code>.
                 Every dataset logged includes purpose, verification status, derived counts, and documented limitations:
               </p>
             </div>
 
             <div className="overflow-x-auto rounded-md border border-charcoal bg-surface">
-              <table className="w-full text-left text-xs text-neutral-300">
-                <thead className="bg-surface-elevated text-neutral-400 uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
+              <table className="w-full text-left text-xs text-foreground">
+                <thead className="bg-surface-elevated text-silver uppercase font-mono font-semibold text-[11px] border-b border-charcoal">
                   <tr>
                     <th className="p-3">Dataset / Asset</th>
                     <th className="p-3">Purpose &amp; Scope</th>
@@ -961,23 +961,23 @@ export function MethodologyPage() {
                     <tr key={row.id} className="hover:bg-surface-elevated/40 transition-colors">
                       <td className="p-3 font-semibold text-white">
                         {row.name}
-                        <code className="block text-[10px] font-mono text-neutral-500 font-normal">{row.id}</code>
+                        <code className="block text-[10px] font-mono text-silver font-normal">{row.id}</code>
                       </td>
-                      <td className="p-3 text-neutral-300 max-w-xs">{row.purpose}</td>
-                      <td className="p-3 font-mono text-neutral-400 max-w-[200px] break-all">{row.source}</td>
+                      <td className="p-3 text-foreground max-w-xs">{row.purpose}</td>
+                      <td className="p-3 font-mono text-silver max-w-[200px] break-all">{row.source}</td>
                       <td className="p-3">
                         {row.status === 'verified' && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-success-text/10 text-success-text border border-success-text/20 uppercase">
                             Audited
                           </span>
                         )}
                         {row.status === 'editorial' && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-info-text/10 text-info-text border border-info-text/20 uppercase">
                             Editorial
                           </span>
                         )}
                         {row.status === 'unverified' && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-warning-text/10 text-warning-text border border-warning-text/20 uppercase">
                             Source Pending
                           </span>
                         )}
@@ -992,10 +992,10 @@ export function MethodologyPage() {
                             ))}
                           </ul>
                         ) : (
-                          <span className="text-neutral-500">None</span>
+                          <span className="text-silver">None</span>
                         )}
                       </td>
-                      <td className="p-3 text-neutral-400 max-w-xs leading-normal">{row.biasesOrLimitations}</td>
+                      <td className="p-3 text-silver max-w-xs leading-normal">{row.biasesOrLimitations}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1012,7 +1012,7 @@ export function MethodologyPage() {
               &ldquo;Report a Wrong Result&rdquo; Diagnostic Utility
             </h2>
           </div>
-          <p className="text-sm text-neutral-400 leading-relaxed">
+          <p className="text-sm text-silver leading-relaxed">
             If an evaluation estimate appears inaccurate, export a sanitized diagnostic snapshot.
             In compliance with our zero-data-leakage architecture, this snapshot contains <strong className="text-white">zero PII</strong>
             (no names, phone numbers, email addresses, URLs, or raw resume text). It includes only token weights,
@@ -1027,12 +1027,12 @@ export function MethodologyPage() {
                 aria-haspopup="listbox"
                 aria-expanded={isDropdownOpen}
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className="w-full sm:w-64 inline-flex items-center justify-between gap-2 rounded border border-charcoal bg-[#121212] px-3.5 py-2 text-xs text-white font-mono hover:border-neutral-500 focus:border-volt focus:outline-none transition-colors cursor-pointer shadow-sm"
+                className="w-full sm:w-64 inline-flex items-center justify-between gap-2 rounded border border-charcoal bg-[#121212] px-3.5 py-2 text-xs text-white font-mono hover:border-mid-gray focus:border-volt focus:outline-none transition-colors cursor-pointer shadow-sm"
               >
                 <span className="truncate font-semibold text-white">
                   {DIAGNOSTIC_METRIC_OPTIONS.find((opt) => opt.value === selectedDiagnosticMetric)?.label || 'Select Metric'}
                 </span>
-                <ChevronDown className={`h-4 w-4 text-neutral-400 transition-transform duration-200 shrink-0 ${isDropdownOpen ? 'rotate-180 text-volt' : ''}`} />
+                <ChevronDown className={`h-4 w-4 text-silver transition-transform duration-200 shrink-0 ${isDropdownOpen ? 'rotate-180 text-volt' : ''}`} />
               </button>
 
               {isDropdownOpen && (
@@ -1060,7 +1060,7 @@ export function MethodologyPage() {
                         className={`w-full text-left px-3.5 py-2.5 text-xs font-mono flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
                             ? 'bg-black !text-white font-bold'
-                            : 'text-neutral-200 hover:bg-[#1f1f1f] hover:text-white'
+                            : 'text-foreground hover:bg-[#1f1f1f] hover:text-white'
                         }`}
                       >
                         <span className="truncate">{opt.label}</span>
@@ -1075,7 +1075,7 @@ export function MethodologyPage() {
             <button
               type="button"
               onClick={handlePreviewDiagnostic}
-              className="inline-flex items-center justify-center gap-1.5 rounded border border-charcoal bg-surface-elevated px-4 py-2 text-xs font-mono font-medium text-neutral-200 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded border border-charcoal bg-surface-elevated px-4 py-2 text-xs font-mono font-medium text-foreground hover:text-white hover:border-mid-gray transition-colors cursor-pointer"
             >
               <FileCode className="h-4 w-4 text-volt" />
               <span>Preview Payload</span>
@@ -1103,7 +1103,7 @@ export function MethodologyPage() {
               <button
                 type="button"
                 onClick={handleExportFeedback}
-                className="inline-flex items-center justify-center gap-1.5 rounded border border-charcoal bg-surface-elevated px-4 py-2 text-xs font-mono font-medium text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors ml-auto cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded border border-charcoal bg-surface-elevated px-4 py-2 text-xs font-mono font-medium text-foreground hover:text-white hover:border-mid-gray transition-colors ml-auto cursor-pointer"
               >
                 <Download className="h-4 w-4 text-volt" />
                 <span>Export {feedbackStats.total} Local Feedback Items</span>
@@ -1113,7 +1113,7 @@ export function MethodologyPage() {
 
           {diagnosticJson && (
             <div className="mt-4 animate-fade-in">
-              <span className="text-xs font-mono font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-mono font-semibold text-silver uppercase tracking-wider block mb-2">
                 Sanitized Payload Preview (Zero PII):
               </span>
               <pre className="rounded border border-charcoal bg-black p-4 text-xs font-mono text-volt overflow-x-auto max-h-72">
@@ -1124,10 +1124,10 @@ export function MethodologyPage() {
         </section>
 
         {/* Footer info link */}
-        <div className="pt-6 border-t border-charcoal text-xs text-neutral-400 flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-6 border-t border-charcoal text-xs text-silver flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-volt" />
-            <span>Specifications documented in <code className="text-neutral-300 font-mono">docs/scoring-spec.md</code></span>
+            <span>Specifications documented in <code className="text-foreground font-mono">docs/scoring-spec.md</code></span>
           </div>
           <a
             href="/"

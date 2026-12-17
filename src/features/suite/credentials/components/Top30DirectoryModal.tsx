@@ -124,7 +124,7 @@ export function Top30DirectoryModal({
               onClick={() => setOnlyIndian(!onlyIndian)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 onlyIndian
-                  ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/40'
+                  ? 'bg-warning-text/15 text-warning-text dark:text-warning-text border-warning-text/40'
                   : 'bg-surface-2 border-border text-text-secondary hover:text-foreground'
               }`}
             >
@@ -195,7 +195,7 @@ export function Top30DirectoryModal({
                       </div>
                     </td>
                     <td className="py-3 px-3 capitalize">{opp.type.replace('_', ' ')}</td>
-                    <td className="py-3 px-3 font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                    <td className="py-3 px-3 font-bold text-success-text dark:text-success-text whitespace-nowrap">
                       {opp.costInr || opp.cost || 'Free'}
                     </td>
                     <td className="py-3 px-3 truncate max-w-[160px]">{opp.targetRoles.slice(0, 2).join(', ')}</td>

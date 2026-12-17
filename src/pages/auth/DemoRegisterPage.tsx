@@ -175,9 +175,9 @@ export function DemoRegisterPage() {
           {errorMessage && (
             <div
               role="alert"
-              className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/30 text-xs text-rose-200 flex items-start gap-2"
+              className="p-3 rounded-xl border border-danger-text/30 bg-danger-bg/30 text-xs text-danger-text flex items-start gap-2"
             >
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-danger-text shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}

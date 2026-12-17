@@ -127,7 +127,7 @@ export const ResumePane: React.FC<ResumePaneProps> = ({
           } else if (seg.primaryKind === 'format_issue') {
             style = 'bg-[var(--ms-danger)]/10 text-[var(--ms-danger)] border-b-2 border-[var(--ms-danger)]/80';
           } else if (seg.primaryKind === 'missing_context') {
-            style = 'bg-cyan-950/70 text-cyan-200 border-b-2 border-cyan-500/80';
+            style = 'bg-info-bg/70 text-info-text border-b-2 border-info-text/80';
           }
 
           return (

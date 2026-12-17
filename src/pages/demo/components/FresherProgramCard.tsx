@@ -59,7 +59,7 @@ export function FresherProgramCard({
               <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug group-hover:text-volt transition-colors">
                 {prog.programName}
               </h3>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-neutral-300 border border-charcoal uppercase tracking-wider">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal uppercase tracking-wider">
                 {prog.campusCategory.toUpperCase()}
               </span>
               <DataBadge entity={prog} />
@@ -68,8 +68,8 @@ export function FresherProgramCard({
                 facts={candidateFacts}
               />
             </div>
-            <div className="text-sm font-semibold text-neutral-300">
-              {prog.roleTitle} · <span className="text-neutral-400 font-normal">{prog.roleFamily}</span>
+            <div className="text-sm font-semibold text-foreground">
+              {prog.roleTitle} · <span className="text-silver font-normal">{prog.roleFamily}</span>
             </div>
           </div>
 
@@ -99,13 +99,13 @@ export function FresherProgramCard({
         {/* Compensation & Criteria Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm py-1">
           <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-neutral-400 uppercase font-bold tracking-wider block mb-1">
+            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
               Compensation
             </span>
             <span className="font-bold text-sm sm:text-base text-volt font-mono">{ctcStr}</span>
           </div>
           <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-neutral-400 uppercase font-bold tracking-wider block mb-1">
+            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
               Cutoffs &amp; Backlogs
             </span>
             <span className="font-semibold text-white text-sm">
@@ -113,7 +113,7 @@ export function FresherProgramCard({
             </span>
           </div>
           <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-neutral-400 uppercase font-bold tracking-wider block mb-1">
+            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
               Eligible Branches
             </span>
             <span className="font-semibold text-white text-sm truncate block" title={prog.eligibility.branchCodes.join(', ')}>
@@ -124,14 +124,14 @@ export function FresherProgramCard({
 
         {/* Selection Stages Stepper */}
         <div className="pt-2.5 border-t border-charcoal">
-          <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-silver block mb-2">
             Selection Funnel ({prog.selectionProcess.length} Stages):
           </span>
           <div className="flex items-center gap-2 flex-wrap">
             {prog.selectionProcess.map((stage, idx) => (
               <div
                 key={idx}
-                className="w-full sm:w-auto flex items-start sm:items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded bg-black border border-charcoal text-xs font-medium text-neutral-200"
+                className="w-full sm:w-auto flex items-start sm:items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded bg-black border border-charcoal text-xs font-medium text-foreground"
               >
                 <span className="text-volt font-bold">
                   {idx + 1}.
@@ -139,7 +139,7 @@ export function FresherProgramCard({
                 <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 min-w-0">
                   <span className="font-semibold text-white">{stage.stage}</span>
                   {stage.topics.length > 0 && (
-                    <span className="text-xs text-neutral-400">
+                    <span className="text-xs text-silver">
                       {stage.topics.slice(0, 2).join(', ')}
                     </span>
                   )}
@@ -152,13 +152,13 @@ export function FresherProgramCard({
         {/* Competency tags & Actions */}
         <div className="flex items-center justify-between gap-3 flex-wrap pt-2.5 border-t border-charcoal">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+            <span className="text-xs font-bold text-silver uppercase tracking-wider">
               Skills:
             </span>
             {Object.keys(prog.competencyProfile).map((c) => (
               <span
                 key={c}
-                className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-neutral-200 border border-charcoal uppercase tracking-wide"
+                className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal uppercase tracking-wide"
               >
                 {c}
               </span>

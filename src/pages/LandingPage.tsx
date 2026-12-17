@@ -46,7 +46,7 @@ export function LandingPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-40"
           style={{
-            backgroundImage: 'linear-gradient(#282824 1px, transparent 1px), linear-gradient(90deg, #282824 1px, transparent 1px)',
+            backgroundImage: 'linear-gradient(#282824 1px, transparent 1px), linear-gradient(90deg, #282824 1px, transparent 1px)', // design-exception: faint grid pattern behind the hero
             backgroundSize: '64px 64px',
             maskImage: 'radial-gradient(ellipse 70% 55% at 30% 30%, black 10%, transparent 75%)',
             WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 30% 30%, black 10%, transparent 75%)',
@@ -107,9 +107,9 @@ export function LandingPage() {
               >
                 <Link
                   to="/tools/resume-checker"
-                  className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-sky select-none"
+                  /* design-exception: hero call to action stays white: the one bright button on the page */ className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-8 rounded-xl text-[15px] font-semibold !text-black bg-white hover:bg-white/90 border border-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-sky select-none"
                 >
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-black/10 to-transparent translate-x-0 group-hover:translate-x-[320%] transition-transform duration-700 ease-out" />
+                  <span aria-hidden="true" /* design-exception: shine sweep across the hero button */ className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-black/10 to-transparent translate-x-0 group-hover:translate-x-[320%] transition-transform duration-700 ease-out" />
                   Check my resume
                 </Link>
                 <Link to="/demo" className="w-full sm:w-auto inline-flex items-center justify-center h-[50px] px-7 rounded-xl text-[15px] font-semibold text-white border border-charcoal hover:bg-near-black hover:border-sky/60 hover:text-sky transition-colors focus-visible:outline-2 focus-visible:outline-sky select-none">

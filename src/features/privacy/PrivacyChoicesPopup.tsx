@@ -24,7 +24,7 @@ function Switch({ on, onChange, label, disabled }: { on: boolean; onChange?: (v:
         on ? 'bg-sky/90 border-sky' : 'bg-charcoal border-white/15'
       } ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
     >
-      <span className={`inline-block h-[18px] w-[18px] rounded-full bg-white shadow transition-transform duration-200 ${on ? 'translate-x-[22px]' : 'translate-x-[3px]'}`} />
+      <span /* design-exception: switch knob is white, as on every toggle */ className={`inline-block h-[18px] w-[18px] rounded-full bg-white shadow transition-transform duration-200 ${on ? 'translate-x-[22px]' : 'translate-x-[3px]'}`} />
     </button>
   );
 }
@@ -80,7 +80,7 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
           className="fixed z-[70] inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-white/12 bg-[rgba(12,12,10,0.92)] backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)_inset] text-left"
         >
           {/* A soft glow along the top edge */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky/70 to-transparent" />
+          <div aria-hidden="true" /* design-exception: glow line on the privacy card edge */ className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky/70 to-transparent" />
           <div className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-sky/30 bg-sky/10 text-sky">

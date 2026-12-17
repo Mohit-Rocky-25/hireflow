@@ -18,16 +18,16 @@ export const AboutDataPage: React.FC = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   return (
-    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-zinc-100 flex flex-col justify-between font-sans">
+    <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col justify-between font-sans">
       <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
         {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Navigation & Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <div className="flex items-center justify-between border-b border-charcoal pb-4">
           <Link
             to="/tools/pathways"
-            className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+            className="text-xs font-mono text-silver hover:text-white transition-colors"
           >
             Back to Radar
           </Link>
@@ -41,86 +41,86 @@ export const AboutDataPage: React.FC = () => {
 
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded text-xs font-mono font-bold bg-zinc-800 text-zinc-200 uppercase tracking-wider">
+            <span className="px-2.5 py-1 rounded text-xs font-mono font-bold bg-hover-gray text-foreground uppercase tracking-wider">
               Provenance Ledger
             </span>
-            <span className="text-zinc-400 text-xs font-mono font-medium">
+            <span className="text-silver text-xs font-mono font-medium">
               Build {PATHWAYS_MANIFEST.generatedAt.slice(0, 10)}
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white mt-2 tracking-tight">
             Pathways: Data & Methodology
           </h1>
-          <p className="text-sm text-zinc-300 mt-1 max-w-2xl leading-relaxed font-medium">
+          <p className="text-sm text-foreground mt-1 max-w-2xl leading-relaxed font-medium">
             Campus program facts and compensation rules for Indian engineering graduates, and how HireFlow uses them.
           </p>
         </div>
 
         {/* Data Provenance Census */}
-        <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-300 font-bold">
+        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-foreground font-bold">
             Data Provenance Census
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
-              <div className="text-zinc-400 font-mono text-xs font-semibold">Programs</div>
+            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
+              <div className="text-silver font-mono text-xs font-semibold">Programs</div>
               <div className="text-2xl font-black font-mono text-white">
                 {PATHWAYS_MANIFEST.totalPrograms}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">{CAMPUS_FACTS_VERIFIED ? 'Campus tracks' : 'Not yet verified'}</div>
+              <div className="text-xs text-silver font-medium">{CAMPUS_FACTS_VERIFIED ? 'Campus tracks' : 'Not yet verified'}</div>
             </div>
 
-            <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
-              <div className="text-zinc-400 font-mono text-xs font-semibold">Ledger Facts</div>
+            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
+              <div className="text-silver font-mono text-xs font-semibold">Ledger Facts</div>
               <div className="text-2xl font-black font-mono text-volt">
                 {PATHWAYS_MANIFEST.totalLedgerRows}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">Recorded facts</div>
+              <div className="text-xs text-silver font-medium">Recorded facts</div>
             </div>
 
-            <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
-              <div className="text-zinc-400 font-mono text-xs font-semibold">Statutory Rules</div>
-              <div className="text-2xl font-black font-mono text-emerald-400">
+            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
+              <div className="text-silver font-mono text-xs font-semibold">Statutory Rules</div>
+              <div className="text-2xl font-black font-mono text-success-text">
                 {PATHWAYS_MANIFEST.totalStatutoryRules}
               </div>
-              <div className="text-xs text-zinc-400 font-medium">{STATUTORY_RULES_VERIFIED ? 'Govt notifications' : 'Being checked'}</div>
+              <div className="text-xs text-silver font-medium">{STATUTORY_RULES_VERIFIED ? 'Govt notifications' : 'Being checked'}</div>
             </div>
 
-            <div className="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
-              <div className="text-zinc-400 font-mono text-xs font-semibold">Runtime Egress</div>
+            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
+              <div className="text-silver font-mono text-xs font-semibold">Runtime Egress</div>
               <div className="text-2xl font-black font-mono text-white">
                 0
               </div>
-              <div className="text-xs text-zinc-400 font-medium">Pure Local Storage</div>
+              <div className="text-xs text-silver font-medium">Pure Local Storage</div>
             </div>
           </div>
 
-          <div className="p-3 bg-zinc-950/60 rounded border border-zinc-800 text-xs font-mono text-zinc-300 space-y-1 font-medium">
+          <div className="p-3 bg-black/60 rounded border border-charcoal text-xs font-mono text-foreground space-y-1 font-medium">
             <div>Programs Hash: {PATHWAYS_MANIFEST.programsHash}</div>
             <div>Rules Hash: {PATHWAYS_MANIFEST.rulesHash}</div>
           </div>
         </section>
 
         {/* Statutory Rules Used */}
-        <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-4">
+        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-silver font-semibold">
               Statutory Government Rules Used in Evaluator
             </h2>
-            <span className="text-[11px] font-mono text-zinc-500">{STATUTORY_RULES_VERIFIED ? 'Government Gazette' : 'Being checked against official sources'}</span>
+            <span className="text-[11px] font-mono text-silver">{STATUTORY_RULES_VERIFIED ? 'Government Gazette' : 'Being checked against official sources'}</span>
           </div>
 
           <div className="space-y-2 text-xs">
             {PATHWAYS_STATUTORY_RULES.slice(0, 8).map((rule) => (
               <div
                 key={rule.rowId}
-                className="p-3 bg-zinc-950/60 rounded-lg border border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
+                className="p-3 bg-black/60 rounded-lg border border-charcoal/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
               >
                 <div>
-                  <div className="font-mono text-zinc-200 font-medium">{rule.field}</div>
+                  <div className="font-mono text-foreground font-medium">{rule.field}</div>
                   {STATUTORY_RULES_VERIFIED && (
-                    <div className="text-zinc-500 text-[11px] italic">
+                    <div className="text-silver text-[11px] italic">
                       &quot;{rule.snippet}&quot;
                     </div>
                   )}
@@ -136,25 +136,25 @@ export const AboutDataPage: React.FC = () => {
         </section>
 
         {/* Editorial Assumptions Register */}
-        <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-4">
+        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-silver font-semibold">
               Editorial Assumptions Register (Constitution B5)
             </h2>
-            <span className="text-[11px] font-mono text-amber-400">All Draft Until Reviewed</span>
+            <span className="text-[11px] font-mono text-warning-text">All Draft Until Reviewed</span>
           </div>
 
           <div className="space-y-3 text-xs">
             {Object.values(EDITORIAL_ASSUMPTIONS).map((assump) => (
-              <div key={assump.id} className="p-3 bg-zinc-950 rounded-lg border border-zinc-800 space-y-1">
+              <div key={assump.id} className="p-3 bg-black rounded-lg border border-charcoal space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-volt font-semibold">{assump.id}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] uppercase font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] uppercase font-mono bg-warning-text/10 text-warning-text border border-warning-text/30">
                     {assump.status}
                   </span>
                 </div>
-                <p className="text-zinc-300">{assump.rationale}</p>
-                <div className="text-[11px] text-zinc-500">
+                <p className="text-foreground">{assump.rationale}</p>
+                <div className="text-[11px] text-silver">
                   Required Reviewer Category: {assump.reviewerCategory || 'Unassigned'}
                 </div>
               </div>
@@ -163,12 +163,12 @@ export const AboutDataPage: React.FC = () => {
         </section>
 
         {/* Known Limitations (Always Shown per Spec C8) */}
-        <section className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 space-y-3">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold">
+        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-3">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-danger-text font-semibold">
             Known Limitations (Always Stated)
           </h2>
 
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-zinc-300">
+          <ul className="list-disc pl-5 space-y-1.5 text-xs text-foreground">
             <li>
               <strong>College Tier & Referrals:</strong> Campus criteria recorded here are baseline criteria and are not yet verified on official pages. Institute tier positioning, internal referrals, and specific drive adjustments are not modelled.
             </li>

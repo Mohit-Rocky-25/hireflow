@@ -56,16 +56,16 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-      <div className="w-full max-w-lg p-6 rounded-2xl bg-zinc-950 border border-zinc-700 shadow-2xl text-left text-zinc-200">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+      <div className="w-full max-w-lg p-6 rounded-2xl bg-black border border-border-default shadow-2xl text-left text-foreground">
+        <div className="flex items-center justify-between pb-3 border-b border-charcoal">
           <div>
             <h3 className="text-base font-semibold text-white">Report an Error or Data Update</h3>
-            <p className="text-xs text-zinc-400 font-mono mt-0.5">100% Client-Side. No telemetry transmitted.</p>
+            <p className="text-xs text-silver font-mono mt-0.5">100% Client-Side. No telemetry transmitted.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-zinc-400 hover:text-white p-1 cursor-pointer"
+            className="text-silver hover:text-white p-1 cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -74,77 +74,77 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
         <div className="mt-4 space-y-3 text-xs">
           <div>
-            <label className="block font-mono text-zinc-400 mb-1">Program / Subject ID</label>
+            <label className="block font-mono text-silver mb-1">Program / Subject ID</label>
             <input
               type="text"
               value={targetSubject}
               onChange={(e) => setTargetSubject(e.target.value)}
               placeholder="e.g. tcs-ninja, infosys-se, govt-incometax"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-volt"
+              className="w-full px-3 py-2 rounded-lg bg-near-black border border-charcoal text-white font-mono focus:outline-none focus:border-volt"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-zinc-400 mb-1">Field Name (Optional)</label>
+            <label className="block font-mono text-silver mb-1">Field Name (Optional)</label>
             <input
               type="text"
               value={targetField}
               onChange={(e) => setTargetField(e.target.value)}
               placeholder="e.g. eligibility.cgpaMin, bondAmount"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-volt"
+              className="w-full px-3 py-2 rounded-lg bg-near-black border border-charcoal text-white font-mono focus:outline-none focus:border-volt"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-zinc-400 mb-1">Correct / Updated Value</label>
+            <label className="block font-mono text-silver mb-1">Correct / Updated Value</label>
             <input
               type="text"
               value={claimedValue}
               onChange={(e) => setClaimedValue(e.target.value)}
               placeholder="e.g. 6.5, ₹0 bond, revised criteria"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-volt"
+              className="w-full px-3 py-2 rounded-lg bg-near-black border border-charcoal text-white font-mono focus:outline-none focus:border-volt"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-zinc-400 mb-1">Primary Source URL (Official circular / notice)</label>
+            <label className="block font-mono text-silver mb-1">Primary Source URL (Official circular / notice)</label>
             <input
               type="url"
               value={sourceUrl}
               onChange={(e) => setSourceUrl(e.target.value)}
               placeholder="https://company.com/campus-circular"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-volt"
+              className="w-full px-3 py-2 rounded-lg bg-near-black border border-charcoal text-white font-mono focus:outline-none focus:border-volt"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-zinc-400 mb-1">Correction Notes / Context</label>
+            <label className="block font-mono text-silver mb-1">Correction Notes / Context</label>
             <textarea
               rows={3}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Provide exact quotes from the verified notification PDF or circular."
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-sans focus:outline-none focus:border-volt"
+              className="w-full px-3 py-2 rounded-lg bg-near-black border border-charcoal text-white font-sans focus:outline-none focus:border-volt"
             />
           </div>
         </div>
 
-        <div className="mt-6 pt-3 border-t border-zinc-800 flex items-center justify-between">
-          <span className="text-[11px] text-zinc-400 font-mono">
+        <div className="mt-6 pt-3 border-t border-charcoal flex items-center justify-between">
+          <span className="text-[11px] text-silver font-mono">
             Exports structured JSON for GitHub
           </span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={handleCopy}
-              className="px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs font-mono text-zinc-200 hover:bg-zinc-800"
+              className="px-3 py-1.5 rounded-lg border border-border-default bg-near-black text-xs font-mono text-foreground hover:bg-hover-gray"
             >
               {copied ? 'Copied' : 'Copy Payload'}
             </button>
             <button
               type="button"
               onClick={handleDownload}
-              className="px-4 py-1.5 rounded-lg bg-emerald-500 text-black font-semibold text-xs font-mono hover:bg-emerald-400"
+              className="px-4 py-1.5 rounded-lg bg-success-text text-black font-semibold text-xs font-mono hover:bg-success-text"
             >
               Download JSON
             </button>
