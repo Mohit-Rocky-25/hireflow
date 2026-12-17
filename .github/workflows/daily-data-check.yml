@@ -92,8 +92,10 @@ jobs:
           gh label create daily-data-report --color 0E8A16 --description "Daily data check reports" --force
           issue=$(gh issue list --label daily-data-report --state open --json number --jq '.[0].number')
           if [ -z "$issue" ]; then
-            gh issue create --title "Daily data report" --label daily-data-report \
-              --body "The daily data check (.github/workflows/daily-data-check.yml) adds a comment here every morning."
-            issue=$(gh issue list --label daily-data-report --state open --json number --jq '.[0].number')
+            # Take the number from the URL that create prints: a search straight after
+            # creating can miss the new issue (GitHub indexes it a moment later).
+            url=$(gh issue create --title "Daily data report" --label daily-data-report \
+              --body "The daily data check (.github/workflows/daily-data-check.yml) adds a comment here every morning.")
+            issue="${url##*/}"
           fi
           gh issue comment "$issue" --body-file daily-report.md
