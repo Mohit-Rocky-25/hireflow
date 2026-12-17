@@ -221,7 +221,7 @@ export function ToolsHubPage() {
             </div>
             <Link
               to={`/tools/resume-checker?company=${encodeURIComponent(latestAudit.jd.company || '')}`}
-              className="px-4 py-2 rounded-xl bg-volt !text-black font-semibold text-[14px] hover:bg-[#ebf059] transition-colors shrink-0"
+              className="px-4 py-2 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-[14px] hover:bg-hover-gray transition-colors shrink-0"
             >
               Continue
             </Link>

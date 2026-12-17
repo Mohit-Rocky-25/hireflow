@@ -141,7 +141,7 @@ export const OfferEvaluatorPage: React.FC = () => {
             </Link>
             <button
               onClick={() => setShowCompareModal(true)}
-              className="px-3 py-2 rounded-lg bg-volt/15 hover:bg-volt/25 border border-volt/40 text-volt text-xs font-mono transition-colors"
+              className="px-3 py-2 rounded-lg bg-black hover:bg-hover-gray border border-white/25 !text-white text-xs font-mono transition-colors font-bold"
             >
               Compare 2 Offers
             </button>

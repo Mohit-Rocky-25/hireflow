@@ -51,7 +51,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       case 'primary':
       case 'neon':
         variantClasses =
-          'bg-accent text-text-on-accent font-semibold border border-accent hover:bg-accent-hover hover:border-accent-hover active:bg-accent-pressed active:translate-y-[1px] shadow-sm';
+          'bg-black !text-white font-bold border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:bg-hover-gray hover:border-white/50 active:bg-hover-gray active:translate-y-[1px]';
         break;
       case 'secondary':
       case 'dark':
@@ -540,9 +540,9 @@ export function Tabs({ tabs, activeId, onChange, className = '' }: TabsProps) {
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
+            className={`px-4 py-2.5 text-sm font-bold border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring ${
               isActive
-                ? 'border-accent text-accent font-semibold'
+                ? 'border-white !text-white font-bold'
                 : 'border-transparent text-text-secondary hover:text-text-primary hover:border-border-default'
             }`}
           >

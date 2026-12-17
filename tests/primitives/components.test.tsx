@@ -21,8 +21,11 @@ describe('R-TEST-1: Design System Primitives Unit & A11y Suite', () => {
   describe('Button Primitive', () => {
     it('renders all variants with proper semantic token classes', () => {
       const primaryHtml = renderToString(<Button variant="primary">Scan Resume</Button>);
-      expect(primaryHtml).toContain('bg-accent');
-      expect(primaryHtml).toContain('text-text-on-accent');
+      // Owner decision (17 Dec 2026): primary buttons are black with bold white text, never yellow.
+      expect(primaryHtml).toContain('bg-black');
+      expect(primaryHtml).toContain('!text-white');
+      expect(primaryHtml).toContain('font-bold');
+      expect(primaryHtml).not.toMatch(/bg-(accent|volt|primary)\b/);
       expect(primaryHtml).toContain('Scan Resume');
 
       const secondaryHtml = renderToString(<Button variant="secondary">Cancel</Button>);

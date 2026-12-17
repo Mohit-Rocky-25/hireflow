@@ -184,7 +184,7 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
                   <button
                     type="button"
                     onClick={() => setIsWhyScoreOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[1.2px] text-volt py-1.5 px-3 rounded border border-volt/40 bg-black hover:bg-volt/10 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[1.2px] !text-white py-1.5 px-3 rounded border border-white/25 bg-black hover:bg-hover-gray transition-colors cursor-pointer"
                   >
                     <HelpCircle className="w-3.5 h-3.5 text-volt stroke-[1.5px]" />
                     <span>Why this score</span>

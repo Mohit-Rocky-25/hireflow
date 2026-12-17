@@ -180,8 +180,8 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                     >
                       <span
                         className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${
-                          isActive ? 'bg-[var(--app-accent)] text-[var(--app-on-accent)]' : 'bg-[var(--app-accent-soft)] text-[var(--app-accent-text)]'
-                        }`}
+ isActive ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 ' : 'bg-[var(--app-accent-soft)] text-[var(--app-accent-text)]'
+ } font-bold`}
                       >
                         <Icon className="w-5 h-5" />
                       </span>

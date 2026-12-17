@@ -43,7 +43,7 @@ export const TabBar: React.FC<Props> = ({
             onClick={() => onTabChange(tab.id)}
             className={`flex-1 min-w-[150px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded text-xs font-semibold uppercase tracking-[1.2px] transition-colors duration-150 cursor-pointer select-none ${
               isActive
-                ? 'bg-black text-volt border border-volt shadow-level-4 font-bold'
+                ? 'bg-black !text-white border border-white/25 shadow-level-4 font-bold'
                 : 'bg-transparent text-silver hover:text-white hover:bg-hover-gray border border-transparent font-medium'
             }`}
           >

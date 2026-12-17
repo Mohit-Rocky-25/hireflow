@@ -159,7 +159,7 @@ export function PrimaryButton({ children, onClick, disabled }: { children: React
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-volt px-6 text-[15px] font-semibold !text-black transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 cursor-pointer"
+      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 px-6 text-[15px] font-bold transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 cursor-pointer"
     >
       {children}
       <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>

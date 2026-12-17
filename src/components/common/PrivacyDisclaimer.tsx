@@ -108,11 +108,11 @@ export function PrivacyDisclaimer() {
             <div className="flex items-center gap-2 border-b border-border pb-2 shrink-0">
               <button
                 onClick={() => setActiveTab('policy')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-                  activeTab === 'policy'
-                    ? 'bg-primary text-black shadow-sm'
-                    : 'text-text-muted hover:text-text hover:bg-surface-2'
-                }`}
+                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+ activeTab === 'policy'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-sm'
+ : 'text-text-muted hover:text-text hover:bg-surface-2'
+ }`}
               >
                 <Shield className="w-3.5 h-3.5" />
                 Privacy Guarantees
@@ -122,11 +122,11 @@ export function PrivacyDisclaimer() {
                   setActiveTab('storage');
                   loadStorageInfo();
                 }}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-                  activeTab === 'storage'
-                    ? 'bg-primary text-black shadow-sm'
-                    : 'text-text-muted hover:text-text hover:bg-surface-2'
-                }`}
+                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+ activeTab === 'storage'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-sm'
+ : 'text-text-muted hover:text-text hover:bg-surface-2'
+ }`}
               >
                 <HardDrive className="w-3.5 h-3.5" />
                 What&apos;s stored on this device ({totalFormattedSize})
@@ -258,7 +258,7 @@ export function PrivacyDisclaimer() {
 
               <button
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-primary text-black hover:bg-primary/90 transition-colors ml-auto focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="px-4 py-1.5 text-xs font-bold rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors ml-auto focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Understood
               </button>

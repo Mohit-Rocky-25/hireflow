@@ -180,10 +180,10 @@ export function CompensationTrajectoryChart({
               type="button"
               onClick={() => setVestingPreset('standard')}
               className={`px-2 py-1 rounded font-mono font-bold transition-colors cursor-pointer ${
-                vestingPreset === 'standard'
-                  ? 'bg-volt text-black'
-                  : 'text-silver hover:text-white'
-              }`}
+ vestingPreset === 'standard'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'text-silver '
+ }`}
               title="Standard 4-year grant, 25% per year with 1-year cliff"
             >
               25% Equal
@@ -192,10 +192,10 @@ export function CompensationTrajectoryChart({
               type="button"
               onClick={() => setVestingPreset('backloaded')}
               className={`px-2 py-1 rounded font-mono font-bold transition-colors cursor-pointer ${
-                vestingPreset === 'backloaded'
-                  ? 'bg-volt text-black'
-                  : 'text-silver hover:text-white'
-              }`}
+ vestingPreset === 'backloaded'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'text-silver '
+ }`}
               title="Amazon style backloaded: 5% / 15% / 40% / 40%"
             >
               5/15/40/40
@@ -206,11 +206,11 @@ export function CompensationTrajectoryChart({
           <button
             type="button"
             onClick={() => setShowTakeHome(!showTakeHome)}
-            className={`px-3 py-1.5 rounded text-xs font-mono font-bold border transition-colors flex items-center gap-1.5 cursor-pointer ${
-              showTakeHome
-                ? 'bg-volt text-black border-volt'
-                : 'bg-near-black text-silver border-charcoal hover:text-white hover:border-silver'
-            }`}
+            className={`px-3 py-1.5 rounded text-xs font-mono font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+ showTakeHome
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'bg-near-black text-silver border-charcoal hover:border-silver'
+ }`}
           >
             <DollarSign className="w-3.5 h-3.5" />
             {showTakeHome ? 'Viewing: Est. In-Hand Pay' : 'Show In-Hand Estimate'}

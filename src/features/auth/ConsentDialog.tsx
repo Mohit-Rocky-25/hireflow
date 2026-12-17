@@ -32,7 +32,7 @@ export const ConsentDialog: React.FC<ConsentDialogProps> = ({ isOpen, onConsent 
           </button>
           <button
             onClick={() => onConsent(true)}
-            className="px-4 py-2 text-xs font-mono font-semibold rounded bg-[#faff69] text-[#090907] hover:bg-[#ebf059] transition-colors focus:ring-2 focus:ring-[#faff69]"
+            className="px-4 py-2 text-xs font-mono font-bold rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors focus:ring-2 focus:ring-[#faff69]"
           >
             Sync history to my account
           </button>

@@ -254,10 +254,10 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                   type="button"
                   onClick={() => handleTabChange('simulator')}
                   className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-bold transition-colors cursor-pointer ${
-                    activeTab === 'simulator'
-                      ? 'bg-volt text-[#151515] font-black'
-                      : 'text-silver hover:text-white'
-                  }`}
+ activeTab === 'simulator'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black'
+ : 'text-silver '
+ }`}
                 >
                   <TrendingUp className="w-3.5 h-3.5" />
                   Dream Job Roadmap
@@ -266,10 +266,10 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                   type="button"
                   onClick={() => handleTabChange('explorer')}
                   className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-bold transition-colors cursor-pointer ${
-                    activeTab === 'explorer'
-                      ? 'bg-volt text-[#151515] font-black'
-                      : 'text-silver hover:text-white'
-                  }`}
+ activeTab === 'explorer'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black'
+ : 'text-silver '
+ }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
                   Company Levels &amp; Pay
@@ -309,10 +309,10 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                     setProfResult(null);
                   }}
                   className={`px-5 py-2.5 rounded text-xs font-black transition-colors flex items-center gap-2 cursor-pointer ${
-                    simulatorMode === 'fresher-programs'
-                      ? 'bg-volt text-[#151515]'
-                      : 'text-silver hover:text-white hover:bg-hover-gray'
-                  }`}
+ simulatorMode === 'fresher-programs'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'text-silver hover:bg-hover-gray'
+ }`}
                 >
                   <Sparkles className="w-4 h-4 text-volt" />
                   Fresher / Campus Entry (&apos;26-27)
@@ -324,10 +324,10 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                     setProfResult(null);
                   }}
                   className={`px-5 py-2.5 rounded text-xs font-black transition-colors flex items-center gap-2 cursor-pointer ${
-                    simulatorMode === 'student'
-                      ? 'bg-volt text-[#151515]'
-                      : 'text-silver hover:text-white hover:bg-hover-gray'
-                  }`}
+ simulatorMode === 'student'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'text-silver hover:bg-hover-gray'
+ }`}
                 >
                   <GraduationCap className="w-4 h-4" />
                   Campus-to-Dream Roadmap
@@ -338,10 +338,10 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                     setSimulatorMode('professional');
                   }}
                   className={`px-5 py-2.5 rounded text-xs font-black transition-colors flex items-center gap-2 cursor-pointer ${
-                    simulatorMode === 'professional'
-                      ? 'bg-volt text-[#151515]'
-                      : 'text-silver hover:text-white hover:bg-hover-gray'
-                  }`}
+ simulatorMode === 'professional'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 '
+ : 'text-silver hover:bg-hover-gray'
+ }`}
                 >
                   <Briefcase className="w-4 h-4" />
                   I&apos;m Already Working
@@ -453,7 +453,7 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                                         sourceFuzzySuggestion.level.levelCode,
                                         sourceFuzzySuggestion.level.track
                                       )}
-                                      className="px-2 py-1 rounded bg-volt text-[#151515] font-black text-[11px] hover:bg-[#1d1d1d] hover:text-white shrink-0 cursor-pointer"
+                                      className="px-2 py-1 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black text-[11px] hover:bg-hover-gray shrink-0 cursor-pointer"
                                     >
                                       Select
                                     </button>
@@ -585,7 +585,7 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                                         targetFuzzySuggestion.level.levelCode,
                                         targetFuzzySuggestion.level.track
                                       )}
-                                      className="px-2 py-1 rounded bg-volt text-[#151515] font-black text-[11px] hover:bg-[#1d1d1d] hover:text-white shrink-0 cursor-pointer"
+                                      className="px-2 py-1 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black text-[11px] hover:bg-hover-gray shrink-0 cursor-pointer"
                                     >
                                       Select
                                     </button>
@@ -694,7 +694,7 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
                   type="button"
                   onClick={handleSimulateProf}
                   disabled={isCalculating}
-                  className="w-full py-3.5 rounded bg-volt text-[#151515] hover:bg-[#1d1d1d] hover:text-white font-black text-sm border border-volt transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                  className="w-full py-3.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-black text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                 >
                   {isCalculating ? (
                     <span className="flex items-center gap-2">

@@ -23,7 +23,7 @@ export const PwaUpdateToast: React.FC = () => {
       <div className="flex items-center gap-1.5 shrink-0">
         <button
           onClick={applyUpdate}
-          className="px-3 py-1.5 text-xs font-bold uppercase tracking-[1.2px] bg-volt text-text-on-accent border border-volt hover:bg-[#1d1d1d] hover:text-white rounded transition-colors active:text-pale-yellow active:shadow-inset"
+          className="px-3 py-1.5 text-xs font-bold uppercase tracking-[1.2px] bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray rounded transition-colors active:shadow-inset"
         >
           Reload
         </button>

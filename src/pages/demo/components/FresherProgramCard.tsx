@@ -83,8 +83,8 @@ export function FresherProgramCard({
             }}
             className={`shrink-0 px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
               isSelected
-                ? 'bg-black text-volt border border-volt/60 shadow-level-4'
-                : 'bg-black border border-charcoal text-white hover:border-volt hover:text-volt'
+                ? 'bg-black !text-white border border-white/25 shadow-level-4'
+                : 'bg-black border border-charcoal text-white hover:border-white/50 hover:!text-white'
             }`}
           >
             {isSelected ? (
@@ -202,9 +202,9 @@ export function FresherProgramCard({
               <button
                 type="button"
                 onClick={onLoadSampleResume}
-                className="group w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-volt !text-black font-bold text-xs uppercase tracking-[1.4px] border border-volt hover:bg-[#1d1d1d] hover:!text-white transition-colors cursor-pointer"
+                className="group w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold text-xs uppercase tracking-[1.4px] hover:bg-hover-gray transition-colors cursor-pointer"
               >
-                <span className="!text-black group-hover:!text-white font-black">Load Sample Resume &amp; Verify Now</span>
+                <span className="!text-white font-black">Load Sample Resume &amp; Verify Now</span>
               </button>
             </div>
           ) : (
@@ -230,15 +230,15 @@ export function FresherProgramCard({
             type="button"
             onClick={onRunAnalysis}
             disabled={analyzing || !resumeText.trim()}
-            className="group w-full bg-volt !text-black py-2.5 px-4 rounded font-bold text-xs uppercase tracking-[1.4px] border border-volt hover:bg-[#1d1d1d] hover:!text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="group w-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 py-2.5 px-4 rounded font-bold text-xs uppercase tracking-[1.4px] hover:bg-hover-gray transition-colors flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             {analyzing ? (
               <>
                 <span className="inline-block w-3.5 h-3.5 border-2 border-black group-hover:border-white border-t-transparent rounded-full animate-spin" />
-                <span className="!text-black group-hover:!text-white font-black">Calibrating...</span>
+                <span className="!text-white font-black">Calibrating...</span>
               </>
             ) : (
-              <span className="!text-black group-hover:!text-white font-black">Analyse My Fit</span>
+              <span className="!text-white font-black">Analyse My Fit</span>
             )}
           </button>
         </div>

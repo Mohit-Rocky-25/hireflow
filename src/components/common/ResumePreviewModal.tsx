@@ -268,7 +268,7 @@ export function ResumePreviewModal({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-1.5 rounded bg-volt text-black hover:bg-white font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="px-4 py-1.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Done
                 </button>

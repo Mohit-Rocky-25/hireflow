@@ -103,7 +103,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 onClick={() => setActiveTab('company-sources')}
                 className={`px-3.5 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer flex items-center gap-2 ${
                   activeTab === 'company-sources'
-                    ? 'bg-near-black text-volt border border-volt font-bold'
+                    ? 'bg-near-black !text-white border border-white/25 font-bold'
                     : 'bg-black text-silver hover:text-white border border-charcoal'
                 }`}
               >
@@ -116,7 +116,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 onClick={() => setActiveTab('engine-logic')}
                 className={`px-3.5 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer flex items-center gap-2 ${
                   activeTab === 'engine-logic'
-                    ? 'bg-near-black text-volt border border-volt font-bold'
+                    ? 'bg-near-black !text-white border border-white/25 font-bold'
                     : 'bg-black text-silver hover:text-white border border-charcoal'
                 }`}
               >
@@ -129,7 +129,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 onClick={() => setActiveTab('legal-shield')}
                 className={`px-3.5 py-1.5 rounded text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer flex items-center gap-2 ${
                   activeTab === 'legal-shield'
-                    ? 'bg-near-black text-volt border border-volt font-bold'
+                    ? 'bg-near-black !text-white border border-white/25 font-bold'
                     : 'bg-black text-silver hover:text-white border border-charcoal'
                 }`}
               >

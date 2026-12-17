@@ -326,9 +326,9 @@ export function BriefDetailModal({
                       <button
                         type="button"
                         onClick={() => onToggleSave(brief.id)}
-                        className={`h-11 w-full rounded-xl text-[14.5px] font-semibold transition-colors ${
-                          isSaved ? 'border border-volt/50 bg-volt/10 text-volt' : 'bg-volt !text-black hover:bg-[#ebf059]'
-                        }`}
+                        className={`h-11 w-full rounded-xl text-[14.5px] font-bold transition-colors ${
+ isSaved ? ' border-white/25 bg-black !text-white' : 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray'
+ }`}
                       >
                         {isSaved ? 'In your build plan' : 'Add to Plan'}
                       </button>

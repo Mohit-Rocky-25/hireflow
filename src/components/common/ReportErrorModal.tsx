@@ -148,7 +148,7 @@ export function ReportErrorModal({
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded bg-volt text-black hover:bg-[#1d1d1d] hover:text-white border border-volt font-bold text-xs uppercase tracking-[1px] transition-colors"
+                    className="px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold text-xs uppercase tracking-[1px] transition-colors"
                   >
                     Submit Report
                   </button>

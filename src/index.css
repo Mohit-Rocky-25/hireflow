@@ -233,7 +233,6 @@ button:active:not(:disabled):not([class*="bg-volt"]):not([class*="bg-primary"]):
 [role="button"]:active:not(:disabled):not([class*="bg-volt"]):not([class*="bg-primary"]):not([class*="bg-pale-yellow"]),
 .btn-pressed {
   box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.5) inset !important;
-  color: #f4f692 !important;
 }
 
 /* ── Universal High-Contrast Black Text Rules on Yellow & Volt Backgrounds ── */

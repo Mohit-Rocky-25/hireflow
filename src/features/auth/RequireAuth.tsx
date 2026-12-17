@@ -54,7 +54,7 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
           {demoModeAvailable() && (
             <Link
               to={registerUrl}
-              className="w-full py-2.5 px-4 rounded-full bg-[#faff69] hover:bg-[#ebf059] text-[#090907] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 px-4 rounded-full bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
             >
               <span>Register Demo Session</span>
               <ArrowRight className="w-3.5 h-3.5" />

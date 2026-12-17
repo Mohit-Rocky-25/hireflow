@@ -25,11 +25,11 @@ export function DomainChips({ items, selected, onSelect }: DomainChipsProps) {
             type="button"
             onClick={() => onSelect(d)}
             aria-pressed={active}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
-              active
-                ? 'bg-primary !text-black font-black border-primary shadow-xs'
-                : 'bg-surface border-border text-text-secondary hover:text-foreground hover:bg-surface-2'
-            }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+ active
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'bg-surface border-border text-text-secondary hover:text-foreground hover:bg-surface-2'
+ }`}
           >
             {d} <span className={active ? 'opacity-70' : 'text-text-tertiary'}>({n})</span>
           </button>

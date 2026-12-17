@@ -46,11 +46,11 @@ export function SegmentedControl<T extends string = string>({
             aria-checked={isSelected}
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(opt.value)}
-            className={`flex items-center gap-1.5 rounded font-semibold uppercase tracking-[1.2px] transition-colors focus-visible:outline-2 focus-visible:outline-volt ${
+            className={`flex items-center gap-1.5 rounded font-bold uppercase tracking-[1.2px] transition-colors focus-visible:outline-2 focus-visible:outline-volt ${
               size === 'sm' ? 'px-3 py-1 text-[11px]' : 'px-4 py-1.5 text-[12px]'
             } ${
               isSelected
-                ? 'bg-black text-volt border border-volt/60 shadow-inset'
+                ? 'bg-black !text-white border border-white/25 shadow-inset'
                 : 'text-silver hover:text-white hover:bg-hover-gray border border-transparent active:text-pale-yellow'
             }`}
           >

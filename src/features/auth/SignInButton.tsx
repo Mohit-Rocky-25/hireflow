@@ -23,7 +23,7 @@ export const SignInButton: React.FC<SignInButtonProps> = ({
     <button
       type="button"
       onClick={() => openSignIn(undefined, returnTo)}
-      className={`px-3 py-1.5 rounded-lg bg-volt hover:bg-volt-hover text-black text-xs font-semibold transition-colors cursor-pointer ${className}`}
+      className={`px-3 py-1.5 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray text-xs font-bold transition-colors cursor-pointer ${className}`}
     >
       {label}
     </button>

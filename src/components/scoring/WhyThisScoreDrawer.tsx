@@ -292,10 +292,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 type="button"
                 onClick={() => setActiveTab('all')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-volt text-black font-bold shadow-sm'
-                    : 'text-silver hover:text-white'
-                }`}
+ activeTab === 'all'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'text-silver '
+ }`}
               >
                 All Pillars ({trace.pillars.length})
               </button>
@@ -303,10 +303,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 type="button"
                 onClick={() => setActiveTab('active')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  activeTab === 'active'
-                    ? 'bg-volt text-black font-bold shadow-sm'
-                    : 'text-silver hover:text-white'
-                }`}
+ activeTab === 'active'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'text-silver '
+ }`}
               >
                 Active Only ({activePillars.length})
               </button>
@@ -314,10 +314,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 type="button"
                 onClick={() => setActiveTab('gaps')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  activeTab === 'gaps'
-                    ? 'bg-volt text-black font-bold shadow-sm'
-                    : 'text-silver hover:text-white'
-                }`}
+ activeTab === 'gaps'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'text-silver '
+ }`}
               >
                 Evidence Gaps & Flags ({allFlags.length})
               </button>
@@ -325,10 +325,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 type="button"
                 onClick={() => setActiveTab('audit')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  activeTab === 'audit'
-                    ? 'bg-volt text-black font-bold shadow-sm'
-                    : 'text-silver hover:text-white'
-                }`}
+ activeTab === 'audit'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-bold shadow-sm'
+ : 'text-silver '
+ }`}
               >
                 Audit & Feedback
               </button>
@@ -567,7 +567,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                   </span>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-volt text-black font-mono font-bold text-xs hover:bg-volt/90 transition-all shadow-sm flex items-center gap-2 cursor-pointer self-end sm:self-auto"
+                    className="px-4 py-2 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-mono font-bold text-xs hover:bg-hover-gray transition-all shadow-sm flex items-center gap-2 cursor-pointer self-end sm:self-auto"
                   >
                     <Send className="w-3.5 h-3.5" />
                     Generate Anonymous Payload

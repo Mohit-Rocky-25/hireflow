@@ -330,10 +330,10 @@ export function OpportunityDetailModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => handleExternalRedirect(e, portalUrl)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary !text-black text-xs font-bold hover:opacity-90 shadow-xs transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold hover:opacity-90 shadow-xs transition-all cursor-pointer"
             >
-              <span className="!text-black font-black">Official Site</span>
-              <ExternalLink className="w-3.5 h-3.5 !text-black stroke-[2px]" />
+              <span className="!text-white font-black">Official Site</span>
+              <ExternalLink className="w-3.5 h-3.5 !text-white stroke-[2px]" />
             </a>
 
             {/* Prominent Cross Button on Top Edge to Go Back */}
@@ -348,10 +348,10 @@ export function OpportunityDetailModal({
               <button
                 onClick={() => setActiveTab('overview')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  activeTab === 'overview'
-                    ? 'bg-primary !text-black font-black shadow-xs'
-                    : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+ activeTab === 'overview'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
+ }`}
               >
                 1. Overview
               </button>
@@ -391,10 +391,10 @@ export function OpportunityDetailModal({
               <button
                 onClick={() => setActiveTab('resume_evidence')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  activeTab === 'resume_evidence'
-                    ? 'bg-primary !text-black font-black shadow-xs'
-                    : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+ activeTab === 'resume_evidence'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
+ }`}
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>5. Resume Evidence</span>
@@ -402,10 +402,10 @@ export function OpportunityDetailModal({
               <button
                 onClick={() => setActiveTab('pitfalls_sources')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1 ${
-                  activeTab === 'pitfalls_sources'
-                    ? 'bg-primary !text-black font-black shadow-xs'
-                    : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+ activeTab === 'pitfalls_sources'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
+ }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>6. Pitfalls & Sources</span>
@@ -421,10 +421,10 @@ export function OpportunityDetailModal({
                     key={st}
                     onClick={() => handleToggleSavePlan(st)}
                     className={`px-2.5 py-1 rounded-lg capitalize transition-all cursor-pointer ${
-                      currentStatus === st
-                        ? 'bg-primary !text-black font-black shadow-xs'
-                        : 'text-text-secondary hover:text-foreground'
-                    }`}
+ currentStatus === st
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black shadow-xs'
+ : 'text-text-secondary hover:text-foreground'
+ }`}
                   >
                     {st.replace('_', ' ')}
                   </button>
@@ -1077,10 +1077,10 @@ export function OpportunityDetailModal({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => handleExternalRedirect(e, syllabusUrl)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 !text-black text-xs font-black shadow-md shadow-primary/20 transition-all cursor-pointer group shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray text-xs font-black shadow-md shadow-primary/20 transition-all cursor-pointer group shrink-0"
                   >
-                    <span className="!text-black font-black">Open Official Syllabus / Guide</span>
-                    <ExternalLink className="w-3.5 h-3.5 !text-black stroke-[2px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <span className="!text-white font-black">Open Official Syllabus / Guide</span>
+                    <ExternalLink className="w-3.5 h-3.5 !text-white stroke-[2px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </div>
 
@@ -1173,7 +1173,7 @@ export function OpportunityDetailModal({
               <div className="p-6 rounded-2xl bg-gradient-to-br from-primary/10 via-surface-2 to-surface border border-primary/25 space-y-2 relative overflow-hidden shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-lg bg-primary text-black shadow-2xs">
+                    <span className="p-1.5 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-2xs font-bold">
                       <Award className="w-4 h-4" />
                     </span>
                     <h3 className="text-sm sm:text-base font-black text-foreground tracking-tight">
@@ -1211,9 +1211,9 @@ export function OpportunityDetailModal({
                       }}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-1.5 ${
                         selectedFormatId === fmt.id
-                          ? 'bg-primary/10 border-primary text-primary shadow-2xs'
-                          : 'bg-surface-2 hover:bg-surface border-border text-foreground hover:border-primary/40'
-                      }`}
+                          ? 'bg-black border-white/25 !text-white shadow-2xs'
+                          : 'bg-surface-2 hover:bg-surface border-border text-foreground hover:border-white/50'
+                      } font-bold`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-surface border border-border">
@@ -1257,14 +1257,14 @@ export function OpportunityDetailModal({
                         type="button"
                         onClick={() => handleUpdateTruthState(st)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                          truthDetails.truthState === st
-                            ? st === 'Earned'
-                              ? 'bg-emerald-500 text-white shadow-xs'
-                              : st === 'In progress'
-                              ? 'bg-primary text-black shadow-xs'
-                              : 'bg-amber-500 text-black shadow-xs'
-                            : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                        }`}
+ truthDetails.truthState === st
+ ? st === 'Earned'
+ ? 'bg-emerald-500 text-white shadow-xs'
+ : st === 'In progress'
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
+ : 'bg-amber-500 shadow-xs'
+ : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
+ }`}
                       >
                         {st}
                       </button>
@@ -1414,15 +1414,15 @@ export function OpportunityDetailModal({
                           disabled={!canCopy}
                           onClick={() => canCopy && handleCopyFormat(contentToDisplay, activeFmt.id)}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-xs ${
-                            canCopy
-                              ? 'bg-primary text-black hover:bg-primary/90 cursor-pointer'
-                              : 'bg-surface-3 text-text-muted border border-border cursor-not-allowed opacity-60'
-                          }`}
+ canCopy
+ ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray cursor-pointer'
+ : 'bg-surface-3 text-text-muted border-border cursor-not-allowed opacity-60'
+ }`}
                           title={canCopy ? 'Copy template to clipboard' : truthValidation.message}
                         >
                           {isCopied ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-black" />
+                              <Check className="w-3.5 h-3.5 !text-white" />
                               <span className="font-black">Copied!</span>
                             </>
                           ) : (
@@ -1522,7 +1522,7 @@ export function OpportunityDetailModal({
                               key={exIdx}
                               type="button"
                               onClick={() => handleCopyFormat(ex, `metric-${idx}-${exIdx}`)}
-                              className="text-[11px] font-mono font-medium px-2 py-1 rounded-lg bg-surface-2 hover:bg-primary hover:text-black border border-border hover:border-primary text-foreground transition-all cursor-pointer flex items-center gap-1 group"
+                              className="text-[11px] font-mono font-medium px-2 py-1 rounded-lg bg-surface-2 hover:bg-black hover:!text-white border border-border hover:border-white/40 text-foreground transition-all cursor-pointer flex items-center gap-1 group"
                               title="Click to copy metric"
                             >
                               <span>{ex}</span>
@@ -1839,12 +1839,12 @@ export function OpportunityDetailModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => handleExternalRedirect(e, portalUrl)}
-              className="px-5 py-2 rounded-xl bg-primary !text-black font-black inline-flex items-center gap-1.5 hover:opacity-90 shadow-md shadow-primary/20 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 font-black inline-flex items-center gap-1.5 hover:opacity-90 shadow-md shadow-primary/20 transition-all cursor-pointer"
               title={`Open official website (${getDomainFromUrl(portalUrl)})`}
             >
-              <span className="!text-black font-black">Open Official Website</span>
-              <span className="opacity-80 font-mono text-[10px] !text-black">({getDomainFromUrl(portalUrl)})</span>
-              <ExternalLink className="w-3.5 h-3.5 shrink-0 !text-black stroke-[2px]" />
+              <span className="!text-white font-black">Open Official Website</span>
+              <span className="opacity-80 font-mono text-[10px] !text-white">({getDomainFromUrl(portalUrl)})</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 !text-white stroke-[2px]" />
             </a>
           </div>
         </div>

@@ -34,7 +34,7 @@ export function DialogNav({
         onClick={onClose}
         aria-label={closeLabel}
         title="Close (Esc)"
-        className="h-9 w-9 rounded-full border border-[#3a3a2f] bg-[#232319] text-white hover:bg-volt hover:!text-black hover:border-volt flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-volt"
+        className="h-9 w-9 rounded-full border border-[#3a3a2f] bg-[#232319] text-white hover:bg-black hover:!text-white hover:border-white/40 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-volt"
       >
         <X className="w-[18px] h-[18px]" strokeWidth={2.25} aria-hidden="true" />
       </button>

@@ -199,7 +199,7 @@ export function FresherIntakeModal({ isOpen, onClose, onSave }: FresherIntakeMod
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-primary hover:bg-primary-hover text-black rounded-xl text-xs font-bold transition-all shadow-glow-orange cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" /> Save Preferences
             </button>

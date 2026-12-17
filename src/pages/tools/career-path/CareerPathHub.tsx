@@ -112,10 +112,10 @@ export function CareerPathHub() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               to="/tools/career-path/dream-job-roadmap"
-              className="group inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-volt !text-black hover:bg-[#ebf059] font-semibold text-[15px] transition-colors"
+              className="group inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold text-[15px] transition-colors"
             >
-              <span className="!text-black">Build my roadmap</span>
-              <ArrowRight className="w-4 h-4 !text-black transition-transform group-hover:translate-x-1" />
+              <span className="!text-white">Build my roadmap</span>
+              <ArrowRight className="w-4 h-4 !text-white transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               to="/tools/career-path/company-levels"
