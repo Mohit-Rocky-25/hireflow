@@ -3,6 +3,7 @@
 // Complete original copy and sections with pure dark styling
 // Clean Linear-style typography & telemetry (No vibe-coded icons)
 // ============================================================
+import { openPrivacyChoices } from '../features/privacy/privacyChoices';
 import { Footer3DWordmark } from '../features/landing/Footer3DWordmark';
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -277,6 +278,7 @@ export function LandingPage() {
               <Link to="/data" className="text-silver hover:text-volt transition-colors">Your Data</Link>
               <Link to="/demo" className="text-silver hover:text-volt transition-colors">TalentLens</Link>
               <Link to="/privacy" className="text-silver hover:text-volt transition-colors">Privacy</Link>
+              <button type="button" onClick={openPrivacyChoices} className="text-silver hover:text-white transition-colors cursor-pointer">Privacy choices</button>
               <Link to="/terms" className="text-silver hover:text-volt transition-colors">Terms</Link>
               <DataProvenanceModal triggerButtonText="Disclosures" />
             </div>

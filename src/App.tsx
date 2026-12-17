@@ -1,6 +1,7 @@
 // ============================================================
 // HireFlow v3 — Candidate Career Decision Suite (Client-Side)
 // ============================================================
+import { PrivacyChoicesGate, useAnalyticsAllowed } from './features/privacy/PrivacyChoicesGate';
 import { SignOutConfirmDialog } from './features/auth/SignOutConfirm';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { reportError } from './lib/monitoring/errorReporter';
@@ -218,6 +219,7 @@ export default function App() {
   const design = useTheme((s) => s.design);
   const isSignInOpen = useAuthStore((s) => s.openDialog);
   const closeSignIn = useAuthStore((s) => s.closeSignIn);
+  const analyticsAllowed = useAnalyticsAllowed();
   const [appReady, setAppReady] = useState(() => {
     if (typeof window !== 'undefined' && window.sessionStorage) {
       try {
@@ -255,7 +257,8 @@ export default function App() {
       <ProfileProvider>
         <BrowserRouter>
           {/* Cookieless page counts (Vercel Web Analytics). Query strings are dropped before sending. */}
-          {import.meta.env.PROD && import.meta.env.VITE_ON_VERCEL && (
+          <PrivacyChoicesGate />
+          {import.meta.env.PROD && import.meta.env.VITE_ON_VERCEL && analyticsAllowed && (
             <Suspense fallback={null}>
               <VercelAnalytics beforeSend={(e) => ({ ...e, url: e.url.split('?')[0].split('#')[0] })} />
             </Suspense>
