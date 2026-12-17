@@ -12,6 +12,7 @@ import { LANDING_TOP_COMPANIES } from '../data/landingCompanies';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
 import { CompanyLogo } from '../components/common/CompanyLogo';
 import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
+import { CAMPUS_FACTS_VERIFIED } from '../pathways/dataStatus';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
 import { HeroScan } from '../features/landing/HeroScan';
@@ -21,6 +22,10 @@ import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerI
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
 const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
+// Says "verified" only once the campus facts are rebuilt from fetched official pages (see src/pathways/dataStatus.ts).
+const CAMPUS_PROGRAMS_LINE = CAMPUS_FACTS_VERIFIED
+  ? `${TOTAL_CAMPUS_PROGRAMS} verified campus programs with estimated CTC ranges & eligibility criteria.`
+  : `${TOTAL_CAMPUS_PROGRAMS} campus programs with estimated CTC ranges & eligibility criteria. Not yet verified against official pages: confirm on each company's careers site.`;
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
 export function LandingPage() {
@@ -227,7 +232,7 @@ export function LandingPage() {
                       Campus Intelligence
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      {TOTAL_CAMPUS_PROGRAMS} verified campus programs with estimated CTC ranges & eligibility criteria.
+                      {CAMPUS_PROGRAMS_LINE}
                     </p>
                   </div>
                 </div>
