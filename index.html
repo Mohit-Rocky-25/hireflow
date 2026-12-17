@@ -24,7 +24,17 @@
     <script src="/theme-init.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown the instant the HTML arrives, before any JavaScript. React replaces it on first render. -->
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000" aria-hidden="true">
+        <svg width="96" height="96" viewBox="0 0 64 64" style="margin-bottom:110px">
+          <rect width="64" height="64" rx="16" fill="#0b0b09" stroke="#ffffff" stroke-opacity="0.1" />
+          <rect x="15" y="14" width="10" height="36" rx="5" fill="#faff69" />
+          <rect x="39" y="14" width="10" height="36" rx="5" fill="#7cc8ff" />
+          <path d="M21 37.5 L43 28.5" stroke="#bfe3b4" stroke-width="8" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

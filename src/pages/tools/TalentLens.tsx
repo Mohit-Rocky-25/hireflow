@@ -524,7 +524,7 @@ export function TalentLens() {
                   <button
                     type="button"
                     onClick={() => {
-                      saveFromResumeText(profile?.resumeRawText || DEMO_TALENTLENS_RESUME.text);
+                      void saveFromResumeText(profile?.resumeRawText || DEMO_TALENTLENS_RESUME.text);
                       openDrawer();
                     }}
                     className="ml-2 px-2.5 py-1 bg-black hover:border-volt border border-charcoal text-xs font-mono uppercase rounded text-silver hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"

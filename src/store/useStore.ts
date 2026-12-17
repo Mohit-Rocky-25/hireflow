@@ -8,7 +8,6 @@ import type {
   User, Company, CompanyMember, Job, Application,
   CandidateProfile, CandidateMatch, Interview, Notification, AuditLog
 } from '../types';
-import { generateDemoData } from './demoData';
 import { users as seededDemoUsers } from './seedUsers';
 import { useAtsToolStore } from './tools/atsStore';
 import {
@@ -19,6 +18,7 @@ import type { AppState } from './types';
 export type { AppState } from './types';
 
 const SEEDED_DEMO_USER_IDS = new Set(seededDemoUsers.map((u) => u.id));
+let demoDataLoading = false;
 
 
 function genId(): string {
@@ -360,20 +360,29 @@ export const useStore = create<AppState>()(
 
       // ── Init Demo ──
       initDemoData: () => {
-        if (get()._initialized) return;
-        const demo = generateDemoData();
-        set({
-          users: demo.users,
-          companies: demo.companies,
-          companyMembers: demo.companyMembers,
-          jobs: demo.jobs,
-          applications: demo.applications,
-          candidateProfiles: demo.candidateProfiles,
-          candidateMatches: demo.candidateMatches,
-          interviews: demo.interviews,
-          notifications: demo.notifications,
-          _initialized: true,
-        });
+        if (get()._initialized || demoDataLoading) return;
+        demoDataLoading = true;
+        // The sample data is ~65 KB, so it loads in its own file instead of every page's start-up code.
+        void import('./demoData')
+          .then(({ generateDemoData }) => {
+            const demo = generateDemoData();
+            set({
+              users: demo.users,
+              companies: demo.companies,
+              companyMembers: demo.companyMembers,
+              jobs: demo.jobs,
+              applications: demo.applications,
+              candidateProfiles: demo.candidateProfiles,
+              candidateMatches: demo.candidateMatches,
+              interviews: demo.interviews,
+              notifications: demo.notifications,
+              _initialized: true,
+            });
+          })
+          .catch(() => set({ _initialized: true }))
+          .finally(() => {
+            demoDataLoading = false;
+          });
         // Seeded demo accounts authenticate via SEEDED_DEMO_USER_IDS fallback in login(),
         // so we do not eagerly write hf_hash_* entries across browser storage on startup.
       },

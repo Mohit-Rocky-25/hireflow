@@ -50,7 +50,6 @@ import { DebugDrawer } from '../../features/ats/components/DebugDrawer';
 import { useTalentLensStore, DEMO_TALENTLENS_RESUME } from '../demo/useTalentLensStore';
 import { useAtsToolStore } from '../../store/tools/atsStore';
 import { WordLimitSource } from '../../lib/config/limits';
-import { resolveTargetJob } from '../../features/career-path/resolveTargetJob';
 import { ConfirmRequirementsModal, ConfirmedRequirement } from '../../features/ats/components/ConfirmRequirementsModal';
 import { RealityFactorsPanel } from '../../components/common/RealityFactorsPanel';
 // The project-brief bridge pulls in the full project-briefs catalogue (about 1.7 MB); it only shows
@@ -853,7 +852,7 @@ export function ResumeChecker() {
                 <button
                   type="button"
                   onClick={() => {
-                    saveFromResumeText(resumeText);
+                    void saveFromResumeText(resumeText);
                     openDrawer();
                   }}
                   className="px-4 py-2 bg-forest hover:bg-[#3a3a3a] border border-[#141414] text-xs font-bold uppercase tracking-[1px] rounded text-white transition-colors flex items-center gap-1.5 cursor-pointer"
