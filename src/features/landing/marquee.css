@@ -60,18 +60,9 @@
   outline-offset: 2px;
 }
 
-/* Logos rest muted and light up in full colour on hover. */
+/* Logos always show in full colour; the chip itself lifts on hover. */
 .hf-marquee__logo {
   display: inline-flex;
-  filter: grayscale(1) brightness(1.35);
-  opacity: 0.7;
-  transition: filter 250ms ease, opacity 250ms ease;
-}
-
-.hf-marquee__item:hover .hf-marquee__logo,
-.hf-marquee__item:focus-visible .hf-marquee__logo {
-  filter: none;
-  opacity: 1;
 }
 
 @keyframes hf-marquee {
