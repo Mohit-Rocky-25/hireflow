@@ -19,7 +19,7 @@ const THEME = {
   classic: {
     box: 'mb-5 rounded-xl border border-sky/30 bg-[#0d1116] p-5 sm:p-6',
     eyebrow: 'text-sky', title: 'text-white', body: 'text-silver', btn: 'bg-sky !text-black',
-    tile: 'border-charcoal bg-black', tileNum: 'text-white', list: 'divide-charcoal border-charcoal bg-black', req: 'text-white', quote: 'border-sky/50 text-neutral-300', link: 'text-sky',
+    tile: 'border-charcoal bg-black', tileNum: 'text-white', list: 'divide-charcoal border-charcoal bg-black', req: 'text-white', quote: 'border-sky/50 text-foreground', link: 'text-sky',
   },
 } as const;
 

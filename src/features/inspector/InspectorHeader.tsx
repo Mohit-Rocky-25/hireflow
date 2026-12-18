@@ -63,7 +63,7 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
           </div>
           <span className="text-[var(--ms-muted)]">|</span>
           <div className="flex items-center gap-1.5" title={`JD SHA-256: ${audit.jd.snapshotHash}`}>
-            <Hash className="w-3.5 h-3.5 text-cyan-400" />
+            <Hash className="w-3.5 h-3.5 text-info-text" />
             <span>JD:</span>
             <span className="text-[var(--ms-ink)]">{audit.jd.snapshotHash.slice(0, 8)}...</span>
           </div>

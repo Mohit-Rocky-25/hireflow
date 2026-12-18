@@ -21,7 +21,7 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{company.name}</h2>
-              <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-neutral-300 border border-charcoal">
+              <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal">
                 {company.tier}
               </span>
 
@@ -29,8 +29,8 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
               {company.depth && (
                 <span className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
                   company.depth === 'deep' ? 'bg-near-black text-volt border-volt/50' :
-                  company.depth === 'standard' ? 'bg-black text-neutral-300 border-charcoal' :
-                  'bg-black text-neutral-400 border-charcoal'
+                  company.depth === 'standard' ? 'bg-black text-foreground border-charcoal' :
+                  'bg-black text-silver border-charcoal'
                 }`}>
                   Depth: {company.depth}
                 </span>
@@ -38,21 +38,21 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
 
               {/* Live ATS Feed Badge */}
               {company.isLiveFeedActive && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-success-bg/80 text-success-text border border-success-text/60 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                   {(company as any).liveRoleCount ?? 0} live job-board roles
                   {(company as any).liveSyncedAt ? ` · synced ${String((company as any).liveSyncedAt).slice(0, 10)}` : ''}
                 </span>
               )}
               {(company as any).campusProgramsCount > 0 && (
-                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-near-black text-sky-300 border border-sky-500/40">
+                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-near-black text-info-text border border-info-text/40">
                   {(company as any).campusProgramsCount} campus program{(company as any).campusProgramsCount === 1 ? '' : 's'}
                 </span>
               )}
 
               {/* Data Status Chip */}
               {(!company.dataStatus || company.dataStatus === 'legacy_unaudited') ? (
-                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-neutral-400 border border-charcoal">
+                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-silver border border-charcoal">
                   Not yet source-audited
                 </span>
               ) : company.dataStatus === 'sourced' ? (
@@ -60,12 +60,12 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
                   Sourced
                 </span>
               ) : company.dataStatus === 'quarantined' ? (
-                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-red-950/60 text-red-400 border border-red-800">
+                <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-danger-bg/60 text-danger-text border border-danger-border">
                   Quarantined
                 </span>
               ) : null}
             </div>
-            <div className="text-sm text-neutral-300 mt-1.5 flex items-center gap-2.5 flex-wrap">
+            <div className="text-sm text-foreground mt-1.5 flex items-center gap-2.5 flex-wrap">
               <span>{company.hq || 'Not available'}</span>
               <span>•</span>
               <span>{company.industry || 'Not available'}</span>
@@ -92,8 +92,8 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
 
             {/* Hiring status honesty notice */}
             <div className="mt-2 text-xs flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono text-neutral-300 bg-black border border-charcoal">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono text-foreground bg-black border border-charcoal">
+                <span className="w-1.5 h-1.5 rounded-full bg-warning-text" />
                 <span>Hiring status unverified; check official careers portal</span>
               </span>
             </div>
@@ -122,7 +122,7 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.hiring2024 != null ? company.hiring2024.toLocaleString() : 'Not available'}
               </div>
-              <div className="text-xs text-neutral-400 uppercase tracking-wider flex items-center justify-center gap-1 mt-0.5">
+              <div className="text-xs text-silver uppercase tracking-wider flex items-center justify-center gap-1 mt-0.5">
                 Hires &lsquo;24 {company.trend ? <span className="font-bold text-volt uppercase">({company.trend})</span> : null}
               </div>
             </div>
@@ -130,13 +130,13 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.openRoles != null ? `${company.openRoles}+` : 'Not available'}
               </div>
-              <div className="text-xs text-neutral-400 uppercase tracking-wider mt-0.5">Role Catalog</div>
+              <div className="text-xs text-silver uppercase tracking-wider mt-0.5">Role Catalog</div>
             </div>
             <div className="min-w-0 bg-black rounded-lg px-2 sm:px-3.5 py-2 text-center border border-charcoal">
               <div className="text-sm sm:text-base font-bold text-white">
                 {company.glassdoor != null ? `${company.glassdoor} / 5` : 'Not available'}
               </div>
-              <div className="text-xs text-neutral-400 uppercase tracking-wider mt-0.5">Glassdoor</div>
+              <div className="text-xs text-silver uppercase tracking-wider mt-0.5">Glassdoor</div>
             </div>
           </div>
 
@@ -164,7 +164,7 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
             entityName={company.name}
             entityType="company"
             triggerButtonText="Report Error"
-            triggerButtonClassName="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-neutral-400 hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            triggerButtonClassName="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-silver hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
           />
 
           {/* Sourcing & Legal Provenance Modal */}
@@ -176,7 +176,7 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
           {/* Back to Companies Button */}
           <button
             onClick={onChangeCompany}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-neutral-400 hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-silver hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
             <span>Change Company</span>
           </button>

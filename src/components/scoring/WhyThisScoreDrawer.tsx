@@ -119,12 +119,12 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
       return <Activity className="w-4 h-4 text-volt" />;
     }
     if (l.includes('evidence') || l.includes('project') || l.includes('experience')) {
-      return <Layers className="w-4 h-4 text-emerald-400" />;
+      return <Layers className="w-4 h-4 text-success-text" />;
     }
     if (l.includes('fresher') || l.includes('academic') || l.includes('education')) {
-      return <FileText className="w-4 h-4 text-cyan-400" />;
+      return <FileText className="w-4 h-4 text-info-text" />;
     }
-    return <BarChart3 className="w-4 h-4 text-amber-400" />;
+    return <BarChart3 className="w-4 h-4 text-warning-text" />;
   };
 
   const filteredPillars =
@@ -223,7 +223,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 <div className="h-2 rounded-full bg-black border border-charcoal overflow-hidden relative">
                   {/* Highlighted range track */}
                   <div
-                    className="absolute top-0 bottom-0 bg-gradient-to-r from-volt/40 via-volt to-volt/40 rounded-full"
+                    /* design-exception: score range bar fades at its ends */ className="absolute top-0 bottom-0 bg-gradient-to-r from-volt/40 via-volt to-volt/40 rounded-full"
                     style={{
                       left: `${Math.max(0, trace.band.low)}%`,
                       width: `${Math.min(100, Math.max(12, trace.band.high - trace.band.low))}%`,
@@ -231,7 +231,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                   />
                   {/* Point marker */}
                   <div
-                    className="absolute top-0 bottom-0 w-2.5 bg-white rounded-full shadow-[0_0_8px_#ffffff] -ml-1"
+                    /* design-exception: glowing marker on the score range bar */ className="absolute top-0 bottom-0 w-2.5 bg-white rounded-full shadow-[0_0_8px_#ffffff] -ml-1"
                     style={{ left: `${Math.min(98, Math.max(2, trace.compositeDisplay))}%` }}
                   />
                 </div>
@@ -346,10 +346,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 const effWeightPct = Math.round(pillar.effectiveWeight * 100);
                 const scoreColor =
                   pillar.rawScore >= 70
-                    ? 'text-emerald-400'
+                    ? 'text-success-text'
                     : pillar.rawScore >= 40
-                    ? 'text-amber-400'
-                    : 'text-rose-400';
+                    ? 'text-warning-text'
+                    : 'text-danger-text';
 
                 return (
                   <div
@@ -372,7 +372,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                               {pillar.label}
                             </h3>
                             {pillar.applicable ? (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-success-text/10 text-success-text border border-success-text/30">
                                 Active · {effWeightPct}% Weight
                               </span>
                             ) : (
@@ -411,7 +411,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                             <span className="text-xs text-silver font-normal"> pts</span>
                           </span>
                           {pillar.relevanceFactor !== undefined && pillar.relevanceFactor < 1 && pillar.rawContribution !== undefined && (
-                            <span className="block text-[10px] font-mono text-amber-300 mt-0.5" title={pillar.relevanceReason}>
+                            <span className="block text-[10px] font-mono text-warning-text mt-0.5" title={pillar.relevanceReason}>
                               raw {pillar.rawContribution.toFixed(1)} x {pillar.relevanceFactor.toFixed(2)} = {pillar.contribution.toFixed(1)}
                             </span>
                           )}
@@ -426,10 +426,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
                               pillar.rawScore >= 70
-                                ? 'bg-emerald-400'
+                                ? 'bg-success-text'
                                 : pillar.rawScore >= 40
-                                ? 'bg-amber-400'
-                                : 'bg-rose-400'
+                                ? 'bg-warning-text'
+                                : 'bg-danger-text'
                             }`}
                             style={{ width: `${Math.min(100, Math.max(3, pillar.rawScore))}%` }}
                           />
@@ -485,7 +485,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                             {pillar.flags.map((flag, idx) => (
                               <span
                                 key={idx}
-                                className="px-2.5 py-1 rounded-lg text-xs font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 flex items-center gap-1.5"
+                                className="px-2.5 py-1 rounded-lg text-xs font-mono text-warning-text bg-warning-text/10 border border-warning-text/30 flex items-center gap-1.5"
                               >
                                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                                 <span>{flag}</span>
@@ -509,8 +509,8 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 Scoring Engine Observations & Guidance
               </span>
               {trace.warnings.map((w, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-amber-300 bg-amber-500/5 p-2.5 rounded-lg border border-amber-500/20">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                <div key={i} className="flex items-start gap-2.5 text-warning-text bg-warning-text/5 p-2.5 rounded-lg border border-warning-text/20">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-warning-text" />
                   <span className="leading-relaxed">{w}</span>
                 </div>
               ))}
@@ -598,12 +598,12 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
         <div className="p-4 sm:p-5 border-t border-charcoal bg-[#121316] flex items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="text-[11px] text-silver hidden sm:block">
             Strictly derived from <strong className="text-white">CANONICAL_SCORING_SPEC</strong>. Zero UI arithmetic.{' '}
-            <span className="text-neutral-400">{SCORE_DESCRIPTOR}</span>
+            <span className="text-silver">{SCORE_DESCRIPTOR}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-black font-semibold text-xs transition-colors cursor-pointer text-center"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-black !text-white border border-white/25 hover:border-white/50 font-semibold text-xs transition-colors cursor-pointer text-center"
           >
             Close Breakdown
           </button>

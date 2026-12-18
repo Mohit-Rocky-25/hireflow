@@ -151,11 +151,11 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-4 bg-emerald-950/40 border border-emerald-500/50 rounded-lg space-y-2">
-                  <div className="text-xs font-bold text-emerald-400 uppercase tracking-[1px]">
+                <div className="p-4 bg-success-bg/40 border border-success-text/50 rounded-lg space-y-2">
+                  <div className="text-xs font-bold text-success-text uppercase tracking-[1px]">
                     Static ATS Employer Catalogue (Greenhouse, Lever, Workday)
                   </div>
-                  <p className="text-xs text-neutral-300 leading-relaxed">
+                  <p className="text-xs text-foreground leading-relaxed">
                     For employers with public job boards (for example CRED, InMobi, GitLab, Rubrik, Elastic, Coinbase and Datadog), an automatic job reads their open roles from those boards every day and keeps roles posted in the last few days. Each of these roles links to its original posting.
                   </p>
                 </div>

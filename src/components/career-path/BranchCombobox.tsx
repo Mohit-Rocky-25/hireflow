@@ -118,7 +118,7 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
         }}
         aria-expanded={isOpen}
         aria-controls={listboxId}
-        className="w-full min-h-[52px] h-[52px] bg-neutral-800 border-2 border-neutral-700 rounded-xl px-4 py-2.5 text-left text-sm font-bold text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none flex items-center justify-between gap-2 cursor-pointer transition-all hover:border-blue-500/60 shadow-sm"
+        className="w-full min-h-[52px] h-[52px] bg-hover-gray border-2 border-border-default rounded-xl px-4 py-2.5 text-left text-sm font-bold text-white focus:ring-2 focus:ring-info-text focus:border-info-text outline-none flex items-center justify-between gap-2 cursor-pointer transition-all hover:border-info-text/60 shadow-sm"
       >
         <span
           className="line-clamp-1 leading-normal text-sm font-bold text-white flex-1"
@@ -126,17 +126,17 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
         >
           {selectedOption ? selectedOption.label : value || 'Select Degree & Branch'}
         </span>
-        <ChevronDown className={`w-5 h-5 text-neutral-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-5 h-5 text-silver shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {/* Helper chip below field */}
       <div className="h-7 flex items-center gap-2 mt-2">
         {selectedOption && (
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30 truncate max-w-[200px]">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-info-text/15 text-info-text border border-info-text/30 truncate max-w-[200px]">
             {selectedOption.familyLabel}
           </span>
         )}
-        <span className="text-xs text-neutral-300 font-medium truncate">Specialization</span>
+        <span className="text-xs text-foreground font-medium truncate">Specialization</span>
       </div>
 
       {/* Dropdown Popover */}
@@ -144,18 +144,18 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
         <div
           id={listboxId}
           role="listbox"
-          className="absolute z-50 left-0 right-0 mt-2 bg-neutral-900 border border-neutral-700 rounded-2xl shadow-2xl p-3 space-y-2.5 max-h-[420px] overflow-hidden flex flex-col animate-fade-in"
+          className="absolute z-50 left-0 right-0 mt-2 bg-near-black border border-border-default rounded-2xl shadow-2xl p-3 space-y-2.5 max-h-[420px] overflow-hidden flex flex-col animate-fade-in"
         >
           {/* Search Box */}
           <div className="relative">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-silver absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               ref={inputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search branch e.g. Computer Science, Mechanical, ECE, AI, MCA..."
-              className="w-full bg-neutral-800 border border-neutral-700 rounded-xl pl-10 pr-4 py-2.5 text-sm font-semibold text-white placeholder:text-neutral-400 focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full bg-hover-gray border border-border-default rounded-xl pl-10 pr-4 py-2.5 text-sm font-semibold text-white placeholder:text-silver focus:ring-2 focus:ring-info-text outline-none"
             />
           </div>
 
@@ -165,7 +165,7 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
               if (items.length === 0) return null;
               return (
                 <div key={groupTitle} className="space-y-1.5">
-                  <div className="text-xs font-black uppercase text-neutral-400 tracking-wider px-2 py-1 sticky top-0 bg-neutral-900/95 backdrop-blur-xs">
+                  <div className="text-xs font-black uppercase text-silver tracking-wider px-2 py-1 sticky top-0 bg-near-black/95 backdrop-blur-xs">
                     {groupTitle} ({items.length})
                   </div>
                   <div className="space-y-1">
@@ -180,15 +180,15 @@ export function BranchCombobox({ value, onChange, className = '' }: BranchCombob
                           onClick={() => handleSelect(item)}
                           className={`w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-blue-600 text-white font-bold'
-                              : 'hover:bg-neutral-800 text-neutral-200 hover:text-white font-medium'
-                          }`}
+                              ? 'bg-black text-white font-bold'
+                              : 'hover:bg-hover-gray text-foreground hover:text-white font-medium'
+                          } border border-white/25`}
                         >
                           <div className="truncate">
                             <span className="block truncate text-sm font-bold">{item.branchName}</span>
                             <span
                               className={`text-xs block truncate mt-0.5 ${
-                                isSelected ? 'text-white/80' : 'text-neutral-400'
+                                isSelected ? 'text-white/80' : 'text-silver'
                               }`}
                             >
                               {item.familyLabel} • {item.programLength} Years

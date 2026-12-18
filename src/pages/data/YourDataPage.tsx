@@ -207,7 +207,7 @@ export function YourDataPage() {
           <Database className="h-6 w-6 text-volt" />
           <span>Your Data &amp; Cloud Storage</span>
         </h1>
-        <p className="mt-1 text-sm font-mono text-neutral-400">
+        <p className="mt-1 text-sm font-mono text-silver">
           Supabase Postgres &amp; Private Storage management, one-time legacy browser importer, and full account erasure.
         </p>
       </header>
@@ -223,7 +223,7 @@ export function YourDataPage() {
                   {isSignedIn ? 'Authenticated Cloud Account' : 'Guest Session (Transient In-Memory)'}
                 </h2>
               </div>
-              <p className="text-xs font-mono text-neutral-400">
+              <p className="text-xs font-mono text-silver">
                 {isSignedIn
                   ? `Signed in as ${email || displayName || userId} (${provider?.toUpperCase() || 'GOOGLE'}). Protected by Supabase RLS.`
                   : 'Zero durable browser storage is written in Guest mode. Sign in with Google to save work permanently in Postgres.'}
@@ -245,8 +245,8 @@ export function YourDataPage() {
           </div>
 
           {cloudError && (
-            <div role="alert" className="p-3 rounded border border-red-500/40 bg-red-950/40 text-xs font-mono text-red-200 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-red-400 shrink-0" />
+            <div role="alert" className="p-3 rounded border border-danger-text/40 bg-danger-bg/40 text-xs font-mono text-danger-text flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-danger-text shrink-0" />
               <span>{cloudError}</span>
             </div>
           )}
@@ -254,29 +254,29 @@ export function YourDataPage() {
           {/* Live Data Inventory */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-neutral-500">Workspaces / Versions</div>
+              <div className="text-silver">Workspaces / Versions</div>
               <div className="text-lg font-bold text-white mt-0.5">
                 {Object.keys(workspaces).length} / {Object.keys(versions).length}
               </div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-neutral-500">ATS Audits</div>
+              <div className="text-silver">ATS Audits</div>
               <div className="text-lg font-bold text-white mt-0.5">{Object.keys(audits).length}</div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-neutral-500">Saved JDs &amp; Targets</div>
+              <div className="text-silver">Saved JDs &amp; Targets</div>
               <div className="text-lg font-bold text-white mt-0.5">
                 {savedJds.length} / {Object.keys(watchlist).length}
               </div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-neutral-500">Private Files</div>
+              <div className="text-silver">Private Files</div>
               <div className="text-lg font-bold text-white mt-0.5">{documents.length}</div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <span className="text-[11px] font-mono text-neutral-500">
+            <span className="text-[11px] font-mono text-silver">
               {lastSyncedAt ? `Last synced: ${new Date(lastSyncedAt).toLocaleString()}` : 'Session active'}
             </span>
             <div className="flex flex-wrap gap-2">
@@ -294,7 +294,7 @@ export function YourDataPage() {
               <button
                 type="button"
                 onClick={handleExportCloudJson}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated hover:bg-neutral-800 border border-charcoal text-xs font-mono font-bold uppercase tracking-wider text-neutral-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated hover:bg-hover-gray border border-charcoal text-xs font-mono font-bold uppercase tracking-wider text-foreground cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5 text-volt" />
                 <span>Export Session JSON</span>
@@ -311,18 +311,18 @@ export function YourDataPage() {
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
                 Private Cloud Documents (`user-documents`)
               </h2>
-              <p className="text-[11px] font-mono text-neutral-400">
+              <p className="text-[11px] font-mono text-silver">
                 Original uploaded PDF/DOCX files and generated exports are stored in a private per-user bucket with signed temporary URLs only.
               </p>
             </div>
           </div>
 
           {!isSignedIn ? (
-            <p className="text-xs font-mono text-neutral-400">
+            <p className="text-xs font-mono text-silver">
               Sign in with Google to archive or download original files in private Supabase Storage.
             </p>
           ) : documents.length === 0 ? (
-            <p className="text-xs font-mono text-neutral-400">No private files stored in your cloud bucket yet.</p>
+            <p className="text-xs font-mono text-silver">No private files stored in your cloud bucket yet.</p>
           ) : (
             <div className="space-y-2">
               {documents.map((doc) => (
@@ -334,7 +334,7 @@ export function YourDataPage() {
                     <FileText className="h-4 w-4 text-volt shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-white truncate">{doc.fileName}</div>
-                      <div className="text-[11px] text-neutral-500">
+                      <div className="text-[11px] text-silver">
                         {doc.docKind} &bull; {formatBytes(doc.byteSize)} &bull; sha256:{doc.sha256.slice(0, 10)}...
                       </div>
                     </div>
@@ -343,7 +343,7 @@ export function YourDataPage() {
                     <button
                       type="button"
                       onClick={() => handleDownloadPrivateDoc(doc.storagePath, doc.fileName)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-elevated border border-charcoal text-neutral-200 hover:border-volt cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-elevated border border-charcoal text-foreground hover:border-volt cursor-pointer"
                     >
                       <ExternalLink className="h-3 w-3" />
                       <span>Signed Download</span>
@@ -351,7 +351,7 @@ export function YourDataPage() {
                     <button
                       type="button"
                       onClick={() => handleDeletePrivateDoc(doc.id, doc.storagePath)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-rose-500/30 text-rose-300 hover:bg-rose-950/50 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-danger-text/30 text-danger-text hover:bg-danger-bg/50 cursor-pointer"
                     >
                       <Trash2 className="h-3 w-3" />
                       <span>Delete</span>
@@ -372,21 +372,21 @@ export function YourDataPage() {
                 <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
                   One-Time Legacy Browser Data Importer
                 </h2>
-                <p className="text-[11px] font-mono text-neutral-400">
+                <p className="text-[11px] font-mono text-silver">
                   Reads older HireFlow data stored in this browser before cloud migration and uploads it into your Supabase account on explicit approval.
                 </p>
               </div>
             </div>
-            <HardDrive className="h-5 w-5 text-neutral-500 shrink-0" />
+            <HardDrive className="h-5 w-5 text-silver shrink-0" />
           </div>
 
           {!legacyPreview?.hasLegacyData ? (
-            <p className="text-xs font-mono text-neutral-400">
+            <p className="text-xs font-mono text-silver">
               No legacy browser-stored HireFlow records detected on this device.
             </p>
           ) : (
             <div className="space-y-3 text-xs font-mono">
-              <div className="p-3 rounded bg-black border border-charcoal text-neutral-300">
+              <div className="p-3 rounded bg-black border border-charcoal text-foreground">
                 Detected legacy items: {legacyPreview.counts.workspaces} workspaces, {legacyPreview.counts.audits} audits, {legacyPreview.counts.savedJds} saved JDs, {legacyPreview.counts.watchlistTargets} targets, {legacyPreview.counts.planItems} plan items.
               </div>
               <button
@@ -408,22 +408,22 @@ export function YourDataPage() {
           )}
 
           {legacyImportMessage && (
-            <div className="p-3 rounded border border-white/10 bg-black text-xs font-mono text-neutral-200">
+            <div className="p-3 rounded border border-white/10 bg-black text-xs font-mono text-foreground">
               {legacyImportMessage}
             </div>
           )}
         </section>
 
         {/* Danger Zone */}
-        <section className="rounded border border-rose-500/40 bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded border border-danger-text/40 bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Trash2 className="h-5 w-5 text-rose-400" />
+              <Trash2 className="h-5 w-5 text-danger-text" />
               <h2 className="text-base font-mono font-semibold text-white uppercase tracking-tight">
                 {isSignedIn ? 'Delete All Cloud & Session Data' : 'Clear Session & Legacy Browser Keys'}
               </h2>
             </div>
-            <p className="mt-1 text-xs font-mono text-rose-300/80 leading-relaxed">
+            <p className="mt-1 text-xs font-mono text-danger-text/80 leading-relaxed">
               {isSignedIn
                 ? 'Permanently erases every Postgres table row (`erase_my_data`) and private Storage object belonging to your Supabase account.'
                 : 'Clears all in-memory guest state and removes any leftover pre-migration HireFlow browser storage keys.'}
@@ -434,7 +434,7 @@ export function YourDataPage() {
             type="button"
             disabled={isDeletingAccountData}
             onClick={() => setIsClearModalOpen(true)}
-            className="shrink-0 inline-flex items-center gap-2 rounded border border-rose-600 bg-rose-600/20 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-rose-200 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+            className="shrink-0 inline-flex items-center gap-2 rounded border border-danger-border bg-danger-text/20 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-danger-text hover:bg-hover-gray hover:text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="h-4 w-4" />
             <span>{isDeletingAccountData ? 'Deleting...' : 'Erase All Data'}</span>

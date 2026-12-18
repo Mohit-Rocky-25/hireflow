@@ -71,7 +71,7 @@ export function PrivacyDisclaimer() {
         title="Privacy & Data Protection Notice"
         aria-label="Privacy and Local Data Management"
       >
-        <Shield className="w-3.5 h-3.5 text-emerald-500" />
+        <Shield className="w-3.5 h-3.5 text-success-text" />
         <span>Privacy & Data Storage</span>
       </button>
 
@@ -85,7 +85,7 @@ export function PrivacyDisclaimer() {
           <div className="bg-surface max-w-xl w-full rounded-xl border border-border p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-border shrink-0">
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                <div className="p-2 rounded-lg bg-success-text/10 text-success-text">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
@@ -137,7 +137,7 @@ export function PrivacyDisclaimer() {
             {activeTab === 'policy' && (
               <div className="space-y-3 text-xs text-text-muted leading-relaxed overflow-y-auto pr-1">
                 <div className="flex items-start gap-2.5">
-                  <EyeOff className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <EyeOff className="w-4 h-4 text-success-text shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-text block font-medium">Local-Only Processing (P-1, P-2)</strong>
                     Your resumes, extracted facts, and target job descriptions are parsed entirely in-browser on your device. We do not transmit your documents to external analytics, advertising trackers, or cloud models.
@@ -145,7 +145,7 @@ export function PrivacyDisclaimer() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Shield className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                  <Shield className="w-4 h-4 text-info-text shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-text block font-medium">DPDP Act 2023 Principles</strong>
                     We adhere to Purpose Limitation and Data Minimization. Mock evaluation data persists strictly in your browser session and is never repurposed.
@@ -153,7 +153,7 @@ export function PrivacyDisclaimer() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Trash2 className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  <Trash2 className="w-4 h-4 text-danger-text shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-text block font-medium">Right to Erasure (One-Click Deletion)</strong>
                     You retain full control over your candidate profile and all stored data. Click &ldquo;Clear all my data&rdquo; below to permanently purge every localStorage record from this device.
@@ -175,7 +175,7 @@ export function PrivacyDisclaimer() {
 
                 {storageItems.length === 0 ? (
                   <div className="text-center py-6 text-text-muted">
-                    <Check className="w-6 h-6 text-emerald-500 mx-auto mb-2" />
+                    <Check className="w-6 h-6 text-success-text mx-auto mb-2" />
                     <p className="font-medium text-text">Zero Local Data Stored</p>
                     <p className="text-[11px]">Your browser storage contains no cached HireFlow records.</p>
                   </div>
@@ -192,7 +192,7 @@ export function PrivacyDisclaimer() {
                       <tbody className="divide-y divide-border">
                         {storageItems.map((item) => (
                           <tr key={item.key} className="hover:bg-surface-2/50 transition-colors">
-                            <td className="p-2 font-mono text-emerald-400 font-medium truncate max-w-[140px]" title={item.key}>
+                            <td className="p-2 font-mono text-success-text font-medium truncate max-w-[140px]" title={item.key}>
                               {item.key}
                             </td>
                             <td className="p-2 text-text-muted">{item.description}</td>
@@ -208,17 +208,17 @@ export function PrivacyDisclaimer() {
 
             {/* Confirmation Alert */}
             {showConfirmClear && (
-              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5 shrink-0 animate-fade-in">
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg bg-danger-text/10 border border-danger-text/30 text-danger-text text-xs flex items-start gap-2.5 shrink-0 animate-fade-in">
+                <AlertCircle className="w-4 h-4 text-danger-text shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <strong className="block font-bold text-rose-200">Confirm Complete Data Erasure?</strong>
+                  <strong className="block font-bold text-danger-text">Confirm Complete Data Erasure?</strong>
                   <p className="text-[11px] leading-relaxed">
                     This action will permanently delete all parsed resumes, scan history and preferences from this browser. This cannot be undone.
                   </p>
                   <div className="flex items-center gap-2 pt-1">
                     <button
                       onClick={handleClear}
-                      className="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition-colors"
+                      className="px-2.5 py-1 rounded bg-black hover:bg-hover-gray text-white font-bold text-[11px] transition-colors border border-white/25"
                     >
                       Yes, Permanently Erase
                     </button>
@@ -239,17 +239,17 @@ export function PrivacyDisclaimer() {
                 <button
                   onClick={() => setShowConfirmClear(true)}
                   disabled={cleared || storageItems.length === 0}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors border border-rose-500/20 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-danger-text/10 text-danger-text hover:bg-danger-text/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors border border-danger-text/20 focus-visible:ring-2 focus-visible:ring-danger-text focus-visible:outline-none"
                   aria-label="Clear all my data from device"
                 >
                   {cleared ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-success-text" />
                       <span>All Data Erased</span>
                     </>
                   ) : (
                     <>
-                      <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                      <Trash2 className="w-3.5 h-3.5 text-danger-text" />
                       <span>Clear all my data</span>
                     </>
                   )}

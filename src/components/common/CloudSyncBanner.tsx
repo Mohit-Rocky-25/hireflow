@@ -33,15 +33,15 @@ export const CloudSyncBanner: React.FC = () => {
         role="alert"
         aria-live="assertive"
         data-testid="cloud-sync-error-banner"
-        className="w-full bg-red-950/95 border-b border-red-500/40 text-red-100 px-4 py-2.5 z-50 relative"
+        className="w-full bg-danger-bg/95 border-b border-danger-text/40 text-danger-text px-4 py-2.5 z-50 relative"
       >
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
-            <span className="font-semibold text-red-200 shrink-0">
+            <AlertTriangle className="w-4 h-4 text-danger-text shrink-0" />
+            <span className="font-semibold text-danger-text shrink-0">
               Cloud sync failed{failedOperationLabel ? ` (${failedOperationLabel})` : ''}:
             </span>
-            <span className="text-red-100/90 truncate" title={error}>
+            <span className="text-danger-text/90 truncate" title={error}>
               {error}
             </span>
           </div>
@@ -53,7 +53,7 @@ export const CloudSyncBanner: React.FC = () => {
                 onClick={handleRetry}
                 disabled={retrying}
                 data-testid="cloud-sync-retry-button"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-red-500 hover:bg-red-400 disabled:opacity-60 text-white font-semibold text-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-black hover:bg-hover-gray disabled:opacity-60 text-white font-semibold text-xs transition-colors cursor-pointer border border-white/25"
               >
                 {retrying ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -67,7 +67,7 @@ export const CloudSyncBanner: React.FC = () => {
               type="button"
               onClick={dismissError}
               aria-label="Dismiss cloud error"
-              className="p-1 rounded hover:bg-red-500/20 text-red-200 hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded hover:bg-danger-text/20 text-danger-text hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -83,9 +83,9 @@ export const CloudSyncBanner: React.FC = () => {
         role="status"
         aria-live="polite"
         data-testid="cloud-sync-status"
-        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111318]/90 border border-white/10 text-xs text-neutral-300 shadow-lg backdrop-blur-sm pointer-events-none"
+        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111318]/90 border border-white/10 text-xs text-foreground shadow-lg backdrop-blur-sm pointer-events-none"
       >
-        <Loader2 className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
+        <Loader2 className="w-3.5 h-3.5 text-success-text animate-spin" />
         <span>{phase === 'hydrating' ? 'Syncing cloud account...' : 'Saving to cloud...'}</span>
       </div>
     );

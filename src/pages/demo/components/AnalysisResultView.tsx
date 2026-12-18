@@ -482,7 +482,7 @@ export function AnalysisResultView({
         {/* 8-Facet Quick Summary Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div className="bg-black p-4 sm:p-5 rounded-xl border border-charcoal">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1.5">
               Best-Fit Roles
             </div>
             <div className="text-base font-bold text-white">{selectedRole.title}</div>
@@ -537,7 +537,7 @@ export function AnalysisResultView({
           </div>
 
           <div className="bg-black p-4 sm:p-5 rounded-xl border border-charcoal">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1.5">
               Best-Fit Company Groups
             </div>
             <div className="text-base font-bold text-white">{company.tier} Tier</div>
@@ -547,7 +547,7 @@ export function AnalysisResultView({
           </div>
 
           <div className="bg-black p-4 sm:p-5 rounded-xl border border-charcoal">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1.5">
               Main Risk Factor
             </div>
             <div className="text-base font-bold text-white truncate">
@@ -559,7 +559,7 @@ export function AnalysisResultView({
           </div>
 
           <div className="bg-black p-4 sm:p-5 rounded-xl border border-charcoal sm:col-span-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1.5">
               Three Next Actions
             </div>
             <div className="text-sm text-silver space-y-1.5">
@@ -581,7 +581,7 @@ export function AnalysisResultView({
                 key={b.competency}
                 className={`text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border flex items-center gap-1.5 ${
                   isNotAssessed
-                    ? 'border-neutral-700 text-neutral-400 bg-black'
+                    ? 'border-border-default text-silver bg-black'
                     : isExpertOrStrong
                     ? 'border-volt text-volt bg-black'
                     : isWorking
@@ -590,7 +590,7 @@ export function AnalysisResultView({
                 }`}
               >
                 {formatCompetencyName(b.competency).toUpperCase()}
-                {isNotAssessed && <span className="text-[10px] font-mono text-neutral-500 uppercase ml-1">(Not assessed)</span>}
+                {isNotAssessed && <span className="text-[10px] font-mono text-silver uppercase ml-1">(Not assessed)</span>}
               </span>
             );
           })}
@@ -644,7 +644,7 @@ export function AnalysisResultView({
             <span
               className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded border inline-flex items-center gap-1.5 self-start sm:self-auto ${
                 parseSummary.parseConfidence === 'High'
-                  ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
+                  ? 'border-success-text/40 text-success-text bg-success-text/10'
                   : parseSummary.parseConfidence === 'Medium'
                   ? 'border-pale-yellow/40 text-pale-yellow bg-pale-yellow/10'
                   : 'border-danger/40 text-danger bg-danger/10'
@@ -678,7 +678,7 @@ export function AnalysisResultView({
           </div>
 
           {parseSummary.warningMessage && (
-            <div className="p-3 rounded-lg bg-danger/10 border border-danger/40 text-xs font-mono text-rose-300">
+            <div className="p-3 rounded-lg bg-danger/10 border border-danger/40 text-xs font-mono text-danger-text">
               [Warning] {parseSummary.warningMessage}
             </div>
           )}
@@ -703,16 +703,16 @@ export function AnalysisResultView({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs sm:text-sm font-bold text-volt uppercase font-mono">{st.label}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-neutral-300 uppercase">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-hover-gray text-foreground uppercase">
                       {st.kind}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-300 font-mono leading-relaxed italic">
+                  <p className="text-xs text-foreground font-mono leading-relaxed italic">
                     &ldquo;{st.evidenceText}&rdquo;
                   </p>
                 </div>
                 <div className="shrink-0">
-                  <span className="text-[10px] font-mono uppercase font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span className="text-[10px] font-mono uppercase font-bold text-success-text bg-success-text/10 px-2 py-0.5 rounded border border-success-text/30">
                     Verified Match
                   </span>
                 </div>
@@ -727,7 +727,7 @@ export function AnalysisResultView({
         {/* 6-Layer analysis legend */}
       <div className="bg-[#141414] border border-charcoal rounded-xl p-4 sm:p-5 mb-5">
         <div className="flex flex-wrap gap-2.5 items-center">
-          <span className="text-xs sm:text-sm font-bold text-neutral-300 uppercase tracking-wide mr-1">
+          <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide mr-1">
             TalentLens 6-Layer Competency Framework:
           </span>
           {[
@@ -745,7 +745,7 @@ export function AnalysisResultView({
               {layer}
             </span>
           ))}
-          <span className="text-xs sm:text-sm text-neutral-400 ml-auto font-medium">
+          <span className="text-xs sm:text-sm text-silver ml-auto font-medium">
             Weighted calculation — anti-gaming enabled
           </span>
         </div>
@@ -769,31 +769,31 @@ export function AnalysisResultView({
               label: 'Hires 2024',
               value: company.hiring2024 != null ? company.hiring2024.toLocaleString() : '—',
               sub: company.hiring2024 != null ? 'Public estimate 2024-25 (AI-extracted, unverified)' : 'Estimate unavailable',
-              subColor: 'text-neutral-400',
+              subColor: 'text-silver',
             },
             {
               label: 'Open Roles',
               value: company.openRoles != null ? `${company.openRoles}+` : `${company.roles?.length || 1}+`,
               sub: 'Public portal listings 2024-25 (estimate)',
-              subColor: 'text-neutral-400',
+              subColor: 'text-silver',
             },
             {
               label: 'Avg Package',
               value: company.avgPackage || 'Market Competitive',
               sub: 'Compensation band 2024-25 (AI-extracted, unverified)',
-              subColor: 'text-neutral-400',
+              subColor: 'text-silver',
             },
             {
               label: 'Glassdoor',
               value: company.glassdoor ? `${company.glassdoor} / 5` : 'Not available',
               sub: 'Public aggregate rating (unverified)',
-              subColor: 'text-neutral-400',
+              subColor: 'text-silver',
             },
           ].map(({ label, value, sub, subColor }) => (
             <div key={label} className="bg-black border border-charcoal rounded-xl p-4 text-center">
-              <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">{label}</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-silver mb-1">{label}</div>
               <div className="text-2xl sm:text-3xl font-black text-white">{value}</div>
-              <div className={`text-xs sm:text-sm font-semibold mt-1 ${subColor || 'text-neutral-400'}`}>
+              <div className={`text-xs sm:text-sm font-semibold mt-1 ${subColor || 'text-silver'}`}>
                 {sub}
               </div>
             </div>
@@ -842,14 +842,14 @@ export function AnalysisResultView({
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className={`text-sm sm:text-base font-bold uppercase tracking-wide ${
-                      isNotAssessed ? 'text-neutral-400' : isExpertOrStrong ? 'text-volt' : isWorking ? 'text-pale-yellow' : 'text-danger'
+                      isNotAssessed ? 'text-silver' : isExpertOrStrong ? 'text-volt' : isWorking ? 'text-pale-yellow' : 'text-danger'
                     }`}>
                       {formatCompetencyName(b.competency)}
                     </span>
-                    <span className="text-xs font-semibold bg-[#141414] border border-charcoal text-neutral-300 px-2.5 py-0.5 rounded">
+                    <span className="text-xs font-semibold bg-[#141414] border border-charcoal text-foreground px-2.5 py-0.5 rounded">
                       Role requires: {b.reqLevel}
                     </span>
-                    <span className="text-[11px] font-medium text-neutral-400">
+                    <span className="text-[11px] font-medium text-silver">
                       ({selectedRole.fullText?.toLowerCase().includes(b.competency.toLowerCase()) || selectedRole.desc?.toLowerCase().includes(b.competency.toLowerCase())
                         ? 'from job description'
                         : 'expected at this company tier (inferred)'})
@@ -861,16 +861,16 @@ export function AnalysisResultView({
                     )}
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs text-neutral-400">Your resume shows:</span>
+                    <span className="text-xs text-silver">Your resume shows:</span>
                     <span className={`text-sm font-bold ${
-                      isNotAssessed ? 'text-neutral-400' : isExpertOrStrong ? 'text-volt' : isWorking ? 'text-pale-yellow' : 'text-danger'
+                      isNotAssessed ? 'text-silver' : isExpertOrStrong ? 'text-volt' : isWorking ? 'text-pale-yellow' : 'text-danger'
                     }`}>{statusLabel}</span>
                     <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
                       confidenceTag === 'High'
-                        ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
+                        ? 'border-success-text/40 text-success-text bg-success-text/10'
                         : confidenceTag === 'Medium'
                         ? 'border-pale-yellow/40 text-pale-yellow bg-pale-yellow/10'
-                        : 'border-neutral-700 text-neutral-400 bg-black'
+                        : 'border-border-default text-silver bg-black'
                     }`}>
                       {confidenceTag} Confidence
                     </span>
@@ -879,7 +879,7 @@ export function AnalysisResultView({
 
                 {/* 5-layer score bars or not-assessed explanation */}
                 {isNotAssessed ? (
-                  <div className="p-3 bg-[#141414] rounded-lg border border-charcoal text-xs text-neutral-400 font-mono mb-3">
+                  <div className="p-3 bg-[#141414] rounded-lg border border-charcoal text-xs text-silver font-mono mb-3">
                     Soft skills and behavioral competencies cannot be reliably evaluated from resume text alone. Structured interviews and work samples are the primary evaluation mechanisms.
                   </div>
                 ) : (
@@ -904,7 +904,7 @@ export function AnalysisResultView({
                             style={{ width: `${Math.max(0, Math.min(100, layer.val))}%` }}
                           />
                         </div>
-                        <div className="text-xs font-semibold text-neutral-300">{layer.label}</div>
+                        <div className="text-xs font-semibold text-foreground">{layer.label}</div>
                       </div>
                     ))}
                   </div>
@@ -913,13 +913,13 @@ export function AnalysisResultView({
                 {/* Context sentences */}
                 {b.analysis.contextSentences.length > 0 && (
                   <div className="p-3 bg-[#141414] rounded-lg border border-charcoal">
-                    <div className="text-xs font-bold text-neutral-400 uppercase tracking-wide mb-1">
+                    <div className="text-xs font-bold text-silver uppercase tracking-wide mb-1">
                       Matched in your resume:
                     </div>
                     {b.analysis.contextSentences.slice(0, 2).map((s, i) => (
                       <p
                         key={i}
-                        className="text-xs sm:text-sm text-neutral-200 leading-relaxed italic break-words"
+                        className="text-xs sm:text-sm text-foreground leading-relaxed italic break-words"
                       >
                         &ldquo;{s}&rdquo;
                       </p>
@@ -963,7 +963,7 @@ export function AnalysisResultView({
                     <span className="text-xs font-mono text-silver">{p.hoursDisplay}</span>
                   </div>
                   <h4 className="font-bold text-white text-sm sm:text-base mb-1">{p.title}</h4>
-                  <p className="text-xs text-neutral-300 line-clamp-2 mb-3">{p.problemStatement}</p>
+                  <p className="text-xs text-foreground line-clamp-2 mb-3">{p.problemStatement}</p>
                   <div className="space-y-1.5 text-xs font-mono">
                     <div className="text-volt">
                       <strong>Why this project:</strong> {p.whyThisProject}
@@ -973,7 +973,7 @@ export function AnalysisResultView({
                         <strong>Closes:</strong> <span className="text-volt font-bold">{p.closes.join(', ')}</span>
                       </div>
                     )}
-                    <div className="text-neutral-400">
+                    <div className="text-silver">
                       <strong>Covers:</strong> {p.coveredSkills.join(', ')}
                     </div>
                   </div>
@@ -999,9 +999,9 @@ export function AnalysisResultView({
             TalentLens Career Acceleration Plan ({result.plans.length} actions)
           </h3>
           {showSuggestions ? (
-            <ChevronUp className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+            <ChevronUp className="w-4 h-4 text-silver" aria-hidden="true" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+            <ChevronDown className="w-4 h-4 text-silver" aria-hidden="true" />
           )}
         </button>
         {showSuggestions && (
@@ -1020,7 +1020,7 @@ export function AnalysisResultView({
                           : plan.priority === 'high'
                           ? 'bg-black text-pale-yellow border-pale-yellow/40'
                           : plan.priority === 'optional'
-                          ? 'bg-black text-neutral-400 border-neutral-700'
+                          ? 'bg-black text-silver border-border-default'
                           : 'bg-black text-volt border-volt'
                       }`}
                     >
@@ -1028,7 +1028,7 @@ export function AnalysisResultView({
                     </span>
                     <h4 className="font-bold text-white text-sm sm:text-base">{plan.title}</h4>
                   </div>
-                  <span className="text-xs font-semibold text-neutral-300 whitespace-nowrap ml-2 bg-[#141414] border border-charcoal px-2.5 py-1 rounded">
+                  <span className="text-xs font-semibold text-foreground whitespace-nowrap ml-2 bg-[#141414] border border-charcoal px-2.5 py-1 rounded">
                     {plan.timeframe}
                   </span>
                 </div>
@@ -1037,7 +1037,7 @@ export function AnalysisResultView({
                     {plan.hypotheticalScoreGain}
                   </div>
                 )}
-                <p className="text-sm text-neutral-300 leading-relaxed mb-3">
+                <p className="text-sm text-foreground leading-relaxed mb-3">
                   {plan.detail}
                 </p>
                 {/Quantify/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
@@ -1048,7 +1048,7 @@ export function AnalysisResultView({
                     {result.bulletRewrites.map((rw, rwi) => (
                       <div key={rwi} className="bg-[#181818] rounded-lg p-3 border border-charcoal/80 space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-mono text-neutral-400 uppercase">
+                          <span className="text-[11px] font-mono text-silver uppercase">
                             Original Bullet
                           </span>
                           {rw.isNoChangeNeeded ? (
@@ -1061,7 +1061,7 @@ export function AnalysisResultView({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs font-mono text-neutral-300 italic">
+                        <p className="text-xs font-mono text-foreground italic">
                           &quot;{rw.originalBullet}&quot;
                         </p>
                         {!rw.isNoChangeNeeded && (
@@ -1075,8 +1075,8 @@ export function AnalysisResultView({
                           </div>
                         )}
                         {rw.reasons.length > 0 && (
-                          <div className="text-[11px] text-neutral-400 space-y-0.5">
-                            <span className="font-semibold text-neutral-300">Verified signals: </span>
+                          <div className="text-[11px] text-silver space-y-0.5">
+                            <span className="font-semibold text-foreground">Verified signals: </span>
                             {rw.reasons.join(' • ')}
                           </div>
                         )}
@@ -1096,16 +1096,16 @@ export function AnalysisResultView({
                   </div>
                 ) : plan.bulletTemplate ? (
                   <div className="mt-3 mb-4 pt-2 border-t border-charcoal/60">
-                    <span className="text-xs font-bold text-neutral-400 uppercase tracking-wide block mb-1">
+                    <span className="text-xs font-bold text-silver uppercase tracking-wide block mb-1">
                       Fill-in template:
                     </span>
-                    <p className="text-xs font-mono text-neutral-300 bg-[#181818] p-2.5 rounded border border-charcoal">
+                    <p className="text-xs font-mono text-foreground bg-[#181818] p-2.5 rounded border border-charcoal">
                       {plan.bulletTemplate}
                     </p>
                   </div>
                 ) : null}
                 <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-neutral-400 uppercase tracking-wide mb-1">
+                  <div className="text-xs font-bold text-silver uppercase tracking-wide mb-1">
                     Curated resources:
                   </div>
                   {plan.resources.map((r, ri) => (
@@ -1113,7 +1113,7 @@ export function AnalysisResultView({
                       <span className="text-volt font-bold text-sm flex-shrink-0">
                         {ri + 1}.
                       </span>
-                      <p className="text-sm text-neutral-300 leading-normal">{r}</p>
+                      <p className="text-sm text-foreground leading-normal">{r}</p>
                     </div>
                   ))}
                 </div>
@@ -1133,7 +1133,7 @@ export function AnalysisResultView({
             <h3 className="font-bold text-white text-base sm:text-lg mb-1 flex items-center gap-2 uppercase tracking-wide">
               <span className="text-volt font-bold text-base">&gt;_</span> Market Intelligence &amp; Build Verification Report
             </h3>
-            <p className="text-sm text-neutral-300">
+            <p className="text-sm text-foreground">
               Deterministic Evaluation — cross-references your demonstrated technical signals against curated industry role profiles (Oct 2026 snapshot).
             </p>
           </div>
@@ -1171,27 +1171,27 @@ export function AnalysisResultView({
             <div key={m.label} className="bg-black border border-charcoal rounded-xl p-4 text-center">
               <div className="text-3xl font-black text-white">
                 {m.val}
-                <span className="text-sm text-neutral-400 font-normal">%</span>
+                <span className="text-sm text-silver font-normal">%</span>
               </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-neutral-300 mt-1">{m.label}</div>
-              <div className="text-xs text-neutral-400 mt-0.5">{m.sub}</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-foreground mt-1">{m.label}</div>
+              <div className="text-xs text-silver mt-0.5">{m.sub}</div>
             </div>
           ))}
         </div>
 
         {/* Verdict */}
         <div className="p-4 bg-black rounded-xl border border-charcoal mb-5">
-          <div className="text-xs font-bold text-neutral-400 uppercase tracking-wide mb-1.5">
+          <div className="text-xs font-bold text-silver uppercase tracking-wide mb-1.5">
             Build Research Verdict
           </div>
-          <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-medium">
+          <p className="text-sm sm:text-base text-foreground leading-relaxed font-medium">
             {result.marketIntel.buildVerdict}
           </p>
         </div>
 
         {/* Per-competency findings */}
         <div className="space-y-3 mb-5">
-          <div className="text-xs font-bold text-neutral-400 uppercase tracking-wide">
+          <div className="text-xs font-bold text-silver uppercase tracking-wide">
             Per-Competency Market Research
           </div>
           {result.marketIntel.findings.map((f, i) => (
@@ -1204,12 +1204,12 @@ export function AnalysisResultView({
                   {f.category}
                 </span>
                 <span
-                  className="text-xs uppercase font-bold px-2.5 py-1 rounded border border-charcoal bg-[#141414] text-neutral-300 ml-auto"
+                  className="text-xs uppercase font-bold px-2.5 py-1 rounded border border-charcoal bg-[#141414] text-foreground ml-auto"
                 >
                   {f.status.replace('-', ' ')}
                 </span>
               </div>
-              <p className="text-sm text-neutral-300 leading-relaxed mb-2">
+              <p className="text-sm text-foreground leading-relaxed mb-2">
                 {f.finding}
               </p>
               {f.evidence.length > 0 && (
@@ -1217,14 +1217,14 @@ export function AnalysisResultView({
                   {f.evidence.map((ev, ei) => (
                     <span
                       key={ei}
-                      className="text-xs font-medium px-2 py-0.5 rounded bg-[#141414] border border-charcoal text-neutral-300"
+                      className="text-xs font-medium px-2 py-0.5 rounded bg-[#141414] border border-charcoal text-foreground"
                     >
                       {ev}
                     </span>
                   ))}
                 </div>
               )}
-              <div className="mt-2 text-xs text-neutral-400 italic">
+              <div className="mt-2 text-xs text-silver italic">
                 {f.marketContext}
               </div>
             </div>
@@ -1264,7 +1264,7 @@ export function AnalysisResultView({
         <button
           type="button"
           onClick={onNewResume}
-          className="flex items-center gap-2 px-6 py-3 rounded-lg border border-charcoal bg-black text-neutral-300 hover:text-white hover:border-neutral-300 text-sm font-semibold transition-all cursor-pointer uppercase tracking-wider"
+          className="flex items-center gap-2 px-6 py-3 rounded-lg border border-charcoal bg-black text-foreground hover:text-white hover:border-silver text-sm font-semibold transition-all cursor-pointer uppercase tracking-wider"
         >
           <span className="text-sm font-bold">↺</span> New Resume
         </button>

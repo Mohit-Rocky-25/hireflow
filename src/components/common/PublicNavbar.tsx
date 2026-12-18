@@ -390,7 +390,7 @@ export function PublicNavbar() {
                       <button
                         type="button"
                         onClick={handleDeleteCloudData}
-                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-rose-400 hover:bg-rose-950/20 transition-colors text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-danger-text hover:bg-danger-bg/20 transition-colors text-left"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Delete my cloud data</span>

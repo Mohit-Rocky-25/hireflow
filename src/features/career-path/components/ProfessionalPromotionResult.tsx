@@ -40,7 +40,7 @@ export function ProfessionalPromotionResult({
   const lateralSteps = profResult.steps.filter((s) => s.isCompanySwitch);
   const compPct = formatPctChange(profResult.compJump.from, profResult.compJump.to);
   const compDiff = profResult.compJump.diff;
-  const compChangeClass = compDiff > 0 ? 'text-volt' : compDiff < 0 ? 'text-amber-400' : 'text-foreground';
+  const compChangeClass = compDiff > 0 ? 'text-volt' : compDiff < 0 ? 'text-warning-text' : 'text-foreground';
 
   const isSeniorOrAbove =
     profResult.targetLevel &&
@@ -342,7 +342,7 @@ export function ProfessionalPromotionResult({
             </div>
             <div className="p-3.5 rounded bg-surface-2/40 border border-border space-y-1 text-xs">
               <span className="font-bold text-foreground flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-amber-400" /> People Management Branch
+                <Users className="w-3.5 h-3.5 text-warning-text" /> People Management Branch
               </span>
               <p className="text-[11px] text-secondary">
                 Focus on engineering hiring, team retention, performance calibrations, sprint execution cadence, and cross-functional partnerships.

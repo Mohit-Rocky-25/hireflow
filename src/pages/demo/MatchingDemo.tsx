@@ -328,7 +328,7 @@ Include:
                       triggerClassName="px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal hover:border-white/50 text-[11px] font-mono font-bold !text-white inline-flex items-center gap-1 cursor-pointer transition-colors"
                     />
                   </div>
-                  <div className="p-4 max-h-[220px] overflow-y-auto bg-white text-neutral-900 font-mono text-xs leading-relaxed whitespace-pre-wrap selection:bg-volt selection:text-black">
+                  <div /* design-exception: resume text shown on paper, as it prints */ className="p-4 max-h-[220px] overflow-y-auto bg-white text-text-on-accent font-mono text-xs leading-relaxed whitespace-pre-wrap selection:bg-volt selection:text-black">
                     {resumeText}
                   </div>
                 </div>
@@ -453,7 +453,7 @@ Include:
                   className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
  depthFilter === 'full_only'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[0_0_10px_rgba(245,255,0,0.2)]'
- : 'bg-black text-silver border-charcoal hover:border-neutral-600'
+ : 'bg-black text-silver border-charcoal hover:border-border-strong'
  }`}
                 >
                   Full Profiles Only ({fullProfilesCount})
@@ -464,7 +464,7 @@ Include:
                   className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
  depthFilter === 'All'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-[0_0_10px_rgba(245,255,0,0.2)]'
- : 'bg-black text-silver border-charcoal hover:border-neutral-600'
+ : 'bg-black text-silver border-charcoal hover:border-border-strong'
  }`}
                 >
                   All Employers ({cleanCompanies.length})
@@ -474,8 +474,8 @@ Include:
                   onClick={() => setDepthFilter('basic_only')}
                   className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer border ${
                     depthFilter === 'basic_only'
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-400'
-                      : 'bg-black text-neutral-400 border-charcoal hover:text-white'
+                      ? 'bg-warning-text/20 text-warning-text border-warning-text'
+                      : 'bg-black text-silver border-charcoal hover:text-white'
                   }`}
                 >
                   Basic Directory ({basicCount})
@@ -485,11 +485,11 @@ Include:
                   onClick={() => setDepthFilter('live_ats')}
                   className={`px-3 py-1 rounded text-[11px] font-bold uppercase flex items-center gap-1.5 transition-all cursor-pointer border ${
                     depthFilter === 'live_ats'
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.3)]'
-                      : 'bg-black text-emerald-400/80 border-emerald-500/40 hover:text-emerald-300 hover:border-emerald-400'
+                      ? 'bg-success-text/20 text-success-text border-success-text shadow-[0_0_12px_rgba(52,211,153,0.3)]'
+                      : 'bg-black text-success-text/80 border-success-text/40 hover:text-success-text hover:border-success-text'
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-success-text" />
                   <span>ATS Catalog ({liveCount})</span>
                 </button>
               </div>
@@ -582,11 +582,11 @@ Include:
                         </div>
                         <div className="flex items-center gap-1.5">
                           {isLiveAtsCompany(company) ? (
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/50 flex items-center gap-1 shadow-[0_0_8px_rgba(52,211,153,0.18)]">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-success-bg/80 text-success-text border border-success-text/50 flex items-center gap-1 shadow-[0_0_8px_rgba(52,211,153,0.18)]">
                               <span>ATS Catalog (Oct 2026)</span>
                             </span>
                           ) : (
-                            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-neutral-400 border border-charcoal">
+                            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-silver border border-charcoal">
                               Benchmark
                             </span>
                           )}

@@ -50,7 +50,7 @@ const STYLE = {
     paperBody: 'text-silver',
     paperRule: 'border-charcoal',
     paperAccent: 'text-volt',
-    paperGood: 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30',
+    paperGood: 'bg-success-text/10 text-success-text border border-success-text/30',
     paperMid: 'bg-sky/10 text-sky border border-sky/30',
     paperBad: 'bg-[#ff8a70]/10 text-[#ff8a70] border border-[#ff8a70]/30',
   },

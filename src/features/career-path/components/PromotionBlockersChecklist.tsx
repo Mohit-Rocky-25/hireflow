@@ -41,7 +41,7 @@ export function PromotionBlockersChecklist({
     const displayed = blockers.slice(0, maxCards);
     return (
       <div className="bg-surface-2/40 border border-border rounded p-3.5 space-y-2 text-xs">
-        <span className="font-black text-amber-400 flex items-center gap-1.5 uppercase font-mono tracking-wider">
+        <span className="font-black text-warning-text flex items-center gap-1.5 uppercase font-mono tracking-wider">
           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
           {title || `Key Blockers to Overcome on this Promotion (${blockers.length} Documented)`}
         </span>
@@ -52,7 +52,7 @@ export function PromotionBlockersChecklist({
               <div className="flex items-center justify-between gap-1">
                 <span className="font-bold text-foreground block text-[11px]">{blk.title}</span>
                 {blk.category && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 uppercase font-mono">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-warning-text/10 text-warning-text border border-warning-text/30 uppercase font-mono">
                     {blk.category}
                   </span>
                 )}
@@ -83,7 +83,7 @@ export function PromotionBlockersChecklist({
     <div className="space-y-3 pt-2">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-black text-foreground flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-amber-400" />
+          <AlertTriangle className="w-4 h-4 text-warning-text" />
           {title || `Common Reasons Promotions Get Blocked (${blockers.length} Documented)`}
         </h3>
         <span className="text-[10px] text-muted font-bold font-mono uppercase">By Category</span>
@@ -102,7 +102,7 @@ export function PromotionBlockersChecklist({
                 aria-expanded={isExpanded}
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span className="w-2 h-2 rounded-full bg-warning-text" />
                   <span className="font-mono">{category}</span>
                   <span className="text-[10px] font-mono text-muted">({catBlockers.length})</span>
                 </span>
@@ -114,7 +114,7 @@ export function PromotionBlockersChecklist({
                   {catBlockers.map((b, idx) => (
                     <div key={idx} className="p-3 bg-surface rounded border border-border text-xs space-y-1.5">
                       <div className="font-bold text-foreground text-xs flex items-center gap-1.5">
-                        <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+                        <ShieldAlert className="w-3.5 h-3.5 text-warning-text" />
                         {b.title}
                       </div>
                       <div className="text-secondary leading-relaxed text-[11px]">

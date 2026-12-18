@@ -51,22 +51,22 @@ interface Styles {
 
 const STYLES: Record<'classic', Styles> = {
   classic: {
-    card: 'rounded-xl border border-neutral-800 bg-neutral-950/60 p-5 space-y-4',
+    card: 'rounded-xl border border-charcoal bg-black/60 p-5 space-y-4',
     title: 'text-sm font-bold text-white',
-    body: 'text-xs text-neutral-300 leading-relaxed',
-    muted: 'text-[11px] text-neutral-500',
+    body: 'text-xs text-foreground leading-relaxed',
+    muted: 'text-[11px] text-silver',
     button:
       'inline-flex items-center gap-2 px-3 py-2 rounded border border-white/25 !text-white text-xs font-mono uppercase tracking-[1px] hover:bg-hover-gray disabled:opacity-50 disabled:cursor-not-allowed bg-black font-bold',
-    tableHead: 'text-[10px] uppercase tracking-wider text-neutral-500',
-    row: 'border-t border-neutral-800 align-top',
-    quote: 'text-[11px] text-neutral-400 italic',
-    chip: 'px-2 py-0.5 rounded border border-neutral-700 text-[11px] text-neutral-300',
+    tableHead: 'text-[10px] uppercase tracking-wider text-silver',
+    row: 'border-t border-charcoal align-top',
+    quote: 'text-[11px] text-silver italic',
+    chip: 'px-2 py-0.5 rounded border border-border-default text-[11px] text-foreground',
     status: {
-      demonstrated: 'text-emerald-400',
-      mentioned: 'text-amber-400',
-      missing: 'text-red-400',
+      demonstrated: 'text-success-text',
+      mentioned: 'text-warning-text',
+      missing: 'text-danger-text',
     },
-    error: 'rounded border border-red-900/60 bg-red-950/30 p-3 text-xs text-red-300',
+    error: 'rounded border border-danger-border/60 bg-danger-bg/30 p-3 text-xs text-danger-text',
   },
 };
 

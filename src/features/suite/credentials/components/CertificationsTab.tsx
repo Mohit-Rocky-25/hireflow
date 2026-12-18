@@ -316,65 +316,65 @@ export function CertificationsTab({
     const lower = issuer.toLowerCase();
     if (lower.includes('cncf') || lower.includes('linux foundation')) {
       return {
-        accent: 'from-blue-600 via-sky-500 to-transparent',
-        border: 'hover:border-blue-500/50 hover:shadow-lg',
-        badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
+        accent: 'from-info-text via-info-text to-transparent',
+        border: 'hover:border-info-text/50 hover:shadow-lg',
+        badge: 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/25',
         brand: 'CNCF / LF',
       };
     }
     if (lower.includes('hashicorp')) {
       return {
-        accent: 'from-indigo-600 via-primary to-transparent',
-        border: 'hover:border-indigo-500/50 hover:shadow-lg',
-        badge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/25',
+        accent: 'from-info-text via-primary to-transparent',
+        border: 'hover:border-info-text/50 hover:shadow-lg',
+        badge: 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/25',
         brand: 'HashiCorp',
       };
     }
     if (lower.includes('nptel') || lower.includes('swayam') || lower.includes('iit')) {
       return {
-        accent: 'from-orange-500 via-amber-400 to-transparent',
-        border: 'hover:border-orange-500/50 hover:shadow-lg',
-        badge: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/25',
+        accent: 'from-warning-text via-warning-text to-transparent',
+        border: 'hover:border-warning-text/50 hover:shadow-lg',
+        badge: 'bg-warning-text/10 text-warning-text dark:text-warning-text border-warning-text/25',
         brand: 'NPTEL / IIT',
       };
     }
     if (lower.includes('amazon') || lower.includes('aws')) {
       return {
-        accent: 'from-orange-500/30 via-primary/10 to-transparent',
-        border: 'hover:border-orange-500/50 hover:shadow-lg',
-        badge: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/25',
+        accent: 'from-warning-text/30 via-primary/10 to-transparent',
+        border: 'hover:border-warning-text/50 hover:shadow-lg',
+        badge: 'bg-warning-text/10 text-warning-text dark:text-warning-text border-warning-text/25',
         brand: 'AWS',
       };
     }
     if (lower.includes('google') || lower.includes('gcp')) {
       return {
-        accent: 'from-blue-500/30 via-cyan-500/10 to-transparent',
-        border: 'hover:border-blue-500/50 hover:shadow-lg',
-        badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
+        accent: 'from-info-text/30 via-info-text/10 to-transparent',
+        border: 'hover:border-info-text/50 hover:shadow-lg',
+        badge: 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/25',
         brand: 'Google',
       };
     }
     if (lower.includes('microsoft') || lower.includes('azure')) {
       return {
-        accent: 'from-sky-500/30 via-indigo-500/10 to-transparent',
-        border: 'hover:border-sky-500/50 hover:shadow-lg',
-        badge: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25',
+        accent: 'from-info-text/30 via-info-text/10 to-transparent',
+        border: 'hover:border-info-text/50 hover:shadow-lg',
+        badge: 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/25',
         brand: 'Microsoft',
       };
     }
     if (lower.includes('cisco')) {
       return {
-        accent: 'from-cyan-500/30 via-blue-500/10 to-transparent',
-        border: 'hover:border-cyan-500/50 hover:shadow-lg',
-        badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/25',
+        accent: 'from-info-text/30 via-info-text/10 to-transparent',
+        border: 'hover:border-info-text/50 hover:shadow-lg',
+        badge: 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/25',
         brand: 'Cisco',
       };
     }
     if (lower.includes('isc2') || lower.includes('tcm') || lower.includes('ine') || lower.includes('comptia')) {
       return {
-        accent: 'from-rose-500/30 via-red-500/10 to-transparent',
-        border: 'hover:border-rose-500/50 hover:shadow-lg',
-        badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25',
+        accent: 'from-danger-text/30 via-danger-text/10 to-transparent',
+        border: 'hover:border-danger-text/50 hover:shadow-lg',
+        badge: 'bg-danger-text/10 text-danger-text dark:text-danger-text border-danger-text/25',
         brand: 'Security',
       };
     }
@@ -618,7 +618,7 @@ export function CertificationsTab({
               {selectedRole !== 'All' && (
                 <button
                   onClick={() => setSelectedRole('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Target Role filter"
                 >
                   <span>Role: <strong>{selectedRole}</strong></span>
@@ -629,7 +629,7 @@ export function CertificationsTab({
               {selectedBranch !== 'All' && (
                 <button
                   onClick={() => setSelectedBranch('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Branch filter"
                 >
                   <span>Branch: <strong>{selectedBranch}</strong></span>
@@ -640,7 +640,7 @@ export function CertificationsTab({
               {selectedLevel !== 'All' && (
                 <button
                   onClick={() => setSelectedLevel('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Exam Level filter"
                 >
                   <span>Level: <strong>{selectedLevel}</strong></span>
@@ -651,7 +651,7 @@ export function CertificationsTab({
               {selectedTrust !== 'All' && (
                 <button
                   onClick={() => setSelectedTrust('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Trust filter"
                 >
                   <span>Trust: <strong>{selectedTrust.replace('_', ' ')}</strong></span>
@@ -662,7 +662,7 @@ export function CertificationsTab({
               {selectedBudget !== 'All' && (
                 <button
                   onClick={() => setSelectedBudget('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Fee filter"
                 >
                   <span>Fee: <strong>{selectedBudget}</strong></span>
@@ -673,7 +673,7 @@ export function CertificationsTab({
               {selectedFlag !== 'All' && (
                 <button
                   onClick={() => setSelectedFlag('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Attribute filter"
                 >
                   <span>Attribute: <strong>{selectedFlag.replace('_', ' ')}</strong></span>
@@ -684,7 +684,7 @@ export function CertificationsTab({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Clear search query"
                 >
                   <span>Search: "{searchQuery}"</span>
@@ -706,7 +706,7 @@ export function CertificationsTab({
                 setSelectedTime('All');
                 setSelectedTier('All');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border-2 border-rose-500/30 font-black text-xs sm:text-sm text-rose-600 dark:text-rose-400 transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger-text/15 hover:bg-danger-text/25 border-2 border-danger-text/30 font-black text-xs sm:text-sm text-danger-text dark:text-danger-text transition-all cursor-pointer shadow-2xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>
@@ -775,7 +775,7 @@ export function CertificationsTab({
               <div className="bg-near-black p-2.5 rounded border border-charcoal grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Fee / Student Aid</span>
-                  <span className="font-bold text-emerald-400 truncate block flex items-center gap-1" title={priceDisplay}>
+                  <span className="font-bold text-success-text truncate block flex items-center gap-1" title={priceDisplay}>
                     <IndianRupee className="w-3 h-3 shrink-0" />
                     <span className="truncate">{priceDisplay}</span>
                   </span>

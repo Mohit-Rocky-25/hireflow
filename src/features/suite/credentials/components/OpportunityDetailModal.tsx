@@ -210,7 +210,7 @@ export function OpportunityDetailModal({
         return (
           <span
             key={idx}
-            className="inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30 font-mono text-[11px] sm:text-xs"
+            className="inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-warning-text/15 text-warning-text dark:text-warning-text font-bold border border-warning-text/30 font-mono text-[11px] sm:text-xs"
           >
             {part}
           </span>
@@ -288,10 +288,10 @@ export function OpportunityDetailModal({
 
       {/* Top Accent Gradient Bar */}
       <div
-        className={`h-2 w-full shrink-0 bg-gradient-to-r ${
+        className={`h-2 w-full shrink-0 ${
           isIndian
-            ? 'from-orange-500 via-amber-400 to-emerald-500'
-            : 'from-primary via-indigo-500 to-cyan-400'
+            ? 'bg-warning-text'
+            : 'bg-info-text'
         }`}
       />
 
@@ -344,8 +344,8 @@ export function OpportunityDetailModal({
         </div>
 
         {linkIssue && (
-          <div role="note" className="border-t border-amber-500/30 bg-amber-500/10">
-            <p className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-xs sm:text-sm text-amber-200">
+          <div role="note" className="border-t border-warning-text/30 bg-warning-text/10">
+            <p className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-xs sm:text-sm text-warning-text">
               The official link did not work in our daily checks since {linkIssue.since} ({linkIssue.reason}). Search the organiser&apos;s website if it still fails.
             </p>
           </div>
@@ -369,9 +369,9 @@ export function OpportunityDetailModal({
                 onClick={() => setActiveTab('timeline')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1 ${
                   activeTab === 'timeline'
-                    ? 'bg-amber-600 text-white shadow-xs'
+                    ? 'bg-black text-white shadow-xs'
                     : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+                } border border-white/25`}
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>2. Timeline & Schedule</span>
@@ -380,9 +380,9 @@ export function OpportunityDetailModal({
                 onClick={() => setActiveTab('fees_aid')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1 ${
                   activeTab === 'fees_aid'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-black text-white shadow-xs'
                     : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+                } border border-white/25`}
               >
                 <IndianRupee className="w-3.5 h-3.5" />
                 <span>3. Fees & Waivers</span>
@@ -391,9 +391,9 @@ export function OpportunityDetailModal({
                 onClick={() => setActiveTab('syllabus')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1 ${
                   activeTab === 'syllabus'
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-black text-white shadow-xs'
                     : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
-                }`}
+                } border border-white/25`}
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>4. Syllabus & Guide</span>
@@ -455,7 +455,7 @@ export function OpportunityDetailModal({
             </span>
 
             {opportunity.releaseTier === 'tier1' && (
-              <span className="px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span className="px-2.5 py-1 text-xs font-black rounded-lg bg-success-text/15 text-success-text dark:text-success-text border border-success-text/30">
                 Tier 1 Core
               </span>
             )}
@@ -465,14 +465,14 @@ export function OpportunityDetailModal({
             </span>
 
             {opportunity.trust && (
-              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-success-text/15 text-success-text dark:text-success-text border border-success-text/30 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span className="capitalize">{opportunity.trust.replace('_', ' ')}</span>
               </span>
             )}
 
             {opportunity.branches && !opportunity.branches.includes('ALL') && (
-              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30">
+              <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-info-text/15 text-info-text dark:text-info-text border border-info-text/30">
                 {opportunity.branches.join(', ')} Fit
               </span>
             )}
@@ -533,7 +533,7 @@ export function OpportunityDetailModal({
 
                 <div className="p-5 rounded-2xl bg-surface-2 border border-border space-y-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="w-4 h-4 text-success-text" />
                     What it proves
                   </h3>
                   <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -601,13 +601,13 @@ export function OpportunityDetailModal({
 
               {/* Eligibility Restrictions Notice */}
               {(opportunity.genderRestricted === 'women_only' || (opportunity.eligibleBatches && opportunity.eligibleBatches.length > 0)) && (
-                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-warning-text/10 border border-warning-text/30 flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-warning-text uppercase tracking-wider">
                       Eligibility Notice — You May Not Be Eligible
                     </h4>
-                    <p className="text-xs text-amber-200/90 leading-relaxed">
+                    <p className="text-xs text-warning-text/90 leading-relaxed">
                       {opportunity.genderRestricted === 'women_only' ? 'This opportunity is restricted to women engineering students. ' : ''}
                       {opportunity.eligibleBatches && opportunity.eligibleBatches.length > 0 ? `Restricted to graduating batches: ${opportunity.eligibleBatches.join(', ')}. ` : ''}
                       {opportunity.eligibleBranches && opportunity.eligibleBranches.length > 0 ? `Eligible branches: ${opportunity.eligibleBranches.join(', ')}. ` : ''}
@@ -621,8 +621,8 @@ export function OpportunityDetailModal({
               {(opportunity.feeWaiverNote || opportunity.eligibility) && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {opportunity.feeWaiverNote && (
-                    <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                      <span className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                    <div className="p-5 rounded-2xl bg-success-text/10 border border-success-text/25 space-y-1">
+                      <span className="text-xs font-black uppercase tracking-wider text-success-text dark:text-success-text">
                         Fee Waiver / Student Aid Pathway
                       </span>
                       <p className="text-xs sm:text-sm text-foreground">
@@ -647,16 +647,16 @@ export function OpportunityDetailModal({
               {verifiedTimeline && (
                 <div
                   onClick={() => setActiveTab('timeline')}
-                  className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-surface-2 to-emerald-500/10 border-2 border-amber-500/30 hover:border-amber-500 transition-all cursor-pointer group shadow-xs space-y-3"
+                  className="p-5 rounded-2xl bg-warning-bg border-2 border-warning-text/30 hover:border-warning-text transition-all cursor-pointer group shadow-xs space-y-3"
                   title="Click to view timeline, dates & official sources"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400">
+                      <div className="p-2 rounded-xl bg-warning-text/20 text-warning-text dark:text-warning-text">
                         <Calendar className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+                        <span className="text-[10px] font-black uppercase text-warning-text dark:text-warning-text tracking-wider">
                           Annual Schedule & Season Placing
                         </span>
                         <h4 className="text-sm font-black text-foreground">
@@ -665,7 +665,7 @@ export function OpportunityDetailModal({
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:translate-x-0.5 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-warning-text dark:text-warning-text group-hover:translate-x-0.5 transition-transform">
                       <span>Explore Timeline & Sources ({verifiedTimeline.phases.length} Phases)</span>
                       <ChevronRight className="w-4 h-4" />
                     </span>
@@ -694,15 +694,15 @@ export function OpportunityDetailModal({
           {activeTab === 'timeline' && verifiedTimeline && (
             <div className="space-y-6 animate-fade-in">
               {/* Annual Placement & Season Hero Banner */}
-              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-amber-500/30 space-y-4">
+              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-warning-text/30 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                    <div className="p-2.5 rounded-xl bg-warning-text/15 text-warning-text dark:text-warning-text shrink-0">
                       <Calendar className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-warning-text/20 text-warning-text dark:text-warning-text border border-warning-text/30">
                           {verifiedTimeline.calendarBadge.season}
                         </span>
                         <span className="text-xs text-text-muted">·</span>
@@ -746,7 +746,7 @@ export function OpportunityDetailModal({
 
                   <div className="p-4 rounded-xl bg-surface border border-border space-y-1">
                     <span className="text-[11px] font-bold uppercase text-text-secondary flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-amber-500" />
+                      <Clock className="w-3.5 h-3.5 text-warning-text" />
                       <span>Recommended Lead Time</span>
                     </span>
                     <p className="text-sm font-bold text-foreground">
@@ -759,7 +759,7 @@ export function OpportunityDetailModal({
 
                   <div className="p-4 rounded-xl bg-surface border border-border space-y-1">
                     <span className="text-[11px] font-bold uppercase text-text-secondary flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-success-text" />
                       <span>Last Checked</span>
                     </span>
                     <p className="text-xs font-bold text-foreground">
@@ -797,7 +797,7 @@ export function OpportunityDetailModal({
                         key={idx}
                         className={`relative z-10 p-5 rounded-2xl border transition-all ${
                           isActive
-                            ? 'bg-surface border-amber-500/50 shadow-md shadow-amber-500/10'
+                            ? 'bg-surface border-warning-text/50 shadow-md shadow-amber-500/10'
                             : 'bg-surface/80 border-border hover:border-border/80'
                         }`}
                       >
@@ -806,7 +806,7 @@ export function OpportunityDetailModal({
                             <div
                               className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shrink-0 border ${
                                 isActive
-                                  ? 'bg-amber-500 text-black border-amber-500 shadow-sm'
+                                  ? 'bg-warning-text text-black border-warning-text shadow-sm'
                                   : 'bg-surface-2 text-text-secondary border-border'
                               }`}
                             >
@@ -831,11 +831,11 @@ export function OpportunityDetailModal({
                           <span
                             className={`px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider shrink-0 self-start sm:self-auto border ${
                               phase.status === 'open_now'
-                                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                                ? 'bg-warning-text/15 text-warning-text dark:text-warning-text border-warning-text/30'
                                 : phase.status === 'open'
-                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                                ? 'bg-success-text/15 text-success-text dark:text-success-text border-success-text/30'
                                 : phase.status === 'upcoming'
-                                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
+                                ? 'bg-info-text/10 text-info-text dark:text-info-text border-info-text/20'
                                 : 'bg-surface-2 text-text-muted border-border'
                             }`}
                           >
@@ -868,10 +868,10 @@ export function OpportunityDetailModal({
               </div>
 
               {/* Data Sources & Provenance Credibility Guarantee */}
-              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-emerald-500/20 space-y-4">
+              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-success-text/20 space-y-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <div className="p-2 rounded-xl bg-success-text/15 text-success-text dark:text-success-text">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
@@ -884,7 +884,7 @@ export function OpportunityDetailModal({
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-success-text/10 border border-success-text/25 text-success-text dark:text-success-text text-xs font-bold">
                     {opportunity.lastVerified ? `Last checked ${opportunity.lastVerified}` : 'Not yet checked'}
                   </span>
                 </div>
@@ -900,7 +900,7 @@ export function OpportunityDetailModal({
                           <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-surface-2 text-text-secondary border border-border">
                             {src.type.replace('_', ' ')}
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                          <span className="text-[11px] font-bold text-success-text dark:text-success-text flex items-center gap-1">
                             <Check className="w-3 h-3" />
                             <span>{src.verifiedStatus}</span>
                           </span>
@@ -939,10 +939,10 @@ export function OpportunityDetailModal({
           {/* TAB 3: FEES, WAIVERS & STUDENT AID */}
           {activeTab === 'fees_aid' && (
             <div className="space-y-6 animate-fade-in">
-              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-emerald-500/30 space-y-4">
+              <div className="p-6 rounded-2xl bg-surface-2 border-2 border-success-text/30 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <div className="p-2.5 rounded-xl bg-success-text/15 text-success-text dark:text-success-text">
                       <IndianRupee className="w-5 h-5" />
                     </div>
                     <div>
@@ -956,7 +956,7 @@ export function OpportunityDetailModal({
                   </div>
 
                   {opportunity.ppoOffered && (
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-black">
+                    <span className="px-3 py-1 rounded-full bg-success-text/15 text-success-text dark:text-success-text border border-success-text/30 text-xs font-black">
                       {opportunity.ppoOffered}
                     </span>
                   )}
@@ -965,7 +965,7 @@ export function OpportunityDetailModal({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="p-4 rounded-xl bg-surface border border-border space-y-1">
                     <span className="text-[11px] font-bold uppercase text-text-secondary">Effective Cost</span>
-                    <p className="text-base font-black text-emerald-600 dark:text-emerald-400">
+                    <p className="text-base font-black text-success-text dark:text-success-text">
                       {opportunity.costInr || formattedFee}
                     </p>
                     {opportunity.feeDisplay?.usd != null && (
@@ -1008,7 +1008,7 @@ export function OpportunityDetailModal({
                       {(opportunity.richDetails?.costBreakdown || opportunity.richDetails?.cost_breakdown || []).map((cb, idx) => (
                         <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-surface border border-border text-xs">
                           <span className="text-foreground font-medium">{cb.item}</span>
-                          <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                          <span className="font-bold text-success-text dark:text-success-text">
                             {cb.usd ? `$${cb.usd} (~₹${Math.round(cb.usd * USD_TO_INR_EXCHANGE_RATE).toLocaleString('en-IN')})` : cb.inr ? `₹${cb.inr.toLocaleString('en-IN')}` : 'Included'}
                           </span>
                         </div>
@@ -1037,7 +1037,7 @@ export function OpportunityDetailModal({
                     <ul className="space-y-1.5">
                       {opportunity.studentAid.steps.map((st, idx) => (
                         <li key={idx} className="text-xs text-text-secondary flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-success-text shrink-0 mt-0.5" />
                           <span>{st}</span>
                         </li>
                       ))}
@@ -1048,10 +1048,10 @@ export function OpportunityDetailModal({
 
               {/* Honesty Notice / Changes */}
               {opportunity.flags?.includes('changed_2026') && (
-                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-danger-text/10 border border-danger-text/25 flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-danger-text shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <h5 className="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">
+                    <h5 className="text-xs font-bold uppercase text-danger-text dark:text-danger-text">
                       Important 2026 Policy Update
                     </h5>
                     <p className="text-xs text-text-secondary leading-relaxed">
@@ -1067,7 +1067,7 @@ export function OpportunityDetailModal({
           {activeTab === 'syllabus' && (
             <div className="space-y-6 animate-fade-in">
               {/* OPERABLE SYLLABUS ACTION CARD */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-indigo-500/10 to-transparent border-2 border-primary/40 space-y-4">
+              <div className="p-6 rounded-2xl bg-olive-dark border-2 border-primary/40 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-black uppercase">
@@ -1159,10 +1159,10 @@ export function OpportunityDetailModal({
                           <span className="text-xs font-bold text-foreground">{w.label}</span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                             w.status === 'open_now'
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25'
+                              ? 'bg-success-text/15 text-success-text dark:text-success-text border border-success-text/25'
                               : w.status === 'closing_soon'
-                              ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25'
-                              : 'bg-slate-500/15 text-slate-400 border border-slate-500/25'
+                              ? 'bg-warning-text/15 text-warning-text dark:text-warning-text border border-warning-text/25'
+                              : 'bg-mid-gray/15 text-silver border border-mid-gray/25'
                           }`}>
                             {w.status === 'typical' ? 'typical timing' : w.status.replace('_', ' ')}
                           </span>
@@ -1180,7 +1180,7 @@ export function OpportunityDetailModal({
           {activeTab === 'resume_evidence' && evidencePkg && (
             <div className="space-y-6 animate-fade-in">
               {/* Header Hero Banner */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-primary/10 via-surface-2 to-surface border border-primary/25 space-y-2 relative overflow-hidden shadow-xs">
+              <div className="p-6 rounded-2xl bg-near-black border border-primary/25 space-y-2 relative overflow-hidden shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <span className="p-1.5 rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-2xs font-bold">
@@ -1190,7 +1190,7 @@ export function OpportunityDetailModal({
                       Performative Resume Evidence & Verifiable Proof Toolkit
                     </h3>
                   </div>
-                  <span className="px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-success-text/15 text-success-text dark:text-success-text border border-success-text/30">
                     Proof templates
                   </span>
                 </div>
@@ -1269,10 +1269,10 @@ export function OpportunityDetailModal({
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
  truthDetails.truthState === st
  ? st === 'Earned'
- ? 'bg-emerald-500 text-white shadow-xs'
+ ? 'bg-black text-white shadow-xs'
  : st === 'In progress'
  ? 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 shadow-xs'
- : 'bg-amber-500 shadow-xs'
+ : 'bg-black shadow-xs'
  : 'text-text-secondary hover:text-foreground hover:bg-surface-2'
  }`}
                       >
@@ -1337,7 +1337,7 @@ export function OpportunityDetailModal({
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                          <Info className="w-3.5 h-3.5 text-amber-500" />
+                          <Info className="w-3.5 h-3.5 text-warning-text" />
                           <span>Forward-Looking Mode ({truthDetails.truthState})</span>
                         </span>
                         <p className="text-[11px] text-text-muted">
@@ -1409,7 +1409,7 @@ export function OpportunityDetailModal({
                           onClick={() => setShowCompletedExample(!showCompletedExample)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
                             showCompletedExample
-                              ? 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300'
+                              ? 'bg-warning-text/15 border-warning-text/40 text-warning-text dark:text-warning-text'
                               : 'bg-surface border-border hover:bg-surface-3 text-text-secondary hover:text-foreground'
                           }`}
                           title="Toggle between fillable template with brackets and verified completed example"
@@ -1453,17 +1453,17 @@ export function OpportunityDetailModal({
                     {/* Truth Gate Verification Status Banner */}
                     <div className="pt-1">
                       {truthValidation.isValid ? (
-                        <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+                        <div className="flex items-center gap-2 text-xs font-bold text-success-text dark:text-success-text bg-success-text/10 p-3 rounded-xl border border-success-text/20">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-success-text" />
                           <span>{truthValidation.message}</span>
                         </div>
                       ) : (
-                        <div className="flex items-start gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
-                          <AlertTriangle className="w-4 h-4 shrink-0 text-amber-500 mt-0.5" />
+                        <div className="flex items-start gap-2 text-xs font-bold text-warning-text dark:text-warning-text bg-warning-text/10 p-3 rounded-xl border border-warning-text/20">
+                          <AlertTriangle className="w-4 h-4 shrink-0 text-warning-text mt-0.5" />
                           <div>
                             <div>{truthValidation.message}</div>
                             {truthValidation.unfilledPlaceholders && truthValidation.unfilledPlaceholders.length > 0 && (
-                              <div className="text-[11px] font-mono text-amber-600 dark:text-amber-400 mt-1">
+                              <div className="text-[11px] font-mono text-warning-text dark:text-warning-text mt-1">
                                 Missing: {truthValidation.unfilledPlaceholders.join(', ')}
                               </div>
                             )}
@@ -1477,7 +1477,7 @@ export function OpportunityDetailModal({
                       <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-foreground">Pro-Tip for Candidates:</strong> Highlighted bracketed variables{' '}
-                        <span className="font-mono text-[11px] bg-amber-500/20 text-amber-700 dark:text-amber-300 px-1 py-0.5 rounded border border-amber-500/30 font-bold">
+                        <span className="font-mono text-[11px] bg-warning-text/20 text-warning-text dark:text-warning-text px-1 py-0.5 rounded border border-warning-text/30 font-bold">
                           [Placeholder]
                         </span>{' '}
                         must be filled with your verified metrics before submission. Never invent metrics — cite actual throughput, test coverage, or cost reductions.
@@ -1537,7 +1537,7 @@ export function OpportunityDetailModal({
                             >
                               <span>{ex}</span>
                               {copiedFormatId === `metric-${idx}-${exIdx}` ? (
-                                <Check className="w-3 h-3 text-emerald-500 group-hover:text-black" />
+                                <Check className="w-3 h-3 text-success-text group-hover:text-black" />
                               ) : (
                                 <Copy className="w-3 h-3 opacity-40 group-hover:opacity-100" />
                               )}
@@ -1554,7 +1554,7 @@ export function OpportunityDetailModal({
               <div className="p-5 sm:p-6 rounded-2xl bg-surface-2 border border-border space-y-4 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                    <ShieldCheck className="w-4 h-4 text-success-text" />
                     <h4 className="text-xs font-black uppercase tracking-wider text-foreground">
                       Checkable Proof & Artifacts to Attach
                     </h4>
@@ -1577,7 +1577,7 @@ export function OpportunityDetailModal({
                         onClick={() => handleToggleArtifact(item.title)}
                         className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
                           isChecked
-                            ? 'bg-emerald-500/10 border-emerald-500/40 text-foreground'
+                            ? 'bg-success-text/10 border-success-text/40 text-foreground'
                             : 'bg-surface hover:bg-surface-3 border-border text-foreground'
                         }`}
                       >
@@ -1586,7 +1586,7 @@ export function OpportunityDetailModal({
                           className="mt-0.5 text-primary shrink-0 focus:outline-none"
                         >
                           {isChecked ? (
-                            <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                            <CheckSquare className="w-4 h-4 text-success-text dark:text-success-text" />
                           ) : (
                             <Square className="w-4 h-4 text-text-muted" />
                           )}
@@ -1617,7 +1617,7 @@ export function OpportunityDetailModal({
               {/* Sub-Section 4: ATS Matching Keywords Grid */}
               <div className="p-5 sm:p-6 rounded-2xl bg-surface-2 border border-border space-y-4 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-indigo-500" />
+                  <Terminal className="w-4 h-4 text-info-text" />
                   <h4 className="text-xs font-black uppercase tracking-wider text-foreground">
                     ATS Keyword Optimization Matrix
                   </h4>
@@ -1674,7 +1674,7 @@ export function OpportunityDetailModal({
               {evidencePkg.interviewDefense.length > 0 && (
                 <div className="p-5 sm:p-6 rounded-2xl bg-surface-2 border border-border space-y-4 shadow-xs">
                   <div className="flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-amber-500" />
+                    <HelpCircle className="w-4 h-4 text-warning-text" />
                     <h4 className="text-xs font-black uppercase tracking-wider text-foreground">
                       Technical Interview Defense Guide
                     </h4>
@@ -1715,7 +1715,7 @@ export function OpportunityDetailModal({
                                   {item.starAnswerOutline.situation} {item.starAnswerOutline.task}
                                 </div>
                                 <div className="p-2.5 rounded-lg bg-surface-2 border border-border">
-                                  <strong className="text-emerald-600 dark:text-emerald-400 block mb-0.5">Action & Result:</strong>
+                                  <strong className="text-success-text dark:text-success-text block mb-0.5">Action & Result:</strong>
                                   {item.starAnswerOutline.action} {item.starAnswerOutline.result}
                                 </div>
                               </div>
@@ -1747,7 +1747,7 @@ export function OpportunityDetailModal({
             <div className="space-y-6 animate-fade-in">
               {/* Common Pitfalls */}
               <div className="p-5 rounded-2xl bg-surface-2 border border-border space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-rose-500 flex items-center gap-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-danger-text flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" />
                   Common Traps & Disclaimers
                 </h4>
@@ -1757,9 +1757,9 @@ export function OpportunityDetailModal({
                   ]).map((pitfall, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-surface border border-rose-500/20 text-xs text-text-secondary leading-relaxed flex items-start gap-2.5"
+                      className="p-3 rounded-xl bg-surface border border-danger-text/20 text-xs text-text-secondary leading-relaxed flex items-start gap-2.5"
                     >
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" aria-hidden="true" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-danger-text shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{pitfall}</span>
                     </div>
                   ))}
@@ -1769,7 +1769,7 @@ export function OpportunityDetailModal({
               {/* Official Sources & Retrieval Audit */}
               <div className="p-5 rounded-2xl bg-surface-2 border border-border space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                  <ShieldCheck className="w-4 h-4 text-success-text" />
                   Citations & Sources
                 </h4>
                 <div className="space-y-2.5">

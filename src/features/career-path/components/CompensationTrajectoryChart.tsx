@@ -277,7 +277,7 @@ export function CompensationTrajectoryChart({
                           Annual Stock ({vestingPreset}): {formatINR(data.adjustedStock)}
                         </p>
                         <p>Yearly Bonus: {formatINR(data.bonus)}</p>
-                        <p className="text-amber-400 font-mono">
+                        <p className="text-warning-text font-mono">
                           Est. Income Tax: -{formatINR(data.estimatedTax)}
                         </p>
                       </div>

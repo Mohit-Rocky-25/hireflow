@@ -33,14 +33,14 @@ export function TargetRoleActionPanel({
           </div>
           <div>
             <h3 className="font-bold text-white text-base uppercase tracking-tight">Target role</h3>
-            <p className="text-xs text-neutral-400 font-mono">Fit score from quoted resume evidence</p>
+            <p className="text-xs text-silver font-mono">Fit score from quoted resume evidence</p>
           </div>
         </div>
 
         {selectedRole ? (
           <>
             <div className="p-4 bg-black border border-charcoal rounded-lg mb-4">
-              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1.5">
+              <div className="text-xs font-bold text-silver uppercase tracking-wider mb-1.5">
                 Selected Position
               </div>
               <div className="flex items-center gap-2 mb-1.5">
@@ -49,7 +49,7 @@ export function TargetRoleActionPanel({
                   {company.name} — {selectedRole.title}
                 </div>
               </div>
-              <div className="text-xs text-neutral-300 mt-1 flex items-center justify-between">
+              <div className="text-xs text-foreground mt-1 flex items-center justify-between">
                 <span>Level: <span className="font-bold text-white">{selectedRole.level || 'Standard'}</span></span>
                 {selectedRole.profileKind === 'representative' && (
                   <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-pale-yellow border border-pale-yellow/40">
@@ -58,7 +58,7 @@ export function TargetRoleActionPanel({
                 )}
               </div>
               <div className="mt-3 pt-2.5 border-t border-charcoal flex items-center justify-between text-xs">
-                <span className="text-neutral-400 uppercase tracking-wider font-semibold">Target Competencies</span>
+                <span className="text-silver uppercase tracking-wider font-semibold">Target Competencies</span>
                 <span className="font-bold text-volt text-sm">
                   {selectedRole.competencies.length} to analyze
                 </span>
@@ -67,14 +67,14 @@ export function TargetRoleActionPanel({
 
             {/* Competency signal tags */}
             <div className="mb-4">
-              <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="text-xs font-semibold text-silver uppercase tracking-wider mb-2">
                 Cognitive layers evaluated:
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {selectedRole.competencies.map((comp) => (
                   <span
                     key={comp}
-                    className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black border border-charcoal text-neutral-200 uppercase tracking-wide"
+                    className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black border border-charcoal text-foreground uppercase tracking-wide"
                   >
                     {formatCompetencyName(comp).toUpperCase()}
                   </span>
@@ -88,7 +88,7 @@ export function TargetRoleActionPanel({
                 <div className="font-semibold text-pale-yellow flex items-center gap-1.5 uppercase tracking-wider">
                   <span className="text-xs font-bold text-pale-yellow">[i]</span> Resume needed for calibration
                 </div>
-                <p className="text-xs text-neutral-300 leading-relaxed">
+                <p className="text-xs text-foreground leading-relaxed">
                   Step 1 comes first: add your own resume, then come back to benchmark it against {company.name}&rsquo;s criteria.
                 </p>
                 <Link to="/demo?step=1" className="inline-flex w-full items-center justify-center gap-1.5 py-3 px-4 rounded-lg bg-black !text-white border border-white/25 font-bold text-xs uppercase tracking-wider hover:border-white/50 hover:bg-hover-gray transition-colors">
@@ -104,14 +104,14 @@ export function TargetRoleActionPanel({
                       <Check className="w-4 h-4 text-volt shrink-0" aria-hidden="true" />
                       <div>
                         <div className="font-bold uppercase tracking-wider text-xs text-volt">Resume verified in state</div>
-                        <div className="text-xs text-neutral-400 font-mono mt-0.5">
+                        <div className="text-xs text-silver font-mono mt-0.5">
                           {validity.wordCount} words · {validity.sectionsFound.slice(0, 2).join(', ') || 'Ready'}
                         </div>
                       </div>
                     </div>
                     <Link
                       to="/demo?step=1"
-                      className="text-xs font-bold underline uppercase tracking-wider text-neutral-400 hover:text-white cursor-pointer"
+                      className="text-xs font-bold underline uppercase tracking-wider text-silver hover:text-white cursor-pointer"
                     >
                       Change resume
                     </Link>
@@ -129,7 +129,7 @@ export function TargetRoleActionPanel({
                       {validity.wordCount} words
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-300 font-mono leading-relaxed mb-2">
+                  <p className="text-xs text-foreground font-mono leading-relaxed mb-2">
                     {validity.reason}
                   </p>
                   <Link
@@ -168,19 +168,19 @@ export function TargetRoleActionPanel({
           </>
         ) : (
           <div className="text-center py-9 px-4 bg-black border border-dashed border-charcoal rounded-lg">
-            <div className="inline-block px-3 py-1 rounded bg-near-black text-neutral-400 border border-charcoal text-xs uppercase tracking-wider mb-3 font-semibold">
+            <div className="inline-block px-3 py-1 rounded bg-near-black text-silver border border-charcoal text-xs uppercase tracking-wider mb-3 font-semibold">
               Role Selection Required
             </div>
             <div className="text-base font-bold text-white mb-1 uppercase tracking-tight">
               Select a role first
             </div>
-            <p className="text-xs sm:text-sm text-neutral-300 mb-4 leading-relaxed">
+            <p className="text-xs sm:text-sm text-foreground mb-4 leading-relaxed">
               Click any role from {company.name}&lsquo;s list on the left to inspect requirements and calibrate fit.
             </p>
             <button
               disabled
               title="Select a role first"
-              className="w-full bg-near-black text-neutral-600 py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider border border-charcoal cursor-not-allowed"
+              className="w-full bg-near-black text-silver py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider border border-charcoal cursor-not-allowed"
             >
               Select a role first
             </button>
@@ -197,7 +197,7 @@ export function TargetRoleActionPanel({
         )}
 
         {/* Corporate Sourcing & Disclosures */}
-        <div className="mt-4 pt-3 border-t border-charcoal/80 flex items-center justify-between text-xs text-neutral-400">
+        <div className="mt-4 pt-3 border-t border-charcoal/80 flex items-center justify-between text-xs text-silver">
           <span>Corporate Job Intelligence</span>
           <DataProvenanceModal
             triggerButtonText="Data Sources & Legal"

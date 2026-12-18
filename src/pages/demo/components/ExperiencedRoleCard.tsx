@@ -43,7 +43,7 @@ export function ExperiencedRoleCard({
               <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                 {role.title}
               </h3>
-              <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-neutral-300 border border-charcoal">
+              <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal">
                 {role.level || 'Standard'}
               </span>
               {/* Provenance Badge (Requirement 8.1) */}
@@ -52,7 +52,7 @@ export function ExperiencedRoleCard({
                   {role.lastVerified ? `Sourced (${String(role.lastVerified).slice(0, 10)})` : 'Sourced'}
                 </span>
               ) : role.profileKind === 'estimate' ? (
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-sky-300 border border-sky-500/40 font-mono">
+                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-info-text border border-info-text/40 font-mono">
                   Estimate (Community reports)
                 </span>
               ) : (
@@ -61,12 +61,12 @@ export function ExperiencedRoleCard({
                 </span>
               )}
               {role.isLiveVerified && (
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/50 flex items-center gap-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-success-bg/80 text-success-text border border-success-text/50 flex items-center gap-1">
                   Live opening · {String(role.lastVerified || '').slice(0, 10)}
                 </span>
               )}
             </div>
-            <p className="text-sm text-neutral-300 mt-1.5 leading-relaxed">
+            <p className="text-sm text-foreground mt-1.5 leading-relaxed">
               {role.desc || 'Not available'}
             </p>
           </div>
@@ -84,13 +84,13 @@ export function ExperiencedRoleCard({
 
         {/* Competency badges */}
         <div className="flex items-center gap-2 flex-wrap pt-2.5 border-t border-charcoal">
-          <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-silver">
             Required:
           </span>
           {role.competencies.map((c) => (
             <span
               key={c}
-              className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-neutral-200 border border-charcoal uppercase tracking-wide"
+              className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal uppercase tracking-wide"
             >
               {c}
             </span>
@@ -109,7 +109,7 @@ export function ExperiencedRoleCard({
           <div className="flex items-center justify-between mb-4 border-b border-charcoal pb-3 flex-wrap gap-2">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="text-sm font-bold text-white uppercase tracking-wider">Job Description</h4>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide bg-near-black text-neutral-300 border border-charcoal font-mono">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide bg-near-black text-foreground border border-charcoal font-mono">
                 <span className="text-volt font-bold">[SPEC]</span> Public Corporate Spec
               </span>
               <DataProvenanceModal
@@ -139,16 +139,16 @@ export function ExperiencedRoleCard({
             </div>
           </div>
 
-          <div className="space-y-4 text-sm text-neutral-200 leading-relaxed">
+          <div className="space-y-4 text-sm text-foreground leading-relaxed">
             {(role as any).aboutRole && (
               <div>
-                <h5 className="font-bold text-neutral-400 uppercase tracking-wider text-xs mb-1">About the Role</h5>
+                <h5 className="font-bold text-silver uppercase tracking-wider text-xs mb-1">About the Role</h5>
                 <p>{(role as any).aboutRole}</p>
               </div>
             )}
             {(role as any).responsibilities && (role as any).responsibilities.length > 0 && (
               <div>
-                <h5 className="font-bold text-neutral-400 uppercase tracking-wider text-xs mb-1">Key Responsibilities</h5>
+                <h5 className="font-bold text-silver uppercase tracking-wider text-xs mb-1">Key Responsibilities</h5>
                 <ul className="list-disc pl-4 space-y-1">
                   {(role as any).responsibilities.map((r: string, i: number) => (
                     <li key={i}>{r}</li>
@@ -158,7 +158,7 @@ export function ExperiencedRoleCard({
             )}
             {(role as any).requiredQualifications && (role as any).requiredQualifications.length > 0 && (
               <div>
-                <h5 className="font-bold text-neutral-400 uppercase tracking-wider text-xs mb-1">Qualifications</h5>
+                <h5 className="font-bold text-silver uppercase tracking-wider text-xs mb-1">Qualifications</h5>
                 <ul className="list-disc pl-4 space-y-1">
                   {(role as any).requiredQualifications.map((q: string, i: number) => (
                     <li key={i}>{q}</li>
@@ -169,7 +169,7 @@ export function ExperiencedRoleCard({
             {(role as any).hiringProcess && (role as any).hiringProcess.length > 0 && (
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                  <h5 className="font-bold text-neutral-400 uppercase tracking-wider text-xs">Interview Process</h5>
+                  <h5 className="font-bold text-silver uppercase tracking-wider text-xs">Interview Process</h5>
                   <span className="text-[10px] text-pale-yellow font-mono px-2 py-0.5 rounded bg-near-black border border-pale-yellow/30">
                     Representative interview loop for this role type; verify with recruiter
                   </span>
@@ -179,7 +179,7 @@ export function ExperiencedRoleCard({
                     <React.Fragment key={i}>
                       <span className="px-2.5 py-1 bg-near-black border border-charcoal rounded text-white font-mono">{step}</span>
                       {i < (role as any).hiringProcess!.length - 1 && (
-                        <ChevronRight className="w-3.5 h-3.5 text-neutral-500 shrink-0" aria-hidden="true" />
+                        <ChevronRight className="w-3.5 h-3.5 text-silver shrink-0" aria-hidden="true" />
                       )}
                     </React.Fragment>
                   ))}
@@ -187,9 +187,9 @@ export function ExperiencedRoleCard({
               </div>
             )}
 
-            <div className="pt-3 border-t border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-neutral-400">
+            <div className="pt-3 border-t border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-silver">
               <span>Data: {company.name} public career pages · Oct 2026 snapshot</span>
-              <span className="text-neutral-500">Fair dealing under Indian Copyright Act §52 & Nominative Fair Use</span>
+              <span className="text-silver">Fair dealing under Indian Copyright Act §52 & Nominative Fair Use</span>
             </div>
           </div>
         </div>
@@ -206,7 +206,7 @@ export function ExperiencedRoleCard({
               <div className="text-sm font-bold text-white uppercase tracking-tight">
                 {company.name} — {role.title}
               </div>
-              <div className="text-xs text-neutral-400">
+              <div className="text-xs text-silver">
                 {role.competencies.length} competencies to analyze
               </div>
             </div>
@@ -215,7 +215,7 @@ export function ExperiencedRoleCard({
           {!resumeText.trim() ? (
             <div className="p-3 bg-near-black border border-charcoal rounded-lg mb-3 text-xs text-pale-yellow">
               <p className="font-semibold mb-1 uppercase tracking-wider flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+                <AlertTriangle className="w-3.5 h-3.5 text-warning-text" aria-hidden="true" />
                 Add resume first
               </p>
               <Link to="/demo" className="text-volt font-bold underline uppercase tracking-wider">
@@ -280,7 +280,7 @@ function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
         </div>
       </div>
       {lines.length > 0 ? (
-        <ul className="mt-4 space-y-2 text-sm text-neutral-200">
+        <ul className="mt-4 space-y-2 text-sm text-foreground">
           {lines.map((l) => (
             <li key={l} className="flex gap-2.5">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
@@ -289,10 +289,10 @@ function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-4 text-sm text-neutral-300">Skills and requirements are listed on the original posting.</p>
+        <p className="mt-4 text-sm text-foreground">Skills and requirements are listed on the original posting.</p>
       )}
-      {(role as any).team && <p className="mt-4 text-sm text-neutral-400">Team: {(role as any).team}</p>}
-      <p className="mt-4 border-t border-charcoal pt-3 text-xs text-neutral-400">
+      {(role as any).team && <p className="mt-4 text-sm text-silver">Team: {(role as any).team}</p>}
+      <p className="mt-4 border-t border-charcoal pt-3 text-xs text-silver">
         Facts read from {company.name}&apos;s public job board, last seen open {String(role.lastVerified || '').slice(0, 10)}. The summary above is written by HireFlow; the posting&apos;s own text is on {company.name}&apos;s site.
       </p>
     </div>

@@ -91,7 +91,7 @@ export function ReportErrorModal({
 
             {submitted ? (
               <div className="py-8 text-center space-y-2">
-                <div className="inline-flex p-3 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 mb-2">
+                <div className="inline-flex p-3 rounded-full bg-success-bg/80 border border-success-text/50 text-success-text mb-2">
                   <Check className="w-6 h-6" />
                 </div>
                 <h4 className="text-sm font-bold text-white">Report Logged Cleanly</h4>
@@ -128,12 +128,12 @@ export function ReportErrorModal({
                     maxLength={240}
                     rows={3}
                     placeholder="Describe what is inaccurate and provide an official link if known..."
-                    className="w-full rounded border border-charcoal bg-black px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:border-volt focus:outline-none resize-none"
+                    className="w-full rounded border border-charcoal bg-black px-3 py-2 text-xs text-white placeholder:text-silver focus:border-volt focus:outline-none resize-none"
                     required
                   />
                 </div>
 
-                <div className="text-[11px] text-zinc-400 font-mono bg-black p-2.5 rounded border border-charcoal flex items-center gap-1.5">
+                <div className="text-[11px] text-silver font-mono bg-black p-2.5 rounded border border-charcoal flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
                   <span>Zero-egress privacy guarantee: Report is persisted only into your local audit store.</span>
                 </div>

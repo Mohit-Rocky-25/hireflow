@@ -206,7 +206,7 @@ function JourneyStop({
           {!last && (
             <motion.span
               aria-hidden="true"
-              className="absolute left-3 right-0 top-1/2 h-[2px] origin-left bg-gradient-to-r from-volt/70 to-sky/70"
+              className="absolute left-3 right-0 top-1/2 h-[2px] origin-left bg-volt/70"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.5, delay, ease: EASE }}
@@ -231,7 +231,7 @@ function JourneyStop({
     <li className="relative flex gap-4 pb-6 last:pb-0">
       <div className="relative flex w-4 flex-col items-center">
         <span className={`relative z-10 mt-1 h-4 w-4 rounded-full border-2 ${dot}`} />
-        {!last && <span aria-hidden="true" className="w-[2px] flex-1 bg-gradient-to-b from-volt/60 to-sky/60" />}
+        {!last && <span aria-hidden="true" className="w-[2px] flex-1 bg-volt/50" />}
       </div>
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-sky">{stop.when}</p>

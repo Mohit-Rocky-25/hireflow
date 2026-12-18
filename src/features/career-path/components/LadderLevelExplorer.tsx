@@ -259,7 +259,7 @@ export function LadderLevelExplorer({
                             Terminal
                           </span>
                         ) : lvl.upOrOutPolicy ? (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-warning-text/10 text-warning-text border border-warning-text/30">
                             Up or Out
                           </span>
                         ) : null}
@@ -323,7 +323,7 @@ export function LadderLevelExplorer({
                         {CAREER_PATH_LABELS.crowdsourcedEstimate}
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-warning-text/10 text-warning-text border border-warning-text/30">
                         {isHireflowEstimate ? 'HireFlow estimate from job listings' : CAREER_PATH_LABELS.needsRecheck}
                       </span>
                     )}
@@ -502,7 +502,7 @@ export function LadderLevelExplorer({
                       </div>
                       <div className="p-3 bg-surface-2/40 rounded border border-border">
                         <span className="text-[10px] font-bold text-muted block uppercase font-mono">Stall Rate</span>
-                        <span className="text-base font-mono font-black text-amber-400">{activeDetailLevel.timeInLevel.stallRatePct === null ? 'not known' : `~${activeDetailLevel.timeInLevel.stallRatePct}%`}</span>
+                        <span className="text-base font-mono font-black text-warning-text">{activeDetailLevel.timeInLevel.stallRatePct === null ? 'not known' : `~${activeDetailLevel.timeInLevel.stallRatePct}%`}</span>
                         <span className="text-[10px] text-muted block font-mono">{CAREER_PATH_LABELS.stallRateEstimate}</span>
                       </div>
                     </div>
@@ -542,7 +542,7 @@ export function LadderLevelExplorer({
                         </div>
                         <div className="p-3 rounded bg-surface border border-border space-y-1">
                           <span className="text-xs font-black text-foreground flex items-center gap-1.5">
-                            <Users className="w-3.5 h-3.5 text-amber-400" /> Management Track (EM / Director)
+                            <Users className="w-3.5 h-3.5 text-warning-text" /> Management Track (EM / Director)
                           </span>
                           <p className="text-[11px] text-muted">
                             People growth &amp; mentorship, hiring pipeline, team delivery cadence, cross-functional stakeholder management, and org budget planning.
@@ -665,7 +665,7 @@ export function LadderLevelExplorer({
                             <div key={sIdx} className="p-2.5 rounded bg-surface border border-border flex items-center justify-between">
                               <div>
                                 {s.url.includes('hireflow.internal') ? (
-                                  <span className="font-extrabold text-amber-400">{s.name}</span>
+                                  <span className="font-extrabold text-warning-text">{s.name}</span>
                                 ) : (
                                   <a
                                     href={sanitizeUrl(s.url)}

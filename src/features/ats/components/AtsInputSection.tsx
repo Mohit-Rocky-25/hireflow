@@ -293,7 +293,7 @@ export const AtsInputSection: React.FC<Props> = ({
             {/* Thin 2px Neon Progress Bar */}
             <div className="w-full bg-black rounded-full h-[2px] overflow-hidden border border-charcoal">
               <div
-                className="bg-gradient-to-r from-volt to-sky h-full transition-all duration-300"
+                className="bg-volt h-full transition-all duration-300"
                 style={{
                   width: `${((stagedStageIndex + 1) / stagedMessages.length) * 100}%`,
                 }}

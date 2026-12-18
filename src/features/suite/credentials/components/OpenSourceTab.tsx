@@ -217,11 +217,11 @@ export function OpenSourceTab({
       <DomainChips items={osOpportunities} selected={selectedDomain} onSelect={setSelectedDomain} />
 
       {/* Season Banner: open-now count is computed from dated windows vs today */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-primary/10 border border-emerald-500/25 shadow-sm relative overflow-hidden">
+      <div className="p-5 sm:p-6 rounded-3xl bg-success-bg border border-success-text/25 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full bg-success-text/15 border border-success-text/30 text-success-text dark:text-success-text text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                 <span>
                   {openNowCount > 0
                     ? `${openNowCount} with a dated window open today`
@@ -243,7 +243,7 @@ export function OpenSourceTab({
               onClick={() => setOnlyPaidStipend(!onlyPaidStipend)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 onlyPaidStipend
-                  ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+                  ? 'bg-black text-white border-success-text shadow-md shadow-emerald-500/20'
                   : 'bg-surface border-border text-foreground hover:bg-surface-2'
               }`}
             >
@@ -255,7 +255,7 @@ export function OpenSourceTab({
               onClick={() => setOnlyIndian(!onlyIndian)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 onlyIndian
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white border-orange-500 shadow-md shadow-orange-500/20'
+                  ? 'bg-black !text-white border-white/50 font-bold'
                   : 'bg-surface border-border text-foreground hover:bg-surface-2'
               }`}
             >
@@ -288,7 +288,7 @@ export function OpenSourceTab({
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Formats</option>
               <option value="mentorship" className="bg-surface text-foreground font-semibold">Mentorship Program</option>
@@ -305,7 +305,7 @@ export function OpenSourceTab({
             <select
               value={selectedFlag}
               onChange={(e) => setSelectedFlag(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Statuses</option>
               <option value="open_now" className="bg-surface text-foreground font-semibold">Open now (dated window includes today)</option>
@@ -324,7 +324,7 @@ export function OpenSourceTab({
             <select
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Branches</option>
               <option value="CSE" className="bg-surface text-foreground font-semibold">CSE / IT</option>
@@ -341,7 +341,7 @@ export function OpenSourceTab({
             <select
               value={selectedTrust}
               onChange={(e) => setSelectedTrust(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-emerald-500/50 focus:border-emerald-500 text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
+              className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
             >
               <option value="All" className="bg-surface text-foreground font-bold">All Trust Levels</option>
               {EFFECTIVE_TRUST_OPTIONS.map((o) => (
@@ -358,7 +358,7 @@ export function OpenSourceTab({
               type="checkbox"
               checked={hideUnverified}
               onChange={(e) => setHideUnverified(e.target.checked)}
-              className="rounded text-emerald-500 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
+              className="rounded text-success-text focus:ring-success-text w-4 h-4 cursor-pointer"
             />
             <span>Hide unverified listings</span>
           </label>
@@ -388,14 +388,14 @@ export function OpenSourceTab({
           searchQuery) && (
           <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3 animate-fade-in">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/30 text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400">
+              <span className="px-3.5 py-1.5 rounded-xl bg-success-text/15 border-2 border-success-text/30 text-xs sm:text-sm font-black text-success-text dark:text-success-text">
                 Showing {sortedOpps.length} of {osOpportunities.length} OSS Programs
               </span>
 
               {selectedType !== 'All' && (
                 <button
                   onClick={() => setSelectedType('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Program Type filter"
                 >
                   <span>Type: <strong>{selectedType}</strong></span>
@@ -406,7 +406,7 @@ export function OpenSourceTab({
               {selectedFlag !== 'All' && (
                 <button
                   onClick={() => setSelectedFlag('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Status/Flag filter"
                 >
                   <span>Status: <strong>{selectedFlag.replace('_', ' ')}</strong></span>
@@ -417,7 +417,7 @@ export function OpenSourceTab({
               {selectedBranch !== 'All' && (
                 <button
                   onClick={() => setSelectedBranch('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Branch filter"
                 >
                   <span>Branch: <strong>{selectedBranch}</strong></span>
@@ -428,7 +428,7 @@ export function OpenSourceTab({
               {selectedTrust !== 'All' && (
                 <button
                   onClick={() => setSelectedTrust('All')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Remove Trust filter"
                 >
                   <span>Trust: <strong>{selectedTrust.replace('_', ' ')}</strong></span>
@@ -439,7 +439,7 @@ export function OpenSourceTab({
               {hideUnverified && (
                 <button
                   onClick={() => setHideUnverified(false)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Show unverified listings"
                 >
                   <span>Only Verified</span>
@@ -450,7 +450,7 @@ export function OpenSourceTab({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-bold text-foreground hover:bg-danger-text/10 hover:border-danger-text/30 hover:text-danger-text transition-all cursor-pointer"
                   title="Clear search query"
                 >
                   <span>Search: "{searchQuery}"</span>
@@ -471,7 +471,7 @@ export function OpenSourceTab({
                 setHideUnverified(false);
                 setSortBy('default');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border-2 border-rose-500/30 font-black text-xs sm:text-sm text-rose-600 dark:text-rose-400 transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger-text/15 hover:bg-danger-text/25 border-2 border-danger-text/30 font-black text-xs sm:text-sm text-danger-text dark:text-danger-text transition-all cursor-pointer shadow-2xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>
@@ -511,13 +511,13 @@ export function OpenSourceTab({
                       {opp.type.replace('_', ' ')}
                     </span>
                     {hasStipend && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-success-text/10 text-success-text border border-success-text/30 flex items-center gap-1">
                         <Coins className="w-3 h-3" />
                         <span className="truncate max-w-[130px]">{opp.stipendDisplay?.headline || opp.stipendAmount || 'Paid Fellowship'}</span>
                       </span>
                     )}
                     {isOpenNow && (
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-white">
+                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-black text-white border border-white/25">
                         Open Now
                       </span>
                     )}
@@ -550,7 +550,7 @@ export function OpenSourceTab({
               <div className="bg-near-black p-2.5 rounded border border-charcoal grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Funding / Stipend</span>
-                  <span className="font-bold text-emerald-400 truncate block flex items-center gap-1">
+                  <span className="font-bold text-success-text truncate block flex items-center gap-1">
                     <Coins className="w-3 h-3 shrink-0" />
                     <span className="truncate">{opp.stipendDisplay?.headline || opp.stipendAmount || opp.costInr || 'Free'}</span>
                   </span>
@@ -613,7 +613,7 @@ export function OpenSourceTab({
       {/* Prominent Empty State with Instant Filter Reset */}
       {filteredOpps.length === 0 && (
         <div className="p-10 sm:p-14 text-center rounded-3xl bg-surface border-2 border-dashed border-border/90 space-y-5 shadow-sm animate-fade-in">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/25 flex items-center justify-center text-emerald-500 mx-auto shadow-inner">
+          <div className="w-16 h-16 rounded-2xl bg-success-text/10 border-2 border-success-text/25 flex items-center justify-center text-success-text mx-auto shadow-inner">
             <Filter className="w-8 h-8" />
           </div>
           <div className="space-y-2">
@@ -636,7 +636,7 @@ export function OpenSourceTab({
                 setOnlyPaidStipend(false);
                 setOnlyIndian(false);
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-sm shadow-lg shadow-emerald-500/25 cursor-pointer transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-black !text-white border border-white/25 hover:border-white/50 font-black text-sm cursor-pointer transition-all hover:scale-[1.02]"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters & Show All {osOpportunities.length} Programs</span>

@@ -350,7 +350,7 @@ button.bg-volt:hover[class*="hover:!text-volt"] svg {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(
+  background: linear-gradient( /* design-exception: loading skeleton shimmer */
     90deg,
     transparent 0%,
     rgba(250, 255, 105, 0.05) 50%,
@@ -536,25 +536,6 @@ span[class*="rounded"][class*="border"][class*="px-1.5"] {
   padding-bottom: 2px !important;
   padding-left: 8px !important;
   padding-right: 8px !important;
-}
-
-/* High-contrast boost for dim neutral labels on dark canvas */
-.text-zinc-500,
-.text-neutral-500,
-.text-slate-500 {
-  color: #a3a3a8 !important;
-}
-
-.text-zinc-600,
-.text-neutral-600,
-.text-slate-600 {
-  color: #85858e !important;
-}
-
-.text-zinc-400,
-.text-neutral-400,
-.text-slate-400 {
-  color: #d1d1d6 !important;
 }
 
 /* ── Mobile & Responsive Ergonomics (Stage 3 Polish) ── */

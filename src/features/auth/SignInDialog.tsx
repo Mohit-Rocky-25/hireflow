@@ -47,7 +47,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
             <h2 id="signin-dialog-title" className="text-lg font-semibold">
               Sign in with Google
             </h2>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-silver mt-1">
               {dialogReason ||
                 'Connect your Google identity via Supabase Auth to save resumes, scans, targets, and files in your private cloud account.'}
             </p>
@@ -58,13 +58,13 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
         {!configured && (
           <div
             role="alert"
-            className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-1"
+            className="rounded-lg border border-warning-text/30 bg-warning-text/10 p-3 text-xs text-warning-text space-y-1"
           >
             <div className="font-semibold flex items-center gap-1.5">
-              <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-warning-text shrink-0" />
               <span>Supabase Cloud Authentication Not Configured</span>
             </div>
-            <p className="text-amber-100/80 leading-relaxed">
+            <p className="text-warning-text/80 leading-relaxed">
               {configStatus.invalidReason ||
                 `Missing required variable(s): ${configStatus.missingVars.join(', ')}.`}
             </p>
@@ -74,7 +74,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
         {authError && (
           <div
             role="alert"
-            className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200"
+            className="rounded-lg border border-danger-text/30 bg-danger-text/10 p-3 text-xs text-danger-text"
           >
             {authError}
           </div>
@@ -85,7 +85,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
             type="button"
             disabled={busy}
             onClick={handleGoogle}
-            className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-100 disabled:opacity-50 text-black text-sm font-semibold flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+            /* design-exception: Google sign-in button follows Google brand rules (white) */ className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-foreground disabled:opacity-50 text-black text-sm font-semibold flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
               <path
@@ -108,7 +108,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
             <span>{busy ? 'Redirecting to Google...' : 'Continue with Google'}</span>
           </button>
 
-          <p className="text-[11px] text-neutral-400 leading-relaxed text-center">
+          <p className="text-[11px] text-silver leading-relaxed text-center">
             Guest mode runs purely in transient page memory — closing or reloading the tab clears unauthenticated scans unless signed in.
           </p>
         </div>

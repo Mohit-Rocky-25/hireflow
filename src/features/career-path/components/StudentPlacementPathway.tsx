@@ -119,7 +119,7 @@ export function SkillsToClosePanel() {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-black text-white text-sm">{skill}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-warning-text/15 text-warning-text border border-warning-text/30">
                   Target Gap
                 </span>
               </div>
@@ -737,8 +737,8 @@ export function StudentPlacementPathway({
                     <div className="p-4 text-sm space-y-2">
                       <p className="text-muted">No exact ladder node matched &ldquo;{studentSearchQuery}&rdquo;.</p>
                       {studentFuzzySuggestion && (
-                        <div className="p-3 rounded bg-amber-500/10 border border-amber-500/20 text-sm">
-                          <div className="flex items-center gap-2 text-amber-400 font-bold mb-1">
+                        <div className="p-3 rounded bg-warning-text/10 border border-warning-text/20 text-sm">
+                          <div className="flex items-center gap-2 text-warning-text font-bold mb-1">
                             <Sparkles className="w-4 h-4" /> Did you mean?
                           </div>
                           <div className="flex items-center justify-between gap-3">
@@ -886,7 +886,7 @@ export function StudentPlacementPathway({
                     : 'Entry likelihood: not enough route data'}
                 </span>
                 {studentResult.steps.length > 0 && (
-                  <span className="text-xs font-semibold text-neutral-300">
+                  <span className="text-xs font-semibold text-foreground">
                     Promotion pace: median {studentResult.totalTimeFromGraduation.likely} yrs ({CAREER_PATH_LABELS.ladderEstimate})
                   </span>
                 )}
@@ -896,12 +896,12 @@ export function StudentPlacementPathway({
             {/* Trajectory Scope */}
             <div className="p-4 sm:p-5 rounded-lg bg-surface-2/60 border border-border flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-xs text-neutral-400 font-bold uppercase block">Target Pathway</span>
+                <span className="text-xs text-silver font-bold uppercase block">Target Pathway</span>
                 <p className="text-base sm:text-lg font-black text-white mt-1">
                   Campus Entry at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}) &rarr; Target Level {studentResult.targetLevel.levelCode} ({studentResult.targetLevel.title})
                 </p>
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-neutral-300">
+              <span className="text-xs sm:text-sm font-semibold text-foreground">
                 {studentResult.studentProfile.collegeTier} • {studentResult.studentProfile.degreeAndBranch}
               </span>
             </div>
@@ -914,21 +914,21 @@ export function StudentPlacementPathway({
                     <GraduationCap className="w-5 h-5 text-volt" />
                     Academic Status: {studentResult.eligibilityWindows.currentStatus}
                   </span>
-                  <span className="font-semibold text-neutral-300 text-xs sm:text-sm">
+                  <span className="font-semibold text-foreground text-xs sm:text-sm">
                     {studentResult.eligibilityWindows.remainingSemesters} Semesters Remaining
                   </span>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4 pt-1 text-sm">
                   <div>
-                    <span className="font-bold text-neutral-400 block mb-0.5 uppercase text-xs">Internship Window:</span>
+                    <span className="font-bold text-silver block mb-0.5 uppercase text-xs">Internship Window:</span>
                     <span className="font-semibold text-white">{studentResult.eligibilityWindows.internshipWindow}</span>
                   </div>
                   <div>
-                    <span className="font-bold text-neutral-400 block mb-0.5 uppercase text-xs">Campus Placement Drive:</span>
+                    <span className="font-bold text-silver block mb-0.5 uppercase text-xs">Campus Placement Drive:</span>
                     <span className="font-semibold text-white">{studentResult.eligibilityWindows.campusPlacementWindow}</span>
                   </div>
                 </div>
-                <p className="text-sm text-neutral-300 pt-2 border-t border-border">
+                <p className="text-sm text-foreground pt-2 border-t border-border">
                   <strong className="text-white font-bold">Recommended Focus:</strong> {studentResult.eligibilityWindows.recommendedFocus}
                 </p>
               </div>
@@ -937,30 +937,30 @@ export function StudentPlacementPathway({
             {/* Academic & Cutoff Summary Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-sm pt-1">
               <div className="p-4 bg-surface-2/40 rounded-lg border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase block">College Tier</span>
+                <span className="text-xs font-bold text-silver uppercase block">College Tier</span>
                 <span className="text-base sm:text-lg font-black text-white mt-1 block">{studentResult.studentProfile.collegeTier}</span>
                 <span className="text-xs text-volt mt-1 block font-semibold">Campus hiring pool</span>
               </div>
               <div className="p-4 bg-surface-2/40 rounded-lg border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase block">Branch Family</span>
+                <span className="text-xs font-bold text-silver uppercase block">Branch Family</span>
                 <span className="text-base sm:text-lg font-black text-white mt-1 block truncate" title={studentResult.studentProfile.degreeAndBranch}>
                   {studentResult.studentProfile.branchFamily}
                 </span>
                 <span className="text-xs text-volt mt-1 block font-semibold">Degree eligible</span>
               </div>
               <div className="p-4 bg-surface-2/40 rounded-lg border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase block">CGPA Cutoff Status</span>
+                <span className="text-xs font-bold text-silver uppercase block">CGPA Cutoff Status</span>
                 <span className="text-base sm:text-lg font-black text-white mt-1 block">
                   {studentResult.studentProfile.cgpaBracket === 'above_8' ? '> 8.0 CGPA' : studentResult.studentProfile.cgpaBracket === '7_to_8' ? '7.0–8.0 CGPA' : studentResult.studentProfile.cgpaBracket === '6_to_7' ? '6.0–7.0 CGPA' : '< 6.0 CGPA'}
                 </span>
-                <span className="text-xs text-neutral-300 mt-1 block font-medium">Meets prime cutoffs</span>
+                <span className="text-xs text-foreground mt-1 block font-medium">Meets prime cutoffs</span>
               </div>
               <div className="p-4 bg-surface-2/40 rounded-lg border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase block">Internship Status</span>
+                <span className="text-xs font-bold text-silver uppercase block">Internship Status</span>
                 <span className="text-base sm:text-lg font-black text-white mt-1 block capitalize">
                   {studentResult.studentProfile.internshipStatus === 'ppo' ? 'Have PPO' : studentResult.studentProfile.internshipStatus === 'completed' ? 'Completed' : 'None yet'}
                 </span>
-                <span className="text-xs text-neutral-300 mt-1 block font-medium">Pre-placement track</span>
+                <span className="text-xs text-foreground mt-1 block font-medium">Pre-placement track</span>
               </div>
             </div>
           </div>
@@ -975,7 +975,7 @@ export function StudentPlacementPathway({
                 <Award className="w-6 h-6 text-volt" />
                 How do I get in? (Ranked Entry Routes)
               </h3>
-              <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-foreground mt-1 leading-relaxed">
                 Real documented hiring pipelines for campus candidates into {studentResult.dreamCompany.name} based on your college tier ({studentResult.studentProfile.collegeTier}).
               </p>
             </div>
@@ -994,25 +994,25 @@ export function StudentPlacementPathway({
                           route.adjustedLikelihood === 'High'
                             ? 'bg-volt/10 text-volt border border-volt/30'
                             : route.adjustedLikelihood === 'Medium'
-                            ? 'bg-surface-2 text-neutral-300 border border-border'
-                            : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                            ? 'bg-surface-2 text-foreground border border-border'
+                            : 'bg-warning-text/10 text-warning-text border border-warning-text/30'
                         }`}
                       >
                         Likelihood: {route.adjustedLikelihood}
                       </span>
                     </div>
 
-                    <p className="text-sm text-neutral-300 leading-relaxed">{route.likelihoodReason}</p>
+                    <p className="text-sm text-foreground leading-relaxed">{route.likelihoodReason}</p>
 
                     <div className="mt-3 pt-3 border-t border-border text-xs sm:text-sm space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-400 font-bold uppercase text-xs">Typical CTC Offer:</span>
+                        <span className="text-silver font-bold uppercase text-xs">Typical CTC Offer:</span>
                         <span className="font-bold text-volt text-sm">
                           {formatINR(route.expectedOfferINR)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-400 font-bold uppercase text-xs">Cutoff:</span>
+                        <span className="text-silver font-bold uppercase text-xs">Cutoff:</span>
                         <span className="font-semibold text-white">
                           {route.eligibility.cgpaMin}+ CGPA ({route.eligibility.allowedBranches[0]}...)
                         </span>
@@ -1021,10 +1021,10 @@ export function StudentPlacementPathway({
 
                     {/* Selection Rounds */}
                     <div className="mt-3.5 pt-3 border-t border-border">
-                      <span className="text-xs font-bold text-neutral-400 uppercase block mb-1.5">
+                      <span className="text-xs font-bold text-silver uppercase block mb-1.5">
                         Selection Rounds ({route.selectionRounds.length})
                       </span>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-200">
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-foreground">
                         {route.selectionRounds.map((rnd, rndIdx) => (
                           <li key={rndIdx} className="flex items-start gap-2">
                             <span className="text-volt font-bold">{rndIdx + 1}.</span>
@@ -1049,7 +1049,7 @@ export function StudentPlacementPathway({
                 <TrendingUp className="w-6 h-6 text-volt" />
                 What will I earn? (Fresher CTC in INR)
               </h3>
-              <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-foreground mt-1 leading-relaxed">
                 Estimated fresher entry package (ladder data) at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}) and multi-year trajectory to target level {studentResult.targetLevel.levelCode}.
               </p>
             </div>
@@ -1057,34 +1057,34 @@ export function StudentPlacementPathway({
             {/* Top Metrics Cards */}
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="bg-surface-2/40 rounded-xl p-5 border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Fresher Entry Offer</span>
+                <span className="text-xs font-bold text-silver uppercase tracking-wider">Fresher Entry Offer</span>
                 <span className="text-2xl sm:text-3xl font-black text-volt block mt-1.5">
                   {formatINRRange(
                     studentResult.entryRoutes[0]?.expectedOfferINR || studentResult.entryLevel.comp.total.p25,
                     studentResult.entryLevel.comp.total.p75
                   )}
                 </span>
-                <span className="text-xs sm:text-sm text-neutral-300 mt-1.5 block">
+                <span className="text-xs sm:text-sm text-foreground mt-1.5 block">
                   At {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode})
                 </span>
               </div>
 
               <div className="bg-surface-2/40 rounded-xl p-5 border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Target Level Range</span>
+                <span className="text-xs font-bold text-silver uppercase tracking-wider">Target Level Range</span>
                 <span className="text-2xl sm:text-3xl font-black text-white block mt-1.5">
                   {payDisplay(studentResult.targetLevel).text}
                 </span>
-                <span className="text-xs sm:text-sm text-neutral-300 mt-1.5 block">
+                <span className="text-xs sm:text-sm text-foreground mt-1.5 block">
                   {studentResult.targetLevel.levelCode} • {studentResult.targetLevel.title}
                 </span>
               </div>
 
               <div className="bg-surface-2/40 rounded-xl p-5 border border-border">
-                <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Estimated Time</span>
+                <span className="text-xs font-bold text-silver uppercase tracking-wider">Estimated Time</span>
                 <span className="text-2xl sm:text-3xl font-black text-volt block mt-1.5">
                   {studentResult.totalTimeFromGraduation.likely} Years
                 </span>
-                <span className="text-xs sm:text-sm text-neutral-300 mt-1.5 block">
+                <span className="text-xs sm:text-sm text-foreground mt-1.5 block">
                   Range: {studentResult.totalTimeFromGraduation.min}–{studentResult.totalTimeFromGraduation.max} yrs (By ~{studentResult.studentProfile.expectedGraduationYear + Math.round(studentResult.totalTimeFromGraduation.likely)})
                 </span>
               </div>
@@ -1115,7 +1115,7 @@ export function StudentPlacementPathway({
                   <Clock className="w-6 h-6 text-volt" />
                   When will it happen? (Calendar Timeline)
                 </h3>
-                <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
+                <p className="text-sm sm:text-base text-foreground mt-1 leading-relaxed">
                   Step-by-step career path from {studentResult.entryLevel.levelCode} to {studentResult.targetLevel.levelCode} anchored to your graduation calendar year.
                 </p>
               </div>
@@ -1139,7 +1139,7 @@ export function StudentPlacementPathway({
                         <span className="text-sm font-bold text-volt block">
                           {step.calendarYearWindow}
                         </span>
-                        <span className="text-xs text-neutral-400">
+                        <span className="text-xs text-silver">
                           Duration: ~{step.durationYears.likely} yrs (range: {step.durationYears.min}–{step.durationYears.max} yrs)
                         </span>
                       </div>
@@ -1148,16 +1148,16 @@ export function StudentPlacementPathway({
                     {/* Requirements Grid */}
                     <div className="grid sm:grid-cols-3 gap-3.5 text-xs sm:text-sm">
                       <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
-                        <span className="font-bold uppercase text-xs text-neutral-300 block">Scope Required</span>
-                        <p className="text-neutral-200 leading-relaxed">{step.requirements.scope}</p>
+                        <span className="font-bold uppercase text-xs text-foreground block">Scope Required</span>
+                        <p className="text-foreground leading-relaxed">{step.requirements.scope}</p>
                       </div>
                       <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
-                        <span className="font-bold uppercase text-xs text-neutral-300 block">Measurable Impact</span>
-                        <p className="text-neutral-200 leading-relaxed">{step.requirements.impact}</p>
+                        <span className="font-bold uppercase text-xs text-foreground block">Measurable Impact</span>
+                        <p className="text-foreground leading-relaxed">{step.requirements.impact}</p>
                       </div>
                       <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
-                        <span className="font-bold uppercase text-xs text-neutral-300 block">Leadership &amp; Mentorship</span>
-                        <p className="text-neutral-200 leading-relaxed">{step.requirements.influence}</p>
+                        <span className="font-bold uppercase text-xs text-foreground block">Leadership &amp; Mentorship</span>
+                        <p className="text-foreground leading-relaxed">{step.requirements.influence}</p>
                       </div>
                     </div>
 
@@ -1184,7 +1184,7 @@ export function StudentPlacementPathway({
                 <Target className="w-6 h-6 text-volt" />
                 First Two Years: Critical Engineering Milestones
               </h3>
-              <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-foreground mt-1 leading-relaxed">
                 Clear operational milestones for your first 24 months at {studentResult.dreamCompany.name} ({studentResult.entryLevel.levelCode}), derived from the ladder's promotion criteria (template).
               </p>
             </div>
@@ -1200,7 +1200,7 @@ export function StudentPlacementPathway({
                     Months 1–12
                   </span>
                 </div>
-                <div className="space-y-2.5 text-sm text-neutral-200">
+                <div className="space-y-2.5 text-sm text-foreground">
                   <div className="bg-surface p-3.5 rounded-lg border border-border">
                     <strong className="text-white block text-xs font-bold mb-1 uppercase tracking-wider">Production Ownership:</strong>
                     Ship first feature PR within 30 days; master CI/CD deployment pipelines, unit testing, and team code review SLA standards.
@@ -1222,7 +1222,7 @@ export function StudentPlacementPathway({
                     Months 13–24
                   </span>
                 </div>
-                <div className="space-y-2.5 text-sm text-neutral-200">
+                <div className="space-y-2.5 text-sm text-foreground">
                   <div className="bg-surface p-3.5 rounded-lg border border-border">
                     <strong className="text-white block text-xs font-bold mb-1 uppercase tracking-wider">End-to-End Design:</strong>
                     Author RFC/technical design doc for a service integration or performance optimization; drive implementation end-to-end.
@@ -1246,7 +1246,7 @@ export function StudentPlacementPathway({
                 <Compass className="w-6 h-6 text-volt" />
                 What should I do next? (Action Steps &amp; Stepping Stones)
               </h3>
-              <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-foreground mt-1 leading-relaxed">
                 Immediate tactical actions for your current college semester plus high-probability stepping stone companies.
               </p>
             </div>
@@ -1260,19 +1260,19 @@ export function StudentPlacementPathway({
               <div className="grid sm:grid-cols-3 gap-3.5 pt-1">
                 <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
                   <span className="font-bold text-white block text-xs sm:text-sm uppercase tracking-wide">1. Immediate Target</span>
-                  <p className="text-neutral-200 text-sm leading-relaxed">
+                  <p className="text-foreground text-sm leading-relaxed">
                     {studentResult.eligibilityWindows?.recommendedFocus || 'Strengthen Data Structures and core Computer Science fundamentals for campus placement rounds.'}
                   </p>
                 </div>
                 <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
                   <span className="font-bold text-white block text-xs sm:text-sm uppercase tracking-wide">2. Drive Preparation</span>
-                  <p className="text-neutral-200 text-sm leading-relaxed">
+                  <p className="text-foreground text-sm leading-relaxed">
                     Prepare for {studentResult.entryRoutes[0]?.name || 'campus online assessments'} with target company question patterns and mock coding tests.
                   </p>
                 </div>
                 <div className="bg-surface p-4 rounded-lg border border-border space-y-1.5">
                   <span className="font-bold text-white block text-xs sm:text-sm uppercase tracking-wide">3. Resume &amp; Portfolio</span>
-                  <p className="text-neutral-200 text-sm leading-relaxed">
+                  <p className="text-foreground text-sm leading-relaxed">
                     Build 2 production-grade full-stack / backend projects showcasing concurrency, clean architecture, and deployment evidence.
                   </p>
                 </div>
@@ -1286,7 +1286,7 @@ export function StudentPlacementPathway({
                   <span className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
                     Stepping-Stone Backup Offers ({studentResult.alternateSteppingStones.length})
                   </span>
-                  <span className="text-xs text-neutral-400">
+                  <span className="text-xs text-silver">
                     Alternative routes into {studentResult.dreamCompany.name}
                   </span>
                 </div>
@@ -1296,12 +1296,12 @@ export function StudentPlacementPathway({
                     <div key={sIdx} className="bg-surface-2/40 border border-border rounded-lg p-5 space-y-2.5 text-sm">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-white text-base">{stone.company.name}</span>
-                        <span className="px-2.5 py-1 rounded bg-surface text-xs font-bold text-neutral-300 border border-border">
+                        <span className="px-2.5 py-1 rounded bg-surface text-xs font-bold text-foreground border border-border">
                           {stone.typicalDurationYears} yrs stepping stone
                         </span>
                       </div>
                       <p className="text-volt font-bold text-sm">{stone.entryRole} ({formatINR(stone.entryOfferINR)})</p>
-                      <p className="text-neutral-300 text-sm leading-relaxed pt-1">{stone.rationale}</p>
+                      <p className="text-foreground text-sm leading-relaxed pt-1">{stone.rationale}</p>
                     </div>
                   ))}
                 </div>

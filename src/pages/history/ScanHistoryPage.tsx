@@ -79,7 +79,7 @@ export function ScanHistoryPage() {
           <History className="h-6 w-6 text-volt" />
           <span>Scan History & Progression</span>
         </h1>
-        <p className="mt-1 text-sm font-mono text-neutral-400">
+        <p className="mt-1 text-sm font-mono text-silver">
           Audit trail of resume evaluations, score trends over time, and side-by-side scan comparisons.
         </p>
       </header>
@@ -87,9 +87,9 @@ export function ScanHistoryPage() {
       <main className="max-w-5xl mx-auto px-4 pt-6 space-y-8">
         {scans.length === 0 ? (
           <div className="rounded border border-charcoal bg-surface p-12 text-center space-y-3">
-            <History className="h-10 w-10 text-neutral-600 mx-auto" />
+            <History className="h-10 w-10 text-silver mx-auto" />
             <h3 className="text-base font-mono font-semibold text-white uppercase tracking-wider">No Scan Records Yet</h3>
-            <p className="text-xs font-mono text-neutral-400 max-w-sm mx-auto">
+            <p className="text-xs font-mono text-silver max-w-sm mx-auto">
               Run an ATS Resume scan or JD Match evaluation to automatically begin recording your progression.
             </p>
           </div>
@@ -105,7 +105,7 @@ export function ScanHistoryPage() {
                       Score Progression: {activeTargetEntry[0]}
                     </h2>
                   </div>
-                  <span className="text-xs text-neutral-400 font-mono">
+                  <span className="text-xs text-silver font-mono">
                     {chartData.length} recorded scans
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export function ScanHistoryPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block text-neutral-400 mb-1 font-mono uppercase text-[10px] font-bold">Scan A (Baseline)</label>
+                  <label className="block text-silver mb-1 font-mono uppercase text-[10px] font-bold">Scan A (Baseline)</label>
                   <select
                     value={selectedScanA || ''}
                     onChange={(e) => setSelectedScanA(e.target.value || null)}
@@ -166,7 +166,7 @@ export function ScanHistoryPage() {
                 </div>
 
                 <div>
-                  <label className="block text-neutral-400 mb-1 font-mono uppercase text-[10px] font-bold">Scan B (Comparison)</label>
+                  <label className="block text-silver mb-1 font-mono uppercase text-[10px] font-bold">Scan B (Comparison)</label>
                   <select
                     value={selectedScanB || ''}
                     onChange={(e) => setSelectedScanB(e.target.value || null)}
@@ -184,8 +184,8 @@ export function ScanHistoryPage() {
 
               {/* Warnings if targets or engines differ */}
               {areTargetsDifferent && (
-                <div className="rounded border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-mono text-amber-300 flex items-start gap-2">
-                  <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
+                <div className="rounded border border-warning-text/30 bg-warning-text/10 p-3 text-xs font-mono text-warning-text flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-warning-text" />
                   <span>Different targets: scores are evaluated against distinct JDs and are not directly comparable.</span>
                 </div>
               )}
@@ -200,13 +200,13 @@ export function ScanHistoryPage() {
               {/* Compare Delta Table */}
               {scanA && scanB && (
                 <div className="pt-3 border-t border-charcoal space-y-3">
-                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-300">
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-foreground">
                     Side-by-Side Pillar Comparison
                   </h4>
                   <div className="overflow-x-auto font-mono text-xs">
                     <table className="w-full text-left">
                       <thead>
-                        <tr className="border-b border-charcoal text-neutral-400">
+                        <tr className="border-b border-charcoal text-silver">
                           <th className="py-2 px-3 font-mono uppercase text-[10px]">Evaluation Metric</th>
                           <th className="py-2 px-3">{scanA.createdAt.slice(0, 10)} (A)</th>
                           <th className="py-2 px-3">{scanB.createdAt.slice(0, 10)} (B)</th>
@@ -220,11 +220,11 @@ export function ScanHistoryPage() {
                           const diff = valB - valA;
                           return (
                             <tr key={pillarKey} className="hover:bg-surface-elevated">
-                              <td className="py-2 px-3 capitalize text-neutral-200">{pillarKey}</td>
-                              <td className="py-2 px-3 text-neutral-300">{valA}</td>
-                              <td className="py-2 px-3 text-neutral-300">{valB}</td>
+                              <td className="py-2 px-3 capitalize text-foreground">{pillarKey}</td>
+                              <td className="py-2 px-3 text-foreground">{valA}</td>
+                              <td className="py-2 px-3 text-foreground">{valB}</td>
                               <td className="py-2 px-3 text-right font-semibold">
-                                <span className={diff > 0 ? 'text-volt' : diff < 0 ? 'text-rose-400' : 'text-neutral-400'}>
+                                <span className={diff > 0 ? 'text-volt' : diff < 0 ? 'text-danger-text' : 'text-silver'}>
                                   {diff > 0 ? `+${diff}` : diff}
                                 </span>
                               </td>
@@ -248,7 +248,7 @@ export function ScanHistoryPage() {
                 <button
                   type="button"
                   onClick={() => setIsClearAllModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded border border-charcoal bg-surface-elevated hover:bg-neutral-800 px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-rose-400 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded border border-charcoal bg-surface-elevated hover:bg-hover-gray px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-foreground hover:text-danger-text transition-colors"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Clear All Scans</span>
@@ -263,7 +263,7 @@ export function ScanHistoryPage() {
                         <CompanyLogo company={target} size="xs" showBorder={false} interactive={false} />
                         <span className="font-mono font-semibold text-white text-sm">{target}</span>
                       </div>
-                      <span className="text-xs text-neutral-400 font-mono">{targetScans.length} scans</span>
+                      <span className="text-xs text-silver font-mono">{targetScans.length} scans</span>
                     </div>
 
                     <div className="space-y-2">
@@ -275,9 +275,9 @@ export function ScanHistoryPage() {
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <Tag variant="default" size="sm">{s.tool}</Tag>
-                              <span className="text-neutral-300 font-mono font-medium">Resume: {s.resumeLabel}</span>
+                              <span className="text-foreground font-mono font-medium">Resume: {s.resumeLabel}</span>
                             </div>
-                            <div className="flex items-center gap-3 text-[11px] text-neutral-500 font-mono">
+                            <div className="flex items-center gap-3 text-[11px] text-silver font-mono">
                               <span className="flex items-center gap-1">
                                 <Calendar className="h-3 w-3" />
                                 {s.createdAt.slice(0, 16).replace('T', ' ')}
@@ -289,7 +289,7 @@ export function ScanHistoryPage() {
 
                           <div className="flex items-center gap-3">
                             <div className="text-right">
-                              <span className="text-[10px] text-neutral-500 font-mono block">Overall</span>
+                              <span className="text-[10px] text-silver font-mono block">Overall</span>
                               <span className="text-base font-bold font-mono text-volt">
                                 {s.scores.overall || s.scores.finalScore || '—'}
                               </span>
@@ -299,7 +299,7 @@ export function ScanHistoryPage() {
                               type="button"
                               onClick={() => deleteScan(s.id)}
                               aria-label="Delete this scan"
-                              className="rounded p-1.5 text-neutral-500 hover:text-rose-400 hover:bg-surface-elevated transition-colors"
+                              className="rounded p-1.5 text-silver hover:text-danger-text hover:bg-surface-elevated transition-colors"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>

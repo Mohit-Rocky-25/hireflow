@@ -518,7 +518,7 @@ export function ResumeChecker() {
           <div className="space-y-6">
             {/* Earlier Scan Banner */}
             {lastTargetAudit && !dismissTargetBanner && (
-              <div className="max-w-6xl mx-auto p-3.5 rounded bg-[#10100d] border border-neutral-800 text-xs font-mono text-neutral-300 flex items-center justify-between gap-3 animate-fade-in">
+              <div className="max-w-6xl mx-auto p-3.5 rounded bg-[#10100d] border border-charcoal text-xs font-mono text-foreground flex items-center justify-between gap-3 animate-fade-in">
                 <div className="flex items-center gap-2">
                   <span className="text-[#faff69] font-semibold">Earlier scan on file:</span>
                   <span>
@@ -528,7 +528,7 @@ export function ResumeChecker() {
                 <button
                   type="button"
                   onClick={() => setDismissTargetBanner(true)}
-                  className="text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer"
+                  className="text-silver hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -536,9 +536,9 @@ export function ResumeChecker() {
             )}
 
             {/* Candidate OS Resume & Target Selector Toolbar */}
-            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 p-3 bg-[#10100d] border border-neutral-800 rounded text-xs font-mono">
+            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 p-3 bg-[#10100d] border border-charcoal rounded text-xs font-mono">
               <div className="flex items-center gap-3">
-                <span className="text-neutral-400">Resume Source:</span>
+                <span className="text-silver">Resume Source:</span>
                 <ResumePicker
                   onSelectResume={(text, meta) => {
                     if (text) {
@@ -551,7 +551,7 @@ export function ResumeChecker() {
               </div>
               {Object.keys(useMySpaceStore.getState().watchlist).length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-                  <span className="text-neutral-400">Target from Watchlist:</span>
+                  <span className="text-silver">Target from Watchlist:</span>
                   <select
                     onChange={async (e) => {
                       const val = e.target.value;
@@ -568,7 +568,7 @@ export function ResumeChecker() {
                         }
                       }
                     }}
-                    className="min-w-0 max-w-full w-full sm:w-auto bg-[#141410] border border-neutral-800 text-neutral-300 rounded px-2.5 py-1 text-xs outline-none focus:border-[#faff69]"
+                    className="min-w-0 max-w-full w-full sm:w-auto bg-[#141410] border border-charcoal text-foreground rounded px-2.5 py-1 text-xs outline-none focus:border-[#faff69]"
                   >
                     <option value="">Select saved target...</option>
                     {Object.values(useMySpaceStore.getState().watchlist).map((t) => (
@@ -680,37 +680,37 @@ export function ResumeChecker() {
             {shadowNormalizedReport && (
               <div
                 data-testid="v51-experimental-panel"
-                className="rounded-lg border border-purple-500/40 bg-purple-950/15 p-4 space-y-3 text-xs font-mono text-neutral-200"
+                className="rounded-lg border border-info-text/40 bg-info-bg/15 p-4 space-y-3 text-xs font-mono text-foreground"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/30 pb-2">
-                  <span className="font-bold text-purple-300 uppercase tracking-wider">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-info-text/30 pb-2">
+                  <span className="font-bold text-info-text uppercase tracking-wider">
                     Experimental V5.1 Competency Intelligence
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-purple-900/50 text-purple-200 text-[10px]">
+                  <span className="px-2 py-0.5 rounded bg-info-bg/50 text-info-text text-[10px]">
                     {shadowNormalizedReport.experimental_scoring.designation}
                   </span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-neutral-300">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-foreground">
                   <div>
-                    <span className="text-neutral-500">Evaluation ID:</span>{' '}
+                    <span className="text-silver">Evaluation ID:</span>{' '}
                     {shadowNormalizedReport.evaluation_id}
                   </div>
                   <div>
-                    <span className="text-neutral-500">Document ID:</span>{' '}
+                    <span className="text-silver">Document ID:</span>{' '}
                     {shadowNormalizedReport.document_id}
                   </div>
                   <div>
-                    <span className="text-neutral-500">Parsed Name:</span>{' '}
+                    <span className="text-silver">Parsed Name:</span>{' '}
                     {shadowNormalizedReport.parsed_candidate_identity.candidate_name ?? 'REDACTED/MISSING'} (
                     {shadowNormalizedReport.integrity_and_confidence.identity_resolution_status})
                   </div>
                   <div>
-                    <span className="text-neutral-500">Profile ID:</span>{' '}
+                    <span className="text-silver">Profile ID:</span>{' '}
                     {shadowNormalizedReport.candidate_profile_id ?? 'UNBOUND'}
                   </div>
                 </div>
                 {shadowNormalizedReport.integrity_and_confidence.identity_conflicts.length > 0 && (
-                  <div className="text-amber-300 text-[11px]">
+                  <div className="text-warning-text text-[11px]">
                     Identity Conflict: {shadowNormalizedReport.integrity_and_confidence.identity_conflicts.join('; ')}
                   </div>
                 )}
@@ -718,7 +718,7 @@ export function ResumeChecker() {
                   {shadowNormalizedReport.competency_inventory.map(item => (
                     <span
                       key={item.canonical_skill_id}
-                      className="px-2 py-1 rounded bg-black/50 border border-purple-500/30 text-[11px]"
+                      className="px-2 py-1 rounded bg-black/50 border border-info-text/30 text-[11px]"
                     >
                       {item.canonical_name}: {item.assessment_state} (
                       {item.assessed_tier_id ?? (item.assessment_state === 'PROFILE_UNAVAILABLE' ? 'PROFILE_UNAVAILABLE' : 'UNASSESSED')})
@@ -784,7 +784,7 @@ export function ResumeChecker() {
                     type="button"
                     data-testid="run-shadow-diagnostics-btn"
                     onClick={() => runShadowDiagnostics()}
-                    className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                   >
                     Shadow Diagnostics (V5.1)
                   </button>
@@ -930,7 +930,7 @@ export function ResumeChecker() {
                             type="button"
                             data-testid="run-shadow-diagnostics-btn"
                             onClick={() => runShadowDiagnostics()}
-                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                           >
                             Shadow Diagnostics (V5.1)
                           </button>
@@ -955,12 +955,12 @@ export function ResumeChecker() {
                         </h3>
                         <div className="space-y-3">
                           {quickRoast.strengths.length === 0 ? (
-                            <p className="text-sm text-neutral-400">No strong verified strengths detected.</p>
+                            <p className="text-sm text-silver">No strong verified strengths detected.</p>
                           ) : (
                             quickRoast.strengths.map((s, i) => (
                               <div key={i} className="p-4 bg-black rounded-lg border border-charcoal text-sm">
                                 <div className="font-bold text-white text-base">{s.title}</div>
-                                <div className="text-neutral-300 mt-1.5 italic leading-relaxed">&ldquo;{s.evidenceQuote}&rdquo;</div>
+                                <div className="text-foreground mt-1.5 italic leading-relaxed">&ldquo;{s.evidenceQuote}&rdquo;</div>
                               </div>
                             ))
                           )}
@@ -974,7 +974,7 @@ export function ResumeChecker() {
                         </h3>
                         <div className="space-y-3">
                           {quickRoast.gaps.length === 0 ? (
-                            <p className="text-sm text-neutral-400">No critical skill gaps found.</p>
+                            <p className="text-sm text-silver">No critical skill gaps found.</p>
                           ) : (
                             quickRoast.gaps.map((g, i) => (
                               <div key={i} className="p-4 bg-black rounded-lg border border-danger/40 text-sm">
@@ -1000,7 +1000,7 @@ export function ResumeChecker() {
                             </span>
                             <div>
                               <div className="font-bold text-white text-base">{act.title}</div>
-                              <div className="text-neutral-300 text-sm mt-1 leading-relaxed">{act.action}</div>
+                              <div className="text-foreground text-sm mt-1 leading-relaxed">{act.action}</div>
                             </div>
                           </div>
                         ))}
@@ -1025,7 +1025,7 @@ export function ResumeChecker() {
               <>
                 {/* Candidate OS Progression & Actions */}
                 {latestAuditEntry && (
-                  <div className="p-4 rounded bg-[#10100d] border border-neutral-800 text-xs font-mono mb-6 space-y-3">
+                  <div className="p-4 rounded bg-[#10100d] border border-charcoal text-xs font-mono mb-6 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         {latestAuditEntry.delta ? (
@@ -1033,17 +1033,17 @@ export function ResumeChecker() {
                             latestAuditEntry.delta.overallDeltaPts > 0
                               ? 'bg-[#faff69]/10 text-[#faff69] border border-[#faff69]/30'
                               : latestAuditEntry.delta.overallDeltaPts < 0
-                              ? 'bg-red-500/10 text-red-400 border border-red-500/30'
-                              : 'bg-neutral-800 text-neutral-300'
+                              ? 'bg-danger-text/10 text-danger-text border border-danger-text/30'
+                              : 'bg-hover-gray text-foreground'
                           }`}>
                             {latestAuditEntry.delta.overallDeltaPts >= 0 ? `+${latestAuditEntry.delta.overallDeltaPts}%` : `${latestAuditEntry.delta.overallDeltaPts}%`}
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-400 text-[10px] uppercase">
+                          <span className="px-2 py-0.5 rounded bg-hover-gray text-silver text-[10px] uppercase">
                             Baseline Scan
                           </span>
                         )}
-                        <span className="text-neutral-300 font-semibold">
+                        <span className="text-foreground font-semibold">
                           {latestAuditEntry.delta
                             ? `${latestAuditEntry.delta.resolvedGapIds.length} gaps resolved · ${latestAuditEntry.delta.newGapIds.length} new`
                             : `${latestAuditEntry.gaps.length} open gaps identified`}
@@ -1061,7 +1061,7 @@ export function ResumeChecker() {
                               jdSnapshotHash: latestAuditEntry.jd.snapshotHash,
                             });
                           }}
-                          className="px-3 py-1.5 rounded border border-neutral-700 bg-[#141410] text-neutral-200 hover:text-[#faff69] hover:border-[#faff69]/40 transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded border border-border-default bg-[#141410] text-foreground hover:text-[#faff69] hover:border-[#faff69]/40 transition-colors cursor-pointer"
                         >
                           Save to Watchlist
                         </button>
@@ -1077,21 +1077,21 @@ export function ResumeChecker() {
                             type="button"
                             data-testid="run-shadow-diagnostics-btn"
                             onClick={() => runShadowDiagnostics()}
-                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-purple-500/50 bg-purple-950/30 text-purple-200 hover:border-purple-400 transition-colors cursor-pointer"
+                            className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                           >
                             Shadow Diagnostics (V5.1)
                           </button>
                         )}
                         <Link
                           to="/my-space/scans"
-                          className="px-3 py-1.5 rounded border border-neutral-700 text-neutral-400 hover:text-white transition-colors"
+                          className="px-3 py-1.5 rounded border border-border-default text-silver hover:text-white transition-colors"
                         >
                           View in My Space
                         </Link>
                       </div>
                     </div>
                     {latestAuditEntry.delta && (
-                      <div className="text-[10px] text-neutral-500">
+                      <div className="text-[10px] text-silver">
                         Progression compared to baseline audit ({latestAuditEntry.delta.baselineAuditId.slice(0, 8)}) recorded on {new Date(latestAuditEntry.delta.baselineCreatedAt).toLocaleDateString()}.
                       </div>
                     )}

@@ -310,35 +310,35 @@ export function Dropdown({
         onMouseEnter={() => setActiveIndex(index)}
         className={`w-full min-h-[48px] sm:min-h-[48px] text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-all border-l-[3px] ${
           isActive
-            ? 'bg-sky-500/15 border-sky-400 text-white'
+            ? 'bg-info-text/15 border-info-text text-white'
             : isSelected
-            ? 'bg-blue-600/20 border-blue-500 text-white'
-            : 'border-transparent text-slate-100 hover:bg-sky-500/15 hover:border-sky-400 hover:text-white'
+            ? 'bg-info-text/20 border-info-text text-white'
+            : 'border-transparent text-foreground hover:bg-info-text/15 hover:border-info-text hover:text-white'
         }`}
       >
         <div className="flex-1 min-w-0 pr-2">
           <div className="flex items-center gap-2">
             <span
               className={`text-[16px] leading-snug truncate ${
-                isSelected ? 'font-bold text-white' : 'font-medium text-slate-100'
+                isSelected ? 'font-bold text-white' : 'font-medium text-foreground'
               }`}
             >
               {option.label}
             </span>
             {option.badge && (
-              <span className="shrink-0 px-2 py-0.5 text-xs font-bold rounded-md bg-neutral-800 text-blue-400 border border-neutral-700">
+              <span className="shrink-0 px-2 py-0.5 text-xs font-bold rounded-md bg-hover-gray text-info-text border border-border-default">
                 {option.badge}
               </span>
             )}
           </div>
           {option.sublabel && (
-            <p className="text-[13px] sm:text-[14px] text-slate-300 font-normal mt-0.5 truncate leading-tight">
+            <p className="text-[13px] sm:text-[14px] text-foreground font-normal mt-0.5 truncate leading-tight">
               {option.sublabel}
             </p>
           )}
         </div>
         {isSelected && (
-          <Check className="w-5 h-5 text-blue-400 shrink-0 stroke-[2.5]" />
+          <Check className="w-5 h-5 text-info-text shrink-0 stroke-[2.5]" />
         )}
       </button>
     );
@@ -357,15 +357,15 @@ export function Dropdown({
       onKeyDown={handleKeyDown}
       className={
         isMobile
-          ? 'fixed inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl z-[99999] bg-[#0F172A] border-t border-neutral-700 shadow-2xl flex flex-col overflow-hidden animate-slide-up'
-          : 'bg-[#0F172A] border border-neutral-700 rounded-xl shadow-2xl overflow-hidden flex flex-col divide-y divide-neutral-800 animate-fade-in'
+          ? 'fixed inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl z-[99999] bg-[#0F172A] border-t border-border-default shadow-2xl flex flex-col overflow-hidden animate-slide-up'
+          : 'bg-[#0F172A] border border-border-default rounded-xl shadow-2xl overflow-hidden flex flex-col divide-y divide-neutral-800 animate-fade-in'
       }
       style={isMobile ? undefined : panelStyle}
     >
       {/* Mobile Handle & Header */}
       {isMobile && (
-        <div className="pt-3 pb-2 px-4 border-b border-neutral-800 shrink-0">
-          <div className="w-12 h-1.5 bg-neutral-600 rounded-full mx-auto mb-3" />
+        <div className="pt-3 pb-2 px-4 border-b border-charcoal shrink-0">
+          <div className="w-12 h-1.5 bg-charcoal-deep rounded-full mx-auto mb-3" />
           <div className="flex items-center justify-between">
             <span className="text-base font-bold text-white">
               {label || placeholder}
@@ -373,7 +373,7 @@ export function Dropdown({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
+              className="p-1.5 rounded-lg text-silver hover:text-white hover:bg-hover-gray cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -383,16 +383,16 @@ export function Dropdown({
 
       {/* Sticky Search Input when searchable */}
       {searchable && (
-        <div className="p-3 bg-[#0F172A] sticky top-0 z-20 border-b border-neutral-800 shrink-0">
+        <div className="p-3 bg-[#0F172A] sticky top-0 z-20 border-b border-charcoal shrink-0">
           <div className="relative flex items-center">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-silver absolute left-3.5 pointer-events-none" />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search..."
-              className="w-full bg-neutral-900 border border-neutral-700 rounded-lg pl-10 pr-9 py-2.5 text-[16px] font-medium text-white placeholder:text-neutral-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              className="w-full bg-near-black border border-border-default rounded-lg pl-10 pr-9 py-2.5 text-[16px] font-medium text-white placeholder:text-silver focus:ring-2 focus:ring-info-text focus:border-info-text outline-none"
             />
             {searchQuery && (
               <button
@@ -401,7 +401,7 @@ export function Dropdown({
                   setSearchQuery('');
                   searchInputRef.current?.focus();
                 }}
-                className="absolute right-2.5 p-1 text-neutral-400 hover:text-white rounded cursor-pointer"
+                className="absolute right-2.5 p-1 text-silver hover:text-white rounded cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -417,14 +417,14 @@ export function Dropdown({
       >
         {filteredOptions.length === 0 ? (
           <div className="py-8 px-4 text-center">
-            <p className="text-[15px] font-medium text-slate-300">
+            <p className="text-[15px] font-medium text-foreground">
               No matches found for &ldquo;{searchQuery}&rdquo;
             </p>
           </div>
         ) : groupedOptions ? (
           Object.entries(groupedOptions).map(([catName, catOptions]) => (
             <div key={catName} className="divide-y divide-neutral-850">
-              <div className="sticky top-0 z-10 px-4 py-2 bg-neutral-900/95 backdrop-blur-xs border-y border-neutral-800 text-xs font-black uppercase tracking-wider text-slate-400">
+              <div className="sticky top-0 z-10 px-4 py-2 bg-near-black/95 backdrop-blur-xs border-y border-charcoal text-xs font-black uppercase tracking-wider text-silver">
                 {catName} ({catOptions.length})
               </div>
               {catOptions.map((opt) => {
@@ -472,7 +472,7 @@ export function Dropdown({
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        className={`w-full min-h-[52px] h-[52px] bg-neutral-800 border-2 border-neutral-700 rounded-xl px-4 py-2.5 text-left font-semibold text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none flex items-center justify-between gap-3 cursor-pointer transition-all hover:border-neutral-600 shadow-sm ${
+        className={`w-full min-h-[52px] h-[52px] bg-hover-gray border-2 border-border-default rounded-xl px-4 py-2.5 text-left font-semibold text-white focus:ring-2 focus:ring-info-text focus:border-info-text outline-none flex items-center justify-between gap-3 cursor-pointer transition-all hover:border-border-strong shadow-sm ${
           disabled ? 'opacity-50 cursor-not-allowed' : ''
         }`}
       >
@@ -480,8 +480,8 @@ export function Dropdown({
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
-          className={`w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-blue-400' : ''
+          className={`w-5 h-5 text-silver shrink-0 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-info-text' : ''
           }`}
         />
       </button>

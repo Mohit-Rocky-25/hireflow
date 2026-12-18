@@ -135,7 +135,7 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
             className="w-full text-left px-3.5 py-2 text-[var(--ms-ink)] hover:text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] transition-colors cursor-pointer flex items-center justify-between"
           >
             <div className="flex items-center gap-2">
-              <FileCode className="w-3.5 h-3.5 text-sky-400" />
+              <FileCode className="w-3.5 h-3.5 text-info-text" />
               <span className="font-semibold">Markdown Report</span>
             </div>
             <span className="text-[10px] font-mono text-[var(--ms-muted)] uppercase">.md</span>
@@ -147,7 +147,7 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
             className="w-full text-left px-3.5 py-2 text-[var(--ms-ink)] hover:text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] transition-colors cursor-pointer flex items-center justify-between"
           >
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-3.5 h-3.5 text-blue-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-info-text" />
               <span className="font-semibold">Word Document</span>
             </div>
             <span className="text-[10px] font-mono text-[var(--ms-muted)] uppercase">.docx</span>

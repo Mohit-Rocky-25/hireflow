@@ -170,8 +170,8 @@ export function JobRoleProjectBridge({
                 </span>
               ))}
               {matchResult.gapSkills.length === 0 && (
-                <p className="text-xs text-emerald-400 font-mono py-1 flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                <p className="text-xs text-success-text font-mono py-1 flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-success-text shrink-0" aria-hidden="true" />
                   <span>All identified role skills have verified resume evidence.</span>
                 </p>
               )}
