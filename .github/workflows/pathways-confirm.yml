@@ -1,0 +1,96 @@
+name: Pathways fact confirmation
+
+# Checks the Pathways campus and statutory facts against live official pages
+# (scripts/pathways/confirm-facts.ts). Run it by hand from the Actions tab, or by pushing
+# to a branch named ci/pathways-confirm*. Results come back as a pull request (from main)
+# or a commit on the same branch, for the owner to review before anything goes live.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'ci/pathways-confirm**'
+
+concurrency:
+  group: pathways-confirm-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  confirm:
+    name: Confirm facts on official pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # A results commit made by this workflow must not start it again.
+    if: ${{ !contains(github.event.head_commit.message, '[skip confirm]') }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Fetch official pages and confirm facts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          npx tsx scripts/pathways/confirm-facts.ts
+          cat pathways-confirm-report.md
+
+      - name: Check the result builds
+        run: |
+          npx tsc --noEmit
+          npx vitest run tests/pathways
+          # Test runs rewrite these logs; they are not part of the result.
+          git restore docs/baseline.md docs/pathways/fetch-log.jsonl 2>/dev/null || true
+
+      - name: Keep the fetched page text (30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pathways-evidence-${{ github.run_id }}
+          path: |
+            .evidence-cache/
+            pathways-confirm-report.md
+            src/pathways/facts/confirmations.generated.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Commit results for review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs/pathways/reports
+          cp pathways-confirm-report.md "docs/pathways/reports/confirmation-$(date -u +%F).md"
+          git add src/pathways/facts/confirmations.generated.json docs/pathways/evidence/fetch-log.real.jsonl docs/pathways/reports/
+          if git diff --staged --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            branch="data/pathways-confirm-$(date -u +%F)-${{ github.run_id }}"
+            git switch -c "$branch"
+            git commit -m "data(pathways): confirm facts on official pages [skip confirm]"
+            git push -u origin "$branch"
+            gh pr create --base main --head "$branch" \
+              --title "data(pathways): facts confirmed on official pages ($(date -u +%F))" \
+              --body-file pathways-confirm-report.md
+          else
+            git commit -m "data(pathways): confirm facts on official pages [skip confirm]"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi

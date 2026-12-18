@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ALL_OPPORTUNITIES } from '../../src/features/suite/credentials/data/opportunitiesData';
+import { PLATFORM_FRESHER_PROGRAMS } from '../../src/careers-core/data/fresherPrograms';
 import { computeOpportunityWindows } from '../../src/features/suite/credentials/engine/timelineEngine';
 import { DEFAULT_GEMINI_MODEL } from '../../src/server/ai/providers';
 import { CAMPUS_FACTS_VERIFIED } from '../../src/pathways/dataStatus';
@@ -89,6 +90,10 @@ for (const o of ALL_OPPORTUNITIES) {
     list.push({ id: o.id, name: o.name, needsDates });
     watch.set(portal.trim(), list);
   }
+}
+// Campus programs shown on company pages (careers-core, 60 programs): their cited source pages.
+for (const p of PLATFORM_FRESHER_PROGRAMS) {
+  for (const src of p.provenance?.sources ?? []) addLink(src.url, `Company campus program: ${p.programName}`);
 }
 // Campus program sources are known not to be real pages (see src/pathways/dataStatus.ts) and the
 // site no longer links them, so they are only checked again once that data is rebuilt.

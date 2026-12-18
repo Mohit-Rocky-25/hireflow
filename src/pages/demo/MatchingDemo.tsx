@@ -14,8 +14,7 @@ import {
   TREND_COLOR,
   getCompanySlug,
   formatCompetencyName,
-} from "./talentLensEngine";
-import { COMPANIES, findCompanyBySlug } from "./talentLensData";
+} from "./talentLensUi";
 import { useTalentLensStore, setCompaniesResolver } from "./useTalentLensStore";
 import { useProfileStore } from "../../store/profileStore";
 import { toast } from "../../components/ui/Toast";
@@ -29,7 +28,33 @@ import { ResumePreviewModal } from "../../components/common/ResumePreviewModal";
 import { validateResumeAuthenticity } from "../../lib/resumeValidator";
 import { useRevealOnChange } from '../../lib/useRevealOnChange';
 
-setCompaniesResolver(() => COMPANIES);
+// The company list (~530 KB gzip) is only needed from step 2, so it loads in the background after
+// step 1 is on screen instead of holding up the first paint.
+type CompanyList = (typeof import("./talentLensData"))["COMPANIES"];
+let companiesCache: CompanyList | null = null;
+let companiesPromise: Promise<CompanyList> | null = null;
+function loadCompanies(): Promise<CompanyList> {
+  companiesPromise ??= import("./talentLensData").then((m) => {
+    companiesCache = m.COMPANIES;
+    setCompaniesResolver(() => m.COMPANIES);
+    return m.COMPANIES;
+  });
+  return companiesPromise;
+}
+function useCompanies(): CompanyList | null {
+  const [list, setList] = React.useState<CompanyList | null>(companiesCache);
+  useEffect(() => {
+    if (list) return;
+    let active = true;
+    void loadCompanies().then((c) => {
+      if (active) setList(c);
+    });
+    return () => {
+      active = false;
+    };
+  }, [list]);
+  return list;
+}
 
 export function MatchingDemo() {
   const navigate = useNavigate();
@@ -98,7 +123,8 @@ export function MatchingDemo() {
   }, [handleFileUpload]);
 
   // Clean and deduplicate company catalog to merge multi-entry companies and eliminate React key collisions
-  const cleanCompanies = React.useMemo(() => orderByProminence(deduplicateCompanies(COMPANIES), hasCompanyLogo), []);
+  const companies = useCompanies();
+  const cleanCompanies = React.useMemo(() => (companies ? orderByProminence(deduplicateCompanies(companies), hasCompanyLogo) : []), [companies]);
   const liveCount = React.useMemo(() => cleanCompanies.filter(isLiveAtsCompany).length, [cleanCompanies]);
   const fullProfilesCount = React.useMemo(() => cleanCompanies.filter(c => c.depth !== 'basic' && !c.isBasicListing).length, [cleanCompanies]);
   const basicCount = cleanCompanies.length - fullProfilesCount;
@@ -654,7 +680,13 @@ Include:
               })}
             </div>
 
-            {filteredCompanies.length === 0 && (
+            {!companies && (
+              <div role="status" className="text-center py-16 text-sm text-silver">
+                Loading employer profiles…
+              </div>
+            )}
+
+            {companies && filteredCompanies.length === 0 && (
               <div className="text-center py-16 bg-near-black border border-charcoal rounded-lg p-8 mb-16">
                 <div className="inline-block px-3 py-1 rounded bg-black text-silver border border-charcoal font-mono text-[11px] uppercase tracking-wider mb-3">
                   Company Directory
@@ -702,13 +734,13 @@ Include:
           {[
             {
               tag: "Directory",
-              value: `${COMPANIES.length}+`,
+              value: companies ? `${companies.length}+` : '…',
               label: "Employer Profiles",
               sub: "FAANG, unicorns and cybersecurity firms (static catalogue, Oct 2026)",
             },
             {
               tag: "Role Listings",
-              value: `${COMPANIES.reduce((a: number, c: any) => a + c.roles.length, 0)}+`,
+              value: companies ? `${companies.reduce((a: number, c: any) => a + c.roles.length, 0)}+` : '…',
               label: "Role Listings",
               sub: "Representative career tracks based on public job postings",
             },
@@ -748,7 +780,7 @@ Include:
         <div className="mt-8 p-4 rounded-lg bg-[#0e0e0e] border border-charcoal/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="flex items-center gap-3">
             <span>
-              <strong>Company & Role Data Provenance:</strong> Job descriptions, compensation bands, and interview rounds are extracted from public corporate career portals, verified campus placement reports, and anonymous employee submissions.
+              <strong>About this role data:</strong> Role descriptions, pay bands and interview rounds are HireFlow&rsquo;s own summaries, written from public information and common hiring patterns. They are not copies of live job posts and have not been checked against each company&rsquo;s careers site, so confirm current openings, pay and rounds there.
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">

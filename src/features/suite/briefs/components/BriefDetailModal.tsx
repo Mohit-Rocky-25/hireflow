@@ -8,7 +8,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { DialogNav } from '../../../../components/common/DialogNav';
-import { ProjectBrief, getBriefHoursRange, asList } from '../bundleBriefs';
+import { ProjectBrief, getBriefHoursRange, asList } from '../briefCore';
 import { buildBriefText } from './briefHelpers';
 
 const EASE = [0.22, 1, 0.36, 1] as const;

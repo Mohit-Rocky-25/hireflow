@@ -155335,7 +155335,7 @@ function attachProvenance(companies: any[]): Company[] {
 import { enrichCompanyWithLiveFeed, getStandaloneLiveCompanies } from '../../data/market/liveDataLoader';
 import { enrichCompanyWithCampusPrograms } from '../../data/market/campusProgramsLoader';
 import { enrichCompanyWithBigTechGrounding } from '../../data/market/bigTechGroundingLoader';
-import { normalizeTier } from './engine/skillStateEngine';
+import { normalizeTier } from './engine/tierNormalizer';
 import { rewriteTemplatedRoles } from './roleProfileWriter';
 import { normalizeDisplayLevel } from './engine/levelNormalizer';
 

@@ -1,4 +1,4 @@
-import { ProjectBrief, BriefDifficulty, asList } from '../bundleBriefs';
+import { ProjectBrief, BriefDifficulty, asList } from '../briefCore';
 
 export const DOMAIN_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   'Distributed Systems':          { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },

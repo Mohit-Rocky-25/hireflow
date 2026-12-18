@@ -129,7 +129,7 @@ function ProgramList() {
           </li>
         )}
       </ul>
-      <p className="mt-4 text-[13px] text-silver/80">Fixed pay per year as published by each program. Open a program for its rules, rounds and sources.</p>
+      <p className="mt-4 text-[13px] text-silver/80">Fixed pay per year as recorded by HireFlow from public sources, not yet checked against each company&rsquo;s official page. Open a program for its rules, rounds and sources.</p>
     </div>
   );
 }
@@ -172,7 +172,7 @@ function ProgramDetail({ p }: { p: FresherProgram }) {
         </div>
       </header>
 
-      <Section eyebrow="1 · Eligibility" title="Who can apply" lead="As published by the company or its campus partners.">
+      <Section eyebrow="1 · Eligibility" title="Who can apply" lead="From public sources, not yet checked against the official page. Confirm with the company or your placement cell.">
         <dl className="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
           {[
             ['Degrees', p.eligibility.degrees?.join(', ')],
