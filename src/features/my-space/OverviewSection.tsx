@@ -299,7 +299,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <button
               type="button"
               onClick={() => goToAction(nextAction.actionUrl)}
-              className="inline-flex items-center h-11 px-6 rounded-full font-semibold text-sm bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none cursor-pointer"
+              className="inline-flex items-center h-11 px-6 rounded-full font-semibold text-sm bg-black !text-white hover:border-white/50 transition-colors motion-reduce:transition-none cursor-pointer border border-white/25"
             >
               {nextAction.buttonText}
             </button>
@@ -509,11 +509,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       <span
                         className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center text-[17px] font-bold tabular-nums ${
                           audit.overallScore >= 75
-                            ? 'bg-[var(--ms-accent)] text-[var(--ms-on-accent)]'
+                            ? 'bg-black !text-white ring-2 ring-white/70'
                             : audit.overallScore >= 55
                               ? 'bg-[var(--ms-sky)]/15 text-[var(--ms-sky)]'
                               : 'bg-[var(--ms-surface-2)] text-[var(--ms-ink)]'
-                        }`}
+                        } border border-white/25`}
                         aria-label={`Score ${audit.overallScore} of 100`}
                       >
                         {audit.overallScore}

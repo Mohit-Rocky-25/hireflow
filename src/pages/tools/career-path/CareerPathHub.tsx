@@ -324,7 +324,7 @@ export function CareerPathHub() {
               <div className="mt-10">
                 <Link
                   to="/tools/career-path/dream-job-roadmap"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-forest hover:bg-[#3a3a3a] text-white hover:text-pale-yellow font-bold text-sm border border-[#141414] transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-black hover:border-white/50 !text-white hover:text-pale-yellow font-bold text-sm border border-white/25 transition-colors min-h-[44px]"
                 >
                   <span>Build my roadmap</span>
                   <ArrowRight className="w-4 h-4" />

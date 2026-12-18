@@ -169,7 +169,7 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-black !text-white font-bold text-xs uppercase tracking-wider hover:border-white/50 transition-colors cursor-pointer border border-white/25"
             >
               {isSaved ? (
                 <>

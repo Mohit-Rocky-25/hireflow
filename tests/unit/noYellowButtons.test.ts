@@ -8,9 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SRC = path.resolve(__dirname, '../../src');
-const Y = String.raw`(?:primary|volt|accent|\[var\(--app-accent\)\]|\[#faff69\]|\[#FAFF69\])`;
+const Y = String.raw`(?:primary|volt|accent|\[var\(--app-accent\)\]|\[var\(--ms-accent\)\]|\[#faff69\]|\[#FAFF69\])`;
 const SOLID = new RegExp(String.raw`(?<![\w:/-])(?:hover:)?bg-${Y}(?![\w/\-\]])`);
-const DARK = /(?<![\w-])(!?text-black|!?text-\[#151515\]|!?text-\[#090907\]|text-text-on-accent|text-primary-foreground|text-\[var\(--app-on-accent\)\])(?![\w-])/;
+const DARK = /(?<![\w-])(!?text-black|!?text-\[#151515\]|!?text-\[#090907\]|text-text-on-accent|text-primary-foreground|text-\[var\(--app-on-accent\)\]|!?text-\[var\(--ms-on-accent\)\])(?![\w-])/;
 const LIT = /'[^'\n]*'|"[^"\n]*"|`[^`]*`/g;
 
 function files(dir: string): string[] {
@@ -38,6 +38,18 @@ describe('no yellow buttons', () => {
     for (const f of files(SRC)) {
       for (const m of fs.readFileSync(f, 'utf8').matchAll(LIT)) {
         if (m[0].includes('!text-white') && m[0].includes('border-white/25') && new RegExp(String.raw`hover:!?text-${Y}(?![\w-])`).test(m[0])) {
+          offenders.push(`${path.relative(SRC, f)}: ${m[0].slice(0, 120)}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('no green fill buttons with white text either: buttons are black', () => {
+    const offenders: string[] = [];
+    for (const f of files(SRC)) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(LIT)) {
+        if (/(?<![\w:-])bg-forest(?![\w-])/.test(m[0]) && /(?<![\w-])!?text-white(?![\w/-])/.test(m[0])) {
           offenders.push(`${path.relative(SRC, f)}: ${m[0].slice(0, 120)}`);
         }
       }

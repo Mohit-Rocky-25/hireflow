@@ -176,7 +176,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
           </select>
           <button
             type="submit"
-            className="h-[38px] px-4 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors cursor-pointer shrink-0"
+            className="h-[38px] px-4 rounded-full bg-black !text-white font-bold text-xs uppercase tracking-wider hover:border-white/50 transition-colors cursor-pointer shrink-0 border border-white/25"
           >
             Save Item
           </button>
@@ -196,7 +196,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
           <button
             type="button"
             onClick={() => setIsAdding(true)}
-            className="inline-block px-5 py-2.5 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors cursor-pointer"
+            className="inline-block px-5 py-2.5 rounded-full bg-black !text-white font-bold text-xs uppercase tracking-wider hover:border-white/50 transition-colors cursor-pointer border border-white/25"
           >
             Add Your First Item
           </button>

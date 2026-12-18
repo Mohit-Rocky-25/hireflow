@@ -4,7 +4,7 @@
 // live V5 engine (runAtsEngine), the only scoring authority.
 // ============================================================
 
-import { buildQuickRoastProjection } from '../../../pages/tools/ResumeChecker';
+import { buildQuickRoastProjection } from '../../../pages/tools/resumeReportModel';
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';

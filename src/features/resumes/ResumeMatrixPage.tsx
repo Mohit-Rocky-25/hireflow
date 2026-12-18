@@ -141,7 +141,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 h-9 text-[13px] font-semibold rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] hover:bg-[var(--ms-accent-hover)] transition-colors focus:ring-2 focus:ring-[var(--ms-accent)]"
+            className="inline-flex items-center gap-1.5 px-4 h-9 text-[13px] font-semibold rounded-full bg-black !text-white hover:border-white/50 transition-colors focus:ring-2 focus:ring-[var(--ms-accent)] border border-white/25"
           >
             <Plus className="w-3.5 h-3.5" /> New Workspace
           </button>
@@ -327,7 +327,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded font-semibold bg-[var(--ms-accent)] text-[var(--ms-on-accent)]"
+                  className="px-4 py-1.5 rounded font-semibold bg-black !text-white border border-white/25"
                 >
                   Create
                 </button>
@@ -372,7 +372,7 @@ export const ResumeMatrixPage: React.FC<{ embedded?: boolean }> = ({ embedded = 
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded font-semibold bg-[var(--ms-accent)] text-[var(--ms-on-accent)]"
+                  className="px-4 py-1.5 rounded font-semibold bg-black !text-white border border-white/25"
                 >
                   Save Branch
                 </button>

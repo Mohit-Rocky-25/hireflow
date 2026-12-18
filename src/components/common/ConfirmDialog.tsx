@@ -159,8 +159,8 @@ export function ConfirmDialog({
             }}
             className={`rounded px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-volt active:shadow-inset ${
               isDestructive
-                ? 'bg-near-black text-danger border border-danger/80 hover:bg-danger/20 active:text-pale-yellow'
-                : 'bg-forest text-white border border-[#141414] hover:bg-hover-gray active:text-pale-yellow'
+                ? 'bg-near-black text-danger border border-danger/80 hover:bg-danger/20'
+                : 'bg-black !text-white border border-white/25 hover:bg-hover-gray'
             }`}
           >
             {confirmText}

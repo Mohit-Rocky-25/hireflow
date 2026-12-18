@@ -44,7 +44,7 @@ export const DataSessionSection: React.FC<DataSessionSectionProps> = ({
         </div>
         <Link
           to="/data"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs hover:bg-[var(--ms-accent-hover)]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black !text-white font-bold text-xs hover:border-white/50 border border-white/25"
         >
           <span>Open Full Data &amp; Storage Center</span>
         </Link>

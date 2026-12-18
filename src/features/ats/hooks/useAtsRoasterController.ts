@@ -3,69 +3,23 @@ import { requireSignIn, gatesActive } from '../../auth/signInGate';
 import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
-import { requestAiEvidence } from '@/lib/ai/aiExtractionClient';
 import { useProfile } from '../../suite/profile/ProfileContext';
 import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { TargetTier, ExperienceLevel, ExtractionMetaInfo } from '../components/AtsInputSection';
-import { runAtsEngine, AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../../lib/ats';
-import { runAtsWithShadowDiagnostics } from '../engine';
+import type { AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../../lib/ats';
 import type { NormalizedCompetencyReport } from '../v51/types';
 import { ReportTabId } from '../components/TabBar';
 import { useTalentLensStore } from '../../../pages/demo/useTalentLensStore';
 import { useAtsToolStore } from '../../../store/tools/atsStore';
 import { WordLimitSource } from '../../../lib/config/limits';
 import { ConfirmedRequirement } from '../components/ConfirmRequirementsModal';
-import { analyzeJobDescription } from '../engine/jdAnalyzer';
-import type { JdAnalysis } from '../engine/types';
-import type { ExtractedRequirement } from '../../../lib/ats/types';
+import type { ModalParsedJdPreview } from './jdPreview';
 
-export interface ModalParsedJdPreview {
-  extractedRequirements: ExtractedRequirement[];
-  unrecognizedRequirements: ExtractedRequirement[];
-  analysis: JdAnalysis;
-}
-
-/**
- * Canonical JD requirement preview for ConfirmRequirementsModal.
- * Uses the exact same `analyzeJobDescription()` logic as `runAtsEngine()`.
- */
-export function previewJdRequirementsForModal(
-  jdText: string,
-  confirmedList?: Array<{ text: string; type: 'must' | 'nice' }>
-): ModalParsedJdPreview {
-  const analysis = analyzeJobDescription(jdText, confirmedList);
-  const extractedRequirements: ExtractedRequirement[] = analysis.requiredSkills.map((req) => ({
-    id: req.skillId,
-    text: req.canonical,
-    canonical: req.canonical,
-    type: req.required === 'must' ? 'must' : 'nice',
-    confidence: 'high',
-    sourceSentence: req.sourceSentence || req.canonical,
-    inTaxonomy: true,
-  }));
-  const unrecognizedRequirements: ExtractedRequirement[] = (analysis.unresolvedRequirements || []).map(
-    (u, idx) => ({
-      id: `unresolved_${idx}`,
-      text: u.rawText,
-      canonical: u.rawText,
-      type: u.required === 'must' ? 'must' : 'nice',
-      confidence: 'low',
-      sourceSentence: u.reason,
-      inTaxonomy: false,
-    })
-  );
-
-  return {
-    extractedRequirements,
-    unrecognizedRequirements,
-    analysis,
-  };
-}
 // autoSync removed (cloud-first)
-import { createAuthoritativeReportSnapshot, type AuthoritativeReportSnapshot } from '../engine/authoritativeSnapshot';
+import type { AuthoritativeReportSnapshot } from '../engine/authoritativeSnapshot';
 import { normalizeText } from '../../../lib/text/normalize';
-import { atsToAuditInput, detectTargetRoleTitle } from '../journalAdapter';
+import { detectTargetRoleTitle } from '../roleTitle';
 import { useAuditStore } from '../../journal/useAuditStore';
 import type { AuditEntry } from '../../../domain/types';
 
@@ -461,6 +415,13 @@ export function useAtsRoasterController() {
         const normalizedJd = normalizeText(jobText);
         // One AI reading of the whole resume + JD (redacted before it leaves the browser). The engine
         // re-checks every quote; if the AI is off, out of quota or slow, the scan runs on rules alone.
+        // The scoring engine, AI client and audit adapter load here, on the first scan, not with the page.
+        const [{ runAtsEngine }, { requestAiEvidence }, { createAuthoritativeReportSnapshot }, { atsToAuditInput }] = await Promise.all([
+          import('../../../lib/ats'),
+          import('@/lib/ai/aiExtractionClient'),
+          import('../engine/authoritativeSnapshot'),
+          import('../journalAdapter'),
+        ]);
         const aiOutcome = useAiReading
           ? await requestAiEvidence(normalizedResume, normalizedJd)
           : ({ ok: false, reason: 'off', message: signedIn ? 'AI reading is off, so your resume stayed in this browser. Turn it on above the scan button to have AI read every line.' : 'This scan used the rule engine in your browser. Sign in with Google to add AI reading.' } as const);
@@ -570,8 +531,10 @@ export function useAtsRoasterController() {
   const handleAnalyze = () => {
     if (!resumeText.trim() || !jobText.trim()) return;
     if (!confirmedRequirements) {
-      setParsedJdData(previewJdRequirementsForModal(jobText));
-      setIsConfirmModalOpen(true);
+      void import('./jdPreview').then(({ previewJdRequirementsForModal }) => {
+        setParsedJdData(previewJdRequirementsForModal(jobText));
+        setIsConfirmModalOpen(true);
+      });
       return;
     }
     executeAnalysis(confirmedRequirements);
@@ -595,10 +558,11 @@ export function useAtsRoasterController() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const runShadowDiagnostics = (override?: { resume?: string; jd?: string; candidateProfileId?: string | null; candidateProfileDisplayName?: string | null }) => {
+  const runShadowDiagnostics = async (override?: { resume?: string; jd?: string; candidateProfileId?: string | null; candidateProfileDisplayName?: string | null }) => {
     const rText = normalizeText(override?.resume ?? resumeText);
     const jText = normalizeText(override?.jd ?? jobText);
     if (!rText.trim() || !jText.trim()) return null;
+    const { runAtsWithShadowDiagnostics } = await import('../engine');
     const bundle = runAtsWithShadowDiagnostics(rText, jText, {
       tier: targetTier as TargetTierId,
       level: experienceLevel as ExperienceLevelId,

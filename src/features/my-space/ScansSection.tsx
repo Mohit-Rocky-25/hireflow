@@ -236,7 +236,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
           <div className="flex justify-center gap-3 pt-2">
             <Link
               to="/tools/resume-checker"
-              className="px-4 py-2 rounded bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors"
+              className="px-4 py-2 rounded bg-black !text-white font-bold text-xs uppercase tracking-wider hover:border-white/50 transition-colors border border-white/25"
             >
               Run an ATS Scan
             </Link>
@@ -287,7 +287,7 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
                   <p className="text-xs text-[var(--ms-muted)]">No ATS Roaster scans yet.</p>
                   <Link
                     to="/tools/resume-checker"
-                    className="inline-block px-4 py-1.5 rounded bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-bold text-xs uppercase tracking-wider hover:bg-[var(--ms-accent-hover)] transition-colors"
+                    className="inline-block px-4 py-1.5 rounded bg-black !text-white font-bold text-xs uppercase tracking-wider hover:border-white/50 transition-colors border border-white/25"
                   >
                     Run ATS Scan &rarr;
                   </Link>

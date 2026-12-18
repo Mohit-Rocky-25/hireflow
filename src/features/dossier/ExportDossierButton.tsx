@@ -63,11 +63,11 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
   };
 
   const primaryBtnStyles = highlighted
-    ? 'bg-[var(--ms-accent)] !text-[var(--ms-on-accent)] font-bold border border-[var(--ms-accent)] hover:bg-[var(--ms-accent-hover)] shadow-sm'
+    ? 'bg-black !text-white font-bold border border-white/25 hover:border-white/50 shadow-sm'
     : 'border border-[var(--ms-border-strong)] bg-[var(--ms-surface)] text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)]';
 
   const chevronBtnStyles = highlighted
-    ? 'bg-[var(--ms-accent)] !text-[var(--ms-on-accent)] border-t border-r border-b border-[var(--ms-accent)] border-l border-[var(--ms-accent-hover)] hover:bg-[var(--ms-accent-hover)]'
+    ? 'bg-black !text-white border-t border-r border-b border-white/25 border-l border-white/25 hover:border-white/50'
     : 'border-t border-r border-b border-[var(--ms-border-strong)] bg-[var(--ms-surface)] text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] border-l border-[var(--ms-border)]';
 
   return (

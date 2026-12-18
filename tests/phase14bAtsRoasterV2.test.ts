@@ -12,7 +12,7 @@ import scoringConfig from '../src/features/ats/knowledge/scoring-config.json';
 import { getVerdictBand } from '../src/features/ats/engine/reportState';
 import {  runAtsEngine as _runAtsEngineBase  } from '../src/features/ats/engine';
 const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
-import { previewJdRequirementsForModal } from '../src/features/ats/hooks/useAtsRoasterController';
+import { previewJdRequirementsForModal } from '../src/features/ats/hooks/jdPreview';
 import { ScoreHeader } from '../src/features/ats/components/ScoreHeader';
 import { SKILL_PLAYBOOKS } from '../src/features/ats/knowledge/learningData';
 import { ALL_TAXONOMY_SKILLS } from '../src/features/ats/knowledge/taxonomy';

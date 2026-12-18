@@ -52,7 +52,7 @@ export const SavedJdsSection: React.FC = () => {
           </Link>
           <Link
             to="/jd-library"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] text-xs font-bold hover:bg-[var(--ms-accent-hover)]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black !text-white text-xs font-bold hover:border-white/50 border border-white/25"
           >
             <span>Full JD Library</span>
           </Link>
