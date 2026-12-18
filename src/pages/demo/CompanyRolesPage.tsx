@@ -4,6 +4,7 @@
 // and score fit with the V6 engine (same evidence rules as the Roaster)
 // ============================================================
 import { useScrollToResult } from '../../lib/useScrollToResult';
+import { PLATFORM_DATA_META } from '../../data/meta';
 import React, { useState, useEffect, useMemo } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
 import { useParams, useNavigate, useSearchParams, Link, Navigate } from 'react-router-dom';
@@ -737,13 +738,13 @@ export function CompanyRolesPage() {
               tag: 'Directory',
               value: `${COMPANIES.length}+`,
               label: 'Employer Profiles',
-              sub: 'FAANG, unicorns and cybersecurity firms (static catalogue, Oct 2026)',
+              sub: `${PLATFORM_DATA_META.companyCounts.sourcedProfiles} sourced, ${PLATFORM_DATA_META.companyCounts.legacyProfiles} not yet audited (catalogue, Oct 2026)`,
             },
             {
               tag: 'Role Listings',
-              value: `${COMPANIES.reduce((a: number, c: any) => a + c.roles.length, 0)}+`,
-              label: 'Role Listings',
-              sub: 'Representative career tracks based on public job postings',
+              value: `${PLATFORM_DATA_META.companyCounts.liveOpenings}`,
+              label: 'Live-verified openings',
+              sub: `Of ${PLATFORM_DATA_META.companyCounts.totalRoles} roles in the catalogue; the rest are representative tracks`,
             },
             {
               tag: 'Privacy',

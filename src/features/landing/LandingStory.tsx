@@ -149,7 +149,7 @@ const PROMISES = [
 
 const TOOLKIT = [
   { name: 'ATS Roaster', to: '/tools/resume-checker', figure: `${K.skillsRecognised}`, unit: 'skills it can recognise', body: 'Fit score and grade, requirement-by-requirement proof, rewrites and a fix order for any job description.' },
-  { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
+  { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers, ${C.liveOpenings} live-verified`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
   { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
   { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
   { name: 'Pathways', to: '/tools/pathways', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Eligibility checks and rounds for the campus programs freshers apply to. The figures are being re-checked against official pages.' },

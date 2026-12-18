@@ -21,6 +21,7 @@ import { toast } from "../../components/ui/Toast";
 import { parseResumeFile } from "../../features/ats/fileParser";
 import { searchCompanies, deduplicateCompanies, isLiveAtsCompany } from "../../lib/companySearchEngine";
 import { getMarketSummary } from "../../data/market";
+import { PLATFORM_DATA_META } from "../../data/meta";
 import { CompanyLogo, hasCompanyLogo } from "../../components/common/CompanyLogo";
 import { orderByProminence } from "../../lib/companyProminence";
 import { DataProvenanceModal } from "../../components/common/DataProvenanceModal";
@@ -765,13 +766,13 @@ Include:
               tag: "Directory",
               value: companies ? `${companies.length}+` : '…',
               label: "Employer Profiles",
-              sub: "FAANG, unicorns and cybersecurity firms (static catalogue, Oct 2026)",
+              sub: `${PLATFORM_DATA_META.companyCounts.sourcedProfiles} sourced, ${PLATFORM_DATA_META.companyCounts.legacyProfiles} not yet audited (catalogue, Oct 2026)`,
             },
             {
               tag: "Role Listings",
-              value: companies ? `${companies.reduce((a: number, c: any) => a + c.roles.length, 0)}+` : '…',
-              label: "Role Listings",
-              sub: "Representative career tracks based on public job postings",
+              value: `${PLATFORM_DATA_META.companyCounts.liveOpenings}`,
+              label: "Live-verified openings",
+              sub: `Of ${PLATFORM_DATA_META.companyCounts.totalRoles} roles in the catalogue; the rest are representative tracks`,
             },
             {
               tag: "Privacy",

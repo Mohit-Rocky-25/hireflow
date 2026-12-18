@@ -118,7 +118,7 @@ export function ToolsHubPage() {
           pill: 'Placement',
           title: 'TalentLens',
           badge: '',
-          description: `See how your resume lines up with ${PLATFORM_DATA_META.companyCounts.totalRoles.toLocaleString('en-US')} roles across ${PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers, and what each one expects.`,
+          description: `See how your resume lines up with ${PLATFORM_DATA_META.companyCounts.totalRoles.toLocaleString('en-US')} roles across ${PLATFORM_DATA_META.companyCounts.totalPlatformListings} employers (${PLATFORM_DATA_META.companyCounts.liveOpenings} live-verified), and what each one expects.`,
           link: '/demo',
           cta: 'Open TalentLens',
           tags: ['Role by role', 'Gaps per company'],

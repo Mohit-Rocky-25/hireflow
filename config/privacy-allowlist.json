@@ -11,6 +11,11 @@
       "pattern": "fetch\\(endpoint",
       "file": "src/lib/sync/cloudSync.ts",
       "reason": "Explicit user-initiated multi-device cloud backup sync; zero network egress in ATS parsing and scoring engines."
+    },
+    {
+      "pattern": "fetch\\('/api/log-error'",
+      "file": "src/lib/monitoring/errorReporter.ts",
+      "reason": "Same-origin error report to our own /api/log-error function. The payload is scrubbed (no resume, JD or form text; emails, phone numbers and URL queries removed) and carries only message, short stack, page path and browser type."
     }
   ]
 }

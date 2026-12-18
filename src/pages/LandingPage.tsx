@@ -22,7 +22,8 @@ import { prefetchMainTools } from '../lib/perf/prefetchTools';
 import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor, useIntroDone } from '../features/landing/landingMotion';
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
-const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
+// Only live-verified openings are counted as live. The full catalogue also includes representative tracks.
+const LIVE_OPENINGS = formatCount(PLATFORM_DATA_META.companyCounts.liveOpenings);
 const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 // Says "verified" only once the campus facts are rebuilt from fetched official pages (see src/pathways/dataStatus.ts).
 const CAMPUS_PROGRAMS_LINE = CAMPUS_FACTS_VERIFIED
@@ -100,7 +101,7 @@ export function LandingPage() {
               >
                 Check your resume against any JD with rule-based scoring, map your career trajectory, and compare yourself with{' '}
                 <strong className="text-white font-bold">{TOTAL_COMPANIES}</strong> employer profiles from public sources and{' '}
-                <strong className="text-white font-bold">{TOTAL_ROLES}</strong> entry-level roles across active recruiters, completely free.
+                <strong className="text-white font-bold">{LIVE_OPENINGS}</strong> live-verified openings from official job boards, completely free.
               </motion.p>
 
               <motion.div
@@ -172,7 +173,7 @@ export function LandingPage() {
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
-                      Roles mapped
+                      Live openings
                     </span>
                     <span className="text-[12px] text-sky font-semibold">
                       Role by role
@@ -180,13 +181,13 @@ export function LandingPage() {
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
-                      <CountUp value={TOTAL_ROLES} />
+                      <CountUp value={LIVE_OPENINGS} />
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
-                      Roles mapped
+                      Live openings verified
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      Each role lists its required and preferred skills, so your fit is scored role by role.
+                      Each role lists its required and preferred skills, so your fit is scored role by role. Roles without a live check are shown as representative tracks.
                     </p>
                   </div>
                 </div>
