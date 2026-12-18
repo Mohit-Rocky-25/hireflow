@@ -1,0 +1,103 @@
+/* Home page employer marquee: two rows gliding in opposite directions. */
+.hf-marquee {
+  position: relative;
+  overflow: hidden;
+  /* design-exception: soft fade at both edges of the logo marquee */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  /* design-exception: soft fade at both edges of the logo marquee */
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.hf-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: hf-marquee var(--hf-marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.hf-marquee--reverse .hf-marquee__track {
+  animation-direction: reverse;
+}
+
+/* Hovering or tabbing into a row pauses it, so every link is easy to click. */
+.hf-marquee:hover .hf-marquee__track,
+.hf-marquee:focus-within .hf-marquee__track {
+  animation-play-state: paused;
+}
+
+.hf-marquee__set {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.hf-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px 0 12px;
+  border-radius: 14px;
+  background: var(--color-near-black);
+  border: 1px solid var(--color-charcoal);
+  color: var(--color-silver);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 200ms ease, border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+}
+
+.hf-marquee__item:hover,
+.hf-marquee__item:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--color-hover-gray);
+  transform: translateY(-2px);
+}
+
+.hf-marquee__item:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+/* Logos rest muted and light up in full colour on hover. */
+.hf-marquee__logo {
+  display: inline-flex;
+  filter: grayscale(1) brightness(1.35);
+  opacity: 0.7;
+  transition: filter 250ms ease, opacity 250ms ease;
+}
+
+.hf-marquee__item:hover .hf-marquee__logo,
+.hf-marquee__item:focus-visible .hf-marquee__logo {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes hf-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Reduced motion: no movement, one tidy wrapped grid. */
+@media (prefers-reduced-motion: reduce) {
+  .hf-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hf-marquee__track {
+    animation: none;
+    width: auto;
+  }
+  .hf-marquee__set {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .hf-marquee__set[aria-hidden='true'] {
+    display: none;
+  }
+}
