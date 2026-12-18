@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { analyzeJobDescription } from '../../src/features/ats/engine/jdAnalyzer';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
 const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
-import { previewJdRequirementsForModal } from '../../src/features/ats/hooks/useAtsRoasterController';
+import { previewJdRequirementsForModal } from '../../src/features/ats/hooks/jdPreview';
 
 const CANDIDATE_JAVA_SQL_RESUME = `
   Aarav Mehta

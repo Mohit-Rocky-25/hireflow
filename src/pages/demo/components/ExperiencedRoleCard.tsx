@@ -132,7 +132,7 @@ export function ExperiencedRoleCard({
               <Link
                 to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(role.title)}`}
                 onClick={(e) => e.stopPropagation()}
-                className="px-3.5 py-1.5 bg-forest hover:bg-[#3a3a3a] border border-[#141414] text-white rounded text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1"
+                className="px-3.5 py-1.5 bg-black hover:border-white/50 border border-white/25 !text-white rounded text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1"
               >
                 Scan in ATS Roaster
               </Link>

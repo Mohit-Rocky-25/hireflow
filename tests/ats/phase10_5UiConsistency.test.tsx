@@ -14,12 +14,12 @@ import { ATS_SPEC_VERSION } from '../../src/features/ats/engine/scorer';
 import {  runAtsEngine as _runAtsEngineBase  } from '../../src/features/ats/engine';
 const runAtsEngine = (r: string, j: string, o?: any) => _runAtsEngineBase(r, j, o);
 import type { AtsEngineResult, SkillResult } from '../../src/features/ats/engine/types';
+import { ResumeChecker } from '../../src/pages/tools/ResumeChecker';
 import {
-  ResumeChecker,
   buildQuickRoastProjection,
   deriveApplicationGuidance,
   buildFallbackAuditEntry,
-} from '../../src/pages/tools/ResumeChecker';
+} from '../../src/pages/tools/resumeReportModel';
 import { createAuthoritativeReportSnapshot } from '../../src/features/ats/engine/authoritativeSnapshot';
 
 const FRESHER_RESUME = `

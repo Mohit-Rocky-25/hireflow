@@ -250,7 +250,7 @@ export function MatchingDemo() {
                       setResume(activeResume.ledger.rawText, activeResume.label);
                       toast('success', `Loaded "${activeResume.label}" from your profile.`);
                     }}
-                    className="px-3 py-1.5 rounded bg-forest text-white text-xs font-bold uppercase tracking-[1px] hover:bg-[#3a3a3a] border border-[#141414] transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded bg-black !text-white text-xs font-bold uppercase tracking-[1px] hover:border-white/50 border border-white/25 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {resumeText === activeResume.ledger.rawText ? 'Profile Active' : 'Load Profile'}

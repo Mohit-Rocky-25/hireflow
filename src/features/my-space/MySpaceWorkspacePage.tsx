@@ -157,7 +157,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
     Object.keys(entries).length > 0 || Object.keys(workspaces).length > 0 || Object.keys(watchlist).length > 0;
 
   return (
-    <div className="ms-root min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-[var(--ms-accent)] selection:text-[var(--ms-on-accent)]">
+    <div className="ms-root min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-black selection:!text-white border border-white/25">
       {/* ── Top bar: brand, every HireFlow tool, account ─────────── */}
       <header className="sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/90 backdrop-blur-md">
         <div className="max-w-[1200px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-3">
@@ -200,7 +200,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
             )}
             <Link
               to="/tools/resume-checker"
-              className="inline-flex items-center h-9 px-3.5 sm:px-4 rounded-full bg-[var(--ms-accent)] text-[var(--ms-on-accent)] font-semibold text-[13px] hover:bg-[var(--ms-accent-hover)] transition-colors motion-reduce:transition-none"
+              className="inline-flex items-center h-9 px-3.5 sm:px-4 rounded-full bg-black !text-white font-semibold text-[13px] hover:border-white/50 transition-colors motion-reduce:transition-none border border-white/25"
             >
               Run ATS scan
             </Link>
