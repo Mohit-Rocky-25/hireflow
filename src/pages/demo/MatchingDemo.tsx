@@ -6,7 +6,7 @@
 // ============================================================
 import React, { useRef, useCallback, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Check, RefreshCw, Trash2 } from "lucide-react";
 import { PublicNavbar } from "../../components/common/PublicNavbar";
 import {
   INDUSTRIES,
@@ -311,6 +311,35 @@ Include:
                     className="hidden"
                     onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); }}
                   />
+                </div>
+              )}
+
+              {uploadMode === "upload" && resumeFileName && (
+                <div className="mt-3 flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs text-silver font-mono truncate min-w-0">
+                    Selected: <span className="text-white">{resumeFileName}</span>
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="px-3 py-1.5 rounded bg-black !text-white text-xs font-bold uppercase tracking-[1px] border border-white/25 hover:border-white/50 transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      Change file
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResume("", "");
+                        if (fileInputRef.current) fileInputRef.current.value = "";
+                      }}
+                      className="px-3 py-1.5 rounded bg-black !text-white text-xs font-bold uppercase tracking-[1px] border border-white/25 hover:border-white/50 transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      Remove
+                    </button>
+                  </div>
                 </div>
               )}
 
