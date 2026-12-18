@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import { X, ExternalLink } from 'lucide-react';
 import type { EvidenceRef } from '../schema/types';
-import { CAMPUS_FACTS_NOTE, STATUTORY_RULES_NOTE, isEvidenceVerified } from '../dataStatus';
+import { CAMPUS_FACTS_NOTE, STATUTORY_RULES_NOTE, confirmationFor, isEvidenceVerified } from '../dataStatus';
 
 interface EvidenceChipProps {
   evidence?: EvidenceRef;
@@ -25,9 +25,13 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
     );
   }
 
+  const check = confirmationFor(evidence.rowId);
+
+  // "differs" results are listed in the review report only: the AI can point at the wrong line of a
+  // table, so a student is never shown "the official page differs" without a person checking it.
   // Data that was never confirmed on an official page shows no quote, no date and no
   // "official" link: only what is known about it (see ../dataStatus.ts).
-  if (!isEvidenceVerified(evidence.subjectId)) {
+  if (!isEvidenceVerified(evidence.subjectId, evidence.rowId)) {
     const note = evidence.subjectId?.startsWith('govt-') ? STATUTORY_RULES_NOTE : CAMPUS_FACTS_NOTE;
     return (
       <div className="relative inline-block text-left">
@@ -58,6 +62,12 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
     );
   }
 
+  // A fact confirmed by the live check shows that check's quote, page and date.
+  const shown =
+    check?.status === 'confirmed' && check.quote && check.url
+      ? { snippet: check.quote, url: check.url, date: check.checkedOn, method: 'Quote found on the live page' }
+      : { snippet: evidence.snippet, url: evidence.url, date: evidence.retrievedAt.slice(0, 10), method: `${evidence.extractedBy} (Deterministic Check)` };
+
   return (
     <div className="relative inline-block text-left">
       <button
@@ -67,7 +77,7 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
         title="Click to view primary source evidence"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-        <span>{label || 'Sourced'}</span>
+        <span>{check?.status === 'confirmed' ? 'Confirmed' : label || 'Sourced'}</span>
       </button>
 
       {isOpen && (
@@ -95,7 +105,7 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
               <div>
                 <span className="text-[10px] text-zinc-400 uppercase font-mono block">Verbatim Sourced Snippet</span>
                 <blockquote className="mt-1 p-2 rounded bg-zinc-900 border-l-2 border-emerald-500 italic text-zinc-300 font-mono text-[11px] leading-relaxed">
-                  "{evidence.snippet}"
+                  "{shown.snippet}"
                 </blockquote>
               </div>
 
@@ -106,18 +116,18 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
                 </div>
                 <div>
                   <span className="text-[10px] text-zinc-400 uppercase font-mono block">Extraction Method</span>
-                  <span className="text-zinc-200 capitalize font-medium">{evidence.extractedBy} (Deterministic Check)</span>
+                  <span className="text-zinc-200 font-medium">{shown.method}</span>
                 </div>
               </div>
 
               <div className="pt-1">
                 <span className="text-[10px] text-zinc-400 uppercase font-mono block">Last Verified Date</span>
-                <span className="text-zinc-300 font-mono text-[11px]">{evidence.retrievedAt.slice(0, 10)}</span>
+                <span className="text-zinc-300 font-mono text-[11px]">{shown.date}</span>
               </div>
 
               <div className="pt-2 border-t border-zinc-800/80">
                 <a
-                  href={evidence.url}
+                  href={shown.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[11px] text-volt hover:underline font-mono"
