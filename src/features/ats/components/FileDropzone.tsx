@@ -18,7 +18,8 @@ import {
   RotateCcw,
   PlusCircle,
   FileCode,
-  AlertCircle
+  AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 
 export interface ExtractionMetaInfo {
@@ -90,7 +91,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
 }) => {
   const [mode, setMode] = useState<'paste' | 'upload'>('paste');
   const [dragActive, setDragActive] = useState(false);
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -286,7 +287,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           
           {/* File attachment banner if loaded via file */}
           {fileName && (
-            <div className="px-3.5 py-2 bg-near-black border-b border-charcoal flex items-center justify-between text-xs text-white">
+            <div className="px-3.5 py-2 bg-near-black border-b border-charcoal flex flex-wrap items-center justify-between gap-2 text-xs text-white">
               <div className="flex items-center gap-2 truncate font-medium">
                 <span className="font-semibold text-white truncate max-w-[220px]">
                   {fileName}
@@ -295,14 +296,25 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                   ({pageCount || 1} {pageCount === 1 ? 'page' : 'pages'})
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={onClear}
-                className="text-danger hover:underline font-semibold cursor-pointer text-xs ml-2 inline-flex items-center gap-1"
-                title="Remove attached file"
-              >
-                Remove file
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-black !text-white border border-white/25 hover:border-white/50 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  title="Pick a different file"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Change file
+                </button>
+                <button
+                  type="button"
+                  onClick={onClear}
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-black !text-white border border-white/25 hover:border-white/50 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  title="Remove this file"
+                  aria-label="Remove file"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" /> Remove
+                </button>
+              </div>
             </div>
           )}
 
@@ -366,7 +378,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
             /* Uploaded File Inspector Card */
             <div className="flex-1 flex flex-col justify-between bg-black border border-charcoal rounded p-5">
               <div className="space-y-4">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-12 h-12 rounded bg-near-black border border-charcoal flex flex-col items-center justify-center text-volt shrink-0">
                       <FileText className="w-5 h-5 stroke-[1.5px]" />
@@ -393,6 +405,27 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                       </span>
                     )}
                   </div>
+                </div>
+
+                {/* Change or remove the file, right under its name so it is always in view */}
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-black !text-white border border-white/25 hover:border-white/50 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                    title="Pick a different file"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Change file
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClear}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-black !text-white border border-white/25 hover:border-white/50 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                    title="Remove this file"
+                    aria-label="Remove file"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" /> Remove
+                  </button>
                 </div>
 
                 {/* Extractor Layout Warnings / Recovery Cues */}
@@ -437,23 +470,6 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                 />
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex items-center justify-between pt-3 border-t border-charcoal">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-white hover:text-volt rounded border border-charcoal hover:border-volt transition-colors cursor-pointer uppercase tracking-[1px]"
-                >
-                  Replace File
-                </button>
-                <button
-                  type="button"
-                  onClick={onClear}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-danger hover:underline rounded transition-colors flex items-center gap-1 cursor-pointer uppercase tracking-[1px]"
-                >
-                  <Trash2 className="w-3.5 h-3.5" /> Remove File
-                </button>
-              </div>
             </div>
           )}
         </div>

@@ -5,14 +5,13 @@
 // ============================================================
 import { openPrivacyChoices } from '../features/privacy/privacyChoices';
 import { Footer3DWordmark } from '../features/landing/Footer3DWordmark';
-import React, { Suspense, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../components/common/PublicNavbar';
 import { HireFlowLogo } from '../components/brand/HireFlowLogo';
 import { LANDING_TOP_COMPANIES } from '../data/landingCompanies';
+import { LogoMarquee } from '../features/landing/LogoMarquee';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
-// The logo drawings are ~67 KB (gzip) and sit below the hero, so they load after the first screen.
-const CompanyLogo = React.lazy(() => import('../components/common/CompanyLogo').then((m) => ({ default: m.CompanyLogo })));
 import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
 import { CAMPUS_FACTS_VERIFIED } from '../pathways/dataStatus';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
@@ -255,22 +254,7 @@ export function LandingPage() {
               </p>
               <DataProvenanceModal triggerButtonText="Data Sources & Disclosures" />
             </div>
-            <Stagger className="flex flex-wrap items-center gap-2 sm:gap-2.5" gap={0.025}>
-              {TOP_COMPANIES.map((company) => (
-                <StaggerItem key={company.id}>
-                <Link
-                  key={company.id}
-                  to={`/demo/company/${company.id}`}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-near-black border border-charcoal text-[13px] font-medium text-white hover:text-sky hover:border-sky/50 hover:-translate-y-0.5 transition-all group"
-                >
-                  <Suspense fallback={<span aria-hidden className="w-5 h-5 rounded bg-hover-gray" />}>
-                    <CompanyLogo company={company} size="xs" showBorder={false} interactive={false} />
-                  </Suspense>
-                  <span>{company.name}</span>
-                </Link>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <LogoMarquee companies={TOP_COMPANIES} />
           </div>
         </div>
       </section>
