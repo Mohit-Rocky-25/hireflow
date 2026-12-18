@@ -7,7 +7,7 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-16T13:18:40.893Z",
+  "lastSyncedAt": "2026-12-18T05:28:33.632Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -22,7 +22,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -66,7 +66,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -110,7 +110,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8001804",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -166,7 +166,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -227,7 +227,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -271,7 +271,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -330,59 +330,35 @@
       }
     },
     {
-      "id": "gh-8473209",
+      "id": "gh-8028473",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
+      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Customer Support",
       "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "e6738ed0f1bd482b2bceb3f00be014019fbf6c4e5ffeb4e09d694862915e690f",
+      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
       "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "React",
-        "Object-Oriented Programming",
-        "SQL",
-        "Data Encryption & SSL/TLS",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Serverless"
-      ],
-      "toolsAndTech": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "React",
-        "Object-Oriented Programming",
-        "SQL",
-        "Data Encryption & SSL/TLS",
         "Root Cause Analysis & Debugging",
-        "Serverless"
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
       ],
       "facts": {
-        "yearsMin": 2
+        "yearsMin": 3
       }
     },
     {
@@ -395,7 +371,7 @@
       "department": "Customer Support",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
       "confidence": "high",
       "status": "verified",
@@ -427,7 +403,7 @@
       "department": "Services",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -474,35 +450,59 @@
       }
     },
     {
-      "id": "gh-8028473",
+      "id": "gh-8473209",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
+      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Customer Support",
       "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-      "lastVerified": "2026-12-16T13:18:40.893Z",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
+      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
       "confidence": "high",
       "status": "verified",
-      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
+      "contentHash": "e6738ed0f1bd482b2bceb3f00be014019fbf6c4e5ffeb4e09d694862915e690f",
       "competencies": [
-        "systemdesign",
-        "dsa"
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
       ],
       "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
+        "JavaScript",
+        "Node.js",
+        "C#",
+        "Java",
+        "Python",
+        "React",
+        "Object-Oriented Programming",
+        "SQL",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
+      "preferredSkills": [
+        "Serverless"
+      ],
       "toolsAndTech": [
+        "JavaScript",
+        "Node.js",
+        "C#",
+        "Java",
+        "Python",
+        "React",
+        "Object-Oriented Programming",
+        "SQL",
+        "Data Encryption & SSL/TLS",
         "Root Cause Analysis & Debugging",
-        "Jira"
+        "Serverless"
       ],
       "facts": {
-        "yearsMin": 3
+        "yearsMin": 2
       }
     }
   ]

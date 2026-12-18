@@ -291,27 +291,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Manager, Solutions Architecture",
         "level": "Manager",
         "experienceLevel": "3+ years",
-        "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-        "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-        "compensation": "",
-        "location": "Mumbai",
-        "competencies": [
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "3+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with MongoDB, AWS and Azure"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Manager, Solutions Architecture",
-        "level": "Manager",
-        "experienceLevel": "3+ years",
         "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "compensation": "",
@@ -337,6 +316,27 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
         "compensation": "",
         "location": "Gurugram",
+        "competencies": [
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with MongoDB, AWS and Azure"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Manager, Solutions Architecture",
+        "level": "Manager",
+        "experienceLevel": "3+ years",
+        "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
+        "aboutRole": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
+        "compensation": "",
+        "location": "Mumbai",
         "competencies": [
           "aws",
           "databases",
@@ -832,28 +832,9 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Solutions Architect",
         "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
-        "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
-        "compensation": "",
-        "location": "Hyderabad",
-        "competencies": [
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with MongoDB, Cloud Architecture, AWS and Azure"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "6–10 years",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-        "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
+        "experienceLevel": "8–11 years",
+        "desc": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
+        "aboutRole": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
         "compensation": "",
         "location": "Gurugram",
         "competencies": [
@@ -866,7 +847,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "6–10 years of relevant experience",
+          "8–11 years of relevant experience",
           "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
         ],
         "preferredQualifications": []
@@ -897,6 +878,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Solutions Architect",
         "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
+        "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
+        "compensation": "",
+        "location": "Hyderabad",
+        "competencies": [
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Hands-on with MongoDB, Cloud Architecture, AWS and Azure"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
         "experienceLevel": "6–10 years",
         "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
         "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
@@ -920,9 +920,9 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Solutions Architect",
         "level": "Lead / Staff",
-        "experienceLevel": "8–11 years",
-        "desc": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-        "aboutRole": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
+        "experienceLevel": "6–10 years",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
+        "aboutRole": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
         "compensation": "",
         "location": "Gurugram",
         "competencies": [
@@ -935,7 +935,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "8–11 years of relevant experience",
+          "6–10 years of relevant experience",
           "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
         ],
         "preferredQualifications": []
@@ -1008,27 +1008,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
-        "aboutRole": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
-        "compensation": "",
-        "location": "Gurugram",
-        "competencies": [
-          "aws",
-          "databases",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with MongoDB, System Design, Prometheus, Continuous Delivery, OAuth2 & JWT and Grafana"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "12+ years",
         "desc": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
@@ -1046,6 +1025,27 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "12+ years of relevant experience",
           "Hands-on with MongoDB, System Design, Distributed Systems, High Availability & Fault Tolerance, Java and Data Structures"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
+        "aboutRole": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
+        "compensation": "",
+        "location": "Gurugram",
+        "competencies": [
+          "aws",
+          "databases",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Hands-on with MongoDB, System Design, Prometheus, Continuous Delivery, OAuth2 & JWT and Grafana"
         ],
         "preferredQualifications": []
       },
@@ -1099,24 +1099,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Services Engineer",
         "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
-        "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
+        "experienceLevel": "5+ years",
+        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
+        "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "compensation": "",
-        "location": "Bengaluru",
+        "location": "Gurugram",
         "competencies": [
-          "java",
           "python",
-          "nodejs",
-          "typescript",
           "aws",
-          "databases"
+          "kubernetes",
+          "databases",
+          "concurrency",
+          "systemdesign"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with MongoDB, Performance & Load Testing, Linux, Networking Protocols, Data Encryption & SSL/TLS and System Design",
-          "Nice to have: Java, Python, Ruby, C and C++"
+          "5+ years of relevant experience",
+          "Hands-on with MongoDB, SQL, Linux, Operating Systems, Python and Shell Scripting"
         ],
         "preferredQualifications": []
       },
@@ -1146,23 +1145,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Services Engineer",
         "level": "Senior",
-        "experienceLevel": "5+ years",
-        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
-        "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
+        "experienceLevel": "6+ years",
+        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
+        "aboutRole": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
         "compensation": "",
-        "location": "Gurugram",
+        "location": "Bengaluru",
         "competencies": [
+          "java",
           "python",
+          "nodejs",
+          "typescript",
           "aws",
-          "kubernetes",
-          "databases",
-          "concurrency",
-          "systemdesign"
+          "databases"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with MongoDB, SQL, Linux, Operating Systems, Python and Shell Scripting"
+          "6+ years of relevant experience",
+          "Hands-on with MongoDB, Performance & Load Testing, Linux, Networking Protocols, Data Encryption & SSL/TLS and System Design",
+          "Nice to have: Java, Python, Ruby, C and C++"
         ],
         "preferredQualifications": []
       },
@@ -1340,10 +1340,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Architect",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
-        "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
+        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
+        "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
         "compensation": "",
-        "location": "Delhi, India",
+        "location": "Mumbai, India",
         "competencies": [
           "databases",
           "devops",
@@ -1359,10 +1359,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Architect",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
-        "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
+        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
+        "aboutRole": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
         "compensation": "",
-        "location": "Mumbai, India",
+        "location": "Delhi, India",
         "competencies": [
           "databases",
           "devops",
@@ -1557,7 +1557,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-teal-600",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.rubrik.com",
-    "openRoles": 21,
+    "openRoles": 20,
     "depth": "deep",
     "roles": [
       {
@@ -1658,6 +1658,31 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior AI Engineer - Enterprise Agentic Systems",
         "level": "Senior",
         "experienceLevel": "8+ years",
+        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "compensation": "",
+        "location": "Bangalore, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
+          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior AI Engineer - Enterprise Agentic Systems",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "compensation": "",
@@ -1733,31 +1758,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior AI Engineer - Enterprise Agentic Systems",
         "level": "Senior",
         "experienceLevel": "8+ years",
-        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "",
-        "location": "Bangalore, India",
-        "competencies": [
-          "python",
-          "react",
-          "typescript",
-          "aws",
-          "kubernetes",
-          "ml"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
-          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior AI Engineer - Enterprise Agentic Systems",
-        "level": "Senior",
-        "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "aboutRole": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "compensation": "",
@@ -1780,11 +1780,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Senior Engineering Manager - Dev Platform",
+        "title": "Senior Engineering Manager - Systems Engineering",
         "level": "Manager",
         "experienceLevel": "Manager",
-        "desc": "Senior Engineering Manager - Dev Platform at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems and Jira & Agile.",
-        "aboutRole": "Senior Engineering Manager - Dev Platform at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems and Jira & Agile.",
+        "desc": "Senior Engineering Manager - Systems Engineering at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems and Jira & Agile.",
+        "aboutRole": "Senior Engineering Manager - Systems Engineering at Rubrik India, Engineering (Bangalore). The posting centres on Distributed Systems and Jira & Agile.",
         "compensation": "",
         "location": "Bangalore",
         "competencies": [
@@ -1995,32 +1995,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Software Engineer (UI) - Winter Intern",
-        "level": "Intern",
-        "experienceLevel": "Intern",
-        "desc": "Software Engineer (UI) - Winter Intern at Rubrik India, Engineering (Bangalore). The posting centres on Machine Learning, Generative AI, TypeScript and React, plus 5 more skills.",
-        "aboutRole": "Software Engineer (UI) - Winter Intern at Rubrik India, Engineering (Bangalore). The posting centres on Machine Learning, Generative AI, TypeScript and React, plus 5 more skills.",
-        "compensation": "",
-        "location": "Bangalore",
-        "competencies": [
-          "react",
-          "typescript",
-          "ml",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Machine Learning, Generative AI, TypeScript, React, GraphQL and Data Structures",
-          "Nice to have: JavaScript, HTML5 and CSS3"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Staff Cloud Security Architect",
         "level": "Lead / Staff",
         "experienceLevel": "15+ years",
-        "desc": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience.",
-        "aboutRole": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience.",
+        "desc": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience and a bachelor's or master's degree.",
+        "aboutRole": "Staff Cloud Security Architect at Rubrik India, Information Security (Bangalore, India). The posting centres on Cybersecurity, Cloud Architecture, AWS and GCP, plus 10 more skills. It asks for 15+ years of experience and a bachelor's or master's degree.",
         "compensation": "",
         "location": "Bangalore, India",
         "competencies": [
@@ -2034,6 +2013,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "responsibilities": [],
         "requiredQualifications": [
           "15+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
           "Hands-on with Cybersecurity, Cloud Architecture, AWS, GCP, Azure and Python"
         ],
         "preferredQualifications": []
@@ -2293,24 +2273,19 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Support Engineer 2",
         "level": "Mid-Level",
-        "experienceLevel": "2+ years",
-        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
-        "aboutRole": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
+        "experienceLevel": "3+ years",
+        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
+        "aboutRole": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
         "compensation": "",
         "location": "Remote - India",
         "competencies": [
-          "java",
-          "python",
-          "nodejs",
-          "react",
-          "typescript",
-          "databases"
+          "systemdesign",
+          "dsa"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "2+ years of relevant experience",
-          "Hands-on with JavaScript, Node.js, C#, Java, Python and React",
-          "Nice to have: Serverless"
+          "3+ years of relevant experience",
+          "Hands-on with Root Cause Analysis & Debugging and Jira"
         ],
         "preferredQualifications": []
       },
@@ -2359,19 +2334,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Support Engineer 2",
         "level": "Mid-Level",
-        "experienceLevel": "3+ years",
-        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
-        "aboutRole": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
+        "experienceLevel": "2+ years",
+        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
+        "aboutRole": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
         "compensation": "",
         "location": "Remote - India",
         "competencies": [
-          "systemdesign",
-          "dsa"
+          "java",
+          "python",
+          "nodejs",
+          "react",
+          "typescript",
+          "databases"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "3+ years of relevant experience",
-          "Hands-on with Root Cause Analysis & Debugging and Jira"
+          "2+ years of relevant experience",
+          "Hands-on with JavaScript, Node.js, C#, Java, Python and React",
+          "Nice to have: Serverless"
         ],
         "preferredQualifications": []
       }
@@ -2388,7 +2368,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-700 to-indigo-800",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.okta.com",
-    "openRoles": 77,
+    "openRoles": 75,
     "depth": "deep",
     "roles": [
       {
@@ -2552,10 +2532,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Manager, Site Reliability Engineer",
         "level": "Manager",
         "experienceLevel": "2+ years",
-        "desc": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
-        "aboutRole": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
+        "desc": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
+        "aboutRole": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
         "compensation": "",
-        "location": "Bengaluru, India",
+        "location": "Bengaluru",
         "competencies": [
           "java",
           "aws",
@@ -2576,10 +2556,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Manager, Site Reliability Engineer",
         "level": "Manager",
         "experienceLevel": "2+ years",
-        "desc": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
-        "aboutRole": "Manager, Site Reliability Engineer at Okta India, Security Engineering (Bengaluru). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
+        "desc": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
+        "aboutRole": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
         "compensation": "",
-        "location": "Bengaluru",
+        "location": "Bengaluru, India",
         "competencies": [
           "java",
           "aws",
@@ -2667,55 +2647,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Principal Software Engineer",
         "level": "Lead / Staff",
         "experienceLevel": "12+ years",
-        "desc": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
-        "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "12+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with Ansible, Cloud Architecture, Redis, Elasticsearch, Docker and Terraform",
-          "Nice to have: OAuth2 & JWT, Distributed Systems, High Availability & Fault Tolerance, Kubernetes and Machine Learning"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Principal Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "12+ years",
-        "desc": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
-        "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "aws",
-          "ml",
-          "devops",
-          "security",
-          "concurrency"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "12+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Java, Spring Boot, Object-Oriented Programming, Object-Oriented Design and Distributed Systems",
-          "Nice to have: Machine Learning"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Principal Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
         "aboutRole": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
         "compensation": "",
@@ -2755,6 +2686,55 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with System Design, Prometheus, CI/CD Pipelines, Distributed Systems, JavaScript and TypeScript"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Principal Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "12+ years",
+        "desc": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
+        "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
+        "compensation": "",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "aws",
+          "ml",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "12+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Java, Spring Boot, Object-Oriented Programming, Object-Oriented Design and Distributed Systems",
+          "Nice to have: Machine Learning"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Principal Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "12+ years",
+        "desc": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
+        "aboutRole": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
+        "compensation": "",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "12+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Ansible, Cloud Architecture, Redis, Elasticsearch, Docker and Terraform",
+          "Nice to have: OAuth2 & JWT, Distributed Systems, High Availability & Fault Tolerance, Kubernetes and Machine Learning"
         ],
         "preferredQualifications": []
       },
@@ -2824,30 +2804,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "7+ years of relevant experience",
           "Hands-on with Distributed Systems, iOS Development, CI/CD Pipelines, Swift, Data Encryption & SSL/TLS and OAuth2 & JWT"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Principal Software Engineer - PAM",
-        "level": "Lead / Staff",
-        "experienceLevel": "9+ years",
-        "desc": "Principal Software Engineer - PAM at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Natural Language Processing, JavaScript, System Design and Data Structures, plus 11 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
-        "aboutRole": "Principal Software Engineer - PAM at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Natural Language Processing, JavaScript, System Design and Data Structures, plus 11 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "golang",
-          "react",
-          "typescript",
-          "aws",
-          "kubernetes"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "9+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Natural Language Processing, JavaScript, System Design, Data Structures, Algorithms and Go"
         ],
         "preferredQualifications": []
       },
@@ -3004,28 +2960,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Senior Site Reliability Engineer",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on System Design, Microservices, AWS and Azure, plus 11 more skills.",
-        "aboutRole": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on System Design, Microservices, AWS and Azure, plus 11 more skills.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with System Design, Microservices, AWS, Azure, SQL and Docker"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
         "level": "Senior",
         "experienceLevel": "3–5 years",
@@ -3124,10 +3058,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Software Engineer - Advanced Threat Protection",
         "level": "Senior",
         "experienceLevel": "4+ years",
-        "desc": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
-        "aboutRole": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
+        "desc": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
+        "aboutRole": "Senior Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
         "compensation": "",
-        "location": "Bengaluru, India",
+        "location": "Bengaluru",
         "competencies": [
           "aws",
           "kubernetes",
@@ -3519,10 +3453,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Staff FullStack Engineer",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
-        "aboutRole": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
+        "desc": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
+        "aboutRole": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
         "compensation": "",
-        "location": "Bengaluru, India",
+        "location": "Bengaluru",
         "competencies": [
           "python",
           "react",
@@ -3635,76 +3569,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
-        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Machine Learning, Grafana, Feature Engineering, Big Data Technologies and Elasticsearch",
-          "Nice to have: AWS"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
-        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
-        "compensation": "",
-        "location": "Bengaluru",
-        "competencies": [
-          "golang",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with AWS, Azure, Distributed Systems, Go, Terraform and Kubernetes"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
-        "aboutRole": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "nodejs",
-          "react",
-          "typescript",
-          "kubernetes",
-          "ml",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, React, Node.js, JavaScript, TypeScript and Kubernetes",
-          "Nice to have: Continuous Documentation and Machine Learning"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "7+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
         "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
@@ -3730,22 +3594,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Staff Software Engineer",
         "level": "Lead / Staff",
         "experienceLevel": "5+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
-        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
+        "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
+        "aboutRole": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
         "compensation": "",
         "location": "Bengaluru, India",
         "competencies": [
-          "java",
+          "nodejs",
+          "react",
           "typescript",
-          "aws",
+          "kubernetes",
           "ml",
-          "security",
-          "systemdesign"
+          "devops"
         ],
         "responsibilities": [],
         "requiredQualifications": [
           "5+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering, Java, Spring Boot and AWS"
+          "Hands-on with OAuth2 & JWT, React, Node.js, JavaScript, TypeScript and Kubernetes",
+          "Nice to have: Continuous Documentation and Machine Learning"
         ],
         "preferredQualifications": []
       },
@@ -3777,24 +3642,69 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "7+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
-        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
+        "experienceLevel": "8+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
+        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
         "compensation": "",
-        "location": "Bengaluru",
+        "location": "Bengaluru, India",
         "competencies": [
           "java",
           "aws",
+          "kubernetes",
           "ml",
-          "devops",
-          "security",
-          "concurrency"
+          "databases",
+          "devops"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Java, Spring Boot, Object-Oriented Programming, Object-Oriented Design and Distributed Systems",
-          "Nice to have: Machine Learning"
+          "8+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Machine Learning, Grafana, Feature Engineering, Big Data Technologies and Elasticsearch",
+          "Nice to have: AWS"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "5+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
+        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
+        "compensation": "",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "typescript",
+          "aws",
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering, Java, Spring Boot and AWS"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
+        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
+        "compensation": "",
+        "location": "Bengaluru",
+        "competencies": [
+          "golang",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Hands-on with AWS, Azure, Distributed Systems, Go, Terraform and Kubernetes"
         ],
         "preferredQualifications": []
       },
@@ -3818,6 +3728,30 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "6+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, Site Reliability Engineering, Scalable Logging & Monitoring, Java, Spring Boot and AWS"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "7+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
+        "aboutRole": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
+        "compensation": "",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "aws",
+          "ml",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Java, Spring Boot, Object-Oriented Programming, Object-Oriented Design and Distributed Systems",
+          "Nice to have: Machine Learning"
         ],
         "preferredQualifications": []
       },
@@ -4081,28 +4015,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer - Windows",
         "level": "Lead / Staff",
-        "experienceLevel": "7+ years",
-        "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
-        "aboutRole": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "ml",
-          "devops",
-          "security",
-          "concurrency",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Hands-on with Distributed Systems, CI/CD Pipelines, C++, C#, .NET and Linux Kernel & Systems Programming"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Software Engineer - Windows",
-        "level": "Lead / Staff",
         "experienceLevel": "8+ years",
         "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, C#, .NET and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Staff Software Engineer - Windows at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, C#, .NET and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
@@ -4120,6 +4032,28 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "8+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, C#, .NET, Object-Oriented Programming, Object-Oriented Design and CI/CD Pipelines",
           "Nice to have: Linux Kernel & Systems Programming, gRPC, AWS, Cybersecurity and Machine Learning"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Software Engineer - Windows",
+        "level": "Lead / Staff",
+        "experienceLevel": "7+ years",
+        "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
+        "aboutRole": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
+        "compensation": "",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "ml",
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Hands-on with Distributed Systems, CI/CD Pipelines, C++, C#, .NET and Linux Kernel & Systems Programming"
         ],
         "preferredQualifications": []
       },
@@ -4287,7 +4221,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-sky-600 to-cyan-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.druva.com",
-    "openRoles": 3,
+    "openRoles": 5,
     "depth": "deep",
     "roles": [
       {
@@ -4314,6 +4248,30 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Senior Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "6–9 years",
+        "desc": "Senior Staff Software Engineer at Druva, CloudApps (Hyderabad, Andhra Pradesh, India). The posting centres on Go, Python, C++ and Java, plus 9 more skills. It asks for 6–9 years of experience and a bachelor's or master's degree.",
+        "aboutRole": "Senior Staff Software Engineer at Druva, CloudApps (Hyderabad, Andhra Pradesh, India). The posting centres on Go, Python, C++ and Java, plus 9 more skills. It asks for 6–9 years of experience and a bachelor's or master's degree.",
+        "compensation": "",
+        "location": "Hyderabad, Andhra Pradesh, India",
+        "competencies": [
+          "java",
+          "python",
+          "golang",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "6–9 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Go, Python, C++, Java, Data Structures and Algorithms"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Senior Staff Software Engineer (Distributed Filesystem)",
         "level": "Lead / Staff",
         "experienceLevel": "6+ years",
@@ -4334,6 +4292,30 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "6+ years of relevant experience",
           "Bachelor’s or Master’s degree",
           "Hands-on with AWS, Distributed Systems, Algorithms, High Availability & Fault Tolerance, Python and C++"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior Staff Software Engineer, Distributed Systems",
+        "level": "Lead / Staff",
+        "experienceLevel": "5–7 years",
+        "desc": "Senior Staff Software Engineer, Distributed Systems at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on Distributed Systems, AWS, Generative AI and Python, plus 8 more skills. It asks for 5–7 years of experience and a master's degree.",
+        "aboutRole": "Senior Staff Software Engineer, Distributed Systems at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on Distributed Systems, AWS, Generative AI and Python, plus 8 more skills. It asks for 5–7 years of experience and a master's degree.",
+        "compensation": "",
+        "location": "Pune, Maharashtra, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "concurrency"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "5–7 years of relevant experience",
+          "Master’s degree",
+          "Hands-on with Distributed Systems, AWS, Generative AI, Python, C++ and Java"
         ],
         "preferredQualifications": []
       },
@@ -4388,7 +4370,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-orange-600 to-red-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.databricks.com",
-    "openRoles": 38,
+    "openRoles": 37,
     "depth": "deep",
     "roles": [
       {
@@ -4672,6 +4654,29 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Engineer",
         "level": "Senior",
         "experienceLevel": "Senior",
+        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
+        "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "",
+        "location": "Delhi, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, Python, SQL, AWS, Azure and GCP"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior Solutions Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
         "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "",
@@ -4699,29 +4704,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "",
         "location": "Mumbai, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "concurrency",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, Python, SQL, AWS, Azure and GCP"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior Solutions Engineer",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "aboutRole": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "",
-        "location": "Delhi, India",
         "competencies": [
           "python",
           "aws",
@@ -4848,6 +4830,28 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Solutions Architect",
         "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
+        "aboutRole": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
+        "compensation": "",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Hands-on with Machine Learning, Generative AI, Data Warehousing, Data Lake Architecture, MLOps and Apache Spark"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
         "experienceLevel": "8+ years",
         "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
         "aboutRole": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
@@ -4865,28 +4869,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "8+ years of relevant experience",
           "Hands-on with Machine Learning, SQL, Data Lake Architecture, MLOps, Big Data Technologies and Apache Spark"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
-        "aboutRole": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
-        "compensation": "",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Machine Learning, Generative AI, Data Warehousing, Data Lake Architecture, MLOps and Apache Spark"
         ],
         "preferredQualifications": []
       },
@@ -4910,28 +4892,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "8+ years of relevant experience",
           "Hands-on with Machine Learning, SQL, Data Lake Architecture, MLOps, Big Data Technologies and Apache Spark"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Solutions Architect (Genie)",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solutions Architect (Genie) at Databricks India, Field Engineering - Other (Bengaluru, India; Delhi, India; India; Mumbai, India). The posting centres on Data Warehousing, SQL, Python and AWS, plus 4 more skills. It asks for a bachelor's degree.",
-        "aboutRole": "Solutions Architect (Genie) at Databricks India, Field Engineering - Other (Bengaluru, India; Delhi, India; India; Mumbai, India). The posting centres on Data Warehousing, SQL, Python and AWS, plus 4 more skills. It asks for a bachelor's degree.",
-        "compensation": "",
-        "location": "Bengaluru, India; Delhi, India; India; Mumbai, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with Data Warehousing, SQL, Python, AWS, Azure and GCP"
         ],
         "preferredQualifications": []
       },
@@ -5411,7 +5371,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mountain View, CA",
     "indiaOffices": [],
     "logo": "G",
-    "gradient": "from-blue-500 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.google.com/jobs/results/",
     "avgPackage": "₹45-80 LPA",
@@ -5796,7 +5756,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Redmond, WA",
     "indiaOffices": [],
     "logo": "M",
-    "gradient": "from-blue-600 to-blue-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.microsoft.com/v2/global/en/home.html",
     "avgPackage": "₹40-75 LPA",
@@ -6448,7 +6408,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Seattle, WA",
     "indiaOffices": [],
     "logo": "A",
-    "gradient": "from-orange-500 to-yellow-400",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://amazon.jobs/en/job_categories/software-development",
     "avgPackage": "₹42-78 LPA",
@@ -7071,7 +7031,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Menlo Park, CA",
     "indiaOffices": [],
     "logo": "∞",
-    "gradient": "from-blue-600 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://metacareers.com/jobs",
     "avgPackage": "₹50-90 LPA",
@@ -7397,7 +7357,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Cupertino, CA",
     "indiaOffices": [],
     "logo": "A",
-    "gradient": "from-gray-700 to-gray-500",
+    "gradient": "from-charcoal to-mid-gray",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://jobs.apple.com/en-in/search",
     "avgPackage": "₹48-85 LPA",
@@ -7723,7 +7683,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "F",
-    "gradient": "from-yellow-500 to-orange-400",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://flipkartcareers.com/",
     "avgPackage": "₹25-50 LPA",
@@ -8077,7 +8037,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram",
     "indiaOffices": [],
     "logo": "Z",
-    "gradient": "from-red-500 to-orange-400",
+    "gradient": "from-danger-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://zomato.com/careers",
     "avgPackage": "₹20-42 LPA",
@@ -8402,7 +8362,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "R",
-    "gradient": "from-blue-800 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://razorpay.com/jobs",
     "avgPackage": "₹25-52 LPA",
@@ -8756,7 +8716,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "P",
-    "gradient": "from-violet-700 to-purple-400",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://phonepe.com/careers",
     "avgPackage": "₹22-48 LPA",
@@ -9082,7 +9042,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-orange-600 to-amber-400",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://swiggy.com/careers",
     "avgPackage": "₹22-45 LPA",
@@ -9480,7 +9440,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "C",
-    "gradient": "from-zinc-800 to-zinc-600",
+    "gradient": "from-hover-gray to-charcoal-deep",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://cred.club/careers",
     "avgPackage": "₹28-58 LPA",
@@ -9828,7 +9788,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "Ze",
-    "gradient": "from-blue-600 to-sky-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://zerodha.com/careers",
     "avgPackage": "₹20-45 LPA",
@@ -10125,7 +10085,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "T",
-    "gradient": "from-blue-700 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://tcs.com/careers",
     "avgPackage": "₹3.5-8 LPA (Entry)",
@@ -11050,7 +11010,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "I",
-    "gradient": "from-blue-600 to-sky-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://infosys.com/careers",
     "avgPackage": "₹3.6-9 LPA (Entry)",
@@ -11944,7 +11904,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco (India: Bangalore)",
     "indiaOffices": [],
     "logo": "U",
-    "gradient": "from-gray-900 to-gray-700",
+    "gradient": "from-near-black to-charcoal",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://uber.com/careers",
     "avgPackage": "₹35-65 LPA",
@@ -12550,7 +12510,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Jose (India: Noida)",
     "indiaOffices": [],
     "logo": "Ad",
-    "gradient": "from-red-700 to-orange-500",
+    "gradient": "from-danger-border to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.adobe.com/",
     "avgPackage": "₹30-60 LPA",
@@ -13148,7 +13108,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "New York (India: Hyderabad)",
     "indiaOffices": [],
     "logo": "JP",
-    "gradient": "from-blue-900 to-blue-700",
+    "gradient": "from-info-bg to-info-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.jpmorgan.com/",
     "avgPackage": "₹25-55 LPA",
@@ -13742,7 +13702,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram",
     "indiaOffices": [],
     "logo": "Bl",
-    "gradient": "from-yellow-500 to-lime-400",
+    "gradient": "from-warning-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://zomato.com/careers",
     "avgPackage": "₹22-45 LPA",
@@ -14036,11 +13996,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "Me",
-    "gradient": "from-pink-500 to-rose-400",
+    "gradient": "from-danger-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://meesho.io/jobs",
     "avgPackage": "₹18-38 LPA",
-    "openRoles": 16,
+    "openRoles": 15,
     "depth": "deep",
     "roles": [
       {
@@ -14502,24 +14462,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Product Manager II - Voice AI",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Product Manager II - Voice AI at Meesho, Product (Bangalore, Karnataka). The posting centres on Generative AI, Statistical Analysis & A/B Testing and Cross-Functional Collaboration.",
-        "aboutRole": "Product Manager II - Voice AI at Meesho, Product (Bangalore, Karnataka). The posting centres on Generative AI, Statistical Analysis & A/B Testing and Cross-Functional Collaboration.",
-        "compensation": "₹18-38 LPA",
-        "location": "Bangalore, Karnataka",
-        "competencies": [
-          "ml",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Generative AI, Statistical Analysis & A/B Testing and Cross-Functional Collaboration"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Security Architect - AI-Powered Security Engineering",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
@@ -14708,7 +14650,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Chennai",
     "indiaOffices": [],
     "logo": "FW",
-    "gradient": "from-green-600 to-teal-400",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-42 LPA",
@@ -15495,7 +15437,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Sydney (India: Bangalore)",
     "indiaOffices": [],
     "logo": "At",
-    "gradient": "from-blue-600 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://atlassian.com/company/careers",
     "avgPackage": "₹35-70 LPA",
@@ -16099,7 +16041,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "W",
-    "gradient": "from-blue-700 to-indigo-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://wipro.com/careers",
     "avgPackage": "₹3.5-9 LPA",
@@ -16968,7 +16910,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Noida",
     "indiaOffices": [],
     "logo": "HCL",
-    "gradient": "from-blue-600 to-blue-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://hcltech.com/careers",
     "avgPackage": "₹3.5-10 LPA",
@@ -17839,7 +17781,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune",
     "indiaOffices": [],
     "logo": "TM",
-    "gradient": "from-red-600 to-red-400",
+    "gradient": "from-danger-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://techmahindra.com/careers",
     "avgPackage": "₹3.5-8.5 LPA",
@@ -18707,7 +18649,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Teaneck, NJ (India: Chennai)",
     "indiaOffices": [],
     "logo": "CTS",
-    "gradient": "from-blue-800 to-blue-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://cognizant.com/careers",
     "avgPackage": "₹4-10 LPA",
@@ -19602,7 +19544,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "LTI",
-    "gradient": "from-blue-600 to-indigo-600",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://ltimindtree.com/careers",
     "avgPackage": "₹4-12 LPA",
@@ -20199,7 +20141,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "JIO",
-    "gradient": "from-blue-600 to-red-500",
+    "gradient": "from-info-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.jio.com/",
     "avgPackage": "₹6-20 LPA",
@@ -20496,7 +20438,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "New Delhi",
     "indiaOffices": [],
     "logo": "AIR",
-    "gradient": "from-red-600 to-red-500",
+    "gradient": "from-danger-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://airtel.in/careers/",
     "avgPackage": "₹8-25 LPA",
@@ -20793,7 +20735,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "TM",
-    "gradient": "from-blue-800 to-blue-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://tatamotors.com/careers",
     "avgPackage": "₹6-18 LPA",
@@ -21114,7 +21056,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "M&M",
-    "gradient": "from-red-700 to-red-500",
+    "gradient": "from-danger-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://mahindra.com/careers",
     "avgPackage": "₹6-16 LPA",
@@ -21434,7 +21376,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "New Delhi",
     "indiaOffices": [],
     "logo": "MS",
-    "gradient": "from-blue-700 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://marutisuzuki.com/careers",
     "avgPackage": "₹7-15 LPA",
@@ -21727,7 +21669,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "HDFC",
-    "gradient": "from-blue-900 to-red-600",
+    "gradient": "from-info-bg to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹8-22 LPA",
@@ -22023,7 +21965,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "ICICI",
-    "gradient": "from-orange-600 to-red-600",
+    "gradient": "from-warning-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹7-20 LPA",
@@ -22319,7 +22261,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "KMB",
-    "gradient": "from-red-700 to-red-500",
+    "gradient": "from-danger-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹7-22 LPA",
@@ -22615,7 +22557,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "AXIS",
-    "gradient": "from-red-800 to-red-600",
+    "gradient": "from-danger-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹7-20 LPA",
@@ -22911,7 +22853,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune",
     "indiaOffices": [],
     "logo": "BF",
-    "gradient": "from-blue-700 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹6-18 LPA",
@@ -23207,7 +23149,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "NAV",
-    "gradient": "from-green-600 to-teal-500",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-50 LPA",
@@ -23500,7 +23442,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "GW",
-    "gradient": "from-green-500 to-emerald-400",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹24-52 LPA",
@@ -23822,7 +23764,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "UPX",
-    "gradient": "from-purple-600 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-48 LPA",
@@ -24112,7 +24054,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "SL",
-    "gradient": "from-purple-700 to-pink-500",
+    "gradient": "from-info-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-40 LPA",
@@ -24402,7 +24344,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "JM",
-    "gradient": "from-blue-600 to-purple-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-45 LPA",
@@ -24691,7 +24633,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco (India: Chennai)",
     "indiaOffices": [],
     "logo": "CB",
-    "gradient": "from-orange-600 to-amber-500",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-48 LPA",
@@ -24981,7 +24923,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco (India: Bangalore)",
     "indiaOffices": [],
     "logo": "PM",
-    "gradient": "from-orange-500 to-red-500",
+    "gradient": "from-warning-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-65 LPA",
@@ -25270,7 +25212,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "BS",
-    "gradient": "from-orange-600 to-yellow-500",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-48 LPA",
@@ -25559,7 +25501,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Hyderabad",
     "indiaOffices": [],
     "logo": "DB",
-    "gradient": "from-teal-600 to-cyan-500",
+    "gradient": "from-success-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-42 LPA",
@@ -25848,7 +25790,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "LS",
-    "gradient": "from-blue-700 to-cyan-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-38 LPA",
@@ -26136,7 +26078,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai",
     "indiaOffices": [],
     "logo": "D11",
-    "gradient": "from-blue-800 to-blue-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-50 LPA",
@@ -26428,7 +26370,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "MPL",
-    "gradient": "from-red-600 to-orange-500",
+    "gradient": "from-danger-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-40 LPA",
@@ -26716,7 +26658,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram",
     "indiaOffices": [],
     "logo": "SP",
-    "gradient": "from-blue-600 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-38 LPA",
@@ -27005,7 +26947,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "LC",
-    "gradient": "from-red-700 to-pink-600",
+    "gradient": "from-danger-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-36 LPA",
@@ -27292,7 +27234,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Hyderabad/Bangalore",
     "indiaOffices": [],
     "logo": "SF",
-    "gradient": "from-blue-500 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹28-60 LPA",
@@ -27614,7 +27556,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Austin, TX",
     "indiaOffices": [],
     "logo": "ORCL",
-    "gradient": "from-red-600 to-orange-500",
+    "gradient": "from-danger-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://oracle.com/careers",
     "avgPackage": "₹12-25 LPA",
@@ -28071,7 +28013,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "WMT",
-    "gradient": "from-blue-700 to-yellow-500",
+    "gradient": "from-info-border to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.walmart.com/",
     "avgPackage": "₹22-50 LPA",
@@ -28526,7 +28468,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Chennai/Bangalore",
     "indiaOffices": [],
     "logo": "PP",
-    "gradient": "from-blue-700 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹25-55 LPA",
@@ -28848,7 +28790,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Suwon, SK",
     "indiaOffices": [],
     "logo": "SAM",
-    "gradient": "from-blue-700 to-indigo-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://research.samsung.com/careers",
     "avgPackage": "₹14-22 LPA",
@@ -29277,7 +29219,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "New York, NY",
     "indiaOffices": [],
     "logo": "GS",
-    "gradient": "from-blue-400 to-blue-200",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-35 LPA",
@@ -29703,7 +29645,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune/Bangalore",
     "indiaOffices": [],
     "logo": "NV",
-    "gradient": "from-green-600 to-green-400",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-80 LPA",
@@ -30021,7 +29963,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore/Pune",
     "indiaOffices": [],
     "logo": "SI",
-    "gradient": "from-teal-700 to-teal-500",
+    "gradient": "from-success-border to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹10-28 LPA",
@@ -30313,7 +30255,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "BOX",
-    "gradient": "from-red-700 to-red-500",
+    "gradient": "from-danger-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹8-22 LPA",
@@ -30679,7 +30621,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bangalore",
     "indiaOffices": [],
     "logo": "RX",
-    "gradient": "from-blue-900 to-indigo-600",
+    "gradient": "from-info-bg to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹28-58 LPA",
@@ -30967,7 +30909,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -31570,7 +31512,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "A",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -32020,7 +31962,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "L",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -32317,7 +32259,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "P",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -32754,7 +32696,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -33107,7 +33049,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -33432,7 +33374,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -33785,7 +33727,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -34166,7 +34108,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "D",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -34603,7 +34545,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "T",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -35040,7 +34982,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "R",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -35421,7 +35363,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "L",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -35795,7 +35737,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Francisco, CA",
     "indiaOffices": [],
     "logo": "T",
-    "gradient": "from-blue-500 to-indigo-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹30-60 LPA",
@@ -36092,7 +36034,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "CA",
-    "gradient": "from-blue-500 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://capgemini.com/careers",
     "avgPackage": "₹3.5-12 LPA",
@@ -36681,7 +36623,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "AC",
-    "gradient": "from-blue-600 to-cyan-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://accenture.com/careers",
     "avgPackage": "₹3.5-12 LPA",
@@ -37273,7 +37215,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Armonk, NY",
     "indiaOffices": [],
     "logo": "IBM",
-    "gradient": "from-blue-800 to-blue-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹4.5-9.0 LPA",
@@ -37837,7 +37779,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "L&",
-    "gradient": "from-blue-800 to-cyan-700",
+    "gradient": "from-info-border to-info-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -38186,7 +38128,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "HE",
-    "gradient": "from-blue-500 to-cyan-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -38478,7 +38420,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "MP",
-    "gradient": "from-blue-600 to-cyan-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -38773,7 +38715,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "PE",
-    "gradient": "from-blue-700 to-cyan-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -39065,7 +39007,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "ZE",
-    "gradient": "from-blue-800 to-cyan-700",
+    "gradient": "from-info-border to-info-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -39357,7 +39299,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "BI",
-    "gradient": "from-blue-400 to-cyan-300",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -39652,7 +39594,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "London, UK",
     "indiaOffices": [],
     "logo": "DEL",
-    "gradient": "from-green-600 to-green-400",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹6.5-12 LPA",
@@ -40216,7 +40158,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "London, UK",
     "indiaOffices": [],
     "logo": "PWC",
-    "gradient": "from-orange-500 to-orange-300",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹6.0-11 LPA",
@@ -40780,7 +40722,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "London, UK",
     "indiaOffices": [],
     "logo": "EY",
-    "gradient": "from-yellow-400 to-yellow-200",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹5.5-10 LPA",
@@ -41344,7 +41286,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Amstelveen, NL",
     "indiaOffices": [],
     "logo": "KPMG",
-    "gradient": "from-blue-800 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹5.5-10 LPA",
@@ -41905,7 +41847,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "ZO",
-    "gradient": "from-blue-400 to-cyan-300",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -42225,7 +42167,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "MU",
-    "gradient": "from-blue-600 to-cyan-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -42517,7 +42459,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "DX",
-    "gradient": "from-blue-700 to-cyan-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -42809,7 +42751,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "India",
     "indiaOffices": [],
     "logo": "GE",
-    "gradient": "from-blue-800 to-cyan-700",
+    "gradient": "from-info-border to-info-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
@@ -43101,7 +43043,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Jose, CA",
     "indiaOffices": [],
     "logo": "CSCO",
-    "gradient": "from-blue-500 to-blue-300",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://jobs.cisco.com/",
     "avgPackage": "₹15-30 LPA",
@@ -43416,7 +43358,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "New York, NY",
     "indiaOffices": [],
     "logo": "MS",
-    "gradient": "from-blue-700 to-blue-500",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹16-30 LPA",
@@ -43702,7 +43644,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "San Diego, CA",
     "indiaOffices": [],
     "logo": "QCOM",
-    "gradient": "from-blue-600 to-blue-400",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://qualcomm.com/company/careers",
     "avgPackage": "₹18-35 LPA",
@@ -44015,7 +43957,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "London, UK",
     "indiaOffices": [],
     "logo": "BARC",
-    "gradient": "from-cyan-600 to-blue-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹14-25 LPA",
@@ -44301,7 +44243,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune, India",
     "indiaOffices": [],
     "logo": "QH",
-    "gradient": "from-red-600 to-amber-500",
+    "gradient": "from-danger-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹8-18 LPA",
@@ -44587,7 +44529,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune / Bengaluru, India",
     "indiaOffices": [],
     "logo": "SQ",
-    "gradient": "from-blue-700 to-indigo-600",
+    "gradient": "from-info-border to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹10-22 LPA",
@@ -44870,7 +44812,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai, India",
     "indiaOffices": [],
     "logo": "TAC",
-    "gradient": "from-cyan-600 to-blue-600",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹10-24 LPA",
@@ -45155,7 +45097,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "SAFE",
-    "gradient": "from-emerald-600 to-teal-500",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹14-32 LPA",
@@ -45693,7 +45635,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram / Jaipur, India",
     "indiaOffices": [],
     "logo": "WJ",
-    "gradient": "from-amber-600 to-orange-500",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹7-18 LPA",
@@ -45972,7 +45914,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "AK",
-    "gradient": "from-purple-600 to-indigo-600",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹10-22 LPA",
@@ -46252,7 +46194,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune / Bengaluru, India",
     "indiaOffices": [],
     "logo": "CS",
-    "gradient": "from-red-600 to-rose-700",
+    "gradient": "from-danger-text to-danger-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹24-55 LPA",
@@ -46538,7 +46480,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "PAN",
-    "gradient": "from-orange-600 to-amber-600",
+    "gradient": "from-warning-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹22-52 LPA",
@@ -46824,7 +46766,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "FT",
-    "gradient": "from-red-600 to-amber-700",
+    "gradient": "from-danger-text to-warning-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹16-38 LPA",
@@ -47109,11 +47051,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru / Chandigarh, India",
     "indiaOffices": [],
     "logo": "ZS",
-    "gradient": "from-blue-600 to-cyan-500",
+    "gradient": "from-info-text to-info-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-48 LPA",
-    "openRoles": 54,
+    "openRoles": 50,
     "depth": "deep",
     "roles": [
       {
@@ -47620,28 +47562,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Principal Software Development Engineer - QA + Networking",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Principal Software Development Engineer - QA + Networking at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Python, CI/CD Pipelines, Jenkins and Machine Learning, plus 7 more skills.",
-        "aboutRole": "Principal Software Development Engineer - QA + Networking at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Python, CI/CD Pipelines, Jenkins and Machine Learning, plus 7 more skills.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
-        "competencies": [
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "devops",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Python, CI/CD Pipelines, Jenkins, Machine Learning, Networking Protocols and Data Encryption & SSL/TLS"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Principal Software Development Engineer - Rust",
         "level": "Lead / Staff",
         "experienceLevel": "14+ years",
@@ -47709,26 +47629,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Product Support Engineer III - Cloud",
-        "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Product Support Engineer III - Cloud at Zscaler (India), Support (Bangalore, IND; Mohali, IND). The posting centres on Operating Systems, Linux, AWS and Azure, plus 4 more skills. It asks for 6+ years of experience.",
-        "aboutRole": "Product Support Engineer III - Cloud at Zscaler (India), Support (Bangalore, IND; Mohali, IND). The posting centres on Operating Systems, Linux, AWS and Azure, plus 4 more skills. It asks for 6+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND; Mohali, IND",
-        "competencies": [
-          "aws",
-          "devops",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with Operating Systems, Linux, AWS, Azure, GCP and Terraform"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Product Support Engineer III - ZTB (SDWAN)",
         "level": "Senior",
         "experienceLevel": "6+ years",
@@ -47746,48 +47646,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "6+ years of relevant experience",
           "Hands-on with Machine Learning, Linux, Python, Data Encryption & SSL/TLS, OAuth2 & JWT and Root Cause Analysis & Debugging"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior AI Business Process Analyst (Partner/Channel Selling)",
-        "level": "Senior",
-        "experienceLevel": "4–7 years",
-        "desc": "Senior AI Business Process Analyst (Partner/Channel Selling) at Zscaler (India), IT Business Apps (remote, open to India). The posting centres on Machine Learning. It asks for 4–7 years of experience.",
-        "aboutRole": "Senior AI Business Process Analyst (Partner/Channel Selling) at Zscaler (India), IT Business Apps (remote, open to India). The posting centres on Machine Learning. It asks for 4–7 years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Remote - India",
-        "competencies": [
-          "ml",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "4–7 years of relevant experience",
-          "Hands-on with Machine Learning"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior AI Platform Engineer",
-        "level": "Senior",
-        "experienceLevel": "4+ years",
-        "desc": "Senior AI Platform Engineer at Zscaler (India), IT Data Strategy (Pune, IND). The posting centres on AWS, Machine Learning, Terraform and Prometheus, plus 11 more skills. It asks for 4+ years of experience.",
-        "aboutRole": "Senior AI Platform Engineer at Zscaler (India), IT Data Strategy (Pune, IND). The posting centres on AWS, Machine Learning, Terraform and Prometheus, plus 11 more skills. It asks for 4+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Pune, IND",
-        "competencies": [
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Hands-on with AWS, Machine Learning, Terraform, Prometheus, Grafana and EKS"
         ],
         "preferredQualifications": []
       },
@@ -47860,27 +47718,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Senior Software Development Engineer",
         "level": "Senior",
-        "experienceLevel": "3+ years",
-        "desc": "Senior Software Development Engineer at Zscaler (India), AI Agents (Bangalore, IND; Mohali, IND). The posting centres on gRPC, OAuth2 & JWT, Machine Learning and Integration Testing, plus 3 more skills. It asks for 3+ years of experience.",
-        "aboutRole": "Senior Software Development Engineer at Zscaler (India), AI Agents (Bangalore, IND; Mohali, IND). The posting centres on gRPC, OAuth2 & JWT, Machine Learning and Integration Testing, plus 3 more skills. It asks for 3+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND; Mohali, IND",
-        "competencies": [
-          "kubernetes",
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "3+ years of relevant experience",
-          "Hands-on with gRPC, OAuth2 & JWT, Machine Learning, Integration Testing, Microservices and Docker"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior Software Development Engineer",
-        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Senior Software Development Engineer at Zscaler (India), IT Data Strategy (Bangalore, IND). The posting centres on Machine Learning, Python, Object-Oriented Design and Natural Language Processing, plus 7 more skills. It asks for 5+ years of experience.",
         "aboutRole": "Senior Software Development Engineer at Zscaler (India), IT Data Strategy (Bangalore, IND). The posting centres on Machine Learning, Python, Object-Oriented Design and Natural Language Processing, plus 7 more skills. It asks for 5+ years of experience.",
@@ -47902,23 +47739,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Senior Software Development Engineer- (Rust/C++/Go) + Networking",
+        "title": "Senior Software Development Engineer",
         "level": "Senior",
         "experienceLevel": "3+ years",
-        "desc": "Senior Software Development Engineer- (Rust/C++/Go) + Networking at Zscaler (India), AI Agents (Bangalore, IND). The posting centres on C++, Feature Engineering, Distributed Systems and System Design, plus 5 more skills. It asks for 3+ years of experience.",
-        "aboutRole": "Senior Software Development Engineer- (Rust/C++/Go) + Networking at Zscaler (India), AI Agents (Bangalore, IND). The posting centres on C++, Feature Engineering, Distributed Systems and System Design, plus 5 more skills. It asks for 3+ years of experience.",
+        "desc": "Senior Software Development Engineer at Zscaler (India), AI Agents (Bangalore, IND; Mohali, IND). The posting centres on gRPC, OAuth2 & JWT, Machine Learning and Integration Testing, plus 3 more skills. It asks for 3+ years of experience.",
+        "aboutRole": "Senior Software Development Engineer at Zscaler (India), AI Agents (Bangalore, IND; Mohali, IND). The posting centres on gRPC, OAuth2 & JWT, Machine Learning and Integration Testing, plus 3 more skills. It asks for 3+ years of experience.",
         "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
+        "location": "Bangalore, IND; Mohali, IND",
         "competencies": [
-          "python",
+          "kubernetes",
           "ml",
-          "concurrency",
+          "security",
           "systemdesign"
         ],
         "responsibilities": [],
         "requiredQualifications": [
           "3+ years of relevant experience",
-          "Hands-on with C++, Feature Engineering, Distributed Systems, System Design, Machine Learning and Rust"
+          "Hands-on with gRPC, OAuth2 & JWT, Machine Learning, Integration Testing, Microservices and Docker"
         ],
         "preferredQualifications": []
       },
@@ -48012,6 +47849,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
+        "title": "Senior Staff Software Engineer - C and IPSec",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Senior Staff Software Engineer - C and IPSec at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, C, Networking Protocols and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
+        "aboutRole": "Senior Staff Software Engineer - C and IPSec at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, C, Networking Protocols and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
+        "compensation": "₹20-48 LPA",
+        "location": "Bangalore, IND",
+        "competencies": [
+          "ml",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Machine Learning, C, Networking Protocols, Data Encryption & SSL/TLS, Load Balancing and System Design"
+        ],
+        "preferredQualifications": []
+      },
+      {
         "title": "Senior Technical Courseware Developer",
         "level": "Senior",
         "experienceLevel": "3–5 years",
@@ -48096,24 +47952,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Sr. Staff Software Development Engineer",
+        "title": "Sr. Staff Site Reliability Engineer (SRE / Dev-Python)",
         "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
-        "aboutRole": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
+        "experienceLevel": "7–11 years",
+        "desc": "Sr. Staff Site Reliability Engineer (SRE / Dev-Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 7–11 years of experience.",
+        "aboutRole": "Sr. Staff Site Reliability Engineer (SRE / Dev-Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 7–11 years of experience.",
         "compensation": "₹20-48 LPA",
         "location": "Bangalore, IND",
         "competencies": [
-          "java",
+          "python",
+          "golang",
           "aws",
-          "kubernetes",
           "ml",
-          "security",
-          "systemdesign"
+          "devops",
+          "concurrency"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "Hands-on with AWS, OAuth2 & JWT, Machine Learning, Java, Object-Oriented Programming and Spring Boot"
+          "7–11 years of relevant experience",
+          "Hands-on with Site Reliability Engineering, Python, Prometheus, System Design, AWS and Azure"
         ],
         "preferredQualifications": []
       },
@@ -48159,6 +48016,28 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "5+ years of relevant experience",
           "Hands-on with Distributed Systems, Ansible, Machine Learning, Python, Go and Linux"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Sr. Staff Software Development Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
+        "aboutRole": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
+        "compensation": "₹20-48 LPA",
+        "location": "Bangalore, IND",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "Hands-on with AWS, OAuth2 & JWT, Machine Learning, Java, Object-Oriented Programming and Spring Boot"
         ],
         "preferredQualifications": []
       },
@@ -48253,25 +48132,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Staff AI Business Process Analyst, Go To Market (GTM)",
-        "level": "Lead / Staff",
-        "experienceLevel": "4–7 years",
-        "desc": "Staff AI Business Process Analyst, Go To Market (GTM) at Zscaler (India), IT Business Apps (remote, open to India). The posting centres on Machine Learning. It asks for 4–7 years of experience.",
-        "aboutRole": "Staff AI Business Process Analyst, Go To Market (GTM) at Zscaler (India), IT Business Apps (remote, open to India). The posting centres on Machine Learning. It asks for 4–7 years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Remote - India",
-        "competencies": [
-          "ml",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "4–7 years of relevant experience",
-          "Hands-on with Machine Learning"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Staff Integration Engineer (Security Platform and Data Pipelines)",
         "level": "Lead / Staff",
         "experienceLevel": "5–8 years",
@@ -48341,29 +48201,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Development Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, Java, Go and Docker, plus 10 more skills. It asks for 5+ years of experience.",
-        "aboutRole": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, Java, Go and Docker, plus 10 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
-        "competencies": [
-          "java",
-          "golang",
-          "aws",
-          "kubernetes",
-          "ml",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Machine Learning, Java, Go, Docker, Kubernetes and AWS"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Staff Software Development Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Microservices, Terraform and Go, plus 11 more skills.",
         "aboutRole": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Microservices, Terraform and Go, plus 11 more skills.",
@@ -48402,6 +48239,29 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "responsibilities": [],
         "requiredQualifications": [
           "Hands-on with CI/CD Pipelines, Machine Learning, C++, JavaScript, TypeScript and gRPC"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Staff Software Development Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "5+ years",
+        "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, Java, Go and Docker, plus 10 more skills. It asks for 5+ years of experience.",
+        "aboutRole": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, Java, Go and Docker, plus 10 more skills. It asks for 5+ years of experience.",
+        "compensation": "₹20-48 LPA",
+        "location": "Bangalore, IND",
+        "competencies": [
+          "java",
+          "golang",
+          "aws",
+          "kubernetes",
+          "ml",
+          "devops"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Hands-on with Machine Learning, Java, Go, Docker, Kubernetes and AWS"
         ],
         "preferredQualifications": []
       },
@@ -48565,7 +48425,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "CP",
-    "gradient": "from-pink-600 to-rose-600",
+    "gradient": "from-danger-text to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-42 LPA",
@@ -48848,7 +48708,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "CY",
-    "gradient": "from-teal-600 to-emerald-600",
+    "gradient": "from-success-text to-success-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹14-30 LPA",
@@ -49132,7 +48992,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Noida / Bengaluru, India",
     "indiaOffices": [],
     "logo": "PL",
-    "gradient": "from-green-600 to-emerald-700",
+    "gradient": "from-success-text to-success-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹12-28 LPA",
@@ -49415,11 +49275,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "IM",
-    "gradient": "from-blue-600 to-indigo-700",
+    "gradient": "from-info-text to-info-border",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-40 LPA",
-    "openRoles": 10,
+    "openRoles": 9,
     "depth": "deep",
     "roles": [
       {
@@ -49729,30 +49589,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Machine Learning Engineer II - Backend",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
-        "desc": "Machine Learning Engineer II - Backend at InMobi, Mohit Saxena(Engineering and Data Sciences) (Bengaluru). The posting centres on Machine Learning, Generative AI, Statistical Analysis & A/B Testing and ETL Pipelines, plus 8 more skills. It asks for a bachelor's or master's degree.",
-        "aboutRole": "Machine Learning Engineer II - Backend at InMobi, Mohit Saxena(Engineering and Data Sciences) (Bengaluru). The posting centres on Machine Learning, Generative AI, Statistical Analysis & A/B Testing and ETL Pipelines, plus 8 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹18-40 LPA",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, Generative AI, Statistical Analysis & A/B Testing, ETL Pipelines, Microservices and System Design",
-          "Nice to have: SQL, Data Warehousing, Apache Spark, Data Structures and Algorithms"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Product Manager – Ads Data Platform",
         "level": "Manager",
         "experienceLevel": "Manager",
@@ -49936,7 +49772,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram, India",
     "indiaOffices": [],
     "logo": "PB",
-    "gradient": "from-blue-600 to-amber-500",
+    "gradient": "from-info-text to-warning-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹10-24 LPA",
@@ -50217,7 +50053,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru, India",
     "indiaOffices": [],
     "logo": "ZS",
-    "gradient": "from-purple-700 to-pink-600",
+    "gradient": "from-info-border to-danger-text",
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹18-42 LPA",
@@ -50797,7 +50633,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai / Bengaluru",
     "indiaOffices": [],
     "logo": "N",
-    "gradient": "from-red-950 via-zinc-900 to-black",
+    "gradient": "from-danger-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://jobs.netflix.com",
     "avgPackage": "₹55-120 LPA",
@@ -50894,11 +50730,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Noida / Bengaluru",
     "indiaOffices": [],
     "logo": "P",
-    "gradient": "from-sky-950 via-zinc-900 to-black",
+    "gradient": "from-info-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://paytm.com/careers",
     "avgPackage": "₹14-38 LPA",
-    "openRoles": 14,
+    "openRoles": 12,
     "depth": "deep",
     "roles": [
       {
@@ -51036,26 +50872,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "responsibilities": [],
         "requiredQualifications": [
           "Hands-on with gRPC"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Business Analytics- Paytm Gold | Experience : 5-7 yrs",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Business Analytics- Paytm Gold | Experience : 5-7 yrs at Paytm, Gold (Noida, Uttar Pradesh). The posting centres on Feature Engineering, Grafana, SQL and Database Indexing & Query Tuning, plus 5 more skills.",
-        "aboutRole": "Business Analytics- Paytm Gold | Experience : 5-7 yrs at Paytm, Gold (Noida, Uttar Pradesh). The posting centres on Feature Engineering, Grafana, SQL and Database Indexing & Query Tuning, plus 5 more skills.",
-        "compensation": "₹14-38 LPA",
-        "location": "Noida, Uttar Pradesh",
-        "competencies": [
-          "python",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Feature Engineering, Grafana, SQL, Database Indexing & Query Tuning, Big Data Technologies and Python"
         ],
         "preferredQualifications": []
       },
@@ -51204,28 +51020,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Product Analytics - UPI Product | Experience : 3-5 yrs",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Product Analytics - UPI Product | Experience : 3-5 yrs at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
-        "aboutRole": "Product Analytics - UPI Product | Experience : 3-5 yrs at Paytm, UPI Product (Noida, Uttar Pradesh). The posting centres on Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering and Grafana, plus 4 more skills.",
-        "compensation": "₹14-38 LPA",
-        "location": "Noida, Uttar Pradesh",
-        "competencies": [
-          "python",
-          "databases",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with Statistical Analysis & A/B Testing, OAuth2 & JWT, Site Reliability Engineering, Grafana, Ansible and SQL",
-          "Nice to have: Data Warehousing"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Product Management - AI Payments",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
@@ -51307,7 +51101,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai / Bengaluru",
     "indiaOffices": [],
     "logo": "Z",
-    "gradient": "from-purple-950 via-zinc-900 to-black",
+    "gradient": "from-info-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.zeptonow.com/careers",
     "avgPackage": "₹22-48 LPA",
@@ -51376,7 +51170,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru",
     "indiaOffices": [],
     "logo": "O",
-    "gradient": "from-lime-950 via-zinc-900 to-black",
+    "gradient": "from-success-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.olacabs.com/careers",
     "avgPackage": "₹18-42 LPA",
@@ -51445,7 +51239,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru",
     "indiaOffices": [],
     "logo": "M",
-    "gradient": "from-pink-950 via-zinc-900 to-black",
+    "gradient": "from-danger-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://careers.myntra.com",
     "avgPackage": "₹20-45 LPA",
@@ -51514,7 +51308,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai / Gurugram",
     "indiaOffices": [],
     "logo": "N",
-    "gradient": "from-rose-950 via-zinc-900 to-black",
+    "gradient": "from-danger-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.nykaa.com/careers",
     "avgPackage": "₹16-36 LPA",
@@ -51583,7 +51377,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru",
     "indiaOffices": [],
     "logo": "S",
-    "gradient": "from-amber-950 via-zinc-900 to-black",
+    "gradient": "from-warning-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://sharechat.com/careers",
     "avgPackage": "₹24-52 LPA",
@@ -51652,7 +51446,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Gurugram / Bengaluru",
     "indiaOffices": [],
     "logo": "A",
-    "gradient": "from-blue-950 via-zinc-900 to-black",
+    "gradient": "from-info-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.americanexpress.com/en-in/careers",
     "avgPackage": "₹18-36 LPA",
@@ -51722,7 +51516,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru",
     "indiaOffices": [],
     "logo": "T",
-    "gradient": "from-red-950 via-zinc-900 to-black",
+    "gradient": "from-danger-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://india.target.com/careers",
     "avgPackage": "₹16-32 LPA",
@@ -51792,7 +51586,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru",
     "indiaOffices": [],
     "logo": "V",
-    "gradient": "from-amber-950 via-zinc-900 to-black",
+    "gradient": "from-warning-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.visa.co.in/careers",
     "avgPackage": "₹20-42 LPA",
@@ -51862,7 +51656,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Pune / Gurugram",
     "indiaOffices": [],
     "logo": "M",
-    "gradient": "from-orange-950 via-zinc-900 to-black",
+    "gradient": "from-warning-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://careers.mastercard.com",
     "avgPackage": "₹18-38 LPA",
@@ -51932,7 +51726,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Mumbai / Chennai",
     "indiaOffices": [],
     "logo": "L",
-    "gradient": "from-blue-950 via-zinc-900 to-black",
+    "gradient": "from-info-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://www.larsentoubro.com/corporate/careers",
     "avgPackage": "₹7-16 LPA",
@@ -51998,7 +51792,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "hq": "Bengaluru / Hyderabad",
     "indiaOffices": [],
     "logo": "I",
-    "gradient": "from-blue-950 via-zinc-900 to-black",
+    "gradient": "from-info-bg via-near-black to-black",
     "dataStatus": "sourced",
     "sourceUrl": "https://jobs.intel.com",
     "avgPackage": "₹18-42 LPA",
@@ -53335,7 +53129,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 31,
+    "openRoles": 27,
     "depth": "standard",
     "roles": [
       {
@@ -53392,25 +53186,49 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Manager, Engineering",
+        "title": "Principal Data Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "Principal Data Engineer at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Apache Spark, Data Lake Architecture and Azure, plus 6 more skills. It asks for 10+ years of experience.",
+        "aboutRole": "Principal Data Engineer at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Apache Spark, Data Lake Architecture and Azure, plus 6 more skills. It asks for 10+ years of experience.",
+        "compensation": "",
+        "location": "Chennai, TN, India",
+        "competencies": [
+          "python",
+          "aws",
+          "devops",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "responsibilities": [],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Hands-on with Python, Apache Spark, Data Lake Architecture, Azure, GCP and Snowflake",
+          "Nice to have: Airflow, Kafka and Feature Engineering"
+        ],
+        "preferredQualifications": []
+      },
+      {
+        "title": "Senior Manager, Engineering",
         "level": "Manager",
-        "experienceLevel": "8–12 years",
-        "desc": "Manager, Engineering at NielsenIQ India Private Limited (hybrid, Chennai, TN, India). The posting centres on Java, Spring Boot, Python and REST APIs, plus 9 more skills. It asks for 8–12 years of experience.",
-        "aboutRole": "Manager, Engineering at NielsenIQ India Private Limited (hybrid, Chennai, TN, India). The posting centres on Java, Spring Boot, Python and REST APIs, plus 9 more skills. It asks for 8–12 years of experience.",
+        "experienceLevel": "10+ years",
+        "desc": "Senior Manager, Engineering at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Java, DevSecOps, Python and REST APIs, plus 8 more skills. It asks for 10+ years of experience.",
+        "aboutRole": "Senior Manager, Engineering at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Java, DevSecOps, Python and REST APIs, plus 8 more skills. It asks for 10+ years of experience.",
         "compensation": "",
         "location": "Chennai, TN, India",
         "competencies": [
           "java",
           "python",
           "aws",
-          "kubernetes",
           "devops",
+          "security",
           "systemdesign"
         ],
         "responsibilities": [],
         "requiredQualifications": [
-          "8–12 years of relevant experience",
-          "Hands-on with Java, Spring Boot, Python, REST APIs, Flask and Azure"
+          "10+ years of relevant experience",
+          "Hands-on with Java, DevSecOps, Python, REST APIs, Flask and Azure"
         ],
         "preferredQualifications": []
       },
@@ -53452,48 +53270,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "3+ years of relevant experience",
           "Hands-on with ETL Pipelines, SQL, Python and Azure"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Software Test Engineer (Playwright, TypeScript, API Testing, Jira, Confluence)",
-        "level": "Mid-Level",
-        "experienceLevel": "4–7 years",
-        "desc": "Software Test Engineer (Playwright, TypeScript, API Testing, Jira, Confluence) at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on End-to-End Testing, TypeScript, Integration Testing and Grafana, plus 11 more skills. It asks for 4–7 years of experience.",
-        "aboutRole": "Software Test Engineer (Playwright, TypeScript, API Testing, Jira, Confluence) at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on End-to-End Testing, TypeScript, Integration Testing and Grafana, plus 11 more skills. It asks for 4–7 years of experience.",
-        "compensation": "",
-        "location": "Pune, MH, India",
-        "competencies": [
-          "typescript",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "4–7 years of relevant experience",
-          "Hands-on with End-to-End Testing, TypeScript, Integration Testing, Grafana, CI/CD Pipelines and Continuous Delivery"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior Manager, Engineering",
-        "level": "Manager",
-        "experienceLevel": "4+ years",
-        "desc": "Senior Manager, Engineering at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Microservices, System Design, Java and Spring Boot, plus 6 more skills. It asks for 4+ years of experience.",
-        "aboutRole": "Senior Manager, Engineering at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Microservices, System Design, Java and Spring Boot, plus 6 more skills. It asks for 4+ years of experience.",
-        "compensation": "",
-        "location": "Chennai, TN, India",
-        "competencies": [
-          "java",
-          "kubernetes",
-          "databases",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Hands-on with Microservices, System Design, Java, Spring Boot, SQL and PostgreSQL"
         ],
         "preferredQualifications": []
       },
@@ -53641,27 +53417,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "3+ years of relevant experience",
           "Master’s degree",
           "Hands-on with Python, Data Modeling, Data Structures and Cross-Functional Collaboration"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior Engineer, IAM with Devops & Secret Management tools (Hashicorp vault/Conjur/Cyberark)",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Senior Engineer, IAM with Devops & Secret Management tools (Hashicorp vault/Conjur/Cyberark) at NielsenIQ India Private Limited (hybrid, Chennai, TN, India). The posting centres on AWS, Cybersecurity, High Availability & Fault Tolerance and CI/CD Pipelines. It asks for a bachelor's degree.",
-        "aboutRole": "Senior Engineer, IAM with Devops & Secret Management tools (Hashicorp vault/Conjur/Cyberark) at NielsenIQ India Private Limited (hybrid, Chennai, TN, India). The posting centres on AWS, Cybersecurity, High Availability & Fault Tolerance and CI/CD Pipelines. It asks for a bachelor's degree.",
-        "compensation": "",
-        "location": "Chennai, TN, India",
-        "competencies": [
-          "aws",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with AWS, Cybersecurity, High Availability & Fault Tolerance and CI/CD Pipelines"
         ],
         "preferredQualifications": []
       },
@@ -53860,28 +53615,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "preferredQualifications": []
       },
       {
-        "title": "Senior Software Engineer (PL/SQL, python, Unix)",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Senior Software Engineer (PL/SQL, python, Unix) at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on SQL, Python, Shell Scripting and Java, plus 8 more skills.",
-        "aboutRole": "Senior Software Engineer (PL/SQL, python, Unix) at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on SQL, Python, Shell Scripting and Java, plus 8 more skills.",
-        "compensation": "",
-        "location": "Chennai, TN, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "Hands-on with SQL, Python, Shell Scripting, Java, Ansible and CI/CD Pipelines"
-        ],
-        "preferredQualifications": []
-      },
-      {
         "title": "Director – Lead Architect (Security & Corp IT)",
         "level": "Manager",
         "experienceLevel": "Manager",
@@ -53897,28 +53630,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "responsibilities": [],
         "requiredQualifications": [
           "Hands-on with AWS, Security Compliance and System Design"
-        ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Software Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "3–7 years",
-        "desc": "Software Engineer at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Apache Spark, PostgreSQL and Airflow, plus 8 more skills. It asks for 3–7 years of experience.",
-        "aboutRole": "Software Engineer at NielsenIQ India Private Limited (Chennai, TN, India). The posting centres on Python, Apache Spark, PostgreSQL and Airflow, plus 8 more skills. It asks for 3–7 years of experience.",
-        "compensation": "",
-        "location": "Chennai, TN, India",
-        "competencies": [
-          "python",
-          "databases",
-          "devops",
-          "concurrency",
-          "systemdesign"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [
-          "3–7 years of relevant experience",
-          "Hands-on with Python, Apache Spark, PostgreSQL, Airflow, System Design and ETL Pipelines"
         ],
         "preferredQualifications": []
       },
@@ -58765,7 +58476,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 74,
+    "openRoles": 73,
     "depth": "basic",
     "roles": [
       {
@@ -59347,22 +59058,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "10–12 years of relevant experience",
           "Hands-on with Feature Engineering, C++, Python, Computer Science Fundamentals and Root Cause Analysis & Debugging"
         ],
-        "preferredQualifications": []
-      },
-      {
-        "title": "Senior Staff Digital Design Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Senior Staff Digital Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India).",
-        "aboutRole": "Senior Staff Digital Design Engineer at Renesas Electronics India Private Limited (hybrid, Bengaluru, KA, India).",
-        "compensation": "",
-        "location": "Bengaluru, KA, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "responsibilities": [],
-        "requiredQualifications": [],
         "preferredQualifications": []
       },
       {
