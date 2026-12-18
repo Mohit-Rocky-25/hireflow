@@ -3291,7 +3291,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
     "scope": "international",
     "mode": "offline",
     "duration": "4–10 weeks (estimate)",
-    "typicalWindow": "Next call (deadline 10 November each year)",
+    "typicalWindow": "Reported paused: DAAD's database showed WISE as not available right now and no 2027 call was announced (reported September 2026). When it runs, the deadline has been 10 November. Check DAAD India before planning",
     "applicationProcess": "Get an acceptance from a German host professor Check your institution is on DAAD's eligible list Apply in the DAAD portal (opens about six weeks before 10 November) Arrange visa once selected",
     "selectionProcess": "The student won a competitive German scholarship and did research abroad.",
     "benefits": [
@@ -3353,7 +3353,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
     },
     "windows": [
       {
-        "label": "Next call (deadline 10 November each year)",
+        "label": "Reported paused: DAAD's database showed WISE as not available right now and no 2027 call was announced (reported September 2026). When it runs, the deadline has been 10 November. Check DAAD India before planning",
         "status": "check_official",
         "confidence": "medium"
       }
@@ -3389,7 +3389,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       ],
       "timeline": [
         {
-          "label": "Next call (deadline 10 November each year)",
+          "label": "Reported paused: DAAD's database showed WISE as not available right now and no 2027 call was announced (reported September 2026). When it runs, the deadline has been 10 November. Check DAAD India before planning",
           "status": "check_official",
           "confidence": "medium"
         }
@@ -5442,7 +5442,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
     "mode": "offline",
     "duration": "16–30 weeks (estimate)",
     "typicalWindow": "Season 15 registration",
-    "applicationProcess": "Check effi.saenis.org for the current season's rulebook and registration Form a team with a faculty advisor Register and submit the required documentation package Build the vehicle and attend the event rounds",
+    "applicationProcess": "Check SAE Northern India Section (saenis.org) for the current season's rulebook and registration; the old event site effi.saenis.org was offline in December 2026 Form a team with a faculty advisor Register and submit the required documentation package Build the vehicle and attend the event rounds",
     "selectionProcess": "The student has designed, built and presented a working hybrid vehicle as part of a team.",
     "benefits": [
       "The student has designed, built and presented a working hybrid vehicle as part of a team."
@@ -5452,9 +5452,9 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
     "cost": "Fee not published here, check the official site",
     "costInr": "Fee not published here, check the official site",
     "studentDiscountNote": "Not stated on the home page.",
-    "directPortalUrl": "https://effi.saenis.org/",
-    "officialUrl": "https://effi.saenis.org/",
-    "sourceUrl": "https://effi.saenis.org/",
+    "directPortalUrl": "https://www.saenis.org/",
+    "officialUrl": "https://www.saenis.org/",
+    "sourceUrl": "https://www.saenis.org/",
     "resumeValue": "high",
     "evidenceValue": "high",
     "portfolioValue": "high",
@@ -5465,7 +5465,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       "Design reports and presentations"
     ],
     "preparationChecklist": [
-      "Check effi.saenis.org for the current season's rulebook and registration",
+      "Check SAE Northern India Section (saenis.org) for the current season's rulebook and registration; the old event site effi.saenis.org was offline in December 2026",
       "Form a team with a faculty advisor",
       "Register and submit the required documentation package",
       "Build the vehicle and attend the event rounds"
@@ -5533,7 +5533,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       ],
       "eligibility": "Advance Hybrid segment: all colleges can participate, open to all students including freshers. Effi-Que segment: teams that have graduated from conventional Efficycle.",
       "how_to_apply": [
-        "Check effi.saenis.org for the current season's rulebook and registration",
+        "Check SAE Northern India Section (saenis.org) for the current season's rulebook and registration; the old event site effi.saenis.org was offline in December 2026",
         "Form a team with a faculty advisor",
         "Register and submit the required documentation package",
         "Build the vehicle and attend the event rounds"
@@ -5554,8 +5554,8 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
       },
       "sources": [
         {
-          "title": "EFFI CYCLE Season 15",
-          "url": "https://effi.saenis.org/",
+          "title": "SAE Northern India Section (EFFI CYCLE organiser; the event site effi.saenis.org was offline in December 2026)",
+          "url": "https://www.saenis.org/",
           "type": "official",
           "retrieved": "2026-12-05",
           "supports": [
@@ -5563,13 +5563,7 @@ export const EXPANDED_OPPORTUNITIES: OpportunityRecord[] = [
             "format"
           ]
         },
-        {
-          "title": "Award winners list",
-          "url": "https://effi.saenis.org/award-winners-list/",
-          "type": "official",
-          "retrieved": "2026-12-05",
-          "supports": []
-        }
+
       ]
     }
   },

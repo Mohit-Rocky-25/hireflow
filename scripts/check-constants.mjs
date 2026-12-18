@@ -18,7 +18,6 @@ const SCORING_TARGET_ROOTS = [
   'src/config/scoring.ts',
   'src/config/versions.ts',
   'src/pages/tools/ResumeChecker.tsx',
-  'src/pages/tools/TalentLens.tsx',
   'src/pages/methodology',
   'src/pages/demo',
 ];

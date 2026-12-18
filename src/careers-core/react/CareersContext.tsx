@@ -111,7 +111,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
         type="button"
         onClick={() => setShowPopover(!showPopover)}
         className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors ${badgeColor} hover:opacity-90`}
-        title={`Last checked ${prov.lastVerified} · ${prov.sources?.length || 0} sources`}
+        title={`Sources recorded ${prov.lastVerified} · ${prov.sources?.length || 0} sources · figures not yet checked against them`}
       >
         {isHigh ? (
           <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" />
@@ -119,7 +119,7 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
           <Info className="w-3 h-3 text-current shrink-0" />
         )}
         <span>
-          {isHigh ? 'Verified' : isMed ? 'Documented' : 'Estimated'} {prov.dataYear}
+          {isHigh ? 'Sourced' : isMed ? 'Documented' : 'Estimated'} {prov.dataYear}
         </span>
         {prov.sources && prov.sources.length > 0 && (
           <span className="text-[10px] opacity-75">({prov.sources.length})</span>
@@ -141,7 +141,10 @@ export function DataBadge({ entity, provenance, showSources = true }: DataBadgeP
 
           <div className="space-y-1.5 mb-2">
             <div className="text-[11px] text-neutral-400">
-              Last verified: <span className="text-neutral-200">{prov.lastVerified}</span>
+              Sources recorded: <span className="text-neutral-200">{prov.lastVerified}</span>
+            </div>
+            <div className="text-[11px] text-neutral-400">
+              The figures are HireFlow&rsquo;s record and have not been checked line by line against these sources. Confirm on the official page.
             </div>
             {prov.stale && (
               <div className="flex items-center gap-1 text-[11px] text-amber-400">

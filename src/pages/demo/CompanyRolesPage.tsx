@@ -786,7 +786,7 @@ export function CompanyRolesPage() {
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-volt flex-shrink-0" />
             <span>
-              <strong>Job Intelligence Provenance:</strong> Job descriptions, interview rounds, and CTC bands are extracted from official corporate career portals, verified campus recruitment drives (IITs/NITs/BITS), and public salary archives.
+              <strong>About this role data:</strong> Role descriptions, pay bands and interview rounds are HireFlow&rsquo;s own summaries, written from public information and common hiring patterns. They are not copies of live job posts and have not been checked against each company&rsquo;s careers site, so confirm current openings, pay and rounds there.
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">

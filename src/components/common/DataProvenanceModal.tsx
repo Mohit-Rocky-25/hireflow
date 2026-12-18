@@ -67,7 +67,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
             triggerButtonClassName ||
             'inline-flex items-center px-3 py-1.5 rounded bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-silver hover:text-white text-xs font-semibold uppercase tracking-[1px] transition-colors cursor-pointer'
           }
-          title="Inspect verified data sources and legal disclaimers"
+          title="See where the data comes from and the legal notes"
         >
           <span>{triggerButtonText}</span>
         </button>
@@ -147,7 +147,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                     Where did we get the Company Roles and JDs in the Catalog?
                   </h3>
                   <p className="text-xs text-silver">
-                    We do not use generic AI hallucinations or fictional numbers. Roles in TalentLens and the ATS Roaster are built from three verifiable, publicly published touchpoints across {PLATFORM_DATA_META.companyCounts.fullProfiles} full employer profiles ({PLATFORM_DATA_META.companyCounts.totalPlatformListings} total listings):
+                    The catalogue covers {PLATFORM_DATA_META.companyCounts.fullProfiles} full employer profiles ({PLATFORM_DATA_META.companyCounts.totalPlatformListings} total listings). Some roles come straight from live company job boards; the rest are HireFlow&rsquo;s own summaries, written with reference to the public sources below and not checked line by line against them:
                   </p>
                 </div>
 
@@ -156,7 +156,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                     Static ATS Employer Catalogue (Greenhouse, Lever, Workday)
                   </div>
                   <p className="text-xs text-neutral-300 leading-relaxed">
-                    For flagship product and high-growth employers (CRED, Meesho, Stripe, MongoDB, InMobi, GitLab, Rubrik, Elastic, Coinbase, Datadog), roles are synced dynamically every 72 hours directly from the companies' public, unauthenticated career ATS endpoints. Zero synthetic assumptions. Each job posting carries cryptographic SHA-256 tamper-evident provenance.
+                    For employers with public job boards (for example CRED, InMobi, GitLab, Rubrik, Elastic, Coinbase and Datadog), an automatic job reads their open roles from those boards every day and keeps roles posted in the last few days. Each of these roles links to its original posting.
                   </p>
                 </div>
 
@@ -166,24 +166,24 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       1. Official Portals
                     </div>
                     <p className="text-[12px] text-silver leading-normal">
-                      Sourced directly from live corporate graduate recruitment portals:
+                      Campus criteria and role descriptions for other employers are summaries written with reference to public career pages such as:
                     </p>
                     <ul className="text-[11px] text-silver/80 space-y-1 list-disc pl-4">
                       <li><strong>TCS NextStep & Infosys</strong>: Published 60% aggregate criteria & NQT/Specialist Programmer tracks.</li>
                       <li><strong>Big Tech & Unicorns</strong>: Google, Microsoft, Amazon, Swiggy, Flipkart University Graduate specs.</li>
-                      <li><strong>Enterprise GCCs & Tech Hubs</strong>: Sourced from live career portals across Barclays, Western Digital, BNY Mellon, State Street, Standard Chartered, Qualcomm, Persistent Systems, D.E. Shaw and other employers.</li>
+                      <li><strong>Enterprise GCCs & Tech Hubs</strong>: career pages of Barclays, Western Digital, BNY Mellon, State Street, Standard Chartered, Qualcomm, Persistent Systems, D.E. Shaw and other employers.</li>
                     </ul>
                   </div>
 
                   <div className="p-4 bg-black border border-charcoal rounded-lg space-y-2">
                     <div className="text-[11px] font-bold text-white uppercase tracking-[1px]">
-                      2. Verified Submissions
+                      2. Pay-sharing sites
                     </div>
                     <p className="text-[12px] text-silver leading-normal">
-                      Compensation bands (Base, RSUs, Bonus) reflect verified India-office pay:
+                      Pay bands (base, RSUs, bonus) are estimates informed by self-reported India pay on sites like these. Individual figures are not verified:
                     </p>
                     <ul className="text-[11px] text-silver/80 space-y-1 list-disc pl-4">
-                      <li><strong>Levels.fyi (India)</strong>: Verified offer letters across Bengaluru, Hyderabad, NCR, Pune.</li>
+                      <li><strong>Levels.fyi (India)</strong>: self-reported offers across Bengaluru, Hyderabad, NCR, Pune.</li>
                       <li><strong>AmbitionBox</strong>: Employee disclosures for IT services, FinTech, and Indian GCCs.</li>
                     </ul>
                   </div>
@@ -193,7 +193,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       3. Placement Reports
                     </div>
                     <p className="text-[12px] text-silver leading-normal">
-                      Campus hiring context drawn from published placement cell reports:
+                      Campus context is written with public placement reports in mind; specific figures are not checked against them:
                     </p>
                     <ul className="text-[11px] text-silver/80 space-y-1 list-disc pl-4">
                       <li><strong>IIT Bombay, IIT Delhi</strong>: Day-1/Day-2 domestic CTC distributions.</li>
@@ -203,7 +203,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 </div>
 
                 <div className="p-3.5 bg-black border border-charcoal rounded-lg flex items-center justify-between text-xs font-mono">
-                  <span className="text-silver">Employer Catalog Audited:</span>
+                  <span className="text-silver">Employer catalogue:</span>
                   <span className="font-bold text-volt">{PLATFORM_DATA_META.companyCounts.fullProfiles} Full Profiles & {PLATFORM_DATA_META.companyCounts.basicListings} Directory Listings ({PLATFORM_DATA_META.companyCounts.totalPlatformListings} Total)</span>
                 </div>
               </div>
@@ -218,7 +218,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                     How Does the Evaluation Engine Work?
                   </h3>
                   <p className="text-xs text-silver">
-                    HireFlow runs a deterministic, 100% client-side evaluation engine. It never invents criteria or guesses grades:
+                    The score comes from HireFlow&rsquo;s fixed rules, which run in your browser and give the same result for the same resume and job. When you&rsquo;re signed in and AI reading is on (Privacy choices), an AI service also reads your resume with your name, email, phone and links removed; anything it reports is checked against your resume&rsquo;s own text before it counts. The rules never invent criteria or guess grades:
                   </p>
                 </div>
 

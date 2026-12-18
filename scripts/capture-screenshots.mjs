@@ -11,7 +11,6 @@ const routes = [
   { name: 'home', path: '/' },
   { name: 'tools-hub', path: '/tools' },
   { name: 'resume-checker', path: '/tools/resume-checker' },
-  { name: 'talent-lens', path: '/tools/talent-lens' },
   { name: 'tailor', path: '/tools/tailor' },
   { name: 'jd-compare', path: '/tools/jd-compare' },
   { name: 'reach-out', path: '/tools/reach-out' },

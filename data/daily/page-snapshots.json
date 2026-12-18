@@ -77,10 +77,8 @@
     "checkedOn": "2026-12-17"
   },
   "https://boschfuturemobility.com/": {
-    "hash": "a95ce30bf3ae1e88",
-    "lines": [
-      "Competition Timeline 2027"
-    ],
+    "hash": "da39a3ee5e6b4b0d",
+    "lines": [],
     "checkedOn": "2026-12-17"
   },
   "https://careers.cisco.com/global/en/india/etr/ideathon": {
@@ -804,6 +802,14 @@
   "https://www.amazon.jobs/content/en/career-programs/university/women-of-the-world": {
     "hash": "da39a3ee5e6b4b0d",
     "lines": [],
+    "checkedOn": "2026-12-17"
+  },
+  "https://www.bloomberg.com/company/press/bloombergs-global-trading-challenge-sets-participation-record/": {
+    "hash": "30b8c7b0c1c15138",
+    "lines": [
+      "January 27, 2026",
+      "Registration for the next Bloomberg Global Trading Challenge will open in September 2026."
+    ],
     "checkedOn": "2026-12-17"
   },
   "https://www.cfainstitute.org/insights/events/research-challenge": {

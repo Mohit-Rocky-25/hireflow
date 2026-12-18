@@ -1365,7 +1365,7 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
   {
     "id": "opp-walmart-sparkathon",
     "status": "fix",
-    "officialUrl": "https://public.walmart.com/content/converge/en_in/sparkathon.html",
+    "officialUrl": "https://careers.walmart.com/",
     "fee": {
       "usd": 0,
       "inr": 0,
@@ -1383,17 +1383,12 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
       "Direct SWE Offers (₹24+ LPA)"
     ],
     "window": {
-      "label": "Sparkathon (now shown as 'SparkTech Showcase') and CodeHers 2025 ran; 2026/27 dates not confirmed",
+      "label": "Not running now: Walmart removed its Sparkathon page and announced no 2026 edition (checked 18 Dec 2026). Watch Walmart careers for a new call",
       "opens": null,
       "closes": null,
-      "status": "check_official"
+      "status": "closed"
     },
     "sources": [
-      {
-        "title": "Walmart SparkTech Showcase / Sparkathon",
-        "url": "https://public.walmart.com/content/converge/en_in/sparkathon.html",
-        "type": "official"
-      },
       {
         "title": "Unstop: Walmart CodeHers 2025 winner",
         "url": "https://unstop.com/blog/walmart-codehers-2025-winner-samiksha-singh-internship-journey",
@@ -2903,7 +2898,7 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
   {
     "id": "hack-walmart-sparkathon",
     "status": "fix",
-    "officialUrl": "https://public.walmart.com/content/converge/en_in/sparkathon.html",
+    "officialUrl": "https://careers.walmart.com/",
     "fee": {
       "usd": null,
       "inr": 0,
@@ -2917,17 +2912,12 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "removeClaims": [],
     "window": {
-      "label": "Latest cycle - check official Sparkathon page",
+      "label": "Not running now: Walmart removed its Sparkathon page and announced no 2026 edition (checked 18 Dec 2026). Watch Walmart careers for a new call",
       "opens": null,
       "closes": null,
-      "status": "check_official"
+      "status": "closed"
     },
     "sources": [
-      {
-        "title": "Walmart SparkTech Showcase / Sparkathon",
-        "url": "https://public.walmart.com/content/converge/en_in/sparkathon.html",
-        "type": "official"
-      },
       {
         "title": "Apply for Sparkathon",
         "url": "https://public.walmart.com/content/converge/en_in/sparktechshowcase/registration.html",
@@ -2939,7 +2929,7 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
         "type": "secondary"
       }
     ],
-    "notes": "Generic careers page replaced with Walmart's own Sparkathon page (public.walmart.com, India). Sparkathon (open hackathon) and CodeHers (women's hiring challenge, run with Unstop) are separate programmes - consider splitting. 2026 dates not confirmed."
+    "notes": "Walmart's Sparkathon page (public.walmart.com) returned 404 from 17 Dec 2026 and no 2026 edition was announced; link points to Walmart careers until a new call appears. Sparkathon (open hackathon) and CodeHers (women's hiring challenge, run with Unstop) are separate programmes - consider splitting. 2026 dates not confirmed."
   },
   {
     "id": "hack-bharatiya-antariksh-2026",
