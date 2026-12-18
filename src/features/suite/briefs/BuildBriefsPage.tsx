@@ -44,17 +44,17 @@ import {
 } from 'lucide-react';
 import {
   bundleBriefsForGaps,
-  ALL_PROJECT_BRIEFS,
   ProjectBrief,
   BriefDifficulty,
   getBriefHoursRange,
-} from './bundleBriefs';
+} from './briefCore';
+import { BRIEF_LIST, loadFullBrief } from './briefIndex';
 import { useProfile } from '../profile/ProfileContext';
 import { useAuthStore } from '../../auth/useAuthStore';
 import { usePlanToggle } from '../../my-space/useMySpaceStore';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { domainColor, DIFFICULTY_BADGE, buildBriefText } from './components/briefHelpers';
-import { BriefDetailModal } from './components/BriefDetailModal';
+const BriefDetailModal = React.lazy(() => import('./components/BriefDetailModal').then((m) => ({ default: m.BriefDetailModal })));
 import { BriefCard } from './components/BriefCard';
 import { usePagedList } from '../../../hooks/usePagedList';
 import { ShowMoreButton } from '../../../components/common/ShowMoreButton';
@@ -71,7 +71,7 @@ export function BuildBriefsPage() {
   // ?brief=<id> (from My Space "Continue") opens the library filtered to that brief by its title.
   const incomingBriefTitle = (() => {
     const id = searchParams.get('brief');
-    return id ? ALL_PROJECT_BRIEFS.find((b) => b.id === id)?.title || '' : '';
+    return id ? BRIEF_LIST.find((b) => b.id === id)?.title || '' : '';
   })();
   const rawQuery = searchParams.get('query') || searchParams.get('skill') || searchParams.get('q') || '';
   // A link that names a skill ("?q=Kafka" from a gap) lists the briefs whose stack, skills, domain or
@@ -90,6 +90,10 @@ export function BuildBriefsPage() {
   const [activeTab,       setActiveTab]       = useState<'bundle' | 'library'>(rawQuery || incomingBriefTitle || !canPersonalise ? 'library' : 'bundle');
   const sectionSwitcherRef = useRevealOnChange(activeTab);
   const [activeBrief,     setActiveBrief]     = useState<ProjectBrief | null>(null);
+  // The list holds only summary fields; opening a brief loads the whole one.
+  const openBrief = useCallback((summary: ProjectBrief) => {
+    void loadFullBrief(summary.id).then((full) => setActiveBrief(full ?? summary));
+  }, []);
   const plan = usePlanToggle('build_brief');
   const [copyStatus,      setCopyStatus]      = useState<Record<string, boolean>>({});
 
@@ -129,14 +133,14 @@ export function BuildBriefsPage() {
     return customGapsInput.split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
   }, [gapMode, customGapsInput, profile, canPersonalise]);
 
-  const bundleResult = useMemo(() => bundleBriefsForGaps(activeGaps, ALL_PROJECT_BRIEFS, 4), [activeGaps]);
+  const bundleResult = useMemo(() => bundleBriefsForGaps(activeGaps, BRIEF_LIST, 4), [activeGaps]);
 
   useEffect(() => {
     // Synced brief saves live in-memory via MySpace/PlanItems (cloud-backed when signed in).
   }, []);
 
   const handleToggleSave = useCallback((id: string) => {
-    const brief = ALL_PROJECT_BRIEFS.find((b) => b.id === id);
+    const brief = BRIEF_LIST.find((b) => b.id === id);
     plan.toggle(id, brief?.title ?? id);
   }, [plan]);
 
@@ -146,11 +150,11 @@ export function BuildBriefsPage() {
     setTimeout(() => setCopyStatus((prev) => ({ ...prev, [id]: false })), 2200);
   }, []);
 
-  const uniqueDomains = useMemo(() => Array.from(new Set(ALL_PROJECT_BRIEFS.map((b) => b.domain))).sort(), []);
+  const uniqueDomains = useMemo(() => Array.from(new Set(BRIEF_LIST.map((b) => b.domain))).sort(), []);
 
   const filteredLibrary = useMemo(() => {
     // Skill links with no matching brief fall back to the whole library (the banner says so).
-    const base = skillBriefs && skillBriefs.length > 0 ? skillBriefs : ALL_PROJECT_BRIEFS;
+    const base = skillBriefs && skillBriefs.length > 0 ? skillBriefs : BRIEF_LIST;
     const list = base.filter((b) => {
       if (selectedDomain !== 'all' && b.domain !== selectedDomain) return false;
       if (selectedDiff   !== 'all' && b.difficulty !== selectedDiff) return false;
@@ -182,7 +186,7 @@ export function BuildBriefsPage() {
 
   const domainCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    ALL_PROJECT_BRIEFS.forEach((b) => { counts[b.domain] = (counts[b.domain] || 0) + 1; });
+    BRIEF_LIST.forEach((b) => { counts[b.domain] = (counts[b.domain] || 0) + 1; });
     return counts;
   }, []);
 
@@ -205,7 +209,7 @@ export function BuildBriefsPage() {
             </h1>
           </div>
           <p className="text-[16px] text-silver mt-3 max-w-2xl leading-relaxed">
-            <span className="text-white">{ALL_PROJECT_BRIEFS.length} project briefs</span>, each with a design, milestones, self-checks and a resume line. Pick the ones that build the skills your target jobs ask for.
+            <span className="text-white">{BRIEF_LIST.length} project briefs</span>, each with a design, milestones, self-checks and a resume line. Pick the ones that build the skills your target jobs ask for.
           </p>
         </div>
 
@@ -291,7 +295,7 @@ export function BuildBriefsPage() {
       {!canPersonalise && !skillFilter && !incomingQuery && (
         <div className="rounded-xl border border-charcoal bg-near-black px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-[14.5px] text-silver">
-            Showing all {ALL_PROJECT_BRIEFS.length} briefs. <span className="text-white">Sign in and scan your resume</span> to see the few projects that close your own gaps.
+            Showing all {BRIEF_LIST.length} briefs. <span className="text-white">Sign in and scan your resume</span> to see the few projects that close your own gaps.
           </p>
           <Link to="/tools/resume-checker" className="text-[14px] font-semibold text-sky hover:underline shrink-0">Check my resume →</Link>
         </div>
@@ -398,7 +402,7 @@ export function BuildBriefsPage() {
             activeTab === 'library' ? 'border-sky text-sky' : 'border-transparent text-silver hover:text-white'
           }`}
         >
-          All briefs ({ALL_PROJECT_BRIEFS.length})
+          All briefs ({BRIEF_LIST.length})
         </button>
       </div>
 
@@ -414,7 +418,7 @@ export function BuildBriefsPage() {
                 index={idx}
                 isSaved={plan.isInPlan(brief.id)}
                 coverageSkills={coverageInfo?.skillsCovered}
-                onOpen={() => setActiveBrief(brief)}
+                onOpen={() => openBrief(brief)}
                 onToggleSave={handleToggleSave}
                 onCopyBullet={handleCopyBullet}
                 copied={!!copyStatus[brief.id]}
@@ -497,7 +501,7 @@ export function BuildBriefsPage() {
                 key={brief.id}
                 brief={brief}
                 isSaved={plan.isInPlan(brief.id)}
-                onOpen={() => setActiveBrief(brief)}
+                onOpen={() => openBrief(brief)}
                 onToggleSave={handleToggleSave}
                 onCopyBullet={handleCopyBullet}
                 copied={!!copyStatus[brief.id]}
@@ -521,12 +525,14 @@ export function BuildBriefsPage() {
 
       {/* Detail Modal */}
       {activeBrief && (
-        <BriefDetailModal
-          brief={activeBrief}
-          onClose={() => setActiveBrief(null)}
-          isSaved={plan.isInPlan(activeBrief.id)}
-          onToggleSave={handleToggleSave}
-        />
+        <React.Suspense fallback={null}>
+          <BriefDetailModal
+            brief={activeBrief}
+            onClose={() => setActiveBrief(null)}
+            isSaved={plan.isInPlan(activeBrief.id)}
+            onToggleSave={handleToggleSave}
+          />
+        </React.Suspense>
       )}
       </div>
     </div>

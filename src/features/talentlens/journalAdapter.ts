@@ -1,7 +1,8 @@
 import type { RecordAuditInput } from '@/features/journal/auditRecorder';
 import type { Gap, EvidenceSpan, ScoreBreakdownItem, Uuid } from '@/domain/types';
 import { makeGapId } from '@/domain/ids';
-import { formatCompetencyName, type analyzeRoleMatch } from '@/pages/demo/talentLensEngine';
+import type { analyzeRoleMatch } from '@/pages/demo/talentLensEngine';
+import { formatCompetencyName } from '@/pages/demo/talentLensUi';
 
 export type TalentLensAnalysisResult = ReturnType<typeof analyzeRoleMatch>;
 

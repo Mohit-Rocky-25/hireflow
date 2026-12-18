@@ -19,6 +19,7 @@ import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
 import { HeroScan } from '../features/landing/HeroScan';
 import { MotionConfig, motion } from 'motion/react';
+import { prefetchMainTools } from '../lib/perf/prefetchTools';
 import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor, useIntroDone } from '../features/landing/landingMotion';
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
@@ -33,6 +34,10 @@ const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 export function LandingPage() {
   const heroRef = useRef<HTMLElement>(null);
   const play = useIntroDone();
+  // Once the opening animation is done, fetch the main tools' code in the background.
+  React.useEffect(() => {
+    if (play) prefetchMainTools();
+  }, [play]);
   return (
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-volt selection:text-black">

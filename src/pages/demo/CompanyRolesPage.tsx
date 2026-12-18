@@ -11,14 +11,6 @@ import { Check, Star } from 'lucide-react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { careers } from '../../careers-core';
 import type { FresherProgram } from '../../careers-core';
-import {
-  deepAnalyzeCompetency,
-  computeScore,
-  generateImprovementPlan,
-  runMarketIntelligenceEngine,
-  analyzeRoleMatch,
-  roleJdText,
-} from './talentLensEngine';
 import { COMPANIES, findCompanyBySlug, type Company, type Role } from './talentLensData';
 import { useTalentLensStore, setCompaniesResolver } from './useTalentLensStore';
 import { useProfileStore } from '../../store/profileStore';
@@ -34,7 +26,9 @@ import { FresherProgramCard } from './components/FresherProgramCard';
 import { sortRolesForStudent, fresherCompanyRoles } from './engine/roleOrder';
 import { ExperiencedRoleCard } from './components/ExperiencedRoleCard';
 import { TargetRoleActionPanel } from './components/TargetRoleActionPanel';
-import { AnalysisResultView } from './components/AnalysisResultView';
+// The scoring engine and report load only when an evaluation runs or a report is open.
+const AnalysisResultSection = React.lazy(() => import('./components/AnalysisResultSection'));
+const loadEngine = () => import('./talentLensEngine');
 import { CompanyLogo } from '../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../components/common/DataProvenanceModal';
 import { ReportErrorModal } from '../../components/common/ReportErrorModal';
@@ -275,8 +269,9 @@ export function CompanyRolesPage() {
     setAnalysisPhase('Reading your resume against this role...');
 
     // Yield one frame so the button shows its busy state; the analysis itself is synchronous.
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
+        const { analyzeRoleMatch, roleJdText } = await loadEngine();
         const analysisResult = analyzeRoleMatch(resumeText, company, selectedRole);
         setResult(analysisResult);
         setAnalysisPhase('');
@@ -720,17 +715,18 @@ export function CompanyRolesPage() {
                 </div>
               </div>
             )}
-            <AnalysisResultView
-              result={result}
-              selectedRole={selectedRole}
-              company={company}
-              audit={latestTlAuditEntry}
-              resumeText={resumeText}
-              jdText={selectedRole ? selectedRole.fullText || roleJdText(selectedRole, company.name) : undefined}
-              onBackToRoles={handleBackToRoles}
-              onChangeCompany={handleChangeCompany}
-              onNewResume={handleNewResume}
-            />
+            <React.Suspense fallback={<div role="status" className="py-16 text-center text-sm text-silver">Preparing your report…</div>}>
+              <AnalysisResultSection
+                result={result}
+                selectedRole={selectedRole}
+                company={company}
+                audit={latestTlAuditEntry}
+                resumeText={resumeText}
+                onBackToRoles={handleBackToRoles}
+                onChangeCompany={handleChangeCompany}
+                onNewResume={handleNewResume}
+              />
+            </React.Suspense>
           </div>
         )}
 
