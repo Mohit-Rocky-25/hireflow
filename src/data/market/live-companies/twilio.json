@@ -7,8 +7,8 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-18T05:28:33.632Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-19T05:16:59.524Z",
+  "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -22,7 +22,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -66,7 +66,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -101,62 +101,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8001804",
-      "title": "Senior Engineering Manager (L5)",
-      "level": "Engineering Manager",
-      "desc": "Senior Engineering Manager (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Distributed Systems and CI/CD Pipelines. It asks for 14+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8001804",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d1e4eea8aecad1e060d7e1311cb3e0299995c01f4ca4136d04f67c7690a53033",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [
-        "Generative AI",
-        "Go",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Machine Learning",
-        "AWS"
-      ],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "Generative AI",
-        "Go",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Machine Learning",
-        "AWS"
-      ],
-      "facts": {
-        "yearsMin": 14
-      }
-    },
-    {
       "id": "gh-8406767",
       "title": "Senior Manager, Software Engineering (L5)",
       "level": "Engineering Manager",
@@ -166,7 +110,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -227,7 +171,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -271,7 +215,7 @@
       "department": "Engineering",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -330,70 +274,6 @@
       }
     },
     {
-      "id": "gh-8028473",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
-      "id": "gh-8486142",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on SQL, REST APIs and Root Cause Analysis & Debugging.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "SQL",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8414242",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
@@ -403,7 +283,7 @@
       "department": "Services",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -459,7 +339,7 @@
       "department": "Customer Support",
       "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-      "lastVerified": "2026-12-18T05:28:33.632Z",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
       "confidence": "high",
       "status": "verified",
@@ -503,6 +383,70 @@
       ],
       "facts": {
         "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8486142",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on SQL, REST APIs and Root Cause Analysis & Debugging.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "SQL",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8028473",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "source": "Official Twilio India Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "lastVerified": "2026-12-19T05:16:59.524Z",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "confidence": "high",
+      "status": "verified",
+      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "preferredSkills": [],
+      "toolsAndTech": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     }
   ]
