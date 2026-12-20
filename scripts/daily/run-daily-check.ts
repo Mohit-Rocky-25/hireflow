@@ -282,6 +282,8 @@ async function main() {
           const reqHost = new URL(u).hostname.replace(/^www\./, '');
           const finalHost = r.finalUrl ? new URL(r.finalUrl).hostname.replace(/^www\./, '') : reqHost;
           const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
+          // One machine-readable line per URL, so a reviewer (or a script) can record each link's real status.
+          console.log(`BRIEF_LINK_RESULT ${JSON.stringify({ url: u, status: r.status ?? null, finalUrl: r.finalUrl ?? null, ok: okStatus && sameDomain })}`);
           if (!okStatus || !sameDomain) {
             failed++;
             console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
