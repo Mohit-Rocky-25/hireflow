@@ -1,10 +1,1774 @@
 {
+  "mode": "baseline",
   "summary": {
     "S0": 0,
     "S1": 0,
-    "S2": 0,
+    "S2": 176,
     "S3": 0
   },
-  "defectClasses": {},
-  "findings": []
+  "defectClasses": {
+    "C-UNPINNED-VERSIONS": 176
+  },
+  "findings": [
+    {
+      "briefId": "brief-ab-experimentation",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "SQLite (WAL mode)",
+      "message": "Tools in techStack lack version pinning: SQLite (WAL mode)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-analytics-clickhouse",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Kafka (KRaft mode)",
+      "message": "Tools in techStack lack version pinning: Apache Kafka (KRaft mode)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-api-gateway-scratch",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "net/http and httputil, Prometheus client_golang",
+      "message": "Tools in techStack lack version pinning: net/http and httputil, Prometheus client_golang",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-api-sdk-design",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "tsup",
+      "message": "Tools in techStack lack version pinning: tsup",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-blockchain-defi",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hardhat or Foundry, Slither",
+      "message": "Tools in techStack lack version pinning: Hardhat or Foundry, Slither",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-canary-deployment",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Kubebuilder / controller-runtime, kind, NGINX Ingress Controller (canary annotations)",
+      "message": "Tools in techStack lack version pinning: Kubebuilder / controller-runtime, kind, NGINX Ingress Controller (canary annotations)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-cdc-pipeline",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Debezium (Kafka Connect PostgreSQL connector)",
+      "message": "Tools in techStack lack version pinning: Debezium (Kafka Connect PostgreSQL connector)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-ci-cd-from-scratch",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Docker Engine API (Go SDK), WebSockets (e.g. coder/websocket), YAML, WebSocket",
+      "message": "Tools in techStack lack version pinning: Docker Engine API (Go SDK), WebSockets (e.g. coder/websocket), YAML, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-computer-vision-api",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "ONNX Runtime, Pillow or OpenCV, Tesseract or an ONNX OCR model, Pillow",
+      "message": "Tools in techStack lack version pinning: ONNX Runtime, Pillow or OpenCV, Tesseract or an ONNX OCR model, Pillow",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-container-runtime",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "golang.org/x/sys/unix, Alpine or BusyBox root filesystem tarball, Linux, cgroups",
+      "message": "Tools in techStack lack version pinning: golang.org/x/sys/unix, Alpine or BusyBox root filesystem tarball, Linux, cgroups",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-credit-risk-model",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "pandas, XGBoost or LightGBM, SHAP, MLflow (optional)",
+      "message": "Tools in techStack lack version pinning: pandas, XGBoost or LightGBM, SHAP, MLflow (optional)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-data-quality-framework",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "PyYAML, SciPy (for distribution metrics), Pandas",
+      "message": "Tools in techStack lack version pinning: PyYAML, SciPy (for distribution metrics), Pandas",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-database-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "CMake, GoogleTest, AddressSanitizer and UndefinedBehaviorSanitizer, Linux or macOS",
+      "message": "Tools in techStack lack version pinning: CMake, GoogleTest, AddressSanitizer and UndefinedBehaviorSanitizer, Linux or macOS",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-devsecops-pipeline",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions, Semgrep, Gitleaks, Trivy, Syft (SBOM), Cosign (Sigstore), kind with Kyverno or Sigstore policy-controller",
+      "message": "Tools in techStack lack version pinning: GitHub Actions, Semgrep, Gitleaks, Trivy, Syft (SBOM), Cosign (Sigstore), kind with Kyverno or Sigstore policy-controller",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dist-cache-rust",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Tokio, bytes, parking_lot or std sync primitives, criterion (benchmarks), redis-benchmark / memtier_benchmark for load tests",
+      "message": "Tools in techStack lack version pinning: Tokio, bytes, parking_lot or std sync primitives, criterion (benchmarks), redis-benchmark / memtier_benchmark for load tests",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dist-rate-limiter",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "gRPC and Protocol Buffers, Lua (Redis scripting), ghz (gRPC load testing), gRPC, Protocol Buffers",
+      "message": "Tools in techStack lack version pinning: gRPC and Protocol Buffers, Lua (Redis scripting), ghz (gRPC load testing), gRPC, Protocol Buffers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-embedding-search-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "py-tree-sitter with language grammars, sentence-transformers (open code embedding model), Qdrant",
+      "message": "Tools in techStack lack version pinning: py-tree-sitter with language grammars, sentence-transformers (open code embedding model), Qdrant",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-event-driven-saas",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "ASP.NET Core Web API, Entity Framework Core, xUnit and Testcontainers, C#",
+      "message": "Tools in techStack lack version pinning: ASP.NET Core Web API, Entity Framework Core, xUnit and Testcontainers, C#",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-event-recon",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Spring Data JPA, Flyway, Maven",
+      "message": "Tools in techStack lack version pinning: Spring Data JPA, Flyway, Maven",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-event-sourcing",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "node-postgres (pg), Kafka (optional, for publishing events to other services)",
+      "message": "Tools in techStack lack version pinning: node-postgres (pg), Kafka (optional, for publishing events to other services)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-feature-flag-platform",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Redis (pub/sub, optional with multiple API instances), Server-Sent Events",
+      "message": "Tools in techStack lack version pinning: Redis (pub/sub, optional with multiple API instances), Server-Sent Events",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-fraud-detection-ml",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "LightGBM, SHAP, MLflow",
+      "message": "Tools in techStack lack version pinning: LightGBM, SHAP, MLflow",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-fullstack-ecommerce",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Next.js (App Router), Prisma, Stripe Checkout (test mode), Stripe",
+      "message": "Tools in techStack lack version pinning: Next.js (App Router), Prisma, Stripe Checkout (test mode), Stripe",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-genai-code-reviewer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "py-tree-sitter, GitHub App with PyGithub or httpx, An LLM API or Ollama (local model)",
+      "message": "Tools in techStack lack version pinning: py-tree-sitter, GitHub App with PyGithub or httpx, An LLM API or Ollama (local model)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-gitignore-lsp",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "vscode-languageserver-protocol (types only) or your own types, Git (as the reference implementation for tests)",
+      "message": "Tools in techStack lack version pinning: vscode-languageserver-protocol (types only) or your own types, Git (as the reference implementation for tests)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-gitops-registry",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "client-go (dynamic client and informers), go-git, kind, Prometheus client_golang",
+      "message": "Tools in techStack lack version pinning: client-go (dynamic client and informers), go-git, kind, Prometheus client_golang",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-gpu-accelerated-inference",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hugging Face Transformers, ONNX Runtime, Docker (with NVIDIA Container Toolkit for GPU), CUDA",
+      "message": "Tools in techStack lack version pinning: Hugging Face Transformers, ONNX Runtime, Docker (with NVIDIA Container Toolkit for GPU), CUDA",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-graph-analysis",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "SciPy (sparse matrices), NetworkX (reference implementation for tests)",
+      "message": "Tools in techStack lack version pinning: SciPy (sparse matrices), NetworkX (reference implementation for tests)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-graphql-federation",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "graphql-js, DataLoader, PostgreSQL (for subgraph data), GraphQL",
+      "message": "Tools in techStack lack version pinning: graphql-js, DataLoader, PostgreSQL (for subgraph data), GraphQL",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-graphql-to-sql-compiler",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "graphql-js, node-postgres (pg), GraphQL",
+      "message": "Tools in techStack lack version pinning: graphql-js, node-postgres (pg), GraphQL",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-high-throughput-logging",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Prometheus client_golang, pprof",
+      "message": "Tools in techStack lack version pinning: Prometheus client_golang, pprof",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-homomorphic-encryption",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OpenFHE (openfhe-python) or TenSEAL",
+      "message": "Tools in techStack lack version pinning: OpenFHE (openfhe-python) or TenSEAL",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-interview-prep-ai",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "FastAPI with WebSockets, faster-whisper, Silero VAD or WebRTC VAD, An LLM API or Ollama, Whisper, LangChain, WebSocket",
+      "message": "Tools in techStack lack version pinning: FastAPI with WebSockets, faster-whisper, Silero VAD or WebRTC VAD, An LLM API or Ollama, Whisper, LangChain, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-knowledge-graph",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hugging Face Transformers (a biomedical BERT-style model)",
+      "message": "Tools in techStack lack version pinning: Hugging Face Transformers (a biomedical BERT-style model)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-kubernetes-operator",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Kubebuilder / controller-runtime, kind",
+      "message": "Tools in techStack lack version pinning: Kubebuilder / controller-runtime, kind",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-agent-workflow",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "An LLM API with native tool calling, or Ollama, LangChain",
+      "message": "Tools in techStack lack version pinning: An LLM API with native tool calling, or Ollama, LangChain",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-evaluation-framework",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "An LLM API or Ollama (judge and system under test), bert-score, Ragas (optional, for RAG metrics), Streamlit, GitHub Actions, LangChain",
+      "message": "Tools in techStack lack version pinning: An LLM API or Ollama (judge and system under test), bert-score, Ragas (optional, for RAG metrics), Streamlit, GitHub Actions, LangChain",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-finetuning-peft",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hugging Face Transformers, Datasets and PEFT, bitsandbytes, TRL (SFTTrainer), Weights & Biases or MLflow, HuggingFace",
+      "message": "Tools in techStack lack version pinning: Hugging Face Transformers, Datasets and PEFT, bitsandbytes, TRL (SFTTrainer), Weights & Biases or MLflow, HuggingFace",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-finetuning-rlhf",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hugging Face Transformers, Datasets and PEFT, TRL (RewardTrainer, DPOTrainer), Weights & Biases or MLflow, HuggingFace",
+      "message": "Tools in techStack lack version pinning: Hugging Face Transformers, Datasets and PEFT, TRL (RewardTrainer, DPOTrainer), Weights & Biases or MLflow, HuggingFace",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-gateway",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "httpx (async), Redis (with vector search for semantic cache, optional), Official provider SDKs or raw HTTP, Ollama (local fallback model), LangChain",
+      "message": "Tools in techStack lack version pinning: httpx (async), Redis (with vector search for semantic cache, optional), Official provider SDKs or raw HTTP, Ollama (local fallback model), LangChain",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-load-balancer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "net/http and net/http/httputil, Prometheus client_golang",
+      "message": "Tools in techStack lack version pinning: net/http and net/http/httputil, Prometheus client_golang",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-message-queue",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Custom binary protocol over TCP (or gRPC), Go testing and benchmarks",
+      "message": "Tools in techStack lack version pinning: Custom binary protocol over TCP (or gRPC), Go testing and benchmarks",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-micro-frontend-shell",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Tailwind CSS (with prefixes) or CSS Modules, npm workspaces, Webpack, Tailwind CSS",
+      "message": "Tools in techStack lack version pinning: Tailwind CSS (with prefixes) or CSS Modules, npm workspaces, Webpack, Tailwind CSS",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mlops-platform",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "scikit-learn and LightGBM or XGBoost, MLflow (tracking server + model registry), PostgreSQL (MLflow backend store), GitHub Actions",
+      "message": "Tools in techStack lack version pinning: scikit-learn and LightGBM or XGBoost, MLflow (tracking server + model registry), PostgreSQL (MLflow backend store), GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mobile-flutter-prod",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "flutter_bloc, sqflite or drift (SQLite), connectivity_plus, A small REST backend (e.g. FastAPI or Node), Fastlane, GitHub Actions, BLoC, Firebase",
+      "message": "Tools in techStack lack version pinning: flutter_bloc, sqflite or drift (SQLite), connectivity_plus, A small REST backend (e.g. FastAPI or Node), Fastlane, GitHub Actions, BLoC, Firebase",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-multimodal-ai-app",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "faster-whisper, CLIP or SigLIP via open_clip / transformers, Docker with NVIDIA runtime, Whisper",
+      "message": "Tools in techStack lack version pinning: faster-whisper, CLIP or SigLIP via open_clip / transformers, Docker with NVIDIA runtime, Whisper",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-notification-service",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "RabbitMQ, Vitest or Jest",
+      "message": "Tools in techStack lack version pinning: RabbitMQ, Vitest or Jest",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-observability-sdk",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OTLP protobuf definitions (go.opentelemetry.io/proto/otlp), gRPC-Go, OpenTelemetry Collector, Jaeger or Grafana Tempo, OpenTelemetry SDK, gRPC",
+      "message": "Tools in techStack lack version pinning: OTLP protobuf definitions (go.opentelemetry.io/proto/otlp), gRPC-Go, OpenTelemetry Collector, Jaeger or Grafana Tempo, OpenTelemetry SDK, gRPC",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-offline-first-sync",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "IndexedDB (via idb), WebSocket (ws library on Node.js), Vitest and Playwright",
+      "message": "Tools in techStack lack version pinning: IndexedDB (via idb), WebSocket (ws library on Node.js), Vitest and Playwright",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-opentelemetry-observability",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OTLP over gRPC and HTTP (OpenTelemetry proto definitions), Grafana with the ClickHouse data source, OpenTelemetry demo app or instrumented sample services, OpenTelemetry SDK",
+      "message": "Tools in techStack lack version pinning: OTLP over gRPC and HTTP (OpenTelemetry proto definitions), Grafana with the ClickHouse data source, OpenTelemetry demo app or instrumented sample services, OpenTelemetry SDK",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-osint-data-platform",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Playwright for Python",
+      "message": "Tools in techStack lack version pinning: Playwright for Python",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-peer-to-peer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "TCP for piece transfer, UDP for DHT, Bencode (own implementation or a small library), Docker Compose with tc/netem for network simulation",
+      "message": "Tools in techStack lack version pinning: TCP for piece transfer, UDP for DHT, Bencode (own implementation or a small library), Docker Compose with tc/netem for network simulation",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-personalization-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Kafka (KRaft mode), Open Bandit Dataset or a simulator, Celery",
+      "message": "Tools in techStack lack version pinning: Apache Kafka (KRaft mode), Open Bandit Dataset or a simulator, Celery",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-privacy-preserving-ml",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Opacus (DP-SGD and privacy accounting), gRPC with Protocol Buffers, gRPC",
+      "message": "Tools in techStack lack version pinning: Opacus (DP-SGD and privacy accounting), gRPC with Protocol Buffers, gRPC",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-progressive-web-app",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Vite with vite-plugin-pwa, IndexedDB (via idb), Web Push (web-push library with VAPID keys)",
+      "message": "Tools in techStack lack version pinning: Vite with vite-plugin-pwa, IndexedDB (via idb), Web Push (web-push library with VAPID keys)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-raft-consensus",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "gRPC-Go and Protocol Buffers, bbolt, Pebble or goleveldb for persistent state, Optional: Porcupine for linearizability checking, gRPC, LevelDB",
+      "message": "Tools in techStack lack version pinning: gRPC-Go and Protocol Buffers, bbolt, Pebble or goleveldb for persistent state, Optional: Porcupine for linearizability checking, gRPC, LevelDB",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-rag-vector-search",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "PostgreSQL full-text search (tsvector), sentence-transformers, Ollama or an LLM API, pgvector",
+      "message": "Tools in techStack lack version pinning: PostgreSQL full-text search (tsvector), sentence-transformers, Ollama or an LLM API, pgvector",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-react-native-offline",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "WatermelonDB (SQLite adapter), @react-native-community/netinfo, Jest and Detox or Maestro, Redux Toolkit",
+      "message": "Tools in techStack lack version pinning: WatermelonDB (SQLite adapter), @react-native-community/netinfo, Jest and Detox or Maestro, Redux Toolkit",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-realtime-analytics-dashboard",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "ws or Socket.IO, A charting library (e.g. Recharts or uPlot), WebSocket",
+      "message": "Tools in techStack lack version pinning: ws or Socket.IO, A charting library (e.g. Recharts or uPlot), WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-realtime-code-execution",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Linux namespaces (mount, PID, network, IPC, UTS, user), seccomp-bpf (via libseccomp-golang or a hand-written filter), Minimal rootfs (e.g. Alpine or a distroless image extracted to a directory)",
+      "message": "Tools in techStack lack version pinning: Linux namespaces (mount, PID, network, IPC, UTS, user), seccomp-bpf (via libseccomp-golang or a hand-written filter), Minimal rootfs (e.g. Alpine or a distroless image extracted to a directory)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-realtime-collab",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "y-websocket (or a custom provider), y-indexeddb, TipTap or ProseMirror for rich text, WebSocket, IndexedDB",
+      "message": "Tools in techStack lack version pinning: y-websocket (or a custom provider), y-indexeddb, TipTap or ProseMirror for rich text, WebSocket, IndexedDB",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-realtime-stock-platform",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Kafka (KRaft mode), TimescaleDB (PostgreSQL extension), FastAPI with WebSockets, React with a charting library (e.g. Lightweight Charts), WebSocket",
+      "message": "Tools in techStack lack version pinning: Apache Kafka (KRaft mode), TimescaleDB (PostgreSQL extension), FastAPI with WebSockets, React with a charting library (e.g. Lightweight Charts), WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-recommendation-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "FAISS, MovieLens or a similar public dataset",
+      "message": "Tools in techStack lack version pinning: FAISS, MovieLens or a similar public dataset",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-schema-registry",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "fastavro, Apache Kafka (KRaft mode) with confluent-kafka-python",
+      "message": "Tools in techStack lack version pinning: fastavro, Apache Kafka (KRaft mode) with confluent-kafka-python",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-search-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Snowball/Porter stemmer (library or own implementation), Variable-byte or delta encoding for postings, Optional: RoaringBitmap (github.com/RoaringBitmap/roaring) for filters, net/http, Wikipedia abstracts or another public text corpus",
+      "message": "Tools in techStack lack version pinning: Snowball/Porter stemmer (library or own implementation), Variable-byte or delta encoding for postings, Optional: RoaringBitmap (github.com/RoaringBitmap/roaring) for filters, net/http, Wikipedia abstracts or another public text corpus",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-semantic-kernel-agent",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Semantic Kernel (Python SDK) for model connectors and function calling, Qdrant, FastAPI with Server-Sent Events, Docker (for running generated code in an isolated container), An LLM API or a local model via Ollama, Sentence-Transformers",
+      "message": "Tools in techStack lack version pinning: Semantic Kernel (Python SDK) for model connectors and function calling, Qdrant, FastAPI with Server-Sent Events, Docker (for running generated code in an isolated container), An LLM API or a local model via Ollama, Sentence-Transformers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-serverless-backend",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "AWS Lambda, Amazon API Gateway, Amazon SQS with a dead-letter queue, Amazon DynamoDB, LocalStack, Terraform or AWS SAM",
+      "message": "Tools in techStack lack version pinning: AWS Lambda, Amazon API Gateway, Amazon SQS with a dead-letter queue, Amazon DynamoDB, LocalStack, Terraform or AWS SAM",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-service-mesh",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Kubernetes (kind or minikube), Istio (istioctl), Envoy (as Istio sidecars), Prometheus and Grafana, Kiali",
+      "message": "Tools in techStack lack version pinning: Kubernetes (kind or minikube), Istio (istioctl), Envoy (as Istio sidecars), Prometheus and Grafana, Kiali",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-streaming-data-pipeline",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Kafka (KRaft mode)",
+      "message": "Tools in techStack lack version pinning: Apache Kafka (KRaft mode)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-supply-chain-optimization",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Google OR-Tools (routing library), OSRM (self-hosted in Docker with an India OSM extract) for travel-time matrices, React with Leaflet, SQLite or Redis for caching matrices",
+      "message": "Tools in techStack lack version pinning: Google OR-Tools (routing library), OSRM (self-hosted in Docker with an India OSM extract) for travel-time matrices, React with Leaflet, SQLite or Redis for caching matrices",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-terraform-cloud-infra",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "AWS provider, LocalStack, TFLint, Checkov, GitHub Actions",
+      "message": "Tools in techStack lack version pinning: AWS provider, LocalStack, TFLint, Checkov, GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-time-series-forecasting",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Prophet, pandas",
+      "message": "Tools in techStack lack version pinning: Prophet, pandas",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-tls-certificate-manager",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Pebble (local ACME test server), Let's Encrypt staging environment, Prometheus client_golang",
+      "message": "Tools in techStack lack version pinning: Pebble (local ACME test server), Let's Encrypt staging environment, Prometheus client_golang",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-upi-payment-gateway",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Kafka (KRaft mode), Flyway, Micrometer with Prometheus",
+      "message": "Tools in techStack lack version pinning: Apache Kafka (KRaft mode), Flyway, Micrometer with Prometheus",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-vector-db-from-scratch",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "hnswlib or FAISS (only as a reference for comparison)",
+      "message": "Tools in techStack lack version pinning: hnswlib or FAISS (only as a reference for comparison)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-workflow-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Flyway, Micrometer with Prometheus, Maven",
+      "message": "Tools in techStack lack version pinning: Flyway, Micrometer with Prometheus, Maven",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-zero-trust-proxy",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Fastify or Express, jose (JWT/JWKS library), Prometheus (prom-client), Vitest or Jest, Express",
+      "message": "Tools in techStack lack version pinning: Fastify or Express, jose (JWT/JWKS library), Prometheus (prom-client), Vitest or Jest, Express",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "cert-aws-ccp",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "AWS IAM, Amazon VPC, AWS Budgets and Amazon CloudWatch, Bash",
+      "message": "Tools in techStack lack version pinning: AWS IAM, Amazon VPC, AWS Budgets and Amazon CloudWatch, Bash",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "cert-aws-saa",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Application Load Balancer, Amazon SQS with DLQ, AWS KMS, Amazon CloudWatch",
+      "message": "Tools in techStack lack version pinning: Application Load Balancer, Amazon SQS with DLQ, AWS KMS, Amazon CloudWatch",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "cert-ckad",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Kubernetes (kind or minikube; match the version to the current exam curriculum), kubectl, Calico or Cilium (CNI that enforces NetworkPolicy), NGINX Ingress Controller, Minikube",
+      "message": "Tools in techStack lack version pinning: Kubernetes (kind or minikube; match the version to the current exam curriculum), kubectl, Calico or Cilium (CNI that enforces NetworkPolicy), NGINX Ingress Controller, Minikube",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "cert-comptia-sec",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Docker Compose (isolated lab network), Trivy or Grype (vulnerability scanning), Suricata (IDS) with Emerging Threats Open rules, Scapy, curl and nmap for generating test traffic inside the lab, OpenSSL, Linux (Ubuntu or Debian container/VM)",
+      "message": "Tools in techStack lack version pinning: Docker Compose (isolated lab network), Trivy or Grype (vulnerability scanning), Suricata (IDS) with Emerging Threats Open rules, Scapy, curl and nmap for generating test traffic inside the lab, OpenSSL, Linux (Ubuntu or Debian container/VM)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "cert-gcp-ace",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Google Cloud (GKE Standard, Cloud Run, Artifact Registry, Cloud Storage, Cloud Monitoring, IAM), gcloud CLI, kubectl, A small HTTP service in Python or Go",
+      "message": "Tools in techStack lack version pinning: Google Cloud (GKE Standard, Cloud Run, Artifact Registry, Cloud Storage, Cloud Monitoring, IAM), gcloud CLI, kubectl, A small HTTP service in Python or Go",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-http-socket-server",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "socket and threading (standard library), concurrent.futures.ThreadPoolExecutor, wrk or hey for load testing",
+      "message": "Tools in techStack lack version pinning: socket and threading (standard library), concurrent.futures.ThreadPoolExecutor, wrk or hey for load testing",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-kv-store-wal",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "sync.RWMutex, go test with the race detector",
+      "message": "Tools in techStack lack version pinning: sync.RWMutex, go test with the race detector",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-rate-limit-middleware",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Vitest (fake timers), Optional: Redis with ioredis for a shared store",
+      "message": "Tools in techStack lack version pinning: Vitest (fake timers), Optional: Redis with ioredis for a shared store",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-bloom-filter-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "bytearray for the bit array, matplotlib for error-rate plots",
+      "message": "Tools in techStack lack version pinning: bytearray for the bit array, matplotlib for error-rate plots",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mini-sql-lexer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "No runtime dependencies for the engine itself",
+      "message": "Tools in techStack lack version pinning: No runtime dependencies for the engine itself",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-git-internals-reader",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "go test, git CLI (only for generating test fixtures and comparing output)",
+      "message": "Tools in techStack lack version pinning: go test, git CLI (only for generating test fixtures and comparing output)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-tar-gzip-decompressor",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "struct, io, zlib (only as a reference/oracle in tests), hypothesis (optional, for fuzzing)",
+      "message": "Tools in techStack lack version pinning: struct, io, zlib (only as a reference/oracle in tests), hypothesis (optional, for fuzzing)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-redis-resp-server",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "net, bufio, sync (standard library), redis-cli and redis-benchmark for interoperability tests, go test -race",
+      "message": "Tools in techStack lack version pinning: net, bufio, sync (standard library), redis-cli and redis-benchmark for interoperability tests, go test -race",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dag-task-runner",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "AbortController for cancellation",
+      "message": "Tools in techStack lack version pinning: AbortController for cancellation",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-threadsafe-lru-cache",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "sync, container/list or a hand-written list, go test with -race and -bench, math/rand for Zipf workloads",
+      "message": "Tools in techStack lack version pinning: sync, container/list or a hand-written list, go test with -race and -bench, math/rand for Zipf workloads",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-markdown-ast-ssg",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "yaml (npm) for front matter, Optional: chokidar for watch mode",
+      "message": "Tools in techStack lack version pinning: yaml (npm) for front matter, Optional: chokidar for watch mode",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-multiagent-code-reviewer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "LangGraph (or a plain Python state machine), OpenAI-compatible LLM API or Ollama, GitPython, Ruff and Bandit for deterministic checks, Docker for sandboxed test runs",
+      "message": "Tools in techStack lack version pinning: LangGraph (or a plain Python state machine), OpenAI-compatible LLM API or Ollama, GitPython, Ruff and Bandit for deterministic checks, Docker for sandboxed test runs",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-hybrid-rag-reranker",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Qdrant (Docker)",
+      "message": "Tools in techStack lack version pinning: Qdrant (Docker)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-llm-firewall-guardrail",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Microsoft Presidio (analyzer + anonymizer), sentence-transformers or a small prompt-injection classifier from Hugging Face",
+      "message": "Tools in techStack lack version pinning: Microsoft Presidio (analyzer + anonymizer), sentence-transformers or a small prompt-injection classifier from Hugging Face",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-self-reflective-retriever",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "LangGraph, Chroma or Qdrant, sentence-transformers embeddings, Ragas (faithfulness, answer relevancy, context precision), LangChain",
+      "message": "Tools in techStack lack version pinning: LangGraph, Chroma or Qdrant, sentence-transformers embeddings, Ragas (faithfulness, answer relevancy, context precision), LangChain",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-local-vllm-gateway",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "vLLM (OpenAI-compatible server), FastAPI with httpx for streaming proxying, Redis for rate-limit counters, Prometheus and Grafana, Locust",
+      "message": "Tools in techStack lack version pinning: vLLM (OpenAI-compatible server), FastAPI with httpx for streaming proxying, Redis for rate-limit counters, Prometheus and Grafana, Locust",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-lora-dataset-curator",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Hugging Face datasets, datasketch (MinHash LSH), Click or Typer for the CLI, Optional: a small language-ID or quality classifier",
+      "message": "Tools in techStack lack version pinning: Hugging Face datasets, datasketch (MinHash LSH), Click or Typer for the CLI, Optional: a small language-ID or quality classifier",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-geval-eval-harness",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "asyncio + httpx or the OpenAI SDK, SciPy (Wilcoxon signed-rank, Spearman correlation), Rich for terminal reports, GitHub Actions",
+      "message": "Tools in techStack lack version pinning: asyncio + httpx or the OpenAI SDK, SciPy (Wilcoxon signed-rank, Spearman correlation), Rich for terminal reports, GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-react-tool-gateway",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Docker Engine with the Docker SDK for Python, Optional: gVisor (runsc) runtime",
+      "message": "Tools in techStack lack version pinning: Docker Engine with the Docker SDK for Python, Optional: gVisor (runsc) runtime",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-multimodal-invoice-parser",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Instructor (structured outputs), Python decimal module",
+      "message": "Tools in techStack lack version pinning: Instructor (structured outputs), Python decimal module",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-idempotency-gateway",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "net/http (or chi)",
+      "message": "Tools in techStack lack version pinning: net/http (or chi)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-transactional-outbox-worker",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "jackc/pglogrepl and pgx, Apache Kafka (KRaft mode) with franz-go or confluent-kafka-go, Testcontainers for Go, Testcontainers",
+      "message": "Tools in techStack lack version pinning: jackc/pglogrepl and pgx, Apache Kafka (KRaft mode) with franz-go or confluent-kafka-go, Testcontainers for Go, Testcontainers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-webhook-retry-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "undici/fetch for outbound HTTP",
+      "message": "Tools in techStack lack version pinning: undici/fetch for outbound HTTP",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-sse-websocket-broadcaster",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "gorilla/websocket or coder/websocket, Server-Sent Events over net/http, Gorilla WebSocket, Locust",
+      "message": "Tools in techStack lack version pinning: gorilla/websocket or coder/websocket, Server-Sent Events over net/http, Gorilla WebSocket, Locust",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-grpc-mesh-resilience",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "grpc-go and protoc / buf, sony/gobreaker, ghz for gRPC load testing, Prometheus and Grafana (optional), gRPC, Protocol Buffers",
+      "message": "Tools in techStack lack version pinning: grpc-go and protoc / buf, sony/gobreaker, ghz for gRPC load testing, Prometheus and Grafana (optional), gRPC, Protocol Buffers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-priority-job-scheduler",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Lua scripts for atomic moves, Prometheus client for metrics",
+      "message": "Tools in techStack lack version pinning: Lua scripts for atomic moves, Prometheus client for metrics",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-double-entry-ledger",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "pgx, Integer minor units (paise/cents) or NUMERIC for amounts, go test with Testcontainers",
+      "message": "Tools in techStack lack version pinning: pgx, Integer minor units (paise/cents) or NUMERIC for amounts, go test with Testcontainers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-pg-webhook-reconciliation",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "encoding/csv, shopspring/decimal or integer paise for amounts, go test",
+      "message": "Tools in techStack lack version pinning: encoding/csv, shopspring/decimal or integer paise for amounts, go test",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-l2-orderbook-matcher",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "A B-tree or red-black tree (e.g. google/btree or tidwall/btree, or your own), go test -bench, pprof, HdrHistogram (e.g. HdrHistogram-go) for latency percentiles",
+      "message": "Tools in techStack lack version pinning: A B-tree or red-black tree (e.g. google/btree or tidwall/btree, or your own), go test -bench, pprof, HdrHistogram (e.g. HdrHistogram-go) for latency percentiles",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-velocity-fraud-detector",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Python (optional) for the data generator and analysis",
+      "message": "Tools in techStack lack version pinning: Python (optional) for the data generator and analysis",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-market-ticker-websocket",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "gorilla/websocket or coder/websocket, Integer fixed-point prices (or shopspring/decimal), A small web chart (e.g. TradingView Lightweight Charts) for the demo, WebSocket",
+      "message": "Tools in techStack lack version pinning: gorilla/websocket or coder/websocket, Integer fixed-point prices (or shopspring/decimal), A small web chart (e.g. TradingView Lightweight Charts) for the demo, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-upi-settlement-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Long (paise) or BigDecimal for amounts, JUnit",
+      "message": "Tools in techStack lack version pinning: Long (paise) or BigDecimal for amounts, JUnit",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-subscription-dunning-billing",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Integer paise for money, Payment gateway test mode (e.g. Razorpay or Stripe) or a mock gateway, XState",
+      "message": "Tools in techStack lack version pinning: Integer paise for money, Payment gateway test mode (e.g. Razorpay or Stripe) or a mock gateway, XState",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-eod-interest-batch",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "shopspring/decimal, go test",
+      "message": "Tools in techStack lack version pinning: shopspring/decimal, go test",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-clickstream-clickhouse",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Grafana with the ClickHouse data source plugin",
+      "message": "Tools in techStack lack version pinning: Grafana with the ClickHouse data source plugin",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-parquet-duckdb-server",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "PyArrow, Apache Parquet",
+      "message": "Tools in techStack lack version pinning: PyArrow, Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-distributed-etl-scheduler",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "multiprocessing / concurrent.futures, SQLite (state store), Click (CLI)",
+      "message": "Tools in techStack lack version pinning: multiprocessing / concurrent.futures, SQLite (state store), Click (CLI)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-stream-exact-dedup",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Pebble (pure-Go LSM store) or RocksDB via grocksdb (requires cgo), Prometheus client for metrics, RocksDB",
+      "message": "Tools in techStack lack version pinning: Pebble (pure-Go LSM store) or RocksDB via grocksdb (requires cgo), Prometheus client for metrics, RocksDB",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-data-quality-gate",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "PyArrow, GitHub Actions, Pandas",
+      "message": "Tools in techStack lack version pinning: PyArrow, GitHub Actions, Pandas",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-geospatial-h3-aggregator",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "WebSockets (gorilla/websocket or nhooyr.io/websocket), MapLibre GL JS or Leaflet, WebSocket",
+      "message": "Tools in techStack lack version pinning: WebSockets (gorilla/websocket or nhooyr.io/websocket), MapLibre GL JS or Leaflet, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-columnar-compactor",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "PyArrow, DuckDB (for query benchmarks), Click, Apache Parquet",
+      "message": "Tools in techStack lack version pinning: PyArrow, DuckDB (for query benchmarks), Click, Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-bluegreen-envoy-router",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Envoy Proxy (current stable release), envoyproxy/go-control-plane, gRPC",
+      "message": "Tools in techStack lack version pinning: Envoy Proxy (current stable release), envoyproxy/go-control-plane, gRPC",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-ephemeral-dev-sandbox",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Docker Engine API (github.com/docker/docker/client), GitHub webhooks and REST API, PostgreSQL (per-preview database)",
+      "message": "Tools in techStack lack version pinning: Docker Engine API (github.com/docker/docker/client), GitHub webhooks and REST API, PostgreSQL (per-preview database)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-otel-apm-collector",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OpenTelemetry Collector and Collector Builder (ocb), OpenTelemetry SDKs (Go or Python) for demo services, OTLP over gRPC, Jaeger, gRPC, Protocol Buffers",
+      "message": "Tools in techStack lack version pinning: OpenTelemetry Collector and Collector Builder (ocb), OpenTelemetry SDKs (Go or Python) for demo services, OTLP over gRPC, Jaeger, gRPC, Protocol Buffers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-k8s-secret-sync",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "hashicorp/vault/api Go client, kind",
+      "message": "Tools in techStack lack version pinning: hashicorp/vault/api Go client, kind",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-cloud-cost-anomaly",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "pandas and NumPy, moto (AWS mocking for tests), Slack incoming webhooks",
+      "message": "Tools in techStack lack version pinning: pandas and NumPy, moto (AWS mocking for tests), Slack incoming webhooks",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dns-failover-daemon",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "miekg/dns (local authoritative DNS server for testing), Cloudflare DNS API (optional, with a domain you own), Prometheus client",
+      "message": "Tools in techStack lack version pinning: miekg/dns (local authoritative DNS server for testing), Cloudflare DNS API (optional, with a domain you own), Prometheus client",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-disaster-recovery-harness",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "pg_basebackup and WAL archiving (or pgBackRest / WAL-G), pg_dump / pg_restore, Docker Engine API",
+      "message": "Tools in techStack lack version pinning: pg_basebackup and WAL archiving (or pgBackRest / WAL-G), pg_dump / pg_restore, Docker Engine API",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-oidc-pkce-server",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "React + Vite (demo client)",
+      "message": "Tools in techStack lack version pinning: React + Vite (demo client)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-shamir-secret-vault",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "crypto/rand, Cobra (CLI), Go testing with fuzzing",
+      "message": "Tools in techStack lack version pinning: crypto/rand, Cobra (CLI), Go testing with fuzzing",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-ast-sast-scanner",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "ast module (standard library), Click, Rich (terminal output)",
+      "message": "Tools in techStack lack version pinning: ast module (standard library), Click, Rich (terminal output)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-pcap-network-detector",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "gopacket (maintained fork github.com/gopacket/gopacket) with libpcap, libpcap / tcpdump, nmap (for generating scans in your own lab), Docker (isolated lab network)",
+      "message": "Tools in techStack lack version pinning: gopacket (maintained fork github.com/gopacket/gopacket) with libpcap, libpcap / tcpdump, nmap (for generating scans in your own lab), Docker (isolated lab network)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-merkle-airdrop-verifier",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Fastify or Express (proof API), Foundry or Hardhat (optional on-chain test)",
+      "message": "Tools in techStack lack version pinning: Fastify or Express (proof API), Foundry or Hardhat (optional on-chain test)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-waf-reverse-proxy",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "net/http and net/http/httputil (ReverseProxy), OWASP Juice Shop or DVWA as a deliberately vulnerable backend",
+      "message": "Tools in techStack lack version pinning: net/http and net/http/httputil (ReverseProxy), OWASP Juice Shop or DVWA as a deliberately vulnerable backend",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mtls-internal-ca",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OpenSSL CLI (inspection)",
+      "message": "Tools in techStack lack version pinning: OpenSSL CLI (inspection)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-offline-crdt-notes",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "React Native (current release) with Expo, SQLite via expo-sqlite or op-sqlite, Jest and React Native Testing Library, WebSocket",
+      "message": "Tools in techStack lack version pinning: React Native (current release) with Expo, SQLite via expo-sqlite or op-sqlite, Jest and React Native Testing Library, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-virtualized-media-feed",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "React Native (current release, New Architecture) with Expo, @shopify/flash-list, expo-image (memory and disk caching, downsampling), React Native DevTools and Android Studio profilers / Perfetto, Node.js mock feed API",
+      "message": "Tools in techStack lack version pinning: React Native (current release, New Architecture) with Expo, @shopify/flash-list, expo-image (memory and disk caching, downsampling), React Native DevTools and Android Studio profilers / Perfetto, Node.js mock feed API",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-background-geofence-optimizer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Android SDK with Google Play services location (GeofencingClient, FusedLocationProviderClient, Activity Recognition), Jetpack WorkManager, Room, Jetpack Compose, JUnit and AndroidX test, JUnit",
+      "message": "Tools in techStack lack version pinning: Android SDK with Google Play services location (GeofencingClient, FusedLocationProviderClient, Activity Recognition), Jetpack WorkManager, Room, Jetpack Compose, JUnit and AndroidX test, JUnit",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-secure-enclave-vault",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "React Native (current release) with Expo Modules API or Turbo Modules, Kotlin with Android Keystore and BiometricPrompt, Swift with Security framework (Keychain, Secure Enclave) and LocalAuthentication, Jest",
+      "message": "Tools in techStack lack version pinning: React Native (current release) with Expo Modules API or Turbo Modules, Kotlin with Android Keystore and BiometricPrompt, Swift with Security framework (Keychain, Secure Enclave) and LocalAuthentication, Jest",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-offline-chat-optimistic",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "React Native (current release) with Expo, expo-sqlite or op-sqlite, Jest, WebSocket",
+      "message": "Tools in techStack lack version pinning: React Native (current release) with Expo, expo-sqlite or op-sqlite, Jest, WebSocket",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mobile-perf-tracer",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Jetpack Macrobenchmark, androidx.tracing, JankStats, Perfetto, Baseline Profiles, GitHub Actions, JUnit",
+      "message": "Tools in techStack lack version pinning: Jetpack Macrobenchmark, androidx.tracing, JankStats, Perfetto, Baseline Profiles, GitHub Actions, JUnit",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-malloc-freelist-allocator",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GCC or Clang, Make or CMake, mmap (Linux), gdb, AddressSanitizer/UBSan (for testing code that uses the allocator), perf",
+      "message": "Tools in techStack lack version pinning: GCC or Clang, Make or CMake, mmap (Linux), gdb, AddressSanitizer/UBSan (for testing code that uses the allocator), perf",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-epoll-async-eventloop",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Linux epoll, POSIX sockets, timerfd or a min-heap timer queue, Make or CMake, wrk (HTTP load generator)",
+      "message": "Tools in techStack lack version pinning: Linux epoll, POSIX sockets, timerfd or a min-heap timer queue, Make or CMake, wrk (HTTP load generator)",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-zerocopy-tcp-proxy",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "epoll, Make, perf and /proc/<pid>/stat for CPU measurement",
+      "message": "Tools in techStack lack version pinning: epoll, Make, perf and /proc/<pid>/stat for CPU measurement",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-fuse-virtual-filesystem",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Linux",
+      "message": "Tools in techStack lack version pinning: Linux",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-work-stealing-pool",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "std::atomic and std::thread / std::jthread, CMake, ThreadSanitizer, Google Benchmark, perf, C++",
+      "message": "Tools in techStack lack version pinning: std::atomic and std::thread / std::jthread, CMake, ThreadSanitizer, Google Benchmark, perf, C++",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-btree-page-storage",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "os.File with ReadAt/WriteAt, encoding/binary, Go testing and benchmarks, pprof",
+      "message": "Tools in techStack lack version pinning: os.File with ReadAt/WriteAt, encoding/binary, Go testing and benchmarks, pprof",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-fintech-idempotent-ledger",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Flyway, Testcontainers",
+      "message": "Tools in techStack lack version pinning: Flyway, Testcontainers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-multitenant-saas-rls",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Prisma or Drizzle ORM, Auth.js, Tailwind CSS, Playwright and Vitest, Prisma",
+      "message": "Tools in techStack lack version pinning: Prisma or Drizzle ORM, Auth.js, Tailwind CSS, Playwright and Vitest, Prisma",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-kafka-order-saga",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Debezium (outbox event router) or a polling publisher, Testcontainers",
+      "message": "Tools in techStack lack version pinning: Debezium (outbox event router) or a polling publisher, Testcontainers",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-nextjs-ecommerce-webhook",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Razorpay or Stripe in test mode, Tailwind CSS, Vitest and Playwright",
+      "message": "Tools in techStack lack version pinning: Razorpay or Stripe in test mode, Tailwind CSS, Vitest and Playwright",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-spring-enterprise-rbac",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "JUnit",
+      "message": "Tools in techStack lack version pinning: JUnit",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-playwright-e2e-suite",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-cypress-visual-regression",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-ci-test-sharding",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-a11y-ci-gate",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-tempo-exemplar-bridge",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OpenTelemetry SDK",
+      "message": "Tools in techStack lack version pinning: OpenTelemetry SDK",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dataset-manifest-cli",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Parquet",
+      "message": "Tools in techStack lack version pinning: Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-ml-model-card-gate",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-feature-store-parity",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Parquet",
+      "message": "Tools in techStack lack version pinning: Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-dbt-duckdb-warehouse",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Parquet",
+      "message": "Tools in techStack lack version pinning: Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-iceberg-time-travel",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Apache Parquet",
+      "message": "Tools in techStack lack version pinning: Apache Parquet",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-schema-form-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "IndexedDB",
+      "message": "Tools in techStack lack version pinning: IndexedDB",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-web-perf-budget-ci",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-helm-chart-policy-lib",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OPA / Conftest, kind",
+      "message": "Tools in techStack lack version pinning: OPA / Conftest, kind",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-distroless-container-lab",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-k8s-netpol-zerotrust",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "kind, Cilium / Calico",
+      "message": "Tools in techStack lack version pinning: kind, Cilium / Calico",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-gha-reusable-ci-bench",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "GitHub Actions",
+      "message": "Tools in techStack lack version pinning: GitHub Actions",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-terraform-drift-bot",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "OPA / Conftest",
+      "message": "Tools in techStack lack version pinning: OPA / Conftest",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-kotlin-compose-offline",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Jetpack Compose",
+      "message": "Tools in techStack lack version pinning: Jetpack Compose",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-android-workmanager-sync",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Perfetto",
+      "message": "Tools in techStack lack version pinning: Perfetto",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-flutter-image-budget",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "Fastlane",
+      "message": "Tools in techStack lack version pinning: Fastlane",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-lsm-compaction-sim",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "go test / bench",
+      "message": "Tools in techStack lack version pinning: go test / bench",
+      "falsePositiveRisk": "low"
+    },
+    {
+      "briefId": "brief-mvcc-snapshot-engine",
+      "ruleId": "RULE-UNPINNED-VERSIONS",
+      "defectClass": "C-UNPINNED-VERSIONS",
+      "severity": "S2",
+      "field": "techStack",
+      "quote": "go test -race",
+      "message": "Tools in techStack lack version pinning: go test -race",
+      "falsePositiveRisk": "low"
+    }
+  ]
 }

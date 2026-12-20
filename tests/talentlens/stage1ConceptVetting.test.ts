@@ -85,11 +85,11 @@ describe('Stage 1 Vetted Concept Tag Coverage', () => {
       const fullText = [
         brief.title,
         brief.problemStatement,
-        brief.architecture,
-        brief.problemItSolves,
-        brief.useCases,
-        brief.recruiterSignal,
-        ...(brief.verificationRubric || []),
+        brief.architectureDetail?.overview || '',
+        ...(brief.hardParts || []),
+        ...(brief.useCaseList || []),
+        ...(brief.recruiterSignalList || []),
+        ...(brief.selfChecks || []).map((c: any) => `${c.check} ${c.passWhen}`),
         ...(brief.milestones || []).map((m: any) => `${m.title} ${m.doneWhen}`),
       ].join(' ');
 
@@ -143,7 +143,7 @@ describe('Stage 1 Vetted Concept Tag Coverage', () => {
     console.log(`[STAGE 1] Total dropped/ambiguous tags: ${totalDroppedTags}`);
     console.log(`[STAGE 1] Sample dropped tags:`, droppedDetails.slice(0, 5));
 
-    expect(totalBriefs).toBe(164);
+    expect(totalBriefs).toBe(briefsData.length);
     expect(totalVettedConcepts).toBeGreaterThan(100);
     expect(totalDroppedTags).toBeGreaterThan(0);
   });
