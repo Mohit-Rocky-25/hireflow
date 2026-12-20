@@ -28,6 +28,7 @@ const CompanyLevelsPage = React.lazy(() => import('./pages/tools/career-path/Com
 const CareerTrajectoryPage = React.lazy(() => import('./pages/tools/career-path/CareerTrajectoryPage').then((m) => ({ default: m.CareerTrajectoryPage })));
 const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then((m) => ({ default: m.ToolsHubPage })));
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
+const BriefMethodPage = React.lazy(() => import('./features/suite/briefs/BriefMethodPage').then((m) => ({ default: m.BriefMethodPage })));
 const CredentialOpportunityEnginePage = React.lazy(() => import('./features/suite/credentials/CredentialOpportunityEnginePage').then((m) => ({ default: m.CredentialOpportunityEnginePage })));
 const CareersDataExplorer = React.lazy(() => import('./careers-core/dev/CareersDataExplorer').then((m) => ({ default: m.CareersDataExplorer })));
 const PrivacyPage = React.lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PrivacyPage })));
@@ -75,7 +76,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/privacy': 'Privacy Policy | HireFlow',
   '/terms': 'Terms of Use | HireFlow',
   '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
-  '/tools/build-briefs': 'Project Briefs — Production Portfolio Engine | HireFlow',
+  '/tools/build-briefs': 'Build Briefs — Evidence-Backed Project Catalogue | HireFlow',
+  '/tools/build-briefs/method': 'How We Build and Check Project Briefs | HireFlow',
   '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',
   '/tools/career-path/dream-job-roadmap': 'Dream Job Roadmap | HireFlow',
   '/tools/career-path/company-levels': 'Company Engineering Levels & Ladders | HireFlow',
@@ -301,6 +303,7 @@ export default function App() {
               <Route path="/tools/resume-checker" element={<ResumeChecker />} />
               <Route path="/tools/jd-compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
               <Route path="/tools/build-briefs" element={<BuildBriefsPage />} />
+              <Route path="/tools/build-briefs/method" element={<BriefMethodPage />} />
               <Route path="/tools/career-path" element={<CareerPathHub />} />
             <Route path="/tools/career-path/dream-job-roadmap" element={<DreamJobRoadmapPage />} />
             <Route path="/tools/career-path/company-levels" element={<CompanyLevelsPage />} />

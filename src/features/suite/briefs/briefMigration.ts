@@ -64,9 +64,12 @@ function extractRubricFromLegacy(rubric: string[]): BriefRubricItemV2[] {
  * Migrates a legacy 15-field project brief into the comprehensive BriefV2 format.
  * All unknown/unmeasured fields are tagged as needsAuthoring, never fabricated.
  */
-export function migrateLegacyToV2(b: ProjectBrief): ProjectBriefV2 {
-  const metrics = extractMetricsFromLegacy(b.scaleTargets || '');
-  const rubric = extractRubricFromLegacy(b.verificationRubric || []);
+export function migrateLegacyToV2(b: ProjectBrief & Record<string, any>): ProjectBriefV2 {
+  const legacyArch = typeof b.architecture === 'string' ? b.architecture : b.architectureDetail?.overview || '';
+  const legacyScale = typeof b.scaleTargets === 'string' ? b.scaleTargets : (b.suggestedTargets || []).join(' | ');
+  const legacyRubric: string[] = Array.isArray(b.verificationRubric) ? b.verificationRubric : (b.selfChecks || []).map((c) => `${c.check} [${c.passWhen}]`);
+  const metrics = extractMetricsFromLegacy(legacyScale);
+  const rubric = extractRubricFromLegacy(legacyRubric);
 
   const minHours = Math.max(12, Math.round(b.estimatedHours * 0.85));
   const maxHours = Math.round(b.estimatedHours * 1.25);
@@ -84,12 +87,12 @@ export function migrateLegacyToV2(b: ProjectBrief): ProjectBriefV2 {
     versionsPinned: Object.fromEntries(b.techStack.map((t) => [t, 'latest-stable (needs-pinning)'])),
 
     problemStatement: b.problemStatement,
-    useCases: b.useCases,
-    problemItSolves: b.problemItSolves,
-    recruiterSignal: b.recruiterSignal,
+    useCases: b.useCases || (b.useCaseList || []).join(' | '),
+    problemItSolves: b.problemItSolves || (b.hardParts || []).join(' | '),
+    recruiterSignal: b.recruiterSignal || (b.recruiterSignalList || []).join(' | '),
 
     scope: {
-      core: [b.architecture.slice(0, 100) + '...'],
+      core: [legacyArch.slice(0, 100) + '...'],
       extensions: ['Production hardening and telemetry exporter'],
       outOfScope: ['Multi-region active-active deployment'],
       hiddenWork: ['Environment setup and Docker container configuration'],
@@ -107,17 +110,17 @@ export function migrateLegacyToV2(b: ProjectBrief): ProjectBriefV2 {
       accountsRequired: [],
       paidServices: [],
       inrCost: 0,
-      freeTierPath: '100% locally runnable using Docker and open-source tooling',
+      freeTierPath: 'Locally runnable using Docker and open-source tooling',
     },
     architectureComponents: [
       {
         id: 'comp_core',
         name: 'Core System Engine',
         role: 'Primary algorithmic processing and routing',
-        responsibilities: [b.architecture.split(';')[0] || b.architecture],
+        responsibilities: [legacyArch.split(';')[0] || legacyArch],
       },
     ],
-    architectureDataFlow: b.architecture,
+    architectureDataFlow: legacyArch,
 
     metrics,
     rubric,
@@ -187,7 +190,7 @@ export function migrateLegacyToV2(b: ProjectBrief): ProjectBriefV2 {
     claims: [
       {
         id: 'claim_1',
-        claim: b.scaleTargets.slice(0, 80),
+        claim: legacyScale.slice(0, 80),
         status: 'needs-review',
         source: 'Synthetic benchmark targets',
       },
@@ -211,22 +214,32 @@ export function migrateLegacyToV2(b: ProjectBrief): ProjectBriefV2 {
 /**
  * Formats a ProjectBrief or ProjectBriefV2 into the legacy monospace plain-text compendium format.
  */
-export function toLegacyText(b: ProjectBrief | ProjectBriefV2, index?: number): string {
+export function toLegacyText(b: (ProjectBrief | ProjectBriefV2) & Record<string, any>, index?: number): string {
   const num = index !== undefined ? `PROJECT #${index}: ` : '';
   const tech = b.techStack.join(', ');
   const skills = b.coveredSkills.join(', ');
 
   let rubricStr = '';
-  if ('verificationRubric' in b) {
-    rubricStr = b.verificationRubric.map((r, i) => `  [ ] ${i + 1}. ${r.replace(/^\d+\.\s*/, '')}`).join('\n');
-  } else {
-    rubricStr = b.rubric.map((r, i) => `  [ ] ${i + 1}. ${r.command} [${r.expectedOutcome}]`).join('\n');
+  if (Array.isArray(b.verificationRubric)) {
+    rubricStr = b.verificationRubric.map((r: string, i: number) => `  [ ] ${i + 1}. ${r.replace(/^\d+\.\s*/, '')}`).join('\n');
+  } else if (Array.isArray(b.rubric)) {
+    rubricStr = b.rubric.map((r: any, i: number) => `  [ ] ${i + 1}. ${r.command} [${r.expectedOutcome}]`).join('\n');
+  } else if (Array.isArray(b.selfChecks)) {
+    rubricStr = b.selfChecks.map((c: any, i: number) => `  [ ] ${i + 1}. ${c.check} [${c.passWhen}]`).join('\n');
   }
 
-  const hours = 'estimatedHours' in b ? b.estimatedHours : b.effort.minHours;
-  const scale = 'scaleTargets' in b ? b.scaleTargets : b.metrics.map((m) => `${m.name}: ${m.passThreshold}`).join(' | ');
-  const formula = 'portfolioBulletFormula' in b ? b.portfolioBulletFormula : b.resumeBullets[0]?.template || '';
-  const arch = 'architecture' in b ? b.architecture : b.architectureDataFlow;
+  const hours = typeof b.estimatedHours === 'number' ? b.estimatedHours : b.effort?.minHours ?? 0;
+  const scale = typeof b.scaleTargets === 'string'
+    ? b.scaleTargets
+    : Array.isArray(b.metrics)
+      ? b.metrics.map((m: any) => `${m.name}: ${m.passThreshold}`).join(' | ')
+      : (b.suggestedTargets || []).join(' | ');
+  const formula = typeof b.portfolioBulletFormula === 'string' ? b.portfolioBulletFormula : b.resumeBullets?.[0]?.template || '';
+  const arch = typeof b.architecture === 'string'
+    ? b.architecture
+    : typeof b.architectureDataFlow === 'string'
+      ? b.architectureDataFlow
+      : b.architectureDetail?.overview || '';
 
   return [
     '='.repeat(80),
@@ -243,13 +256,13 @@ export function toLegacyText(b: ProjectBrief | ProjectBriefV2, index?: number): 
     b.problemStatement || '—',
     '',
     '[2. REAL-WORLD USE CASES]',
-    b.useCases || '—',
+    b.useCases || (b.useCaseList || []).join(' | ') || '—',
     '',
     '[3. WHY THIS IS HARD (COMPETENCY REDUCER)]',
-    b.problemItSolves || '—',
+    b.problemItSolves || (b.hardParts || []).join(' | ') || '—',
     '',
     '[4. RECRUITER SHORTLIST SIGNAL]',
-    b.recruiterSignal || '—',
+    b.recruiterSignal || (b.recruiterSignalList || []).join(' | ') || '—',
     '',
     '[5. SYSTEM ARCHITECTURE & DATA FLOW]',
     arch || '—',

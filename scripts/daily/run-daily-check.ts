@@ -104,11 +104,37 @@ if (CAMPUS_FACTS_VERIFIED && fs.existsSync(LEDGER_DIR)) {
   }
 }
 
+const BRIEFS_PATH = path.join(ROOT, 'src/data/suite/project-briefs.json');
+const BRIEFS_ONLY = process.argv.includes('--briefs-only');
+const briefLinkOwners = new Map<string, Set<string>>();
+
+function addBriefLink(url: unknown, owner: string) {
+  if (!isHttp(url)) return;
+  const u = url.trim();
+  if (!briefLinkOwners.has(u)) briefLinkOwners.set(u, new Set());
+  briefLinkOwners.get(u)!.add(owner);
+  addLink(u, owner);
+}
+
+if (fs.existsSync(BRIEFS_PATH)) {
+  const briefs = readJson<Array<{
+    id: string;
+    realWorldAnchor?: { sources?: Array<{ url?: string }> };
+    conceptReferences?: Array<{ sources?: Array<{ url?: string }> }>;
+  }>>(BRIEFS_PATH, []);
+  for (const b of briefs) {
+    for (const s of b.realWorldAnchor?.sources ?? []) addBriefLink(s.url, `Brief anchor: ${b.id}`);
+    for (const ref of b.conceptReferences ?? []) {
+      for (const s of ref.sources ?? []) addBriefLink(s.url, `Brief ref: ${b.id}`);
+    }
+  }
+}
+
 // ── Fetching ──────────────────────────────────────────────────
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchOne(url: string, wantBody: boolean): Promise<FetchOutcome & { text?: string }> {
+async function fetchOne(url: string, wantBody: boolean): Promise<FetchOutcome & { text?: string; finalUrl?: string }> {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(url, {
@@ -122,7 +148,7 @@ async function fetchOne(url: string, wantBody: boolean): Promise<FetchOutcome & 
       } else {
         await res.body?.cancel().catch(() => {});
       }
-      return { status: res.status, text };
+      return { status: res.status, text, finalUrl: res.url };
     } catch (e) {
       const err = e as { code?: string; name?: string; cause?: { code?: string } };
       const code = err.cause?.code ?? err.code ?? err.name ?? 'ERROR';
@@ -234,6 +260,41 @@ async function geminiKeyStatus(): Promise<string> {
 // ── Run ───────────────────────────────────────────────────────
 
 async function main() {
+  if (BRIEFS_ONLY) {
+    const urls = [...briefLinkOwners.keys()];
+    console.log(`Strict brief link check: ${urls.length} unique brief source URLs.`);
+    let failed = 0;
+    const byHost = new Map<string, string[]>();
+    for (const u of urls) {
+      let host = 'invalid';
+      try { host = new URL(u).host; } catch { /* handled below */ }
+      byHost.set(host, [...(byHost.get(host) ?? []), u]);
+    }
+    const hosts = [...byHost.keys()];
+    let next = 0;
+    async function briefWorker() {
+      while (next < hosts.length) {
+        const host = hosts[next++];
+        for (const u of byHost.get(host)!) {
+          if (host === 'invalid') { failed++; console.error(`FAIL invalid URL: ${u}`); continue; }
+          const r = await fetchOne(u, false);
+          const okStatus = r.status !== undefined && r.status >= 200 && r.status < 400;
+          const reqHost = new URL(u).hostname.replace(/^www\./, '');
+          const finalHost = r.finalUrl ? new URL(r.finalUrl).hostname.replace(/^www\./, '') : reqHost;
+          const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
+          if (!okStatus || !sameDomain) {
+            failed++;
+            console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
+          }
+          await sleep(250);
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(12, Math.max(1, hosts.length)) }, briefWorker));
+    console.log(`Brief link check done: ${urls.length - failed}/${urls.length} live, ${failed} failed.`);
+    process.exit(failed > 0 ? 1 : 0);
+  }
+
   const urls = [...linkOwners.keys()];
   console.log(`Checking ${urls.length} links; watching ${watch.size} official pages.`);
   const { outcomes, bodies } = await fetchAll(urls, new Set(watch.keys()));

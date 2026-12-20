@@ -9,7 +9,7 @@
 // 2. Requires at least 2 DISTINCT keyword groups in project-specific text.
 // ============================================================
 
-import { ProjectBrief } from '@/features/suite/briefs/bundleBriefs';
+import { ProjectBrief, architectureAsText } from '@/features/suite/briefs/bundleBriefs';
 import briefsData from '../../../data/suite/project-briefs.json';
 
 export interface ConceptKeywordGroup {
@@ -282,9 +282,10 @@ export function computeTemplateBoilerplate(briefs: ProjectBrief[]): Map<string, 
         if (m.doneWhen) lines.add(m.doneWhen.trim());
       });
     }
-    if (b.verificationRubric) {
-      b.verificationRubric.forEach((r) => {
-        if (r) lines.add(r.trim());
+    if (b.selfChecks) {
+      b.selfChecks.forEach((c) => {
+        if (c.check) lines.add(c.check.trim());
+        if (c.passWhen) lines.add(c.passWhen.trim());
       });
     }
     for (const line of lines) {
@@ -320,21 +321,17 @@ export function extractCleanBriefEvidence(
 ): string {
   const parts: string[] = [];
   if (brief.problemStatement) parts.push(brief.problemStatement);
-  if (brief.problemItSolves) parts.push(brief.problemItSolves);
-  if (brief.architecture) parts.push(brief.architecture);
-  if (brief.useCases) {
-    if (Array.isArray(brief.useCases)) parts.push(...brief.useCases);
-    else parts.push(brief.useCases);
-  }
-  if (brief.scaleTargets) {
-    if (Array.isArray(brief.scaleTargets)) parts.push(...brief.scaleTargets);
-    else parts.push(brief.scaleTargets);
-  }
+  if (brief.hardParts) parts.push(...brief.hardParts);
+  const archText = architectureAsText(brief);
+  if (archText) parts.push(archText);
+  if (brief.useCaseList) parts.push(...brief.useCaseList);
+  if (brief.suggestedTargets) parts.push(...brief.suggestedTargets);
 
-  if (brief.verificationRubric) {
-    for (const r of brief.verificationRubric) {
-      if (!templateLines.has(r.trim())) {
-        parts.push(r);
+  if (brief.selfChecks) {
+    for (const c of brief.selfChecks) {
+      const txt = `${c.check} ${c.passWhen}`.trim();
+      if (c.check && !templateLines.has(c.check.trim()) && !templateLines.has(txt)) {
+        parts.push(txt);
       }
     }
   }
@@ -382,11 +379,11 @@ export function validateBriefConcepts(
   const cleanEvidence = options?.disableBoilerplateStripping
     ? [
         brief.problemStatement,
-        brief.problemItSolves,
-        brief.architecture,
-        ...(Array.isArray(brief.useCases) ? brief.useCases : [brief.useCases]),
-        ...(Array.isArray(brief.scaleTargets) ? brief.scaleTargets : [brief.scaleTargets]),
-        ...(brief.verificationRubric || []),
+        ...(brief.hardParts || []),
+        architectureAsText(brief),
+        ...(brief.useCaseList || []),
+        ...(brief.suggestedTargets || []),
+        ...(brief.selfChecks || []).map((c) => `${c.check} ${c.passWhen}`),
         ...(brief.milestones || []).map((m) => `${m.title} ${m.doneWhen}`),
       ].filter(Boolean).join(' ')
     : extractCleanBriefEvidence(brief);

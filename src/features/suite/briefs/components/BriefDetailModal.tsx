@@ -1,14 +1,25 @@
 // ============================================================
-// Build Brief — reading view.
-// An editorial sheet: the brief reads top to bottom like a well-set document, with a rail on the
-// side that keeps the facts (level, time, skills) and the actions (plan, copy, download) in reach,
-// and a contents list that follows you as you scroll. No boxes around every paragraph, no badges
-// that claim more than the brief says.
+// Build Brief — reading view (HireFlow Brief Method v3).
+// Section order:
+//   1. Why this is worth building (anchor + official links, demand, interview concepts, badge)
+//   2. What you build (summary, problem, where used)
+//   3. Milestones (with linked interview concepts)
+//   4. Architecture, pinned stack, hard parts + concept references
+//   5. Self-check rubric & stretch goals
+//   6. Honest resume bullet with blanks
+//   7. Safety note & provenance footer
 // ============================================================
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { CheckCircle2, ExternalLink, ArrowRight } from 'lucide-react';
 import { DialogNav } from '../../../../components/common/DialogNav';
-import { ProjectBrief, getBriefHoursRange, asList } from '../briefCore';
+import {
+  ProjectBrief,
+  BriefDemandEntry,
+  getBriefHoursRange,
+  getBriefEvidenceLevel,
+} from '../briefCore';
 import { buildBriefText } from './briefHelpers';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -17,21 +28,24 @@ type Section = { id: string; title: string; render: () => React.ReactNode };
 
 export function BriefDetailModal({
   brief,
+  demand,
   onClose,
   isSaved,
   onToggleSave,
 }: {
   brief: ProjectBrief;
+  demand?: BriefDemandEntry;
   onClose: () => void;
   isSaved: boolean;
   onToggleSave: (id: string) => void;
 }) {
   const [copiedBullet, setCopiedBullet] = useState(false);
   const [copiedFull, setCopiedFull] = useState(false);
-  const [active, setActive] = useState<string>('overview');
+  const [active, setActive] = useState<string>('worth');
   const bodyRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const hours = getBriefHoursRange(brief);
+  const evidence = getBriefEvidenceLevel(brief, demand);
 
   const copy = (text: string, done: (v: boolean) => void) => {
     navigator.clipboard.writeText(text);
@@ -50,75 +64,165 @@ export function BriefDetailModal({
   };
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [onClose]);
 
   useLayoutEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
-    setActive('overview');
+    setActive('worth');
   }, [brief.id]);
 
   useEffect(() => {
     const original = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     sheetRef.current?.focus();
-    return () => {
-      document.body.style.overflow = original;
-    };
+    return () => { document.body.style.overflow = original; };
   }, []);
+
+  const conceptsByMilestone = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const ic of brief.interviewConcepts || []) {
+      const list = map.get(ic.whereYouMeetIt) || [];
+      list.push(ic.concept);
+      map.set(ic.whereYouMeetIt, list);
+    }
+    return map;
+  }, [brief.interviewConcepts]);
 
   const sections: Section[] = useMemo(() => {
     const list: Section[] = [];
-    const useCases = brief.useCaseList ?? asList(brief.useCases);
-    const hard = brief.hardParts ?? asList(brief.problemItSolves);
-    const targets = brief.suggestedTargets ?? asList(brief.scaleTargets);
-    const recruiter = brief.recruiterSignalList ?? asList(brief.recruiterSignal);
+    const anchor = brief.realWorldAnchor;
 
+    // 1. Why this is worth building (FIRST per v3)
     list.push({
-      id: 'overview',
-      title: 'The problem',
-      render: () => <p className="brief-prose">{brief.problemStatement}</p>,
-    });
-    if (brief.prerequisites?.length) list.push({ id: 'before', title: 'Before you start', render: () => <Bullets items={brief.prerequisites} /> });
-    if (useCases?.length) list.push({ id: 'where', title: 'Where this is used', render: () => <Bullets items={useCases} /> });
-    if (hard?.length) list.push({ id: 'hard', title: 'The hard parts', render: () => <Bullets items={hard} /> });
-    list.push({
-      id: 'architecture',
-      title: 'How it fits together',
-      render: () =>
-        brief.architectureDetail ? (
-          <div className="space-y-7">
-            <p className="brief-prose">{brief.architectureDetail.overview}</p>
-            <dl className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-              {brief.architectureDetail.components.map((c) => (
-                <div key={c.name} className="border-t border-charcoal py-3.5">
-                  <dt className="text-[15px] font-semibold text-white">{c.name}</dt>
-                  <dd className="mt-1 text-[14.5px] leading-relaxed text-silver">{c.responsibility}</dd>
-                </div>
-              ))}
-            </dl>
-            {brief.architectureDetail.dataFlow.length > 0 && (
-              <div>
-                <p className="mb-3 text-[13px] font-medium text-sky">What happens, in order</p>
-                <ol className="space-y-2.5">
-                  {brief.architectureDetail.dataFlow.map((step, i) => (
-                    <li key={i} className="flex gap-4 text-[15px] leading-relaxed text-silver">
-                      <span className="w-5 shrink-0 pt-px text-right font-mono text-[13px] text-sky">{i + 1}</span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
+      id: 'worth',
+      title: 'Why this is worth building',
+      render: () => (
+        <div className="space-y-6 rounded-xl border border-charcoal bg-near-black p-5">
+          {/* Evidence badge + How we check link */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal pb-3">
+            <div className="flex items-center gap-2">
+              {evidence === 'anchored-demand-backed' ? (
+                <span className="inline-flex items-center gap-1.5 rounded border border-sky/40 bg-sky/10 px-2.5 py-1 text-xs font-bold text-sky">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Anchored · Demand-backed
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded border border-charcoal bg-black px-2.5 py-1 text-xs font-bold text-silver">
+                  <ExternalLink className="w-3.5 h-3.5" /> Anchored
+                </span>
+              )}
+              {brief.tier && (
+                <span className="rounded border border-charcoal bg-black px-2 py-1 text-[11px] font-bold uppercase text-white">
+                  {brief.tier}
+                </span>
+              )}
+            </div>
+            <Link to="/tools/build-briefs/method" onClick={onClose} className="text-xs font-semibold text-sky hover:underline">
+              How we check this
+            </Link>
           </div>
-        ) : (
-          <p className="brief-prose">{brief.architecture}</p>
-        ),
+
+          {/* Real-world anchor + official links */}
+          {anchor && (
+            <div className="space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-silver">Real-world version</p>
+              <p className="text-[15px] font-semibold text-white">{anchor.system}</p>
+              <p className="text-sm leading-relaxed text-silver">{anchor.howThisMirrorsIt}</p>
+              <ul className="space-y-1.5 pt-1">
+                {anchor.sources.map((s) => (
+                  <li key={s.url} className="text-sm">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sky hover:underline"
+                    >
+                      <span>{s.title}</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                    <span className="text-xs text-silver"> — {s.publisher}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Computed job demand */}
+          <div className="grid grid-cols-1 gap-4 border-t border-charcoal pt-4 sm:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-silver">Job demand (live-verified)</p>
+              <p className="mt-1 text-sm text-white">
+                Skills appear in <strong>{demand?.liveRoleCount ?? 0}</strong> live-verified roles across{' '}
+                <strong>{demand?.employerCount ?? 0}</strong> employers
+              </p>
+              {demand?.topMatchedSkills && demand.topMatchedSkills.length > 0 && (
+                <p className="mt-1 text-xs text-silver">
+                  Top matched: {demand.topMatchedSkills.join(', ')} (computed {demand.computedAt})
+                </p>
+              )}
+              <Link
+                to="/demo"
+                onClick={onClose}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-sky hover:underline"
+              >
+                Explore roles in TalentLens <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-silver">Effort & prerequisites</p>
+              <p className="mt-1 text-sm text-white">{hours.label}</p>
+              <p className="mt-1 text-xs text-silver">Free open-source tools · runs on a 4 vCPU / 8 GB laptop</p>
+            </div>
+          </div>
+
+          {/* Interview concepts */}
+          {brief.interviewConcepts && brief.interviewConcepts.length > 0 && (
+            <div className="border-t border-charcoal pt-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-silver mb-2">Interview concepts you practise</p>
+              <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-sm text-silver">
+                {brief.interviewConcepts.map((ic, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
+                    <span>
+                      <span className="text-white">{ic.concept}</span>{' '}
+                      <span className="font-mono text-[11px] text-silver">({ic.whereYouMeetIt})</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ),
     });
+
+    // 2. What you build
+    list.push({
+      id: 'what',
+      title: 'What you build',
+      render: () => (
+        <div className="space-y-5">
+          {brief.summary && <p className="brief-prose text-white">{brief.summary}</p>}
+          <p className="brief-prose">{brief.problemStatement}</p>
+          {brief.prerequisites?.length ? (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">Before you start</p>
+              <Bullets items={brief.prerequisites} />
+            </div>
+          ) : null}
+          {brief.useCaseList?.length ? (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">Where this pattern appears</p>
+              <Bullets items={brief.useCaseList} />
+            </div>
+          ) : null}
+        </div>
+      ),
+    });
+
+    // 3. Milestones with linked interview concepts
     if (brief.milestones?.length) {
       list.push({
         id: 'milestones',
@@ -126,34 +230,124 @@ export function BriefDetailModal({
         render: () => (
           <ol className="relative">
             <span aria-hidden="true" className="absolute bottom-3 left-[13px] top-3 w-px bg-charcoal" />
-            {brief.milestones!.map((m, i) => (
-              <li key={i} className="relative flex gap-5 pb-7 last:pb-0">
-                <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-volt/50 bg-black text-[12.5px] font-semibold text-volt">
-                  {m.stepNumber || i + 1}
-                </span>
-                <div className="pt-0.5">
-                  <h4 className="text-[16px] text-white">{m.title}</h4>
-                  {m.description && <p className="mt-1.5 text-[15px] leading-relaxed text-silver">{m.description}</p>}
-                  <p className="mt-2 text-[14px] leading-relaxed text-sky">
-                    <span className="font-semibold">Done when </span>
-                    {m.doneWhen}
-                  </p>
-                </div>
-              </li>
-            ))}
+            {brief.milestones!.map((m, i) => {
+              const mId = m.id || `m${m.stepNumber || i + 1}`;
+              const linkedConcepts = conceptsByMilestone.get(mId) || [];
+              return (
+                <li key={mId} className="relative flex gap-5 pb-7 last:pb-0">
+                  <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-sky/50 bg-black text-[12.5px] font-semibold text-sky">
+                    {m.stepNumber || i + 1}
+                  </span>
+                  <div className="pt-0.5 space-y-1.5">
+                    <h4 className="text-[16px] text-white">{m.title}</h4>
+                    {m.description && <p className="text-[15px] leading-relaxed text-silver">{m.description}</p>}
+                    <p className="text-[14px] leading-relaxed text-sky">
+                      <span className="font-semibold">Done when </span>
+                      {m.doneWhen}
+                    </p>
+                    {linkedConcepts.length > 0 && (
+                      <p className="text-[12.5px] text-silver">
+                        <span className="font-semibold text-white/80">Interview concept: </span>
+                        {linkedConcepts.join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         ),
       });
     }
-    if (brief.selfChecks?.length) {
-      list.push({
-        id: 'checks',
-        title: 'Check your own work',
-        render: () => (
-          <div>
-            <p className="brief-prose mb-5">Run these in your own repo before you call it done. They are checks for you, not something HireFlow runs.</p>
+
+    // 4. Architecture, stack & hard parts with concept references
+    list.push({
+      id: 'architecture',
+      title: 'Architecture, stack & hard parts',
+      render: () => (
+        <div className="space-y-7">
+          {brief.architectureDetail && (
+            <>
+              <p className="brief-prose">{brief.architectureDetail.overview}</p>
+              <dl className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                {brief.architectureDetail.components.map((c) => (
+                  <div key={c.name} className="border-t border-charcoal py-3.5">
+                    <dt className="text-[15px] font-semibold text-white">{c.name}</dt>
+                    <dd className="mt-1 text-[14.5px] leading-relaxed text-silver">{c.responsibility}</dd>
+                  </div>
+                ))}
+              </dl>
+              {brief.architectureDetail.dataFlow.length > 0 && (
+                <div>
+                  <p className="mb-3 text-[13px] font-medium text-sky">Data flow, in order</p>
+                  <ol className="space-y-2">
+                    {brief.architectureDetail.dataFlow.map((step, i) => (
+                      <li key={i} className="flex gap-4 text-[14.5px] leading-relaxed text-silver">
+                        <span className="w-5 shrink-0 pt-px text-right font-mono text-[13px] text-sky">{i + 1}</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </>
+          )}
+
+          {brief.hardParts?.length ? (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">The hard parts</p>
+              <Bullets items={brief.hardParts} />
+            </div>
+          ) : null}
+
+          {brief.conceptReferences?.length ? (
+            <div className="rounded-lg border border-charcoal bg-near-black p-4 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-silver">Official concept references</p>
+              <ul className="space-y-2.5 text-sm">
+                {brief.conceptReferences.map((ref, i) => (
+                  <li key={i} className="space-y-0.5">
+                    <p className="font-semibold text-white">{ref.concept}</p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {ref.sources.map((s) => (
+                        <a
+                          key={s.url}
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-sky hover:underline"
+                        >
+                          {s.title} <ExternalLink className="w-3 h-3 shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {brief.starterDirectory && (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">Suggested folder layout</p>
+              <pre className="overflow-x-auto rounded-xl border border-charcoal bg-black p-4 font-code text-[13px] leading-relaxed text-silver">{brief.starterDirectory}</pre>
+            </div>
+          )}
+        </div>
+      ),
+    });
+
+    // 5. Self-check rubric & stretch goals
+    list.push({
+      id: 'checks',
+      title: 'Self-check rubric & stretch goals',
+      render: () => (
+        <div className="space-y-6">
+          <p className="brief-prose">
+            Run these checks in your own repository before calling the project complete. This is a <strong className="text-white">self-check rubric</strong> — HireFlow does not run or grade your code.
+          </p>
+          {brief.selfChecks?.length ? (
             <div className="divide-y divide-charcoal border-y border-charcoal">
-              {brief.selfChecks!.map((c, i) => (
+              {brief.selfChecks.map((c, i) => (
                 <div key={i} className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
                   <p className="text-[15px] font-semibold text-white">{c.check}</p>
                   <div className="space-y-1 text-[14.5px] leading-relaxed">
@@ -163,44 +357,47 @@ export function BriefDetailModal({
                 </div>
               ))}
             </div>
-          </div>
-        ),
-      });
-    } else if (brief.verificationRubric?.length) {
-      list.push({ id: 'checks', title: 'Check your own work', render: () => <Bullets items={brief.verificationRubric} /> });
-    }
-    if (targets?.length) list.push({ id: 'targets', title: 'Targets to aim for', render: () => <Bullets items={targets} note="Adjust to your own laptop." /> });
-    if (brief.stretchGoals?.length) list.push({ id: 'stretch', title: 'If you want more', render: () => <Bullets items={brief.stretchGoals} /> });
-    if (brief.interviewTalkingPoints?.length) list.push({ id: 'interview', title: 'Be ready to explain', render: () => <Bullets items={brief.interviewTalkingPoints} /> });
-    if (recruiter?.length) list.push({ id: 'recruiter', title: 'What a recruiter sees', render: () => <Bullets items={recruiter} /> });
-    if (brief.starterDirectory) {
-      list.push({
-        id: 'layout',
-        title: 'Suggested folder layout',
-        render: () => (
-          <pre className="overflow-x-auto rounded-xl border border-charcoal bg-black p-5 font-code text-[13px] leading-relaxed text-silver">{brief.starterDirectory}</pre>
-        ),
-      });
-    }
+          ) : null}
+          {brief.suggestedTargets?.length ? (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">Suggested targets (adjust to your hardware)</p>
+              <Bullets items={brief.suggestedTargets} />
+            </div>
+          ) : null}
+          {brief.stretchGoals?.length ? (
+            <div>
+              <p className="mb-2 text-sm font-bold text-white">Stretch goals</p>
+              <Bullets items={brief.stretchGoals} />
+            </div>
+          ) : null}
+        </div>
+      ),
+    });
+
+    // 6. Resume bullet with blanks
     list.push({
       id: 'bullet',
-      title: 'Your resume line',
+      title: 'Honest resume line',
       render: () => (
-        <figure className="rounded-xl border border-volt/30 bg-volt/[0.04] p-5">
+        <figure className="rounded-xl border border-charcoal bg-near-black p-5">
           <blockquote className="font-serif text-[18px] leading-relaxed text-white">{brief.portfolioBulletFormula}</blockquote>
-          <figcaption className="mt-4 flex items-center justify-between gap-3 text-[13.5px] text-silver">
-            <span>Fill in your own numbers once you have measured them.</span>
-            <button type="button" onClick={() => copy(brief.portfolioBulletFormula, setCopiedBullet)} className="shrink-0 font-semibold text-volt hover:underline">
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-silver">
+            <span>Replace every bracketed blank with numbers you actually measured on your machine.</span>
+            <button
+              type="button"
+              onClick={() => copy(brief.portfolioBulletFormula, setCopiedBullet)}
+              className="rounded-lg border border-white/25 bg-black px-3 py-1.5 text-xs font-bold text-white hover:border-white/60 transition-colors"
+            >
               {copiedBullet ? 'Copied' : 'Copy line'}
             </button>
           </figcaption>
         </figure>
       ),
     });
-    return list;
-  }, [brief, copiedBullet]);
 
-  // Contents follows the reader.
+    return list;
+  }, [brief, demand, evidence, hours.label, conceptsByMilestone, copiedBullet, onClose]);
+
   useEffect(() => {
     const root = bodyRef.current;
     if (!root) return;
@@ -229,9 +426,7 @@ export function BriefDetailModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) onClose();
-          }}
+          onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
           <motion.div
             ref={sheetRef}
@@ -241,109 +436,99 @@ export function BriefDetailModal({
             aria-labelledby={`brief-title-${brief.id}`}
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="relative flex h-[92vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-t-2xl border border-charcoal bg-[#0c0c0a] shadow-2xl focus:outline-none sm:h-[min(84vh,860px)] sm:rounded-2xl"
+            transition={{ duration: 0.35, ease: EASE }}
+            className="relative flex h-[92vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-t-2xl border border-charcoal bg-black shadow-2xl focus:outline-none sm:h-[min(86vh,880px)] sm:rounded-2xl"
           >
             <div id={`modal-close-${brief.id}`} className="absolute right-4 top-4 z-20">
               <DialogNav onClose={onClose} closeLabel="Close brief" />
             </div>
 
             <div ref={bodyRef} className="flex-1 overflow-y-auto">
-              {/* Title block */}
-              <header className="border-b border-charcoal px-6 pb-7 pt-16 sm:px-10 sm:pt-14">
-                <motion.p
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.5, ease: EASE }}
-                  className="text-[14px] font-medium text-sky"
-                >
-                  {brief.domain} · Build Brief
-                </motion.p>
-                <motion.h2
-                  id={`brief-title-${brief.id}`}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.16, duration: 0.6, ease: EASE }}
-                  className="mt-2.5 max-w-[760px] text-[26px] leading-[1.18] text-white sm:text-[32px]"
-                >
+              <header className="border-b border-charcoal px-6 pb-6 pt-16 sm:px-10 sm:pt-12">
+                <p className="text-[13px] font-medium text-sky">
+                  {brief.domain}{brief.tier ? ` · ${capitalise(brief.tier)}` : ''} · Build Brief
+                </p>
+                <h2 id={`brief-title-${brief.id}`} className="mt-2 max-w-[760px] text-[24px] leading-[1.2] text-white sm:text-[30px]">
                   {brief.title}
-                </motion.h2>
-                {brief.summary && (
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.24, duration: 0.6, ease: EASE }}
-                    className="mt-4 max-w-[700px] font-serif text-[17px] leading-[1.65] text-[#dcdcd6]"
-                  >
-                    {brief.summary}
-                  </motion.p>
-                )}
+                </h2>
                 {brief.whoItsFor && (
-                  <p className="mt-4 max-w-[760px] text-[15px] leading-relaxed text-silver">
-                    <span className="text-white">Good fit for </span>
+                  <p className="mt-3 max-w-[760px] text-[14.5px] leading-relaxed text-silver">
+                    <span className="text-white font-medium">Good fit for </span>
                     {lowerFirst(brief.whoItsFor)}
                   </p>
                 )}
               </header>
 
               <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1fr)_270px]">
-                {/* Reading column */}
-                <article className="px-6 py-9 sm:px-10">
+                <article className="px-6 py-8 sm:px-10">
                   {sections.map((s, i) => (
-                    <motion.section
-                      key={s.id}
-                      id={`brief-${s.id}`}
-                      initial={{ opacity: 0, y: 18 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, root: bodyRef, margin: '-40px' }}
-                      transition={{ duration: 0.55, ease: EASE }}
-                      className="mb-11 max-w-[660px] scroll-mt-6 last:mb-4"
-                    >
-                      <div className="mb-5 flex items-baseline gap-3">
-                        <span className="font-mono text-[13px] text-silver/60">{String(i + 1).padStart(2, '0')}</span>
-                        <h3 className="text-[21px] leading-tight text-white">{s.title}</h3>
+                    <section key={s.id} id={`brief-${s.id}`} className="mb-10 max-w-[680px] scroll-mt-6 last:mb-6">
+                      <div className="mb-4 flex items-baseline gap-3">
+                        <span className="font-mono text-[12px] text-silver">{String(i + 1).padStart(2, '0')}</span>
+                        <h3 className="text-[20px] leading-tight text-white">{s.title}</h3>
                       </div>
                       {s.render()}
-                    </motion.section>
+                    </section>
                   ))}
+
                   {brief.safetyNote && (
-                    <p className="max-w-[720px] border-l-2 border-[#ffb35c]/60 pl-4 text-[14.5px] leading-relaxed text-[#ffc785]">
-                      {brief.safetyNote}
+                    <p className="mb-6 max-w-[680px] border-l-2 border-danger/60 pl-4 text-[14px] leading-relaxed text-silver">
+                      <strong className="text-white">Safety & lawful use: </strong>{brief.safetyNote}
                     </p>
                   )}
+
+                  {/* Honest provenance footer */}
+                  <footer className="max-w-[680px] border-t border-charcoal pt-5 text-xs leading-relaxed text-silver space-y-1.5">
+                    <p>
+                      Drafted with {brief.provenance?.draftedWith === 'human' ? 'human authoring' : 'AI assistance'}, checked against{' '}
+                      <Link to="/tools/build-briefs/method" onClick={onClose} className="text-sky hover:underline">
+                        {brief.provenance?.method ?? 'HireFlow Brief Method v3'}
+                      </Link>{' '}
+                      on <span className="text-white">{brief.provenance?.lastChecked ?? brief.lastReviewed}</span>.
+                    </p>
+                    {brief.provenance?.humanReviews && brief.provenance.humanReviews.length > 0 && (
+                      <p>
+                        Human reviews:{' '}
+                        {brief.provenance.humanReviews.map((r) => `${r.name} (${r.role}, ${r.date})`).join('; ')}
+                      </p>
+                    )}
+                    {brief.provenance?.referenceBuilds && brief.provenance.referenceBuilds.length > 0 && (
+                      <p>
+                        Reference builds:{' '}
+                        {brief.provenance.referenceBuilds.map((rb) => rb.url).join(', ')}
+                      </p>
+                    )}
+                  </footer>
                 </article>
 
-                {/* Rail */}
-                <aside className="border-t border-charcoal px-6 py-8 sm:px-12 lg:border-l lg:border-t-0 lg:px-6 lg:pb-9 lg:pt-9">
-                  <div className="space-y-7 lg:sticky lg:top-6">
-                    <dl className="space-y-4 text-[14px]">
+                <aside className="border-t border-charcoal px-6 py-8 lg:border-l lg:border-t-0 lg:px-6">
+                  <div className="space-y-6 lg:sticky lg:top-6">
+                    <dl className="space-y-3.5 text-[13.5px]">
                       <Fact label="Level" value={capitalise(brief.difficulty)} />
                       <Fact label="Time" value={hours.label} hint={hours.assumption} />
-                      <Fact label="Cost" value="Free tools, runs on your laptop" />
+                      <Fact label="Cost" value="Free tools, local laptop" />
                     </dl>
 
                     <div className="space-y-2.5">
                       <button
                         type="button"
                         onClick={() => onToggleSave(brief.id)}
-                        className={`h-11 w-full rounded-xl text-[14.5px] font-bold transition-colors ${
- isSaved ? ' border-white/25 bg-black !text-white' : 'bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray'
- }`}
+                        className="h-11 w-full rounded-xl border border-white/25 bg-black text-[14px] font-bold text-white transition-colors hover:border-white/60 hover:bg-hover-gray"
                       >
                         {isSaved ? 'In your build plan' : 'Add to Plan'}
                       </button>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => copy(buildBriefText(brief), setCopiedFull)}
-                          className="h-10 rounded-xl border border-charcoal text-[13.5px] font-medium text-white transition-colors hover:border-sky/50 hover:text-sky"
+                          className="h-10 rounded-xl border border-charcoal bg-black text-[13px] font-bold text-white transition-colors hover:border-white/50"
                         >
                           {copiedFull ? 'Copied' : 'Copy brief'}
                         </button>
                         <button
                           type="button"
                           onClick={handleDownload}
-                          className="h-10 rounded-xl border border-charcoal text-[13.5px] font-medium text-white transition-colors hover:border-sky/50 hover:text-sky"
+                          className="h-10 rounded-xl border border-charcoal bg-black text-[13px] font-bold text-white transition-colors hover:border-white/50"
                         >
                           Download
                         </button>
@@ -351,17 +536,17 @@ export function BriefDetailModal({
                     </div>
 
                     <nav aria-label="Brief contents" className="hidden lg:block">
-                      <p className="mb-3 text-[13px] font-medium text-silver">Contents</p>
+                      <p className="mb-2.5 text-[12px] font-bold uppercase tracking-wider text-silver">Contents</p>
                       <ul className="space-y-0.5 border-l border-charcoal">
                         {sections.map((s) => {
                           const on = active === s.id;
                           return (
                             <li key={s.id} className="relative">
-                              {on && <motion.span layoutId="brief-toc" className="absolute -left-px top-0 h-full w-[2px] bg-sky" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+                              {on && <span className="absolute -left-px top-0 h-full w-[2px] bg-sky" />}
                               <button
                                 type="button"
                                 onClick={() => goTo(s.id)}
-                                className={`block w-full py-1.5 pl-4 text-left text-[13.5px] transition-colors ${on ? 'text-white' : 'text-silver/70 hover:text-white'}`}
+                                className={`block w-full py-1.5 pl-3.5 text-left text-[13px] transition-colors ${on ? 'text-white font-semibold' : 'text-silver hover:text-white'}`}
                               >
                                 {s.title}
                               </button>
@@ -372,10 +557,10 @@ export function BriefDetailModal({
                     </nav>
 
                     <div>
-                      <p className="mb-3 text-[13px] font-medium text-silver">Skills it proves</p>
+                      <p className="mb-2 text-[12px] font-bold uppercase tracking-wider text-silver">Canonical skills</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {brief.coveredSkills.map((skill) => (
-                          <span key={skill} className="rounded-md border border-sky/25 bg-sky/[0.06] px-2 py-1 text-[12.5px] text-sky">
+                        {(brief.canonicalSkills || brief.coveredSkills).map((skill) => (
+                          <span key={skill} className="rounded-md border border-sky/25 bg-sky/[0.06] px-2 py-0.5 text-[12px] text-sky">
                             {skill}
                           </span>
                         ))}
@@ -383,8 +568,8 @@ export function BriefDetailModal({
                     </div>
 
                     <div>
-                      <p className="mb-3 text-[13px] font-medium text-silver">Tech stack</p>
-                      <p className="text-[14px] leading-relaxed text-white">{brief.techStack.join(' · ')}</p>
+                      <p className="mb-2 text-[12px] font-bold uppercase tracking-wider text-silver">Pinned tech stack</p>
+                      <p className="text-[13.5px] leading-relaxed text-white">{brief.techStack.join(' · ')}</p>
                     </div>
                   </div>
                 </aside>
@@ -399,29 +584,24 @@ export function BriefDetailModal({
 
 function Fact({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-charcoal pb-3">
+    <div className="flex items-baseline justify-between gap-4 border-b border-charcoal pb-2.5">
       <dt className="text-silver">{label}</dt>
-      <dd className="text-right text-white" title={hint}>
-        {value}
-      </dd>
+      <dd className="text-right text-white" title={hint}>{value}</dd>
     </div>
   );
 }
 
-function Bullets({ items, note }: { items?: string[]; note?: string }) {
+function Bullets({ items }: { items?: string[] }) {
   if (!items || items.length === 0) return null;
   return (
-    <div>
-      <ul className="space-y-3">
-        {items.map((it, i) => (
-          <li key={i} className="flex gap-3.5 text-[15.5px] leading-[1.65] text-[#d4d4ce]">
-            <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky/80" />
-            <span>{it}</span>
-          </li>
-        ))}
-      </ul>
-      {note && <p className="mt-3 text-[13.5px] text-silver/80">{note}</p>}
-    </div>
+    <ul className="space-y-2.5">
+      {items.map((it, i) => (
+        <li key={i} className="flex gap-3 text-[15px] leading-[1.6] text-silver">
+          <span aria-hidden="true" className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky/80" />
+          <span>{it}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

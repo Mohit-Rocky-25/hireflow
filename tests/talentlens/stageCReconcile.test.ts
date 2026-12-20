@@ -19,11 +19,11 @@ describe('Stage C Concept Tag Reconciliation', () => {
       const fullText = [
         b.title,
         b.problemStatement,
-        b.architecture,
-        b.problemItSolves,
-        b.useCases,
-        b.recruiterSignal,
-        ...(b.verificationRubric || []),
+        b.architectureDetail?.overview || '',
+        ...(b.hardParts || []),
+        ...(b.useCaseList || []),
+        ...(b.recruiterSignalList || []),
+        ...(b.selfChecks || []).map((c: any) => `${c.check} ${c.passWhen}`),
         ...(b.milestones || []).map((m: any) => `${m.title} ${m.doneWhen}`),
       ].join(' ');
 

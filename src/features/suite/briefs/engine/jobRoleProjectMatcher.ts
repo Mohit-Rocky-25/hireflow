@@ -487,7 +487,7 @@ export function matchJobRoleToProjects(input: JobRoleSkillMatcherInput): JobRole
       relevanceScore: item.score,
       hoursRange: getBriefHoursRange(item.brief),
       interviewProofPoint:
-        item.brief.recruiterSignal || item.brief.problemItSolves || item.brief.portfolioBulletFormula,
+        item.brief.recruiterSignalList?.[0] || item.brief.hardParts?.[0] || item.brief.portfolioBulletFormula,
       pathLabel,
       pathFocus,
       coverageRatio,

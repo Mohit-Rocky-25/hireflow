@@ -12,7 +12,7 @@
 // ============================================================
 
 import briefsData from '../../../data/suite/project-briefs.json';
-import { ProjectBrief } from '@/features/suite/briefs/bundleBriefs';
+import { ProjectBrief, architectureAsText } from '@/features/suite/briefs/bundleBriefs';
 import { SkillState, normalizeTier, TIER_NORMALIZATION_MAP } from './skillStateEngine';
 import { formatCompetencyName } from '../talentLensEngine';
 import { validateBriefConcepts } from './conceptTagValidator';
@@ -754,8 +754,8 @@ export function matchProjectsWithIntegrity(params: {
       reasonCodes: c.reasonCodes,
       whyThisProject,
       problemStatement: c.brief.problemStatement,
-      architecture: c.brief.architecture,
-      recruiterSignal: c.brief.recruiterSignal || '',
+      architecture: architectureAsText(c.brief),
+      recruiterSignal: c.brief.recruiterSignalList?.[0] || '',
       portfolioBulletFormula: c.brief.portfolioBulletFormula,
       deliverables: (c.brief.milestones || []).map((m) => `${m.title}: ${m.doneWhen}`),
       debugReason: c.debugReason,

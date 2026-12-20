@@ -79,7 +79,9 @@
     "start": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js",
     "ai:eval": "node scripts/ai-eval.mjs",
     "ai:check": "node scripts/ai-check.mjs",
-    "briefs:index": "node scripts/briefs/build-index.mjs"
+    "briefs:index": "node scripts/briefs/build-index.mjs",
+    "briefs:demand": "npx tsx scripts/briefs/build-demand.ts",
+    "briefs:demand:check": "npx tsx scripts/briefs/build-demand.ts --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

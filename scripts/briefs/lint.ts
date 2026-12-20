@@ -1,10 +1,11 @@
 // ============================================================
-// HireFlow Brief Linter (Stage 2)
-// Automated, generic detectors for all catalog briefs
+// HireFlow Brief Linter (v3)
+// Automated checks against HireFlow Brief Method v3 (docs/briefs/STANDARD.md)
 // ============================================================
 
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BRIEF_TRACKS, architectureAsText } from '../../src/features/suite/briefs/briefCore';
 
 export interface LintFinding {
   briefId: string;
@@ -23,310 +24,522 @@ export interface LintRule {
   severity: 'S0' | 'S1' | 'S2' | 'S3';
   rationale: string;
   falsePositiveRisk: 'low' | 'medium' | 'high';
-  check: (brief: any, allBriefs: any[]) => LintFinding[];
+  v3Only?: boolean;
+  check: (brief: any, ctx: LintContext) => LintFinding[];
+}
+
+export interface LintContext {
+  allBriefs: any[];
+  briefIds: Set<string>;
+  taxonomyCanonicals: Set<string>;
+  validTrackIds: Set<string>;
+  today: Date;
+}
+
+const DISALLOWED_PRIMARY_HOSTS = /(^|\.)(medium\.com|youtube\.com|youtu\.be|geeksforgeeks\.org|w3schools\.com|javatpoint\.com|tutorialspoint\.com|towardsdatascience\.com|dev\.to|substack\.com|stackoverflow\.com|reddit\.com|quora\.com|freecodecamp\.org|baeldung\.com)$/i;
+const OFFICIAL_TYPES = new Set(['official-docs', 'project-repo', 'paper', 'spec-rfc', 'engineering-blog', 'course']);
+const ABSOLUTE_CLAIM_RE = /(100%|\bzero[- ]downtime\b|\bzero[- ]data[- ]loss\b|\bnever fails\b|\bzero[- ]bug\b|\bbug[- ]free\b|\bzero latency\b|\b0ms\b|\b100 percent\b)/i;
+const COMPANY_INTERVIEW_CLAIM_RE = /\b(asked at|commonly asked by|favorite question at|frequently asked at)\s+(google|amazon|meta|facebook|microsoft|apple|netflix|uber|stripe|goldman)\b/i;
+const LEGACY_DUPLICATE_FIELDS = ['useCases', 'recruiterSignal', 'problemItSolves', 'architecture', 'scaleTargets', 'verificationRubric'];
+const PREFILLED_RESULT_RE = /\b\d+(?:\.\d+)?%|\b\d+x\b|\b\d+\s*(?:ms|rps|req\/s|ops\/s|qps|events\/s|orders\/s|mb\/s|gb\/s|k\+|million|billion)\b/i;
+
+function isValidHttpSource(s: any): string | null {
+  if (!s || typeof s !== 'object') return 'Source entry is not an object';
+  if (!s.title || !s.publisher || !s.url) return 'Source missing title, publisher, or url';
+  if (!OFFICIAL_TYPES.has(s.type)) return `Unsupported source type "${s.type}"`;
+  let parsed: URL;
+  try {
+    parsed = new URL(s.url);
+  } catch {
+    return `Invalid URL "${s.url}"`;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return `Non-HTTP URL "${s.url}"`;
+  if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|example\.com)$/i.test(parsed.hostname)) {
+    return `Placeholder/localhost URL "${s.url}"`;
+  }
+  if (DISALLOWED_PRIMARY_HOSTS.test(parsed.hostname)) {
+    return `Non-official primary source host "${parsed.hostname}"`;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedAt || '')) return `Missing ISO checkedAt for "${s.url}"`;
+  if (typeof s.httpStatus !== 'number' || s.httpStatus < 200 || s.httpStatus >= 400) {
+    return `Unverified or non-live httpStatus (${s.httpStatus}) for "${s.url}"`;
+  }
+  return null;
 }
 
 export const LINT_RULES: LintRule[] = [
-  // 1. Unpinned versions
+  {
+    id: 'RULE-LEGACY-DUPLICATE-FIELDS',
+    defectClass: 'C-LEGACY-DUPLICATE-FIELDS',
+    severity: 'S1',
+    rationale: 'Deprecated duplicate fields must not coexist with canonical v3 fields',
+    falsePositiveRisk: 'low',
+    check: (b) => {
+      const present = LEGACY_DUPLICATE_FIELDS.filter((k) => b[k] !== undefined);
+      if (present.length === 0) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-LEGACY-DUPLICATE-FIELDS',
+        defectClass: 'C-LEGACY-DUPLICATE-FIELDS',
+        severity: 'S1',
+        field: present.join(', '),
+        quote: present.join(', '),
+        message: `Legacy duplicate field(s) present: ${present.join(', ')}`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
   {
     id: 'RULE-UNPINNED-VERSIONS',
     defectClass: 'C-UNPINNED-VERSIONS',
     severity: 'S2',
-    rationale: 'Dependencies without pinned minimum semver drift and break on student machines',
+    rationale: 'Core runtimes/tools without pinned versions drift and break on student machines',
     falsePositiveRisk: 'low',
     check: (b) => {
-      const findings: LintFinding[] = [];
-      const unpinned = (b.techStack || []).filter((t: string) => !t.match(/\d/));
-      if (unpinned.length > 0) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-UNPINNED-VERSIONS',
-          defectClass: 'C-UNPINNED-VERSIONS',
-          severity: 'S2',
-          field: 'techStack',
-          quote: unpinned.join(', '),
-          message: `Tools in techStack lack semver pinning: ${unpinned.join(', ')}`,
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
+      const unpinned = (b.techStack || []).filter((t: string) => !/\d/.test(t));
+      if (unpinned.length === 0) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-UNPINNED-VERSIONS',
+        defectClass: 'C-UNPINNED-VERSIONS',
+        severity: 'S2',
+        field: 'techStack',
+        quote: unpinned.join(', '),
+        message: `Tools in techStack lack version pinning: ${unpinned.join(', ')}`,
+        falsePositiveRisk: 'low',
+      }];
     },
   },
-
-  // 2. Self-authored tests in rubric
   {
-    id: 'RULE-SELF-AUTHORED-TESTS',
-    defectClass: 'C-SELF-AUTHORED-TESTS',
+    id: 'RULE-ABSOLUTE-CLAIMS',
+    defectClass: 'C-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
     severity: 'S1',
-    rationale: 'Rubric invoking student-authored test files without external test harness is easily gameable',
+    rationale: 'Resume bullets must not make absolute or unfalsifiable claims (P-1 honesty)',
     falsePositiveRisk: 'low',
     check: (b) => {
-      const findings: LintFinding[] = [];
-      const selfAuthored = (b.verificationRubric || []).filter((r: string) =>
-        r.includes('pytest') || r.includes('go test') || r.includes('npm test') || r.includes('test_')
-      );
-      if (selfAuthored.length > 0) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-SELF-AUTHORED-TESTS',
-          defectClass: 'C-SELF-AUTHORED-TESTS',
-          severity: 'S1',
-          field: 'verificationRubric',
-          quote: selfAuthored[0],
-          message: 'Rubric invokes student-authored unit tests rather than independent verification harness',
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
+      const m = (b.portfolioBulletFormula || '').match(ABSOLUTE_CLAIM_RE);
+      if (!m) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-ABSOLUTE-CLAIMS',
+        defectClass: 'C-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
+        severity: 'S1',
+        field: 'portfolioBulletFormula',
+        quote: m[0],
+        message: `Resume bullet formula contains disallowed absolute claim "${m[0]}"`,
+        falsePositiveRisk: 'low',
+      }];
     },
   },
-
-  // 3. Rubric duplicate numbering
   {
-    id: 'RULE-RUBRIC-DUPLICATE-NUMBERING',
-    defectClass: 'C-RUBRIC-DUPLICATE-NUMBERING',
-    severity: 'S3',
-    rationale: 'Embedded numeric index causes "[ ] 1. 1. " duplicate indexing in plaintext and markdown exports',
-    falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
-      if (b.verificationRubric && b.verificationRubric[0]?.match(/^\d+\.\s*/)) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-RUBRIC-DUPLICATE-NUMBERING',
-          defectClass: 'C-RUBRIC-DUPLICATE-NUMBERING',
-          severity: 'S3',
-          field: 'verificationRubric',
-          quote: b.verificationRubric[0].slice(0, 30),
-          message: 'Rubric item contains embedded numeric index causing double numbering in exports',
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
-    },
-  },
-
-  // 4. Unbounded hardware throughput claim
-  {
-    id: 'RULE-UNBOUNDED-HARDWARE-CLAIM',
-    defectClass: 'C-UNBOUNDED-HARDWARE-CLAIM',
+    id: 'RULE-PREFILLED-RESUME-NUMBERS',
+    defectClass: 'C-PREFILLED-RESUME-NUMBERS',
     severity: 'S1',
-    rationale: 'Throughput claims without hardware profile are unfalsifiable and environmentally brittle',
+    rationale: 'Resume bullets must use blanks ([N], [X]) for student-measured numbers',
     falsePositiveRisk: 'medium',
+    v3Only: true,
     check: (b) => {
-      const findings: LintFinding[] = [];
-      const scale = b.scaleTargets || '';
-      if (scale.match(/\d+[\s,]*(?:req|requests|ops|events|writes|reads|packets|tokens)\s*\/\s*sec/i)) {
-        if (!scale.toLowerCase().includes('core') && !scale.toLowerCase().includes('ram') && !scale.toLowerCase().includes('cpu') && !scale.toLowerCase().includes('backend')) {
-          findings.push({
-            briefId: b.id,
-            ruleId: 'RULE-UNBOUNDED-HARDWARE-CLAIM',
-            defectClass: 'C-UNBOUNDED-HARDWARE-CLAIM',
-            severity: 'S1',
-            field: 'scaleTargets',
-            quote: scale.slice(0, 60),
-            message: 'Throughput claim lacks reference CPU/RAM hardware execution environment',
-            falsePositiveRisk: 'medium',
-          });
-        }
-      }
-      return findings;
+      const stripped = (b.portfolioBulletFormula || '').replace(/\[[^\]]*\]/g, '');
+      const m = stripped.match(PREFILLED_RESULT_RE);
+      if (!m) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-PREFILLED-RESUME-NUMBERS',
+        defectClass: 'C-PREFILLED-RESUME-NUMBERS',
+        severity: 'S1',
+        field: 'portfolioBulletFormula',
+        quote: m[0],
+        message: `Resume bullet has pre-filled metric "${m[0]}" outside [...] placeholder brackets`,
+        falsePositiveRisk: 'medium',
+      }];
     },
   },
-
-  // 5. Linux syscall portability
   {
-    id: 'RULE-LINUX-SYSCALL-PORTABILITY',
+    id: 'RULE-COMPANY-INTERVIEW-CLAIM',
+    defectClass: 'C-COMPANY-INTERVIEW-CLAIM',
+    severity: 'S1',
+    rationale: 'Do not make "asked at Google/Amazon" claims; frame interview topics as concepts',
+    falsePositiveRisk: 'low',
+    check: (b) => {
+      const text = JSON.stringify({
+        interviewTalkingPoints: b.interviewTalkingPoints,
+        interviewConcepts: b.interviewConcepts,
+        recruiterSignalList: b.recruiterSignalList,
+      });
+      const m = text.match(COMPANY_INTERVIEW_CLAIM_RE);
+      if (!m) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-COMPANY-INTERVIEW-CLAIM',
+        defectClass: 'C-COMPANY-INTERVIEW-CLAIM',
+        severity: 'S1',
+        field: 'interviewConcepts',
+        quote: m[0],
+        message: `Disallowed company-specific interview claim: "${m[0]}"`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
+  {
+    id: 'RULE-MISSING-WSL2-NOTE',
     defectClass: 'C-LINUX-SYSCALL-PORTABILITY',
     severity: 'S1',
-    rationale: 'Linux kernel primitives fail on Windows hosts without explicit WSL2/Docker prerequisites',
-    falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
-      const linuxSyscalls = ['epoll', 'splice()', 'seccomp', 'cgroups', 'libpcap', 'FUSE'];
-      const matched = linuxSyscalls.filter((s) =>
-        (b.problemStatement || '').includes(s) || (b.architecture || '').includes(s)
-      );
-      const text = `${b.problemStatement || ''} ${b.architecture || ''} ${b.scaleTargets || ''}`;
-      const hasPortabilityPrereq = text.includes('WSL2') || text.includes('Docker') || text.includes('Linux container');
-      if (matched.length > 0 && !hasPortabilityPrereq) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-LINUX-SYSCALL-PORTABILITY',
-          defectClass: 'C-LINUX-SYSCALL-PORTABILITY',
-          severity: 'S1',
-          field: 'problemStatement',
-          quote: matched.join(', '),
-          message: `Linux-specific kernel primitive (${matched.join(', ')}) requires explicit WSL2/Docker container prerequisite`,
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
-    },
-  },
-
-  // 6. Unattainable hardware requirement (GPU)
-  {
-    id: 'RULE-UNATTAINABLE-HARDWARE-REQUIREMENT',
-    defectClass: 'C-UNATTAINABLE-HARDWARE-REQUIREMENT',
-    severity: 'S0',
-    rationale: 'Mandating high-end dedicated GPU hardware blocks standard second-year student laptops',
-    falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
-      const stackStr = (b.techStack || []).join(' ');
-      const text = `${stackStr} ${b.scaleTargets || ''} ${b.architecture || ''} ${b.problemStatement || ''}`;
-      const hasGpu = ['CUDA', 'vLLM', 'GPU'].some((k) => stackStr.includes(k) || (b.scaleTargets || '').includes(k));
-      const hasCpuFallback = text.toLowerCase().includes('cpu fallback') || text.toLowerCase().includes('quantized cpu') || text.toLowerCase().includes('colab');
-      if (hasGpu && !hasCpuFallback) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-UNATTAINABLE-HARDWARE-REQUIREMENT',
-          defectClass: 'C-UNATTAINABLE-HARDWARE-REQUIREMENT',
-          severity: 'S0',
-          field: 'scaleTargets',
-          quote: 'GPU dependency',
-          message: 'Mandates dedicated GPU hardware without providing quantized CPU fallback path',
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
-    },
-  },
-
-  // 7. Missing lawful scope disclaimer on security briefs
-  {
-    id: 'RULE-MISSING-LAWFUL-SCOPE-DISCLAIMER',
-    defectClass: 'C-MISSING-LAWFUL-SCOPE-DISCLAIMER',
-    severity: 'S1',
-    rationale: 'Security testing tools require strict scope disclaimers for ethical and legal compliance',
-    falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
-      const isSecurity = (b.domain || '').includes('Security') ||
-        (b.title || '').includes('Intrusion') ||
-        (b.title || '').includes('Firewall') ||
-        (b.title || '').includes('Penetration');
-      if (isSecurity && !(b.problemStatement || '').toLowerCase().includes('lawful')) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-MISSING-LAWFUL-SCOPE-DISCLAIMER',
-          defectClass: 'C-MISSING-LAWFUL-SCOPE-DISCLAIMER',
-          severity: 'S1',
-          field: 'problemStatement',
-          quote: b.title,
-          message: 'Security brief lacks explicit scope-of-lawful-use notice',
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
-    },
-  },
-
-  // 8. Absolute / unfalsifiable claims in portfolio formula
-  {
-    id: 'RULE-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
-    defectClass: 'C-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
-    severity: 'S2',
-    rationale: 'Absolute words ("100%", "zero", "never") in resume bullets invite skeptical interviewer grilling',
+    rationale: 'Linux kernel primitives fail on Windows hosts without WSL2/Docker guidance',
     falsePositiveRisk: 'medium',
     check: (b) => {
-      const findings: LintFinding[] = [];
-      const formula = b.portfolioBulletFormula || '';
-      // Exclude semver decimals like 2.0 or 1.0 from standalone 0 check
-      const matches = formula.match(/(?<!\.)\b(?:100%|zero|never|guaranteed)\b|(?<![\d.])\b0\b(?![\d.])/gi);
-      if (matches) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
-          defectClass: 'C-ABSOLUTE-UNFALSIFIABLE-CLAIMS',
-          severity: 'S2',
-          field: 'portfolioBulletFormula',
-          quote: matches[0],
-          message: `Resume bullet formula uses absolute claim word "${matches[0]}"`,
-          falsePositiveRisk: 'medium',
-        });
-      }
-      return findings;
+      const body = [b.title, b.problemStatement, architectureAsText(b)].join(' ').toLowerCase();
+      const usesLinuxOnly = /\b(epoll|io_uring|cgroups|linux namespaces|pid namespace|mount namespace|libfuse|fuse filesystem|seccomp|ebpf)\b/.test(body);
+      if (!usesLinuxOnly) return [];
+      const hasGuidance = [...(b.prerequisites || []), b.problemStatement || '', ...(b.techStack || []), b.summary || '', b.safetyNote || '']
+        .join(' ')
+        .toLowerCase()
+        .match(/\b(wsl2?|docker|linux vm|container)\b/);
+      if (hasGuidance) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-MISSING-WSL2-NOTE',
+        defectClass: 'C-LINUX-SYSCALL-PORTABILITY',
+        severity: 'S1',
+        field: 'prerequisites',
+        quote: 'Linux-only primitive',
+        message: 'Uses Linux kernel primitive without mentioning WSL2/Docker/Linux prerequisite',
+        falsePositiveRisk: 'medium',
+      }];
     },
   },
-
-  // 9. Bracketed outcome check in rubric
-  {
-    id: 'RULE-MISSING-BRACKETED-OUTCOME',
-    defectClass: 'C-UNSTRUCTURED-RUBRIC-OUTCOME',
-    severity: 'S1',
-    rationale: 'Rubric items must provide bracketed outcome [...] for automated verifier evaluation',
-    falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
-      const unbracketed = (b.verificationRubric || []).filter((r: string) => !r.includes('[') || !r.includes(']'));
-      if (unbracketed.length > 0) {
-        findings.push({
-          briefId: b.id,
-          ruleId: 'RULE-MISSING-BRACKETED-OUTCOME',
-          defectClass: 'C-UNSTRUCTURED-RUBRIC-OUTCOME',
-          severity: 'S1',
-          field: 'verificationRubric',
-          quote: unbracketed[0].slice(0, 40),
-          message: 'Rubric item missing bracketed verification outcome [...]',
-          falsePositiveRisk: 'low',
-        });
-      }
-      return findings;
-    },
-  },
-
-  // 10. Brief currency staleness
   {
     id: 'RULE-BRIEF-STALENESS',
     defectClass: 'C-STALE-BRIEF-CURRENCY',
     severity: 'S2',
-    rationale: 'Briefs whose reviewBy date has passed require currency re-verification',
+    rationale: 'Briefs whose reviewBy date has passed require currency re-checking',
     falsePositiveRisk: 'low',
-    check: (b) => {
-      const findings: LintFinding[] = [];
+    check: (b, ctx) => {
       if (!b.reviewBy) {
-        findings.push({
+        return [{
           briefId: b.id,
           ruleId: 'RULE-BRIEF-STALENESS',
           defectClass: 'C-STALE-BRIEF-CURRENCY',
           severity: 'S2',
           field: 'reviewBy',
           quote: 'undefined',
-          message: 'Brief lacks mandatory reviewBy currency expiration date',
+          message: 'Brief lacks reviewBy currency date',
           falsePositiveRisk: 'low',
-        });
-      } else {
-        const reviewDate = new Date(b.reviewBy);
-        const today = new Date('2026-10-28');
-        if (reviewDate < today) {
-          findings.push({
+        }];
+      }
+      if (new Date(b.reviewBy) < ctx.today) {
+        return [{
           briefId: b.id,
           ruleId: 'RULE-BRIEF-STALENESS',
           defectClass: 'C-STALE-BRIEF-CURRENCY',
           severity: 'S2',
           field: 'reviewBy',
           quote: b.reviewBy,
-          message: `Brief currency has expired on ${b.reviewBy}; requires review`,
+          message: `Brief reviewBy date expired on ${b.reviewBy}`,
+          falsePositiveRisk: 'low',
+        }];
+      }
+      return [];
+    },
+  },
+  // ── v3 Strict Gates (G1–G6) ──────────────────────────────────
+  {
+    id: 'RULE-V3-TRACK-TIER',
+    defectClass: 'C-V3-TRACK-TIER',
+    severity: 'S1',
+    rationale: 'Every v3 brief must have a valid canonical track and tier (foundation|core|signature)',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const out: LintFinding[] = [];
+      if (!b.track || !ctx.validTrackIds.has(b.track)) {
+        out.push({
+          briefId: b.id,
+          ruleId: 'RULE-V3-TRACK-TIER',
+          defectClass: 'C-V3-TRACK-TIER',
+          severity: 'S1',
+          field: 'track',
+          quote: String(b.track ?? ''),
+          message: `Missing or unknown track "${b.track}"`,
           falsePositiveRisk: 'low',
         });
+      }
+      if (!['foundation', 'core', 'signature'].includes(b.tier)) {
+        out.push({
+          briefId: b.id,
+          ruleId: 'RULE-V3-TRACK-TIER',
+          defectClass: 'C-V3-TRACK-TIER',
+          severity: 'S1',
+          field: 'tier',
+          quote: String(b.tier ?? ''),
+          message: `Missing or invalid tier "${b.tier}"`,
+          falsePositiveRisk: 'low',
+        });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-REAL-WORLD-ANCHOR',
+    defectClass: 'C-V3-ANCHOR-G1',
+    severity: 'S0',
+    rationale: 'G1 requires a named real-world anchor with 2–4 checked official source links',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const out: LintFinding[] = [];
+      const a = b.realWorldAnchor;
+      if (!a || !a.system || !a.howThisMirrorsIt || !Array.isArray(a.sources)) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-REAL-WORLD-ANCHOR',
+          defectClass: 'C-V3-ANCHOR-G1',
+          severity: 'S0',
+          field: 'realWorldAnchor',
+          quote: 'missing',
+          message: 'Missing realWorldAnchor (system, howThisMirrorsIt, sources)',
+          falsePositiveRisk: 'low',
+        }];
+      }
+      if (a.sources.length < 2 || a.sources.length > 4) {
+        out.push({
+          briefId: b.id,
+          ruleId: 'RULE-V3-REAL-WORLD-ANCHOR',
+          defectClass: 'C-V3-ANCHOR-G1',
+          severity: 'S0',
+          field: 'realWorldAnchor.sources',
+          quote: String(a.sources.length),
+          message: `realWorldAnchor.sources must have 2–4 official links (got ${a.sources.length})`,
+          falsePositiveRisk: 'low',
+        });
+      }
+      for (const s of a.sources) {
+        const err = isValidHttpSource(s);
+        if (err) {
+          out.push({
+            briefId: b.id,
+            ruleId: 'RULE-V3-REAL-WORLD-ANCHOR',
+            defectClass: 'C-V3-ANCHOR-G1',
+            severity: 'S0',
+            field: 'realWorldAnchor.sources',
+            quote: s?.url || 'missing',
+            message: err,
+            falsePositiveRisk: 'low',
+          });
         }
       }
-      return findings;
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-CONCEPT-REFS',
+    defectClass: 'C-V3-CONCEPT-REFS-G3',
+    severity: 'S1',
+    rationale: 'G3 requires official concept references for the hard parts',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const refs = b.conceptReferences;
+      if (!Array.isArray(refs) || refs.length === 0) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-CONCEPT-REFS',
+          defectClass: 'C-V3-CONCEPT-REFS-G3',
+          severity: 'S1',
+          field: 'conceptReferences',
+          quote: 'missing',
+          message: 'Missing conceptReferences (G3)',
+          falsePositiveRisk: 'low',
+        }];
+      }
+      const out: LintFinding[] = [];
+      for (const ref of refs) {
+        if (!ref.concept || !Array.isArray(ref.sources) || ref.sources.length === 0) {
+          out.push({
+            briefId: b.id,
+            ruleId: 'RULE-V3-CONCEPT-REFS',
+            defectClass: 'C-V3-CONCEPT-REFS-G3',
+            severity: 'S1',
+            field: 'conceptReferences',
+            quote: ref?.concept || 'empty',
+            message: 'Concept reference missing concept name or sources',
+            falsePositiveRisk: 'low',
+          });
+          continue;
+        }
+        for (const s of ref.sources) {
+          const err = isValidHttpSource(s);
+          if (err) {
+            out.push({
+              briefId: b.id,
+              ruleId: 'RULE-V3-CONCEPT-REFS',
+              defectClass: 'C-V3-CONCEPT-REFS-G3',
+              severity: 'S1',
+              field: 'conceptReferences.sources',
+              quote: s?.url || 'missing',
+              message: err,
+              falsePositiveRisk: 'low',
+            });
+          }
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-CANONICAL-SKILLS',
+    defectClass: 'C-V3-CANONICAL-SKILLS-G2',
+    severity: 'S1',
+    rationale: 'G2 requires 3–8 core skills mapped exactly to src/data/ats/skills-taxonomy.json',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const skills: string[] = b.canonicalSkills || [];
+      if (skills.length < 3 || skills.length > 8) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-CANONICAL-SKILLS',
+          defectClass: 'C-V3-CANONICAL-SKILLS-G2',
+          severity: 'S1',
+          field: 'canonicalSkills',
+          quote: String(skills.length),
+          message: `canonicalSkills must contain 3–8 taxonomy skills (got ${skills.length})`,
+          falsePositiveRisk: 'low',
+        }];
+      }
+      const unmapped = skills.filter((s) => !ctx.taxonomyCanonicals.has(s));
+      if (unmapped.length === 0) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-V3-CANONICAL-SKILLS',
+        defectClass: 'C-V3-CANONICAL-SKILLS-G2',
+        severity: 'S1',
+        field: 'canonicalSkills',
+        quote: unmapped.join(', '),
+        message: `Unmapped canonicalSkills not in skills-taxonomy.json: ${unmapped.join(', ')}`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
+  {
+    id: 'RULE-V3-INTERVIEW-CONCEPTS',
+    defectClass: 'C-V3-INTERVIEW-CONCEPTS-G4',
+    severity: 'S1',
+    rationale: 'G4 requires 4–6 concrete interview concepts linked to valid milestone IDs',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const concepts: Array<{ concept: string; whereYouMeetIt: string }> = b.interviewConcepts || [];
+      if (concepts.length < 4 || concepts.length > 6) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-INTERVIEW-CONCEPTS',
+          defectClass: 'C-V3-INTERVIEW-CONCEPTS-G4',
+          severity: 'S1',
+          field: 'interviewConcepts',
+          quote: String(concepts.length),
+          message: `interviewConcepts must contain 4–6 items (got ${concepts.length})`,
+          falsePositiveRisk: 'low',
+        }];
+      }
+      const validIds = new Set((b.milestones || []).map((m: any, i: number) => m.id || `m${m.stepNumber || i + 1}`));
+      const bad = concepts.filter((c) => !c.concept || !validIds.has(c.whereYouMeetIt));
+      if (bad.length === 0) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-V3-INTERVIEW-CONCEPTS',
+        defectClass: 'C-V3-INTERVIEW-CONCEPTS-G4',
+        severity: 'S1',
+        field: 'interviewConcepts',
+        quote: bad[0].whereYouMeetIt || 'missing',
+        message: `Interview concept references unknown milestone id "${bad[0].whereYouMeetIt}"`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
+  {
+    id: 'RULE-V3-PROVENANCE',
+    defectClass: 'C-V3-PROVENANCE',
+    severity: 'S1',
+    rationale: 'Every v3 brief must carry honest provenance metadata with all 6 gate results',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const p = b.provenance;
+      if (!p || p.method !== 'HireFlow Brief Method v3' || !/^\d{4}-\d{2}-\d{2}$/.test(p.lastChecked || '')) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-PROVENANCE',
+          defectClass: 'C-V3-PROVENANCE',
+          severity: 'S1',
+          field: 'provenance',
+          quote: String(p?.method ?? 'missing'),
+          message: 'Missing or invalid provenance (requires method v3 and ISO lastChecked)',
+          falsePositiveRisk: 'low',
+        }];
+      }
+      const gates: Array<'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6'> = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6'];
+      const failing = gates.filter((g) => p.gateResults?.[g] !== 'pass');
+      if (failing.length > 0) {
+        return [{
+          briefId: b.id,
+          ruleId: 'RULE-V3-PROVENANCE',
+          defectClass: 'C-V3-PROVENANCE',
+          severity: 'S1',
+          field: 'provenance.gateResults',
+          quote: failing.join(','),
+          message: `Published brief has non-passing gate(s): ${failing.join(', ')}`,
+          falsePositiveRisk: 'low',
+        }];
+      }
+      return [];
+    },
+  },
+  {
+    id: 'RULE-V3-PREREQ-IDS',
+    defectClass: 'C-V3-PREREQ-IDS',
+    severity: 'S1',
+    rationale: 'prerequisiteBriefIds must point to existing briefs without self-references',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const prereqs: string[] = b.prerequisiteBriefIds || [];
+      const bad = prereqs.filter((id) => id === b.id || !ctx.briefIds.has(id));
+      if (bad.length === 0) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-V3-PREREQ-IDS',
+        defectClass: 'C-V3-PREREQ-IDS',
+        severity: 'S1',
+        field: 'prerequisiteBriefIds',
+        quote: bad.join(', '),
+        message: `Invalid prerequisiteBriefIds: ${bad.join(', ')}`,
+        falsePositiveRisk: 'low',
+      }];
     },
   },
 ];
 
-/**
- * Executes all lint rules across the provided briefs.
- */
-export function lintBriefs(briefs: any[]): LintFinding[] {
+function loadTaxonomyCanonicals(root: string): Set<string> {
+  const taxPath = path.join(root, 'src/data/ats/skills-taxonomy.json');
+  const tax = JSON.parse(fs.readFileSync(taxPath, 'utf8')) as Array<{ canonical: string }>;
+  return new Set(tax.map((t) => t.canonical));
+}
+
+export function lintBriefs(briefs: any[], options?: { v3Strict?: boolean; root?: string }): LintFinding[] {
+  const root = options?.root ?? process.cwd();
+  const ctx: LintContext = {
+    allBriefs: briefs,
+    briefIds: new Set(briefs.map((b) => b.id)),
+    taxonomyCanonicals: loadTaxonomyCanonicals(root),
+    validTrackIds: new Set(BRIEF_TRACKS.map((t) => t.id)),
+    today: new Date(),
+  };
+  const v3Strict = Boolean(options?.v3Strict);
   const allFindings: LintFinding[] = [];
   for (const b of briefs) {
     for (const rule of LINT_RULES) {
-      const findings = rule.check(b, briefs);
-      allFindings.push(...findings);
+      if (rule.v3Only && !v3Strict) continue;
+      allFindings.push(...rule.check(b, ctx));
     }
   }
   return allFindings;
@@ -334,16 +547,15 @@ export function lintBriefs(briefs: any[]): LintFinding[] {
 
 if (process.argv[1] && process.argv[1].endsWith('lint.ts')) {
   const root = process.cwd();
+  const v3Strict = process.argv.includes('--v3-strict');
   const datasetPath = path.join(root, 'src/data/suite/project-briefs.json');
   const briefs = JSON.parse(fs.readFileSync(datasetPath, 'utf8'));
 
-  console.log(`Running HireFlow Brief Linter across ${briefs.length} briefs...`);
-  const findings = lintBriefs(briefs);
+  console.log(`Running HireFlow Brief Linter (${v3Strict ? 'v3-strict' : 'baseline'}) across ${briefs.length} briefs...`);
+  const findings = lintBriefs(briefs, { v3Strict, root });
 
-  // Group by severity
   const severityCounts = { S0: 0, S1: 0, S2: 0, S3: 0 };
   const classCounts: Record<string, number> = {};
-
   findings.forEach((f) => {
     severityCounts[f.severity]++;
     classCounts[f.defectClass] = (classCounts[f.defectClass] || 0) + 1;
@@ -354,13 +566,11 @@ if (process.argv[1] && process.argv[1].endsWith('lint.ts')) {
   console.log(`Severity Breakdown:`, severityCounts);
   console.log(`Defect Class Breakdown:`, classCounts);
 
-  // Save baseline JSON & MD
   const baselineJsonPath = path.join(root, 'docs/briefs/LINT_BASELINE.json');
   const baselineMdPath = path.join(root, 'docs/briefs/LINT_BASELINE.md');
+  fs.writeFileSync(baselineJsonPath, JSON.stringify({ mode: v3Strict ? 'v3-strict' : 'baseline', summary: severityCounts, defectClasses: classCounts, findings }, null, 2), 'utf8');
 
-  fs.writeFileSync(baselineJsonPath, JSON.stringify({ summary: severityCounts, defectClasses: classCounts, findings }, null, 2), 'utf8');
-
-  let md = `# HireFlow Brief Linter Baseline Report\n\n`;
+  let md = `# HireFlow Brief Linter Report (${v3Strict ? 'v3-strict' : 'baseline'})\n\n`;
   md += `> **Audit Scope**: All ${briefs.length} project briefs in catalog\n`;
   md += `> **Total Findings**: ${findings.length}\n\n`;
   md += `## Severity Distribution\n`;
@@ -374,8 +584,6 @@ if (process.argv[1] && process.argv[1].endsWith('lint.ts')) {
     const rule = LINT_RULES.find((r) => r.defectClass === cls);
     md += `| \`${cls}\` | ${count} | \`${rule?.severity || 'S2'}\` | ${rule?.rationale || '—'} |\n`;
   });
-
   fs.writeFileSync(baselineMdPath, md, 'utf8');
   console.log(`\n✓ Saved ${baselineJsonPath} and ${baselineMdPath}`);
 }
-

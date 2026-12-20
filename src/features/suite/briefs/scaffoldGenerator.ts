@@ -27,10 +27,10 @@ export async function generateProjectScaffoldZip(brief: ProjectBrief): Promise<{
 ${brief.problemStatement}
 
 ### Real-World Use Cases
-${brief.useCases || 'Enterprise real-time data processing, high-scale service architecture.'}
+${(brief.useCaseList || []).join('\n- ') || 'Synthetic local engineering workload.'}
 
 ### Recruiter Signals
-${brief.recruiterSignal || 'Proves production engineering ownership, concurrency control, and clean system boundaries.'}
+${(brief.recruiterSignalList || []).join('\n- ') || 'Demonstrates working implementation with measured results on your own machine.'}
 
 ---
 
@@ -46,10 +46,10 @@ graph TD
 
 ---
 
-## 3. Core Acceptance Criteria & Milestones
-${(brief.verificationRubric || ['Core architectural pipeline', 'Concurrency safety', 'Automated test suite'])
-  .map((d: string, i: number) => `${i + 1}. **${d}**`)
-  .join('\n')}
+## 3. Self-Check Rubric & Milestones
+${(brief.selfChecks || []).length > 0
+  ? (brief.selfChecks || []).map((c, i) => `${i + 1}. **${c.check}** — ${c.passWhen}`).join('\n')
+  : (brief.milestones || []).map((m, i) => `${i + 1}. **${m.title}** — ${m.doneWhen}`).join('\n')}
 
 ---
 

@@ -1,20 +1,25 @@
-import { ProjectBrief, BriefDifficulty, asList } from '../briefCore';
+import { ProjectBrief, BriefDifficulty } from '../briefCore';
 
 export const DOMAIN_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  'Distributed Systems':          { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },
-  'Full-Stack Web':                { bg: 'bg-near-black', text: 'text-white',  border: 'border-charcoal' },
-  'Data Engineering':              { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
-  'AI/ML Applications':            { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },
-  'GenAI & LLM Engineering':       { bg: 'bg-near-black', text: 'text-white',  border: 'border-charcoal' },
-  'ML Engineering':                { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
-  'Platform & DevOps':             { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },
-  'Security & Platform':           { bg: 'bg-near-black', text: 'text-danger', border: 'border-danger/40' },
-  'FinTech Engineering':           { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
-  'Systems Programming':           { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },
-  'Mobile Engineering':            { bg: 'bg-near-black', text: 'text-white',  border: 'border-charcoal' },
-  'Blockchain & Web3':             { bg: 'bg-near-black', text: 'text-pale-yellow', border: 'border-olive-border' },
-  'Computer Science Fundamentals': { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
-  'Algorithms & Applied Math':     { bg: 'bg-near-black', text: 'text-volt',   border: 'border-charcoal' },
+  'Backend & Distributed Systems':      { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Distributed Systems':                { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Cloud, DevOps & Platform':           { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'SRE & Observability':                { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Full-Stack & Frontend':              { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Full-Stack Web':                     { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Data Engineering':                   { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'GenAI & LLM Engineering':            { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Machine Learning':                   { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'MLOps':                              { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'Computer Vision':                    { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'Database Internals':                 { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'Security & Cryptography':            { bg: 'bg-near-black', text: 'text-danger', border: 'border-danger/40' },
+  'FinTech & Payments':                 { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'Systems Programming & Performance':  { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'Mobile Development':                 { bg: 'bg-near-black', text: 'text-white', border: 'border-charcoal' },
+  'QA / SDET & Test Automation':        { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'Blockchain & Web3':                  { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
+  'CS Fundamentals & Algorithms':       { bg: 'bg-near-black', text: 'text-silver', border: 'border-charcoal' },
 };
 
 export const domainColor = (domain: string) =>
@@ -22,7 +27,7 @@ export const domainColor = (domain: string) =>
 
 export const DIFFICULTY_BADGE: Record<BriefDifficulty, string> = {
   beginner:     'bg-near-black text-volt border-charcoal',
-  intermediate: 'bg-near-black text-pale-yellow border-olive-border',
+  intermediate: 'bg-near-black text-silver border-charcoal',
   advanced:     'bg-near-black text-white border-charcoal',
 };
 
@@ -31,33 +36,49 @@ export function buildBriefText(brief: ProjectBrief): string {
     lines.length ? ['', title, '-'.repeat(40), ...lines] : [];
   const bullets = (items: string[]) => items.map((x) => `- ${x}`);
   const arch = brief.architectureDetail;
+  const anchor = brief.realWorldAnchor;
   return [
     `PROJECT BRIEF: ${brief.title}`,
     '='.repeat(70),
     '',
-    `Domain    : ${brief.domain}`,
+    `Track     : ${brief.domain}`,
+    ...(brief.tier ? [`Tier      : ${brief.tier}`] : []),
     `Difficulty: ${brief.difficulty}`,
     `Est. time : ${brief.estimatedHours} hours`,
     `Tech stack: ${brief.techStack.join(', ')}`,
     ...(brief.summary ? ['', brief.summary] : []),
+    ...section('REAL-WORLD ANCHOR', anchor
+      ? [
+          `A small version of: ${anchor.system}`,
+          anchor.howThisMirrorsIt,
+          ...anchor.sources.map((s) => `- ${s.title} (${s.publisher}): ${s.url}`),
+        ]
+      : []),
     ...section('THE PROBLEM', [brief.problemStatement]),
     ...section('BEFORE YOU START', bullets(brief.prerequisites ?? [])),
-    ...section('WHERE THIS IS USED', bullets(brief.useCaseList ?? asList(brief.useCases))),
-    ...section('THE HARD PARTS', bullets(brief.hardParts ?? asList(brief.problemItSolves))),
+    ...section('WHERE THIS IS USED', bullets(brief.useCaseList ?? [])),
+    ...section('THE HARD PARTS', bullets(brief.hardParts ?? [])),
+    ...section('CONCEPT REFERENCES', (brief.conceptReferences ?? []).flatMap((ref) => [
+      `* ${ref.concept}`,
+      ...ref.sources.map((s) => `  - ${s.title} (${s.publisher}): ${s.url}`),
+    ])),
     ...section('ARCHITECTURE', arch
       ? [arch.overview, '', ...arch.components.map((c) => `* ${c.name}: ${c.responsibility}`), '', ...arch.dataFlow.map((d, i) => `${i + 1}. ${d}`)]
-      : [brief.architecture]),
+      : []),
     ...section('MILESTONES', (brief.milestones ?? []).map((m, i) => `${m.stepNumber || i + 1}. ${m.title}\n   ${m.description}\n   Done when: ${m.doneWhen}`)),
-    ...section('CHECK YOUR OWN WORK', brief.selfChecks
-      ? brief.selfChecks.map((c, i) => `${i + 1}. ${c.check}\n   How: ${c.howToVerify}\n   Pass when: ${c.passWhen}`)
-      : brief.verificationRubric.map((r, i) => `${i + 1}. ${r}`)),
-    ...section('SUGGESTED TARGETS (adjust to your hardware)', bullets(brief.suggestedTargets ?? asList(brief.scaleTargets))),
+    ...section('SELF-CHECK RUBRIC (run in your own repo)', (brief.selfChecks ?? [])
+      .map((c, i) => `${i + 1}. ${c.check}\n   How: ${c.howToVerify}\n   Pass when: ${c.passWhen}`)),
+    ...section('SUGGESTED TARGETS (adjust to your hardware)', bullets(brief.suggestedTargets ?? [])),
     ...section('STRETCH GOALS', bullets(brief.stretchGoals ?? [])),
+    ...section('INTERVIEW CONCEPTS', (brief.interviewConcepts ?? []).map((c) => `- ${c.concept} (milestone ${c.whereYouMeetIt})`)),
     ...section('BE READY TO EXPLAIN', bullets(brief.interviewTalkingPoints ?? [])),
     ...section('SUGGESTED FOLDER LAYOUT', brief.starterDirectory ? [brief.starterDirectory] : []),
-    ...section('RESUME BULLET', [`"${brief.portfolioBulletFormula}"`]),
+    ...section('RESUME BULLET (fill in your own measured numbers)', [`"${brief.portfolioBulletFormula}"`]),
     ...(brief.safetyNote ? ['', `SAFETY: ${brief.safetyNote}`] : []),
     '',
-    'From HireFlow Project Build Briefs',
+    ...(brief.provenance
+      ? [`Drafted with ${brief.provenance.draftedWith === 'ai-assisted' ? 'AI assistance' : 'human authoring'}, checked against ${brief.provenance.method} on ${brief.provenance.lastChecked}.`]
+      : []),
+    'From HireFlow Build Briefs',
   ].join('\n');
 }
