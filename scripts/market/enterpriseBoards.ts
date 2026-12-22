@@ -33,11 +33,33 @@ export interface ReadOptions {
   known?: Set<string>;
   /** Most postings to open in full in one run. The rest are picked up on the next runs. */
   maxDetails?: number;
+  /** Most postings to list. Used by the board tester, which only needs a sample. */
+  maxListed?: number;
+  /** Told how many India postings the board reports in total, where it says. */
+  onTotal?: (n: number) => void;
 }
 
 const UA = 'HireFlow job sync (public job boards; https://hireflowco.vercel.app)';
 const PAUSE_MS = 250;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Workday serves every employer from shared servers and asks busy readers to slow down (HTTP 429).
+ * So all Workday requests go one at a time with a gap, however many employers are being read.
+ */
+const WORKDAY_GAP_MS = 1100;
+let workdayQueue: Promise<unknown> = Promise.resolve();
+function inWorkdayQueue<T>(run: () => Promise<T>): Promise<T> {
+  const next = workdayQueue.then(async () => {
+    try {
+      return await run();
+    } finally {
+      await sleep(WORKDAY_GAP_MS);
+    }
+  });
+  workdayQueue = next.catch(() => {});
+  return next;
+}
 
 async function request(url: string, init: RequestInit = {}, tries = 3): Promise<any> {
   let last: unknown = null;
@@ -50,6 +72,13 @@ async function request(url: string, init: RequestInit = {}, tries = 3): Promise<
       });
       // A refusal is an answer: never retry it or work around it.
       if ([401, 403, 404, 422].includes(res.status)) throw Object.assign(new Error(`HTTP ${res.status}`), { final: true });
+      if (res.status === 429) {
+        // Asked to slow down: wait as long as the site says, then try once more.
+        const wait = Number(res.headers.get('retry-after')) || 45;
+        if (i > 0 || wait > 180) throw Object.assign(new Error('HTTP 429'), { final: true });
+        await sleep(wait * 1000);
+        continue;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (e) {
@@ -134,16 +163,16 @@ async function readWorkday(slug: string, o: ReadOptions): Promise<EnterprisePost
   const { origin, site, api } = workdayParts(slug);
   await assertAllowed(`${api}/jobs`);
   const search = (body: unknown) =>
-    request(`${api}/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    inWorkdayQueue(() => request(`${api}/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }));
 
   const first = await search({ appliedFacets: {}, limit: 20, offset: 0, searchText: '' });
   const facet = indiaFacet(first.facets);
   const query = facet ? { appliedFacets: facet, searchText: '' } : { appliedFacets: {}, searchText: 'India' };
   const listed: any[] = [];
   let total = Infinity;
-  for (let offset = 0; offset < Math.min(total, 2000); offset += 20) {
+  for (let offset = 0; offset < Math.min(total, o.maxListed ?? 2000); offset += 20) {
     const page = await search({ ...query, limit: 20, offset });
-    if (offset === 0) total = page.total ?? 0; // later pages report 0
+    if (offset === 0) o.onTotal?.((total = page.total ?? 0)); // later pages report 0
     const items = page.jobPostings ?? [];
     listed.push(...items);
     if (items.length < 20) break;
@@ -162,15 +191,15 @@ async function readWorkday(slug: string, o: ReadOptions): Promise<EnterprisePost
     picks,
     (p) => `wd-${slug.split('/')[0]}-${String(p.externalPath).split('_').pop()}`,
     async (p, id) => {
-      const d = (await request(`${api}${p.externalPath}`))?.jobPostingInfo;
+      const d = (await inWorkdayQueue(() => request(`${api}${p.externalPath}`)))?.jobPostingInfo;
       if (!d) return null;
       const places = [d.location, ...(d.additionalLocations ?? [])].filter(Boolean) as string[];
       const country = String(d.country?.descriptor ?? '');
-      const inIndia = places.filter((x) => /india|\bIND\b|\bIN[-,]/i.test(x));
+      const inIndia = places.filter((x) => /\bindia\b|\bIND\b|^IN[-, ]/i.test(x));
       return {
         id,
         title: d.title ?? p.title,
-        location: withIndia(inIndia.length ? inIndia.slice(0, 3).join('; ') : places.slice(0, 3).join('; '), !!facet || /india/i.test(country)),
+        location: withIndia(inIndia.length ? inIndia.slice(0, 3).join('; ') : places.slice(0, 3).join('; '), !!facet || /^india$/i.test(country)),
         url: d.externalUrl || `${origin}/${site}${p.externalPath}`,
         plain: htmlToText(d.jobDescription ?? ''),
         workplaceHint: d.remoteType,
@@ -181,7 +210,7 @@ async function readWorkday(slug: string, o: ReadOptions): Promise<EnterprisePost
   );
 }
 
-const withIndia = (place: string, known: boolean) => (known && !/india/i.test(place) ? `${place ? `${place}, ` : ''}India` : place);
+const withIndia = (place: string, known: boolean) => (known && !/\bindia\b/i.test(place) ? `${place ? `${place}, ` : ''}India` : place);
 
 // ── Oracle Recruiting Cloud ──
 
@@ -200,7 +229,7 @@ async function readOracle(slug: string, o: ReadOptions): Promise<EnterprisePosti
   }
   const placeOf = (r: any) => {
     const all = [r.PrimaryLocation, ...(r.secondaryLocations ?? []).map((s: any) => s.Name)].filter(Boolean) as string[];
-    return all.find((x) => /india/i.test(x)) ?? (r.PrimaryLocationCountry === 'IN' ? withIndia(all[0] ?? '', true) : all[0] ?? '');
+    return all.find((x) => /\bindia\b/i.test(x)) ?? (r.PrimaryLocationCountry === 'IN' ? withIndia(all[0] ?? '', true) : all[0] ?? '');
   };
   return withDetails(
     listed.filter((r) => r?.Id && r.Title && o.wanted(r.Title, placeOf(r))),
@@ -239,8 +268,8 @@ async function readEightfold(slug: string, o: ReadOptions): Promise<EnterprisePo
     start += items.length;
     await sleep(PAUSE_MS);
   }
-  const placeOf = (p: any) => ([p.location, ...(p.locations ?? [])].filter(Boolean) as string[]).find((x) => /india|,\s*IND?\b/i.test(x)) ?? p.location ?? '';
-  const place = (p: any) => withIndia(placeOf(p), /,\s*IND?\b/.test(placeOf(p)));
+  const placeOf = (p: any) => ([p.location, ...(p.locations ?? [])].filter(Boolean) as string[]).find((x) => /\bindia\b|,\s*IND?$/i.test(x)) ?? p.location ?? '';
+  const place = (p: any) => withIndia(placeOf(p), /,\s*IND?$/.test(placeOf(p)));
   return withDetails(
     listed.filter((p) => p?.id && p.name && o.wanted(p.name, place(p), p.department)),
     (p) => `ef-${domain.split('.')[0]}-${p.id}`,
@@ -300,7 +329,7 @@ async function readAtlassian(_slug: string, o: ReadOptions): Promise<EnterpriseP
       return {
         id: `atl-${j.id}`,
         title: j.title ?? '',
-        location: places.find((p) => /india|bengaluru/i.test(p)) ?? places[0] ?? '',
+        location: places.find((p) => /\bindia\b|bengaluru/i.test(p)) ?? places[0] ?? '',
         department: j.category || undefined,
         url: j.portalJobPost?.portalUrl || `https://www.atlassian.com/company/careers/details/${j.id}`,
         plain: htmlToText([j.overview, j.responsibilities, j.qualifications].filter(Boolean).join('<br/>')),

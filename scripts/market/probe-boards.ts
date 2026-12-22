@@ -36,8 +36,9 @@ async function test(id: string, name: string, ats: AtsKind | EnterpriseAts, slug
     const titles: string[] = [];
     if ((ENTERPRISE_ATS as readonly string[]).includes(ats)) {
       const wanted = (t: string, l: string, d?: string) => { const ok = isIndiaLocation(l) && isTechRole(t, d); if (ok) titles.push(t); return ok; };
-      const got = await readEnterpriseBoard(ats as EnterpriseAts, slug, { wanted, maxDetails: 3 });
-      line({ kind: 'board', id, name, ats, slug, tech: titles.length, sample: got.slice(0, 2).map((g) => ({ t: g.title, l: g.location, u: g.url, text: g.plain.length })) });
+      let total: number | undefined;
+      const got = await readEnterpriseBoard(ats as EnterpriseAts, slug, { wanted, maxDetails: 2, maxListed: 60, onTotal: (n) => { total = n; } });
+      line({ kind: 'board', id, name, ats, slug, india: total, tech: titles.length, titles: titles.slice(0, 12), sample: got.slice(0, 2).map((g) => ({ t: g.title, l: g.location, u: g.url, text: g.plain.length })) });
     } else {
       const got = await fetchRawPostings(ats as AtsKind, slug);
       const tech = got.filter((p) => isIndiaLocation(p.location) && isTechRole(p.title, `${p.team || ''} ${p.department || ''}`));
@@ -55,7 +56,7 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 
 async function main() {
   const pages = new Map<string, string>();
-  for (const c of COMPANIES as any[]) if (/^https?:/.test(c.sourceUrl ?? '') && /career|job/i.test(c.sourceUrl)) pages.set(c.sourceUrl, c.id);
+  if (process.env.PROBE_ALL_PAGES) for (const c of COMPANIES as any[]) if (/^https?:/.test(c.sourceUrl ?? '') && /career|job/i.test(c.sourceUrl)) pages.set(c.sourceUrl, c.id);
   for (const [id, urls] of Object.entries(CAREERS_PAGES)) for (const u of urls) pages.set(u, id);
   await pool([...pages], 8, ([u, id]) => detect(id, u));
   await pool(CANDIDATES, 8, (c) => test(c.id, c.name, c.ats, c.slug));
