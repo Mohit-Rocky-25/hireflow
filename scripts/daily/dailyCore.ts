@@ -39,6 +39,15 @@ const NOISE_RE = /\b(reviewed on|server time|current time|last updated|updated o
 const NUMERIC_DATE_RE = /\b(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\b/;
 const KEYWORD_RE = /\b(regist(er|ration)s?|deadline|apply|applications?|last date|opens?|closes?|submissions?|timeline|round|results?|announce[ds]?|launch(es)?|starts?|begins?|kick[- ]?off)\b/i;
 const YEAR_RE = /\b(20\d{2})\b/g;
+/**
+ * A course page's button text, e.g. "Enroll for free Starts Dec 22". Course sites such as Coursera
+ * roll this date forward every day, so it means "start any day", not an application window.
+ */
+const ROLLING_START_RE = /^\s*(enrol+(\s+(for\s+free|now|today))?[\s:.,-]*)?starts?\s+(on\s+)?([a-z]{3,9}\.?\s+\d{1,2}|\d{1,2}\s+[a-z]{3,9}\.?)(,?\s+20\d{2})?\s*$/i;
+
+export function isRollingStart(line: string): boolean {
+  return ROLLING_START_RE.test(line);
+}
 
 /**
  * Lines worth watching on an official page: they mention a date (or a current/next year)
@@ -49,7 +58,7 @@ export function dateLines(text: string, thisYear: number): string[] {
   const out = new Set<string>();
   for (const raw of text.split('\n')) {
     const line = raw.length > 240 ? raw.slice(0, 240) : raw;
-    if (NOISE_RE.test(line)) continue;
+    if (NOISE_RE.test(line) || isRollingStart(line)) continue;
     const years = [...line.matchAll(YEAR_RE)].map((m) => Number(m[1]));
     const recentYear = years.some((y) => y >= thisYear - 1 && y <= thisYear + 2);
     const hasDate = MONTH_RE.test(line) || NUMERIC_DATE_RE.test(line);
@@ -173,6 +182,7 @@ export function rejectProposal(p: DateProposal, pageText: string, today: string)
   for (const d of [p.opens, p.closes]) if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return `bad date ${d}`;
   if (p.opens && p.closes && p.opens > p.closes) return 'opens after it closes';
   if ((p.closes ?? p.opens)! < today) return 'dates already passed';
+  if (!p.closes && isRollingStart(p.quote)) return 'rolling start date, not a deadline';
   if (!quoteIsOnPage(p.quote, pageText)) return 'quote is not on the page';
   for (const d of [p.opens, p.closes]) if (d && !dateAppearsIn(p.quote, d)) return `${d} is not written in the quote`;
   if (!p.label.trim() || p.label.length > 200) return 'bad label';

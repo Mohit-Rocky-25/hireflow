@@ -5,6 +5,7 @@ import {
   dateLines,
   fingerprint,
   htmlToText,
+  isRollingStart,
   mergeLinkProblems,
   newLines,
   quoteIsOnPage,
@@ -139,6 +140,23 @@ describe('truth gate for proposed dates', () => {
     expect(rejectProposal({ ...good, opens: '2027-03-30', closes: '2027-03-15' }, text, '2026-12-18')).toBe('opens after it closes');
   });
 
+  it('treats a course button that moves forward every day as rolling, not a deadline', () => {
+    for (const line of ['Enroll for free Starts Dec 22', 'Starts Dec 22', 'Enroll Starts 22 Dec', 'Enroll now: Starts Jan 5, 2027']) {
+      expect(isRollingStart(line), line).toBe(true);
+    }
+    for (const line of [
+      'Registration starts 5 January 2027 and closes 30 January 2027',
+      'Hackathon registration starts Jan 5',
+      'Applications open 22 Dec',
+      'Starts Dec 22, apply by Dec 30',
+    ]) {
+      expect(isRollingStart(line), line).toBe(false);
+    }
+    expect(dateLines('Enroll for free Starts Dec 22\nApplications close Dec 30', 2026)).toEqual(['Applications close Dec 30']);
+    const rolling = { ...good, quote: 'Enroll for free Starts Dec 22', opens: '2026-12-22', closes: null };
+    expect(rejectProposal(rolling, 'Enroll for free Starts Dec 22', '2026-12-22')).toBe('rolling start date, not a deadline');
+  });
+
   it('reads common Indian date formats', () => {
     expect(dateAppearsIn('Last date: 05/01/2027', '2027-01-05')).toBe(true);
     expect(dateAppearsIn('Registrations close on 5th Jan', '2027-01-05')).toBe(true);
@@ -176,6 +194,7 @@ describe('approved daily dates', () => {
     const ids = new Set(ALL_OPPORTUNITIES.map((o) => o.id));
     for (const [id, u] of Object.entries((DAILY as { windows: Record<string, Omit<DateProposal, 'id' | 'name'>> }).windows)) {
       expect(ids.has(id), id).toBe(true);
+      expect(!u.closes && isRollingStart(u.quote), `${id}: rolling start stored as a deadline`).toBe(false);
       for (const d of [u.opens, u.closes]) if (d) expect(dateAppearsIn(u.quote, d), `${id} ${d}`).toBe(true);
     }
   });
