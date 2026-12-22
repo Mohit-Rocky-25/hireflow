@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "google-software-engineer-l3",
-  "score": 35,
+  "score": 44,
   "band": "Developing",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 35,
-      "afterScore": 41,
-      "delta": 6
+      "beforeScore": 44,
+      "afterScore": 51,
+      "delta": 7
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 41,
-      "afterScore": 41,
+      "beforeScore": 51,
+      "afterScore": 51,
       "delta": 0
     }
   ],

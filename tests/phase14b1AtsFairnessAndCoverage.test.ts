@@ -181,8 +181,8 @@ describe('Phase 14B.1 Final Closure — Fairness, JD Semantics, Domain & Trace I
       expect(jd07.result.jdState).toBe('ambiguous_or_contradictory');
     }
 
-    // JD-08: Unsupported HR domain
-    const jd08 = runJd('HR Business Partner\nRequired: Employee Relations, Payroll Compliance, HRIS Workday, Compensation Benchmarking.');
+    // JD-08: a domain HireFlow has no skills for (HR moved to experimental on 22 Dec 2026)
+    const jd08 = runJd('Wet Lab Scientist\nRequired: Molecular Biology, Histology, Bench Research, Clinical Trial Protocol.');
     expect(jd08.success).toBe(true);
     if (jd08.success) {
       expect(jd08.result.jdState).toBe('unsupported_domain');
@@ -356,20 +356,20 @@ describe('Phase 14B.1 Final Closure — Fairness, JD Semantics, Domain & Trace I
       {
         name: 'Sales',
         expectedDomainId: 'sales',
-        expectedTier: 'unsupported',
+        expectedTier: 'experimental',
         jd: 'Enterprise Account Executive\nRequired: Quota-Carrying B2B Sales, Territory Sales, Cold Calling, Pipeline Quota Attainment',
         matchingResume: 'Chris Bell\nchris@example.com | +1 5551112231\nExperience\nAccount Executive, SalesCo (2022-2026)\n- Exceeded 120% B2B sales quota across enterprise territory.\nSkills: B2B Sales, Territory Sales',
-        expectedRecognizedCountMin: 0,
-        expectMatchFound: false,
+        expectedRecognizedCountMin: 1,
+        expectMatchFound: true,
       },
       {
         name: 'HR and Recruitment',
         expectedDomainId: 'hr',
-        expectedTier: 'unsupported',
+        expectedTier: 'experimental',
         jd: 'HR Business Partner\nRequired: Employee Relations, HRIS Workday, Payroll Compliance, Compensation Benchmarking',
         matchingResume: 'Elena Diaz\nelena@example.com | +1 5551112232\nExperience\nHRBP, PeopleCo (2022-2026)\n- Led Employee Relations and Workday HRIS administration.\nSkills: Employee Relations, Workday',
-        expectedRecognizedCountMin: 0,
-        expectMatchFound: false,
+        expectedRecognizedCountMin: 1,
+        expectMatchFound: true,
       },
       {
         name: 'Non-computational Research',

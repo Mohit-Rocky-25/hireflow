@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 31,
+  "score": 34,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,8 +48,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 31,
-      "afterScore": 34,
+      "beforeScore": 34,
+      "afterScore": 37,
       "delta": 3
     }
   ],

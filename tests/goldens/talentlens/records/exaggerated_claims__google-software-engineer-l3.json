@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "google-software-engineer-l3",
-  "score": 18,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 18,
-      "afterScore": 35,
-      "delta": 17
+      "beforeScore": 22,
+      "afterScore": 44,
+      "delta": 22
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 35,
-      "afterScore": 35,
+      "beforeScore": 44,
+      "afterScore": 44,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 35,
-      "afterScore": 35,
+      "beforeScore": 44,
+      "afterScore": 44,
       "delta": 0
     }
   ],

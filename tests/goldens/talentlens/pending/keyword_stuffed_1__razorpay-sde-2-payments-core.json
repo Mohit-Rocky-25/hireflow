@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 10,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 10,
-      "afterScore": 16,
+      "beforeScore": 12,
+      "afterScore": 18,
       "delta": 6
     }
   ],

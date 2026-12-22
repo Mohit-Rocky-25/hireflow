@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 18,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,9 +46,9 @@
       "skills": [
         "Node.js"
       ],
-      "beforeScore": 18,
-      "afterScore": 21,
-      "delta": 3
+      "beforeScore": 19,
+      "afterScore": 23,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

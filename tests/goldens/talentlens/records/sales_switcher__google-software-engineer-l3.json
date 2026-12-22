@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "google-software-engineer-l3",
-  "score": 53,
+  "score": 66,
   "band": "Moderate",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 53,
-      "afterScore": 59,
-      "delta": 6
+      "beforeScore": 66,
+      "afterScore": 73,
+      "delta": 7
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 59,
-      "afterScore": 59,
+      "beforeScore": 73,
+      "afterScore": 73,
       "delta": 0
     }
   ],

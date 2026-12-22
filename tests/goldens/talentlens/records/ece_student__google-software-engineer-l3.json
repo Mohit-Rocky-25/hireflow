@@ -1,8 +1,8 @@
 {
   "resumeId": "ece_student",
   "roleId": "google-software-engineer-l3",
-  "score": 32,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "dsa",
@@ -57,16 +57,16 @@
       "skills": [
         "Python"
       ],
-      "beforeScore": 32,
-      "afterScore": 32,
+      "beforeScore": 40,
+      "afterScore": 40,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 32,
-      "afterScore": 32,
+      "beforeScore": 40,
+      "afterScore": 40,
       "delta": 0
     }
   ],

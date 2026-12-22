@@ -47,13 +47,13 @@ function v6For(jd: string): RoasterReportV6 {
 const ids = (text: string) => scanSkillMentions(text).map((m) => m.skill.id);
 
 describe('Fit score is withheld when it cannot be fair', () => {
-  it('a nursing post gets no score, no grade and no "ready to apply"', () => {
-    const v6 = v6For(`Staff Nurse
+  it('a post for a job HireFlow cannot read gets no score, no grade and no "ready to apply"', () => {
+    const v6 = v6For(`Ship Pilot
 Location: Chennai
 Requirements:
-- B.Sc Nursing with valid nursing council registration
-- Must have experience in ICU patient care and medication administration
-- Basic Life Support (BLS) certification required
+- Valid deep-sea pilotage licence for the harbour
+- Must have experience in berthing tankers and tug handling
+- Tidal stream reckoning
 `);
     expect(v6.fit.withheld).toBe(true);
     expect(v6.fit.withheldReason).toMatch(/^Not scored/);
@@ -65,15 +65,26 @@ Requirements:
     expect(v6HeadlineText(v6)).not.toMatch(/Grade [A-D]/);
   });
 
-  it('a sales post with only one technical skill is not scored', () => {
-    const v6 = v6For(`Business Development Executive
+  it('nursing and sales posts are read, but names alone are not enough to judge them', () => {
+    const nurse = v6For(`Staff Nurse
+Location: Chennai
+Requirements:
+- B.Sc Nursing with valid nursing council registration
+- Must have experience in ICU patient care and medication administration
+- Basic Life Support (BLS) certification required
+`);
+    const sales = v6For(`Business Development Executive
 Requirements:
 - Must have experience in B2B sales, lead generation and cold calling
 - Experience with CRM tools such as Zoho CRM
 - Excellent negotiation skills
 `);
-    expect(v6.fit.withheld).toBe(true);
-    expect(v6.guidance).not.toBe('Ready to apply');
+    for (const v6 of [nurse, sales]) {
+      expect(v6.requirements.length).toBeGreaterThan(0);
+      expect(v6.fit.withheld).toBe(true);
+      expect(v6.fit.withheldReason).toMatch(/AI reading/);
+      expect(v6.guidance).not.toBe('Ready to apply');
+    }
   });
 
   it('a normal backend post still gets its score', () => {

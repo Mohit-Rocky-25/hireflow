@@ -1,7 +1,7 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 87,
+  "score": 89,
   "band": "Exceptional",
   "perSkill": [
     {
@@ -54,8 +54,8 @@
       "skills": [
         "Node.js"
       ],
-      "beforeScore": 87,
-      "afterScore": 87,
+      "beforeScore": 89,
+      "afterScore": 89,
       "delta": 0
     }
   ],

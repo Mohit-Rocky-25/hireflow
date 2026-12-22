@@ -35,11 +35,16 @@ describe('resumes of many kinds and formats', () => {
     });
   }
 
-  it('gives no grade for a job it cannot read', () => {
+  it('reads an HR job from the work itself, and gives no grade for a job it cannot read', () => {
     const hr = data.cases.find((c) => c.id === 'n_hr')!;
     const v6 = report(hr.text, jds[hr.jd]);
-    expect(v6.fit.withheld).toBe(true);
-    expect(v6.fit.withheldReason).toContain('Recruitment');
+    expect(v6.fit.withheld).toBe(false);
+    const levels = Object.fromEntries((v6.requirements as Row[]).map((r) => [r.label, r.level]));
+    expect(levels.Payroll).toBe('work');
+    expect(levels.Java).toBe('missing');
+    const odd = report(hr.text, 'Falconer\n\nRequirements\n- Falconry\n- Raptor handling\n- Mews upkeep\n');
+    expect(odd.fit.withheld).toBe(true);
+    expect(odd.fit.withheldReason).toMatch(/^Not scored/);
   });
 
   it('scores a strong resume even when its headings are unusual or it is written in paragraphs', () => {

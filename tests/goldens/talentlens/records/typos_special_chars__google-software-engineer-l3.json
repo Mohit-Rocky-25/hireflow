@@ -1,7 +1,7 @@
 {
   "resumeId": "typos_special_chars",
   "roleId": "google-software-engineer-l3",
-  "score": 6,
+  "score": 8,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 6,
-      "afterScore": 35,
-      "delta": 29
+      "beforeScore": 8,
+      "afterScore": 44,
+      "delta": 36
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 35,
-      "afterScore": 35,
+      "beforeScore": 44,
+      "afterScore": 44,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 35,
-      "afterScore": 35,
+      "beforeScore": 44,
+      "afterScore": 44,
       "delta": 0
     }
   ],

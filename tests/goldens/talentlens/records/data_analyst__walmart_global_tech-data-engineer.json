@@ -1,8 +1,8 @@
 {
   "resumeId": "data_analyst",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 33,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -60,22 +60,22 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 33,
-      "afterScore": 39,
-      "delta": 6
+      "beforeScore": 40,
+      "afterScore": 47,
+      "delta": 7
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 39,
-      "afterScore": 45,
-      "delta": 6
+      "beforeScore": 47,
+      "afterScore": 54,
+      "delta": 7
     },
     {
       "skills": [],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 54,
+      "afterScore": 54,
       "delta": 0
     }
   ],
