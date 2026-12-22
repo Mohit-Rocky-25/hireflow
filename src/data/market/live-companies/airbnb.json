@@ -7,8 +7,8 @@
   "sector": "Global Travel & Marketplace Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.airbnb.com",
-  "lastSyncedAt": "2026-12-21T05:44:29.103Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -22,7 +22,7 @@
       "department": "Engineering",
       "source": "Official Airbnb Greenhouse job board",
       "sourceUrl": "https://careers.airbnb.com/positions/7525479?gh_jid=7525479",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
+      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -40,55 +40,6 @@
       ],
       "facts": {
         "yearsMin": 15
-      }
-    },
-    {
-      "id": "gh-8312713",
-      "title": "Systems Engineer, Tech Foundations (Jira cloud)",
-      "level": "Unspecified",
-      "desc": "Systems Engineer, Tech Foundations (Jira cloud) at Airbnb, ITX (remote, open to India). The posting centres on Grafana, JavaScript, Cloud Architecture and Postman, plus 5 more skills. It asks for a bachelor's degree.",
-      "location": "Remote - Bangalore, India",
-      "workplaceType": "remote",
-      "department": "ITX",
-      "source": "Official Airbnb Greenhouse job board",
-      "sourceUrl": "https://careers.airbnb.com/positions/8312713?gh_jid=8312713",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "3f6eabf8524d5e3869243c12b5f8f086e1e8fbdce5b2e8ff5224646ae465eb75",
-      "competencies": [
-        "typescript",
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "JavaScript",
-        "Cloud Architecture",
-        "Postman",
-        "Machine Learning",
-        "Site Reliability Engineering",
-        "Figma",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Grafana",
-        "JavaScript",
-        "Cloud Architecture",
-        "Postman",
-        "Machine Learning",
-        "Site Reliability Engineering",
-        "Figma",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree"
       }
     }
   ]

@@ -7,8 +7,8 @@
   "sector": "Smart Lock Screen & AI Content",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://glance.com",
-  "lastSyncedAt": "2026-12-21T05:44:29.103Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -22,7 +22,7 @@
       "department": "Glance AI - Tech",
       "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8054888",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
+      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
@@ -78,43 +78,6 @@
       }
     },
     {
-      "id": "gh-7213752",
-      "title": "SDE IV - GPU Engineer",
-      "level": "Unspecified",
-      "desc": "SDE IV - GPU Engineer at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Natural Language Processing and C++, plus 1 more skill.",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Glance AI - Tech",
-      "source": "Official Glance Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/7213752",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "82885c6c1f25445d2ce84b178413d0b96e2ca93b7a80885eb16bee2df0f6990e",
-      "competencies": [
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "Natural Language Processing",
-        "C++",
-        "Grafana"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "Natural Language Processing",
-        "C++",
-        "Grafana"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8476121",
       "title": "SDET II (Japan Market)",
       "level": "Mid-Level",
@@ -124,7 +87,7 @@
       "department": "Highlights - Tech & DS",
       "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8476121",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
+      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
       "confidence": "high",
       "status": "verified",
@@ -184,7 +147,7 @@
       "department": "Highlights - Tech & DS",
       "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8300089",
-      "lastVerified": "2026-12-21T05:44:29.103Z",
+      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "confidence": "high",
       "status": "verified",
