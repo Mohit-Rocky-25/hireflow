@@ -1067,8 +1067,7 @@
       "Node.js",
       "High Availability & Fault Tolerance",
       "Data Modeling",
-      "REST APIs",
-      "Contract Testing"
+      "REST APIs"
     ],
     "realWorldAnchor": {
       "system": "OpenAPI-based SDK generators (OpenAPI Generator, Stripe-style client SDKs)",
@@ -1354,13 +1353,9 @@
     "track": "blockchain-web3",
     "tier": "signature",
     "canonicalSkills": [
-      "Web Security & OWASP",
-      "Vulnerability Scanning",
-      "Database Indexing & Query Tuning",
-      "Data Modeling",
-      "REST APIs",
-      "Contract Testing",
-      "Cybersecurity"
+      "Cybersecurity",
+      "JavaScript",
+      "Unit Testing"
     ],
     "realWorldAnchor": {
       "system": "Overcollateralised lending protocols (Compound, Aave)",
@@ -1650,8 +1645,7 @@
       "Prometheus",
       "Docker",
       "Helm",
-      "High Availability & Fault Tolerance",
-      "Load Balancing"
+      "High Availability & Fault Tolerance"
     ],
     "realWorldAnchor": {
       "system": "Progressive delivery controllers (Argo Rollouts, Flagger)",
@@ -2257,8 +2251,7 @@
       "Docker",
       "WebSockets",
       "SQL",
-      "CI/CD Pipelines",
-      "Machine Learning"
+      "CI/CD Pipelines"
     ],
     "realWorldAnchor": {
       "system": "CI servers and runners (GitHub Actions runner, Drone)",
@@ -2547,11 +2540,10 @@
     "canonicalSkills": [
       "Go",
       "Performance & Load Testing",
-      "Data Modeling",
       "Algorithms"
     ],
     "realWorldAnchor": {
-      "system": "Bytecode virtual machines in scripting languages (Lua, the clox VM)",
+      "system": "Bytecode virtual machines in scripting languages (Lua; clox from Crafting Interpreters)",
       "howThisMirrorsIt": "You rebuild the pipeline of a real scripting language: Pratt parser, compiler to bytecode, and a stack VM with closures, as in Lua and clox. You leave out a garbage collector tuned for production, a JIT and a standard library.",
       "sources": [
         {
@@ -3138,8 +3130,7 @@
     "canonicalSkills": [
       "Linux",
       "Go",
-      "Linux Kernel & Systems Programming",
-      "Data Modeling"
+      "Linux Kernel & Systems Programming"
     ],
     "realWorldAnchor": {
       "system": "OCI container runtimes (runc)",
@@ -3438,11 +3429,10 @@
       "FastAPI",
       "High Availability & Fault Tolerance",
       "MLOps",
-      "Machine Learning",
-      "Database Indexing & Query Tuning"
+      "Machine Learning"
     ],
     "realWorldAnchor": {
-      "system": "Explainable credit scoring used by lenders (adverse-action reason codes)",
+      "system": "Explainable credit scoring used by lenders (adverse-action reason codes, probability calibration)",
       "howThisMirrorsIt": "You rebuild the modelling side of a credit decision: an imbalanced default model, calibrated probabilities, monotonic constraints and per-applicant reason codes. You leave out bureau data, regulatory model validation and loan servicing.",
       "sources": [
         {
@@ -3454,17 +3444,17 @@
           "httpStatus": 0
         },
         {
-          "title": "scikit-learn: Probability calibration",
-          "url": "https://scikit-learn.org/stable/modules/calibration.html",
-          "publisher": "scikit-learn",
+          "title": "XGBoost: Monotonic Constraints",
+          "url": "https://xgboost.readthedocs.io/en/stable/tutorials/monotonic.html",
+          "publisher": "XGBoost (DMLC)",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
         },
         {
-          "title": "XGBoost: Monotonic Constraints",
-          "url": "https://xgboost.readthedocs.io/en/stable/tutorials/monotonic.html",
-          "publisher": "XGBoost (DMLC)",
+          "title": "scikit-learn: Probability calibration",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "publisher": "scikit-learn",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -3736,7 +3726,6 @@
       "Docker",
       "SQL",
       "MLOps",
-      "Machine Learning",
       "Data Governance & Quality"
     ],
     "realWorldAnchor": {
@@ -4025,11 +4014,8 @@
     "canonicalSkills": [
       "C++",
       "Linux",
-      "Web Security & OWASP",
-      "Vulnerability Scanning",
       "Scalable Logging & Monitoring",
-      "Site Reliability Engineering",
-      "Vector Search & Embeddings"
+      "Site Reliability Engineering"
     ],
     "realWorldAnchor": {
       "system": "Embedded storage engines (SQLite pager, B-tree and WAL; CMU BusTub)",
@@ -4332,7 +4318,7 @@
       "Vulnerability Scanning"
     ],
     "realWorldAnchor": {
-      "system": "Secure software supply chains (SLSA, Sigstore signing, admission policy)",
+      "system": "Secure software supply chains (SLSA, Sigstore signing, Semgrep SAST, admission policy)",
       "howThisMirrorsIt": "You rebuild a supply-chain pipeline like those SLSA describes: SAST, dependency and image scans that gate merges, keyless image signing and a cluster policy that rejects unsigned images. You leave out a full SLSA provenance service and enterprise policy management.",
       "sources": [
         {
@@ -4629,7 +4615,6 @@
       "Rust",
       "Redis",
       "Performance & Load Testing",
-      "Data Modeling",
       "Caching Strategies",
       "Distributed Systems",
       "Concurrency & Multithreading"
@@ -5234,8 +5219,6 @@
       "FastAPI",
       "Vector Search & Embeddings",
       "Database Indexing & Query Tuning",
-      "Data Modeling",
-      "Algorithms",
       "REST APIs"
     ],
     "realWorldAnchor": {
@@ -5848,7 +5831,7 @@
       "Docker"
     ],
     "realWorldAnchor": {
-      "system": "Payment reconciliation and double-entry ledgers in payment companies",
+      "system": "Payment reconciliation and double-entry ledgers (Razorpay settlements, TigerBeetle-style ledgers)",
       "howThisMirrorsIt": "You rebuild the reconciliation core payment teams run daily: a double-entry ledger with balance invariants, exact money arithmetic and idempotent ingestion of gateway files. You leave out real bank integrations and accounting exports.",
       "sources": [
         {
@@ -6447,8 +6430,7 @@
       "PostgreSQL",
       "Redis",
       "TypeScript",
-      "SQL",
-      "Vulnerability Scanning"
+      "SQL"
     ],
     "realWorldAnchor": {
       "system": "Feature flag platforms (Unleash, OpenFeature-compatible services)",
@@ -6748,8 +6730,7 @@
       "FastAPI",
       "Kafka",
       "Redis",
-      "Docker",
-      "Statistical Analysis & A/B Testing"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Real-time payment fraud scoring (Stripe Radar)",
@@ -7064,14 +7045,6 @@
           "title": "Stripe: Testing (test mode and test cards)",
           "url": "https://docs.stripe.com/testing",
           "publisher": "Stripe",
-          "type": "official-docs",
-          "checkedAt": "",
-          "httpStatus": 0
-        },
-        {
-          "title": "PostgreSQL: Explicit Locking",
-          "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
-          "publisher": "PostgreSQL Global Development Group",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -7642,7 +7615,6 @@
     "canonicalSkills": [
       "TypeScript",
       "Node.js",
-      "Data Modeling",
       "Algorithms"
     ],
     "realWorldAnchor": {
@@ -7939,7 +7911,6 @@
       "Docker",
       "Helm",
       "Prometheus",
-      "Linux",
       "Linux Kernel & Systems Programming"
     ],
     "realWorldAnchor": {
@@ -8243,8 +8214,7 @@
       "FastAPI",
       "Docker",
       "Memory Profiling & Optimization",
-      "Performance & Load Testing",
-      "MLOps"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "LLM and model inference servers (Hugging Face TGI, NVIDIA Triton)",
@@ -9156,8 +9126,7 @@
       "Node.js",
       "PostgreSQL",
       "SQL",
-      "Performance & Load Testing",
-      "Database Indexing & Query Tuning"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "GraphQL-to-SQL engines (PostGraphile, Hasura)",
@@ -9757,8 +9726,7 @@
       "Docker",
       "SQL",
       "FastAPI",
-      "Data Encryption & SSL/TLS",
-      "Web Security & OWASP"
+      "Data Encryption & SSL/TLS"
     ],
     "realWorldAnchor": {
       "system": "Homomorphic encryption libraries for private analytics (OpenFHE, Microsoft SEAL)",
@@ -10979,7 +10947,7 @@
       "React"
     ],
     "realWorldAnchor": {
-      "system": "Agent runtimes with tool calling and checkpointing (LangGraph)",
+      "system": "Agent runtimes with tool calling and checkpointing (LangGraph, ReAct-style agents)",
       "howThisMirrorsIt": "You rebuild the runtime that LangGraph provides: validated tool calls, loop detection with step budgets and checkpoints so a run resumes after a crash. You leave out a visual builder, hosted tracing and multi-agent marketplaces.",
       "sources": [
         {
@@ -10995,14 +10963,6 @@
           "url": "https://arxiv.org/abs/2210.03629",
           "publisher": "arXiv",
           "type": "paper",
-          "checkedAt": "",
-          "httpStatus": 0
-        },
-        {
-          "title": "Ollama API documentation (chat with tools)",
-          "url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
-          "publisher": "Ollama",
-          "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -11581,7 +11541,6 @@
       "Python",
       "PyTorch",
       "Memory Profiling & Optimization",
-      "CI/CD Pipelines",
       "Generative AI",
       "MLOps"
     ],
@@ -11880,7 +11839,6 @@
       "Natural Language Processing",
       "Python",
       "PyTorch",
-      "CI/CD Pipelines",
       "Generative AI",
       "MLOps",
       "Machine Learning"
@@ -12489,8 +12447,7 @@
       "Prometheus",
       "Linux",
       "Performance & Load Testing",
-      "Load Balancing",
-      "Data Modeling"
+      "Load Balancing"
     ],
     "realWorldAnchor": {
       "system": "Layer 7 load balancers (Envoy, NGINX upstreams)",
@@ -12788,9 +12745,7 @@
       "Go",
       "Docker",
       "gRPC",
-      "Vector Search & Embeddings",
-      "Database Transactions",
-      "Data Modeling"
+      "Database Transactions"
     ],
     "realWorldAnchor": {
       "system": "Log-based message brokers (Apache Kafka)",
@@ -13409,14 +13364,6 @@
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)",
-          "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
-          "publisher": "Google",
-          "type": "official-docs",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -13696,7 +13643,6 @@
       "Mobile App Deployment",
       "GitHub Actions",
       "Flutter",
-      "Python",
       "SQL",
       "SQLite",
       "FastAPI"
@@ -14606,8 +14552,7 @@
       "Go",
       "Docker",
       "Grafana",
-      "Performance & Load Testing",
-      "Data Modeling"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "Tracing SDKs (OpenTelemetry SDK with OTLP export)",
@@ -14910,7 +14855,7 @@
       "React"
     ],
     "realWorldAnchor": {
-      "system": "Local-first sync engines built on CRDTs",
+      "system": "Local-first sync engines built on CRDTs (Automerge; replicated data types research)",
       "howThisMirrorsIt": "You rebuild a local-first sync engine as described by Ink & Switch: CRDT registers and sets, hybrid logical clocks and efficient catch-up after reconnecting. You leave out rich-text CRDTs and end-to-end encryption.",
       "sources": [
         {
@@ -15808,8 +15753,6 @@
     "canonicalSkills": [
       "Go",
       "Docker",
-      "Machine Learning",
-      "Data Modeling",
       "Distributed Systems",
       "Concurrency & Multithreading",
       "Algorithms"
@@ -16140,14 +16083,6 @@
           "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "A Tutorial on Thompson Sampling (Russo et al.)",
-          "url": "https://arxiv.org/abs/1707.02038",
-          "publisher": "arXiv",
-          "type": "paper",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -16423,8 +16358,7 @@
       "Python",
       "PyTorch",
       "Docker",
-      "Statistical Analysis & A/B Testing",
-      "Data Modeling"
+      "Statistical Analysis & A/B Testing"
     ],
     "realWorldAnchor": {
       "system": "Federated learning with differential privacy (FedAvg, Opacus, Flower)",
@@ -16720,9 +16654,7 @@
       "Caching Strategies",
       "TypeScript",
       "React",
-      "Node.js",
-      "Vulnerability Scanning",
-      "Database Indexing & Query Tuning"
+      "Node.js"
     ],
     "realWorldAnchor": {
       "system": "Offline-capable progressive web apps (Workbox)",
@@ -17023,12 +16955,10 @@
       "Go",
       "Docker",
       "High Availability & Fault Tolerance",
-      "Web Security & OWASP",
-      "Data Modeling",
       "Distributed Systems"
     ],
     "realWorldAnchor": {
-      "system": "Raft-based replicated key-value stores (etcd)",
+      "system": "Raft-based replicated key-value stores (etcd), as taught in MIT's distributed systems course",
       "howThisMirrorsIt": "You rebuild the consensus core of etcd: leader election, log replication with fast backtracking and durable state before replying. You leave out membership changes, snapshots over the network and a production API.",
       "sources": [
         {
@@ -17962,14 +17892,6 @@
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "Materialized View pattern",
-          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view",
-          "publisher": "Microsoft (Azure Architecture Center)",
-          "type": "official-docs",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -18246,9 +18168,7 @@
       "Go",
       "Docker",
       "Linux",
-      "Linux Kernel & Systems Programming",
-      "Web Security & OWASP",
-      "Data Modeling"
+      "Linux Kernel & Systems Programming"
     ],
     "realWorldAnchor": {
       "system": "Sandboxed code runners for online judges (nsjail, gVisor)",
@@ -19742,12 +19662,11 @@
     "canonicalSkills": [
       "Go",
       "Database Indexing & Query Tuning",
-      "Data Modeling",
       "Algorithms",
       "REST APIs"
     ],
     "realWorldAnchor": {
-      "system": "Full-text search engines (Apache Lucene, Tantivy)",
+      "system": "Full-text search engines (Apache Lucene, Tantivy) and information retrieval",
       "howThisMirrorsIt": "You rebuild Lucene's core ideas: posting lists with positions, BM25 across segments and background segment merging while queries run. You leave out distributed sharding, faceting and a query language.",
       "sources": [
         {
@@ -20957,8 +20876,7 @@
       "Python",
       "Kafka",
       "Docker",
-      "AWS",
-      "CI/CD Pipelines"
+      "AWS"
     ],
     "realWorldAnchor": {
       "system": "Streaming lakehouse pipelines (Spark Structured Streaming into Delta Lake)",
@@ -21553,9 +21471,7 @@
       "Terraform",
       "CI/CD Pipelines",
       "Docker",
-      "AWS",
-      "Vulnerability Scanning",
-      "Data Modeling"
+      "AWS"
     ],
     "realWorldAnchor": {
       "system": "Infrastructure as code with Terraform modules and tests",
@@ -22166,8 +22082,7 @@
       "PostgreSQL",
       "Nginx",
       "Docker",
-      "SQL",
-      "Load Balancing"
+      "SQL"
     ],
     "realWorldAnchor": {
       "system": "Automated certificate management with ACME (Let's Encrypt, cert-manager)",
@@ -22493,7 +22408,7 @@
       "Docker"
     ],
     "realWorldAnchor": {
-      "system": "UPI payment switches in India (NPCI UPI)",
+      "system": "UPI payment switches in India (NPCI UPI) with idempotent payment APIs",
       "howThisMirrorsIt": "You simulate a UPI-style switch: idempotent payment requests, timeouts from the bank resolved by status checks and a double-entry ledger. You leave out real NPCI connectivity, PSP onboarding and regulatory compliance.",
       "sources": [
         {
@@ -23114,14 +23029,6 @@
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "Pattern: Saga",
-          "url": "https://microservices.io/patterns/data/saga.html",
-          "publisher": "microservices.io (Chris Richardson)",
-          "type": "engineering-blog",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -23698,12 +23605,8 @@
     "tier": "foundation",
     "canonicalSkills": [
       "Shell Scripting",
-      "Docker",
       "AWS",
-      "Scalable Logging & Monitoring",
-      "Vector Search & Embeddings",
-      "Database Transactions",
-      "Data Modeling"
+      "Scalable Logging & Monitoring"
     ],
     "realWorldAnchor": {
       "system": "AWS Certified Cloud Practitioner (CLF-C02) hands-on lab",
@@ -23993,12 +23896,9 @@
     "tier": "core",
     "canonicalSkills": [
       "Terraform",
-      "Docker",
       "AWS",
       "Load Balancing",
-      "Data Encryption & SSL/TLS",
-      "Vector Search & Embeddings",
-      "Database Transactions"
+      "Data Encryption & SSL/TLS"
     ],
     "realWorldAnchor": {
       "system": "AWS Certified Solutions Architect - Associate (SAA-C03) lab",
@@ -24306,9 +24206,7 @@
       "Kubernetes",
       "Docker",
       "Helm",
-      "Performance & Load Testing",
-      "Load Balancing",
-      "Data Modeling"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "Certified Kubernetes Application Developer (CKAD) lab",
@@ -24608,12 +24506,11 @@
       "Docker",
       "Python",
       "Data Encryption & SSL/TLS",
-      "Web Security & OWASP",
       "Vulnerability Scanning",
       "Scalable Logging & Monitoring"
     ],
     "realWorldAnchor": {
-      "system": "CompTIA Security+ (SY0-701) lab",
+      "system": "CompTIA Security+ (SY0-701) lab with CIS Benchmark hardening",
       "howThisMirrorsIt": "This is an exam-preparation lab in an isolated network: vulnerability scanning, IDS rules and Linux hardening of the kind Security+ covers. Use it alongside the official exam objectives, and only on machines you own.",
       "sources": [
         {
@@ -25185,8 +25082,6 @@
       "Python",
       "Linux",
       "Performance & Load Testing",
-      "Generative AI",
-      "Data Modeling",
       "Concurrency & Multithreading",
       "REST APIs"
     ],
@@ -25750,8 +25645,6 @@
       "Node.js",
       "Express.js",
       "Redis",
-      "Vector Search & Embeddings",
-      "Database Transactions",
       "Algorithms"
     ],
     "realWorldAnchor": {
@@ -26029,9 +25922,7 @@
       "Python",
       "Memory Profiling & Optimization",
       "Performance & Load Testing",
-      "Statistical Analysis & A/B Testing",
       "Data Governance & Quality",
-      "Data Modeling",
       "Algorithms"
     ],
     "realWorldAnchor": {
@@ -26319,13 +26210,11 @@
       "TypeScript",
       "SQL",
       "Node.js",
-      "CI/CD Pipelines",
-      "Database Indexing & Query Tuning",
       "Data Modeling",
       "Algorithms"
     ],
     "realWorldAnchor": {
-      "system": "SQL engine front ends (SQLite tokenizer, parser and virtual machine)",
+      "system": "SQL engine front ends (SQLite tokenizer, parser and VM), with parsing as taught in Crafting Interpreters",
       "howThisMirrorsIt": "You rebuild the front of a SQL engine like SQLite: a tokenizer, a recursive-descent parser with correct precedence and an executor with three-valued logic. You leave out joins with a cost-based optimizer and on-disk storage.",
       "sources": [
         {
@@ -26599,9 +26488,8 @@
     "tier": "foundation",
     "canonicalSkills": [
       "Go",
-      "Data Encryption & SSL/TLS",
-      "Vector Search & Embeddings",
-      "Database Transactions"
+      "Database Transactions",
+      "Git"
     ],
     "realWorldAnchor": {
       "system": "Git object storage",
@@ -26888,7 +26776,6 @@
     "canonicalSkills": [
       "Python",
       "Memory Profiling & Optimization",
-      "Data Modeling",
       "Unit Testing"
     ],
     "realWorldAnchor": {
@@ -27179,8 +27066,6 @@
       "Go",
       "Redis",
       "Performance & Load Testing",
-      "Data Modeling",
-      "Distributed Systems",
       "Concurrency & Multithreading"
     ],
     "realWorldAnchor": {
@@ -27460,8 +27345,6 @@
     "canonicalSkills": [
       "TypeScript",
       "Node.js",
-      "High Availability & Fault Tolerance",
-      "Data Modeling",
       "Concurrency & Multithreading",
       "Algorithms"
     ],
@@ -27740,11 +27623,9 @@
     "canonicalSkills": [
       "Go",
       "Performance & Load Testing",
-      "Data Modeling",
       "Caching Strategies",
       "Distributed Systems",
-      "Concurrency & Multithreading",
-      "REST APIs"
+      "Concurrency & Multithreading"
     ],
     "realWorldAnchor": {
       "system": "In-process caches (Caffeine, Ristretto)",
@@ -28024,10 +27905,7 @@
       "Server-Side Rendering",
       "TypeScript",
       "Node.js",
-      "Machine Learning",
-      "Data Modeling",
-      "Algorithms",
-      "REST APIs"
+      "Algorithms"
     ],
     "realWorldAnchor": {
       "system": "Markdown parsers and static site generators (CommonMark, micromark)",
@@ -28600,7 +28478,6 @@
       "Python",
       "Docker",
       "Generative AI",
-      "Machine Learning",
       "Data Modeling",
       "REST APIs",
       "Unit Testing"
@@ -28893,8 +28770,6 @@
       "FastAPI",
       "Docker",
       "Vector Search & Embeddings",
-      "Data Modeling",
-      "Algorithms",
       "REST APIs"
     ],
     "realWorldAnchor": {
@@ -29193,9 +29068,7 @@
       "FastAPI",
       "Docker",
       "Web Security & OWASP",
-      "Generative AI",
-      "Data Modeling",
-      "Algorithms"
+      "Generative AI"
     ],
     "realWorldAnchor": {
       "system": "LLM guardrails (NeMo Guardrails, Llama Guard, Presidio)",
@@ -29493,8 +29366,6 @@
       "Python",
       "Vector Search & Embeddings",
       "Generative AI",
-      "Database Indexing & Query Tuning",
-      "Data Modeling",
       "Unit Testing"
     ],
     "realWorldAnchor": {
@@ -30087,7 +29958,6 @@
       "Redis",
       "FastAPI",
       "Docker",
-      "Data Encryption & SSL/TLS",
       "Vector Search & Embeddings",
       "Generative AI"
     ],
@@ -30376,13 +30246,12 @@
       "Python",
       "Natural Language Processing",
       "Performance & Load Testing",
-      "CI/CD Pipelines",
       "Data Governance & Quality",
       "Data Modeling",
       "Unit Testing"
     ],
     "realWorldAnchor": {
-      "system": "Training-data curation for LLMs (deduplication and decontamination)",
+      "system": "Training-data curation for LLMs (MinHash deduplication, benchmark decontamination)",
       "howThisMirrorsIt": "You build the curation step used before fine-tuning: MinHash LSH near-duplicate removal, benchmark decontamination and quality filters. You leave out web-scale crawling and labelling operations.",
       "sources": [
         {
@@ -30397,14 +30266,6 @@
           "title": "datasketch: MinHash LSH",
           "url": "https://ekzhu.com/datasketch/lsh.html",
           "publisher": "datasketch project",
-          "type": "official-docs",
-          "checkedAt": "",
-          "httpStatus": 0
-        },
-        {
-          "title": "Hugging Face Datasets Documentation",
-          "url": "https://huggingface.co/docs/datasets/index",
-          "publisher": "Hugging Face",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -30974,9 +30835,7 @@
       "Docker",
       "React",
       "FastAPI",
-      "Linux",
-      "Web Security & OWASP",
-      "Generative AI"
+      "Linux"
     ],
     "realWorldAnchor": {
       "system": "Sandboxed code tools for AI agents (E2B, ReAct agents)",
@@ -31274,7 +31133,6 @@
     "canonicalSkills": [
       "Python",
       "FastAPI",
-      "CI/CD Pipelines",
       "Generative AI",
       "Computer Vision",
       "Data Governance & Quality",
@@ -31566,8 +31424,6 @@
       "Redis",
       "Docker",
       "Performance & Load Testing",
-      "Data Encryption & SSL/TLS",
-      "Data Modeling",
       "Concurrency & Multithreading"
     ],
     "realWorldAnchor": {
@@ -32172,7 +32028,6 @@
       "Redis",
       "Docker",
       "High Availability & Fault Tolerance",
-      "Data Modeling",
       "REST APIs"
     ],
     "realWorldAnchor": {
@@ -32467,8 +32322,7 @@
       "PostgreSQL",
       "Go",
       "SQL",
-      "Docker",
-      "Data Modeling"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Flash-sale inventory reservation (Shopify flash sales)",
@@ -33352,7 +33206,6 @@
       "Docker",
       "SQL",
       "Node.js",
-      "Web Security & OWASP",
       "Database Transactions"
     ],
     "realWorldAnchor": {
@@ -33957,8 +33810,7 @@
       "Redis",
       "Docker",
       "Prometheus",
-      "High Availability & Fault Tolerance",
-      "Data Modeling"
+      "High Availability & Fault Tolerance"
     ],
     "realWorldAnchor": {
       "system": "Background job queues (Asynq, BullMQ)",
@@ -34255,7 +34107,7 @@
       "Concurrency & Multithreading"
     ],
     "realWorldAnchor": {
-      "system": "Double-entry ledgers for money movement (TigerBeetle, fintech ledgers)",
+      "system": "Double-entry ledgers for money movement (TigerBeetle; accounting for developers)",
       "howThisMirrorsIt": "You build a ledger with the invariants TigerBeetle enforces: debits equal credits per currency, safe concurrent transfers and a tamper-evident hash chain. You leave out real banking rails.",
       "sources": [
         {
@@ -34542,10 +34394,8 @@
     "canonicalSkills": [
       "Go",
       "PostgreSQL",
-      "Java",
       "SQL",
-      "Docker",
-      "Data Modeling"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Settlement reconciliation in payment gateways (Razorpay settlements)",
@@ -34827,8 +34677,10 @@
     "tier": "signature",
     "canonicalSkills": [
       "Go",
-      "Database Transactions",
-      "Data Modeling"
+      "Data Structures",
+      "Algorithms",
+      "Performance & Load Testing",
+      "Memory Profiling & Optimization"
     ],
     "realWorldAnchor": {
       "system": "Exchange matching engines (LMAX architecture)",
@@ -35121,8 +34973,7 @@
       "Redis",
       "FastAPI",
       "Python",
-      "Docker",
-      "Machine Learning"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Velocity rules in fraud engines (Stripe Radar rules)",
@@ -35411,13 +35262,11 @@
       "Real-Time Analytics",
       "Go",
       "WebSockets",
-      "Java",
       "Docker",
-      "ETL Pipelines",
-      "Data Modeling"
+      "ETL Pipelines"
     ],
     "realWorldAnchor": {
-      "system": "Market data aggregators (exchange kline/candle streams)",
+      "system": "Market data aggregators (exchange kline/candle streams, event-time windows from the Dataflow model)",
       "howThisMirrorsIt": "You rebuild what exchanges publish as kline streams: OHLCV and VWAP candles by event time from raw ticks, streamed over WebSockets with fixed memory. You leave out real exchange feeds and order books.",
       "sources": [
         {
@@ -35708,12 +35557,10 @@
       "Spring Boot",
       "PostgreSQL",
       "SQL",
-      "Docker",
-      "Machine Learning",
-      "Database Indexing & Query Tuning"
+      "Docker"
     ],
     "realWorldAnchor": {
-      "system": "Interbank clearing and settlement with multilateral netting (UPI settlement cycles)",
+      "system": "Interbank clearing and settlement with multilateral netting (UPI settlement cycles; financial market infrastructure principles)",
       "howThisMirrorsIt": "You simulate the clearing side of UPI: exact amounts, settlement cycle cut-offs and multilateral netting with idempotent processing. You leave out RBI settlement accounts and real bank connectivity.",
       "sources": [
         {
@@ -36005,8 +35852,7 @@
       "Node.js",
       "PostgreSQL",
       "SQL",
-      "Docker",
-      "Data Modeling"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Subscription billing engines (Stripe Billing, Kill Bill, Lago)",
@@ -36303,11 +36149,8 @@
     "canonicalSkills": [
       "Go",
       "PostgreSQL",
-      "Java",
       "SQL",
-      "Docker",
-      "Data Modeling",
-      "REST APIs"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "End-of-day interest accrual batches in core banking",
@@ -36901,9 +36744,7 @@
       "FastAPI",
       "SQL",
       "AWS",
-      "Vector Search & Embeddings",
-      "Statistical Analysis & A/B Testing",
-      "ETL Pipelines"
+      "Statistical Analysis & A/B Testing"
     ],
     "realWorldAnchor": {
       "system": "SQL query services over Parquet data lakes (DuckDB)",
@@ -37776,9 +37617,7 @@
       "Kafka",
       "Docker",
       "Prometheus",
-      "Performance & Load Testing",
-      "Vector Search & Embeddings",
-      "Database Transactions"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "Exact stream deduplication (Bloom filter plus LSM store, as in RocksDB-backed stream processors)",
@@ -38365,9 +38204,7 @@
       "Go",
       "Redis",
       "WebSockets",
-      "Docker",
-      "Database Indexing & Query Tuning",
-      "Data Modeling"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Ride demand heatmaps with Uber H3",
@@ -38661,7 +38498,6 @@
       "SQL",
       "AWS",
       "Performance & Load Testing",
-      "Vector Search & Embeddings",
       "ETL Pipelines"
     ],
     "realWorldAnchor": {
@@ -38954,7 +38790,6 @@
       "Docker",
       "Prometheus",
       "Performance & Load Testing",
-      "Load Balancing",
       "Continuous Delivery"
     ],
     "realWorldAnchor": {
@@ -39253,10 +39088,7 @@
       "Go",
       "SQL",
       "PostgreSQL",
-      "Docker",
-      "Load Balancing",
-      "Web Security & OWASP",
-      "Data Modeling"
+      "Docker"
     ],
     "realWorldAnchor": {
       "system": "Pull-request preview environments (Vercel preview deployments)",
@@ -39840,8 +39672,7 @@
       "Docker",
       "OAuth2 & JWT",
       "Data Encryption & SSL/TLS",
-      "Continuous Delivery",
-      "Data Modeling"
+      "Continuous Delivery"
     ],
     "realWorldAnchor": {
       "system": "Secret sync operators (External Secrets Operator, Stakater Reloader)",
@@ -40128,8 +39959,6 @@
       "Docker",
       "AWS",
       "Statistical Analysis & A/B Testing",
-      "Data Modeling",
-      "Algorithms",
       "REST APIs"
     ],
     "realWorldAnchor": {
@@ -40413,10 +40242,7 @@
       "Go",
       "Docker",
       "Prometheus",
-      "High Availability & Fault Tolerance",
-      "OAuth2 & JWT",
-      "Web Security & OWASP",
-      "Data Modeling"
+      "High Availability & Fault Tolerance"
     ],
     "realWorldAnchor": {
       "system": "Health-checked DNS failover (Amazon Route 53 failover)",
@@ -40707,7 +40533,6 @@
       "SQL",
       "Docker",
       "AWS",
-      "Vector Search & Embeddings",
       "Database Transactions"
     ],
     "realWorldAnchor": {
@@ -41305,7 +41130,6 @@
     "canonicalSkills": [
       "Go",
       "Data Encryption & SSL/TLS",
-      "Web Security & OWASP",
       "Unit Testing"
     ],
     "realWorldAnchor": {
@@ -41589,11 +41413,10 @@
     "tier": "core",
     "canonicalSkills": [
       "Python",
-      "Web Security & OWASP",
       "Vulnerability Scanning",
-      "Data Modeling",
       "Algorithms",
-      "Unit Testing"
+      "Unit Testing",
+      "Web Security & OWASP"
     ],
     "realWorldAnchor": {
       "system": "Static application security testing (Bandit, Semgrep, CodeQL)",
@@ -41890,10 +41713,7 @@
       "Go",
       "Linux",
       "Docker",
-      "Memory Profiling & Optimization",
-      "Vulnerability Scanning",
-      "CI/CD Pipelines",
-      "Data Modeling"
+      "Memory Profiling & Optimization"
     ],
     "realWorldAnchor": {
       "system": "Network intrusion detection (Zeek, Suricata)",
@@ -42480,7 +42300,6 @@
       "Go",
       "Docker",
       "Performance & Load Testing",
-      "Load Balancing",
       "Web Security & OWASP",
       "Vulnerability Scanning",
       "Scalable Logging & Monitoring"
@@ -42767,8 +42586,7 @@
       "Go",
       "Docker",
       "OAuth2 & JWT",
-      "Data Encryption & SSL/TLS",
-      "Data Modeling"
+      "Data Encryption & SSL/TLS"
     ],
     "realWorldAnchor": {
       "system": "Internal certificate authorities and mTLS (smallstep step-ca, SPIFFE)",
@@ -43350,11 +43168,9 @@
     "tier": "signature",
     "canonicalSkills": [
       "TypeScript",
-      "Kotlin",
       "React Native",
       "React",
       "Node.js",
-      "Linux",
       "Memory Profiling & Optimization"
     ],
     "realWorldAnchor": {
@@ -43646,8 +43462,6 @@
       "SQLite",
       "Kotlin",
       "SQL",
-      "Linux",
-      "Linux Kernel & Systems Programming",
       "Scalable Logging & Monitoring"
     ],
     "realWorldAnchor": {
@@ -44524,7 +44338,6 @@
       "GitHub Actions",
       "Kotlin",
       "Distributed Tracing",
-      "Linux",
       "Performance & Load Testing",
       "CI/CD Pipelines",
       "Concurrency & Multithreading"
@@ -44815,12 +44628,9 @@
     "track": "systems-performance",
     "tier": "signature",
     "canonicalSkills": [
-      "C",
       "Linux",
       "Linux Kernel & Systems Programming",
-      "Memory Profiling & Optimization",
-      "Vector Search & Embeddings",
-      "Data Modeling"
+      "Memory Profiling & Optimization"
     ],
     "realWorldAnchor": {
       "system": "Memory allocators (glibc malloc, jemalloc)",
@@ -45113,13 +44923,10 @@
     "track": "systems-performance",
     "tier": "signature",
     "canonicalSkills": [
-      "C",
       "Linux",
       "Linux Kernel & Systems Programming",
       "Performance & Load Testing",
-      "Data Modeling",
-      "Concurrency & Multithreading",
-      "REST APIs"
+      "Concurrency & Multithreading"
     ],
     "realWorldAnchor": {
       "system": "Event loops (libuv, NGINX on epoll)",
@@ -45408,10 +45215,8 @@
     "tier": "foundation",
     "canonicalSkills": [
       "Linux Kernel & Systems Programming",
-      "C",
       "Linux",
-      "Performance & Load Testing",
-      "Data Modeling"
+      "Performance & Load Testing"
     ],
     "realWorldAnchor": {
       "system": "Zero-copy TCP proxies (HAProxy splicing)",
@@ -45702,7 +45507,6 @@
       "Docker",
       "AWS",
       "Linux Kernel & Systems Programming",
-      "OAuth2 & JWT",
       "Data Encryption & SSL/TLS"
     ],
     "realWorldAnchor": {
@@ -46001,7 +45805,6 @@
       "C++",
       "Memory Profiling & Optimization",
       "Performance & Load Testing",
-      "Data Modeling",
       "Caching Strategies",
       "Concurrency & Multithreading"
     ],
@@ -46299,13 +46102,11 @@
       "Go",
       "Redis",
       "Performance & Load Testing",
-      "Vulnerability Scanning",
       "Site Reliability Engineering",
-      "Vector Search & Embeddings",
       "Database Transactions"
     ],
     "realWorldAnchor": {
-      "system": "Disk-based B+tree storage engines (SQLite, bbolt)",
+      "system": "Disk-based B+tree storage engines (SQLite, bbolt), as taught in CMU's database systems course",
       "howThisMirrorsIt": "You build a B+tree on disk pages with a buffer pool, as in SQLite and bbolt: slotted pages, merges on delete and page pinning. You leave out transactions across many trees and a query layer.",
       "sources": [
         {
@@ -47530,9 +47331,9 @@
           "httpStatus": 0
         },
         {
-          "title": "Next.js: Route Handlers",
-          "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
-          "publisher": "Vercel (Next.js)",
+          "title": "Razorpay Docs: Webhooks",
+          "url": "https://razorpay.com/docs/webhooks/",
+          "publisher": "Razorpay",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -53118,7 +52919,7 @@
       "status": "clear"
     },
     "realWorldAnchor": {
-      "system": "ML drift monitoring (Evidently)",
+      "system": "ML drift monitoring (Evidently, SciPy two-sample tests)",
       "howThisMirrorsIt": "You build drift monitoring with PSI and KS tests, as Evidently does, with care for binning, small samples and categorical shifts. You leave out a hosted monitoring service.",
       "sources": [
         {
@@ -53875,7 +53676,7 @@
       "status": "clear"
     },
     "realWorldAnchor": {
-      "system": "Shadow deployments with traffic mirroring (Istio mirroring)",
+      "system": "Shadow deployments with traffic mirroring (Istio mirroring, Flagger)",
       "howThisMirrorsIt": "You build traffic mirroring for a candidate model, as Istio does: bounded async queues, isolation from the primary and aligned IDs for offline comparison. You leave out a service mesh.",
       "sources": [
         {
@@ -53887,9 +53688,9 @@
           "httpStatus": 0
         },
         {
-          "title": "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)",
-          "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
-          "publisher": "Google",
+          "title": "Flagger Documentation (progressive delivery operator)",
+          "url": "https://docs.flagger.app/",
+          "publisher": "Flux (CNCF)",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -54630,7 +54431,7 @@
       "status": "clear"
     },
     "realWorldAnchor": {
-      "system": "Customer churn prediction with calibrated probabilities",
+      "system": "Customer churn prediction with probability calibration",
       "howThisMirrorsIt": "You build a churn model as retention teams use: leak-free pipelines, calibrated probabilities and thresholds set by the cost of each error. You leave out campaign tooling.",
       "sources": [
         {
@@ -55901,10 +55702,10 @@
           "httpStatus": 0
         },
         {
-          "title": "Deduplicating Training Data Makes Language Models Better (Lee et al.)",
-          "url": "https://arxiv.org/abs/2107.06499",
-          "publisher": "arXiv",
-          "type": "paper",
+          "title": "Faiss Wiki: Guidelines to choose an index",
+          "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index",
+          "publisher": "Meta AI",
+          "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -58680,7 +58481,7 @@
       "status": "clear"
     },
     "realWorldAnchor": {
-      "system": "Optimistic collaborative boards (Trello-style, Figma ordered sequences)",
+      "system": "Optimistic collaborative boards (React useOptimistic, Figma ordered sequences)",
       "howThisMirrorsIt": "You build a Kanban board with optimistic updates: fractional ordering under concurrent moves, out-of-order broadcasts and safe rollback. You leave out a full real-time collaboration engine.",
       "sources": [
         {
@@ -61977,7 +61778,7 @@
       "status": "clear"
     },
     "realWorldAnchor": {
-      "system": "Cost-based query planners (PostgreSQL planner)",
+      "system": "Cost-based query planners (PostgreSQL planner; CMU database systems course)",
       "howThisMirrorsIt": "You build a small cost-based planner like PostgreSQL's: selectivity estimates, join costing with memory limits and join-order search. You leave out a full executor.",
       "sources": [
         {

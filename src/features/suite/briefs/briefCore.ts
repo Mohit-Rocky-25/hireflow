@@ -65,9 +65,14 @@ export interface BriefProvenance {
 }
 
 export interface BriefDemandEntry {
+  /** Live-verified roles asking for at least one of the brief's specific skills. */
   liveRoleCount: number;
   employerCount: number;
   topMatchedSkills: string[];
+  /** Live-verified roles per specific skill. */
+  skillRoleCounts?: Record<string, number>;
+  /** Languages, clouds and broad areas: shown, never counted. */
+  generalSkills?: string[];
   computedAt: string;
 }
 

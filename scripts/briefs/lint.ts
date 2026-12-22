@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BRIEF_TRACKS, architectureAsText } from '../../src/features/suite/briefs/briefCore';
+import { briefRelevanceIssues, overusedTopLevelPages } from './relevance';
 
 export interface LintFinding {
   briefId: string;
@@ -326,6 +327,52 @@ export const LINT_RULES: LintRule[] = [
             falsePositiveRisk: 'low',
           });
         }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-RELEVANCE',
+    defectClass: 'C-V3-OFF-TOPIC-EVIDENCE',
+    severity: 'S1',
+    rationale: 'A source that loads is not enough: the anchor must match the brief, and each anchor source must be about that anchor (G1, G3)',
+    falsePositiveRisk: 'medium',
+    v3Only: true,
+    check: (b) =>
+      briefRelevanceIssues(b).map((i) => ({
+        briefId: b.id,
+        ruleId: 'RULE-V3-RELEVANCE',
+        defectClass: 'C-V3-OFF-TOPIC-EVIDENCE',
+        severity: 'S1' as const,
+        field: i.field,
+        quote: i.quote,
+        message: `${i.kind}: ${i.message}`,
+        falsePositiveRisk: 'medium' as const,
+      })),
+  },
+  {
+    id: 'RULE-V3-FILLER-LINKS',
+    defectClass: 'C-V3-FILLER-LINKS',
+    severity: 'S1',
+    rationale: 'The same top-level page cited across many briefs is filler, not evidence',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const cache = ctx as LintContext & { _overused?: Map<string, string[]> };
+      cache._overused ??= overusedTopLevelPages(ctx.allBriefs);
+      const out: LintFinding[] = [];
+      for (const [url, ids] of cache._overused) {
+        if (ids[0] !== b.id) continue; // report each overused page once
+        out.push({
+          briefId: b.id,
+          ruleId: 'RULE-V3-FILLER-LINKS',
+          defectClass: 'C-V3-FILLER-LINKS',
+          severity: 'S1',
+          field: 'sources',
+          quote: url,
+          message: `Top-level page cited by ${ids.length} briefs (max 8); link the specific page instead`,
+          falsePositiveRisk: 'low',
+        });
       }
       return out;
     },

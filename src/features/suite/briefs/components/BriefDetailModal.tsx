@@ -154,12 +154,21 @@ export function BriefDetailModal({
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-silver">Job demand (live-verified)</p>
               <p className="mt-1 text-sm text-white">
-                Skills appear in <strong>{demand?.liveRoleCount ?? 0}</strong> live-verified roles across{' '}
+                Its specific skills appear in <strong>{demand?.liveRoleCount ?? 0}</strong> live-verified roles across{' '}
                 <strong>{demand?.employerCount ?? 0}</strong> employers
               </p>
-              {demand?.topMatchedSkills && demand.topMatchedSkills.length > 0 && (
+              {demand?.skillRoleCounts && Object.keys(demand.skillRoleCounts).length > 0 && (
                 <p className="mt-1 text-xs text-silver">
-                  Top matched: {demand.topMatchedSkills.join(', ')} (computed {demand.computedAt})
+                  {Object.entries(demand.skillRoleCounts)
+                    .slice(0, 4)
+                    .map(([skill, n]) => `${skill} (${n})`)
+                    .join(', ')}{' '}
+                  · computed {demand.computedAt}
+                </p>
+              )}
+              {demand?.generalSkills && demand.generalSkills.length > 0 && (
+                <p className="mt-1 text-xs text-silver">
+                  Not counted, because almost every role lists them: {demand.generalSkills.join(', ')}
                 </p>
               )}
               <Link
