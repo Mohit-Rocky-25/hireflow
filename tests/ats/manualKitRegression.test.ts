@@ -85,4 +85,12 @@ describe('Manual test kit regressions', () => {
     expect(awsQuotes).toMatch(/Firebase/);
     expect(r.seniorityFit.fitExplanation).toMatch(/internship/i);
   });
+
+  it('JD2 x Resume2: one line about A/B tests proves both A/B testing skills', () => {
+    const r = run('JD2_Data_Analyst_Product.txt', 'Resume2_Rohit_Verma_Analyst.txt');
+    const product = skill(r, 'a_b_testing');
+    const stats = skill(r, 'statistical_analysis');
+    expect(stats?.status).toBe(product?.status);
+    expect(stats?.evidence?.map((e) => e.quote).join(' ')).toMatch(/A\/B tests/i);
+  });
 });
