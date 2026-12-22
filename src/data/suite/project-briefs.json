@@ -48050,7 +48050,7 @@
             "publisher": "The Go Authors",
             "type": "official-docs",
             "checkedAt": "2026-12-22",
-            "httpStatus": 202
+            "httpStatus": 200
           }
         ]
       }
