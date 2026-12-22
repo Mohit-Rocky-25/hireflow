@@ -25,6 +25,8 @@ except where this file overrides them.
   Its `score`/`band`/pillar numbers remain for old saved scans and internal comparison only; never show them for new scans.
 - `src/features/ats/v51/` is opt-in and shadow-only. It must never override or pose as V6 output.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.
+  The boundary (owner decision, 22 Dec 2026): the AI may raise or add rows only through `v6/aiRows.ts` and its checks;
+  a tool must be named in the resume, quotes must be verbatim, AI-read rows stay marked unsure. See `docs/AI_PIPELINE.md`.
   Label provisional or heuristic estimates as such.
 
 ## Data

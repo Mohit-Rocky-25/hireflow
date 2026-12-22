@@ -1,6 +1,7 @@
 // Requirement preview for the Confirm Requirements step. It runs the job-description analyser, so it
 // lives apart from the Resume Checker controller and loads only when the step opens.
 import { analyzeJobDescription } from '../engine/jdAnalyzer';
+import { repairJobText } from '../engine/pastedText';
 import type { JdAnalysis } from '../engine/types';
 import type { ExtractedRequirement } from '../../../lib/ats/types';
 
@@ -18,7 +19,7 @@ export function previewJdRequirementsForModal(
   jdText: string,
   confirmedList?: Array<{ text: string; type: 'must' | 'nice' }>
 ): ModalParsedJdPreview {
-  const analysis = analyzeJobDescription(jdText, confirmedList);
+  const analysis = analyzeJobDescription(repairJobText(jdText), confirmedList);
   const extractedRequirements: ExtractedRequirement[] = analysis.requiredSkills.map((req) => ({
     id: req.skillId,
     text: req.canonical,

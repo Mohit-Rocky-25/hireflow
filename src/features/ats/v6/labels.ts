@@ -3,7 +3,7 @@
 // One place for every label, so the screens and the downloads say the same thing.
 // ============================================================
 
-import type { EligibilityKind, EvidenceLevel, Grade, RoasterReportV6, ScoredTag } from './types';
+import type { EligibilityKind, EvidenceLevel, Grade, RoasterReportV6, ScoredTag, RequirementRow } from './types';
 import { V6_PARAMS } from './params';
 
 export const LEVEL_LABEL: Record<EvidenceLevel, string> = {
@@ -13,6 +13,11 @@ export const LEVEL_LABEL: Record<EvidenceLevel, string> = {
   missing: 'Missing',
   contradicted: 'Says not used',
 };
+
+/** A row's level in words. Work described without the skill's name earns part credit, and says so. */
+export function levelText(row: Pick<RequirementRow, 'level' | 'otherWords'>): string {
+  return row.otherWords ? 'Shown in other words' : LEVEL_LABEL[row.level];
+}
 
 export const LEVEL_HINT: Record<EvidenceLevel, string> = {
   work: 'A job or internship bullet shows you using it.',

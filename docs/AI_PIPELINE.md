@@ -2,21 +2,36 @@
 
 HireFlow's optional AI reading (ATS Resume Roaster and TalentLens) runs on the server route
 `POST /api/ats/extract`. It is built to run on free API keys only, to take any number of keys
-across several providers, and to fall back to the rule engine whenever no key can answer. The
-rule engine is always the score of record; the AI only adds evidence, and every quote it returns
-is checked word for word against the resume and JD before it is used.
+across several providers, and to fall back to the rule engine whenever no key can answer. Both
+tools score through the same engine and the same checks. Every quote the AI returns is checked
+word for word against the resume and JD before it is used.
 
-## Evidence lock
+## The AI reads, the rules check
 
-AI answers are treated as suggestions. Before an AI quote can raise a requirement's evidence level, V6
-(`src/features/ats/v6/levels.ts`) checks that:
+Owner decision, 22 Dec 2026. `src/features/ats/v6/aiRows.ts` lets a checked reading do two things:
 
-1. the quote appears verbatim within a single line of the resume;
-2. the rule engine's own skill scan finds the requirement's skill (or an accepted alternative or child skill) in that quote;
-3. the quote has at least `minQuoteChars` characters and `minQuoteWords` words (`src/config/aiPipeline.ts`).
+1. **Raise a row the rules left low**, when the quoted line shows the skill in other words
+   ("Carry the pager and write the review after each outage" for incident response).
+2. **Add a row for a requirement the skill list has no entry for**, so a pastry chef or a pharma QA
+   officer can be scored too. At most `maxAiRows` rows.
 
-A quote that fails any check is dropped and the requirement shows that an AI reading was not counted.
-`tests/ats/v6/aiEvidenceLock.test.ts` feeds the engine fabricated and loosely worded AI answers to keep this true.
+What it can never do, whatever the AI says:
+
+- use a quote that is not in the resume, or a requirement that is not in the post;
+- credit a **tool** the resume never names. Only ways of working can be shown in other words;
+- count a line that says "not", "learning" or "planned", or a line written as an instruction;
+- give more than project-level credit when the quoted line does not name the skill;
+- back more than `maxLineReuse` rows with one resume line, or use more than `maxWordFree` links that
+  share no words;
+- lower or remove anything the rules found.
+
+Every AI-read row is marked "read by AI" and "unsure", so the score range shows the result without it.
+The older **evidence lock** in `src/features/ats/v6/levels.ts` still guards the rules' own path: an AI quote
+there counts only when the engine finds the skill's name in it. Limits are in `src/config/aiPipeline.ts`;
+tests are `tests/ats/v6/aiReading.test.ts` and `tests/ats/v6/aiEvidenceLock.test.ts`.
+
+When AI reading is off or busy, a job that is mostly described in a person's own words (nursing, teaching,
+site work) shows "Not scored" with the reason, instead of a low number built from names alone.
 
 Only signed-in users can use AI reading; the server verifies the Supabase access token on every request.
 

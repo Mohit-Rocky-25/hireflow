@@ -646,6 +646,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                 <div className="mb-6">
                   <AiEvidencePanel
                   report={engineResult.evidencePipeline}
+                  rows={v6?.requirements}
                   useAiReading={useAiReading}
                   onToggleAiReading={setUseAiReading}
                   onRescan={handleAnalyze}
