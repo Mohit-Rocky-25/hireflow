@@ -11,6 +11,10 @@ export function isEverydayUse(skillId: string, clause: string, start: number, en
     const isName = /^\s+(?!(?:Triggers?|Class(?:es)?|Code|Developer|Programming|Lightning|Salesforce|Test)\b)[A-Z][a-z]+/.test(after);
     return isName && !/\b(?:salesforce|soql|lightning|lwc|visualforce|triggers?)\b/i.test(clause);
   }
+  // The island, not the language: "annual trip to Java and Bali".
+  if (skillId === 'java') {
+    return /\b(?:trip|travel(?:led)?|tour|visit(?:ed)?|holiday)\s+(?:to|in|of)\s+$/i.test(clause.slice(0, start)) || /^\s*(?:,|and|&)\s*(?:bali|sumatra|jakarta|indonesia)\b/i.test(after);
+  }
   // "Tally" the accounting tool is always written with a capital; "keep a tally" is not it.
   if (skillId === 'tally_accounting') return /^tally$/.test(clause.slice(start, end));
   // "SIEM monitoring", "security monitoring": watching for attacks, not observability of systems.
@@ -23,7 +27,7 @@ export function isEverydayUse(skillId: string, clause: string, start: number, en
   return false;
 }
 
-const NAME: Record<string, RegExp> = { react: /\breact\b/gi, express: /\bexpress\b(?!\.?js)/gi, apex: /\bapex\b/gi };
+const NAME: Record<string, RegExp> = { react: /\breact\b/gi, java: /\bjava\b(?!script)/gi, express: /\bexpress\b(?!\.?js)/gi, apex: /\bapex\b/gi };
 
 /** True when the line contains the skill's name, but only ever in an everyday sense. */
 export function isOnlyEverydayUse(skillId: string, line: string): boolean {

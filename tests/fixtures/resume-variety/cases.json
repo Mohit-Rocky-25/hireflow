@@ -28,7 +28,13 @@
   "2_ml": "Machine Learning Intern\n\nRequirements\n- Python\n- TensorFlow or PyTorch\n- Scikit-learn\n- SQL\n\nPreferred\n- Flask",
   "2_hr": "HR Executive\n\nRequirements\n- Recruitment\n- Payroll\n- Excel\n\nPreferred\n- Java",
   "2_be": "Full Stack Engineer\n\nRequirements\n- Node.js\n- React\n- PostgreSQL\n- Docker\n\nPreferred\n- Python",
-  "2_da": "Data Analyst\n\nRequirements\n- SQL\n- Tableau or Power BI\n- Excel\n\nPreferred\n- Python\n- R programming"
+  "2_da": "Data Analyst\n\nRequirements\n- SQL\n- Tableau or Power BI\n- Excel\n\nPreferred\n- Python\n- R programming",
+  "3_php": "Web Developer\n\nRequirements\n- PHP\n- Laravel\n- MySQL\n- JavaScript\n\nPreferred\n- Vue.js\n- Docker",
+  "3_network": "Network Engineer\n\nRequirements\n- Cisco routing and switching\n- Firewalls\n- TCP/IP\n- Linux\n\nPreferred\n- Python\n- AWS",
+  "3_flutter": "Mobile Developer\n\nRequirements\n- Flutter\n- Dart\n- Firebase\n- REST APIs\n\nPreferred\n- Kotlin\n- GraphQL",
+  "3_researcher": "Data Scientist\n\nRequirements\n- Python\n- Statistics\n- Machine Learning\n- SQL\n\nPreferred\n- TensorFlow\n- Spark",
+  "3_support_trap": "Java Developer\n\nRequirements\n- Java\n- Spring Boot\n- Docker\n\nPreferred\n- Jenkins\n- Swift",
+  "3_sap": "SAP ABAP Developer\n\nRequirements\n- SAP ABAP\n- SAP HANA\n- OData\n\nPreferred\n- SAP Fiori\n- Python"
  },
  "cases": [
   {
@@ -504,6 +510,81 @@
     "Tableau|Power BI": "work",
     "Excel": "missing",
     "Python": "missing"
+   }
+  },
+  {
+   "id": "m_php",
+   "jd": "3_php",
+   "text": "Zeeshan Ali\nzeeshan@example.com\nProfessional Experience\nPHP Developer, Webcraft Labs, 2020 - Present\n- Look after 18 Laravel shops; checkout errors fell from 4% to 0.5%\n- Wrote MySQL reports that the sales team opens every Monday\nEducation\nBCA, 2020\nTechnical Skills\nPHP, Laravel, MySQL, jQuery, JavaScript, Git",
+   "expected": {
+    "PHP": "work",
+    "Laravel": "work",
+    "MySQL": "work",
+    "JavaScript": "listed",
+    "Vue": "missing",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "m_network",
+   "jd": "3_network",
+   "text": "HARPREET SINGH\nharpreet@example.com\nWORK EXPERIENCE\nNetwork Engineer, Airlink, 2019 - Present\n- Configured Cisco routers and switches for 60 branches\n- Managed Fortinet firewall rules and VPN for 1,200 users\nEDUCATION\nB.Tech ECE, 2019\nCERTIFICATIONS\nCCNA\nSKILLS\nCisco, TCP/IP, OSPF, BGP, Fortinet, Wireshark, Linux",
+   "expected": {
+    "Cisco": "work",
+    "TCP/IP": "listed",
+    "Linux": "listed",
+    "Python": "missing",
+    "AWS": "missing",
+    "Network Security": "work"
+   }
+  },
+  {
+   "id": "m_flutter",
+   "jd": "3_flutter",
+   "text": "Ishita Rao | ishita@example.com | +91 98888 77777\nMobile developer. 2 years.\nWork\nFlutter Developer at Greenbasket [Jun 2023 - Present]\n> Shipped a grocery app in Flutter to 30,000 users\n> Added push alerts with Firebase Cloud Messaging\n> Connected the app to 14 REST APIs\nStudies\nB.Sc CS, 2023\nKnow-how\nFlutter, Dart, Firebase, Bloc, Git",
+   "expected": {
+    "Flutter": "work",
+    "Dart": "listed",
+    "Firebase": "work",
+    "REST": "work",
+    "Kotlin": "missing",
+    "GraphQL": "missing"
+   }
+  },
+  {
+   "id": "m_researcher",
+   "jd": "3_researcher",
+   "text": "Dr. Anand Pillai\nanand@example.com\nResearch Experience\nPostdoctoral Fellow, IISc, 2021 - 2024\n- Fitted random forest and gradient boosting models in Python to 11 years of crop data\n- Ran hypothesis tests on trial results with R\nPublications\nThree papers on yield forecasting, 2022 - 2024\nEducation\nPhD Statistics, 2021\nSkills\nPython, R, scikit-learn, SQL, LaTeX",
+   "expected": {
+    "Python": "work",
+    "Machine Learning": "work",
+    "SQL": "listed",
+    "TensorFlow": "missing",
+    "Spark": "missing",
+    "Statistical": "work"
+   }
+  },
+  {
+   "id": "m_support_trap",
+   "jd": "3_support_trap",
+   "text": "Mary Joseph\nmary@example.com\nEXPERIENCE\nOffice Administrator, Spring Valley School, 2017 - Present\n- Brought in a swift new visitor process that cut queues by half\n- Drafted letters and kept records for 900 students\n- Organised the annual trip to Java and Bali for 40 staff\nEDUCATION\nB.A. English, 2016\nSKILLS\nMS Office, filing, scheduling",
+   "expected": {
+    "Java": "missing",
+    "Spring": "missing",
+    "Docker": "missing",
+    "Jenkins": "missing",
+    "Swift": "missing"
+   }
+  },
+  {
+   "id": "m_sap",
+   "jd": "3_sap",
+   "text": "Venkat Subramanian\nvenkat@example.com\nPROJECT EXPERIENCE\nSAP ABAP Consultant - Infomatics - Client: Tyre maker (2018 - Present)\n• Developed 45 ABAP reports and 12 OData services for Fiori apps\n• Tuned HANA queries; period close went from 9 hours to 2\nEDUCATION\nB.E. EEE, 2017\nSKILLS\nABAP, CDS Views, SAP HANA, OData, Fiori",
+   "expected": {
+    "ABAP": "work",
+    "OData": "work",
+    "Python": "missing",
+    "SAP ERP": "work"
    }
   }
  ]

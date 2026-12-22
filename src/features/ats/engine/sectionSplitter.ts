@@ -84,7 +84,12 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   "where i have worked": 'experience',
   "what i've done": 'experience',
   "work i've done": 'experience',
-  "my work": 'experience',
+  'my work': 'experience',
+  'work': 'experience',
+  'jobs': 'experience',
+  'career': 'experience',
+  'studies': 'education',
+  'know-how': 'skills',
   'my experience': 'experience',
   'my journey': 'experience',
   'work & experience': 'experience',
@@ -515,6 +520,63 @@ interface SegmentBuilder {
   explicitContent?: string;
 }
 
+const JOB_TITLE_REGEX =
+  /\b(?:engineer|developer|programmer|analyst|manager|consultant|administrator|architect|designer|scientist|tester|intern|trainee|associate|executive|officer|lead|specialist|technician|accountant|nurse|teacher|clerk|fellow|researcher|coordinator|supervisor)\b/i;
+const DATE_RANGE_REGEX =
+  /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b/i;
+const DEGREE_REGEX = /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|degree|university|college|school)\b/i;
+const MAX_JOB_LINE_CHARS = 120;
+
+/** "Flutter Developer at Greenbasket [Jun 2023 - Present]": a job title with a start and an end is a job. */
+function isJobLine(line: string): boolean {
+  return line.length < MAX_JOB_LINE_CHARS && JOB_TITLE_REGEX.test(line) && DATE_RANGE_REGEX.test(line) && !DEGREE_REGEX.test(line);
+}
+
+/**
+ * Not every resume names its work section in words HireFlow knows, or names it at all. When none was
+ * found, jobs are recognised by their shape. A resume with a named work section is never touched.
+ */
+function recogniseJobsByShape(
+  sections: EnhancedParsedSection[],
+  resumeText: string,
+  lineOffsets: number[],
+  documentId?: string
+): EnhancedParsedSection[] {
+  if (sections.some((s) => s.type === 'experience')) return sections;
+  let n = 0;
+  return sections.flatMap((s) => {
+    // "Project experience" holds client jobs on a consultant's resume and student projects on a fresher's.
+    const mixed = s.type === 'projects' && /experience/i.test(s.rawTitle);
+    if (s.type !== 'unknown' && s.type !== 'header' && !mixed) return [s];
+    const jobLine = s.content.split('\n').find((l) => isJobLine(l.trim()));
+    if (!jobLine) return [s];
+    const sectionId = `sec_experience_${n}`;
+    const extra = { type: 'experience', isDuplicate: n > 0, duplicateIndex: n > 0 ? n : undefined, confidence: 0.7 };
+    if (s.type !== 'header') {
+      n++;
+      return [{ ...s, ...extra, sectionId, locator: s.locator ? { ...s.locator, sectionId } : undefined }];
+    }
+    // The contact block ran straight into the jobs: split it where the first job starts.
+    const start = resumeText.indexOf(jobLine, s.charStart);
+    if (start <= s.charStart || start >= s.charEnd) return [s];
+    n++;
+    const at = s.content.indexOf(jobLine);
+    const lineAt = (c: number) => offsetToLineNumber(Math.max(0, c), lineOffsets);
+    return [
+      { ...s, content: s.content.slice(0, at).trim(), charEnd: start, locator: s.locator ? { ...s.locator, charEnd: start, lineEnd: lineAt(start - 1) } : undefined },
+      {
+        ...s,
+        ...extra,
+        sectionId,
+        rawTitle: 'Work',
+        content: s.content.slice(at).trim(),
+        charStart: start,
+        locator: { documentId, charStart: start, charEnd: s.charEnd, lineStart: lineAt(start), lineEnd: lineAt(s.charEnd - 1), sectionId },
+      },
+    ];
+  });
+}
+
 /**
  * Splits plain text resume into detected sections with exact character ranges,
  * handling standard, non-standard, multi-column pipe tables, inline headings,
@@ -797,5 +859,6 @@ export function splitResumeSections(
     });
   }
 
-  return sections;
+  return recogniseJobsByShape(sections, resumeText, lineOffsets, options?.documentId);
 }
+
