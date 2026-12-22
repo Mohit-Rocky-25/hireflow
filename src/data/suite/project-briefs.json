@@ -23420,12 +23420,12 @@
         "concept": "Rolling-origin backtesting across many series and horizons",
         "sources": [
           {
-            "title": "FPP3: Time series cross-validation",
-            "url": "https://otexts.com/fpp3/tscv.html",
+            "title": "FPP3: The forecaster's toolbox (includes time series cross-validation)",
+            "url": "https://otexts.com/fpp3/toolbox.html",
             "publisher": "OTexts",
             "type": "course",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 202
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -67079,11 +67079,11 @@
         "sources": [
           {
             "title": "OpenCV 4.x Documentation",
-            "url": "https://docs.opencv.org/4.13.0",
+            "url": "https://docs.opencv.org/4.x/",
             "publisher": "OpenCV",
             "type": "official-docs",
-            "checkedAt": "",
-            "httpStatus": 0
+            "checkedAt": "2026-12-22",
+            "httpStatus": 200
           }
         ]
       },
