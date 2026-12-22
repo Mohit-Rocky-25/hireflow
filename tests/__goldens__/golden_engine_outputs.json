@@ -37728,7 +37728,7 @@
           },
           {
             "id": "length",
-            "label": "Length suits your experience",
+            "label": "Resume is shorter than suggested",
             "kind": "pass_fail",
             "score": 0,
             "detail": "136 words; 200 to 750 suits a fresher (one page).",
@@ -45674,7 +45674,7 @@
           },
           {
             "id": "length",
-            "label": "Length suits your experience",
+            "label": "Resume is shorter than suggested",
             "kind": "pass_fail",
             "score": 0,
             "detail": "104 words; 200 to 750 suits a fresher (one page).",

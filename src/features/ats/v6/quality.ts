@@ -82,7 +82,11 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
   const lengthOk = q.wordCount >= V6_LENGTH_WORDS.min && q.wordCount <= max;
   checks.push({
     id: 'length',
-    label: 'Length suits your experience',
+    label: lengthOk
+      ? 'Length suits your experience'
+      : q.wordCount < V6_LENGTH_WORDS.min
+        ? 'Resume is shorter than suggested'
+        : 'Resume is longer than suggested',
     kind: 'pass_fail',
     score: lengthOk ? 1 : 0,
     detail: `${q.wordCount} words; ${V6_LENGTH_WORDS.min} to ${max} suits ${q.isFresher ? 'a fresher (one page)' : 'your experience (two pages)'}.`,

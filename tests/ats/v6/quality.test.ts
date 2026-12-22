@@ -32,3 +32,23 @@ describe('V6 quality: Career Objective and Declaration blocks', () => {
     expect(out.result.v6.fixFirst.map((f: any) => f.text).join('\n')).toMatch(/Cut the Career Objective/);
   });
 });
+
+describe('V6 quality: length label matches the verdict', () => {
+  const lengthCheck = (words: number) => {
+    const body = Array.from({ length: words }, (_, i) => `word${i}`).join(' ');
+    const out: any = runAtsEngine(`ASHA RAO\n\nPROJECTS\nNotes App (React, TypeScript, Node.js)\n- Built a React and TypeScript app with a Node.js REST API and PostgreSQL for ${body}\n\nSKILLS\nReact, TypeScript, Node.js, PostgreSQL, Git`, read('J1'), { skipAi: true });
+    return out.result.v6.qualityChecks.find((c: any) => c.id === 'length');
+  };
+
+  it('says the resume is shorter than suggested when it is', () => {
+    const c = lengthCheck(60);
+    expect(c.score).toBe(0);
+    expect(c.label).toBe('Resume is shorter than suggested');
+  });
+
+  it('says the length suits only when it passes', () => {
+    const c = lengthCheck(300);
+    expect(c.score).toBe(1);
+    expect(c.label).toBe('Length suits your experience');
+  });
+});
