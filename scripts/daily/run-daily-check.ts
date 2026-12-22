@@ -289,6 +289,12 @@ async function main() {
           const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
           // One machine-readable line per URL, so a reviewer (or a script) can record each link's real status.
           console.log(`BRIEF_LINK_RESULT ${JSON.stringify({ url: u, status: r.status ?? null, finalUrl: r.finalUrl ?? null, ok: okStatus && sameDomain })}`);
+          if (r.status === 429) {
+            // The site answered but asked us to slow down: it is up, so warn instead of calling it broken.
+            console.warn(`RATE-LIMITED 429 ${u} (not counted as broken; re-check later)`);
+            await sleep(250);
+            continue;
+          }
           if (!okStatus || !sameDomain) {
             failed++;
             console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
