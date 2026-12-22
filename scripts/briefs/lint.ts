@@ -354,6 +354,58 @@ export const LINT_RULES: LintRule[] = [
     },
   },
   {
+    id: 'RULE-V3-MILESTONE-GUIDE',
+    defectClass: 'C-V3-MILESTONE-GUIDE',
+    severity: 'S1',
+    rationale: 'Every milestone has an hour estimate and a guide (where to start, 2–3 key ideas, what to do if stuck, how to check it works); hours add up to estimatedHours',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const out: LintFinding[] = [];
+      const words = (s: unknown) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+      const fail = (field: string, quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-MILESTONE-GUIDE', defectClass: 'C-V3-MILESTONE-GUIDE', severity: 'S1', field, quote, message, falsePositiveRisk: 'low' });
+      const ms = Array.isArray(b.milestones) ? b.milestones : [];
+      let sum = 0;
+      for (const m of ms) {
+        const where = `milestones.${m?.id || m?.stepNumber}`;
+        if (typeof m?.hours !== 'number' || m.hours <= 0) fail(where, String(m?.hours), 'Milestone needs a positive hours estimate');
+        else sum += m.hours;
+        const g = m?.guide;
+        if (!g) { fail(where, m?.title || 'missing', 'Milestone has no guide'); continue; }
+        if (words(g.startHere) < 10) fail(where, String(g.startHere).slice(0, 60), 'guide.startHere must be at least 10 words');
+        if (words(g.ifStuck) < 10) fail(where, String(g.ifStuck).slice(0, 60), 'guide.ifStuck must be at least 10 words');
+        if (words(g.howToCheck) < 10) fail(where, String(g.howToCheck).slice(0, 60), 'guide.howToCheck must be at least 10 words');
+        const ideas = Array.isArray(g.keyIdeas) ? g.keyIdeas : [];
+        if (ideas.length < 2 || ideas.length > 3) fail(where, String(ideas.length), 'guide.keyIdeas must have 2–3 entries');
+        for (const k of ideas) if (!k?.term || words(k?.meaning) < 5) fail(where, String(k?.term || 'missing'), 'Each key idea needs a term and a meaning of at least 5 words');
+      }
+      if (ms.length && sum !== b.estimatedHours) fail('milestones', String(sum), `Milestone hours add up to ${sum}, not estimatedHours ${b.estimatedHours}`);
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-TARGETS-PRECISE',
+    defectClass: 'C-V3-TARGETS-PRECISE',
+    severity: 'S1',
+    rationale: 'Every suggested target names a number (or says there is no fixed number) and says how to measure it',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const list = Array.isArray(b.suggestedTargets) ? b.suggestedTargets : [];
+      const out: LintFinding[] = [];
+      const fail = (quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-TARGETS-PRECISE', defectClass: 'C-V3-TARGETS-PRECISE', severity: 'S1', field: 'suggestedTargets', quote, message, falsePositiveRisk: 'low' });
+      if (list.length < 2) fail(String(list.length), 'Brief needs at least 2 suggested targets');
+      for (const t of list) {
+        const s = String(t);
+        if (!/\d/.test(s) && !/no fixed/i.test(s)) fail(s.slice(0, 60), 'Target needs a number, or must say there is no fixed number');
+        if (!/Measure:\s*\S/.test(s)) fail(s.slice(0, 60), 'Target must end with "Measure: <how to measure it>"');
+      }
+      return out;
+    },
+  },
+  {
     id: 'RULE-V3-SIMILAR-PROJECTS',
     defectClass: 'C-V3-SIMILAR-PROJECTS',
     severity: 'S1',

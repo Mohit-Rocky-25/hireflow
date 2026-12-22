@@ -70,6 +70,21 @@ describe('HireFlow Brief Method v3 schema', () => {
         expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeGreaterThanOrEqual(200);
         expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeLessThan(400);
       }
+      const hours = b.milestones.reduce((a: number, m: any) => a + m.hours, 0);
+      expect(hours, `${b.id}: milestone hours sum`).toBe(b.estimatedHours);
+      for (const m of b.milestones) {
+        expect(m.guide, `${b.id} ${m.id}: guide`).toBeDefined();
+        expect(m.guide.startHere.length).toBeGreaterThan(40);
+        expect(m.guide.ifStuck.length).toBeGreaterThan(40);
+        expect(m.guide.howToCheck.length).toBeGreaterThan(40);
+        expect(m.guide.keyIdeas.length).toBeGreaterThanOrEqual(2);
+        expect(m.guide.keyIdeas.length).toBeLessThanOrEqual(3);
+        expect(`${m.title} ${m.description}`, `${b.id} ${m.id}: template milestone text`).not.toMatch(/Project scaffold|primary mechanism|Handle the hard edge cases/);
+      }
+      for (const t of b.suggestedTargets) {
+        expect(t, `${b.id}: target "${t}"`).toMatch(/\d|no fixed/i);
+        expect(t, `${b.id}: target "${t}"`).toMatch(/Measure:\s*\S/);
+      }
       expect(b.provenance.humanReviews).toEqual([]);
       const badge = getBriefEvidenceLevel(b, (demand as any)[b.id]);
       expect(['anchored-demand-backed', 'anchored']).toContain(badge);
