@@ -1,7 +1,7 @@
 import FLAGSHIP_REGISTRY from '../../src/data/market/registry/flagshipRegistry.json';
 // ============================================================
 // HireFlow — Live ATS Market Ingestion & Provenance Tests
-// Verifies 3-day dynamic live ATS ingestion pipeline and data integrity
+// Verifies daily live ATS ingestion pipeline and data integrity
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
@@ -16,9 +16,9 @@ import {
 import type { Company } from '../../src/pages/demo/talentLensEngine';
 
 describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
-  it('loads valid 3-day live market index with verified metadata', () => {
+  it('loads valid daily live market index with verified metadata', () => {
     expect(LIVE_MARKET_INDEX).toBeDefined();
-    expect(LIVE_MARKET_INDEX.cadence).toBe('3-days');
+    expect(LIVE_MARKET_INDEX.cadence).toBe('daily');
     expect(LIVE_MARKET_INDEX.totalLiveRoles).toBeGreaterThan(100);
     // One index entry per job board in the sync registry.
     expect(LIVE_MARKET_INDEX.companyCount).toBe(FLAGSHIP_REGISTRY.length);
@@ -27,7 +27,7 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
     const stats = getLiveFeedSummaryStats();
     expect(stats.totalLiveRoles).toBe(LIVE_MARKET_INDEX.totalLiveRoles);
     expect(stats.companyCount).toBe(FLAGSHIP_REGISTRY.length);
-    expect(stats.cadence).toBe('3-days');
+    expect(stats.cadence).toBe('daily');
   });
 
   it('matches all companies in flagship registry', () => {
@@ -48,11 +48,11 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
       for (const role of companyData.roles) {
         totalCheckedRoles++;
         // Check role ID
-        expect(role.id).toMatch(/^(gh|lever|ashby|sr)-/);
+        expect(role.id).toMatch(/^(gh|lever|ashby|sr|wk|rc|wd|orc|ef|amzn|atl)-/);
         // Check valid title
         expect(role.title.trim().length).toBeGreaterThan(0);
         // Check provenance source
-        expect(role.source).toMatch(/Official .* (Lever|Greenhouse|Ashby|SmartRecruiters) job board/);
+        expect(role.source).toMatch(/^Official .* (job board|careers site)/);
         expect(role.sourceUrl).toMatch(/^https:\/\//);
         expect(role.confidence).toBe('high');
         expect(role.status).toBe('verified');
@@ -104,7 +104,9 @@ describe('Live ATS Market Ingestion Pipeline (Option 3)', () => {
 
   it('generates standalone company objects for newly verified companies', () => {
     const standalone = getStandaloneLiveCompanies();
-    expect(standalone.length).toBe(17);
+    // 17 styled profiles, plus every added employer whose board has roles right now.
+    const added = Object.values(LIVE_COMPANIES_MAP).filter((c) => c.standalone && c.roles.length > 0 );
+    expect(standalone.length).toBe(17 + added.length);
 
     const datadog = standalone.find((c) => c.id === 'datadog');
     expect(datadog).toBeDefined();

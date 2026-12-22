@@ -47,7 +47,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * Workday serves every employer from shared servers and asks busy readers to slow down (HTTP 429).
  * So all Workday requests go one at a time with a gap, however many employers are being read.
  */
-const WORKDAY_GAP_MS = 1100;
+const WORKDAY_GAP_MS = 1500;
 let workdayQueue: Promise<unknown> = Promise.resolve();
 function inWorkdayQueue<T>(run: () => Promise<T>): Promise<T> {
   const next = workdayQueue.then(async () => {
@@ -159,7 +159,23 @@ export function indiaFacet(facets: any[] | undefined): Record<string, string[]> 
   return visit(facets ?? []);
 }
 
+/** Workday server groups (wd1, wd3 ...) that told us to slow down twice in a row: left alone for the rest of the run. */
+const busyServers = new Map<string, number>();
+
 async function readWorkday(slug: string, o: ReadOptions): Promise<EnterprisePosting[]> {
+  const server = slug.split('/')[1];
+  if ((busyServers.get(server) ?? 0) >= 2) throw new Error(`skipped: Workday ${server} asked us to slow down today`);
+  try {
+    const got = await readWorkdayBoard(slug, o);
+    busyServers.set(server, 0);
+    return got;
+  } catch (e) {
+    if ((e as Error).message === 'HTTP 429') busyServers.set(server, (busyServers.get(server) ?? 0) + 1);
+    throw e;
+  }
+}
+
+async function readWorkdayBoard(slug: string, o: ReadOptions): Promise<EnterprisePosting[]> {
   const { origin, site, api } = workdayParts(slug);
   await assertAllowed(`${api}/jobs`);
   const search = (body: unknown) =>
@@ -195,7 +211,9 @@ async function readWorkday(slug: string, o: ReadOptions): Promise<EnterprisePost
       if (!d) return null;
       const places = [d.location, ...(d.additionalLocations ?? [])].filter(Boolean) as string[];
       const country = String(d.country?.descriptor ?? '');
+      // Without a country filter the search word may match the text only: keep it when the place says India.
       const inIndia = places.filter((x) => /\bindia\b|\bIND\b|^IN[-, ]/i.test(x));
+      if (!facet && !inIndia.length && !/^india$/i.test(country)) return null;
       return {
         id,
         title: d.title ?? p.title,

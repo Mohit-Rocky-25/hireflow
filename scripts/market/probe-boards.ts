@@ -37,7 +37,7 @@ async function test(id: string, name: string, ats: AtsKind | EnterpriseAts, slug
     if ((ENTERPRISE_ATS as readonly string[]).includes(ats)) {
       const wanted = (t: string, l: string, d?: string) => { const ok = isIndiaLocation(l) && isTechRole(t, d); if (ok) titles.push(t); return ok; };
       let total: number | undefined;
-      const got = await readEnterpriseBoard(ats as EnterpriseAts, slug, { wanted, maxDetails: 2, maxListed: 60, onTotal: (n) => { total = n; } });
+      const got = await readEnterpriseBoard(ats as EnterpriseAts, slug, { wanted, maxDetails: 2, maxListed: 40, onTotal: (n) => { total = n; } });
       line({ kind: 'board', id, name, ats, slug, india: total, tech: titles.length, titles: titles.slice(0, 12), sample: got.slice(0, 2).map((g) => ({ t: g.title, l: g.location, u: g.url, text: g.plain.length })) });
     } else {
       const got = await fetchRawPostings(ats as AtsKind, slug);
