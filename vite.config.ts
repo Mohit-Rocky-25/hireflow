@@ -343,7 +343,7 @@ export function pwaBuildPlugin(): Plugin {
         }
 
         const assetFiles = fs.readdirSync(assetsDir);
-        const allAssets = assetFiles.filter((f) => f.endsWith('.js') || f.endsWith('.css')).sort();
+        const allAssets = assetFiles.filter((f) => /\.(js|css|woff2)$/.test(f)).sort();
         // Only small shell chunks are precached (src/config/precache.ts); data chunks load on use.
         const dynamicAssets = selectPrecacheAssets(
           allAssets.map((name) => ({ name, bytes: fs.statSync(path.join(assetsDir, name)).size }))

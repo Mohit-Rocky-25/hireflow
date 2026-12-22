@@ -291,6 +291,20 @@ describe('Phase 10.6 Workstream A: CSP, Theme Init, SW Build Hash & Dev API Hard
       expect(selectPrecacheAssets(files)).toEqual(['/assets/ResumeChecker-r.js', '/assets/index-abc.css', '/assets/index-abc.js']);
     });
 
+    it('always precaches what draws the first screen, so the installed app opens offline', () => {
+      const files = [
+        { name: 'vendor-react-a.js', bytes: 421_000 },
+        { name: 'useTalentLensStore-b.js', bytes: 6_000 },
+        { name: 'inter-latin-wght-normal-c.woff2', bytes: 48_000 },
+        { name: 'inter-cyrillic-wght-normal-d.woff2', bytes: 20_000 },
+      ];
+      expect(selectPrecacheAssets(files)).toEqual([
+        '/assets/inter-latin-wght-normal-c.woff2',
+        '/assets/useTalentLensStore-b.js',
+        '/assets/vendor-react-a.js',
+      ]);
+    });
+
     it('changes the cache version when a chunk that is not precached changes', () => {
       const template = `const CACHE_VERSION = '__HIREFLOW_SW_CACHE_VERSION__';\nconst PRECACHE_ASSETS = [\n  '/'\n];`;
       const a = injectSwBuildMetadata(template, ['/assets/app.js'], ['app.js', 'talentLensData-1.js']);

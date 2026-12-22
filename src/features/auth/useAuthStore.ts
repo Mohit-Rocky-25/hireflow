@@ -177,7 +177,8 @@ async function clearServiceWorkerUserCaches(): Promise<void> {
       nav.serviceWorker.controller.postMessage({ type: 'CLEAR_USER_CACHES' });
     }
     if (nav.serviceWorker.ready) {
-      const reg = await nav.serviceWorker.ready;
+      // "ready" never settles in a browser with no service worker, and signing out must not wait for it.
+      const reg = await Promise.race([nav.serviceWorker.ready, new Promise<undefined>((done) => setTimeout(() => done(undefined), 800))]);
       reg?.active?.postMessage({ type: 'CLEAR_USER_CACHES' });
     }
   } catch {
