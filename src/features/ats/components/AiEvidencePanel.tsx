@@ -81,6 +81,9 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
   // What the AI changed in the Fit score, read from the scored rows themselves.
   const reworded = rows.filter((r) => r.source === 'ai_verified' && !r.aiRequirement && r.resumeQuote);
   const readByAi = rows.filter((r) => r.aiRequirement);
+  // A line the scorer went on to count is not an overruled one.
+  const countedIds = new Set(reworded.flatMap((r) => r.skillIds));
+  const overruled = (report?.disagreements ?? []).filter((d) => !countedIds.has(d.skillId));
   const scoredLabels = new Set(readByAi.map((r) => r.label.toLowerCase()));
   const other = [...(report?.otherRequirements || [])]
     .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement) && !scoredLabels.has(o.requirement.toLowerCase()))
@@ -202,13 +205,13 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
             </div>
           )}
 
-          {report.disagreements.length > 0 && (
+          {overruled.length > 0 && (
             <div className={s.error}>
               <div className="flex items-center gap-1 font-semibold">
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Where the rules overruled the AI
               </div>
               <ul className="mt-1 space-y-1">
-                {report.disagreements.map((d) => (
+                {overruled.map((d) => (
                   <li key={d.skillId}>
                     {d.canonical}: rules say {d.rules}; AI said {STATUS_LABEL[d.ai].toLowerCase()}. {d.note}
                   </li>
