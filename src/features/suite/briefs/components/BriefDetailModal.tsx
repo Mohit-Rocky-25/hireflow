@@ -288,13 +288,46 @@ export function BriefDetailModal({
                   <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-sky/50 bg-black text-[12.5px] font-semibold text-sky">
                     {m.stepNumber || i + 1}
                   </span>
-                  <div className="pt-0.5 space-y-1.5">
-                    <h4 className="text-[16px] text-white">{m.title}</h4>
+                  <div className="pt-0.5 space-y-1.5 min-w-0">
+                    <h4 className="text-[16px] text-white">
+                      {m.title}
+                      {typeof m.hours === 'number' && (
+                        <span className="ml-2 text-[12.5px] font-normal text-silver">about {m.hours} h</span>
+                      )}
+                    </h4>
                     {m.description && <p className="text-[15px] leading-relaxed text-silver">{m.description}</p>}
                     <p className="text-[14px] leading-relaxed text-sky">
                       <span className="font-semibold">Done when </span>
                       {m.doneWhen}
                     </p>
+                    {m.guide && (
+                      <div className="mt-2 space-y-3 rounded-lg border border-charcoal bg-near-black p-4 text-[14px] leading-relaxed">
+                        <p className="text-white">
+                          <span className="font-semibold">Start here: </span>
+                          <span className="text-silver">{m.guide.startHere}</span>
+                        </p>
+                        {m.guide.keyIdeas.length > 0 && (
+                          <div>
+                            <p className="font-semibold text-white">Key ideas</p>
+                            <ul className="mt-1 space-y-1">
+                              {m.guide.keyIdeas.map((k) => (
+                                <li key={k.term} className="text-silver">
+                                  <span className="font-semibold text-white/90">{k.term}:</span> {k.meaning}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <p className="text-white">
+                          <span className="font-semibold">If you are stuck: </span>
+                          <span className="text-silver">{m.guide.ifStuck}</span>
+                        </p>
+                        <p className="text-white">
+                          <span className="font-semibold">How to check it works: </span>
+                          <span className="text-silver">{m.guide.howToCheck}</span>
+                        </p>
+                      </div>
+                    )}
                     {linkedConcepts.length > 0 && (
                       <p className="text-[12.5px] text-silver">
                         <span className="font-semibold text-white/80">Interview concept: </span>

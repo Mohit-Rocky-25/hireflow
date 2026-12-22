@@ -123,12 +123,23 @@ export const TRACK_LABEL_BY_ID: Record<string, string> = Object.fromEntries(
   BRIEF_TRACKS.map((t) => [t.id, t.label]),
 );
 
+/** Beginner guidance for one milestone: where to start, the terms you need, the usual trap and how to test. */
+export interface MilestoneGuide {
+  startHere: string;
+  keyIdeas: Array<{ term: string; meaning: string }>;
+  ifStuck: string;
+  howToCheck: string;
+}
+
 export interface ProjectBriefMilestone {
   id?: string;
   stepNumber: number;
   title: string;
   description: string;
   doneWhen: string;
+  /** Estimated hours for this milestone; the five add up to the brief's estimatedHours. */
+  hours?: number;
+  guide?: MilestoneGuide;
 }
 
 export interface ProjectBriefArchitecture {

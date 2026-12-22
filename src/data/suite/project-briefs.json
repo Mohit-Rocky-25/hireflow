@@ -104,9 +104,9 @@
       }
     ],
     "suggestedTargets": [
-      "Posterior functions agree with numerical integration to within 1e-4 across your test grid",
-      "False-stop rate in A/A simulation at or below 5% when checking after every 1,000 exposures (depends on threshold and minimum sample size)",
-      "Decision endpoint p95 latency under 50 ms at 100 req/s on a typical laptop, since the maths is closed-form"
+      "Posterior accuracy: closed form within 1e-4 of SciPy quadrature for every (successes, failures) pair in your test grid. Measure: pytest prints the largest absolute difference.",
+      "False-stop rate: at or below 5% in 2,000 A/A simulations that check every 1,000 exposures (the exact rate depends on your threshold and minimum sample). Measure: the simulation script, reported with a 95% confidence interval.",
+      "Decision latency: p95 under 50 ms at 100 requests/s for 60 s on a 4-core, 8 GB laptop. Measure: k6 or Locust against the running container."
     ],
     "stretchGoals": [
       "Support more than two arms and Thompson sampling for traffic allocation",
@@ -134,35 +134,123 @@
         "stepNumber": 1,
         "title": "Data model and event ingestion",
         "description": "Create SQLite schema for experiments, arms and counters; implement POST endpoints for exposures and conversions with Pydantic validation.",
-        "doneWhen": "Posting 1,000 events from a script gives counters in the database that exactly match the script's own tally."
+        "doneWhen": "Posting 1,000 events from a script gives counters in the database that exactly match the script's own tally.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Create three tables (experiments, arms, counters) and one POST /exposure endpoint that adds 1 to a counter. Get that single path working before adding conversions.",
+          "keyIdeas": [
+            {
+              "term": "Exposure",
+              "meaning": "a user was shown arm A or B; it is the denominator of the conversion rate."
+            },
+            {
+              "term": "Conversion",
+              "meaning": "that user did the thing you care about (signed up, bought); it is the numerator."
+            }
+          ],
+          "ifStuck": "If counts drift from your script's tally, two requests are probably updating the same row at once. Do the increment inside one SQL statement (UPDATE ... SET n = n + 1) and turn on SQLite WAL mode.",
+          "howToCheck": "Send 1,000 random events from a script that also counts them itself, then compare its totals with the database row by row. They must be equal, not close."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Posterior maths with cross-checks",
         "description": "Implement P(B > A) and expected loss for Beta posteriors using log-space closed forms; add a Monte Carlo estimator and SciPy quadrature as independent references.",
-        "doneWhen": "pytest shows closed-form, quadrature and Monte Carlo results agree within a stated tolerance for at least 15 parameter pairs, including large counts."
+        "doneWhen": "pytest shows closed-form, quadrature and Monte Carlo results agree within a stated tolerance for at least 15 parameter pairs, including large counts.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Start with the Monte Carlo version: draw 100,000 samples from each arm's Beta posterior and count how often B beats A. It is slow but easy to get right, so it becomes your reference.",
+          "keyIdeas": [
+            {
+              "term": "Beta posterior",
+              "meaning": "with a uniform prior, after s successes and f failures your belief about the true rate is Beta(1 + s, 1 + f)."
+            },
+            {
+              "term": "Expected loss",
+              "meaning": "the average conversion rate you give up if you pick an arm and it turns out to be the worse one."
+            },
+            {
+              "term": "Log space",
+              "meaning": "doing the maths with logarithms so huge factorials do not overflow at large counts."
+            }
+          ],
+          "ifStuck": "If results disagree only for large counts, you are overflowing. Use scipy.special.betaln (log of the Beta function) instead of computing Beta values directly.",
+          "howToCheck": "For at least 15 (successes, failures) pairs, including counts above 100,000, the closed form, SciPy quadrature and Monte Carlo agree within your stated tolerance (for example 1e-4, or 3 Monte Carlo standard errors)."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Decision endpoint and stopping rule",
         "description": "Add a GET decision endpoint that applies a minimum-sample guard and an expected-loss threshold, both read from config.",
-        "doneWhen": "A seeded synthetic experiment where B is clearly better (e.g. 5% vs 7%) ends with 'ship B'; an experiment below the minimum sample always returns 'continue'."
+        "doneWhen": "A seeded synthetic experiment where B is clearly better (e.g. 5% vs 7%) ends with 'ship B'; an experiment below the minimum sample always returns 'continue'.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Write the decision as a pure function decide(counts, config) that returns continue, ship A or ship B, and unit-test it before wiring it to the endpoint.",
+          "keyIdeas": [
+            {
+              "term": "Minimum sample guard",
+              "meaning": "never decide before each arm has at least N exposures, because early results swing wildly."
+            },
+            {
+              "term": "Loss threshold",
+              "meaning": "stop when the expected loss of the leading arm falls below a value you choose, such as 0.1 percentage points."
+            }
+          ],
+          "ifStuck": "If the rule stops almost immediately, check that the minimum sample guard runs before the loss check, and that the threshold is in the same unit (a fraction, not a percentage).",
+          "howToCheck": "A seeded run where B converts at 7% and A at 5% ends with ship B, and any experiment below the minimum sample size always returns continue."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Simulation and calibration",
         "description": "Write a simulation script that runs many A/A experiments (no true difference) with repeated checks, and A/B experiments with known lifts; report false-stop rate and median samples-to-decision.",
-        "doneWhen": "The script prints the false-stop rate with a confidence interval for a given seed and threshold, and the results are reproducible with the same seed."
+        "doneWhen": "The script prints the false-stop rate with a confidence interval for a given seed and threshold, and the results are reproducible with the same seed.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Simulate one A/A experiment (both arms 5%) that checks the rule every 1,000 exposures, and record whether it ever stopped. Then wrap that in a loop of 2,000 runs.",
+          "keyIdeas": [
+            {
+              "term": "A/A test",
+              "meaning": "both arms are identical, so any decision to ship one is a false stop."
+            },
+            {
+              "term": "Peeking",
+              "meaning": "checking results repeatedly; each extra look is another chance to stop on noise."
+            },
+            {
+              "term": "Confidence interval",
+              "meaning": "a range that shows how much the measured false-stop rate itself could vary."
+            }
+          ],
+          "ifStuck": "If every run gives slightly different numbers, you are not seeding the random generator. Create one numpy Generator from a seed and pass it everywhere.",
+          "howToCheck": "Running the script twice with the same seed prints identical false-stop rates and intervals; changing the threshold visibly changes the rate in the direction you expect."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Load test, packaging and write-up",
         "description": "Load-test the event and decision endpoints, containerise with Docker, and document thresholds, simulation results and known limitations in the README.",
-        "doneWhen": "docker compose up starts the service; the README contains a table of measured latency and simulated error rates for your chosen thresholds."
+        "doneWhen": "docker compose up starts the service; the README contains a table of measured latency and simulated error rates for your chosen thresholds.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Write a k6 or Locust script that hits the decision endpoint at a fixed 100 requests per second for 60 seconds, and record p50 and p95 latency.",
+          "keyIdeas": [
+            {
+              "term": "p95 latency",
+              "meaning": "95% of requests were faster than this; it shows the slow tail that averages hide."
+            },
+            {
+              "term": "Docker Compose",
+              "meaning": "one file that starts the service and its dependencies with a single command."
+            }
+          ],
+          "ifStuck": "If latency is high, you are probably recomputing the posterior with Monte Carlo inside the endpoint. Use the closed form there and keep Monte Carlo only for tests.",
+          "howToCheck": "A fresh clone runs with docker compose up, and the README table lists hardware, request rate, p50 and p95 latency, and the simulated false-stop rate for each threshold you tried."
+        }
       }
     ],
     "starterDirectory": "brief-ab-experimentation/\n├── app/\n│   ├── api/\n│   │   ├── v1/\n│   │   └── router.py\n│   ├── core/\n│   │   ├── config.py\n│   │   └── engine.py\n│   ├── models/\n│   │   └── schemas.py\n│   └── main.py\n├── tests/\n│   ├── test_engine.py\n│   └── test_api.py\n├── pyproject.toml\n├── requirements.txt\n├── Dockerfile\n├── docker-compose.yml\n└── README.md",
@@ -411,9 +499,9 @@
       }
     ],
     "suggestedTargets": [
-      "Sustained ingestion of 10,000+ events/s on a 4-core, 8 GB laptop with batches of a few thousand rows",
-      "Three-step funnel query p95 under 200 ms on 10 million events for one tenant (depends on ORDER BY key and hardware)",
-      "Report the compression ratio from system.columns; expect it to vary widely with how repetitive your synthetic data is"
+      "Ingestion: 10,000+ events/s sustained for 5 minutes with batches of a few thousand rows, on a 4-core, 8 GB laptop. Measure: events loaded divided by elapsed time, with consumer lag not growing.",
+      "Funnel query: p95 under 200 ms for a three-step funnel over 10 million events of one tenant (depends on the ORDER BY key). Measure: run the query 50 times and take the 95th percentile.",
+      "Compression: no fixed target, because it depends on how repetitive your synthetic data is. Measure: data_uncompressed_bytes / data_compressed_bytes from system.columns, reported in the README."
     ],
     "stretchGoals": [
       "Add a materialized view for daily per-tenant event counts",
@@ -441,35 +529,119 @@
         "stepNumber": 1,
         "title": "Docker environment and event schema",
         "description": "Write docker-compose with Kafka and ClickHouse, define the event JSON schema and the ClickHouse events table.",
-        "doneWhen": "docker compose up gives healthy containers and a manual INSERT/SELECT on the events table works."
+        "doneWhen": "docker compose up gives healthy containers and a manual INSERT/SELECT on the events table works.",
+        "hours": 8,
+        "guide": {
+          "startHere": "Copy a known-good docker-compose with Kafka in KRaft mode and ClickHouse, start it, and run one INSERT and SELECT by hand before writing any code.",
+          "keyIdeas": [
+            {
+              "term": "KRaft mode",
+              "meaning": "Kafka running without ZooKeeper, which keeps the local setup to one container."
+            },
+            {
+              "term": "MergeTree",
+              "meaning": "ClickHouse's main table engine; it stores data sorted by the ORDER BY key and merges files in the background."
+            }
+          ],
+          "ifStuck": "If ClickHouse refuses connections from your app, check you are using the HTTP port (8123) or native port (9000) that matches your client library.",
+          "howToCheck": "docker compose ps shows every container healthy, and an inserted test row comes back from SELECT."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Ingestion API and Kafka producer",
         "description": "Implement the ingestion endpoint with schema validation, API-key-to-tenant mapping and Kafka production.",
-        "doneWhen": "Invalid events get HTTP 400; valid events appear on the topic (checked with a console consumer)."
+        "doneWhen": "Invalid events get HTTP 400; valid events appear on the topic (checked with a console consumer).",
+        "hours": 14,
+        "guide": {
+          "startHere": "Write the endpoint for a single event first: validate it, look up the tenant from the API key, and produce it to Kafka. Add batches of events after that works.",
+          "keyIdeas": [
+            {
+              "term": "Tenant",
+              "meaning": "one customer company; every event must carry its tenant ID so data never mixes."
+            },
+            {
+              "term": "Partition key",
+              "meaning": "using the tenant ID as the Kafka message key keeps each tenant's events in order."
+            }
+          ],
+          "ifStuck": "If events never reach Kafka, your producer may be buffering and exiting before flushing. Await the send, or flush on shutdown.",
+          "howToCheck": "A malformed event returns 400 with the reason; a valid one shows up in kafka-console-consumer with the right tenant ID."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Batching consumer",
         "description": "Implement the consumer with size- and time-based batching and offset commits after successful inserts; add a synthetic event generator.",
-        "doneWhen": "Loading 1 million generated events finishes with the exact row count in ClickHouse and no 'too many parts' errors."
+        "doneWhen": "Loading 1 million generated events finishes with the exact row count in ClickHouse and no 'too many parts' errors.",
+        "hours": 18,
+        "guide": {
+          "startHere": "Write the consumer so it collects events in memory and inserts when it has 5,000 events or 1 second has passed, whichever comes first. Commit Kafka offsets only after ClickHouse confirms the insert.",
+          "keyIdeas": [
+            {
+              "term": "Batching",
+              "meaning": "ClickHouse is fast with few large inserts and slow with many tiny ones."
+            },
+            {
+              "term": "Too many parts",
+              "meaning": "the error ClickHouse raises when tiny inserts create files faster than it can merge them."
+            },
+            {
+              "term": "At-least-once",
+              "meaning": "if the consumer crashes after inserting but before committing, the batch is inserted again, so plan for duplicates."
+            }
+          ],
+          "ifStuck": "If you see too many parts, your batches are too small: raise the batch size or the wait time, or enable async_insert.",
+          "howToCheck": "Generate exactly 1,000,000 events, wait for the consumer to catch up, and check SELECT count() returns exactly 1,000,000 with no errors in the logs."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Funnel and retention queries",
         "description": "Implement query endpoints using windowFunnel and retention, with tenant filtering built into a shared query helper.",
-        "doneWhen": "Query results for a seeded tenant match counts computed independently in a small Python or TypeScript script."
+        "doneWhen": "Query results for a seeded tenant match counts computed independently in a small Python or TypeScript script.",
+        "hours": 18,
+        "guide": {
+          "startHere": "Write the funnel query by hand in the ClickHouse client for one tenant first, check the numbers make sense, then move it into a shared query helper that always adds the tenant filter.",
+          "keyIdeas": [
+            {
+              "term": "windowFunnel",
+              "meaning": "a ClickHouse function that finds how far each user got through ordered steps within a time window."
+            },
+            {
+              "term": "Retention",
+              "meaning": "the share of users who come back on day 1, day 7 and so on after their first visit."
+            }
+          ],
+          "ifStuck": "If funnel numbers look too high, check the time window unit (seconds) and that events are sorted by time within each user.",
+          "howToCheck": "For a small seeded tenant, a separate Python or TypeScript script that counts the funnel by brute force gives exactly the same numbers as the endpoint."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Benchmarking and isolation tests",
         "description": "Measure ingestion throughput, query latency and compression; add tests that try to read across tenants.",
-        "doneWhen": "The README contains a benchmark table with hardware details, and all cross-tenant tests pass."
+        "doneWhen": "The README contains a benchmark table with hardware details, and all cross-tenant tests pass.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Measure one thing at a time: first ingestion rate with the generator, then query latency with the data loaded, then compression from system.columns.",
+          "keyIdeas": [
+            {
+              "term": "Compression ratio",
+              "meaning": "raw data size divided by size on disk; repetitive data compresses much better."
+            },
+            {
+              "term": "Cross-tenant test",
+              "meaning": "a test that uses tenant A's key and tries to read tenant B's data; it must get nothing."
+            }
+          ],
+          "ifStuck": "If numbers vary a lot between runs, warm up first and run each measurement at least three times, reporting the median.",
+          "howToCheck": "The README has a table with hardware, events per second, p95 query time and compression ratio, and every cross-tenant test passes."
+        }
       }
     ],
     "starterDirectory": "brief-analytics-clickhouse/\n├── src/\n│   ├── ingest/\n│   │   ├── server.ts\n│   │   └── producer.ts\n│   ├── consumer/\n│   │   └── batcher.ts\n│   ├── query/\n│   │   ├── funnel.ts\n│   │   └── retention.ts\n│   └── shared/\n│       ├── schema.ts\n│       └── clickhouse.ts\n├── sql/\n│   └── 001_events.sql\n├── scripts/\n│   └── generate-events.ts\n├── tests/\n├── docker-compose.yml\n├── package.json\n├── tsconfig.json\n└── README.md",
@@ -729,9 +901,9 @@
       }
     ],
     "suggestedTargets": [
-      "Added p99 latency under 5 ms at 2,000 req/s with small payloads on a laptop (gateway and upstreams on the same machine)",
-      "Unhealthy upstream removed within about 3 seconds with a 1-second check interval and 3-failure threshold",
-      "No failed requests during route reloads in a 10,000-request test"
+      "Added latency: p99 overhead under 5 ms at 2,000 requests/s with small payloads, gateway and upstreams on the same 4-core laptop. Measure: k6 or hey through the gateway minus the same test direct.",
+      "Unhealthy upstream removed within about 3 s with a 1 s check interval and a 3-failure threshold. Measure: timestamp of stopping the container versus the last request it received.",
+      "Hot reload: 0 failed requests in a 10,000-request test with routes changing every second. Measure: k6 error count."
     ],
     "stretchGoals": [
       "Add response caching for GET routes",
@@ -759,35 +931,115 @@
         "stepNumber": 1,
         "title": "Basic reverse proxy with routing",
         "description": "Implement prefix-based routing to multiple mock upstreams using httputil.ReverseProxy, with routes loaded from a YAML or JSON file.",
-        "doneWhen": "Requests to /users and /orders reach the correct mock upstream and include an X-Gateway header."
+        "doneWhen": "Requests to /users and /orders reach the correct mock upstream and include an X-Gateway header.",
+        "hours": 14,
+        "guide": {
+          "startHere": "Start two tiny mock upstreams that echo their own name, then write a gateway with one hard-coded route using httputil.ReverseProxy. Move routes into a config file only after that works.",
+          "keyIdeas": [
+            {
+              "term": "Reverse proxy",
+              "meaning": "a server that receives the client's request and forwards it to another server on the client's behalf."
+            },
+            {
+              "term": "Prefix routing",
+              "meaning": "choosing the upstream by the start of the path, so /users/42 goes to the users service."
+            }
+          ],
+          "ifStuck": "If upstreams receive the wrong path or Host header, set the Director (or Rewrite) function to adjust the URL and Host explicitly.",
+          "howToCheck": "curl /users and /orders through the gateway reach different mock upstreams, and both responses carry your X-Gateway header."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Middleware chain with three plugins",
         "description": "Define a middleware interface and implement API-key or JWT auth, a token-bucket rate limiter and a header rewriter, configurable per route.",
-        "doneWhen": "Requests without a valid key get 401; the 11th request within the limit window gets 429 with Retry-After."
+        "doneWhen": "Requests without a valid key get 401; the 11th request within the limit window gets 429 with Retry-After.",
+        "hours": 26,
+        "guide": {
+          "startHere": "Define a middleware type func(http.Handler) http.Handler and chain two of them in a fixed order. Add the per-route configuration once the chain itself works.",
+          "keyIdeas": [
+            {
+              "term": "Middleware",
+              "meaning": "a wrapper that runs before or after the real handler, for things like auth or rate limiting."
+            },
+            {
+              "term": "Token bucket",
+              "meaning": "each client has a bucket that refills at a steady rate; each request takes one token, and an empty bucket means 429."
+            }
+          ],
+          "ifStuck": "If the limiter lets everyone through or blocks everyone, check that buckets are keyed per client (API key or IP) and protected by a mutex or sync.Map.",
+          "howToCheck": "A request without a valid key gets 401; with a limit of 10 per window, the 11th request gets 429 with a Retry-After header."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Load balancing and health checks",
         "description": "Add round-robin across upstream replicas and a background health checker with configurable failure/success thresholds.",
-        "doneWhen": "Killing one of three upstream containers stops traffic to it within a few health-check intervals, and it rejoins after it restarts."
+        "doneWhen": "Killing one of three upstream containers stops traffic to it within a few health-check intervals, and it rejoins after it restarts.",
+        "hours": 24,
+        "guide": {
+          "startHere": "Implement round-robin over a list of upstream URLs with an atomic counter, then add a goroutine that probes each upstream's /health every second.",
+          "keyIdeas": [
+            {
+              "term": "Health check",
+              "meaning": "a regular probe that marks an upstream unhealthy after several failures and healthy again after several successes."
+            },
+            {
+              "term": "Thresholds",
+              "meaning": "requiring, say, 3 failures before removal stops one slow probe from causing flapping."
+            }
+          ],
+          "ifStuck": "If traffic keeps going to a dead upstream, make sure the proxy reads the shared healthy list on every request rather than a copy taken at start-up.",
+          "howToCheck": "Stop one of three upstream containers during a load test: traffic to it stops within about failure-threshold x interval seconds, and it returns after the container restarts."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Hot reload via admin API",
         "description": "Store the routing table behind atomic.Pointer; add an admin endpoint to add or remove routes and swap tables.",
-        "doneWhen": "A load test running during repeated route changes shows no failed requests caused by the reload."
+        "doneWhen": "A load test running during repeated route changes shows no failed requests caused by the reload.",
+        "hours": 24,
+        "guide": {
+          "startHere": "Put the whole routing table in an immutable struct behind atomic.Pointer. To change routes, build a new table and swap the pointer; never edit the live one.",
+          "keyIdeas": [
+            {
+              "term": "atomic.Pointer",
+              "meaning": "a Go type that lets one goroutine swap a pointer while others read it safely without locks."
+            },
+            {
+              "term": "Hot reload",
+              "meaning": "changing configuration while the server keeps serving traffic."
+            }
+          ],
+          "ifStuck": "If go test -race reports races, some code still mutates the old table. Treat a table as read-only once published.",
+          "howToCheck": "Run a load test while a script adds and removes routes every second; zero requests fail because of the reload."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Metrics, benchmarks and profiling",
         "description": "Expose Prometheus metrics, benchmark gateway overhead against direct upstream calls, and profile with pprof.",
-        "doneWhen": "The README contains latency-overhead numbers (gateway vs direct) with hardware details and a short pprof finding."
+        "doneWhen": "The README contains latency-overhead numbers (gateway vs direct) with hardware details and a short pprof finding.",
+        "hours": 22,
+        "guide": {
+          "startHere": "Add a Prometheus histogram for request duration, then measure the same load test twice: once through the gateway and once straight to the upstream.",
+          "keyIdeas": [
+            {
+              "term": "Overhead",
+              "meaning": "the extra latency the gateway adds, which is gateway latency minus direct latency."
+            },
+            {
+              "term": "pprof",
+              "meaning": "Go's built-in profiler that shows where CPU time and memory go."
+            }
+          ],
+          "ifStuck": "If overhead looks huge, check you are not creating a new http.Transport per request; reuse one so connections are kept alive.",
+          "howToCheck": "The README shows p50 and p99 for gateway and direct calls at the same request rate, with hardware details and one concrete finding from pprof."
+        }
       }
     ],
     "starterDirectory": "brief-api-gateway-scratch/\n├── cmd/\n│   └── gateway/\n│       └── main.go\n├── internal/\n│   ├── router/\n│   ├── middleware/\n│   │   ├── auth.go\n│   │   ├── ratelimit.go\n│   │   └── headers.go\n│   ├── balancer/\n│   ├── health/\n│   ├── admin/\n│   └── config/\n├── testdata/\n│   └── routes.yaml\n├── loadtest/\n│   └── reload.js\n├── docker-compose.yml\n├── go.mod\n├── Makefile\n└── README.md",
@@ -1049,8 +1301,8 @@
       }
     ],
     "suggestedTargets": [
-      "Generation for a spec with about 100 operations finishes in a few seconds on a laptop",
-      "Zero any types in generated output for your test specs"
+      "Generation time: under 5 s for a spec with about 100 operations on a 4-core laptop. Measure: time the CLI over 5 runs and report the median.",
+      "Type safety: 0 occurrences of any in generated code for all your test specs. Measure: tsc --strict passes and a search for any in the output returns nothing."
     ],
     "stretchGoals": [
       "Generate a Python client from the same intermediate model",
@@ -1076,35 +1328,123 @@
         "stepNumber": 1,
         "title": "Spec loading and $ref resolution",
         "description": "Load OpenAPI JSON/YAML, validate the version and resolve local $ref pointers into an intermediate model, handling recursive schemas.",
-        "doneWhen": "The Petstore spec and a spec with a self-referencing schema load without errors, and unit tests check the model."
+        "doneWhen": "The Petstore spec and a spec with a self-referencing schema load without errors, and unit tests check the model.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Load the Petstore spec and print every schema name. Then write resolveRef(pointer) for local \"#/components/schemas/X\" references only.",
+          "keyIdeas": [
+            {
+              "term": "$ref",
+              "meaning": "a pointer inside an OpenAPI file that says \"use the schema defined over there\"."
+            },
+            {
+              "term": "Recursive schema",
+              "meaning": "a schema that refers to itself, like a Category with child Categories; naive resolution loops forever."
+            }
+          ],
+          "ifStuck": "If resolution never ends, keep a map of schemas you are already resolving and emit a named type reference instead of expanding again.",
+          "howToCheck": "Unit tests load Petstore and a self-referencing schema without hanging, and the intermediate model contains the expected types."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Type generation",
         "description": "Emit TypeScript types for objects, arrays, enums, nullable fields and oneOf/allOf compositions.",
-        "doneWhen": "Generated types for the test specs compile under tsc --strict with no use of any."
+        "doneWhen": "Generated types for the test specs compile under tsc --strict with no use of any.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Generate types for plain objects and arrays first, then enums and nullable fields, and leave oneOf and allOf for last.",
+          "keyIdeas": [
+            {
+              "term": "oneOf",
+              "meaning": "exactly one of several shapes; in TypeScript it becomes a union (A | B)."
+            },
+            {
+              "term": "allOf",
+              "meaning": "all of several shapes combined; in TypeScript it becomes an intersection (A & B)."
+            },
+            {
+              "term": "Discriminator",
+              "meaning": "a field such as type that tells you which oneOf shape you have."
+            }
+          ],
+          "ifStuck": "If tsc complains about circular types, emit interfaces (which may refer to themselves) rather than inline type aliases.",
+          "howToCheck": "Generated files for all test specs compile with tsc --strict, and a grep for \": any\" in the output finds nothing."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Client method generation",
         "description": "Emit a client class with typed methods for path, query and body parameters and typed responses.",
-        "doneWhen": "A small example app calls three generated methods against a mock server and compiles under strict mode."
+        "doneWhen": "A small example app calls three generated methods against a mock server and compiles under strict mode.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Generate one method for GET /pets/{id} by hand-writing what the output should look like, then make the generator produce exactly that.",
+          "keyIdeas": [
+            {
+              "term": "Path parameter",
+              "meaning": "a value inside the URL, like {id}."
+            },
+            {
+              "term": "Query parameter",
+              "meaning": "a value after ? in the URL, like ?limit=10."
+            }
+          ],
+          "ifStuck": "If parameters end up in the wrong place, read each parameter's in field (path, query, header) instead of guessing from the name.",
+          "howToCheck": "A small example app calls three generated methods against a mock server, gets typed responses, and compiles under strict mode."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Runtime: auth, retries, mock mode",
         "description": "Implement header injection, timeouts, exponential backoff with full jitter for retryable responses, and a mock mode using MSW.",
-        "doneWhen": "Vitest tests show 503 responses are retried up to the limit, POST requests are not retried by default, and Retry-After is respected."
+        "doneWhen": "Vitest tests show 503 responses are retried up to the limit, POST requests are not retried by default, and Retry-After is respected.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Write the retry loop as a separate function and test it with a fake fetch that fails twice with 503, then succeeds.",
+          "keyIdeas": [
+            {
+              "term": "Idempotent method",
+              "meaning": "calling it twice has the same effect as once (GET, PUT, DELETE), so it is safe to retry; POST usually is not."
+            },
+            {
+              "term": "Full jitter",
+              "meaning": "waiting a random time between 0 and the backoff limit, so many clients do not retry at the same moment."
+            },
+            {
+              "term": "Retry-After",
+              "meaning": "a response header in which the server says how long to wait."
+            }
+          ],
+          "ifStuck": "If tests are slow, you are waiting for real time. Use Vitest fake timers to advance the clock.",
+          "howToCheck": "Tests show a 503 is retried up to the limit, a POST is not retried by default, and a Retry-After of 2 seconds is honoured."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Packaging and documentation",
         "description": "Build ESM and CJS outputs with tsup, configure package.json exports and types, and write a README with a usage example.",
-        "doneWhen": "Both require() and import of the built package work in small Node test scripts, and npm pack produces a clean package."
+        "doneWhen": "Both require() and import of the built package work in small Node test scripts, and npm pack produces a clean package.",
+        "hours": 9,
+        "guide": {
+          "startHere": "Configure tsup to output both ESM and CJS, then set package.json exports with separate import and require entries and a types entry.",
+          "keyIdeas": [
+            {
+              "term": "ESM and CJS",
+              "meaning": "the two JavaScript module systems; import uses ESM, require uses CommonJS."
+            },
+            {
+              "term": "exports field",
+              "meaning": "tells Node which file to load for import and for require."
+            }
+          ],
+          "ifStuck": "If require() fails with ERR_REQUIRE_ESM, your require entry points at the ESM file. Check both output paths.",
+          "howToCheck": "Two small scripts, one using import and one using require, both call the built package successfully, and npm pack lists only the files you intended."
+        }
       }
     ],
     "starterDirectory": "brief-api-sdk-design/\n├── src/\n│   ├── cli.ts\n│   ├── loader/\n│   │   ├── parse.ts\n│   │   └── resolve-refs.ts\n│   ├── model/\n│   │   └── types.ts\n│   ├── emit/\n│   │   ├── emit-types.ts\n│   │   └── emit-client.ts\n│   └── runtime/\n│       ├── http.ts\n│       ├── retry.ts\n│       └── mock.ts\n├── fixtures/\n│   ├── petstore.yaml\n│   └── recursive.yaml\n├── examples/\n├── tests/\n├── package.json\n├── tsconfig.json\n├── tsup.config.ts\n└── README.md",
@@ -1363,8 +1703,8 @@
       }
     ],
     "suggestedTargets": [
-      "Report gas for deposit, borrow and liquidate from the gas reporter; aim to reduce each after a first optimisation pass and record before/after numbers",
-      "Invariant tests run at least 10,000 random calls without a violation"
+      "Gas: no fixed number; show the reduction you achieved for deposit, borrow and liquidate after one optimisation pass. Measure: the gas reporter output before and after.",
+      "Invariants: at least 10,000 random calls per invariant with no violation. Measure: Foundry invariant runs (or an equivalent fuzz test) with the run count in the output."
     ],
     "stretchGoals": [
       "Support multiple collateral assets with different thresholds",
@@ -1390,35 +1730,131 @@
         "stepNumber": 1,
         "title": "Pool skeleton with deposits and withdrawals",
         "description": "Implement deposit/withdraw for one collateral asset with events, using OpenZeppelin SafeERC20 and ReentrancyGuard.",
-        "doneWhen": "Unit tests show balances update correctly and withdrawals beyond balance revert."
+        "doneWhen": "Unit tests show balances update correctly and withdrawals beyond balance revert.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Set up Foundry or Hardhat, deploy a mock ERC-20 token, and write one test that deposits and checks the balance before writing the rest of the pool.",
+          "keyIdeas": [
+            {
+              "term": "ERC-20",
+              "meaning": "the standard interface for tokens on Ethereum (transfer, approve, balanceOf)."
+            },
+            {
+              "term": "SafeERC20",
+              "meaning": "an OpenZeppelin wrapper that handles tokens that do not return true from transfer."
+            },
+            {
+              "term": "Reentrancy guard",
+              "meaning": "blocks a contract from being called again before the first call finishes, a classic exploit route."
+            }
+          ],
+          "ifStuck": "If transfers revert, remember the user must call approve on the token before the pool can pull it with transferFrom.",
+          "howToCheck": "Tests show balances change correctly on deposit and withdraw, and withdrawing more than you deposited reverts."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Borrowing, interest model and accrual",
         "description": "Add borrow/repay for a second asset, a jump-rate interest model and index-based interest accrual.",
-        "doneWhen": "Tests that advance block time show debt growing as expected, matching an off-chain calculation within 1 wei-scale rounding."
+        "doneWhen": "Tests that advance block time show debt growing as expected, matching an off-chain calculation within 1 wei-scale rounding.",
+        "hours": 26,
+        "guide": {
+          "startHere": "Write the interest rate model as a pure function of utilisation and test it alone. Then add a borrow index that grows over time.",
+          "keyIdeas": [
+            {
+              "term": "Utilisation",
+              "meaning": "borrowed amount divided by supplied amount; higher utilisation means higher interest."
+            },
+            {
+              "term": "Jump rate model",
+              "meaning": "interest rises slowly up to a \"kink\" utilisation, then steeply, to keep some liquidity free."
+            },
+            {
+              "term": "Borrow index",
+              "meaning": "one number that grows with interest; each loan stores the index at borrowing time, so debt = principal x (index now / index then)."
+            }
+          ],
+          "ifStuck": "If debt does not grow, you are not calling accrue before reading or changing state. Accrue at the start of every state-changing function.",
+          "howToCheck": "A test that moves block time forward one year shows debt matching an off-chain calculation, allowing only small rounding differences in the last digits."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Oracle and health factor",
         "description": "Add a price oracle adapter with staleness checks and compute health factors from prices and thresholds.",
-        "doneWhen": "Borrowing beyond the limit reverts; a stale price causes borrow and liquidation calls to revert."
+        "doneWhen": "Borrowing beyond the limit reverts; a stale price causes borrow and liquidation calls to revert.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Write a mock oracle whose price and update time you can set in tests, then compute the health factor for one position by hand and check your function matches.",
+          "keyIdeas": [
+            {
+              "term": "Oracle",
+              "meaning": "a contract that reports an asset's price; your protocol trusts it, so stale or wrong prices are dangerous."
+            },
+            {
+              "term": "Health factor",
+              "meaning": "collateral value x liquidation threshold / debt value; below 1 the position can be liquidated."
+            },
+            {
+              "term": "Staleness check",
+              "meaning": "rejecting a price older than a set time."
+            }
+          ],
+          "ifStuck": "If health factors are off by huge powers of ten, your token decimals and price decimals do not match. Convert everything to one precision (for example 18 decimals) first.",
+          "howToCheck": "Borrowing beyond the limit reverts, and setting the oracle timestamp too far in the past makes borrow and liquidation revert."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Liquidations and attack tests",
         "description": "Implement liquidation with close factor and bonus; write tests for price crashes, a reentrant malicious token and rounding edge cases.",
-        "doneWhen": "Unsafe positions can be liquidated, safe ones cannot, and the reentrancy attack test reverts."
+        "doneWhen": "Unsafe positions can be liquidated, safe ones cannot, and the reentrancy attack test reverts.",
+        "hours": 28,
+        "guide": {
+          "startHere": "Write the liquidation function for the simplest case (one liquidator repays part of the debt and receives collateral plus a bonus), then write the attack tests.",
+          "keyIdeas": [
+            {
+              "term": "Close factor",
+              "meaning": "the maximum share of a debt one liquidation may repay, for example 50%."
+            },
+            {
+              "term": "Liquidation bonus",
+              "meaning": "extra collateral given to the liquidator as a reward, for example 5%."
+            },
+            {
+              "term": "Invariant test",
+              "meaning": "thousands of random calls checking a rule always holds, such as \"total debt never exceeds total collateral value at threshold\"."
+            }
+          ],
+          "ifStuck": "If a malicious-token test does not revert, check that every external function changing balances has nonReentrant and follows checks-effects-interactions.",
+          "howToCheck": "Unsafe positions can be liquidated, safe positions cannot, the reentrancy test reverts, and invariant tests run without violations."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Static analysis, gas report and testnet deploy",
         "description": "Run Slither and triage every finding, produce a gas report, and deploy to a public testnet with a short README walkthrough.",
-        "doneWhen": "Slither has no unaddressed high or medium findings (each is fixed or explained), and the testnet addresses are in the README."
+        "doneWhen": "Slither has no unaddressed high or medium findings (each is fixed or explained), and the testnet addresses are in the README.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Run Slither and copy every finding into a table with a decision: fixed, or not a problem with a reason. Then produce the gas report.",
+          "keyIdeas": [
+            {
+              "term": "Slither",
+              "meaning": "a static analyser that finds common Solidity mistakes without running the code."
+            },
+            {
+              "term": "Testnet",
+              "meaning": "a public Ethereum network with free test coins, used to deploy safely."
+            }
+          ],
+          "ifStuck": "If you cannot get testnet coins, deploy to a local Anvil or Hardhat node and record that clearly; the analysis and tests are what matter.",
+          "howToCheck": "The README shows each Slither finding with its decision, a before/after gas table, and the deployed addresses on a named testnet."
+        }
       }
     ],
     "starterDirectory": "brief-blockchain-defi/\n├── contracts/\n│   ├── LendingPool.sol\n│   ├── InterestRateModel.sol\n│   ├── PriceOracle.sol\n│   ├── interfaces/\n│   └── mocks/\n│       ├── MockERC20.sol\n│       ├── MockOracle.sol\n│       └── MaliciousToken.sol\n├── scripts/\n│   ├── deploy.ts\n│   └── liquidator.ts\n├── test/\n│   ├── pool.test.ts\n│   ├── liquidation.test.ts\n│   └── attacks.test.ts\n├── hardhat.config.ts\n├── package.json\n├── SECURITY.md\n└── README.md",
@@ -1664,8 +2100,8 @@
       }
     ],
     "suggestedTargets": [
-      "Rollback completed within one analysis interval (e.g. 30 seconds) plus about 10 seconds after a breach, on a local kind cluster",
-      "Observed traffic share within ±3 percentage points of target at 1,000 requests per step"
+      "Rollback time: within one analysis interval (for example 30 s) plus about 10 s after the error threshold is breached, on a local kind cluster. Measure: timestamps of the breach and of the weight returning to 0.",
+      "Traffic split accuracy: canary share within ±3 percentage points of the target at 1,000 requests per step. Measure: count responses by version header."
     ],
     "stretchGoals": [
       "Support Gateway API HTTPRoute weights as an alternative traffic backend",
@@ -1694,35 +2130,123 @@
         "stepNumber": 1,
         "title": "Cluster setup and demo app",
         "description": "Create a kind cluster with NGINX Ingress and Prometheus (via Helm), and a demo app with configurable error and latency injection.",
-        "doneWhen": "Requests through the ingress reach the demo app and its request metrics appear in Prometheus."
+        "doneWhen": "Requests through the ingress reach the demo app and its request metrics appear in Prometheus.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Create a kind cluster, install NGINX Ingress and kube-prometheus-stack with Helm, and deploy the demo app with an environment variable that sets its error rate.",
+          "keyIdeas": [
+            {
+              "term": "kind",
+              "meaning": "runs a whole Kubernetes cluster inside Docker containers on your laptop."
+            },
+            {
+              "term": "Ingress",
+              "meaning": "the Kubernetes object that routes outside HTTP traffic to services inside the cluster."
+            }
+          ],
+          "ifStuck": "If Prometheus does not see your app, check the ServiceMonitor labels match what the Prometheus operator is told to select.",
+          "howToCheck": "curl through the ingress reaches the app, and a query like rate(http_requests_total[1m]) returns data in Prometheus."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "CRD and basic reconciler",
         "description": "Scaffold the CanaryRollout CRD with Kubebuilder and implement creation of the canary Deployment and status updates.",
-        "doneWhen": "Applying a CanaryRollout creates the canary Deployment and the status shows phase Progressing."
+        "doneWhen": "Applying a CanaryRollout creates the canary Deployment and the status shows phase Progressing.",
+        "hours": 18,
+        "guide": {
+          "startHere": "Scaffold the API and controller with kubebuilder create api, then make Reconcile do one thing: create the canary Deployment if it is missing.",
+          "keyIdeas": [
+            {
+              "term": "CRD",
+              "meaning": "a custom resource type you add to Kubernetes, here CanaryRollout."
+            },
+            {
+              "term": "Reconcile loop",
+              "meaning": "a function Kubernetes calls whenever something changes; it compares desired and actual state and fixes the difference."
+            },
+            {
+              "term": "Idempotent",
+              "meaning": "running Reconcile twice in a row must not create a second Deployment."
+            }
+          ],
+          "ifStuck": "If Reconcile creates duplicates, look the Deployment up by name first and set an owner reference so it is tracked.",
+          "howToCheck": "kubectl apply of a CanaryRollout creates exactly one canary Deployment, and kubectl get shows status Progressing."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Stepped traffic shifting",
         "description": "Implement weight steps through the canary Ingress annotation with timed requeues.",
-        "doneWhen": "A traffic script shows the share of responses from the canary roughly matching each configured weight."
+        "doneWhen": "A traffic script shows the share of responses from the canary roughly matching each configured weight.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Set the canary Ingress weight annotation to the first step, then return ctrl.Result{RequeueAfter: stepDuration} so Reconcile runs again when the step ends.",
+          "keyIdeas": [
+            {
+              "term": "Canary annotation",
+              "meaning": "nginx.ingress.kubernetes.io/canary-weight sends that percentage of requests to the canary Ingress."
+            },
+            {
+              "term": "Requeue",
+              "meaning": "asking the controller to call Reconcile again after a delay instead of sleeping."
+            }
+          ],
+          "ifStuck": "Never sleep inside Reconcile. If weights do not change, check the step index is stored in status and read back each time.",
+          "howToCheck": "A script sending 1,000 requests per step shows the canary share close to 10%, 25% and 50% in turn."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Metric analysis and rollback",
         "description": "Add PromQL-based analysis with thresholds and minimum request counts; implement promotion and rollback paths.",
-        "doneWhen": "With fault injection enabled in the new version, the rollout is rolled back and traffic returns fully to stable."
+        "doneWhen": "With fault injection enabled in the new version, the rollout is rolled back and traffic returns fully to stable.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Write the analysis as a function that runs one PromQL query (error rate of the canary over the last minute) and returns pass, fail or not enough data.",
+          "keyIdeas": [
+            {
+              "term": "PromQL",
+              "meaning": "Prometheus's query language, for example the ratio of 5xx responses to all responses."
+            },
+            {
+              "term": "Minimum request count",
+              "meaning": "do not judge the canary on 3 requests; require, say, 100 before deciding."
+            },
+            {
+              "term": "Rollback",
+              "meaning": "setting the canary weight back to 0 and scaling the canary down."
+            }
+          ],
+          "ifStuck": "If rollback triggers on a healthy version, your query probably includes the stable version's traffic. Filter by the canary's pod or version label.",
+          "howToCheck": "With fault injection turned on in the new version, the rollout status becomes RolledBack and 100% of traffic returns to stable."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "End-to-end tests and packaging",
         "description": "Write envtest unit tests and a scripted kind-based end-to-end test; package the controller with a Helm chart.",
-        "doneWhen": "The end-to-end script runs both a successful rollout and a failed one and exits 0 when both behave as expected."
+        "doneWhen": "The end-to-end script runs both a successful rollout and a failed one and exits 0 when both behave as expected.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Write envtest tests for the reconciler logic first (they run without a real cluster), then a shell script that runs one good and one bad rollout on kind.",
+          "keyIdeas": [
+            {
+              "term": "envtest",
+              "meaning": "starts a real API server locally so controller tests can run without a full cluster."
+            },
+            {
+              "term": "Helm chart",
+              "meaning": "a package that installs your controller with configurable values."
+            }
+          ],
+          "ifStuck": "If the end-to-end script is flaky, wait on conditions (kubectl wait) instead of fixed sleeps.",
+          "howToCheck": "The script runs a successful rollout and a failing one, checks each ends in the right phase, and exits 0."
+        }
       }
     ],
     "starterDirectory": "brief-canary-deployment/\n├── api/\n│   └── v1alpha1/\n│       └── canaryrollout_types.go\n├── internal/\n│   ├── controller/\n│   │   └── canaryrollout_controller.go\n│   ├── traffic/\n│   └── analysis/\n├── cmd/\n│   └── main.go\n├── config/\n│   ├── crd/\n│   └── rbac/\n├── demo-app/\n├── test/\n│   └── e2e/\n├── charts/\n├── Makefile\n├── go.mod\n└── README.md",
@@ -1985,8 +2509,8 @@
       }
     ],
     "suggestedTargets": [
-      "p95 commit-to-searchable delay under 2 seconds on a laptop with the default 1 seconds Elasticsearch refresh interval",
-      "Sustain about 2,000 row changes per second on a 4-core, 8 GB machine without growing consumer lag"
+      "Propagation delay: p95 under 2 s from commit to searchable with the default 1 s Elasticsearch refresh interval, on a 4-core, 8 GB laptop. Measure: timestamped updates polled from Elasticsearch, at least 1,000 samples.",
+      "Throughput: about 2,000 row changes/s for 5 minutes without consumer lag growing. Measure: consumer group lag from kafka-consumer-groups at the start and end."
     ],
     "stretchGoals": [
       "Add a second sink, e.g. Redis cache invalidation",
@@ -2015,35 +2539,115 @@
         "stepNumber": 1,
         "title": "Environment and source schema",
         "description": "Write docker-compose with PostgreSQL (logical WAL), Kafka, Kafka Connect with Debezium and Elasticsearch; create a products table with seed data.",
-        "doneWhen": "All containers are healthy and the Debezium connector status is RUNNING."
+        "doneWhen": "All containers are healthy and the Debezium connector status is RUNNING.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Start PostgreSQL with wal_level=logical in docker-compose, create the products table, and check the setting with SHOW wal_level before adding Kafka.",
+          "keyIdeas": [
+            {
+              "term": "WAL",
+              "meaning": "the write-ahead log, where PostgreSQL records every change before applying it."
+            },
+            {
+              "term": "wal_level=logical",
+              "meaning": "makes PostgreSQL write enough detail for other tools to read row changes."
+            }
+          ],
+          "ifStuck": "If the connector fails to start, check the database user has the REPLICATION attribute and the publication exists.",
+          "howToCheck": "All containers are healthy and GET /connectors/<name>/status on Kafka Connect shows RUNNING."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Change events on Kafka",
         "description": "Register the connector and inspect events for inserts, updates and deletes.",
-        "doneWhen": "A console consumer shows correct before/after payloads for each change type."
+        "doneWhen": "A console consumer shows correct before/after payloads for each change type.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Register the connector with a small JSON config, then insert, update and delete one row and read each event with a console consumer.",
+          "keyIdeas": [
+            {
+              "term": "Change event",
+              "meaning": "a message describing one row change, with before and after values and the operation type."
+            },
+            {
+              "term": "Tombstone",
+              "meaning": "a message with an empty value sent after a delete, so Kafka compaction can forget the key."
+            }
+          ],
+          "ifStuck": "If update events have an empty before, set REPLICA IDENTITY FULL on the table (or accept that only the key is available).",
+          "howToCheck": "The consumer shows c (create), u (update) and d (delete) events with the values you expect."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Idempotent sync consumer",
         "description": "Write the Python consumer with upserts by ID, delete handling and manual offset commits after writes.",
-        "doneWhen": "After inserting, updating and deleting rows, the index exactly matches the table."
+        "doneWhen": "After inserting, updating and deleting rows, the index exactly matches the table.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Write the consumer to handle one event type at a time: inserts and updates become an upsert by product ID, deletes become a delete by ID. Commit offsets only after Elasticsearch confirms.",
+          "keyIdeas": [
+            {
+              "term": "Upsert",
+              "meaning": "insert if missing, otherwise update; applying it twice gives the same result."
+            },
+            {
+              "term": "Manual commit",
+              "meaning": "telling Kafka you have finished a message only after your write succeeded."
+            }
+          ],
+          "ifStuck": "If deleted products stay searchable, your code is skipping events with no after value. Handle op d and tombstones explicitly.",
+          "howToCheck": "After inserting, updating and deleting rows, a script comparing the table and the index finds no differences."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Failure and duplicate testing",
         "description": "Restart the consumer mid-stream, replay a topic from the beginning, and stop the connector for a while to watch slot lag.",
-        "doneWhen": "After each test the index still matches the table, and you have recorded WAL retained during connector downtime."
+        "doneWhen": "After each test the index still matches the table, and you have recorded WAL retained during connector downtime.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Write one script per failure: kill the consumer mid-stream, replay the topic from offset 0, and stop the connector for 10 minutes while writing to the table.",
+          "keyIdeas": [
+            {
+              "term": "Replication slot",
+              "meaning": "PostgreSQL keeps WAL for a slot until its reader confirms it; a stopped reader makes WAL pile up."
+            },
+            {
+              "term": "Slot lag",
+              "meaning": "how much WAL the slot is holding back, from pg_replication_slots."
+            }
+          ],
+          "ifStuck": "If disk usage grows during the downtime test, that is the expected lesson. Record it, and note max_slot_wal_keep_size as the safety limit.",
+          "howToCheck": "After every test the index still matches the table exactly, and you have a recorded number for WAL retained during the downtime."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Latency and throughput measurement",
         "description": "Write a script that updates rows with timestamps and measures when each change becomes visible in Elasticsearch; document results.",
-        "doneWhen": "README includes p50/p95 propagation delay and sustained changes per second with hardware details."
+        "doneWhen": "README includes p50/p95 propagation delay and sustained changes per second with hardware details.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Add an updated_at timestamp to each change and have a second script poll Elasticsearch for it, recording how long each change took to become searchable.",
+          "keyIdeas": [
+            {
+              "term": "Propagation delay",
+              "meaning": "time from database commit to the change being searchable."
+            },
+            {
+              "term": "Refresh interval",
+              "meaning": "Elasticsearch makes new writes searchable every second by default, which sets a floor on delay."
+            }
+          ],
+          "ifStuck": "If delays are exactly about 1 s, that is the refresh interval, not slowness in your code.",
+          "howToCheck": "The README shows p50 and p95 delay and changes per second, with hardware and refresh interval stated."
+        }
       }
     ],
     "starterDirectory": "brief-cdc-pipeline/\n├── connect/\n│   └── postgres-connector.json\n├── db/\n│   └── init.sql\n├── consumer/\n│   ├── main.py\n│   ├── mapping.py\n│   └── es_client.py\n├── scripts/\n│   ├── generate_changes.py\n│   ├── measure_latency.py\n│   └── reconcile.py\n├── tests/\n├── docker-compose.yml\n├── pyproject.toml\n└── README.md",
@@ -2305,8 +2909,8 @@
       }
     ],
     "suggestedTargets": [
-      "Container stopped and removed within 5 seconds of a cancel request (depends on the image's shutdown behaviour)",
-      "Log lines visible to viewers within about 100 ms of being printed on a local setup"
+      "Cancellation: container stopped and removed within 5 s of the cancel request (longer if the image ignores SIGTERM). Measure: timestamps of the cancel call and of the container disappearing from docker ps -a, over 10 runs.",
+      "Log latency: lines visible to a viewer within about 100 ms of being printed, on one laptop. Measure: a step that prints timestamps, compared with the viewer's receive time."
     ],
     "stretchGoals": [
       "Cache dependencies between runs using named volumes",
@@ -2334,35 +2938,115 @@
         "stepNumber": 1,
         "title": "Pipeline parsing and DAG scheduling",
         "description": "Define the YAML format, parse it, detect cycles and implement a scheduler with an in-process fake executor.",
-        "doneWhen": "Unit tests cover linear, parallel and diamond pipelines, and a cyclic pipeline is rejected."
+        "doneWhen": "Unit tests cover linear, parallel and diamond pipelines, and a cyclic pipeline is rejected.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Define the YAML format for steps with needs: lists, parse it into a graph, and write a scheduler that runs steps with a fake executor that just sleeps.",
+          "keyIdeas": [
+            {
+              "term": "DAG",
+              "meaning": "directed acyclic graph: steps with dependencies and no loops."
+            },
+            {
+              "term": "Topological order",
+              "meaning": "an order in which every step comes after the steps it depends on."
+            }
+          ],
+          "ifStuck": "If cycle detection misses cases, use depth-first search with three states (unvisited, visiting, done); finding a visiting node means a cycle.",
+          "howToCheck": "Unit tests pass for linear, parallel and diamond pipelines, and a cyclic pipeline is rejected with the steps in the cycle named."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Docker execution on a worker",
         "description": "Implement a worker that runs a step in a container, captures exit codes and removes the container afterwards.",
-        "doneWhen": "A pipeline running go test in a golang image succeeds, and docker ps -a shows no leftover containers."
+        "doneWhen": "A pipeline running go test in a golang image succeeds, and docker ps -a shows no leftover containers.",
+        "hours": 22,
+        "guide": {
+          "startHere": "Use the Docker Go SDK to run one container (golang image, go version), wait for it, read the exit code and remove it.",
+          "keyIdeas": [
+            {
+              "term": "Exit code",
+              "meaning": "0 means success; anything else means the step failed."
+            },
+            {
+              "term": "Container cleanup",
+              "meaning": "removing containers after use so they do not pile up on disk."
+            }
+          ],
+          "ifStuck": "If containers are left behind on errors, remove them in a defer that runs whatever happens.",
+          "howToCheck": "A pipeline running go test in a golang image succeeds, and docker ps -a shows no leftover containers afterwards."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Server-worker protocol and persistence",
         "description": "Connect workers over WebSockets with claims, heartbeats and lease timeouts; persist runs in SQLite.",
-        "doneWhen": "Killing a worker mid-step causes the step to be retried on another worker or marked failed after the lease expires."
+        "doneWhen": "Killing a worker mid-step causes the step to be retried on another worker or marked failed after the lease expires.",
+        "hours": 26,
+        "guide": {
+          "startHere": "Have a worker connect over WebSocket, claim one step, and send a heartbeat every 5 seconds. Store runs and step states in SQLite.",
+          "keyIdeas": [
+            {
+              "term": "Lease",
+              "meaning": "a claim on a step that expires if the worker stops sending heartbeats."
+            },
+            {
+              "term": "Heartbeat",
+              "meaning": "a small periodic message that says \"I am still alive\"."
+            }
+          ],
+          "ifStuck": "If two workers run the same step, the claim is not atomic. Use a single UPDATE ... WHERE state = queued and check the affected row count.",
+          "howToCheck": "Killing a worker mid-step makes the step retry on another worker, or be marked failed, after the lease expires."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Live log streaming",
         "description": "Stream container output to the server in chunks, store it and fan it out to CLI viewers with bounded buffers.",
-        "doneWhen": "Two viewers following a run see the same complete output in order, and a slow viewer does not block the worker."
+        "doneWhen": "Two viewers following a run see the same complete output in order, and a slow viewer does not block the worker.",
+        "hours": 22,
+        "guide": {
+          "startHere": "Read container output in chunks, send each chunk to the server, append it to storage, and broadcast it to viewers through a buffered channel per viewer.",
+          "keyIdeas": [
+            {
+              "term": "Fan-out",
+              "meaning": "sending the same data to many receivers."
+            },
+            {
+              "term": "Bounded buffer",
+              "meaning": "a queue with a fixed size; when a slow viewer fills it, you drop or disconnect that viewer instead of blocking everyone."
+            }
+          ],
+          "ifStuck": "If one slow viewer freezes the run, your broadcast is blocking. Use a select with a default case to skip or drop slow viewers.",
+          "howToCheck": "Two viewers see identical, complete, ordered output, and an artificially slow viewer does not slow the worker."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Cancellation, cleanup and benchmarks",
         "description": "Implement run cancellation down to container stop/remove; measure scheduling and log latency.",
-        "doneWhen": "Cancelling a long step removes its container within a few seconds, and the README contains measured numbers."
+        "doneWhen": "Cancelling a long step removes its container within a few seconds, and the README contains measured numbers.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Make cancel set the run state, signal the worker, and have the worker call ContainerStop with a timeout, then ContainerRemove.",
+          "keyIdeas": [
+            {
+              "term": "Graceful stop",
+              "meaning": "Docker sends SIGTERM, waits, then SIGKILL if the process has not exited."
+            },
+            {
+              "term": "Context cancellation",
+              "meaning": "in Go, cancelling a context tells every function using it to stop."
+            }
+          ],
+          "ifStuck": "If containers outlive the cancel, check the stop timeout and that remove runs even when stop returns an error.",
+          "howToCheck": "Cancelling a long step removes its container within a few seconds, and the README shows measured cancel and log latency."
+        }
       }
     ],
     "starterDirectory": "brief-ci-cd-from-scratch/\n├── cmd/\n│   ├── server/\n│   │   └── main.go\n│   ├── worker/\n│   │   └── main.go\n│   └── ci/\n│       └── main.go\n├── internal/\n│   ├── pipeline/\n│   ├── scheduler/\n│   ├── store/\n│   ├── worker/\n│   ├── logs/\n│   └── protocol/\n├── examples/\n│   └── go-test.yaml\n├── go.mod\n├── Makefile\n└── README.md",
@@ -2627,8 +3311,8 @@
       }
     ],
     "suggestedTargets": [
-      "VM several times faster than the tree-walker on recursive fib(30); record your actual ratio",
-      "At least 50 golden-file test programs passing in both modes"
+      "VM speed-up: VM noticeably faster than the tree-walker on recursive fib(30); record your actual ratio (several times faster is typical). Measure: median of 5 runs each.",
+      "Correctness: at least 50 golden-file programs pass in both modes with identical output. Measure: the golden test suite."
     ],
     "stretchGoals": [
       "Add a simple mark-and-sweep garbage collector for VM objects",
@@ -2650,35 +3334,123 @@
         "stepNumber": 1,
         "title": "Language spec and lexer",
         "description": "Write a short language specification (integers, strings, booleans, let, functions, if, while, arrays, maps) and implement the lexer.",
-        "doneWhen": "Lexer unit tests pass for every token type, including error tokens with positions."
+        "doneWhen": "Lexer unit tests pass for every token type, including error tokens with positions.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Write a one-page language spec with three example programs, then a lexer that turns source text into tokens with line and column numbers.",
+          "keyIdeas": [
+            {
+              "term": "Token",
+              "meaning": "the smallest meaningful piece of code, like a number, a name or a +."
+            },
+            {
+              "term": "Lexer",
+              "meaning": "the step that turns raw text into a list of tokens."
+            }
+          ],
+          "ifStuck": "If positions are wrong after multi-line strings, update the line counter inside string scanning too.",
+          "howToCheck": "Lexer tests cover every token type, and an invalid character produces an error token with the right line and column."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Pratt parser and AST",
         "description": "Implement the parser with precedence for prefix and infix operators, calls and indexing.",
-        "doneWhen": "Parser tests show correct trees for precedence cases (e.g. 1 + 2 * 3) and clear errors for invalid input."
+        "doneWhen": "Parser tests show correct trees for precedence cases (e.g. 1 + 2 * 3) and clear errors for invalid input.",
+        "hours": 22,
+        "guide": {
+          "startHere": "Parse integer literals and + and * first, with Pratt parsing, and test that 1 + 2 * 3 builds the tree 1 + (2 * 3). Add the rest one operator at a time.",
+          "keyIdeas": [
+            {
+              "term": "AST",
+              "meaning": "abstract syntax tree: the program as a tree of operations."
+            },
+            {
+              "term": "Pratt parsing",
+              "meaning": "a parsing technique where each operator has a binding power, which handles precedence neatly."
+            },
+            {
+              "term": "Precedence",
+              "meaning": "which operator binds tighter, so * happens before +."
+            }
+          ],
+          "ifStuck": "If precedence is wrong, check the binding power you pass when parsing the right-hand side of an infix operator.",
+          "howToCheck": "Parser tests show the right trees for precedence and associativity cases and clear errors for invalid input."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Tree-walking interpreter with closures",
         "description": "Implement evaluation with environments, first-class functions and closures, plus a REPL.",
-        "doneWhen": "A golden-file test suite of at least 50 programs, including closure and recursion cases, passes."
+        "doneWhen": "A golden-file test suite of at least 50 programs, including closure and recursion cases, passes.",
+        "hours": 26,
+        "guide": {
+          "startHere": "Evaluate expressions first, then let bindings with an environment, then functions. Add closures last.",
+          "keyIdeas": [
+            {
+              "term": "Environment",
+              "meaning": "a map from variable names to values, with a link to the enclosing environment."
+            },
+            {
+              "term": "Closure",
+              "meaning": "a function that remembers the variables around it when it was created."
+            }
+          ],
+          "ifStuck": "If closures see the wrong values, you are capturing a copy of the environment instead of a reference to it.",
+          "howToCheck": "At least 50 golden-file programs, including closures and recursion, print exactly their expected output."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Bytecode compiler and VM",
         "description": "Implement compiler and stack VM with call frames, jumps and closures.",
-        "doneWhen": "The same golden-file suite passes in VM mode with identical output."
+        "doneWhen": "The same golden-file suite passes in VM mode with identical output.",
+        "hours": 36,
+        "guide": {
+          "startHere": "Compile and run integer arithmetic on a stack VM first (push, add, mul, print). Then add jumps for if/while, then function calls, then closures.",
+          "keyIdeas": [
+            {
+              "term": "Bytecode",
+              "meaning": "a compact list of simple instructions the VM executes."
+            },
+            {
+              "term": "Stack VM",
+              "meaning": "a machine that keeps intermediate values on a stack: push 1, push 2, add."
+            },
+            {
+              "term": "Jump patching",
+              "meaning": "emitting a jump before you know its target, then filling in the address later."
+            }
+          ],
+          "ifStuck": "If loops run forever or skip code, print the bytecode with offsets (a disassembler) and check every jump target by hand.",
+          "howToCheck": "The same 50+ golden programs produce identical output in VM mode and in tree-walking mode."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Benchmarks and optimisation",
         "description": "Benchmark both modes (e.g. recursive fib(30), loops, string building), profile the VM and make at least one measured optimisation.",
-        "doneWhen": "README shows a benchmark table for both modes and before/after numbers for the optimisation."
+        "doneWhen": "README shows a benchmark table for both modes and before/after numbers for the optimisation.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Write three benchmark programs (fib(30), a loop to 10 million, string building), run each mode 5 times, then profile the VM with pprof.",
+          "keyIdeas": [
+            {
+              "term": "Benchmark",
+              "meaning": "a repeatable timing of the same work, reported as a median."
+            },
+            {
+              "term": "Profiling",
+              "meaning": "measuring where time is actually spent before optimising."
+            }
+          ],
+          "ifStuck": "If an optimisation does not help, check the profile again; optimise the function that really dominates, often the dispatch loop or value allocation.",
+          "howToCheck": "The README shows median times for both modes and before/after numbers for one optimisation guided by the profile."
+        }
       }
     ],
     "starterDirectory": "brief-compiler-interpreter/\n├── cmd/\n│   └── lang/\n│       └── main.go\n├── lexer/\n├── token/\n├── parser/\n├── ast/\n├── evaluator/\n├── compiler/\n├── code/\n├── vm/\n├── testdata/\n│   └── programs/\n├── bench/\n├── go.mod\n└── README.md",
@@ -2935,8 +3707,8 @@
       }
     ],
     "suggestedTargets": [
-      "Single-image latency under about 100 ms for a small detector at 640x640 on a modern 4-core laptop CPU",
-      "Higher throughput with batching than without at 16+ concurrent clients, with p95 latency increase bounded by your max-wait setting"
+      "Single-image latency: under about 100 ms for a small detector at 640x640 on a modern 4-core laptop CPU. Measure: median of 100 sequential requests.",
+      "Batching gain: higher throughput with batching than without at 16+ concurrent clients, with the p95 latency increase no larger than your max-wait setting. Measure: the same load test with batching off and on."
     ],
     "stretchGoals": [
       "Add GPU execution provider support and compare",
@@ -2965,35 +3737,119 @@
         "stepNumber": 1,
         "title": "Model export and offline inference",
         "description": "Export a pretrained detector to ONNX (check its licence) and write a script that runs it on sample images with correct preprocessing and NMS.",
-        "doneWhen": "Drawn boxes on 10 sample images match the original framework's output."
+        "doneWhen": "Drawn boxes on 10 sample images match the original framework's output.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Export a small pretrained detector to ONNX (check its licence first), run it on one image in a script, and draw the boxes before writing any API code.",
+          "keyIdeas": [
+            {
+              "term": "ONNX",
+              "meaning": "a common file format for trained models that ONNX Runtime can run on a CPU."
+            },
+            {
+              "term": "Letterbox resize",
+              "meaning": "resizing an image to fit the model input while keeping its shape, padding the rest."
+            },
+            {
+              "term": "NMS",
+              "meaning": "non-maximum suppression: removing overlapping boxes that detect the same object."
+            }
+          ],
+          "ifStuck": "If boxes are shifted or scaled wrongly, your preprocessing (resize, padding, colour order RGB vs BGR, normalisation) does not match training. Undo the letterbox when mapping boxes back.",
+          "howToCheck": "Boxes drawn on 10 sample images match the original framework's output closely."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Basic API with validation",
         "description": "Wrap the inference in a FastAPI endpoint running in a thread pool, with upload validation and Pydantic response models.",
-        "doneWhen": "Valid images return detections; a text file or a huge image returns a clear 4xx error."
+        "doneWhen": "Valid images return detections; a text file or a huge image returns a clear 4xx error.",
+        "hours": 10,
+        "guide": {
+          "startHere": "Wrap the script in one FastAPI endpoint that runs inference in a thread pool (run_in_threadpool) so the event loop is never blocked.",
+          "keyIdeas": [
+            {
+              "term": "Event loop",
+              "meaning": "FastAPI handles many requests on one thread; slow CPU work there freezes everything."
+            },
+            {
+              "term": "Thread pool",
+              "meaning": "a set of worker threads for blocking work."
+            }
+          ],
+          "ifStuck": "If concurrent requests queue up one by one, the model call is still running on the event loop thread.",
+          "howToCheck": "A valid image returns detections; a text file or a very large image returns a clear 4xx error."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "Dynamic batching",
         "description": "Add an asyncio batching queue with max batch size and max wait time from config.",
-        "doneWhen": "Under concurrent load, logs show batches larger than 1 and each client gets its own correct result."
+        "doneWhen": "Under concurrent load, logs show batches larger than 1 and each client gets its own correct result.",
+        "hours": 14,
+        "guide": {
+          "startHere": "Put incoming requests on an asyncio queue; a background task collects up to max batch size or waits up to max wait time, runs one batched inference, and returns each result through its own future.",
+          "keyIdeas": [
+            {
+              "term": "Dynamic batching",
+              "meaning": "grouping requests that arrive close together into one model call to use the CPU better."
+            },
+            {
+              "term": "Future",
+              "meaning": "a placeholder each request awaits until its own result is ready."
+            }
+          ],
+          "ifStuck": "If results go to the wrong client, keep the request order and future together in the batch and split the output by index.",
+          "howToCheck": "Under 16 concurrent clients, logs show batches bigger than 1 and every client gets the result for its own image."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "OCR and accuracy evaluation",
         "description": "Add the OCR step and an evaluation script computing mAP@0.5 on a labelled validation set (e.g. a COCO subset).",
-        "doneWhen": "The evaluation script prints mAP and per-class AP, reproducible from a fixed image list."
+        "doneWhen": "The evaluation script prints mAP and per-class AP, reproducible from a fixed image list.",
+        "hours": 16,
+        "guide": {
+          "startHere": "Add the OCR step on detected text regions, then write the evaluation script on a fixed labelled subset (for example 200 COCO images).",
+          "keyIdeas": [
+            {
+              "term": "mAP@0.5",
+              "meaning": "mean average precision, counting a detection as right when its box overlaps the true box by at least 50%."
+            },
+            {
+              "term": "IoU",
+              "meaning": "intersection over union: how much two boxes overlap."
+            }
+          ],
+          "ifStuck": "If mAP is near zero, check box formats: xywh vs xyxy, and normalised vs pixel coordinates.",
+          "howToCheck": "The script prints overall mAP and per-class AP, and running it twice on the same image list gives the same numbers."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Benchmarks, Docker and write-up",
         "description": "Load-test with and without batching, tune thread settings, containerise and document results.",
-        "doneWhen": "README shows latency and throughput tables for batch sizes 1 and >1 on stated CPU hardware."
+        "doneWhen": "README shows latency and throughput tables for batch sizes 1 and >1 on stated CPU hardware.",
+        "hours": 12,
+        "guide": {
+          "startHere": "Load-test with batching off and on at the same concurrency, then try 2 or 4 intra-op threads, and record the results in a table.",
+          "keyIdeas": [
+            {
+              "term": "Throughput",
+              "meaning": "how many images the service finishes per second."
+            },
+            {
+              "term": "Intra-op threads",
+              "meaning": "how many CPU threads ONNX Runtime uses inside one model call."
+            }
+          ],
+          "ifStuck": "If batching makes things slower, your max wait is too long for the load; try a smaller wait.",
+          "howToCheck": "The README shows latency and throughput for batch size 1 and larger batches, with the CPU model stated."
+        }
       }
     ],
     "starterDirectory": "brief-computer-vision-api/\n├── app/\n│   ├── main.py\n│   ├── config.py\n│   ├── api/\n│   │   ├── routes.py\n│   │   └── schemas.py\n│   └── inference/\n│       ├── preprocess.py\n│       ├── batcher.py\n│       ├── session.py\n│       ├── postprocess.py\n│       └── ocr.py\n├── models/\n│   └── README.md\n├── scripts/\n│   ├── export_model.py\n│   ├── evaluate.py\n│   └── loadtest.py\n├── tests/\n├── Dockerfile\n├── pyproject.toml\n└── README.md",
@@ -3260,8 +4116,8 @@
       }
     ],
     "suggestedTargets": [
-      "Container start-to-shell under about 100 ms with a local Alpine rootfs (no image pulling), measured over 20 runs",
-      "OOM kill occurs promptly once usage exceeds memory.max; report the observed behaviour rather than a fixed time"
+      "Start-up time: container start to shell prompt under about 100 ms with a local Alpine rootfs (no image pulling). Measure: median of 20 runs with a timer around run.",
+      "Memory limit: a process exceeding memory.max is OOM-killed; there is no fixed time target. Measure: exit code 137 and the oom_kill counter in memory.events before and after."
     ],
     "stretchGoals": [
       "Add user namespaces for rootless containers",
@@ -3288,35 +4144,119 @@
         "stepNumber": 1,
         "title": "Re-exec into new namespaces",
         "description": "Implement run and the child init path with PID and UTS namespaces; set a hostname.",
-        "doneWhen": "Inside the container, echo $$ prints 1 and hostname shows the container name while the host hostname is unchanged."
+        "doneWhen": "Inside the container, echo $$ prints 1 and hostname shows the container name while the host hostname is unchanged.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Write a Go program where run re-executes itself as child with CLONE_NEWUTS and CLONE_NEWPID set in SysProcAttr, and the child sets a hostname and starts /bin/sh. Use a Linux VM or WSL2.",
+          "keyIdeas": [
+            {
+              "term": "Namespace",
+              "meaning": "a Linux feature that gives a process its own view of something, such as process IDs or hostname."
+            },
+            {
+              "term": "Re-exec",
+              "meaning": "Go cannot safely fork, so the program starts a fresh copy of itself with new namespaces."
+            }
+          ],
+          "ifStuck": "If you get permission errors, run as root (or with sudo) inside a disposable VM, not on your main system.",
+          "howToCheck": "Inside the container echo $$ prints 1 and hostname shows the container name, while the host hostname is unchanged."
+        }
       },
       {
         "id": "m2",
         "stepNumber": 2,
         "title": "Root filesystem isolation",
         "description": "Add a mount namespace, private propagation, pivot_root into an Alpine rootfs and a fresh /proc.",
-        "doneWhen": "ls / shows the Alpine filesystem, ps shows only container processes, and the host filesystem is not visible."
+        "doneWhen": "ls / shows the Alpine filesystem, ps shows only container processes, and the host filesystem is not visible.",
+        "hours": 24,
+        "guide": {
+          "startHere": "Extract the Alpine root filesystem into a folder, add CLONE_NEWNS, make mounts private, bind-mount the rootfs onto itself and call pivot_root. Mount a new /proc afterwards.",
+          "keyIdeas": [
+            {
+              "term": "Mount namespace",
+              "meaning": "the container gets its own list of mounted filesystems."
+            },
+            {
+              "term": "pivot_root",
+              "meaning": "swaps the root filesystem so the old one can be unmounted and hidden."
+            },
+            {
+              "term": "/proc",
+              "meaning": "a virtual filesystem listing processes; it must be mounted fresh inside the PID namespace."
+            }
+          ],
+          "ifStuck": "If pivot_root fails with EINVAL, the new root is not a mount point; bind-mount it onto itself first.",
+          "howToCheck": "ls / shows Alpine, ps shows only container processes, and host files are not reachable."
+        }
       },
       {
         "id": "m3",
         "stepNumber": 3,
         "title": "cgroups v2 limits",
         "description": "Create a cgroup per container with memory.max, cpu.max and pids.max; clean it up on exit.",
-        "doneWhen": "A program allocating beyond the memory limit is OOM-killed (exit 137, oom_kill count in memory.events increases), and a fork bomb is stopped by pids.max."
+        "doneWhen": "A program allocating beyond the memory limit is OOM-killed (exit 137, oom_kill count in memory.events increases), and a fork bomb is stopped by pids.max.",
+        "hours": 24,
+        "guide": {
+          "startHere": "Create a folder under /sys/fs/cgroup for the container, write memory.max, cpu.max and pids.max, then write the child PID into cgroup.procs.",
+          "keyIdeas": [
+            {
+              "term": "cgroup v2",
+              "meaning": "the kernel feature that limits CPU, memory and process counts for a group of processes."
+            },
+            {
+              "term": "OOM kill",
+              "meaning": "the kernel kills a process that uses more memory than allowed."
+            }
+          ],
+          "ifStuck": "If limits seem ignored, check the controllers are enabled in the parent's cgroup.subtree_control.",
+          "howToCheck": "A program allocating past the memory limit exits with 137 and oom_kill increases in memory.events; a fork bomb is stopped by pids.max."
+        }
       },
       {
         "id": "m4",
         "stepNumber": 4,
         "title": "Networking",
         "description": "Create a veth pair, move one end into the container and configure IPs (plus optional NAT for outbound access).",
-        "doneWhen": "Container and host can ping each other on the private addresses."
+        "doneWhen": "Container and host can ping each other on the private addresses.",
+        "hours": 22,
+        "guide": {
+          "startHere": "Create a veth pair, move one end into the container's network namespace by PID, give both ends IPs in a private range and bring them up.",
+          "keyIdeas": [
+            {
+              "term": "veth pair",
+              "meaning": "two virtual network cards connected like a cable."
+            },
+            {
+              "term": "NAT",
+              "meaning": "lets the container reach the internet through the host's address."
+            }
+          ],
+          "ifStuck": "If ping fails, check both ends are up and that the container has its own loopback brought up too.",
+          "howToCheck": "Container and host can ping each other on the private addresses."
+        }
       },
       {
         "id": "m5",
         "stepNumber": 5,
         "title": "Tests, cleanup and limitations write-up",
         "description": "Write integration tests for each property, handle cleanup on crash, and document known gaps (shared kernel, root in container, no seccomp or capability dropping unless you add them).",
-        "doneWhen": "Integration tests pass and no stale cgroups, mounts or interfaces remain after 20 runs."
+        "doneWhen": "Integration tests pass and no stale cgroups, mounts or interfaces remain after 20 runs.",
+        "hours": 20,
+        "guide": {
+          "startHere": "Write an integration test per property (PID 1, hostname, filesystem, memory limit, pids limit, network), and a cleanup function that removes cgroups, mounts and veth devices even after a crash.",
+          "keyIdeas": [
+            {
+              "term": "Cleanup",
+              "meaning": "removing every kernel object you created; leftovers break later runs."
+            },
+            {
+              "term": "Known gaps",
+              "meaning": "honest limits, such as sharing the host kernel and no seccomp or capability dropping."
+            }
+          ],
+          "ifStuck": "If runs start failing after many attempts, list leftovers with ip link, mount and ls /sys/fs/cgroup.",
+          "howToCheck": "All integration tests pass, and after 20 runs no stale cgroups, mounts or network devices remain."
+        }
       }
     ],
     "starterDirectory": "brief-container-runtime/\n├── cmd/\n│   └── runtime/\n│       └── main.go\n├── internal/\n│   ├── container/\n│   │   ├── run.go\n│   │   └── init.go\n│   ├── fs/\n│   │   └── rootfs.go\n│   ├── cgroups/\n│   │   └── v2.go\n│   └── netns/\n│       └── veth.go\n├── rootfs/\n│   └── README.md\n├── tests/\n│   └── integration_test.go\n├── scripts/\n│   └── get-alpine-rootfs.sh\n├── go.mod\n├── Makefile\n└── README.md",
