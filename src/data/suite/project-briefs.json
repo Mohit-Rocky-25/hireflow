@@ -508,19 +508,19 @@
         },
         {
           "title": "ClickHouse: MergeTree table engine",
-          "url": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree",
+          "url": "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree",
           "publisher": "ClickHouse Inc.",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "ClickHouse: Kafka table engine",
-          "url": "https://clickhouse.com/docs/en/engines/table-engines/integrations/kafka",
+          "url": "https://clickhouse.com/docs/reference/engines/table-engines/integrations/kafka",
           "publisher": "ClickHouse Inc.",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -530,11 +530,11 @@
         "sources": [
           {
             "title": "ClickHouse: Asynchronous inserts",
-            "url": "https://clickhouse.com/docs/en/optimize/asynchronous-inserts",
+            "url": "https://clickhouse.com/docs/concepts/features/operations/insert/asyncinserts",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -543,11 +543,11 @@
         "sources": [
           {
             "title": "ClickHouse: A practical introduction to primary (sparse) indexes",
-            "url": "https://clickhouse.com/docs/en/optimize/sparse-primary-indexes",
+            "url": "https://clickhouse.com/docs/guides/clickhouse/data-modelling/sparse-primary-indexes",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -556,11 +556,11 @@
         "sources": [
           {
             "title": "ClickHouse: ReplacingMergeTree",
-            "url": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree",
+            "url": "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -1255,8 +1255,8 @@
         "httpStatus": 0
       },
       {
-        "name": "hey-api/openapi-ts",
-        "url": "https://github.com/hey-api/openapi-ts",
+        "name": "hey-api/hey-api",
+        "url": "https://github.com/hey-api/hey-api",
         "description": "OpenAPI to TypeScript client generator",
         "checkedAt": "",
         "httpStatus": 0
@@ -1480,11 +1480,11 @@
         "sources": [
           {
             "title": "Solidity Documentation",
-            "url": "https://docs.soliditylang.org/",
+            "url": "https://docs.soliditylang.org/en/v0.9.0",
             "publisher": "Solidity (Ethereum Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -2090,11 +2090,11 @@
         },
         {
           "title": "Apache Kafka Documentation: Kafka Connect",
-          "url": "https://kafka.apache.org/documentation/#connect",
+          "url": "https://kafka.apache.org/documentation",
           "publisher": "Apache Software Foundation",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -2400,11 +2400,11 @@
         },
         {
           "title": "Drone CI (container-native CI server)",
-          "url": "https://github.com/harness/drone",
+          "url": "https://github.com/harness/harness",
           "publisher": "Harness",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Docker Engine API",
@@ -2507,8 +2507,8 @@
         "httpStatus": 0
       },
       {
-        "name": "harness/drone",
-        "url": "https://github.com/harness/drone",
+        "name": "harness/harness",
+        "url": "https://github.com/harness/harness",
         "description": "Container-native CI server written in Go",
         "checkedAt": "",
         "httpStatus": 0
@@ -3988,11 +3988,11 @@
         },
         {
           "title": "Great Expectations (open-source data quality)",
-          "url": "https://github.com/great-expectations/great_expectations",
+          "url": "https://github.com/fivetran/great_expectations",
           "publisher": "Great Expectations",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -4078,8 +4078,8 @@
     "plainIntro": "Reports and machine learning models are only as good as the data going into them. You build a tool that checks data files against simple written rules (no empty IDs, prices above zero), explains exactly what failed, and notices when data starts to look different from usual.",
     "similarProjects": [
       {
-        "name": "great-expectations/great_expectations",
-        "url": "https://github.com/great-expectations/great_expectations",
+        "name": "fivetran/great_expectations",
+        "url": "https://github.com/fivetran/great_expectations",
         "description": "Popular open-source data quality framework",
         "checkedAt": "",
         "httpStatus": 0
@@ -4633,11 +4633,11 @@
         },
         {
           "title": "Semgrep Documentation",
-          "url": "https://semgrep.dev/docs/",
+          "url": "https://docs.semgrep.dev",
           "publisher": "Semgrep",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -4647,11 +4647,11 @@
         "sources": [
           {
             "title": "Semgrep Documentation",
-            "url": "https://semgrep.dev/docs/",
+            "url": "https://docs.semgrep.dev",
             "publisher": "Semgrep",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -4673,11 +4673,11 @@
         "sources": [
           {
             "title": "GitHub Actions: About security hardening with OpenID Connect",
-            "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect",
+            "url": "https://docs.github.com/en/actions/concepts/security/openid-connect",
             "publisher": "GitHub",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -6252,11 +6252,11 @@
         },
         {
           "title": "Razorpay Docs: Settlements",
-          "url": "https://razorpay.com/docs/payments/settlements/",
+          "url": "https://razorpay.com/docs/us/payments/settlements",
           "publisher": "Razorpay",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -6685,8 +6685,8 @@
         "httpStatus": 0
       },
       {
-        "name": "EventStore/EventStore",
-        "url": "https://github.com/EventStore/EventStore",
+        "name": "kurrent-io/KurrentDB",
+        "url": "https://github.com/kurrent-io/KurrentDB",
         "description": "Database built for event sourcing",
         "checkedAt": "",
         "httpStatus": 0
@@ -6908,11 +6908,11 @@
         "sources": [
           {
             "title": "Unleash: Stickiness (consistent bucketing)",
-            "url": "https://docs.getunleash.io/reference/stickiness",
+            "url": "https://docs.getunleash.io/concepts/stickiness",
             "publisher": "Unleash",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -7232,11 +7232,11 @@
         "sources": [
           {
             "title": "Meet Michelangelo: Uber's Machine Learning Platform (Uber Engineering)",
-            "url": "https://www.uber.com/blog/michelangelo-machine-learning-platform/",
+            "url": "https://www.uber.com/us/en/blog/michelangelo-machine-learning-platform",
             "publisher": "Uber Engineering",
             "type": "engineering-blog",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -7950,16 +7950,16 @@
     "plainIntro": "AI tools now leave review comments on pull requests. You build one: it reads the code changes, asks an LLM for structured findings, posts each comment on the exact line in GitHub, and resists tricks hidden in code that try to make the AI misbehave.",
     "similarProjects": [
       {
-        "name": "qodo-ai/pr-agent",
-        "url": "https://github.com/qodo-ai/pr-agent",
+        "name": "The-PR-Agent/pr-agent",
+        "url": "https://github.com/The-PR-Agent/pr-agent",
         "description": "Open-source AI pull request reviewer",
         "checkedAt": "",
         "httpStatus": 0
       },
       {
-        "name": "coderabbitai/ai-pr-reviewer",
-        "url": "https://github.com/coderabbitai/ai-pr-reviewer",
-        "description": "AI-based pull request reviewer for GitHub",
+        "name": "anc95/ChatGPT-CodeReview",
+        "url": "https://github.com/anc95/ChatGPT-CodeReview",
+        "description": "GitHub app that reviews pull requests with an LLM",
         "checkedAt": "",
         "httpStatus": 0
       }
@@ -9819,11 +9819,11 @@
         "sources": [
           {
             "title": "OWASP Top Ten",
-            "url": "https://owasp.org/www-project-top-ten/",
+            "url": "https://owasp.org/projects/top-ten",
             "publisher": "OWASP Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -10106,11 +10106,11 @@
         },
         {
           "title": "Elasticsearch: Bulk API",
-          "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html",
+          "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk",
           "publisher": "Elastic",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -11747,11 +11747,11 @@
         "sources": [
           {
             "title": "Pydantic Documentation (validation)",
-            "url": "https://docs.pydantic.dev/latest/",
+            "url": "https://pydantic.dev/docs/validation/latest/get-started",
             "publisher": "Pydantic",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -12102,11 +12102,11 @@
         "sources": [
           {
             "title": "Ragas Documentation (RAG evaluation metrics)",
-            "url": "https://docs.ragas.io/",
+            "url": "https://docs.ragas.io/en/stable",
             "publisher": "Ragas",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -13670,19 +13670,19 @@
       "sources": [
         {
           "title": "Apache Kafka Documentation: Design",
-          "url": "https://kafka.apache.org/documentation/#design",
+          "url": "https://kafka.apache.org/documentation",
           "publisher": "Apache Software Foundation",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Apache Kafka Documentation: Persistence (the log on the filesystem)",
-          "url": "https://kafka.apache.org/documentation/#design_filesystem",
+          "url": "https://kafka.apache.org/documentation",
           "publisher": "Apache Software Foundation",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -13692,11 +13692,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Design",
-            "url": "https://kafka.apache.org/documentation/#design",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -13718,11 +13718,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Design",
-            "url": "https://kafka.apache.org/documentation/#design",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -14316,19 +14316,19 @@
       "sources": [
         {
           "title": "MLflow Tracking",
-          "url": "https://mlflow.org/docs/latest/tracking.html",
+          "url": "https://mlflow.org/docs/latest/tracking",
           "publisher": "MLflow (Linux Foundation)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "MLflow Model Registry",
-          "url": "https://mlflow.org/docs/latest/model-registry.html",
+          "url": "https://mlflow.org/docs/latest/model-registry",
           "publisher": "MLflow (Linux Foundation)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -14338,11 +14338,11 @@
         "sources": [
           {
             "title": "MLflow Tracking",
-            "url": "https://mlflow.org/docs/latest/tracking.html",
+            "url": "https://mlflow.org/docs/latest/tracking",
             "publisher": "MLflow (Linux Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -14351,11 +14351,11 @@
         "sources": [
           {
             "title": "MLflow Model Registry",
-            "url": "https://mlflow.org/docs/latest/model-registry.html",
+            "url": "https://mlflow.org/docs/latest/model-registry",
             "publisher": "MLflow (Linux Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -16060,8 +16060,8 @@
         "httpStatus": 0
       },
       {
-        "name": "electric-sql/electric",
-        "url": "https://github.com/electric-sql/electric",
+        "name": "neondatabase/electric",
+        "url": "https://github.com/neondatabase/electric",
         "description": "Sync engine for local-first apps",
         "checkedAt": "",
         "httpStatus": 0
@@ -16268,11 +16268,11 @@
       "sources": [
         {
           "title": "Jaeger: Architecture",
-          "url": "https://www.jaegertracing.io/docs/latest/architecture/",
+          "url": "https://www.jaegertracing.io/docs/2.23/architecture",
           "publisher": "Jaeger (CNCF)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "SigNoz (OpenTelemetry-native observability on ClickHouse)",
@@ -16324,11 +16324,11 @@
         "sources": [
           {
             "title": "ClickHouse: MergeTree table engine",
-            "url": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree",
+            "url": "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -17665,15 +17665,15 @@
     "plainIntro": "Hospitals or phones often cannot share raw data, but they can share what a model learned. Federated learning trains one model across many devices without collecting the data, and differential privacy adds noise so no single person can be identified. You build both.",
     "similarProjects": [
       {
-        "name": "adap/flower",
-        "url": "https://github.com/adap/flower",
+        "name": "flwrlabs/flower",
+        "url": "https://github.com/flwrlabs/flower",
         "description": "Federated learning framework",
         "checkedAt": "",
         "httpStatus": 0
       },
       {
-        "name": "pytorch/opacus",
-        "url": "https://github.com/pytorch/opacus",
+        "name": "meta-pytorch/opacus",
+        "url": "https://github.com/meta-pytorch/opacus",
         "description": "Differential privacy for PyTorch",
         "checkedAt": "",
         "httpStatus": 0
@@ -18565,11 +18565,11 @@
         "sources": [
           {
             "title": "Ragas Documentation (RAG evaluation metrics)",
-            "url": "https://docs.ragas.io/",
+            "url": "https://docs.ragas.io/en/stable",
             "publisher": "Ragas",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -18591,11 +18591,11 @@
         "sources": [
           {
             "title": "Ragas Documentation (RAG evaluation metrics)",
-            "url": "https://docs.ragas.io/",
+            "url": "https://docs.ragas.io/en/stable",
             "publisher": "Ragas",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -20154,11 +20154,11 @@
       "sources": [
         {
           "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-          "url": "https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams",
+          "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
           "publisher": "Binance",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 202
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "TimescaleDB (time-series PostgreSQL extension)",
@@ -20908,8 +20908,8 @@
         "httpStatus": 0
       },
       {
-        "name": "aiven/karapace",
-        "url": "https://github.com/aiven/karapace",
+        "name": "Aiven-Open/karapace",
+        "url": "https://github.com/Aiven-Open/karapace",
         "description": "Open-source schema registry",
         "checkedAt": "",
         "httpStatus": 0
@@ -21167,11 +21167,11 @@
         "sources": [
           {
             "title": "Elasticsearch: Merge (segment merging)",
-            "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-merge.html",
+            "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/merge",
             "publisher": "Elastic",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -21479,11 +21479,11 @@
         "sources": [
           {
             "title": "Pydantic Documentation (validation)",
-            "url": "https://docs.pydantic.dev/latest/",
+            "url": "https://pydantic.dev/docs/validation/latest/get-started",
             "publisher": "Pydantic",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -21779,11 +21779,11 @@
         },
         {
           "title": "LocalStack: Getting Started",
-          "url": "https://docs.localstack.cloud/getting-started/",
+          "url": "https://docs.localstack.cloud/aws/getting-started",
           "publisher": "LocalStack",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -22421,19 +22421,19 @@
         },
         {
           "title": "Delta Lake Documentation",
-          "url": "https://docs.delta.io/latest/index.html",
+          "url": "https://docs.delta.io/index.html",
           "publisher": "Delta Lake (Linux Foundation)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Delta Lake: Table streaming reads and writes",
-          "url": "https://docs.delta.io/latest/delta-streaming.html",
+          "url": "https://docs.delta.io/delta-streaming",
           "publisher": "Delta Lake (Linux Foundation)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -22469,11 +22469,11 @@
         "sources": [
           {
             "title": "Delta Lake: Table streaming reads and writes",
-            "url": "https://docs.delta.io/latest/delta-streaming.html",
+            "url": "https://docs.delta.io/delta-streaming",
             "publisher": "Delta Lake (Linux Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -23072,11 +23072,11 @@
         },
         {
           "title": "LocalStack: Getting Started",
-          "url": "https://docs.localstack.cloud/getting-started/",
+          "url": "https://docs.localstack.cloud/aws/getting-started",
           "publisher": "LocalStack",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -23484,8 +23484,8 @@
     "plainIntro": "Shops must guess how much stock they will need next week. You build a forecasting service that predicts demand from past sales, tests itself honestly on past periods it has not seen, and combines several models.",
     "similarProjects": [
       {
-        "name": "facebook/prophet",
-        "url": "https://github.com/facebook/prophet",
+        "name": "meta/prophet",
+        "url": "https://github.com/meta/prophet",
         "description": "Forecasting library from Meta",
         "checkedAt": "",
         "httpStatus": 0
@@ -26296,11 +26296,11 @@
       "sources": [
         {
           "title": "CompTIA Security+",
-          "url": "https://www.comptia.org/certifications/security",
+          "url": "https://www.comptia.org/en-us/certifications/security",
           "publisher": "CompTIA",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "CIS Benchmarks",
@@ -26613,11 +26613,11 @@
         },
         {
           "title": "Google Cloud IAM: Best practices for using service accounts",
-          "url": "https://cloud.google.com/iam/docs/best-practices-service-accounts",
+          "url": "https://docs.cloud.google.com/iam/docs/best-practices-service-accounts",
           "publisher": "Google",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -26627,11 +26627,11 @@
         "sources": [
           {
             "title": "Google Cloud IAM: Best practices for using service accounts",
-            "url": "https://cloud.google.com/iam/docs/best-practices-service-accounts",
+            "url": "https://docs.cloud.google.com/iam/docs/best-practices-service-accounts",
             "publisher": "Google",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -26640,11 +26640,11 @@
         "sources": [
           {
             "title": "GKE: Cluster autoscaler",
-            "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
             "publisher": "Google",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -27004,8 +27004,8 @@
     "plainIntro": "Every website runs on a web server that reads raw bytes from the network and turns them into requests. You build one from scratch with plain sockets in Python, handle many users at once, and protect it from clients that send data very slowly to tie it up.",
     "similarProjects": [
       {
-        "name": "encode/uvicorn",
-        "url": "https://github.com/encode/uvicorn",
+        "name": "Kludex/uvicorn",
+        "url": "https://github.com/Kludex/uvicorn",
         "description": "Fast Python web server",
         "checkedAt": "",
         "httpStatus": 0
@@ -27841,11 +27841,11 @@
         "sources": [
           {
             "title": "RocksDB Wiki: Bloom Filter",
-            "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter",
+            "url": "https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter",
             "publisher": "Meta (RocksDB)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -30061,8 +30061,8 @@
         "httpStatus": 0
       },
       {
-        "name": "11ty/eleventy",
-        "url": "https://github.com/11ty/eleventy",
+        "name": "11ty/buildawesome",
+        "url": "https://github.com/11ty/buildawesome",
         "description": "Static site generator in JavaScript",
         "checkedAt": "",
         "httpStatus": 0
@@ -30684,8 +30684,8 @@
         "httpStatus": 0
       },
       {
-        "name": "All-Hands-AI/OpenHands",
-        "url": "https://github.com/All-Hands-AI/OpenHands",
+        "name": "OpenHands/OpenHands",
+        "url": "https://github.com/OpenHands/OpenHands",
         "description": "Open-source AI software agent",
         "checkedAt": "",
         "httpStatus": 0
@@ -30891,11 +30891,11 @@
       "sources": [
         {
           "title": "Qdrant: Hybrid Queries",
-          "url": "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+          "url": "https://qdrant.tech/documentation/search/hybrid-queries",
           "publisher": "Qdrant",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods (Cormack et al., SIGIR 2009)",
@@ -30921,11 +30921,11 @@
         "sources": [
           {
             "title": "Ragas Documentation (RAG evaluation metrics)",
-            "url": "https://docs.ragas.io/",
+            "url": "https://docs.ragas.io/en/stable",
             "publisher": "Ragas",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -31213,11 +31213,11 @@
       "sources": [
         {
           "title": "NVIDIA/NeMo-Guardrails",
-          "url": "https://github.com/NVIDIA/NeMo-Guardrails",
+          "url": "https://github.com/NVIDIA-NeMo/Guardrails",
           "publisher": "NVIDIA",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "OWASP Top 10 for LLM Applications",
@@ -31321,8 +31321,8 @@
     "plainIntro": "People try to trick AI assistants into ignoring their rules or leaking private data. You build a guard that sits in front of an LLM: it checks inputs for tricks, removes personal data like phone and Aadhaar numbers, and checks outputs. It lowers risk; nothing blocks every trick.",
     "similarProjects": [
       {
-        "name": "NVIDIA/NeMo-Guardrails",
-        "url": "https://github.com/NVIDIA/NeMo-Guardrails",
+        "name": "NVIDIA-NeMo/Guardrails",
+        "url": "https://github.com/NVIDIA-NeMo/Guardrails",
         "description": "NVIDIA's guardrails toolkit",
         "checkedAt": "",
         "httpStatus": 0
@@ -33232,15 +33232,15 @@
         "httpStatus": 0
       },
       {
-        "name": "OpenInterpreter/open-interpreter",
-        "url": "https://github.com/OpenInterpreter/open-interpreter",
+        "name": "openinterpreter/openinterpreter",
+        "url": "https://github.com/openinterpreter/openinterpreter",
         "description": "Lets LLMs run code on a computer",
         "checkedAt": "",
         "httpStatus": 0
       },
       {
-        "name": "google/gvisor",
-        "url": "https://github.com/google/gvisor",
+        "name": "gvisor/gvisor",
+        "url": "https://github.com/gvisor/gvisor",
         "description": "Application kernel for stronger container isolation",
         "checkedAt": "",
         "httpStatus": 0
@@ -33477,11 +33477,11 @@
         "sources": [
           {
             "title": "Pydantic Documentation (validation)",
-            "url": "https://docs.pydantic.dev/latest/",
+            "url": "https://pydantic.dev/docs/validation/latest/get-started",
             "publisher": "Pydantic",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -34118,11 +34118,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Message Delivery Semantics",
-            "url": "https://kafka.apache.org/documentation/#semantics",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -34131,11 +34131,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Design",
-            "url": "https://kafka.apache.org/documentation/#design",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -35667,11 +35667,11 @@
         },
         {
           "title": "Saga distributed transactions pattern",
-          "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
           "publisher": "Microsoft (Azure Architecture Center)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Sagas (Garcia-Molina and Salem, SIGMOD 1987)",
@@ -35689,11 +35689,11 @@
         "sources": [
           {
             "title": "Saga distributed transactions pattern",
-            "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga",
+            "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
             "publisher": "Microsoft (Azure Architecture Center)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -36937,11 +36937,11 @@
       "sources": [
         {
           "title": "Razorpay Docs: Settlements",
-          "url": "https://razorpay.com/docs/payments/settlements/",
+          "url": "https://razorpay.com/docs/us/payments/settlements",
           "publisher": "Razorpay",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Accounting for Developers, Part I (Modern Treasury)",
@@ -36959,11 +36959,11 @@
         "sources": [
           {
             "title": "Razorpay Docs: Settlements",
-            "url": "https://razorpay.com/docs/payments/settlements/",
+            "url": "https://razorpay.com/docs/us/payments/settlements",
             "publisher": "Razorpay",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -36972,11 +36972,11 @@
         "sources": [
           {
             "title": "Razorpay Docs: Settlements",
-            "url": "https://razorpay.com/docs/payments/settlements/",
+            "url": "https://razorpay.com/docs/us/payments/settlements",
             "publisher": "Razorpay",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -37863,11 +37863,11 @@
       "sources": [
         {
           "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-          "url": "https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams",
+          "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
           "publisher": "Binance",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 202
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "The Dataflow Model (Akidau et al., VLDB 2015)",
@@ -37898,11 +37898,11 @@
         "sources": [
           {
             "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-            "url": "https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams",
+            "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
             "publisher": "Binance",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 202
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -37911,11 +37911,11 @@
         "sources": [
           {
             "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-            "url": "https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams",
+            "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
             "publisher": "Binance",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 202
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -38189,11 +38189,11 @@
         },
         {
           "title": "CPMI-IOSCO: Principles for Financial Market Infrastructures",
-          "url": "https://www.bis.org/cpmi/publ/d101a.pdf",
+          "url": "https://www.bis.org/publications/principles-financial-market-infrastructures",
           "publisher": "Bank for International Settlements",
           "type": "spec-rfc",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -38216,11 +38216,11 @@
         "sources": [
           {
             "title": "CPMI-IOSCO: Principles for Financial Market Infrastructures",
-            "url": "https://www.bis.org/cpmi/publ/d101a.pdf",
+            "url": "https://www.bis.org/publications/principles-financial-market-infrastructures",
             "publisher": "Bank for International Settlements",
             "type": "spec-rfc",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -39144,19 +39144,19 @@
         },
         {
           "title": "ClickHouse: Kafka table engine",
-          "url": "https://clickhouse.com/docs/en/engines/table-engines/integrations/kafka",
+          "url": "https://clickhouse.com/docs/reference/engines/table-engines/integrations/kafka",
           "publisher": "ClickHouse Inc.",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "ClickHouse: ReplacingMergeTree",
-          "url": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree",
+          "url": "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree",
           "publisher": "ClickHouse Inc.",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -39166,11 +39166,11 @@
         "sources": [
           {
             "title": "ClickHouse: ReplacingMergeTree",
-            "url": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree",
+            "url": "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -39179,11 +39179,11 @@
         "sources": [
           {
             "title": "ClickHouse: A practical introduction to primary (sparse) indexes",
-            "url": "https://clickhouse.com/docs/en/optimize/sparse-primary-indexes",
+            "url": "https://clickhouse.com/docs/guides/clickhouse/data-modelling/sparse-primary-indexes",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -39192,11 +39192,11 @@
         "sources": [
           {
             "title": "ClickHouse: Kafka table engine",
-            "url": "https://clickhouse.com/docs/en/engines/table-engines/integrations/kafka",
+            "url": "https://clickhouse.com/docs/reference/engines/table-engines/integrations/kafka",
             "publisher": "ClickHouse Inc.",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -39812,11 +39812,11 @@
         "sources": [
           {
             "title": "Elasticsearch: Bulk API",
-            "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html",
+            "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk",
             "publisher": "Elastic",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -40410,11 +40410,11 @@
         },
         {
           "title": "RocksDB Wiki: Bloom Filter",
-          "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter",
+          "url": "https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter",
           "publisher": "Meta (RocksDB)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -40424,11 +40424,11 @@
         "sources": [
           {
             "title": "RocksDB Wiki: Bloom Filter",
-            "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter",
+            "url": "https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter",
             "publisher": "Meta (RocksDB)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -40437,11 +40437,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Message Delivery Semantics",
-            "url": "https://kafka.apache.org/documentation/#semantics",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -40721,11 +40721,11 @@
       "sources": [
         {
           "title": "Great Expectations (open-source data quality)",
-          "url": "https://github.com/great-expectations/great_expectations",
+          "url": "https://github.com/fivetran/great_expectations",
           "publisher": "Great Expectations",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Soda Core (data quality checks)",
@@ -40828,8 +40828,8 @@
         "httpStatus": 0
       },
       {
-        "name": "great-expectations/great_expectations",
-        "url": "https://github.com/great-expectations/great_expectations",
+        "name": "fivetran/great_expectations",
+        "url": "https://github.com/fivetran/great_expectations",
         "description": "Data quality framework",
         "checkedAt": "",
         "httpStatus": 0
@@ -41037,11 +41037,11 @@
       "sources": [
         {
           "title": "H3: Uber Open Source Geospatial Indexing System (Uber Engineering)",
-          "url": "https://www.uber.com/blog/h3/",
+          "url": "https://www.uber.com/us/en/blog/h3",
           "publisher": "Uber Engineering",
           "type": "engineering-blog",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "H3: Uber Hexagonal Hierarchical Spatial Index",
@@ -41993,19 +41993,19 @@
       "sources": [
         {
           "title": "Vercel: Preview Deployments",
-          "url": "https://vercel.com/docs/deployments/preview-deployments",
+          "url": "https://vercel.com/docs/deployments/environments",
           "publisher": "Vercel",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Traefik: Docker provider",
-          "url": "https://doc.traefik.io/traefik/providers/docker/",
+          "url": "https://doc.traefik.io/traefik/reference/install-configuration/providers/docker",
           "publisher": "Traefik Labs",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -42321,11 +42321,11 @@
         },
         {
           "title": "OpenTelemetry: Build a custom Collector (ocb)",
-          "url": "https://opentelemetry.io/docs/collector/custom-collector/",
+          "url": "https://opentelemetry.io/docs/collector/extend/ocb",
           "publisher": "OpenTelemetry (CNCF)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -43666,8 +43666,8 @@
         "httpStatus": 0
       },
       {
-        "name": "vmware-tanzu/velero",
-        "url": "https://github.com/vmware-tanzu/velero",
+        "name": "velero-io/velero",
+        "url": "https://github.com/velero-io/velero",
         "description": "Backup and restore for Kubernetes",
         "checkedAt": "",
         "httpStatus": 0
@@ -46993,11 +46993,11 @@
       "sources": [
         {
           "title": "Apple Platform Security: The Secure Enclave",
-          "url": "https://support.apple.com/guide/security/secure-enclave-sec59b0b31ff/web",
+          "url": "https://support.apple.com/en-in/guide/security/sec59b0b31ff/web",
           "publisher": "Apple",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Android Keystore system",
@@ -49201,11 +49201,11 @@
         },
         {
           "title": "oneTBB (Threading Building Blocks task scheduler)",
-          "url": "https://github.com/oneapi-src/oneTBB",
+          "url": "https://github.com/uxlfoundation/oneTBB",
           "publisher": "UXL Foundation / Intel",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Rayon (work-stealing data parallelism for Rust)",
@@ -49315,8 +49315,8 @@
         "httpStatus": 0
       },
       {
-        "name": "oneapi-src/oneTBB",
-        "url": "https://github.com/oneapi-src/oneTBB",
+        "name": "uxlfoundation/oneTBB",
+        "url": "https://github.com/uxlfoundation/oneTBB",
         "description": "Intel Threading Building Blocks",
         "checkedAt": "",
         "httpStatus": 0
@@ -50527,11 +50527,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Message Delivery Semantics",
-            "url": "https://kafka.apache.org/documentation/#semantics",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -50540,11 +50540,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Design",
-            "url": "https://kafka.apache.org/documentation/#design",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -50824,11 +50824,11 @@
         },
         {
           "title": "Razorpay Docs: Webhooks",
-          "url": "https://razorpay.com/docs/webhooks/",
+          "url": "https://razorpay.com/docs/us/webhooks",
           "publisher": "Razorpay",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -51231,8 +51231,8 @@
     "plainIntro": "Company apps decide who can do what: a manager can approve leave, an employee can only request it. You build that permission service with Spring Security, plus an audit log that shows if anyone edits the history.",
     "similarProjects": [
       {
-        "name": "casbin/casbin",
-        "url": "https://github.com/casbin/casbin",
+        "name": "apache/casbin",
+        "url": "https://github.com/apache/casbin",
         "description": "Authorization library for many access models",
         "checkedAt": "",
         "httpStatus": 0
@@ -51777,8 +51777,8 @@
         "httpStatus": 0
       },
       {
-        "name": "pitest/pitest",
-        "url": "https://github.com/pitest/pitest",
+        "name": "hcoles/pitest",
+        "url": "https://github.com/hcoles/pitest",
         "description": "Mutation testing for Java",
         "checkedAt": "",
         "httpStatus": 0
@@ -53337,11 +53337,11 @@
       "sources": [
         {
           "title": "CircleCI: Test splitting and parallelism",
-          "url": "https://circleci.com/docs/parallelism-faster-jobs/",
+          "url": "https://circleci.com/docs/guides/optimize/parallelism-faster-jobs",
           "publisher": "CircleCI",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Playwright: Sharding",
@@ -53359,11 +53359,11 @@
         "sources": [
           {
             "title": "CircleCI: Test splitting and parallelism",
-            "url": "https://circleci.com/docs/parallelism-faster-jobs/",
+            "url": "https://circleci.com/docs/guides/optimize/parallelism-faster-jobs",
             "publisher": "CircleCI",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -53372,11 +53372,11 @@
         "sources": [
           {
             "title": "CircleCI: Test splitting and parallelism",
-            "url": "https://circleci.com/docs/parallelism-faster-jobs/",
+            "url": "https://circleci.com/docs/guides/optimize/parallelism-faster-jobs",
             "publisher": "CircleCI",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -53385,11 +53385,11 @@
         "sources": [
           {
             "title": "GitHub Actions: Running variations of jobs in a workflow (matrix)",
-            "url": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow",
+            "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations",
             "publisher": "GitHub",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -54547,8 +54547,8 @@
         "httpStatus": 0
       },
       {
-        "name": "pyrra-dev/pyrra",
-        "url": "https://github.com/pyrra-dev/pyrra",
+        "name": "prometheus-community/pyrra",
+        "url": "https://github.com/prometheus-community/pyrra",
         "description": "SLO tool for Prometheus",
         "checkedAt": "",
         "httpStatus": 0
@@ -54728,11 +54728,11 @@
         },
         {
           "title": "The RED Method: How to instrument your services (Grafana Labs)",
-          "url": "https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/",
+          "url": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services",
           "publisher": "Grafana Labs",
           "type": "engineering-blog",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -54742,11 +54742,11 @@
         "sources": [
           {
             "title": "Grafana: Dashboard best practices",
-            "url": "https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/",
+            "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices",
             "publisher": "Grafana Labs",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -54822,16 +54822,9 @@
         "httpStatus": 0
       },
       {
-        "name": "kubernetes-monitoring/kubernetes-mixin",
-        "url": "https://github.com/kubernetes-monitoring/kubernetes-mixin",
+        "name": "kubernetes-sigs/kubernetes-mixin",
+        "url": "https://github.com/kubernetes-sigs/kubernetes-mixin",
         "description": "Widely used dashboards-as-code collection",
-        "checkedAt": "",
-        "httpStatus": 0
-      },
-      {
-        "name": "grafana/grizzly",
-        "url": "https://github.com/grafana/grizzly",
-        "description": "Manages Grafana resources from code",
         "checkedAt": "",
         "httpStatus": 0
       }
@@ -56358,11 +56351,11 @@
       "sources": [
         {
           "title": "DVC Documentation (data version control)",
-          "url": "https://dvc.org/doc",
+          "url": "https://doc.dvc.org",
           "publisher": "Iterative (DVC)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "lakeFS Documentation (Git-like data versioning)",
@@ -56393,11 +56386,11 @@
         "sources": [
           {
             "title": "DVC Documentation (data version control)",
-            "url": "https://dvc.org/doc",
+            "url": "https://doc.dvc.org",
             "publisher": "Iterative (DVC)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -56453,8 +56446,8 @@
     "plainIntro": "Code has Git, but data needs versioning too: which exact data was a model trained on? You build a command-line tool that stores data by its content hash, detects silent changes and records each version in a manifest, like a small DVC.",
     "similarProjects": [
       {
-        "name": "iterative/dvc",
-        "url": "https://github.com/iterative/dvc",
+        "name": "treeverse/dvc",
+        "url": "https://github.com/treeverse/dvc",
         "description": "Data version control",
         "checkedAt": "",
         "httpStatus": 0
@@ -56639,11 +56632,11 @@
         },
         {
           "title": "MLflow Model Registry",
-          "url": "https://mlflow.org/docs/latest/model-registry.html",
+          "url": "https://mlflow.org/docs/latest/model-registry",
           "publisher": "MLflow (Linux Foundation)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -56666,11 +56659,11 @@
         "sources": [
           {
             "title": "MLflow Model Registry",
-            "url": "https://mlflow.org/docs/latest/model-registry.html",
+            "url": "https://mlflow.org/docs/latest/model-registry",
             "publisher": "MLflow (Linux Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -57186,11 +57179,11 @@
         },
         {
           "title": "Meet Michelangelo: Uber's Machine Learning Platform (Uber Engineering)",
-          "url": "https://www.uber.com/blog/michelangelo-machine-learning-platform/",
+          "url": "https://www.uber.com/us/en/blog/michelangelo-machine-learning-platform",
           "publisher": "Uber Engineering",
           "type": "engineering-blog",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -57213,11 +57206,11 @@
         "sources": [
           {
             "title": "Meet Michelangelo: Uber's Machine Learning Platform (Uber Engineering)",
-            "url": "https://www.uber.com/blog/michelangelo-machine-learning-platform/",
+            "url": "https://www.uber.com/us/en/blog/michelangelo-machine-learning-platform",
             "publisher": "Uber Engineering",
             "type": "engineering-blog",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -58008,11 +58001,11 @@
         },
         {
           "title": "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)",
-          "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+          "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
           "publisher": "Google",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -58048,11 +58041,11 @@
         "sources": [
           {
             "title": "MLflow Model Registry",
-            "url": "https://mlflow.org/docs/latest/model-registry.html",
+            "url": "https://mlflow.org/docs/latest/model-registry",
             "publisher": "MLflow (Linux Foundation)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -59640,11 +59633,11 @@
       "sources": [
         {
           "title": "Elasticsearch: Learning To Rank",
-          "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/learning-to-rank.html",
+          "url": "https://www.elastic.co/docs/solutions/search/ranking/learning-to-rank-ltr",
           "publisher": "Elastic",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "XGBoost: Learning to Rank",
@@ -60017,8 +60010,8 @@
         "httpStatus": 0
       },
       {
-        "name": "UKPLab/sentence-transformers",
-        "url": "https://github.com/UKPLab/sentence-transformers",
+        "name": "huggingface/sentence-transformers",
+        "url": "https://github.com/huggingface/sentence-transformers",
         "description": "Models that create text embeddings",
         "checkedAt": "",
         "httpStatus": 0
@@ -60283,8 +60276,8 @@
     "plainIntro": "Business reports are usually built on a star schema: one central table of events (sales) surrounded by tables describing them (customer, product, date). You design one in PostgreSQL, including keeping history when a customer's details change.",
     "similarProjects": [
       {
-        "name": "dbt-labs/jaffle_shop",
-        "url": "https://github.com/dbt-labs/jaffle_shop",
+        "name": "dbt-labs/jaffle-shop-classic",
+        "url": "https://github.com/dbt-labs/jaffle-shop-classic",
         "description": "dbt's example analytics project",
         "checkedAt": "",
         "httpStatus": 0
@@ -61100,8 +61093,8 @@
         "httpStatus": 0
       },
       {
-        "name": "aiven/karapace",
-        "url": "https://github.com/aiven/karapace",
+        "name": "Aiven-Open/karapace",
+        "url": "https://github.com/Aiven-Open/karapace",
         "description": "Open-source schema registry",
         "checkedAt": "",
         "httpStatus": 0
@@ -61600,11 +61593,11 @@
         "sources": [
           {
             "title": "Apache Kafka Documentation: Message Delivery Semantics",
-            "url": "https://kafka.apache.org/documentation/#semantics",
+            "url": "https://kafka.apache.org/documentation",
             "publisher": "Apache Software Foundation",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -62387,11 +62380,11 @@
       "sources": [
         {
           "title": "pacocoursey/cmdk (command menu React component)",
-          "url": "https://github.com/pacocoursey/cmdk",
+          "url": "https://github.com/dip/cmdk",
           "publisher": "cmdk project",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "junegunn/fzf (fuzzy finder)",
@@ -62490,8 +62483,8 @@
     "plainIntro": "Press Ctrl+K in VS Code, Slack or GitHub and a command palette opens where you type a few letters to find anything. You build one with good fuzzy ranking, full keyboard support and smooth long lists.",
     "similarProjects": [
       {
-        "name": "pacocoursey/cmdk",
-        "url": "https://github.com/pacocoursey/cmdk",
+        "name": "dip/cmdk",
+        "url": "https://github.com/dip/cmdk",
         "description": "Command menu component for React",
         "checkedAt": "",
         "httpStatus": 0
@@ -62672,11 +62665,11 @@
       "sources": [
         {
           "title": "Next.js: Caching",
-          "url": "https://nextjs.org/docs/app/building-your-application/caching",
+          "url": "https://nextjs.org/docs/app/guides/caching-without-cache-components",
           "publisher": "Vercel (Next.js)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "Next.js: revalidateTag",
@@ -62694,11 +62687,11 @@
         "sources": [
           {
             "title": "Next.js: Caching",
-            "url": "https://nextjs.org/docs/app/building-your-application/caching",
+            "url": "https://nextjs.org/docs/app/guides/caching-without-cache-components",
             "publisher": "Vercel (Next.js)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -64326,19 +64319,19 @@
       "sources": [
         {
           "title": "GitHub Actions: Reusing workflows",
-          "url": "https://docs.github.com/en/actions/sharing-automations/reusing-workflows",
+          "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
           "publisher": "GitHub",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "GitHub Actions: Caching dependencies to speed up workflows",
-          "url": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
           "publisher": "GitHub",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -64348,11 +64341,11 @@
         "sources": [
           {
             "title": "GitHub Actions: Caching dependencies to speed up workflows",
-            "url": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows",
+            "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
             "publisher": "GitHub",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -64361,11 +64354,11 @@
         "sources": [
           {
             "title": "GitHub Actions: Automatic token authentication (GITHUB_TOKEN permissions)",
-            "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication",
+            "url": "https://docs.github.com/en/actions/tutorials/authenticate-with-github_token",
             "publisher": "GitHub",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -64374,11 +64367,11 @@
         "sources": [
           {
             "title": "GitHub Actions: Control the concurrency of workflows and jobs",
-            "url": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs",
+            "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
             "publisher": "GitHub",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -65797,13 +65790,6 @@
         "description": "Retry plugin for axios",
         "checkedAt": "",
         "httpStatus": 0
-      },
-      {
-        "name": "square/okhttp",
-        "url": "https://github.com/square/okhttp",
-        "description": "HTTP client for Android with retries",
-        "checkedAt": "",
-        "httpStatus": 0
       }
     ]
   },
@@ -65972,11 +65958,11 @@
         },
         {
           "title": "RocksDB Wiki: Compaction",
-          "url": "https://github.com/facebook/rocksdb/wiki/Compaction",
+          "url": "https://github.com/meta/rocksdb/wiki/Compaction",
           "publisher": "Meta (RocksDB)",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "The Log-Structured Merge-Tree (O'Neil et al., 1996)",
@@ -66007,11 +65993,11 @@
         "sources": [
           {
             "title": "RocksDB Wiki: Compaction",
-            "url": "https://github.com/facebook/rocksdb/wiki/Compaction",
+            "url": "https://github.com/meta/rocksdb/wiki/Compaction",
             "publisher": "Meta (RocksDB)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -66020,11 +66006,11 @@
         "sources": [
           {
             "title": "RocksDB Wiki: Bloom Filter",
-            "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter",
+            "url": "https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter",
             "publisher": "Meta (RocksDB)",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       }
@@ -66074,8 +66060,8 @@
         "httpStatus": 0
       },
       {
-        "name": "facebook/rocksdb",
-        "url": "https://github.com/facebook/rocksdb",
+        "name": "meta/rocksdb",
+        "url": "https://github.com/meta/rocksdb",
         "description": "Meta's LSM storage engine",
         "checkedAt": "",
         "httpStatus": 0
@@ -66796,11 +66782,11 @@
       "sources": [
         {
           "title": "Facebook PDQ perceptual hash (ThreatExchange)",
-          "url": "https://github.com/facebook/ThreatExchange/tree/main/pdq",
+          "url": "https://github.com/meta/ThreatExchange/tree/main/pdq",
           "publisher": "Meta",
           "type": "project-repo",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         },
         {
           "title": "JohannesBuchner/imagehash (perceptual image hashing)",
@@ -66818,11 +66804,11 @@
         "sources": [
           {
             "title": "Facebook PDQ perceptual hash (ThreatExchange)",
-            "url": "https://github.com/facebook/ThreatExchange/tree/main/pdq",
+            "url": "https://github.com/meta/ThreatExchange/tree/main/pdq",
             "publisher": "Meta",
             "type": "project-repo",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -66831,11 +66817,11 @@
         "sources": [
           {
             "title": "Facebook PDQ perceptual hash (ThreatExchange)",
-            "url": "https://github.com/facebook/ThreatExchange/tree/main/pdq",
+            "url": "https://github.com/meta/ThreatExchange/tree/main/pdq",
             "publisher": "Meta",
             "type": "project-repo",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -66891,8 +66877,8 @@
     "plainIntro": "Two copies of the same photo can have different file sizes and formats. Perceptual hashing creates a fingerprint based on what the image looks like, so near-identical images match. You build a duplicate finder this way.",
     "similarProjects": [
       {
-        "name": "facebook/ThreatExchange",
-        "url": "https://github.com/facebook/ThreatExchange",
+        "name": "meta/ThreatExchange",
+        "url": "https://github.com/meta/ThreatExchange",
         "description": "Includes Meta's PDQ image hashing",
         "checkedAt": "",
         "httpStatus": 0
@@ -67093,11 +67079,11 @@
         "sources": [
           {
             "title": "OpenCV 4.x Documentation",
-            "url": "https://docs.opencv.org/4.x/",
+            "url": "https://docs.opencv.org/4.13.0",
             "publisher": "OpenCV",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
@@ -67354,11 +67340,11 @@
         },
         {
           "title": "OpenCV: How to Use Background Subtraction Methods",
-          "url": "https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html",
+          "url": "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
           "publisher": "OpenCV",
           "type": "official-docs",
-          "checkedAt": "2026-12-22",
-          "httpStatus": 200
+          "checkedAt": "",
+          "httpStatus": 0
         }
       ]
     },
@@ -67368,11 +67354,11 @@
         "sources": [
           {
             "title": "OpenCV: How to Use Background Subtraction Methods",
-            "url": "https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html",
+            "url": "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
             "publisher": "OpenCV",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
-            "httpStatus": 200
+            "checkedAt": "",
+            "httpStatus": 0
           }
         ]
       },
