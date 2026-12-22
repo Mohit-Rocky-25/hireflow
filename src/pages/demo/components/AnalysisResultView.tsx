@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
 import { STATUS_CONFIG, formatCompetencyName, roleJdText } from '../talentLensEngine';
+import type { AiEvidenceInput } from '../../../features/ats/engine/aiEvidenceMerge';
 import { TalentLensAiPanel } from './TalentLensAiPanel';
 import { buildSkillStates, extractResumeParseSummary, type SkillState } from '../engine/skillStateEngine';
 import { matchProjectsWithIntegrity } from '../engine/projectMatcherIntegrity';
@@ -32,6 +33,8 @@ export interface AnalysisResultViewProps {
   onNewResume: () => void;
   /** Re-run the same role with another resume file. */
   onRetest?: (text: string, fileName: string) => void;
+  /** Score this role again with one checked AI reading. */
+  onAiReading?: (reading: AiEvidenceInput) => void;
 }
 
 export function AnalysisResultView({
@@ -45,6 +48,7 @@ export function AnalysisResultView({
   onChangeCompany,
   onNewResume,
   onRetest,
+  onAiReading,
 }: AnalysisResultViewProps) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
@@ -629,6 +633,16 @@ export function AnalysisResultView({
         </div>
       </div>
 
+      {!isInvalid && resumeText && onAiReading && (
+        <TalentLensAiPanel
+          key={`${company.id}:${selectedRole.title}:${resumeText.length}`}
+          resumeText={resumeText}
+          jdText={roleJdText(selectedRole, company.name)}
+          roleTitle={selectedRole.title}
+          score={result.v6?.fit.withheld ? null : result.score}
+          onReading={onAiReading}
+        />
+      )}
       {/* Parse Transparency Summary Block (Stage 5) */}
       {parseSummary && (
         <div className="bg-[#141414] border border-charcoal rounded-xl p-5 mb-5 space-y-4">
@@ -751,7 +765,6 @@ export function AnalysisResultView({
 
       </>
       )}
-      {!isInvalid && resumeText && <TalentLensAiPanel resumeText={resumeText} jdText={effectiveJdText} roleTitle={selectedRole.title} />}
 
       </>
       )}

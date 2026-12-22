@@ -1,8 +1,8 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 49,
-  "band": "Developing",
+  "score": 58,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "nodejs",
@@ -54,8 +54,8 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 49,
-      "afterScore": 49,
+      "beforeScore": 58,
+      "afterScore": 58,
       "delta": 0
     }
   ],

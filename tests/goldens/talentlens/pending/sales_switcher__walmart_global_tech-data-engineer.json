@@ -1,8 +1,8 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 33,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -54,9 +54,9 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 33,
-      "afterScore": 45,
-      "delta": 12
+      "beforeScore": 40,
+      "afterScore": 54,
+      "delta": 14
     }
   ],
   "first3Rewrites": [

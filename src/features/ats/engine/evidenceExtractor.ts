@@ -5,6 +5,7 @@
 // ============================================================
 
 import { joinWrappedLines } from './textReflow';
+import { isEverydayUse } from './everydayWords';
 import {
   CandidateEvidenceRecord,
   CompetencyPolarity,
@@ -42,18 +43,29 @@ interface ExtractionOptions {
  * Searches text for known competencies from the Phase 03 ontology and taxonomy,
  * returning deduplicated IDs, matched terms, and match character offsets.
  */
+/**
+ * Skills split out of an older entry after the V5 evidence ledger was locked ("Agile" used to be an alias
+ * of Jira). V6 reads them straight from the resume lines, so the locked ledger stays as it is.
+ */
+const READ_BY_V6_ONLY: ReadonlySet<string> = new Set(['scrum_agile']);
+
 function identifyCompetenciesWithSpans(text: string): {
   competencyIds: string[];
   matchedTerms: string[];
   matchOffsets: Map<string, number[]>;
 } {
+  const lowerText = text.toLowerCase();
   const foundIds = new Set<string>();
   const matchedTerms: string[] = [];
   const matchOffsets = new Map<string, number[]>();
 
   const recordAllMatches = (id: string, term: string, reg: RegExp): boolean => {
+    if (!lowerText.includes(term.toLowerCase())) return false;
     const globalReg = new RegExp(reg.source, 'gi');
-    const matches = Array.from(text.matchAll(globalReg));
+    const matches = Array.from(text.matchAll(globalReg)).filter(
+      // The V5 ledger is locked with "node replicas" read as Node.js; V6 drops that line itself (levels.ts).
+      (m) => id === 'node_js' || !isEverydayUse(id, text, m.index!, m.index! + m[0].length)
+    );
     if (matches.length === 0) return false;
     if (!foundIds.has(id)) {
       foundIds.add(id);
@@ -83,7 +95,7 @@ function identifyCompetenciesWithSpans(text: string): {
 
   // 2. Search against extended taxonomy registry
   for (const entry of SKILL_BY_ID.values()) {
-    if (foundIds.has(entry.id)) continue;
+    if (foundIds.has(entry.id) || READ_BY_V6_ONLY.has(entry.id)) continue;
     const candidateTerms = [entry.canonical, ...(entry.aliases || [])];
     for (const term of candidateTerms) {
       if (term.length < 2) continue;

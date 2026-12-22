@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 76,
+  "score": 73,
   "band": "Ready",
   "perSkill": [
     {
@@ -55,8 +55,8 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 76,
-      "afterScore": 76,
+      "beforeScore": 73,
+      "afterScore": 73,
       "delta": 0
     }
   ],

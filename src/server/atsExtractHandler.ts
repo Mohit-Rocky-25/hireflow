@@ -8,7 +8,7 @@
 // ============================================================
 
 import { redactPii } from '../lib/ai/piiRedaction.js';
-import { reserveAiCall, redisConfig, type QuotaEnv } from './aiQuota.js';
+import { refundAiCall, reserveAiCall, redisConfig, type QuotaEnv } from './aiQuota.js';
 import {
   AI_EXTRACTION_PROMPT_VERSION,
   AI_EXTRACTION_RESPONSE_SCHEMA,
@@ -148,7 +148,9 @@ export async function handleAtsExtract(
     return unavailable('rate_limited', 'HireFlow AI is busy right now, so this scan used the rule engine alone. Try again in a minute.');
   }
   // Daily cap shared by every server (Upstash Redis). Cached answers above never count against it.
-  const quota = await reserveAiCall(env, env.VISITOR_KEY ?? null, fetchImpl);
+  const visitor = env.VISITOR_KEY ?? null;
+  const countedAt = new Date();
+  const quota = await reserveAiCall(env, { site: config.dailySiteLimit, person: config.dailyPersonLimit }, visitor, fetchImpl, countedAt);
   if (!quota.allowed) return unavailable('rate_limited', quota.message);
 
   const routed = await routeAiRequest<VerifiedExtraction>(config, {
@@ -158,7 +160,11 @@ export async function handleAtsExtract(
     fetchImpl,
     store: upstashSlotStore(redisConfig(env), fetchImpl),
   });
-  if (!routed.ok) return unavailable(routed.reason, routed.message);
+  if (!routed.ok) {
+    // No service answered, so nothing is counted. An answer that failed verification did use free quota, so it stays counted.
+    if (quota.shared && routed.reason !== 'invalid_model_output') await refundAiCall(env, visitor, fetchImpl, countedAt);
+    return unavailable(routed.reason, routed.message);
+  }
 
   const verified = routed.value;
   const result: AtsExtractResult = {

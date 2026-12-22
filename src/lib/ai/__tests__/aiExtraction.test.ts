@@ -322,7 +322,7 @@ describe('server cache and rate guard', () => {
     const fetchImpl = vi.fn(async () => new Response(okBody, { status: 200 }));
     let busy: unknown = null;
     for (let i = 0; i < 20; i++) {
-      const res = await handleAtsExtract({ resumeText: `${R} Variant ${i}.`, jdText: J }, { GEMINI_API_KEY: 'k' }, fetchImpl as unknown as typeof fetch);
+      const res = await handleAtsExtract({ resumeText: `${R} Variant ${i}.`, jdText: J }, { GEMINI_API_KEY: 'k', GEMINI_MODEL: 'gemini-3.5-flash-lite' }, fetchImpl as unknown as typeof fetch);
       if ((res.body as { available?: boolean }).available === false) {
         busy = res.body;
         break;

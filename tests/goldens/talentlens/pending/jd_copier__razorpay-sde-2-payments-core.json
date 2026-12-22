@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 14,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,16 +54,16 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 14,
-      "afterScore": 43,
-      "delta": 29
+      "beforeScore": 17,
+      "afterScore": 50,
+      "delta": 33
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 43,
-      "afterScore": 43,
+      "beforeScore": 50,
+      "afterScore": 50,
       "delta": 0
     }
   ],

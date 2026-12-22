@@ -2,11 +2,14 @@
 // TalentLens: optional AI reading of one resume against one role.
 // Uses the same server route as ATS Roaster (/api/ats/extract): contact details removed before
 // sending, every quote checked word for word against the resume, shared daily limit on the server.
-// It explains the match; the TalentLens score is still computed by the rules and is not changed.
+// The role is then scored again with that reading by the same engine and the same checks as the Resume
+// Checker (features/ats/v6/aiRows.ts), so both tools give one answer.
 // ============================================================
 import React, { useState } from 'react';
 import { requestAiEvidence, type AiEvidenceOutcome } from '../../../lib/ai/aiExtractionClient';
+import type { AiEvidenceInput } from '../../../features/ats/engine/aiEvidenceMerge';
 import type { AiRequirementMatch } from '../../../lib/ai/extractionContract';
+import { repairResumeText } from '../../../features/ats/engine/pastedText';
 import { aiReadingSource } from '../../../lib/ai/providerLabels';
 
 const STATUS: Record<AiRequirementMatch['status'], { label: string; cls: string }> = {
@@ -23,14 +26,27 @@ const THEME = {
   },
 } as const;
 
-export function TalentLensAiPanel({ resumeText, jdText, roleTitle }: { resumeText: string; jdText: string; roleTitle: string; variant?: 'classic' }) {
+interface TalentLensAiPanelProps {
+  resumeText: string;
+  /** The same role text the engine scores, so every quote can be placed. */
+  jdText: string;
+  roleTitle: string;
+  /** The Fit score on screen, or null when the role is not scored. */
+  score: number | null;
+  onReading: (reading: AiEvidenceInput) => void;
+}
+
+export function TalentLensAiPanel({ resumeText, jdText, roleTitle, score, onReading }: TalentLensAiPanelProps) {
   const t = THEME.classic;
   const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle');
   const [outcome, setOutcome] = useState<AiEvidenceOutcome | null>(null);
+  const [before, setBefore] = useState<number | null>(null);
 
   const run = async () => {
     setState('loading');
-    const o = await requestAiEvidence(resumeText, jdText);
+    const o = await requestAiEvidence(repairResumeText(resumeText), jdText);
+    setBefore(score);
+    if (o.ok) onReading({ provider: o.provider, model: o.model, extraction: o.extraction });
     setOutcome(o);
     setState('done');
   };
@@ -50,7 +66,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle }: { resumeTex
             Read this match with AI
           </h3>
           <p className={`mt-1.5 text-[14px] leading-relaxed ${t.body}`}>
-            A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your TalentLens score doesn&apos;t change.
+            A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your score is then worked out again with the lines it found.
           </p>
         </div>
         {state !== 'done' && (
@@ -82,6 +98,15 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle }: { resumeTex
 
       {ok && (
         <div className="mt-6">
+          <p role="status" className={`mb-4 text-[15px] ${t.title}`}>
+            {score === null
+              ? 'This role still cannot be scored fairly.'
+              : before === null
+                ? `With the AI reading, this role can be scored: ${score} out of 100.`
+                : before === score
+                  ? `The AI reading agrees with your score: ${score} out of 100.`
+                  : `Your score was ${before}. With the AI reading it is ${score} out of 100.`}
+          </p>
           <div className="grid grid-cols-3 gap-3">
             {(['demonstrated', 'mentioned', 'missing'] as const).map((s) => (
               <div key={s} className={`rounded-lg border p-4 ${t.tile}`}>
@@ -105,7 +130,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle }: { resumeTex
           <p className={`mt-4 text-[12.5px] leading-relaxed ${t.body}`}>
             AI reading by {aiReadingSource(ok.provider, ok.model)}. Every quote was checked word for word against your resume
             {ok.droppedClaims > 0 ? `; ${ok.droppedClaims} claim${ok.droppedClaims > 1 ? 's' : ''} that didn't match were dropped` : ''}
-            {ok.downgradedClaims > 0 ? `, and ${ok.downgradedClaims} backed only by your skills list were marked "Listed only"` : ''}. AI can still misread; the rule-based score above is the one TalentLens uses.
+            {ok.downgradedClaims > 0 ? `, and ${ok.downgradedClaims} backed only by your skills list were marked "Listed only"` : ''}. AI can still misread, so a skill it found only in your wording earns part credit and is marked unsure. Name the skill in that line to earn the rest.
           </p>
         </div>
       )}

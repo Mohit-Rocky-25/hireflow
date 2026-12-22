@@ -41,17 +41,17 @@ resume file ──► parse (pdf.js / Mammoth) ──► sections + lines
 job post    ──► tag sentences: Required / Preferred / Duty / Eligibility / Context
                     │
                     ▼
-        V5 evidence layer: taxonomy (388 skills), aliases, OR groups,
+        V5 evidence layer: taxonomy (517 skills), aliases, OR groups,
         negation, bare-list detection, quote checks
                     │            ▲
-                    │            └── optional AI quotes ──► evidence lock
+                    │            └── optional AI reading ──► checked in V6 (aiRows.ts)
                     ▼
         V6: evidence level per requirement → Fit, grade, range, Fix first
 ```
 
-The **evidence lock** (`src/features/ats/v6/levels.ts`) accepts an AI quote only when it is verbatim on one
-resume line, the rule engine independently finds the skill in that line, and it meets the minimum length in
-`src/config/aiPipeline.ts`. Rejected quotes never change a score.
+The AI reading (`src/features/ats/v6/aiRows.ts`) may raise a row shown in other words, or add a requirement the
+skill list does not know. Its quote must be verbatim in the resume, a tool must be named, and AI-read rows are
+always marked unsure. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
 
 V6 parameters live in `V6_PARAMS` (`src/features/ats/v6/params.ts`). They change only with calibration
 results from `scripts/v6/fit-params.ts` or explicit owner approval.

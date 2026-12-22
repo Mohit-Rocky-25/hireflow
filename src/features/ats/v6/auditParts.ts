@@ -6,7 +6,7 @@
 import type { Gap, ScoreBreakdownItem } from '@/domain/types';
 import { makeGapId } from '@/domain/ids';
 import { groupScores } from './score';
-import { LEVEL_LABEL, TAG_LABEL } from './labels';
+import { LEVEL_LABEL, levelText, TAG_LABEL } from './labels';
 import type { RoasterReportV6 } from './types';
 
 const SEVERITY = { required: 3, preferred: 2, duties: 1 } as const;
@@ -50,7 +50,7 @@ export function v6AuditParts(v6: RoasterReportV6): V6AuditParts {
       category: 'skill',
       label: r.level === 'listed' ? `${r.label} (only listed)` : r.label,
       severity: SEVERITY[r.tag] as 1 | 2 | 3,
-      detail: `${TAG_LABEL[r.tag]}: ${LEVEL_LABEL[r.level]}. ${r.fix ?? ''}`.trim(),
+      detail: `${TAG_LABEL[r.tag]}: ${levelText(r)}. ${r.fix ?? ''}`.trim(),
     });
   }
   for (const c of v6.qualityChecks.filter((q) => q.score < 1)) {

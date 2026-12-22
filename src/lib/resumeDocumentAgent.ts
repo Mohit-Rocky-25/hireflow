@@ -47,15 +47,15 @@ export interface DocumentAnalysisReport {
 const RESUME_SECTION_PATTERNS = [
   {
     name: 'Experience',
-    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:(?:work|professional|employment|industry|internship|career)\s+)?(?:experience|history|background)\b/i,
+    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:(?:(?:work|working|professional|employment|industry|internship|career|relevant|job|teaching|clinical|sales)\s+)?(?:experience|history|background)|company\s+details|organi[sz]ations?\s+worked|employment|job\s+(?:profile|responsibilit(?:y|ies)|duties)|(?:key\s+)?responsibilities|roles?\s+(?:and|&)\s+responsibilities)\b/i,
   },
   {
     name: 'Education',
-    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:education|academics?|educational\s+qualifications?|academic\s+background|degrees?)\b/i,
+    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:education(?:al)?|academics?|academic\s+(?:background|qualifications?|details|record)|qualifications?|degrees?|schooling)\b/i,
   },
   {
     name: 'Skills',
-    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:(?:technical|core|professional|key)\s+)?(?:skills|technologies|proficiencies|tools\s+&?\s+technologies|tech\s+stack)\b/i,
+    regex: /(?:^|[\r\n])\s*(?:[#*=-]+\s*)?(?:(?:technical|core|professional|key|personal|computer|it|soft|other|additional|language)\s+)?(?:skills?|strengths|competenc(?:y|ies)|areas?\s+of\s+expertise|expertise|technologies|proficiencies|tools\s+&?\s+technologies|tech\s+stack)\b/i,
   },
   {
     name: 'Projects',
@@ -127,6 +127,12 @@ const NON_RESUME_DETECTORS: Array<{
 ];
 
 /**
+ * Words that resumes of any field use: an electrician's or a nurse's resume is as much a resume as an
+ * engineer's.
+ */
+const ANY_FIELD_TOKENS_REGEX = /\b(?:manager|supervisor|officer|executive|assistant|associate|coordinator|consultant|administrator|accountant|teacher|lecturer|tutor|trainer|coach|nurse|doctor|pharmacist|technician|electrician|mechanic|operator|driver|chef|cashier|receptionist|clerk|advocate|lawyer|designer|artist|writer|editor|salesman|representative|recruiter|auditor|surveyor|draughtsman|draftsman|civil|mechanical|electrical|electronics|commerce|arts|science|bachelor'?s?|master'?s?|diploma|certificate|certified|certification|mba|b\.?com|m\.?com|b\.?sc|m\.?sc|b\.?a|b\.?ed|llb|iti|hsc|ssc|10th|12th|ltd|limited|company|clients?|customers?|patients?|students|team|sales|marketing|accounts|hr|payroll|warehouse|stock|site|maintenance|responsibilit(?:y|ies)|responsible|duties|handling|handled|training|reports?|communication|leadership|ms\s+office|excel|languages?\s+known|date\s+of\s+birth|declaration|hobbies|references?)\b/gi;
+
+/**
  * Common engineering & professional keywords.
  */
 const CAREER_TOKENS_REGEX = /\b(?:software|engineer|developer|architect|analyst|intern|internship|student|university|institute|college|school|degree|b\.?tech|b\.?e\.?|b\.?s\.?|m\.?s\.?|m\.?tech|bca|mca|gpa|cgpa|experience|worked|built|developed|designed|implemented|architected|managed|led|spearheaded|optimized|scaled|refactored|automated|tested|deployed|skills|programming|coding|frontend|backend|fullstack|devops|database|cloud|api|rest|graphql|git|github|gitlab|python|java|c\+\+|golang|javascript|typescript|react|angular|vue|node|express|spring|django|flask|fastapi|sql|postgres|postgresql|mongodb|redis|docker|kubernetes|aws|azure|gcp|linux|html|css|tailwind)\b/gi;
@@ -139,7 +145,7 @@ const CHRONO_DATE_REGEX = /\b(?:(?:19|20)\d{2}\s*(?:-|–|—|to)\s*(?:(?:19|20)
 /**
  * Action verbs typical of resume experience bullet points.
  */
-const ACTION_VERBS_REGEX = /\b(?:developed|built|architected|designed|engineered|created|implemented|optimized|scaled|managed|led|spearheaded|reduced|increased|improved|automated|tested|maintained|deployed|refactored|collaborated)\b/gi;
+const ACTION_VERBS_REGEX = /\b(?:developed|built|architected|designed|engineered|created|implemented|optimized|scaled|managed|led|spearheaded|reduced|increased|improved|automated|tested|maintained|deployed|refactored|collaborated|handled|handling|coordinat(?:ed|ing)|co-ordinat(?:ed|ing|ion)|prepar(?:ed|ing|ation)|supervis(?:ed|ing)|train(?:ed|ing)|conduct(?:ed|ing)|monitor(?:ed|ing)|organi[sz](?:ed|ing)|assist(?:ed|ing)?|perform(?:ed|ing)?|provid(?:ed|ing)|taught|teaching|sold|selling|served|serving|achiev(?:ed|ing)|resolv(?:ed|ing)|creating|managing|leading|maintaining|developing|working|worked)\b/gi;
 
 /**
  * High-Level Reading & Document Classification Agent:
@@ -169,7 +175,7 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
       dateMatchesCount: 0,
       careerTokenCount: 0,
       actionVerbCount: 0,
-      refusalReason: `Document contains only ${wordCount} words. A technical resume requires at least 40+ words detailing work history, education, or skills.`,
+      refusalReason: `Document contains only ${wordCount} words. A resume needs at least 40 words on your work, education or skills.`,
       diagnostics: ['Word count below minimum evaluation threshold (30 words).'],
     };
   }
@@ -227,7 +233,7 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   const actionVerbMatches = clean.match(ACTION_VERBS_REGEX) || [];
   const actionVerbCount = actionVerbMatches.length;
 
-  const careerMatches = clean.match(CAREER_TOKENS_REGEX) || [];
+  const careerMatches = [...(clean.match(CAREER_TOKENS_REGEX) || []), ...(clean.match(ANY_FIELD_TOKENS_REGEX) || [])];
   const careerTokenCount = careerMatches.length;
   const uniqueCareerTokens = new Set(careerMatches.map((t) => t.toLowerCase()));
 
@@ -276,7 +282,12 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   let documentType: DetectedDocumentType = 'general_unstructured_text';
   let documentTypeLabel = 'Unstructured Document';
 
-  if (detectedAntiPattern && confidenceScore < 50) {
+  // A payments developer writes "invoice" and "payment method", a researcher writes "references": when the
+  // document has a resume's own sections, those words are its subject, not its kind.
+  const ownSections = ['Experience', 'Education', 'Skills'].filter((x) => sectionsFound.includes(x)).length;
+  const readsAsResume = ownSections >= 2 && uniqueCareerTokens.size >= 6 && (hasChronologicalDates || contactSignals.hasEmail || actionVerbCount >= 3);
+
+  if (detectedAntiPattern && confidenceScore < 50 && !readsAsResume) {
     isValidResume = false;
     documentType = detectedAntiPattern.type;
     documentTypeLabel = detectedAntiPattern.label;
@@ -291,7 +302,7 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   ) {
     isValidResume = true;
     documentType = 'resume';
-    documentTypeLabel = 'Technical Resume / CV';
+    documentTypeLabel = 'Resume / CV';
   } else {
     isValidResume = false;
     documentType = detectedAntiPattern ? detectedAntiPattern.type : 'general_unstructured_text';
@@ -302,18 +313,18 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   let refusalReason: string | undefined = undefined;
   if (!isValidResume) {
     if (detectedAntiPattern) {
-      refusalReason = `Document classified as a ${detectedAntiPattern.label}. HireFlo strictly refuses to compute speculative scores or placement predictions on non-resume text.`;
+      refusalReason = `This looks like a different kind of document (${detectedAntiPattern.label}), so it was not scored. Upload or paste your resume.`;
       diagnostics.push(refusalReason);
     } else if (sectionsFound.length === 0) {
       refusalReason = `No recognized resume sections found (missing ${missingCoreSections.join(', ')}). A resume must be organized with standard headings detailing your background.`;
       diagnostics.push(refusalReason);
       diagnostics.push('Missing standardized sections: Experience, Education, Skills, or Projects.');
     } else if (uniqueCareerTokens.size < 3) {
-      refusalReason = 'Document lacks technical competencies and engineering vocabulary necessary to evaluate role readiness.';
+      refusalReason = 'This text does not say enough about your work, studies or skills to be read as a resume.';
       diagnostics.push(refusalReason);
-      diagnostics.push('Insufficient career tokens found (minimum 3 unique technical skills or roles required).');
+      diagnostics.push('Fewer than 3 words about a job, a degree or a skill were found.');
     } else {
-      refusalReason = 'Document does not contain sufficient resume structure, employment timeline, or educational qualifications.';
+      refusalReason = 'This text does not read as a resume yet. Add your work or projects, education and skills under clear headings.';
       diagnostics.push(refusalReason);
       diagnostics.push('Lacks chronological employment anchors or structured educational milestones.');
     }

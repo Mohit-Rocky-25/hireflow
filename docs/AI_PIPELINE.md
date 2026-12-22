@@ -2,21 +2,36 @@
 
 HireFlow's optional AI reading (ATS Resume Roaster and TalentLens) runs on the server route
 `POST /api/ats/extract`. It is built to run on free API keys only, to take any number of keys
-across several providers, and to fall back to the rule engine whenever no key can answer. The
-rule engine is always the score of record; the AI only adds evidence, and every quote it returns
-is checked word for word against the resume and JD before it is used.
+across several providers, and to fall back to the rule engine whenever no key can answer. Both
+tools score through the same engine and the same checks. Every quote the AI returns is checked
+word for word against the resume and JD before it is used.
 
-## Evidence lock
+## The AI reads, the rules check
 
-AI answers are treated as suggestions. Before an AI quote can raise a requirement's evidence level, V6
-(`src/features/ats/v6/levels.ts`) checks that:
+Owner decision, 22 Dec 2026. `src/features/ats/v6/aiRows.ts` lets a checked reading do two things:
 
-1. the quote appears verbatim within a single line of the resume;
-2. the rule engine's own skill scan finds the requirement's skill (or an accepted alternative or child skill) in that quote;
-3. the quote has at least `minQuoteChars` characters and `minQuoteWords` words (`src/config/aiPipeline.ts`).
+1. **Raise a row the rules left low**, when the quoted line shows the skill in other words
+   ("Carry the pager and write the review after each outage" for incident response).
+2. **Add a row for a requirement the skill list has no entry for**, so a pastry chef or a pharma QA
+   officer can be scored too. At most `maxAiRows` rows.
 
-A quote that fails any check is dropped and the requirement shows that an AI reading was not counted.
-`tests/ats/v6/aiEvidenceLock.test.ts` feeds the engine fabricated and loosely worded AI answers to keep this true.
+What it can never do, whatever the AI says:
+
+- use a quote that is not in the resume, or a requirement that is not in the post;
+- credit a **tool** the resume never names. Only ways of working can be shown in other words;
+- count a line that says "not", "learning" or "planned", or a line written as an instruction;
+- give more than project-level credit when the quoted line does not name the skill;
+- back more than `maxLineReuse` rows with one resume line, or use more than `maxWordFree` links that
+  share no words;
+- lower or remove anything the rules found.
+
+Every AI-read row is marked "read by AI" and "unsure", so the score range shows the result without it.
+The older **evidence lock** in `src/features/ats/v6/levels.ts` still guards the rules' own path: an AI quote
+there counts only when the engine finds the skill's name in it. Limits are in `src/config/aiPipeline.ts`;
+tests are `tests/ats/v6/aiReading.test.ts` and `tests/ats/v6/aiEvidenceLock.test.ts`.
+
+When AI reading is off or busy, a job that is mostly described in a person's own words (nursing, teaching,
+site work) shows "Not scored" with the reason, instead of a low number built from names alone.
 
 Only signed-in users can use AI reading; the server verifies the Supabase access token on every request.
 
@@ -55,7 +70,7 @@ openrouter`, then any custom providers).
 | Timeout | Moves on |
 | Unreadable or unverifiable answer | Moves on (no rest) |
 
-Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (4) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
+Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (6) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
 The browser waits 30 s and the Vercel function may run 30 s (`vercel.json`).
 
 ## Free providers and why
@@ -67,8 +82,8 @@ from other providers.
 
 | Provider | Variables | Default model(s) | Free limits (approx.) | Notes |
 | --- | --- | --- | --- | --- |
-| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite` | ~15 requests/min per project, daily cap per project | Native JSON schema output. Free tier may use content to improve Google products. |
-| Groq | `GROQ_API_KEY(S)`, `GROQ_MODELS` | `openai/gpt-oss-120b` | 30 requests/min, 1,000/day, 8K tokens/min per org | Very fast; long resume + JD pairs skip it (token limit). |
+| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` | ~15 requests/min and ~500/day for each model, per project | Native JSON schema output. Free tier may use content to improve Google products. |
+| Groq | `GROQ_API_KEY(S)`, `GROQ_MODELS` | `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b` | 10 requests/min, 100/day, 8K tokens/min, 200K tokens/day for each model, per org (cut in December 2026) | Very fast; long resume + JD pairs skip it (token limit). |
 | Cerebras | `CEREBRAS_API_KEY(S)`, `CEREBRAS_MODELS` | `qwen-3.8-27b`, `gpt-oss-120b` | Free trial; per-model limits per org | Large context. |
 | Mistral | `MISTRAL_API_KEY(S)`, `MISTRAL_MODELS` | `mistral-small-latest` | ~1 request/s, large monthly token budget | Free "Experiment" plan may use requests for training. |
 | OpenRouter | `OPENROUTER_API_KEY(S)`, `OPENROUTER_MODELS` | none (you name them) | 20 requests/min, 50/day for free models | Only model ids ending in `:free` are accepted, so it can never bill. Some free models' hosts log prompts. |
@@ -99,7 +114,7 @@ Routing:
 
 - `AI_PROVIDER_ORDER` (default `gemini,groq,cerebras,mistral,openrouter`)
 - `AI_PROVIDERS_DISABLED` (comma list)
-- `AI_MAX_ATTEMPTS` (4, 1 to 12), `AI_TOTAL_TIMEOUT_MS` (25000), `AI_ATTEMPT_TIMEOUT_MS` (20000)
+- `AI_MAX_ATTEMPTS` (6, 1 to 12), `AI_TOTAL_TIMEOUT_MS` (25000), `AI_ATTEMPT_TIMEOUT_MS` (20000)
 - `AI_RETRY_DELAY_MS` (1500; `GEMINI_RETRY_DELAY_MS` also accepted)
 - `AI_INSTANCE_CALLS_PER_MINUTE` (default: 80% of the summed per-minute limits, 12 to 120)
 
@@ -108,8 +123,19 @@ Shared state (optional, Upstash Redis free tier: 500K commands/month, no card):
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or Vercel KV's `KV_REST_API_URL`,
   `KV_REST_API_TOKEN`). With these, every server shares key rests and daily counts, and the
   daily caps below apply. Without them, each server keeps its own.
-- `AI_DAILY_LIMIT` (400 scans per UTC day for the whole site) and `AI_DAILY_LIMIT_PER_VISITOR`
-  (25). Raise `AI_DAILY_LIMIT` as you add keys.
+- `AI_DAILY_LIMIT` (whole site) and `AI_DAILY_LIMIT_PER_VISITOR` (one signed-in person), per UTC
+  day. Leave them unset, or set `auto`, and they follow the keys (`AI_PIPELINE.dailyLimits`): the
+  site gets 90% of what the keys can give (never under 400) and one person gets 5% of that (40 to
+  100). A number here is used as it is, so an old number keeps the limits low after keys are added.
+
+What one key counts for: Gemini 1,000 readings a day (two models x 500), Groq 105 (three models x
+35, from the 200K tokens a day), OpenRouter 45 per named model. Cerebras and Mistral publish no
+daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 900
+for the site and 45 a person; 3 Gemini keys + 1 Groq key = 2,794 and 100.
+
+The server cannot tell when two keys share a project, so keys of one project are counted twice.
+Nothing breaks: the provider refuses, the router moves on, and at the end the rules do the scan.
+A scan that no AI service answered is not counted.
 
 All of these are server-side only. Never prefix them with `VITE_`. The server reads only these
 prefixes (`src/server/ai/env.ts`); other secrets are never passed to the AI code. Keys are never

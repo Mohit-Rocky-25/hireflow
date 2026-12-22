@@ -173,6 +173,9 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'professional certifications': 'certifications',
   'courses & certifications': 'certifications',
   // Headings common on Indian campus and service-company resumes
+  'company details': 'experience',
+  'skill details': 'skills',
+  'technical strengths': 'skills',
   'work exp': 'experience',
   'professional exp': 'experience',
   'job experience': 'experience',

@@ -23,9 +23,16 @@ export function escapeRegex(str: string): string {
  * Token-boundary matcher supporting trailing sentence punctuation (e.g. "Kotlin.", "C++.", "Node.js.", "CI/CD.")
  * while blocking false substring/extension matches ("Node" in "Node.js", "Java" in "JavaScript", ".NET" in "ASP.NET", ".py", "c" in "c++").
  */
+const TOKEN_REGEX_CACHE = new Map<string, RegExp>();
+
+/** One pattern per skill name, built once: a scan asks for the same few thousand names on every line. */
 export function buildTokenRegex(term: string): RegExp {
+  const cached = TOKEN_REGEX_CACHE.get(term);
+  if (cached) return cached;
   const escaped = escapeRegex(term);
-  return new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
+  const re = new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
+  TOKEN_REGEX_CACHE.set(term, re);
+  return re;
 }
 
 // Action verbs classified by contribution level

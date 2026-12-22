@@ -8,6 +8,8 @@ import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
+import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+import { misspelledMentions } from './spelling';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
@@ -31,7 +33,7 @@ function campusDegreeLine(sections: ParsedSection[]): string | null {
 export const NOT_SCORED_SKILLS: ReadonlySet<string> = new Set(['communication_skills']);
 const NOT_SCORED_FIX = 'Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.';
 
-function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
+export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): string | null {
   switch (level) {
     case 'missing':
       return tag === 'duties'
@@ -75,11 +77,12 @@ export interface ResumeSkillProfile {
   bareLines: Set<string>;
 }
 
-export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>): ResumeSkillProfile {
+export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>, countProfessional = true): ResumeSkillProfile {
   let evidenced = 0;
   let listedOnly = 0;
   const bareLines = new Set<string>();
   for (const [skillId, mentions] of mentionIndex) {
+    if (!countProfessional && PROFESSIONAL_SKILL_IDS.has(skillId)) continue;
     for (const m of mentions) if (m.bareList) bareLines.add(m.line);
     const used = mentions.filter((m) => !isNotUsageOf(new Set([skillId]), m.line));
     if (used.length === 0) continue;
@@ -87,6 +90,26 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>): 
     else listedOnly++;
   }
   return { evidenced, listedOnly, bareLines };
+}
+
+const RANKS: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+
+/** Skill ids that name the same thing in the two halves of the taxonomy. */
+const SAME_SKILL: ReadonlyArray<ReadonlySet<string>> = [
+  new Set(['etl', 'etl_pipelines']),
+  new Set(['linux', 'linux_cli', 'linux_sysadmin']),
+  new Set(['application_security', 'owasp_appsec']),
+];
+
+function sameNeed(a: RequirementRow, b: RequirementRow): boolean {
+  if (a.skillIds.length === 1 && b.skillIds.length === 1) {
+    return SAME_SKILL.some((s) => s.has(a.skillIds[0]) && s.has(b.skillIds[0]));
+  }
+  if (a.tag !== b.tag || a.skillIds.length < 2 || b.skillIds.length < 2) return false;
+  // One either/or list inside the other, written on neighbouring lines.
+  const small = a.skillIds.length <= b.skillIds.length ? a : b;
+  const big = small === a ? b : a;
+  return small.jdQuote === big.jdQuote && small.skillIds.every((id) => big.skillIds.includes(id));
 }
 
 export function buildRequirementRows(
@@ -133,6 +156,19 @@ export function buildRequirementRows(
     const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
     const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
+    // "Kuberenetes", "Recruitement": named, with a slip any reader sees through.
+    if (lv.level === 'missing') {
+      const slips = misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line));
+      const best = slips.sort((a, b) => RANKS[levelOfSection(b.section)] - RANKS[levelOfSection(a.section)])[0];
+      if (best) {
+        Object.assign(lv, {
+          level: levelOfSection(best.section),
+          quote: best.line,
+          unsure: true,
+          advice: [{ kind: 'implied' as const, text: `Your resume says "${best.written}". Correct it to ${best.name}, or an employer's search for ${best.name} will miss you.` }],
+        });
+      }
+    }
     // Mass campus post: the CS degree in Education is listed evidence for CS fundamentals.
     if (jd.jdKind === 'mass_campus' && lv.level === 'missing' && ids.some((id) => CAMPUS_FUNDAMENTALS.has(id))) {
       const degree = campusDegreeLine(sections);
@@ -157,7 +193,6 @@ export function buildRequirementRows(
   }
 
   // A single skill written inside an OR group on the same line is part of that group, not a second row.
-  const RANKS: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
   const groups = rows.filter((r) => r.skillIds.length > 1);
   const merged = rows.filter((r) => {
     if (r.skillIds.length > 1) return true;
@@ -170,5 +205,16 @@ export function buildRequirementRows(
   });
 
   const tagOrder: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
-  return merged.sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag]);
+  // "ETL" and "ETL pipelines", "Linux" and "Linux command line", or two either/or lines answered by the
+  // same skill ask for one thing: the strongest place the post asks for it, at the best level shown.
+  const kept: RequirementRow[] = [];
+  for (const r of [...merged].sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag])) {
+    const twin = kept.find((k) => sameNeed(k, r));
+    if (!twin) {
+      kept.push(r);
+    } else if (RANKS[r.level] > RANKS[twin.level]) {
+      Object.assign(twin, { level: r.level, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
+    }
+  }
+  return kept.sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag]);
 }

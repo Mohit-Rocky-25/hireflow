@@ -28,6 +28,21 @@ export const AI_PIPELINE = {
    */
   minQuoteChars: 12,
   minQuoteWords: 2,
+  /**
+   * AI scoring in V6 (owner decision, 22 Dec 2026: the AI may count, our rules check it; v6/aiRows.ts).
+   * maxAiRows: requirements only the AI could read that one report may add. fewRuleRows: below this many
+   * rule rows, duty lines the AI read may be added too. maxLineReuse: how many AI-read rows one resume
+   * line may back. maxWordFree: AI links with no word in common, each worth "project" at most.
+   */
+  maxAiRows: 12,
+  maxAiRowsWhenRulesRead: 6,
+  fewRuleRows: 6,
+  maxLineReuse: 3,
+  maxWordFree: 10,
+  /** A resume line this long that repeats this share of the post's word runs is a copy, not evidence. */
+  copyMinWords: 8,
+  copyRunWords: 5,
+  copyShare: 0.7,
   /** Client timeout for the AI call; after it the scan runs on rules alone. */
   requestTimeoutMs: 30_000,
   /** Successful AI readings kept per browser session, keyed by resume + JD. */
@@ -37,8 +52,11 @@ export const AI_PIPELINE = {
   /** Server: Gemini calls allowed per minute per instance, under the free tier's limit, so a burst of
    *  users gets a clear "busy, rules used" answer instead of a provider error for everyone. */
   serverCallsPerMinute: 12,
-  /** Shared across all servers (Upstash Redis): AI calls per UTC day for the whole site. Override with AI_DAILY_LIMIT. */
-  dailyCallLimit: 400,
-  /** Shared across all servers: AI calls per visitor per UTC day. Override with AI_DAILY_LIMIT_PER_VISITOR. */
-  dailyCallLimitPerVisitor: 25,
+  /**
+   * Daily AI readings, shared across all servers (Upstash Redis). They follow the free keys that are set
+   * (src/server/ai/config.ts), so adding a key raises them without a code change. The site may use
+   * siteShare of what the keys can give; one person may use personShare of that, between the two bounds.
+   * AI_DAILY_LIMIT and AI_DAILY_LIMIT_PER_VISITOR replace them with a fixed number.
+   */
+  dailyLimits: { siteShare: 0.9, siteMin: 400, personShare: 0.05, personMin: 40, personMax: 100 },
 } as const;
