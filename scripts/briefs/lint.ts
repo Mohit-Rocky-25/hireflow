@@ -44,6 +44,33 @@ const COMPANY_INTERVIEW_CLAIM_RE = /\b(asked at|commonly asked by|favorite quest
 const LEGACY_DUPLICATE_FIELDS = ['useCases', 'recruiterSignal', 'problemItSolves', 'architecture', 'scaleTargets', 'verificationRubric'];
 const PREFILLED_RESULT_RE = /\b\d+(?:\.\d+)?%|\b\d+x\b|\b\d+\s*(?:ms|rps|req\/s|ops\/s|qps|events\/s|orders\/s|mb\/s|gb\/s|k\+|million|billion)\b/i;
 
+/** Reader-facing prose of a brief as [field, text] pairs (links, safety notes and short labels are left out). */
+function briefProse(b: any): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const visit = (field: string, v: unknown) => {
+    if (typeof v === 'string') out.push([field, v]);
+    else if (Array.isArray(v)) v.forEach((x) => visit(field, x));
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) visit(field, x);
+  };
+  for (const f of ['summary', 'plainIntro', 'whoItsFor', 'problemStatement', 'useCaseList', 'hardParts', 'architectureDetail', 'selfChecks', 'suggestedTargets', 'stretchGoals', 'interviewTalkingPoints', 'recruiterSignalList', 'portfolioBulletFormula', 'milestones']) visit(f, b[f]);
+  for (const f of ['conceptReferences', 'interviewConcepts']) for (const c of b[f] ?? []) visit(f, c?.concept);
+  return out;
+}
+
+const sharedProseCache = new WeakMap<any[], Map<string, number>>();
+/** How many briefs contain each sentence of 45+ characters. */
+function sharedProse(all: any[]): Map<string, number> {
+  const cached = sharedProseCache.get(all);
+  if (cached) return cached;
+  const counts = new Map<string, number>();
+  for (const b of all) {
+    const own = new Set(briefProse(b).map(([, t]) => t.trim()).filter((t) => t.length >= 45));
+    for (const t of own) counts.set(t, (counts.get(t) ?? 0) + 1);
+  }
+  sharedProseCache.set(all, counts);
+  return counts;
+}
+
 function isValidHttpSource(s: any): string | null {
   if (!s || typeof s !== 'object') return 'Source entry is not an object';
   if (!s.title || !s.publisher || !s.url) return 'Source missing title, publisher, or url';
@@ -402,6 +429,29 @@ export const LINT_RULES: LintRule[] = [
         if (!/\d/.test(s) && !/no fixed/i.test(s)) fail(s.slice(0, 60), 'Target needs a number, or must say there is no fixed number');
         if (!/Measure:\s*\S/.test(s)) fail(s.slice(0, 60), 'Target must end with "Measure: <how to measure it>"');
       }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-TEXT-HYGIENE',
+    defectClass: 'C-V3-TEXT-HYGIENE',
+    severity: 'S1',
+    rationale: 'No cut-off sentences, no tool listed twice, and no paragraph copied into three or more briefs',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const out: LintFinding[] = [];
+      const fail = (field: string, quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-TEXT-HYGIENE', defectClass: 'C-V3-TEXT-HYGIENE', severity: 'S1', field, quote: quote.slice(0, 80), message, falsePositiveRisk: 'low' });
+      const shared = sharedProse(ctx.allBriefs);
+      for (const [field, text] of briefProse(b)) {
+        if (/\u2026\s*$/.test(text)) fail(field, text.slice(-80), 'Text is cut off (ends with an ellipsis)');
+        const count = shared.get(text.trim()) ?? 0;
+        if (count > 2) fail(field, text, `Same text appears in ${count} briefs; write it for this project`);
+      }
+      const stack: string[] = (Array.isArray(b.techStack) ? b.techStack : []).map((t: unknown) => String(t).trim().toLowerCase());
+      const twice = stack.find((t, i) => stack.indexOf(t) !== i);
+      if (twice) fail('techStack', twice, 'Tool is listed twice');
       return out;
     },
   },

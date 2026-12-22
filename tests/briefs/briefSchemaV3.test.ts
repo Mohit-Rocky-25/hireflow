@@ -85,6 +85,10 @@ describe('HireFlow Brief Method v3 schema', () => {
         expect(t, `${b.id}: target "${t}"`).toMatch(/\d|no fixed/i);
         expect(t, `${b.id}: target "${t}"`).toMatch(/Measure:\s*\S/);
       }
+      expect(new Set(b.techStack.map((x: string) => x.toLowerCase())).size, `${b.id}: tool listed twice`).toBe(b.techStack.length);
+      for (const c of [...b.conceptReferences, ...b.interviewConcepts]) {
+        expect(c.concept, `${b.id}: cut-off concept`).not.toMatch(/\u2026\s*$/);
+      }
       expect(b.provenance.humanReviews).toEqual([]);
       const badge = getBriefEvidenceLevel(b, (demand as any)[b.id]);
       expect(['anchored-demand-backed', 'anchored']).toContain(badge);
