@@ -59,6 +59,17 @@ describe('HireFlow Brief Method v3 schema', () => {
         expect(ids.has(prereq), `${b.id}: unknown prereq ${prereq}`).toBe(true);
         expect(prereq).not.toBe(b.id);
       }
+      const introWords = String(b.plainIntro || '').trim().split(/\s+/).filter(Boolean).length;
+      expect(introWords, `${b.id}: plainIntro words`).toBeGreaterThanOrEqual(30);
+      expect(introWords, `${b.id}: plainIntro words`).toBeLessThanOrEqual(90);
+      expect(b.similarProjects?.length, `${b.id}: similarProjects`).toBeGreaterThanOrEqual(2);
+      expect(b.similarProjects?.length, `${b.id}: similarProjects`).toBeLessThanOrEqual(3);
+      for (const p of b.similarProjects) {
+        expect(p.url).toMatch(/^https:\/\//);
+        expect(p.checkedAt, `${b.id}: ${p.url} checkedAt`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeGreaterThanOrEqual(200);
+        expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeLessThan(400);
+      }
       expect(b.provenance.humanReviews).toEqual([]);
       const badge = getBriefEvidenceLevel(b, (demand as any)[b.id]);
       expect(['anchored-demand-backed', 'anchored']).toContain(badge);

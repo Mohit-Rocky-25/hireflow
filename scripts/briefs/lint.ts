@@ -332,6 +332,52 @@ export const LINT_RULES: LintRule[] = [
     },
   },
   {
+    id: 'RULE-V3-PLAIN-INTRO',
+    defectClass: 'C-V3-PLAIN-INTRO',
+    severity: 'S1',
+    rationale: 'Every brief opens with a 30–90 word explanation a student new to the topic can follow',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const words = String(b.plainIntro || '').trim().split(/\s+/).filter(Boolean).length;
+      if (words >= 30 && words <= 90) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-V3-PLAIN-INTRO',
+        defectClass: 'C-V3-PLAIN-INTRO',
+        severity: 'S1',
+        field: 'plainIntro',
+        quote: String(b.plainIntro || 'missing').slice(0, 60),
+        message: `plainIntro must be 30–90 words (got ${words})`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
+  {
+    id: 'RULE-V3-SIMILAR-PROJECTS',
+    defectClass: 'C-V3-SIMILAR-PROJECTS',
+    severity: 'S1',
+    rationale: 'Every brief points to 2–3 real projects people have already built, each with a checked live link',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const list = Array.isArray(b.similarProjects) ? b.similarProjects : [];
+      const out: LintFinding[] = [];
+      const fail = (quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-SIMILAR-PROJECTS', defectClass: 'C-V3-SIMILAR-PROJECTS', severity: 'S1', field: 'similarProjects', quote, message, falsePositiveRisk: 'low' });
+      if (list.length < 2 || list.length > 3) fail(String(list.length), `similarProjects must list 2–3 real projects (got ${list.length})`);
+      for (const p of list) {
+        if (!p?.name || !p?.description || !p?.url) { fail(p?.url || 'missing', 'Similar project needs name, description and url'); continue; }
+        let host = '';
+        try { host = new URL(p.url).hostname; } catch { fail(p.url, 'Invalid URL'); continue; }
+        if (DISALLOWED_PRIMARY_HOSTS.test(host)) fail(p.url, `Not an official project page: ${host}`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checkedAt || '')) fail(p.url, 'Similar project link has no checkedAt from a real link check');
+        if (typeof p.httpStatus !== 'number' || p.httpStatus < 200 || p.httpStatus >= 400) fail(p.url, `Similar project link not verified live (httpStatus ${p.httpStatus})`);
+      }
+      return out;
+    },
+  },
+  {
     id: 'RULE-V3-RELEVANCE',
     defectClass: 'C-V3-OFF-TOPIC-EVIDENCE',
     severity: 'S1',

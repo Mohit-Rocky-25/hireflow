@@ -121,12 +121,14 @@ if (fs.existsSync(BRIEFS_PATH)) {
     id: string;
     realWorldAnchor?: { sources?: Array<{ url?: string }> };
     conceptReferences?: Array<{ sources?: Array<{ url?: string }> }>;
+    similarProjects?: Array<{ url?: string }>;
   }>>(BRIEFS_PATH, []);
   for (const b of briefs) {
     for (const s of b.realWorldAnchor?.sources ?? []) addBriefLink(s.url, `Brief anchor: ${b.id}`);
     for (const ref of b.conceptReferences ?? []) {
       for (const s of ref.sources ?? []) addBriefLink(s.url, `Brief ref: ${b.id}`);
     }
+    for (const p of b.similarProjects ?? []) addBriefLink(p.url, `Brief similar project: ${b.id}`);
   }
 }
 

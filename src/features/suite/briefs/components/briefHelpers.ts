@@ -47,6 +47,7 @@ export function buildBriefText(brief: ProjectBrief): string {
     `Est. time : ${brief.estimatedHours} hours`,
     `Tech stack: ${brief.techStack.join(', ')}`,
     ...(brief.summary ? ['', brief.summary] : []),
+    ...section('IN SIMPLE WORDS', brief.plainIntro ? [brief.plainIntro] : []),
     ...section('REAL-WORLD ANCHOR', anchor
       ? [
           `Real-world version: ${anchor.system}`,
@@ -54,6 +55,7 @@ export function buildBriefText(brief: ProjectBrief): string {
           ...anchor.sources.map((s) => `- ${s.title} (${s.publisher}): ${s.url}`),
         ]
       : []),
+    ...section('PROJECTS PEOPLE HAVE ALREADY BUILT', (brief.similarProjects ?? []).map((p) => `- ${p.name}: ${p.description} (${p.url})`)),
     ...section('THE PROBLEM', [brief.problemStatement]),
     ...section('BEFORE YOU START', bullets(brief.prerequisites ?? [])),
     ...section('WHERE THIS IS USED', bullets(brief.useCaseList ?? [])),

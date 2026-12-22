@@ -95,6 +95,15 @@ export function BriefDetailModal({
     const list: Section[] = [];
     const anchor = brief.realWorldAnchor;
 
+    // 0. The brief in everyday words, before any technical detail
+    if (brief.plainIntro) {
+      list.push({
+        id: 'simple',
+        title: 'In simple words',
+        render: () => <p className="text-[15px] leading-relaxed text-white">{brief.plainIntro}</p>,
+      });
+    }
+
     // 1. Why this is worth building (FIRST per v3)
     list.push({
       id: 'worth',
@@ -208,6 +217,38 @@ export function BriefDetailModal({
     });
 
     // 2. What you build
+    // Real projects people have already built, so students can see the idea is real and study working code
+    if (brief.similarProjects && brief.similarProjects.length > 0) {
+      list.push({
+        id: 'built',
+        title: 'Projects people have already built',
+        render: () => (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed text-silver">
+              Real open-source projects that do something similar. Read their code to see how others solved the same problems.
+            </p>
+            <ul className="space-y-2.5">
+              {brief.similarProjects!.map((p) => (
+                <li key={p.url} className="rounded-lg border border-charcoal bg-near-black px-4 py-3">
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky hover:underline"
+                  >
+                    <span>{p.name}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                  <p className="mt-0.5 text-sm text-silver">{p.description}</p>
+                  {p.checkedAt && <p className="mt-1 text-[11px] text-silver">Link checked {p.checkedAt}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      });
+    }
+
     list.push({
       id: 'what',
       title: 'What you build',

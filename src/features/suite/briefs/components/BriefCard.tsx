@@ -95,6 +95,11 @@ export function BriefCard({
           {brief.title}
         </h3>
 
+        {/* The brief in everyday words */}
+        {brief.plainIntro && (
+          <p className="text-xs text-silver leading-relaxed line-clamp-3">{brief.plainIntro}</p>
+        )}
+
         {/* One-line real-world anchor */}
         {brief.realWorldAnchor?.system && (
           <p className="text-xs text-silver leading-snug">

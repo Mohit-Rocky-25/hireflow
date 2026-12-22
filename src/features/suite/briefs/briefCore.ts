@@ -32,6 +32,15 @@ export interface RealWorldAnchor {
   sources: SourceLink[];
 }
 
+/** A real, existing open-source project that does something similar to the brief. */
+export interface SimilarProject {
+  name: string;
+  url: string;
+  description: string;
+  checkedAt: string;
+  httpStatus: number;
+}
+
 export interface ConceptReference {
   concept: string;
   sources: SourceLink[];
@@ -176,6 +185,10 @@ export interface ProjectBrief {
   tier?: BriefTier;
   prerequisiteBriefIds?: string[];
   realWorldAnchor?: RealWorldAnchor;
+  /** The brief explained in everyday words for a student new to the topic. */
+  plainIntro?: string;
+  /** Real projects people have already built that are similar, with checked links. */
+  similarProjects?: SimilarProject[];
   conceptReferences?: ConceptReference[];
   interviewConcepts?: InterviewConcept[];
   canonicalSkills?: string[];
