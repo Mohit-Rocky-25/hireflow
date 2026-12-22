@@ -10,6 +10,7 @@ import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
 import { JdAnalysis, JdRequirement, InferredRecommendation } from './types';
 import { preprocessJdText } from './jdPreprocess';
+import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import {
   LogicalExpression,
   formatLogicalExpression,
@@ -46,7 +47,7 @@ const EDUCATION_REQ_REGEX = /\b(?:bachelor'?s?|master'?s?|phd|doctorate|b\.?s\.?
 
 const CERTS_REGEX = /\b(aws certified|cka|ckad|cissp|ceh|comptia|pmp|itil|azure certified|gcp professional)\b/gi;
 
-const BOILERPLATE_REGEX = /\b(?:equal opportunity|affirmative action|benefits|perks|compensation|diversity|inclusive workplace|about us|who we are|health insurance|401k)\b/i;
+const BOILERPLATE_REGEX = /\b(?:equal opportunity|workplace accommodation|reasonable accommodations?|require an accommodation|employment without regard|do(?:es)? not discriminate|will not sponsor|base salary|recruiting partner|affirmative action|benefits|perks|compensation|diversity|inclusive workplace|about us|who we are|health insurance|401k)\b/i;
 const NICE_HEADER_REGEX = /\b(?:nice[\s-]*to[\s-]*have|preferred|bonus|plus|good[\s-]*to[\s-]*have|optional|desired|desirable)\b/i;
 const MUST_HEADER_REGEX = /\b(?:must[\s-]*have|required|mandatory|minimum|core|essential)\b/i;
 const STANDALONE_REQUIREMENTS_HEADER_REGEX = /^(?:requirements?|qualifications?)\s*:?\s*$/i;
@@ -183,6 +184,63 @@ function isThreatIndicatorMention(clause: string, start: number, end: number): b
 
 const METADATA_LABEL_LINE =
   /^(?:function|work\s+(?:model|mode|location|type)|experience|location|department|team|employment\s+type|job\s+(?:type|family|function|level)|industry|category|shift|salary|ctc|level|reference)$/i;
+
+const TECHNICAL_ENOUGH = 4;
+
+/** An introduction line that asks for someone rather than describing the company. */
+const INTRO_ASKS =
+  /\b(?:looking\s+for|seeking|in\s+search\s+of|hiring|must\s+have|required|requires|you\s+(?:have|must|should)|ideal\s+candidate|successful\s+candidate|candidates?\s+(?:must|should|will|with)|experience\s+(?:in|with|of|working)|proficien\w*|expertise\s+in|knowledge\s+of|hands[\s-]*on)\b/i;
+
+/** "Strong proficiency in Python", "5+ years of experience with Go": a requirement wherever it is written. */
+const ASKS_FOR_SKILL =
+  /^(?:[-*•▪●]\s*)?(?:(?:a\s+)?(?:strong|solid|proven|good|excellent|extensive|deep|demonstrated|advanced|working|sound|prior|previous|relevant|basic|thorough|hands[\s-]*on)\s+(?:[a-z-]+\s+){0,3})?(?:experience|proficien\w*|knowledge|understanding|familiar\w*|expertise|fluency|competen\w*|ability|background|track\s+record|skills?)\b|^(?:[-*•▪●]\s*)?(?:at\s+least\s+)?\d+\s*\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)\b/i;
+
+/** "Collaborate with Machine Learning Engineers", "liaise with marketing and sales": people to work with, not skills to have. */
+function isColleagueMention(clause: string, start: number, end: number): boolean {
+  const before = clause.slice(0, start);
+  const after = clause.slice(end);
+  const withPeople = /\b(?:collaborat\w*|work(?:s|ing)?|partner\w*|liais\w*|coordinat\w*|interact\w*|interfac\w*|communicat\w*|alongside|team|teams|groups)\b[^.;]*\b(?:with|between|of|including|such\s+as|alongside)\b[^.;]*$/i;
+  if (/^\s+(?:engineers?|engineering|scientists?|developers?|analysts?|designers?|researchers?|teams?|departments?|squads?|colleagues|representatives?|personnel|staff)\b/i.test(after)) {
+    return withPeople.test(before) || /\bwork\s+of\b|\bteam\s+of\b|\bjoin\b/i.test(before);
+  }
+  return /\b(?:groups|teams|departments|functions)\s+(?:such\s+as|like|including)\s+[^.;()]*$/i.test(before) || /^[^.;]{0,60}\b(?:teams|departments)\b/i.test(after) && withPeople.test(before);
+}
+
+const LIST_BEFORE_BRACKET = /\b(?:clouds?|languages?|databases?|tools?|frameworks?|platforms?|librar(?:y|ies)|nosql|rdbms|warehous\w*|systems?|technolog(?:y|ies)|providers?|environments?|software|services?|stores?|brokers?|queues?|schedulers?|implementation|experience)\s*$/i;
+
+/** Where a clause lists tools as examples of one need, so any of them answers it. */
+function exampleListSpans(clause: string): Array<{ start: number; end: number }> {
+  const spans: Array<{ start: number; end: number }> = [];
+  for (const m of clause.matchAll(/\(([^()]{5,160})\)/g)) {
+    const inner = m[1];
+    if (/\band\b|&/i.test(inner) || !/,|\/|\bor\b/i.test(inner)) continue;
+    if (LIST_BEFORE_BRACKET.test(clause.slice(0, m.index))) spans.push({ start: m.index! + 1, end: m.index! + 1 + inner.length });
+  }
+  for (const m of clause.matchAll(/\b(?:such\s+as|like|e\.g\.?,?|for\s+example,?)\s+([^.;()]{5,160})/gi)) {
+    const list = m[1];
+    if (!/,|\/|\bor\b/i.test(list)) continue;
+    // "...like Java, Python, and strong SQL skills": what follows "and" plus an adjective is its own need.
+    const stop = list.search(/\s+(?:and|with|to|for|in)\s+(?:strong|good|solid|experience|knowledge|excellent|a|an|the|build|develop|manage|support)\b/i);
+    const start = m.index! + m[0].length - list.length;
+    if (!spans.some((s) => start < s.end && s.start < start + list.length)) spans.push({ start, end: start + (stop >= 0 ? stop : list.length) });
+  }
+  return spans;
+}
+
+/**
+ * Skills from outside software ("Scheduling", "Inventory", "Sales") count only when they are what the
+ * post is about. A post with four or more technical skills, and more of them than professional ones, is
+ * scored on the technical ones alone.
+ */
+/** Tools of office, accounts, design and site jobs: naming them does not make a post a software post. */
+const BUSINESS_TOOLS: ReadonlySet<string> = new Set(['ms_excel', 'ms_office', 'google_sheets', 'tally_accounting', 'gst_tds_compliance', 'sap_erp', 'crm_platforms', 'canva', 'adobe_creative', 'financial_modeling', 'communication_skills', 'stakeholder_communication', 'autocad', 'staad_pro', 'revit_bim', 'social_media_marketing', 'seo_growth', 'paid_ads', 'web_analytics', 'video_editing']);
+
+function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: string[] }>(skills: T[]): T[] {
+  const professional = skills.filter((s) => PROFESSIONAL_SKILL_IDS.has(s.skillId));
+  const technical = skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) && !BUSINESS_TOOLS.has(s.skillId)).length;
+  if (professional.length === 0 || technical < TECHNICAL_ENOUGH || professional.length > technical) return skills;
+  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId));
+}
 
 export function analyzeJobDescription(
   rawJdText: string,
@@ -465,6 +523,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   const REQUIREMENT_CUE_REGEX =
     /\b(?:experience|proficien\w*|knowledge|skills?|familiar\w*|must|should|required|requirement|looking\s+for|you\s+(?:will|have|bring)|you['’]ll|ability|able\s+to|understanding|expertise|strong|solid|hands[\s-]*on|background|degree|graduate)\b/i;
 
+  // What the post's own headings say about it decides how its other lines are read.
+  const headerKinds = lines.map((l) => classifyJdHeader(l)?.kind ?? null);
+  const hasRequirementHeading = headerKinds.includes('requirements');
+  const firstContentHeading = headerKinds.findIndex((k) => k === 'requirements' || k === 'responsibilities' || k === 'nice');
+
   for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
     let line = lines[lineIdx];
     let lowerLine = line.toLowerCase();
@@ -545,6 +608,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       continue;
     }
 
+    // Before the first heading, a post introduces the company ("we elevate brands and customer
+    // experience"). When its headings carry the requirements, such a line counts only if it asks for something.
+    if (currentSection === 'unknown' && firstContentHeading > lineIdx && !isBulletLine && line.split(/\s+/).length > 8 && !INTRO_ASKS.test(line)) {
+      specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
+      continue;
+    }
+
     const segments = splitInlineImportanceClauses(line, currentImportance);
 
     // Update section-level importance if line is a section header or starts with one.
@@ -594,9 +664,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         // Only explicit logic ("Java AND (Spring OR Micronaut)", "&&", "||") goes to the boolean parser.
         // Prose "or" is read by the natural-language grouping below, which knows that in
         // "SQL and dashboards in Metabase or Looker" the alternatives are Metabase and Looker, not SQL.
+        // "cloud platforms like AWS, Azure or Google Cloud", "a public cloud (AWS, Azure, GCP)": any one
+        // of the listed tools answers the requirement.
+        const listSpans = exampleListSpans(clause);
         const hasExplicitLogic =
+          listSpans.length === 0 && (
           /\b(?:AND|OR)\b|&&|\|\|/.test(clauseForLogic) ||
-          /\b(?:such\s+as|at\s+least\s+one|one\s+of|any\s+of|either)\b/i.test(clauseForLogic);
+          /\b(?:such\s+as|at\s+least\s+one|one\s+of|any\s+of|either)\b/i.test(clauseForLogic));
         const ast = hasExplicitLogic ? parseLogicalRequirement(clauseForLogic) : null;
 
         // Case 1: Malformed parentheses / unparseable expression -> preserve unresolved state, never fabricate
@@ -653,11 +727,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         }
         // Examples are illustrations, not requirements: "(FastAPI, TorchServe or similar)",
         // "(e.g. STM32)". Blank them with spaces so every other mention keeps its offsets.
-        const clauseForScan = clause.replace(EXAMPLE_PARENTHETICAL, (m) => ' '.repeat(m.length));
+        const clauseForScan = listSpans.length > 0 ? clause : clause.replace(EXAMPLE_PARENTHETICAL, (m) => ' '.repeat(m.length));
         // A tool named as the thing attackers abuse ("suspicious PowerShell activity", "malicious
         // Python packages", "PowerShell-based attacks") is a threat to detect, not a skill to have.
         const mentions = scanSkillMentions(clauseForScan, validateJdAlias).filter(
-          (m) => !isThreatIndicatorMention(clauseForScan, m.start, m.end)
+          (m) => !isThreatIndicatorMention(clauseForScan, m.start, m.end) && !isColleagueMention(clauseForScan, m.start, m.end)
         );
         if (mentions.length === 0) {
           const words = clause.replace(LIST_MARKER_REGEX, '').trim().split(/\s+/).filter(Boolean);
@@ -688,7 +762,15 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
           }
           continue;
         }
-        for (const group of groupMentionsByDisjunction(clauseForScan, mentions)) {
+        // The need itself, when it is named right before the bracket ("SQL databases (PostgreSQL or MySQL)",
+        // "NoSQL implementation (Mongo or Cassandra)"), belongs to the same group.
+        const inList = (m: (typeof mentions)[number]) =>
+          listSpans.findIndex(
+            (s) => (m.start >= s.start && m.end <= s.end) || (m.end < s.start && /^\s*(?:[a-z]+\s*)?\($/i.test(clauseForScan.slice(m.end, s.start)))
+          );
+        const listed = listSpans.map((_s, i) => mentions.filter((m) => inList(m) === i)).filter((g) => g.length > 1);
+        const rest = mentions.filter((m) => !listed.some((g) => g.includes(m)));
+        for (const group of [...(rest.length > 0 ? groupMentionsByDisjunction(clauseForScan, rest) : []), ...listed]) {
           const leaves = group.map((m) => ({ id: m.skill.id, canonical: m.skill.canonical, category: m.skill.category }));
           leaves.forEach((l) => lineMapped.add(l.id));
           if (leaves.length === 1) {
@@ -706,7 +788,10 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
 
     specification.push({
       text: line,
-      section: currentSection === 'unknown' ? 'requirements' : currentSection,
+      section:
+        currentSection === 'unknown' || (currentSection === 'responsibilities' && !hasRequirementHeading && ASKS_FOR_SKILL.test(line))
+          ? 'requirements'
+          : currentSection,
       mappedSkillIds: Array.from(lineMapped),
       excludedSkillIds: Array.from(lineExcluded),
     });
@@ -806,7 +891,14 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     );
     if (idx >= 0) rawSkills.splice(idx, 1);
   }
-  const requiredSkills = rawSkills;
+  const requiredSkills = keepProfessionalSkills(rawSkills);
+  // "Team leadership and mentoring" in a software post is not scored, but it is still shown as asked for.
+  for (const r of rawSkills) {
+    if (requiredSkills.includes(r) || !r.sourceSentence) continue;
+    const text = r.sourceSentence.replace(LIST_MARKER_REGEX, '').trim();
+    if (requiredSkills.some((k) => k.sourceSentence === r.sourceSentence) || unmappedRequirements.some((u) => u.text === text)) continue;
+    unmappedRequirements.push({ text, required: r.required, kind: classifyUnmappedLine(text) });
+  }
 
   if (confirmedRequirements && confirmedRequirements.length > 0) {
     const confirmedMap = new Map<string, 'must' | 'nice'>();

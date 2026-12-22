@@ -50,4 +50,13 @@ export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
   realtime_analytics: ['clickhouse', 'apache_flink'],
   data_lake: ['databricks'],
   state_management: ['redux', 'zustand', 'mobx', 'tanstack_query'],
+  // A pipeline tool is CI/CD, Informatica is ETL, and running Linux servers is Linux administration.
+  ci_cd: ['github_actions', 'gitlab_ci', 'jenkins', 'argocd'],
+  etl: ['etl_pipelines', 'etl_tools', 'airflow', 'dbt'],
+  etl_pipelines: ['etl', 'etl_tools', 'airflow'],
+  linux_sysadmin: ['linux', 'linux_cli'],
+  linux: ['linux_sysadmin', 'linux_cli'],
+  linux_cli: ['linux', 'linux_sysadmin', 'bash'],
+  nosql: ['mongodb', 'cassandra', 'dynamodb', 'redis'],
+  scrum_agile: ['jira'],
 };

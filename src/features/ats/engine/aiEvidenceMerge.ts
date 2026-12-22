@@ -21,13 +21,14 @@ import { ALL_TAXONOMY_SKILLS } from '../knowledge/taxonomy';
  * Skill mentions for AI text. Short all-caps aliases must match in the same case, so ordinary words
  * are not read as acronyms ("another analyst can continue" is not CAN bus, "rest of" is not REST).
  */
-function scanSkillMentions(text: string) {
+export function scanAiSkillMentions(text: string) {
   return scanAll(text).filter((m) => {
     const a = m.alias;
     if (a.length <= 4 && a === a.toUpperCase() && /[A-Z]/.test(a)) return text.slice(m.start, m.end) === a;
     return true;
   });
 }
+const scanSkillMentions = scanAiSkillMentions;
 import { isNegatedUsageText } from './statementExtractor';
 import type { JdAnalysis, JdRequirement, ParsedSection, SkillResult } from './types';
 
@@ -74,9 +75,9 @@ export function rulesOnlyReport(reason?: string): EvidencePipelineReport {
  * fallback: live runs showed it maps soft requirements to unrelated skills ("shift handovers" →
  * hardware protocols), so a requirement with no skill in its name stays an unscored requirement.
  */
-type ReqSkill = { id: string; canonical: string; category: string; span: string; example: boolean };
+export type ReqSkill = { id: string; canonical: string; category: string; span: string; example: boolean };
 
-function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
+export function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
   const pick = scanSkillMentions(requirement);
   // Tools given as examples of a practice: inside ( ) or [ ] brackets, or after "such as / e.g. / like / including".
   const exampleFrom = (() => {
@@ -105,7 +106,7 @@ function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
  * - "Practice (Tool A, Tool B)": the practice only, never the example tools.
  * A requirement listing several different tools gets no wording credit.
  */
-function wordingCreditIds(ids: ReqSkill[]): Set<string> {
+export function wordingCreditIds(ids: ReqSkill[]): Set<string> {
   const spans = new Set(ids.map((s) => s.span));
   if (spans.size === 1) return new Set(ids.map((s) => s.id));
   const heads = ids.filter((s) => !s.example);
@@ -163,12 +164,12 @@ const WORDING_CUES: Record<string, string[]> = {
   forecasting: ['forecast', 'estimate', 'predict', 'demand'],
   vendor_management: ['supplier', 'vendor', 'negotiat'],
 };
-const STOP_STEMS = new Set(['experi', 'skills', 'strong', 'basic', 'with', 'from', 'work', 'projec', 'that', 'this', 'have', 'using', 'used', 'year', 'years', 'good', 'abilit', 'knowle', 'unders', 'manage', 'develo', 'solid', 'profic', 'famili', 'hands', 'applic', 'system', 'tools', 'techni', 'more', 'role', 'platfo', 'engine', 'design', 'servic']);
+export const STOP_STEMS = new Set(['experi', 'skills', 'strong', 'basic', 'with', 'from', 'work', 'projec', 'that', 'this', 'have', 'using', 'used', 'year', 'years', 'good', 'abilit', 'knowle', 'unders', 'manage', 'develo', 'solid', 'profic', 'famili', 'hands', 'applic', 'system', 'tools', 'techni', 'more', 'role', 'platfo', 'engine', 'design', 'servic']);
 const stem = (w: string) => w.toLowerCase().replace(/[^a-z0-9/+#-]/g, '').slice(0, 6);
-const stemsOf = (text: string) =>
+export const stemsOf = (text: string) =>
   new Set(text.toLowerCase().split(/[^a-z0-9/+#-]+/).filter((w) => w.length >= 4).map(stem).filter((x) => !STOP_STEMS.has(x)));
 
-function wordingSupports(skillId: string, _requirement: string, quote: string): boolean {
+export function wordingSupports(skillId: string, _requirement: string, quote: string): boolean {
   // Only the skill's own names and the cue words count. The AI's requirement text is not used: it can
   // bundle two things ("Coordinate UAT and validate REST API behavior") so a UAT line would "prove" REST.
   const skill = ALL_TAXONOMY_SKILLS.find((x) => x.id === skillId);

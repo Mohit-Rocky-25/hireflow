@@ -7,6 +7,7 @@ import { isGarbageOrBinary, countWords } from '../fileParser';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { splitResumeSections } from './sectionSplitter';
 import { repairBrokenLines } from './lineRepair';
+import { repairJobText, repairResumeText } from './pastedText';
 import { extractContactInfo } from './contactExtractor';
 import { parseExperienceSection } from './experienceParser';
 import { parseProjectSection } from './projectParser';
@@ -531,6 +532,10 @@ export function runAtsEngine(
   jdText: string,
   options?: AtsEngineOptions
 ): AtsEngineResponse {
+  // Give pasted text its lines back first, so every later step reads real headings and lines.
+  resumeText = repairResumeText(resumeText);
+  jdText = repairJobText(jdText);
+
   // 1. Guard against unreadable input or raw binary
   if (isGarbageOrBinary(resumeText)) {
     return {
@@ -880,6 +885,7 @@ export function runAtsEngine(
     candidateYears: authoritativeCandidateYears,
     requiredYears: authoritativeRequiredYears,
     usedAi: Boolean(ai),
+    aiExtraction: ai?.extraction ?? null,
     evidenceGuidance: applicationGuidance,
     domainTier: domainCapability?.tier,
   });

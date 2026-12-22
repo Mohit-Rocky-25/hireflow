@@ -5,6 +5,10 @@
 
 import { ContactInfo } from './types';
 
+/** Job titles, institutions and headings that open a resume are not the person's name. */
+const NOT_A_NAME =
+  /\b(?:engineer|engineering|science|automation|digital|java|python|web|developer|programmer|analyst|manager|consultant|administrator|architect|designer|designing|scientist|tester|testing|intern|trainee|executive|officer|specialist|technician|accountant|nurse|teacher|coach|advocate|lawyer|hr|sales|marketing|operations|school|college|university|institute|board|diploma|degree|knowledge|proficiency|expertise|details|competenc\w*|technical|professional|qualifications?|strengths?|achievements?|certifications?|declaration|database|network|security|software|technologies|pvt|ltd|limited|company)\b/i;
+
 export function extractContactInfo(resumeText: string): ContactInfo {
   const lines = resumeText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const headerBlock = lines.slice(0, 10).join('\n');
@@ -60,6 +64,8 @@ export function extractContactInfo(resumeText: string): ContactInfo {
       !line.includes('+') &&
       !/\d/.test(line) &&
       !invalidNameTokens.test(line) &&
+      !NOT_A_NAME.test(line) &&
+      line.split(/\s+/).length <= 5 &&
       /^[\p{L}\s.'-]+$/u.test(line)
     ) {
       candidateName = line;

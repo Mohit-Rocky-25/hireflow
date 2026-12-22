@@ -46,6 +46,10 @@ export function preprocessJdText(jdText: string): string {
 
   // 2. Re-join wrapped lines: the next line continues this one when it starts in lower case, or
   //    when this line ends mid-phrase ("... Defender for Endpoint or" + "CrowdStrike.").
+  // Some posts are typed or exported entirely in lower case, one item per line: there a small first letter
+  // says nothing about wrapping.
+  const starts = kept.filter((l) => /^[A-Za-z]/.test(l));
+  const allLower = starts.length >= 6 && starts.filter((l) => /^[a-z]/.test(l)).length / starts.length > 0.6;
   const out: string[] = [];
   for (const l of kept) {
     const prev = out.length > 0 ? out[out.length - 1] : '';
@@ -54,7 +58,7 @@ export function preprocessJdText(jdText: string): string {
       !BULLET_START.test(l) &&
       !/[.!?:]$/.test(prev) &&
       !isHeadingLike(prev) &&
-      (/^[a-z(]/.test(l) || DANGLING_END.test(prev));
+      ((!allLower && /^[a-z(]/.test(l)) || DANGLING_END.test(prev));
     if (continues && !isHeadingLike(l)) out[out.length - 1] = `${prev} ${l}`;
     else out.push(l);
   }

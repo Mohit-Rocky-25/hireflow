@@ -414,7 +414,7 @@ export const ENTERPRISE_OFFICE_QA: TaxonomySkill[] = [
     id: 'social_media_marketing',
     canonical: 'Social Media Marketing',
     category: 'business_ops',
-    aliases: ['Social Media Marketing', 'Social Media Management', 'SMM', 'Content Marketing', 'Community Management', 'Hootsuite'],
+    aliases: ['Social Media Marketing', 'Social Media Management', 'Social Media Channels', 'Social Media Accounts', 'Social Media Campaigns', 'SMM', 'Content Marketing', 'Community Management', 'Hootsuite'],
     weight: 2,
   },
   {

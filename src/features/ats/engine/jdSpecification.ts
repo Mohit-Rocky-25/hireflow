@@ -5,7 +5,10 @@
 // Pure functions: no clock, no randomness, no I/O.
 // ============================================================
 
-import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy';
+import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowledge/taxonomy';
+import { EVERYDAY_NAMES } from '../../../config/everydayNames';
+import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
 import { isEverydayUse } from './everydayWords';
 import type { TaxonomySkill } from '../knowledge/taxonomy/types';
 
@@ -49,19 +52,19 @@ const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
 const FULL_LINE_HEADERS: Array<{ kind: JdSectionKind; re: RegExp }> = [
   {
     kind: 'skip',
-    re: /^(?:pay\s+transparency|(?:our\s+)?commitment\s+to\s+.{3,60}|compliance|what\s+you\s+can\s+expect\s+from\s+us|(?:reasonable\s+)?accommodations?(?:\s+(?:and|&)\s+accessibility)?|how\s+.{2,30}\s+supports\s+.{2,40}|(?:culture\s+(?:and|&)\s+)?total\s+rewards(?:\s+philosophy)?|our\s+total\s+rewards\s+philosophy|inclusion\s+(?:@|at)\s+.{2,30}|notification\s+of\s+employee\s+rights.*|follow\s+us\s+on\s+.{2,40}|see\s+yourself\s+at\s+.{2,30}|how\s+.{2,30}\s+uses\s+ai\b.*|our\s+approach\s+to\s+.{2,40}|(?:annual\s+)?(?:base\s+)?salary\s+range.*|our\s+(?:core\s+)?values|privacy(?:\s+.{2,40})?|the\s+community\s+you\s+will\s+join|get\s+to\s+know\s+.{2,30}|learn\s+more\s+about\s+.{2,30}|more\s+about\s+us|find\s+out\s+more.*|requisition\s+id|(?:a\s+)?note\s+on\s+(?:scope|the\s+role)|out\s+of\s+scope|not\s+in\s+scope|what\s+this\s+role\s+is\s+not|what\s+you\s+won['’]?t\s+(?:be\s+)?do(?:ing)?)$/i,
+    re: /^(?:pay\s+transparency|physical\s+(?:requirements|demands|abilities)(?:\s+.{2,40})?|work(?:ing)?\s+(?:conditions|environment)|(?:the\s+)?benefits(?:\s+.{2,30})?|what\s+(?:we\s+offer|you(?:['’]ll|\s+will)\s+get)|eeo.*|equal\s+(?:employment\s+)?opportunity.*|additional\s+information|disclaimers?|schedule|pay|supplemental\s+pay(?:\s+types)?|(?:our\s+)?commitment\s+to\s+.{3,60}|compliance|what\s+you\s+can\s+expect\s+from\s+us|(?:reasonable\s+)?accommodations?(?:\s+(?:and|&)\s+accessibility)?|how\s+.{2,30}\s+supports\s+.{2,40}|(?:culture\s+(?:and|&)\s+)?total\s+rewards(?:\s+philosophy)?|our\s+total\s+rewards\s+philosophy|inclusion\s+(?:@|at)\s+.{2,30}|notification\s+of\s+employee\s+rights.*|follow\s+us\s+on\s+.{2,40}|see\s+yourself\s+at\s+.{2,30}|how\s+.{2,30}\s+uses\s+ai\b.*|our\s+approach\s+to\s+.{2,40}|(?:annual\s+)?(?:base\s+)?salary\s+range.*|our\s+(?:core\s+)?values|privacy(?:\s+.{2,40})?|the\s+community\s+you\s+will\s+join|get\s+to\s+know\s+.{2,30}|learn\s+more\s+about\s+.{2,30}|more\s+about\s+us|find\s+out\s+more.*|requisition\s+id|(?:a\s+)?note\s+on\s+(?:scope|the\s+role)|out\s+of\s+scope|not\s+in\s+scope|what\s+this\s+role\s+is\s+not|what\s+you\s+won['’]?t\s+(?:be\s+)?do(?:ing)?)$/i,
   },
   {
     kind: 'nice',
-    re: /^(?:what\s+will\s+make\s+you\s+stand\s+out|you['’]?ll\s+stand\s+out\s+if.*|stand\s+out\s+with.*|bonus\s+points?(?:\s+if.*)?|nice\s+to\s+haves?|it['’]?d\s+be\s+great\s+if.*|extra\s+credit)$/i,
+    re: /^(?:ways\s+to\s+stand\s+out(?:\s+from\s+the\s+crowd)?|these\s+would\s+(?:also\s+)?be\s+nice|preferred\s+qualifications?,?\s+capabilities,?\s+(?:and|&)\s+skills|(?:preferred|desired|desirable|optional)\s+(?:qualifications?|skills?|experience|requirements?|attributes)(?:\s+(?:and|&)\s+(?:experience|skills))?|what\s+will\s+make\s+you\s+stand\s+out|you['’]?ll\s+stand\s+out\s+if.*|stand\s+out\s+with.*|bonus\s+points?(?:\s+(?:if|for).*)?|nice\s+to\s+haves?|it['’]?d\s+be\s+great\s+if.*|extra\s+credit)$/i,
   },
   {
     kind: 'requirements',
-    re: /^(?:required|requirements?|experience|education(?:\s+(?:and|&)\s+training)?|experience\s+(?:and|&)\s+(?:qualifications|education)|experience\s+you['’]?ll\s+need|your\s+(?:expertise|profile|background|skills)|about\s+you|technical\s+background|required\s+skills\s+(?:and|&)\s+experience|required\s+knowledge,?\s+skills,?\s+(?:and|&)\s+abilities|what\s+we\s+look\s+for|what\s+(?:we(?:['’]re|\s+are))\s+looking\s+for|what\s+you\s+(?:bring|need)|what\s+you(?:['’]ll|\s+will)\s+(?:bring|need)(?:\s+to\s+(?:the\s+(?:role|team)|succeed))?|how\s+you\s+work|expectations\s*\/\s*requirements|minimum\s+requirements|you\s+might\s+be\s+a\s+(?:good|great)\s+fit\s+if.*|who\s+you\s+are|what\s+is\s+expected\s+of\s+you|what\s+(?:do\s+)?(?:we|you)\s+(?:expect|need)(?:\s+from\s+you)?|we['’]?d\s+love\s+to\s+hear\s+from\s+you\s+if.*|you['’]?ll\s+(?:thrive|succeed|be\s+successful)\s+(?:here\s+)?if.*|(?:the\s+)?ideal\s+candidate(?:\s+(?:will|should)\s+(?:have|be))?|what\s+(?:skills|experience)\s+do\s+you\s+need|what\s+you\s+should\s+have)$/i,
+    re: /^(?:required|requirements?|experience|what\s+we\s+need\s+to\s+see|(?:job|position|role|essential|general|other|candidate|minimum|basic|core)\s+(?:requirements?|qualifications?|skills?)|(?:required\s+|desired\s+)?(?:knowledge,?\s+)?skills,?\s+(?:(?:and|&)\s+)?(?:abilities|experiences?|qualifications?|knowledge|education|competencies)(?:\s+(?:our|we)\s+.{2,30})?|knowledge\s+skills\s+(?:and|&)\s+(?:abilities|experience)|(?:education|experience)\s*(?:and|&|\/)?\s*(?:or\s+)?(?:experience|skills|education|qualifications?)|(?:skills|experience|education)\s+(?:required|requirements?|needed)|(?:professional\s+)?(?:competencies|characteristics|attributes)|the\s+(?:skills|experience)\s+you\s+(?:need|bring|have)|who(?:['’]s|s|\s+is)\s+a\s+(?:good\s+)?fit|we\s+are\s+looking\s+for|you\s+have|required\s+qualifications?,?\s+capabilities,?\s+(?:and|&)\s+skills|education(?:\s+(?:and|&)\s+training)?|experience\s+(?:and|&)\s+(?:qualifications|education)|experience\s+you['’]?ll\s+need|your\s+(?:expertise|profile|background|skills)|about\s+you|technical\s+background|required\s+skills\s+(?:and|&)\s+experience|required\s+knowledge,?\s+skills,?\s+(?:and|&)\s+abilities|what\s+we\s+look\s+for|what\s+(?:we(?:['’]re|\s+are))\s+looking\s+for|what\s+you\s+(?:bring|need)(?:\s+to\s+.{2,30})?|you(?:['’]ll|\s+will)\s+bring(?:\s+to\s+.{2,30})?|what\s+you(?:['’]ll|\s+will)\s+(?:bring|need)(?:\s+to\s+(?:the\s+(?:role|team)|succeed))?|how\s+you\s+work|expectations\s*\/\s*requirements|minimum\s+requirements|you\s+might\s+be\s+a\s+(?:good|great)\s+fit\s+if.*|who\s+you\s+are|what\s+is\s+expected\s+of\s+you|what\s+(?:do\s+)?(?:we|you)\s+(?:expect|need)(?:\s+from\s+you)?|we['’]?d\s+love\s+to\s+hear\s+from\s+you\s+if.*|you['’]?ll\s+(?:thrive|succeed|be\s+successful)\s+(?:here\s+)?if.*|(?:the\s+)?ideal\s+candidate(?:\s+(?:will|should)\s+(?:have|be))?|what\s+(?:skills|experience)\s+do\s+you\s+need|what\s+you\s+should\s+have)$/i,
   },
   {
     kind: 'responsibilities',
-    re: /^(?:role|the\s+role|your\s+role|about\s+(?:the|this)\s+(?:role|job|position|opportunity)|what\s+you(?:['’]ll|\s+will)\s+(?:be\s+doing|do|own)|what\s+will\s+you\s+(?:be\s+)?do(?:ing)?|what\s+(?:does|will)\s+(?:the|this)\s+role\s+(?:involve|look\s+like)|a\s+snapshot\s+of\s+(?:projects|what)\s+you\s+(?:may|will)\s+work\s+on|the\s+impact\s+you(?:['’]ll|\s+will)\s+have|position\s+(?:expectations|description)|the\s+opportunity|roles?\s+(?:and|&)\s+responsibilities|what\s+is\s+the\s+role|the\s+difference\s+you(?:['’]ll|\s+will)\s+make|(?:job\s+)?duties\s+(?:and|&)\s+responsibilities|job\s+summary|a\s+typical\s+day|what\s+success\s+looks\s+like|success\s+measures|key\s+result\s+areas|kras)$/i,
+    re: /^(?:role|the\s+role|your\s+role|(?:key|job|common|core|main|primary|general|major|principal|essential|daily|specific|typical|additional)\s+(?:job\s+)?(?:responsibilities|duties|functions|accountabilities|tasks)(?:\s+(?:and|&)\s+(?:responsibilities|duties))?|duties|essential\s+(?:job\s+)?functions|essential\s+duties\s+(?:and|&)\s+responsibilities|position\s+(?:summary|overview|purpose)|job\s+(?:purpose|overview|duties|functions)|summary\s+of\s+(?:role|position|duties)|about\s+(?:the|this)\s+(?:role|job|position|opportunity)|what\s+you(?:['’]ll|\s+will)\s+(?:be\s+doing|do|own)|what\s+will\s+you\s+(?:be\s+)?do(?:ing)?|what\s+(?:does|will)\s+(?:the|this)\s+role\s+(?:involve|look\s+like)|a\s+snapshot\s+of\s+(?:projects|what)\s+you\s+(?:may|will)\s+work\s+on|the\s+impact\s+you(?:['’]ll|\s+will)\s+have|position\s+(?:expectations|description)|the\s+opportunity|roles?\s+(?:and|&)\s+responsibilities|what\s+is\s+the\s+role|the\s+difference\s+you(?:['’]ll|\s+will)\s+make|(?:job\s+)?duties\s+(?:and|&)\s+responsibilities|job\s+summary|a\s+typical\s+day|what\s+success\s+looks\s+like|success\s+measures|key\s+result\s+areas|kras)$/i,
   },
   {
     // "About MongoDB" / "About NorthBridge": company blurb, even when the name is also a skill.
@@ -179,16 +182,45 @@ function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-const ALIAS_INDEX: Array<{ skill: TaxonomySkill; alias: string; re: RegExp }> = (() => {
-  const out: Array<{ skill: TaxonomySkill; alias: string; re: RegExp }> = [];
+/** "MongoDB" also as "Mongo DB", "TypeScript" as "Type Script". Not "my SQL", which is English. */
+function spacedPattern(alias: string): string | null {
+  const parts = alias.split(/(?<=[a-z])(?=[A-Z])/);
+  if (parts.length !== 2 || /\s/.test(alias) || parts[0].length < 3 || !/^[A-Z][a-z]+$/.test(parts[0])) return null;
+  return `${escapeRegex(parts[0])}[ -]${escapeRegex(parts[1])}`;
+}
+
+/** One word that names several tools: "MERN stack" is MongoDB, Express, React and Node.js. */
+const STACKS: Record<string, readonly string[]> = {
+  MERN: ['mongodb', 'express', 'react', 'node_js'],
+  MEAN: ['mongodb', 'express', 'angular', 'node_js'],
+  MEVN: ['mongodb', 'express', 'vue', 'node_js'],
+  PERN: ['postgresql', 'express', 'react', 'node_js'],
+  LAMP: ['linux', 'mysql', 'php'],
+};
+const STACK_NAME = /\b(MERN|MEVN|PERN)\b|\b(MEAN|LAMP)(?=[\s-]*stack\b)/gi;
+
+interface AliasEntry {
+  skill: TaxonomySkill;
+  alias: string;
+  re: RegExp;
+  /** Lower-case text that must be in the line for the pattern to match: a cheap first check. */
+  probe: string;
+}
+
+const ALIAS_INDEX: AliasEntry[] = (() => {
+  const out: AliasEntry[] = [];
   for (const skill of ALL_TAXONOMY_SKILLS) {
     const aliases = Array.from(new Set([skill.canonical, ...(skill.aliases || [])])).filter(Boolean);
     for (const alias of aliases) {
       out.push({
         skill,
         alias,
+        probe: alias.toLowerCase(),
         re: new RegExp(`(?<![A-Za-z0-9+#.])${escapeRegex(alias)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'gi'),
       });
+      const spaced = spacedPattern(alias);
+      // Capitals on both words are required, so "deployed the service now" is not ServiceNow.
+      if (spaced) out.push({ skill, alias, probe: alias.split(/(?<=[a-z])(?=[A-Z])/)[0].toLowerCase(), re: new RegExp(`(?<![A-Za-z0-9+#.])${spaced}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'g') });
     }
   }
   return out;
@@ -220,13 +252,60 @@ export interface ScanOptions {
   keepBrandTails?: boolean;
 }
 
+/** A list entry of its own ("Python, Spark, Hive"; a bullet that says only "Spark"). */
+function isWholeItem(clause: string, start: number, end: number): boolean {
+  const before = clause.slice(0, start);
+  const after = clause.slice(end);
+  return /(?:^|[,;|/•(:])\s*(?:[-*]\s*)?$/.test(before) && /^\s*(?:\d+(?:\.\w+)*\s*)?(?:$|[,;|/•)]|(?:and|or|&)\s)/i.test(after);
+}
+
+/** Drops names that are only ordinary words in this line ("Fluent in English", "shipping containers"). */
+function dropEverydayNames(raw: SkillMention[], clause: string): SkillMention[] {
+  const plain = (m: SkillMention) => EVERYDAY_NAMES[clause.slice(m.start, m.end).toLowerCase()];
+  if (!raw.some(plain)) return raw;
+  const neighbour = raw.some((m) => !plain(m) && !PROFESSIONAL_SKILL_IDS.has(m.skill.id) && !m.skill.ambiguous && m.skill.id !== 'communication_skills');
+  return raw.filter((m) => {
+    const rule = plain(m);
+    if (!rule) return true;
+    if (rule.never?.test(clause)) return false;
+    if (rule.exact && clause.slice(m.start, m.end) === rule.exact) return true;
+    if (rule.hint.test(clause)) return true;
+    const item = isWholeItem(clause, m.start, m.end);
+    // A bullet or list entry that is just the name is a skill entry; so is a line with real tools in it.
+    const alone = clause.replace(/^[\s\-*•▪●◦]+/, '').trim().length === m.end - m.start;
+    return alone || (neighbour && (item || rule.neighbour === true));
+  });
+}
+
+const SCAN_CACHE = new Map<string, SkillMention[]>();
+const SCAN_CACHE_MAX = 4000;
+
+/** One scan reads the same line several times (evidence, rows, AI checks): the answer is kept. */
 export function scanSkillMentions(
   clause: string,
   validate?: (alias: string, clause: string, skillId: string) => boolean,
   opts: ScanOptions = {}
 ): SkillMention[] {
-  const raw: SkillMention[] = [];
-  for (const { skill, alias, re } of ALIAS_INDEX) {
+  if (validate) return scanClause(clause, validate, opts);
+  const key = `${opts.keepBrandTails ? 1 : 0}${clause}`;
+  let hit = SCAN_CACHE.get(key);
+  if (!hit) {
+    hit = scanClause(clause, undefined, opts);
+    if (SCAN_CACHE.size >= SCAN_CACHE_MAX) SCAN_CACHE.clear();
+    SCAN_CACHE.set(key, hit);
+  }
+  return hit.map((m) => ({ ...m }));
+}
+
+function scanClause(
+  clause: string,
+  validate: ((alias: string, clause: string, skillId: string) => boolean) | undefined,
+  opts: ScanOptions
+): SkillMention[] {
+  let raw: SkillMention[] = [];
+  const lower = clause.toLowerCase();
+  for (const { skill, alias, re, probe } of ALIAS_INDEX) {
+    if (!lower.includes(probe)) continue;
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(clause)) !== null) {
@@ -234,6 +313,22 @@ export function scanSkillMentions(
         raw.push({ skill, alias, start: m.index, end: m.index + m[0].length, ambiguousAccepted: false });
       }
       if (m[0].length === 0) re.lastIndex++;
+    }
+  }
+  raw = dropEverydayNames(raw, clause);
+  for (const m of clause.matchAll(STACK_NAME)) {
+    for (const id of STACKS[(m[1] ?? m[2]).toUpperCase()] ?? []) {
+      const skill = SKILL_BY_ID.get(id);
+      if (skill) raw.push({ skill, alias: m[0], start: m.index!, end: m.index! + m[0].length, ambiguousAccepted: true });
+    }
+  }
+  for (const { id, re } of PRACTICE_PHRASES) {
+    const skill = SKILL_BY_ID.get(id);
+    if (!skill) continue;
+    for (const m of clause.matchAll(re)) {
+      const same = raw.find((x) => x.skill.id === id && x.start === m.index && x.end === m.index! + m[0].length);
+      if (same) same.ambiguousAccepted = true;
+      else raw.push({ skill, alias: m[0], start: m.index!, end: m.index! + m[0].length, ambiguousAccepted: true });
     }
   }
   // Longest-span containment pruning. A brand followed by a generic noun keeps the brand
@@ -328,12 +423,14 @@ export function scanSkillMentions(
   // Deduplicate per skill (keep earliest)
   const bySkill = new Map<string, SkillMention>();
   for (const m of spanDeduped.sort((x, y) => x.start - y.start)) {
-    if (!bySkill.has(m.skill.id)) bySkill.set(m.skill.id, m);
+    const first = bySkill.get(m.skill.id);
+    if (!first || (m.ambiguousAccepted && !first.ambiguousAccepted)) bySkill.set(m.skill.id, m);
   }
   const candidates = Array.from(bySkill.values()).sort((x, y) => x.start - y.start);
 
+  // A stack name or a practice phrase carries its own proof; only a bare name needs the guard.
   const passesGuards = (m: SkillMention) =>
-    verifyAmbiguityGuard(m.skill, clause) && (!validate || validate(m.alias, clause, m.skill.id));
+    (m.ambiguousAccepted || verifyAmbiguityGuard(m.skill, clause)) && (!validate || validate(m.alias, clause, m.skill.id));
 
   const accepted: SkillMention[] = [];
   const deferred: SkillMention[] = [];
