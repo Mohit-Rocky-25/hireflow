@@ -75,7 +75,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools': 'Central Tools Hub | HireFlow',
   '/privacy': 'Privacy Policy | HireFlow',
   '/terms': 'Terms of Use | HireFlow',
-  '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
+  '/tools/resume-checker': 'ATS Resume Roaster — Fit Score with Proof | HireFlow',
   '/tools/build-briefs': 'Build Briefs — Evidence-Backed Project Catalogue | HireFlow',
   '/tools/build-briefs/method': 'How We Build and Check Project Briefs | HireFlow',
   '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',

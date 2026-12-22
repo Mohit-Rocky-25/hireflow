@@ -36,8 +36,8 @@ const STAGED_MESSAGES = [
   'Reading your resume and the job description...',
   'AI is matching every requirement to your lines...',
   'Checking every quote against your resume...',
-  'Calculating 7-category weights & penalty metrics...',
-  'Synthesizing grounded recruiter intelligence...',
+  'Working out your Fit score and grade...',
+  'Putting your report together...',
 ];
 
 
@@ -412,7 +412,7 @@ export function ResumeChecker() {
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-volt flex-shrink-0"></span>
             <span>
-              <strong>Deterministic Matching & Fair Use:</strong> Scoring executes purely on lexical & token boundaries with zero generative hallucinations. All company benchmarks and role titles are processed under Nominative Fair Use and Section 52(1)(a) of the Indian Copyright Act (Educational research & private study).
+              <strong>Rule-based scoring & fair use:</strong> HireFlow's fixed rules work out every score. If you turn on AI reading, the AI only points at lines in your resume, and a line counts only after the rules check it. All company benchmarks and role titles are processed under Nominative Fair Use and Section 52(1)(a) of the Indian Copyright Act (Educational research & private study).
             </span>
           </div>
           <DataProvenanceModal
