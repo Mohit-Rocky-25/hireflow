@@ -25513,12 +25513,12 @@
       "howThisMirrorsIt": "You rebuild a market data pipeline: ticks into candles despite late data, fast alert evaluation in Redis and alerts that fire exactly once. You leave out real exchange connectivity and order placement.",
       "sources": [
         {
-          "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-          "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
-          "publisher": "Binance",
+          "title": "Binance Spot API: WebSocket streams",
+          "url": "https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md",
+          "publisher": "Binance (GitHub)",
           "type": "official-docs",
           "checkedAt": "2026-12-22",
-          "httpStatus": 202
+          "httpStatus": 200
         },
         {
           "title": "TimescaleDB (time-series PostgreSQL extension)",
@@ -34172,9 +34172,9 @@
         "concept": "Slow or malicious clients (Slowloris-style) holding worker threads",
         "sources": [
           {
-            "title": "Cloudflare: Slowloris attack",
-            "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
-            "publisher": "Cloudflare",
+            "title": "Apache httpd: mod_reqtimeout (timeouts for slow requests)",
+            "url": "https://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html",
+            "publisher": "Apache Software Foundation",
             "type": "official-docs",
             "checkedAt": "2026-12-22",
             "httpStatus": 200
@@ -44852,7 +44852,7 @@
         "sources": [
           {
             "title": "NATS: Slow Consumers",
-            "url": "https://docs.nats.io/running-a-nats-service/nats_admin/slow_consumers",
+            "url": "https://docs.nats.io/learn/resilient-clients/slow-consumers",
             "publisher": "NATS (CNCF)",
             "type": "official-docs",
             "checkedAt": "2026-12-22",
@@ -47997,12 +47997,12 @@
       "howThisMirrorsIt": "You rebuild what exchanges publish as kline streams: OHLCV and VWAP candles by event time from raw ticks, streamed over WebSockets with fixed memory. You leave out real exchange feeds and order books.",
       "sources": [
         {
-          "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-          "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
-          "publisher": "Binance",
+          "title": "Binance Spot API: WebSocket streams",
+          "url": "https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md",
+          "publisher": "Binance (GitHub)",
           "type": "official-docs",
           "checkedAt": "2026-12-22",
-          "httpStatus": 202
+          "httpStatus": 200
         },
         {
           "title": "The Dataflow Model (Akidau et al., VLDB 2015)",
@@ -48032,12 +48032,12 @@
         "concept": "VWAP = Σ(price × qty) / Σ(qty)",
         "sources": [
           {
-            "title": "Binance Spot API: WebSocket Market Streams (klines, trades)",
-            "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
-            "publisher": "Binance",
+            "title": "Binance Spot API: WebSocket streams",
+            "url": "https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md",
+            "publisher": "Binance (GitHub)",
             "type": "official-docs",
             "checkedAt": "2026-12-22",
-            "httpStatus": 202
+            "httpStatus": 200
           }
         ]
       },
@@ -62739,10 +62739,10 @@
         "concept": "Delete with merge and redistribution while keeping parent separator keys correct",
         "sources": [
           {
-            "title": "CMU 15-445 Project 2: B+Tree (merge and redistribute on delete)",
-            "url": "https://15445.courses.cs.cmu.edu/fall2024/project2/",
-            "publisher": "Carnegie Mellon University",
-            "type": "official-docs",
+            "title": "bbolt: node.go (rebalancing and merging after deletes)",
+            "url": "https://github.com/etcd-io/bbolt/blob/main/node.go",
+            "publisher": "etcd (CNCF)",
+            "type": "project-repo",
             "checkedAt": "2026-12-22",
             "httpStatus": 200
           }
