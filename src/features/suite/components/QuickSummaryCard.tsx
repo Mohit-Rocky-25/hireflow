@@ -44,14 +44,14 @@ export function QuickSummaryCard({
       `HireFlow Quick Summary`,
       `Verdict: ${summary.verdict} — ${summary.verdictReason}`,
       scoreText ? scoreText : score !== undefined ? `Match Score: ${score}%` : '',
-      `Effort Split: ${summary.effortSplit.wording} wording fix(es), ${summary.effortSplit.learn} learning gap(s)`,
+      `Skills to work on: ${summary.effortSplit.wording} only listed, ${summary.effortSplit.learn} not on the resume`,
       `Next Step: ${summary.nextStep}`,
       summary.topFixes.length > 0
         ? `Top Fixes:\n` +
           summary.topFixes
             .map(
               (f, i) =>
-                `  ${i + 1}. ${f.skillName} [${f.gapClass === 'wording' ? 'Wording Fix' : 'Learn Needed'}]`
+                `  ${i + 1}. ${f.skillName} [${f.gapClass === 'wording' ? 'Only listed: add a work or project line' : 'Not on the resume'}]`
             )
             .join('\n')
         : '',
@@ -128,13 +128,13 @@ export function QuickSummaryCard({
         <div className="flex items-center gap-2 p-2.5 rounded bg-black border border-charcoal">
           <TrendingUp className="w-4 h-4 text-volt shrink-0 stroke-[1.5px]" />
           <span className="text-silver">
-            Effort breakdown:{' '}
+            Skills to work on:{' '}
             <strong className="text-white font-semibold">
-              {summary.effortSplit.wording} quick wording fix{summary.effortSplit.wording === 1 ? '' : 'es'}
+              {summary.effortSplit.wording} only listed
             </strong>
             ,{' '}
             <strong className="text-white font-semibold">
-              {summary.effortSplit.learn} need real learning
+              {summary.effortSplit.learn} not on your resume
             </strong>
           </span>
         </div>
@@ -174,19 +174,13 @@ export function QuickSummaryCard({
                         : 'bg-near-black text-pale-yellow border-pale-yellow/60'
                     }`}
                   >
-                    {fix.gapClass === 'wording' ? 'Reword' : 'Learn'}
+                    {fix.gapClass === 'wording' ? 'Show it' : 'Add or learn'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-silver pt-1 border-t border-charcoal">
-                  <span className="text-sky font-semibold">{fix.gapClass === 'wording' ? 'Wording fix' : 'Skill to build'}</span>
-                  {fix.evidenceSnippet ? (
-                    <span className="text-silver italic truncate max-w-[100px]" title={fix.evidenceSnippet}>
-                      Has proof
-                    </span>
-                  ) : (
-                    <span className="text-silver">Unclaimed</span>
-                  )}
+                  <span className="text-sky font-semibold">{fix.gapClass === 'wording' ? 'Needs a work or project line' : 'Not on your resume'}</span>
+                  {fix.required && <span className="text-silver">{fix.required === 'must' ? 'Required' : 'Nice to have'}</span>}
                 </div>
               </div>
             ))}

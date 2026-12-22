@@ -3,7 +3,9 @@
 
 import { v6AuditParts } from '../../features/ats/v6/auditParts';
 import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
-import type { buildQuickSummary } from '../../features/suite/engine/quickSummary';
+import type { buildQuickSummary, QuickSummary } from '../../features/suite/engine/quickSummary';
+import type { RoasterReportV6 } from '../../features/ats/v6/types';
+import { fitWithheld } from '../../features/ats/v6/labels';
 import type { AtsEngineResult } from '../../lib/ats';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { gradeLabel } from '../../features/ats/v6/labels';
@@ -11,6 +13,43 @@ import type { AuthoritativeReportSnapshot } from '../../features/ats/engine/auth
 import { slug } from '../../domain/ids';
 import type { AuditEntry } from '../../domain/types';
 
+
+/**
+ * The card at the top of the report, built from the same V6 rows as the rest of it, so it can never say
+ * "just reword Python" about a resume that does not mention Python.
+ */
+export function quickSummaryFromV6(v6: RoasterReportV6, eligibility: QuickSummary['eligibility']): QuickSummary {
+  const byGrade = { A: 'Strong fit', B: 'Competitive', C: 'Needs work', D: 'Weak match' } as const;
+  const rows = v6.requirements.filter((r) => !r.notScored && r.tag !== 'duties');
+  const shown = rows.filter((r) => r.level === 'work' || r.level === 'project');
+  const listed = rows.filter((r) => r.level === 'listed');
+  const absent = rows.filter((r) => r.level === 'missing' || r.level === 'contradicted');
+  const order = (r: (typeof rows)[number]) => (r.tag === 'required' ? 0 : 2) + (r.level === 'listed' ? 1 : 0);
+  const topFixes = [...absent, ...listed]
+    .sort((a, b) => order(a) - order(b))
+    .slice(0, 3)
+    .map((r) => ({
+      skillId: r.id,
+      skillName: r.label,
+      required: r.tag === 'required' ? ('must' as const) : ('nice' as const),
+      gapClass: r.level === 'listed' ? ('wording' as const) : ('learn' as const),
+      gain: 0,
+      weight: 0,
+      proficiencyDistance: 0,
+      priority: 0,
+      evidenceSnippet: r.level === 'listed' ? r.resumeQuote ?? undefined : undefined,
+    }));
+  const withheld = fitWithheld(v6);
+  return {
+    verdict: withheld ? 'Insufficient input' : byGrade[v6.fit.grade],
+    verdictReason: v6.summary,
+    eligibility,
+    topFixes,
+    effortSplit: { wording: listed.length, learn: absent.length },
+    nextStep: v6.fixFirst[0]?.text ?? 'Nothing urgent to fix. Read it once more and send it.',
+    counts: { exact: shown.length, alias: listed.length, implied: 0, related: 0, missing: absent.length },
+  };
+}
 
 export function buildQuickRoastProjection(engineResult: AtsEngineResult): QuickRoastProjection {
   const v6 = engineResult.v6;

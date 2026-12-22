@@ -88,7 +88,7 @@ export function JobRoleProjectBridge({
               {matchResult.totalRequired}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-silver">
-              Required
+              Asked for
             </span>
           </div>
 
@@ -106,7 +106,7 @@ export function JobRoleProjectBridge({
               {matchResult.gapCount}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-silver">
-              Holes to Fill
+              To show
             </span>
           </div>
         </div>
@@ -120,7 +120,7 @@ export function JobRoleProjectBridge({
             <span>Role Skills Status ({matchResult.roleTitle})</span>
           </h3>
           <span className="text-xs text-silver font-mono">
-            Green = Verified on Resume · Red/Amber = Missing Gap Holes
+            Includes required and nice-to-have skills
           </span>
         </div>
 
@@ -131,7 +131,7 @@ export function JobRoleProjectBridge({
               <span className="text-volt font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-volt" /> Shown in your resume ({matchResult.verifiedCount})
               </span>
-              <span className="text-silver/60">Sufficient Resume Proof</span>
+              <span className="text-silver/60">In a work or project line</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {matchResult.verifiedSkills.map((skill) => (
@@ -157,7 +157,7 @@ export function JobRoleProjectBridge({
               <span className="text-danger font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 text-danger" /> Not shown yet ({matchResult.gapCount})
               </span>
-              <span className="text-silver/60">Candidate Missing Proof</span>
+              <span className="text-silver/60">No work or project line</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {matchResult.gapSkills.map((skill) => (
