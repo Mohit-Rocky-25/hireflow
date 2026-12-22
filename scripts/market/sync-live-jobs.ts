@@ -374,7 +374,7 @@ export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLO
 export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string, previous: LiveVerifiedRole[] = []): Promise<LiveVerifiedRole[]> {
   const before = new Map(previous.map((r) => [r.id, r]));
   const raw = isEnterprise(company.ats)
-    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set(before.keys()), maxDetails: MAX_ROLES_PER_EMPLOYER })
+    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set(before.keys()), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
     : await fetchRawPostings(company.ats, company.slug);
   const roles: LiveVerifiedRole[] = [];
   for (const p of raw) {
@@ -442,6 +442,10 @@ export function writeManifest(ids: string[]): void {
 
 // ── Main ──
 
+/** A board that could not be read for this long no longer counts as live, so its roles are hidden. */
+export const STALE_AFTER_DAYS = 14;
+export const isStale = (lastSyncedAt: string, nowIso: string) => Date.parse(nowIso) - Date.parse(lastSyncedAt) > STALE_AFTER_DAYS * 86_400_000;
+
 export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const registry: FlagshipRegistryEntry[] = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
@@ -469,9 +473,13 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       console.log(`  [OK] ${company.name} (${company.ats}/${company.slug}): ${roles.length} open India tech roles${onBoard > roles.length ? ` stored of ${onBoard}` : ''}`);
     } catch (err) {
       console.error(`  [FAIL] ${company.name}: ${(err as Error).message}; keeping last good copy`);
-      if (!cached) return;
-      roles = cached.roles;
-      syncedAt = cached.lastSyncedAt;
+      if (!cached) {
+        // Never read yet: record the employer with no roles, dated far back so it goes first next time.
+        syncedAt = '1970-01-01T00:00:00.000Z';
+      }
+      if (cached) syncedAt = cached.lastSyncedAt;
+      // Too long without a reading: we can no longer say these roles are open.
+      roles = !cached || isStale(cached.lastSyncedAt, nowIso) ? [] : cached.roles;
     }
 
     const data: LiveCompanyData = {
@@ -506,6 +514,10 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
     });
     totalLiveRoles += roles.length;
   };
+  // Longest-unread boards first: Workday limits how much it serves per day, so every employer gets its turn.
+  const readAt = (c: FlagshipRegistryEntry) => { try { return JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, `${c.id}.json`), 'utf8')).lastSyncedAt as string; } catch { return ''; } };
+  const order = new Map(registry.map((c) => [c.id, readAt(c)]));
+  registry.sort((a, b) => order.get(a.id)!.localeCompare(order.get(b.id)!) || a.id.localeCompare(b.id));
   let next = 0;
   await Promise.all(Array.from({ length: 6 }, async () => { while (next < registry.length) await readOne(registry[next++]); }));
   indexCompanies.sort((a, b) => a.companyId.localeCompare(b.companyId));

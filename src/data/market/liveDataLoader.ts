@@ -62,6 +62,7 @@ export function convertLiveRoleToTalentLensRole(liveRole: LiveVerifiedRole): Rol
  */
 export function enrichCompanyWithLiveFeed(company: Company): Company {
   const liveData = LIVE_COMPANIES_MAP[company.id];
+  // No roles read yet, or none open: the curated profile stays exactly as it is.
   if (!liveData || !liveData.roles || liveData.roles.length === 0) {
     return company;
   }
