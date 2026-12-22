@@ -19,7 +19,10 @@ import { useTalentLensStore } from '../useTalentLensStore';
 import type { AuditEntry } from '@/domain/types';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import { slug } from '@/domain/ids';
-import { V6FitHeader, V6FixFirst, V6RequirementTable } from '../../../features/ats/components/v6/V6Report';
+import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
+import { useIsPhone } from '../../../features/mobile/useIsPhone';
+import { ReportScreen } from '../../../features/mobile/screens/ReportScreen';
+import { V6FitHeader, V6FixFirst, V6QualityChecks, V6RequirementTable } from '../../../features/ats/components/v6/V6Report';
 
 export interface AnalysisResultViewProps {
   result: AnalysisResult;
@@ -50,6 +53,7 @@ export function AnalysisResultView({
   onRetest,
   onAiReading,
 }: AnalysisResultViewProps) {
+  const phone = useIsPhone();
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
 
@@ -185,6 +189,240 @@ export function AnalysisResultView({
     },
     evidence: [],
   };
+
+  const projectsBlock = (
+      <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">
+            <span className="text-volt font-bold text-base">&gt;_</span> Recommended Proof-of-Work Project Drops
+          </h3>
+          {matchedProjects.hasMatches && (
+            <span className="text-xs font-mono font-semibold text-silver bg-black border border-charcoal px-2.5 py-1 rounded">
+              {matchedProjects.projects.length} {matchedProjects.projects.length === 1 ? 'project' : 'projects'} matched
+            </span>
+          )}
+        </div>
+        {matchedProjects.hasMatches ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {matchedProjects.projects.map((p) => (
+              <div key={p.id} className="bg-black border border-charcoal rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#161616] border border-volt/40 text-volt font-mono">
+                      {p.domain}
+                    </span>
+                    <span className="text-xs font-mono text-silver">{p.hoursDisplay}</span>
+                  </div>
+                  <h4 className="font-bold text-white text-sm sm:text-base mb-1">{p.title}</h4>
+                  <p className="text-xs text-foreground line-clamp-2 mb-3">{p.problemStatement}</p>
+                  <div className="space-y-1.5 text-xs font-mono">
+                    <div className="text-volt">
+                      <strong>Why this project:</strong> {p.whyThisProject}
+                    </div>
+                    {p.closes && p.closes.length > 0 && (
+                      <div className="text-white">
+                        <strong>Closes:</strong> <span className="text-volt font-bold">{p.closes.join(', ')}</span>
+                      </div>
+                    )}
+                    <div className="text-silver">
+                      <strong>Covers:</strong> {p.coveredSkills.join(', ')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="p-4 rounded-lg bg-black border border-charcoal text-sm text-silver font-mono">
+            {matchedProjects.emptyStateMessage || 'No project in the current library matches the missing skills for this role.'}
+          </div>
+        )}
+      </div>
+  );
+
+  const planBlock = (
+      <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
+        <button
+          type="button"
+          onClick={() => setShowSuggestions(!showSuggestions)}
+          className="w-full flex items-center justify-between cursor-pointer"
+        >
+          <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">
+            TalentLens Career Acceleration Plan ({result.plans.length} actions)
+          </h3>
+          {showSuggestions ? (
+            <ChevronUp className="w-4 h-4 text-silver" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-silver" aria-hidden="true" />
+          )}
+        </button>
+        {showSuggestions && (
+          <div className="mt-4 space-y-4">
+            {result.plans.map((plan, i) => (
+              <div
+                key={i}
+                className="rounded-xl border border-charcoal bg-black p-4 sm:p-5"
+              >
+                <div className="flex items-start justify-between mb-2">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`text-xs font-bold uppercase px-2.5 py-1 rounded tracking-wide border ${
+                        plan.priority === 'critical'
+                          ? 'bg-black text-danger border-danger/40'
+                          : plan.priority === 'high'
+                          ? 'bg-black text-pale-yellow border-pale-yellow/40'
+                          : plan.priority === 'optional'
+                          ? 'bg-black text-silver border-border-default'
+                          : 'bg-black text-volt border-volt'
+                      }`}
+                    >
+                      {plan.priority}
+                    </span>
+                    <h4 className="font-bold text-white text-sm sm:text-base">{plan.title}</h4>
+                  </div>
+                  <span className="text-xs font-semibold text-foreground whitespace-nowrap ml-2 bg-[#141414] border border-charcoal px-2.5 py-1 rounded">
+                    {plan.timeframe}
+                  </span>
+                </div>
+                {plan.hypotheticalScoreGain && (
+                  <div className="text-xs font-mono font-semibold text-volt mb-2.5">
+                    {plan.hypotheticalScoreGain}
+                  </div>
+                )}
+                <p className="text-sm text-foreground leading-relaxed mb-3">
+                  {plan.detail}
+                </p>
+                {/Quantify/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
+                  <div className="mt-3 mb-4 pt-3 border-t border-charcoal/60 space-y-3">
+                    <div className="text-xs font-bold text-volt uppercase tracking-wider">
+                      Evidence-Safe Bullet Rewrites ({result.bulletRewrites.length})
+                    </div>
+                    {result.bulletRewrites.map((rw, rwi) => (
+                      <div key={rwi} className="bg-[#181818] rounded-lg p-3 border border-charcoal/80 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-mono text-silver uppercase">
+                            Original Bullet
+                          </span>
+                          {rw.isNoChangeNeeded ? (
+                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-volt/10 text-volt border border-volt/30">
+                              No change needed
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/30">
+                              {rw.qualityClass}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs font-mono text-foreground italic">
+                          &quot;{rw.originalBullet}&quot;
+                        </p>
+                        {!rw.isNoChangeNeeded && (
+                          <div className="pt-1.5 border-t border-charcoal/40">
+                            <span className="text-[11px] font-mono text-volt uppercase block mb-1">
+                              Restructured Accomplishment Statement
+                            </span>
+                            <p className="text-xs font-mono text-white whitespace-pre-line leading-relaxed">
+                              {rw.rewrittenBullet}
+                            </p>
+                          </div>
+                        )}
+                        {rw.reasons.length > 0 && (
+                          <div className="text-[11px] text-silver space-y-0.5">
+                            <span className="font-semibold text-foreground">Verified signals: </span>
+                            {rw.reasons.join(' • ')}
+                          </div>
+                        )}
+                        {rw.warnings && rw.warnings.length > 0 && (
+                          <div className="text-[11px] text-danger/90 font-mono space-y-0.5">
+                            <span className="font-bold">Claims needing evidence: </span>
+                            {rw.warnings.join(' • ')}
+                          </div>
+                        )}
+                        {rw.defendPrompt && (
+                          <div className="text-[11px] text-pale-yellow font-mono pt-1">
+                            {rw.defendPrompt}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : plan.bulletTemplate ? (
+                  <div className="mt-3 mb-4 pt-2 border-t border-charcoal/60">
+                    <span className="text-xs font-bold text-silver uppercase tracking-wide block mb-1">
+                      Fill-in template:
+                    </span>
+                    <p className="text-xs font-mono text-foreground bg-[#181818] p-2.5 rounded border border-charcoal">
+                      {plan.bulletTemplate}
+                    </p>
+                  </div>
+                ) : null}
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-silver uppercase tracking-wide mb-1">
+                    Curated resources:
+                  </div>
+                  {plan.resources.map((r, ri) => (
+                    <div key={ri} className="flex items-start gap-2">
+                      <span className="text-volt font-bold text-sm flex-shrink-0">
+                        {ri + 1}.
+                      </span>
+                      <p className="text-sm text-foreground leading-normal">{r}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+  );
+
+  if (phone && useV6View && result.v6) {
+    return (
+      <ReportScreen
+        report={result.v6}
+        targetRole={`${selectedRole.title} at ${company.name}`}
+        notices={null}
+        change={audit?.delta?.overallDeltaPts ? `${audit.delta.overallDeltaPts > 0 ? '+' : ''}${audit.delta.overallDeltaPts} since your last check` : null}
+        download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={effectiveJdText} highlighted label="Download report" className="hm-download" />}
+        extra={
+          resumeText && onAiReading ? (
+            <TalentLensAiPanel
+              key={`${company.id}:${selectedRole.title}:${resumeText.length}`}
+              resumeText={resumeText}
+              jdText={roleJdText(selectedRole, company.name)}
+              roleTitle={selectedRole.title}
+              score={result.v6.fit.withheld ? null : result.score}
+              onReading={onAiReading}
+            />
+          ) : null
+        }
+        skills={<V6RequirementTable report={result.v6} variant="classic" />}
+        projects={
+          <>
+            {projectsBlock}
+            {planBlock}
+          </>
+        }
+        checks={
+          <>
+            <V6QualityChecks report={result.v6} variant="classic" />
+            <RealityFactorsPanel />
+          </>
+        }
+        resumeText={resumeText || ''}
+        jobText={effectiveJdText}
+        menu={[
+          { icon: ListChecks, title: 'Other roles here', sub: company.name, run: onBackToRoles },
+          { icon: Building2, title: 'Another company', run: onChangeCompany },
+          { icon: RotateCcw, title: 'Use another resume', run: onNewResume },
+          { icon: CircleHelp, title: 'Why this score', run: () => setIsWhyScoreOpen(true) },
+        ]}
+        footer={
+          <WhyThisScoreDrawer isOpen={isWhyScoreOpen} onClose={() => setIsWhyScoreOpen(false)} trace={result.trace} toolName="TalentLens" />
+        }
+      />
+    );
+  }
 
   return (
     <div className="max-w-[960px] mx-auto animate-fade-in text-white">
@@ -950,189 +1188,9 @@ export function AnalysisResultView({
           <V6RequirementTable report={result.v6} variant="classic" />
         </div>
       )}
-      {/* Recommended Proof-of-Work Project Drops */}
-      <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">
-            <span className="text-volt font-bold text-base">&gt;_</span> Recommended Proof-of-Work Project Drops
-          </h3>
-          {matchedProjects.hasMatches && (
-            <span className="text-xs font-mono font-semibold text-silver bg-black border border-charcoal px-2.5 py-1 rounded">
-              {matchedProjects.projects.length} {matchedProjects.projects.length === 1 ? 'project' : 'projects'} matched
-            </span>
-          )}
-        </div>
-        {matchedProjects.hasMatches ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {matchedProjects.projects.map((p) => (
-              <div key={p.id} className="bg-black border border-charcoal rounded-xl p-4 sm:p-5 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#161616] border border-volt/40 text-volt font-mono">
-                      {p.domain}
-                    </span>
-                    <span className="text-xs font-mono text-silver">{p.hoursDisplay}</span>
-                  </div>
-                  <h4 className="font-bold text-white text-sm sm:text-base mb-1">{p.title}</h4>
-                  <p className="text-xs text-foreground line-clamp-2 mb-3">{p.problemStatement}</p>
-                  <div className="space-y-1.5 text-xs font-mono">
-                    <div className="text-volt">
-                      <strong>Why this project:</strong> {p.whyThisProject}
-                    </div>
-                    {p.closes && p.closes.length > 0 && (
-                      <div className="text-white">
-                        <strong>Closes:</strong> <span className="text-volt font-bold">{p.closes.join(', ')}</span>
-                      </div>
-                    )}
-                    <div className="text-silver">
-                      <strong>Covers:</strong> {p.coveredSkills.join(', ')}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="p-4 rounded-lg bg-black border border-charcoal text-sm text-silver font-mono">
-            {matchedProjects.emptyStateMessage || 'No project in the current library matches the missing skills for this role.'}
-          </div>
-        )}
-      </div>
+      {projectsBlock}
 
-      {/* Improvement Plan */}
-      <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
-        <button
-          type="button"
-          onClick={() => setShowSuggestions(!showSuggestions)}
-          className="w-full flex items-center justify-between cursor-pointer"
-        >
-          <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">
-            TalentLens Career Acceleration Plan ({result.plans.length} actions)
-          </h3>
-          {showSuggestions ? (
-            <ChevronUp className="w-4 h-4 text-silver" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-silver" aria-hidden="true" />
-          )}
-        </button>
-        {showSuggestions && (
-          <div className="mt-4 space-y-4">
-            {result.plans.map((plan, i) => (
-              <div
-                key={i}
-                className="rounded-xl border border-charcoal bg-black p-4 sm:p-5"
-              >
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`text-xs font-bold uppercase px-2.5 py-1 rounded tracking-wide border ${
-                        plan.priority === 'critical'
-                          ? 'bg-black text-danger border-danger/40'
-                          : plan.priority === 'high'
-                          ? 'bg-black text-pale-yellow border-pale-yellow/40'
-                          : plan.priority === 'optional'
-                          ? 'bg-black text-silver border-border-default'
-                          : 'bg-black text-volt border-volt'
-                      }`}
-                    >
-                      {plan.priority}
-                    </span>
-                    <h4 className="font-bold text-white text-sm sm:text-base">{plan.title}</h4>
-                  </div>
-                  <span className="text-xs font-semibold text-foreground whitespace-nowrap ml-2 bg-[#141414] border border-charcoal px-2.5 py-1 rounded">
-                    {plan.timeframe}
-                  </span>
-                </div>
-                {plan.hypotheticalScoreGain && (
-                  <div className="text-xs font-mono font-semibold text-volt mb-2.5">
-                    {plan.hypotheticalScoreGain}
-                  </div>
-                )}
-                <p className="text-sm text-foreground leading-relaxed mb-3">
-                  {plan.detail}
-                </p>
-                {/Quantify/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
-                  <div className="mt-3 mb-4 pt-3 border-t border-charcoal/60 space-y-3">
-                    <div className="text-xs font-bold text-volt uppercase tracking-wider">
-                      Evidence-Safe Bullet Rewrites ({result.bulletRewrites.length})
-                    </div>
-                    {result.bulletRewrites.map((rw, rwi) => (
-                      <div key={rwi} className="bg-[#181818] rounded-lg p-3 border border-charcoal/80 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-mono text-silver uppercase">
-                            Original Bullet
-                          </span>
-                          {rw.isNoChangeNeeded ? (
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-volt/10 text-volt border border-volt/30">
-                              No change needed
-                            </span>
-                          ) : (
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/30">
-                              {rw.qualityClass}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs font-mono text-foreground italic">
-                          &quot;{rw.originalBullet}&quot;
-                        </p>
-                        {!rw.isNoChangeNeeded && (
-                          <div className="pt-1.5 border-t border-charcoal/40">
-                            <span className="text-[11px] font-mono text-volt uppercase block mb-1">
-                              Restructured Accomplishment Statement
-                            </span>
-                            <p className="text-xs font-mono text-white whitespace-pre-line leading-relaxed">
-                              {rw.rewrittenBullet}
-                            </p>
-                          </div>
-                        )}
-                        {rw.reasons.length > 0 && (
-                          <div className="text-[11px] text-silver space-y-0.5">
-                            <span className="font-semibold text-foreground">Verified signals: </span>
-                            {rw.reasons.join(' • ')}
-                          </div>
-                        )}
-                        {rw.warnings && rw.warnings.length > 0 && (
-                          <div className="text-[11px] text-danger/90 font-mono space-y-0.5">
-                            <span className="font-bold">Claims needing evidence: </span>
-                            {rw.warnings.join(' • ')}
-                          </div>
-                        )}
-                        {rw.defendPrompt && (
-                          <div className="text-[11px] text-pale-yellow font-mono pt-1">
-                            {rw.defendPrompt}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : plan.bulletTemplate ? (
-                  <div className="mt-3 mb-4 pt-2 border-t border-charcoal/60">
-                    <span className="text-xs font-bold text-silver uppercase tracking-wide block mb-1">
-                      Fill-in template:
-                    </span>
-                    <p className="text-xs font-mono text-foreground bg-[#181818] p-2.5 rounded border border-charcoal">
-                      {plan.bulletTemplate}
-                    </p>
-                  </div>
-                ) : null}
-                <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-silver uppercase tracking-wide mb-1">
-                    Curated resources:
-                  </div>
-                  {plan.resources.map((r, ri) => (
-                    <div key={ri} className="flex items-start gap-2">
-                      <span className="text-volt font-bold text-sm flex-shrink-0">
-                        {ri + 1}.
-                      </span>
-                      <p className="text-sm text-foreground leading-normal">{r}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      {planBlock}
 
       {/* Old-engine view, shown only for results without V6 (saved before Phase 4). */}
       {!useV6View && (

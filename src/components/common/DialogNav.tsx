@@ -23,7 +23,7 @@ export function DialogNav({
         <button
           type="button"
           onClick={onClose}
-          className="h-9 pl-2.5 pr-3.5 rounded-full border border-[#34342a] bg-[#16160f] text-[13px] font-medium text-[#e4e4dc] hover:text-white hover:border-sky/60 flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-sky"
+          className="max-md:hidden h-9 pl-2.5 pr-3.5 rounded-full border border-[#34342a] bg-[#16160f] text-[13px] font-medium text-[#e4e4dc] hover:text-white hover:border-sky/60 flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-sky"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back

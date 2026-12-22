@@ -104,13 +104,13 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
   const displayedError = errorMessage || storeError;
 
   return (
-    <div className="min-h-screen bg-[#0c0d11] text-white flex flex-col justify-between relative selection:bg-charcoal selection:text-white">
+    <div className="hm-auth min-h-screen bg-[#0c0d11] text-white flex flex-col justify-between relative selection:bg-charcoal selection:text-white">
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-[-10%] left-[25%] w-[550px] h-[450px] bg-info-text/[0.04] rounded-full blur-[120px]" />
         <div className="absolute bottom-[-15%] right-[20%] w-[500px] h-[450px] bg-info-text/[0.04] rounded-full blur-[120px]" />
       </div>
 
-      <header className="relative z-10 w-full px-4 sm:px-8 py-4 flex items-center justify-between border-b border-white/5">
+      <header className="max-md:hidden relative z-10 w-full px-4 sm:px-8 py-4 flex items-center justify-between border-b border-white/5">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -140,7 +140,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
 
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md bg-[#111318] border border-white/10 rounded-2xl shadow-2xl overflow-hidden ring-1 ring-white/5 p-7 sm:p-8 space-y-5">
-          <div className="flex items-center gap-2.5 pb-1">
+          <div className="max-md:hidden flex items-center gap-2.5 pb-1">
             <div className="w-9 h-9 rounded-xl bg-hover-gray border border-white/15 flex items-center justify-center font-black text-white text-base shadow-sm">
               H
             </div>
@@ -155,7 +155,8 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               {mode === 'signin' ? 'Sign in to your account' : 'Create your cloud account'}
             </h1>
             <p className="text-xs text-silver mt-1 leading-relaxed">
-              Sign in with Google via Supabase Auth to store resumes, audits, and documents privately in Postgres &amp; Storage.
+              <span className="max-md:hidden">Sign in with Google via Supabase Auth to store resumes, audits, and documents privately in Postgres &amp; Storage.</span>
+              <span className="md:hidden">Your scans, resumes and plan, saved privately to your own account.</span>
             </p>
           </div>
 

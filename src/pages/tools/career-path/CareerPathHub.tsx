@@ -24,6 +24,8 @@ import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { CareerPathBackButton } from '../../../components/career-path/CareerPathBackButton';
 import { useProfile } from '../../../features/suite/profile/ProfileContext';
 import { resolveCandidateTierStatus } from '../../../features/suite/integration/trajectory';
+import { useIsPhone } from '../../../features/mobile/useIsPhone';
+import { CareerScreen } from '../../../features/mobile/screens/CareerScreen';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 
@@ -35,6 +37,7 @@ const TRAJECTORY_CARDS = [
 ];
 
 export function CareerPathHub() {
+  const phone = useIsPhone();
   const { profile, hasProfile } = useProfile();
   const tierStatus = resolveCandidateTierStatus(profile);
   const [searchParams] = useSearchParams();
@@ -92,6 +95,14 @@ export function CareerPathHub() {
   const scrollToSection = () => {
     section1Ref.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
+
+  if (phone) {
+    return (
+      <CareerScreen
+        position={tierStatus ? { tier: tierStatus.currentTier, next: tierStatus.nextTierDisplayName, ready: tierStatus.readinessScore } : null}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col selection:bg-volt selection:text-black">

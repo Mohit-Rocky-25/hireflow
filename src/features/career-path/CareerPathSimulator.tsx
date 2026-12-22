@@ -6,6 +6,7 @@
 
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { PhoneHead } from '../mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Dropdown } from '../../components/career-path/Dropdown';
 import { CompanyLogo } from '../../components/common/CompanyLogo';
@@ -231,7 +232,13 @@ export function CareerPathSimulator({ fixedTab }: CareerPathSimulatorProps = {})
       <PublicNavbar />
 
       {/* ── Sub-Page Title & Tab Navigation Bar ───────────────────── */}
-      <div className="border-b border-charcoal bg-black pt-24">
+      <div className="md:hidden px-4">
+        <PhoneHead
+          title={activeTab === 'simulator' ? 'Dream job roadmap' : 'Levels and pay'}
+          lead={activeTab === 'simulator' ? 'Your path from campus to a dream company, with clear next steps.' : 'What each level earns in India, and what a promotion takes. Pay is estimated from public reports.'}
+        />
+      </div>
+      <div className="max-md:hidden border-b border-charcoal bg-black pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>

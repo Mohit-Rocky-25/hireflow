@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { AnimatePresence, motion } from 'motion/react';
 import { LogOut, ChevronDown, Menu, X, Trash2, Home, ArrowLeft } from 'lucide-react';
 import { HireFlowMark } from '@/components/brand/HireFlowLogo';
+import { useSafeBack } from '@/lib/nav/useSafeBack';
 import { PLATFORM_DATA_META } from '@/data/meta';
 import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
 
@@ -22,32 +23,6 @@ const TOOL_MENU = [
   { to: '/my-space', name: 'My Space', note: 'Your scans, library and plan' },
 ];
 
-/**
- * Where Back goes when there is no earlier HireFlow page in this tab (a direct visit or a shared link):
- * one level up. A drilled-in view (`?…`) goes to the same page without it; a page goes to its parent.
- */
-export function parentOf(pathname: string, search: string): string {
-  if (search && search !== '?') return pathname;
-  const parts = pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-  if (parts.length <= 1) return '/';
-  // /tools/<tool> → /tools hub; deeper pages → their parent page. Some path segments are not pages
-  // of their own (e.g. /demo/company/:slug), so skip past them.
-  const NOT_A_PAGE = new Set(['/demo/company']);
-  let up = parts.slice(0, -1);
-  while (up.length > 1 && NOT_A_PAGE.has('/' + up.join('/'))) up = up.slice(0, -1);
-  return '/' + up.join('/');
-}
-
-/** Back to the previous HireFlow view (pages and in-page steps alike); on a direct visit, one level up. */
-export function useSafeBack() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  return () => {
-    const idx = typeof window !== 'undefined' ? window.history.state?.idx : undefined;
-    if (typeof idx === 'number' && idx > 0) navigate(-1);
-    else navigate(parentOf(location.pathname, location.search));
-  };
-}
 import { useAuthStore } from '@/features/auth/useAuthStore';
 import { useResumeStore } from '@/features/resumes/useResumeStore';
 import { useCloudSyncStore } from '@/lib/cloud/useCloudSyncStore';
@@ -150,39 +125,37 @@ export function PublicNavbar() {
   const workspaceList = Object.values(workspaces);
 
   return (
-    <header className="fixed top-3.5 left-1/2 -translate-x-1/2 z-50 w-[min(1240px,94vw)] max-w-full h-[60px] max-md:h-[54px] max-md:top-2 flex items-center justify-between gap-4 px-3 sm:px-4 rounded-full border border-[#24241c] bg-[#0e0e0b]/85 backdrop-blur-md text-[#f1f1e8] shadow-lg">
-      {/* ── Left: Back and Home, then the logo ── */}
+    <header className="fixed top-3.5 left-1/2 -translate-x-1/2 z-50 w-[min(1240px,94vw)] max-w-full h-[60px] max-md:hidden flex items-center justify-between gap-4 px-3 sm:px-4 rounded-full border border-[#24241c] bg-[#0e0e0b]/85 backdrop-blur-md text-[#f1f1e8] shadow-lg">
+      {/* ── Left: Back and Home (not on the opening page, which has nothing before it), then the logo ── */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
-        <div className="flex items-center rounded-full border border-[#2a2a22] bg-[#16160f]/80 p-0.5">
-          <button
-            type="button"
-            title="Back to the previous page"
-            aria-label="Go back"
-            onClick={goBack}
-            className="h-8 pl-2.5 pr-3 max-sm:px-2 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="max-sm:hidden">Back</span>
-          </button>
-          {!onHome && (
-            <>
-              <span className="h-4 w-px bg-[#2a2a22]" aria-hidden="true" />
-              <Link
-                to="/"
-                title="Go to the home page"
-                aria-label="Go to home"
-                className="h-8 pl-2.5 pr-3 max-sm:px-2 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky"
-              >
-                <Home className="w-4 h-4" />
-                <span className="max-sm:hidden">Home</span>
-              </Link>
-            </>
-          )}
-        </div>
+        {!onHome && (
+          <div className="flex items-center rounded-full border border-[#2a2a22] bg-[#16160f]/80 p-0.5">
+            <button
+              type="button"
+              title="Back to the previous page"
+              aria-label="Go back"
+              onClick={goBack}
+              className="h-8 pl-2.5 pr-3 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back</span>
+            </button>
+            <span className="h-4 w-px bg-[#2a2a22]" aria-hidden="true" />
+            <Link
+              to="/"
+              title="Go to the home page"
+              aria-label="Go to home"
+              className="h-8 pl-2.5 pr-3 rounded-full flex items-center gap-1.5 text-[13px] font-medium text-[#d8d8cf] hover:text-white hover:bg-[#23231b] transition-colors focus-visible:outline-2 focus-visible:outline-sky"
+            >
+              <Home className="w-4 h-4" />
+              <span>Home</span>
+            </Link>
+          </div>
+        )}
 
         <Link to="/" aria-label="HireFlow home" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
           <HireFlowMark size={30} />
-          <span className="max-md:hidden font-serif text-[18px] font-semibold tracking-[-0.01em] text-white">
+          <span className="font-serif text-[18px] font-semibold tracking-[-0.01em] text-white">
             Hire<span className="text-volt">Flow</span>
           </span>
         </Link>

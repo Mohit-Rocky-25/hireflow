@@ -29,6 +29,8 @@ import { DataProvenanceModal } from "../../components/common/DataProvenanceModal
 import { ResumePreviewModal } from "../../components/common/ResumePreviewModal";
 import { validateResumeAuthenticity } from "../../lib/resumeValidator";
 import { useRevealOnChange } from '../../lib/useRevealOnChange';
+import { useIsPhone } from '../../features/mobile/useIsPhone';
+import { CompaniesScreen } from '../../features/mobile/screens/CompaniesScreen';
 
 // The company list (~530 KB gzip) is only needed from step 2, so it loads in the background after
 // step 1 is on screen instead of holding up the first paint.
@@ -60,7 +62,8 @@ function useCompanies(): CompanyList | null {
 
 export function MatchingDemo() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const phone = useIsPhone();
   const { activeResume } = useProfileStore();
 
   const {
@@ -93,13 +96,34 @@ export function MatchingDemo() {
     }
   }, [activeResume, resumeText, setResume]);
 
-  // Sync step from query param if provided (e.g. ?step=1 or ?step=2)
+  // The address always names the step (?step=1 or ?step=2), so the browser's Back and Forward move
+  // between the steps instead of leaving the page. A step that is not open yet is corrected in place.
+  const qStep = searchParams.get("step");
   useEffect(() => {
-    const qStep = searchParams.get("step");
-    if (qStep === "1" || qStep === "2") {
-      setStep(parseInt(qStep, 10) as 1 | 2);
+    if (qStep === "1" || qStep === "2") setStep(parseInt(qStep, 10) as 1 | 2);
+    const open = String(Math.min(useTalentLensStore.getState().step, 2));
+    if (qStep === open) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("step", open);
+      return next;
+    }, { replace: true });
+  }, [qStep, setStep, setSearchParams]);
+
+  const goStep = (n: 1 | 2 | 3) => {
+    // Step 3 is the report on the chosen company's own page.
+    if (n === 3) {
+      const company = useTalentLensStore.getState().getSelectedCompany();
+      if (company) navigate(`/demo/company/${getCompanySlug(company.name)}?view=analysis`);
+      return;
     }
-  }, [searchParams, setStep]);
+    if (String(n) === qStep) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("step", String(n));
+      return next;
+    });
+  };
 
   const handleFileUpload = useCallback(async (file: File) => {
     setFileError("");
@@ -141,6 +165,34 @@ export function MatchingDemo() {
   }, [searchResult, depthFilter, companySearch]);
   const scoredResults = searchResult.scoredResults;
 
+  if (phone) {
+    return (
+      <CompaniesScreen
+        step={step}
+        goStep={goStep}
+        resumeText={resumeText}
+        resumeFileName={resumeFileName}
+        setResume={setResume}
+        onFile={(f) => void handleFileUpload(f)}
+        fileError={fileError}
+        loading={!companies}
+        total={cleanCompanies.length}
+        roleCount={cleanCompanies.reduce((n, c) => n + c.roles.length, 0)}
+        results={filteredCompanies}
+        didYouMean={searchResult.didYouMean && searchResult.isFuzzyMatch ? searchResult.didYouMean : null}
+        search={companySearch}
+        setSearch={setCompanySearch}
+        depth={depthFilter}
+        setDepth={setDepthFilter}
+        counts={{ fresher: fresherCount, live: liveCount, full: fullProfilesCount }}
+        industry={industryFilter}
+        setIndustry={setIndustryFilter}
+        tier={tierFilter}
+        setTier={setTierFilter}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black text-white">
       <PublicNavbar />
@@ -176,7 +228,7 @@ export function MatchingDemo() {
                 // A step opens only after the one before it: resume, then company and role, then the report.
                 disabled={(s.n === 2 && !resumeText.trim()) || (s.n === 3 && step < 3)}
                 title={s.n === 2 && !resumeText.trim() ? 'Add your resume first' : s.n === 3 && step < 3 ? 'Choose a company and role, then run the evaluation' : undefined}
-                onClick={() => setStep(s.n as 1 | 2 | 3)}
+                onClick={() => goStep(s.n as 1 | 2 | 3)}
                 className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center sm:justify-start gap-2 px-2 sm:px-4 py-2 rounded text-[11px] sm:text-xs leading-tight text-left font-semibold sm:uppercase sm:tracking-[1px] transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   step === s.n
                     ? "bg-near-black !text-white border border-white/25 shadow-level-4 font-bold"
@@ -411,7 +463,7 @@ Include:
                   type="button"
                   disabled={!resumeText.trim()}
                   title={!resumeText.trim() ? 'Upload or paste your resume first' : undefined}
-                  onClick={() => setStep(2)}
+                  onClick={() => goStep(2)}
                   className="disabled:cursor-not-allowed disabled:opacity-50 group px-6 py-2.5 text-xs font-bold uppercase tracking-[1.4px] rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors flex items-center gap-2 cursor-pointer shadow-level-1"
                 >
                   <span className="!text-white font-black">Select Company &amp; Role</span>

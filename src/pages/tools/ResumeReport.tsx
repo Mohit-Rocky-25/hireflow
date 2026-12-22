@@ -8,7 +8,7 @@
 // ============================================================
 
 import React, { useMemo, Suspense } from 'react';
-import { RotateCcw, ArrowUpRight, Bookmark, Search } from 'lucide-react';
+import { RotateCcw, ArrowUpRight, Bookmark, ListChecks, Search, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useProfile } from '../../features/suite/profile/ProfileContext';
 import { QuickSummaryCard } from '../../features/suite/components/QuickSummaryCard';
@@ -41,6 +41,10 @@ import { createAuthoritativeReportSnapshot, type AuthoritativeReportSnapshot } f
 import { ExportDossierButton } from '../../features/dossier/ExportDossierButton';
 import { AiEvidencePanel } from '@/features/ats/components/AiEvidencePanel';
 import { normalizeText } from '../../lib/text/normalize';
+import { useIsPhone } from '../../features/mobile/useIsPhone';
+import { More } from '../../features/mobile/ui';
+import { ReportScreen } from '../../features/mobile/screens/ReportScreen';
+import { toast } from '../../components/ui/Toast';
 import type { AuditEntry } from '../../domain/types';
 
 import { buildQuickRoastProjection, quickSummaryFromV6, deriveApplicationGuidance, buildFallbackAuditEntry } from './resumeReportModel';
@@ -103,6 +107,7 @@ export default function ResumeReport(props: ResumeReportProps) {
     tabBarRef,
   } = props;
 
+  const phone = useIsPhone();
   const quickRoast = useMemo<QuickRoastProjection | null>(() => {
     if (!engineResult) return null;
     return buildQuickRoastProjection(engineResult);
@@ -166,6 +171,100 @@ export default function ResumeReport(props: ResumeReportProps) {
                 },
               }
             : baseAudit;
+
+          const editRequirements = () => {
+            const pj = previewJdRequirementsForModal(
+              jobText,
+              confirmedRequirements ? confirmedRequirements.map((r) => ({ text: r.text, type: r.type })) : undefined
+            );
+            setParsedJdData(pj);
+            setIsConfirmModalOpen(true);
+          };
+
+          if (phone && v6) {
+            const delta = latestAuditEntry?.delta?.overallDeltaPts;
+            return (
+              <div ref={reportTopRef}>
+                <ReportScreen
+                  report={v6}
+                  targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}
+                  notices={<RoasterNotices result={engineResult} variant="classic" />}
+                  change={delta ? `${delta > 0 ? '+' : ''}${delta} since your last scan` : null}
+                  download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={jobText} highlighted label="Download report" className="hm-download" />}
+                  skills={
+                    <>
+                      <V6RequirementTable report={v6} variant="classic" />
+                      <More title="More about these skills">
+                        <SkillsTab
+                          skills={engineResult.skillResults}
+                          inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations}
+                          tagOf={((idx) => (id: string) => idx.get(id))(tagIndex(v6.requirements))}
+                        />
+                      </More>
+                    </>
+                  }
+                  projects={
+                    <>
+                      <JobRoleProjectBridge skills={jobRoleBridgeSkills} roleTitle={detectedRoleTitle} linkToBriefs={false} />
+                      <More title="Courses and practice for each gap">
+                        <LearningPathTab result={engineResult} />
+                      </More>
+                    </>
+                  }
+                  checks={
+                    <>
+                      <AiEvidencePanel
+                        report={engineResult.evidencePipeline}
+                        rows={v6.requirements}
+                        useAiReading={useAiReading}
+                        onToggleAiReading={setUseAiReading}
+                        onRescan={handleAnalyze}
+                        variant="classic"
+                      />
+                      <AuditTab result={engineResult} />
+                      <More title="Checks for freshers">
+                        <FresherChecksPanel resumeText={resumeText} />
+                      </More>
+                      <More title="What else decides an interview">
+                        <RealityFactorsPanel />
+                      </More>
+                    </>
+                  }
+                  resumeText={resumeText}
+                  jobText={jobText}
+                  menu={[
+                    { icon: RotateCcw, title: 'Check another job', sub: 'Keeps your resume', run: handleTryAnotherJob },
+                    { icon: ListChecks, title: 'Change what this job requires', sub: 'Move or remove requirements, then check again', run: editRequirements },
+                    ...(latestAuditEntry
+                      ? [
+                          {
+                            icon: Star,
+                            title: 'Save this job to my targets',
+                            run: () => {
+                              useMySpaceStore.getState().addWatchlistTarget({
+                                targetKey: latestAuditEntry.targetKey,
+                                companyName: detectedTargetCompany || 'Target Company',
+                                roleTitle: detectedRoleTitle || undefined,
+                                jdSnapshotHash: latestAuditEntry.jd.snapshotHash,
+                              });
+                              toast('success', 'Saved to your targets.');
+                            },
+                          },
+                        ]
+                      : []),
+                    {
+                      icon: Bookmark,
+                      title: 'Save resume to my profile',
+                      run: () => {
+                        void saveFromResumeText(resumeText);
+                        openDrawer();
+                      },
+                    },
+                  ]}
+                />
+              </div>
+            );
+          }
 
           return (
           <div ref={reportTopRef} className="space-y-8 animate-fade-in">
@@ -326,16 +425,7 @@ export default function ResumeReport(props: ResumeReportProps) {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    const pj = previewJdRequirementsForModal(
-                      jobText,
-                      confirmedRequirements
-                        ? confirmedRequirements.map((r) => ({ text: r.text, type: r.type }))
-                        : undefined
-                    );
-                    setParsedJdData(pj);
-                    setIsConfirmModalOpen(true);
-                  }}
+                  onClick={editRequirements}
                   className="px-3.5 py-2 bg-near-black hover:bg-hover-gray border border-charcoal hover:border-volt text-xs font-bold uppercase tracking-[1px] rounded text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                   title="Review and adjust mandatory vs preferred requirements for this job"
                 >

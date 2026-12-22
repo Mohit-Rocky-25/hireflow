@@ -83,7 +83,7 @@ export function DemoRegisterPage() {
 
   return (
     <div className="min-h-screen bg-[#090907] text-[#f1f1e8] flex flex-col justify-between selection:bg-[#faff69] selection:text-[#090907]">
-      <header className="w-full px-4 sm:px-8 py-4 flex items-center justify-between border-b border-[#1b1b15] bg-[#0e0e0b]/90">
+      <header className="max-md:hidden w-full px-4 sm:px-8 py-4 flex items-center justify-between border-b border-[#1b1b15] bg-[#0e0e0b]/90">
         <div className="flex items-center gap-3">
           <button
             type="button"

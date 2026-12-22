@@ -18,6 +18,8 @@ import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
 import { HeroScan } from '../features/landing/HeroScan';
 import { MotionConfig, motion } from 'motion/react';
+import { useIsPhone } from '../features/mobile/useIsPhone';
+import { HomeScreen } from '../features/mobile/screens/HomeScreen';
 import { prefetchMainTools } from '../lib/perf/prefetchTools';
 import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerItem, trackCursor, useIntroDone } from '../features/landing/landingMotion';
 
@@ -31,6 +33,10 @@ const CAMPUS_PROGRAMS_LINE = CAMPUS_FACTS_VERIFIED
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
 export function LandingPage() {
+  return useIsPhone() ? <HomeScreen /> : <DesktopLanding />;
+}
+
+function DesktopLanding() {
   const heroRef = useRef<HTMLElement>(null);
   const play = useIntroDone();
   // Once the opening animation is done, fetch the main tools' code in the background.

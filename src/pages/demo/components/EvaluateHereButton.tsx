@@ -5,6 +5,7 @@ export function EvaluateHereButton({ onEvaluate, analyzing, disabled = false }: 
   return (
     <button
       type="button"
+      data-evaluate
       disabled={analyzing || disabled}
       onClick={(e) => {
         e.stopPropagation();

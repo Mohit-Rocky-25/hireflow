@@ -41,7 +41,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
       aria-labelledby="signin-dialog-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#121216] text-white p-6 space-y-5 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-near-black text-white p-6 space-y-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="signin-dialog-title" className="text-lg font-semibold">
@@ -49,7 +49,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
             </h2>
             <p className="text-xs text-silver mt-1">
               {dialogReason ||
-                'Connect your Google identity via Supabase Auth to save resumes, scans, targets, and files in your private cloud account.'}
+                'Save your resumes, scans and target roles in your own private account.'}
             </p>
           </div>
           <DialogNav onClose={onClose} closeLabel="Close sign in dialog" />
@@ -109,7 +109,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
           </button>
 
           <p className="text-[11px] text-silver leading-relaxed text-center">
-            Guest mode runs purely in transient page memory — closing or reloading the tab clears unauthenticated scans unless signed in.
+            Without signing in, your scans are cleared when you close or reload the page.
           </p>
         </div>
       </div>

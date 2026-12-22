@@ -68,7 +68,7 @@ export function DreamJobRoadmap() {
           <div aria-hidden="true" className="pointer-events-none absolute -top-10 right-0 h-[360px] w-[520px] rounded-full bg-sky/[0.06] blur-[130px]" />
           <div aria-hidden="true" className="pointer-events-none absolute left-[-120px] top-[380px] h-[300px] w-[380px] rounded-full bg-volt/[0.035] blur-[120px]" />
 
-          <nav aria-label="Breadcrumb" className="relative flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
+          <nav aria-label="Breadcrumb" className="max-md:hidden relative flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
             <Link to="/tools/career-path" className="text-silver hover:text-white">
               Career Path
             </Link>

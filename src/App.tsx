@@ -3,7 +3,7 @@
 // ============================================================
 import { PrivacyChoicesGate, useAnalyticsAllowed } from './features/privacy/PrivacyChoicesGate';
 import { SignOutConfirmDialog } from './features/auth/SignOutConfirm';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { reportError } from './lib/monitoring/errorReporter';
 // Loaded only on Vercel production builds, so dev servers and other hosts never request it.
 const VercelAnalytics = React.lazy(() => import('@vercel/analytics/react').then((m) => ({ default: m.Analytics })));
@@ -12,7 +12,10 @@ import { useStore } from './store/useStore';
 import { CinematicLoader } from './components/Loader/CinematicLoader';
 import { HireFlowMark } from './components/brand/HireFlowLogo';
 import { useTheme } from './lib/theme/useTheme';
-import { MobileTabBar } from './components/common/MobileTabBar';
+import { MobileShell } from './features/mobile/MobileShell';
+import { BackClosesDialogs } from './features/mobile/BackClosesDialogs';
+import './features/mobile/installPrompt';
+import { ScrollMemory } from './lib/nav/ScrollMemory';
 import { SignInSheet } from './features/auth/SignInSheet';
 import { CloudSyncBanner } from './components/common/CloudSyncBanner';
 
@@ -37,6 +40,7 @@ const YourDataPage = React.lazy(() => import('./pages/data/YourDataPage').then((
 const ScanHistoryPage = React.lazy(() => import('./pages/history/ScanHistoryPage').then((m) => ({ default: m.ScanHistoryPage })));
 const SavedJdLibraryPage = React.lazy(() => import('./pages/jd-library/SavedJdLibraryPage').then((m) => ({ default: m.SavedJdLibraryPage })));
 const MethodologyPage = React.lazy(() => import('./pages/methodology/MethodologyPage'));
+const YouScreen = React.lazy(() => import('./features/mobile/screens/YouScreen').then((m) => ({ default: m.YouScreen })));
 const LoginPage = React.lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 
 // Candidate Career Operating System (v5)
@@ -73,6 +77,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'HireFlow — Free Candidate-Side Career Toolkit',
   '/demo': 'TalentLens — Role Benchmark & Fit Evaluation | HireFlow',
   '/tools': 'Central Tools Hub | HireFlow',
+  '/you': 'You | HireFlow',
   '/privacy': 'Privacy Policy | HireFlow',
   '/terms': 'Terms of Use | HireFlow',
   '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
@@ -96,21 +101,7 @@ const ROUTE_TITLES: Record<string, string> = {
 
 function RouteChangeHandler() {
   const location = useLocation();
-  const lastRoute = React.useRef({ pathname: location.pathname, search: location.search });
-
-  // Every new page opens at the top. Clicking the link of the page you are
-  // already on (same path and query) also returns to the top. A query-only
-  // change (in-page filters) or a #anchor link keeps its own position.
   useEffect(() => {
-    const prev = lastRoute.current;
-    lastRoute.current = { pathname: location.pathname, search: location.search };
-    const queryOnlyChange = prev.pathname === location.pathname && prev.search !== location.search;
-    if (location.hash || queryOnlyChange) return;
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-  }, [location.key, location.pathname, location.search, location.hash]);
-
-  useEffect(() => {
-
     const exact = ROUTE_TITLES[location.pathname];
     if (exact) {
       document.title = exact;
@@ -146,15 +137,14 @@ function SkipToContent() {
 }
 
 function NotFoundPage() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center p-6" id="main-content">
       <ErrorState
         title="Page not found"
-        message="The page or tool route you requested does not exist or has been moved."
-        actionLabel="Go to Central Tools Hub"
-        onAction={() => {
-          window.location.href = '/tools';
-        }}
+        message="This page does not exist, or it has moved."
+        actionLabel="Go to the home page"
+        onAction={() => navigate('/', { replace: true })}
       />
     </div>
   );
@@ -265,7 +255,9 @@ export default function App() {
           )}
           <CloudSyncBanner />
           <RouteChangeHandler />
-          <MobileTabBar />
+          <ScrollMemory />
+          <BackClosesDialogs />
+          <MobileShell />
           <SignInSheet />
           <SignOutConfirmDialog />
           <Suspense fallback={<RouteFallback />}>
@@ -295,6 +287,7 @@ export default function App() {
 
               {/* Public Landing & Interactive Company Demo */}
               <Route path="/" element={<LandingPage />} />
+              <Route path="/you" element={<YouScreen />} />
               <Route path="/demo" element={<MatchingDemo />} />
               <Route path="/demo/company/:companySlug" element={<CompanyRolesPage />} />
 

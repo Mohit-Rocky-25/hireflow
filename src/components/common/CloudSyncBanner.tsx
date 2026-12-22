@@ -83,7 +83,7 @@ export const CloudSyncBanner: React.FC = () => {
         role="status"
         aria-live="polite"
         data-testid="cloud-sync-status"
-        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111318]/90 border border-white/10 text-xs text-foreground shadow-lg backdrop-blur-sm pointer-events-none"
+        className="fixed bottom-4 left-4 max-md:bottom-[calc(var(--hm-nav)+var(--hm-bottom)+12px)] z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111318]/90 border border-white/10 text-xs text-foreground shadow-lg backdrop-blur-sm pointer-events-none"
       >
         <Loader2 className="w-3.5 h-3.5 text-success-text animate-spin" />
         <span>{phase === 'hydrating' ? 'Syncing cloud account...' : 'Saving to cloud...'}</span>

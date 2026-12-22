@@ -2,6 +2,7 @@ import './zodConfig'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './features/mobile/mobile.css'
 import { registerServiceWorker } from './lib/pwa/registerServiceWorker'
 import { installErrorReporting } from './lib/monitoring/errorReporter'
 

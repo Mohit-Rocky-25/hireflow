@@ -6,6 +6,8 @@ import React, { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { CursorGlow, Reveal, Stagger, StaggerItem, trackCursor } from '../../features/landing/landingMotion';
 import { Link } from 'react-router-dom';
+import { useIsPhone } from '../../features/mobile/useIsPhone';
+import { ToolsScreen } from '../../features/mobile/screens/ToolsScreen';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useAuthStore } from '../../features/auth/useAuthStore';
 import { useAuditStore } from '../../features/journal/useAuditStore';
@@ -33,6 +35,7 @@ interface DecisionGroup {
 }
 
 export function ToolsHubPage() {
+  const phone = useIsPhone();
   const [searchQuery, setSearchQuery] = useState('');
 
   const authStatus = useAuthStore((s) => s.status);
@@ -175,6 +178,8 @@ export function ToolsHubPage() {
     .filter((g) => g.tools.length > 0);
 
   const totalTools = decisionGroups.reduce((acc, g) => acc + g.tools.length, 0);
+
+  if (phone) return <ToolsScreen />;
 
   const cols = (n: number) => (n >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1');
 

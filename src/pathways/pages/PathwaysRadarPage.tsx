@@ -8,6 +8,7 @@ import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { usePagedList } from '../../hooks/usePagedList';
 import { ShowMoreButton } from '../../components/common/ShowMoreButton';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
 import { Calculator, Check, X, AlertTriangle } from 'lucide-react';
@@ -20,6 +21,16 @@ import { EvidenceChip } from '../components/EvidenceChip';
 import { NonAffiliationFooter } from '../components/NonAffiliationFooter';
 import { FeedbackModal } from '../components/FeedbackModal';
 import { formatRupees } from '../utils/money';
+
+/** The engine's names for what it still needs, in the words of the profile form. */
+const INPUT_NAME: Record<string, string> = {
+  percentAggregate: 'overall percentage',
+  percent10: 'Class 10 percentage',
+  percent12: 'Class 12 or diploma percentage',
+  activeBacklogs: 'active backlogs',
+  cgpa: 'CGPA',
+};
+const STATUS_NAME: Record<string, string> = { all: 'All', meets: 'Meets', check: 'To check', fails: 'Does not meet', unknown: 'Unknown' };
 
 export const PathwaysRadarPage: React.FC = () => {
   const { profile } = usePathwaysProfileStore();
@@ -73,12 +84,18 @@ export const PathwaysRadarPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col font-sans">
       <PublicNavbar />
+      <div className="md:hidden px-4">
+        <PhoneHead title="Campus programs" lead={`See which of ${PATHWAYS_MANIFEST.totalPrograms} hiring programs your branch, year and CGPA qualify for.`}>
+          <Link className="hm-chip" to="/tools/pathways/plan">Action plan</Link>
+          <Link className="hm-chip" to="/tools/pathways/offers">Offer calculator</Link>
+        </PhoneHead>
+      </div>
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-8">
         {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-6">
+        <div className="max-md:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-6">
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
@@ -193,7 +210,7 @@ export const PathwaysRadarPage: React.FC = () => {
                     : 'bg-near-black text-silver hover:text-white border border-charcoal'
                 }`}
               >
-                {st}
+                {STATUS_NAME[st]}
               </button>
             ))}
           </div>
@@ -282,7 +299,7 @@ export const PathwaysRadarPage: React.FC = () => {
 
                     {ev.blockingInputs.length > 0 && (
                       <div className="text-xs font-mono font-bold text-warning-text">
-                        Check these details: add {ev.blockingInputs.join(', ')} to settle this evaluation.
+                        Check these details: add your {ev.blockingInputs.map((i) => INPUT_NAME[i] ?? i).join(', ')} to settle this evaluation.
                       </div>
                     )}
                   </div>

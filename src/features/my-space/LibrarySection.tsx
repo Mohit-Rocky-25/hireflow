@@ -28,7 +28,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ tab, counts, onT
     <div
       role="tablist"
       aria-label="Library"
-      className="inline-flex flex-wrap gap-1 p-1 rounded-full border border-[var(--ms-border)] bg-[var(--ms-surface)]"
+      className="hm-subtabs max-w-full inline-flex flex-wrap gap-1 p-1 rounded-full border border-[var(--ms-border)] bg-[var(--ms-surface)]"
     >
       {TABS.map((t) => {
         const active = t.id === tab;

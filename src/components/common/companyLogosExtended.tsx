@@ -791,8 +791,8 @@ export const EXTENDED_LOGO_COMPONENTS: Record<string, SvgComponent> = {
   tigeranalytics: ({ className }) => (
     <svg viewBox="0 0 24 24" className={className} fill="none">
       <rect width="24" height="24" rx="4" fill="#240D01" />
-      <path fill="#F37021" d="M6 5l3 8-3 6 4-2 2-6-2-6-4z" />
-      <path fill="#F59E0B" d="M12 5l3 8-3 6 4-2 2-6-2-6-4z" />
+      <path fill="#F37021" d="M6 5l3 8-3 6 4-2 2-6-2-6-4 0z" />
+      <path fill="#F59E0B" d="M12 5l3 8-3 6 4-2 2-6-2-6-4 0z" />
     </svg>
   ),
 

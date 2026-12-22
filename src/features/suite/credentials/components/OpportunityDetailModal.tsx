@@ -288,7 +288,7 @@ export function OpportunityDetailModal({
 
       {/* Top Accent Gradient Bar */}
       <div
-        className={`h-2 w-full shrink-0 ${
+        className={`h-2 max-md:hidden w-full shrink-0 ${
           isIndian
             ? 'bg-warning-text'
             : 'bg-info-text'
@@ -301,7 +301,7 @@ export function OpportunityDetailModal({
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs sm:text-sm font-bold text-foreground transition-all cursor-pointer group shrink-0"
+              className="inline-flex max-md:hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-border text-xs sm:text-sm font-bold text-foreground transition-all cursor-pointer group shrink-0"
               title="Return to opportunities catalog"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
@@ -354,7 +354,7 @@ export function OpportunityDetailModal({
         {/* 6 Tab Navigation Bar inside Sticky Bar */}
         <div className="border-t border-border/80 bg-surface-2/40">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <div className="hm-scrollrow max-md:w-[100vw] flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 scrollbar-none [&>button]:whitespace-nowrap">
               <button
                 onClick={() => setActiveTab('overview')}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
@@ -423,9 +423,9 @@ export function OpportunityDetailModal({
             </div>
 
             {/* Quick Status Planner Switch */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-text-muted uppercase">Plan Status:</span>
-              <div className="inline-flex rounded-xl border border-border bg-surface p-0.5 text-xs font-semibold">
+            <div className="flex items-center gap-2 max-md:w-full">
+              <span className="text-[11px] font-bold text-text-muted uppercase max-md:sr-only">Plan Status:</span>
+              <div className="inline-flex max-md:flex max-md:w-full max-md:[&>button]:flex-1 max-md:[&>button]:min-h-10 rounded-xl border border-border bg-surface p-0.5 text-xs font-semibold">
                 {(['interested', 'in_progress', 'completed'] as OpportunityPlanStatus[]).map((st) => (
                   <button
                     key={st}

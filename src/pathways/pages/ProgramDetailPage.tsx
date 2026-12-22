@@ -70,7 +70,7 @@ export const ProgramDetailPage: React.FC = () => {
         <div className="flex items-center justify-between border-b border-charcoal pb-4">
           <Link
             to="/tools/pathways"
-            className="text-xs font-mono text-silver hover:text-white transition-colors"
+            className="max-md:hidden text-xs font-mono text-silver hover:text-white transition-colors"
           >
             Back to Radar
           </Link>
@@ -95,7 +95,7 @@ export const ProgramDetailPage: React.FC = () => {
         {/* Hero Header */}
         <div className="bg-near-black/60 border border-charcoal rounded-xl p-5 sm:p-6 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-hover-gray text-foreground">
+            <span className="max-md:!hidden text-xs font-mono px-2 py-0.5 rounded bg-hover-gray text-foreground">
               {program.id}
             </span>
             <span className={`text-xs font-mono px-2.5 py-0.5 rounded border ${currentBadge.className}`}>

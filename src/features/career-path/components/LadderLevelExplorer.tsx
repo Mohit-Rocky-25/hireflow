@@ -145,7 +145,7 @@ export function LadderLevelExplorer({
         </div>
 
         {/* Market Segment Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+        <div className="hm-scrollrow flex flex-wrap items-center gap-2 pt-2 border-t border-border">
           <span className="text-[11px] font-bold text-muted mr-1 font-mono uppercase">Segment:</span>
           <button
             type="button"
@@ -233,7 +233,7 @@ export function LadderLevelExplorer({
                       handleSelectLevel(lvl);
                     }
                   }}
-                  className={`group relative p-3.5 rounded border transition-all cursor-pointer flex items-center justify-between ${
+                  className={`group relative p-3.5 rounded border transition-all cursor-pointer flex max-md:flex-col max-md:items-stretch max-md:gap-2 items-center justify-between ${
                     isSelected
                       ? 'bg-surface-2 border-volt shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] ring-1 ring-volt/40'
                       : 'bg-surface border-border hover:bg-surface-2 hover:border-border-hover'
@@ -270,7 +270,7 @@ export function LadderLevelExplorer({
                     </div>
                   </div>
 
-                  <div className="text-right pl-2 shrink-0">
+                  <div className="text-right max-md:text-left max-md:pl-12 md:pl-2 shrink-0">
                     <p className="text-xs font-mono font-black text-foreground">
                       {payDisplay(lvl).text}
                     </p>

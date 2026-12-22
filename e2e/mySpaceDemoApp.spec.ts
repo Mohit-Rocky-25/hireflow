@@ -88,14 +88,17 @@ test.describe('Phase 9: Demo Registration -> My Space -> Tools -> Refresh -> Sig
     await expect(page.getByRole('heading', { name: 'Ananya' })).toBeVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.getByRole('button', { name: /Open workspace navigation/i })).toBeVisible();
+    // Phones have the app's bottom bar in place of the workspace menu; signing out lives on You.
+    await expect(page.getByRole('button', { name: /Open workspace navigation/i })).toBeHidden();
 
     // 7. Sign out & verify protected My Space is no longer accessible
-    await page.getByRole('button', { name: /Open workspace navigation/i }).click();
+    await page.locator('.hm-nav').getByRole('link', { name: 'You' }).click();
+    await expect(page).toHaveURL(/\/you$/);
     await page.locator('button:visible', { hasText: /Sign out/i }).first().click();
     // Sign-out asks first (17 Dec 2026); confirm in the dialog.
     await page.getByRole('alertdialog').getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
     await page.goto('/my-space');
     await expect(page.getByText(/Workspace access required/i)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('link', { name: /Register Demo Session/i })).toBeVisible();

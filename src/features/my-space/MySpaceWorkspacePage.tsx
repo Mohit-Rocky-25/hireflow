@@ -6,7 +6,7 @@
 // ============================================================
 
 import { useSignOutConfirm } from '@/features/auth/SignOutConfirm';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { HireFlowMark } from '@/components/brand/HireFlowLogo';
 import { UserAvatar } from '@/components/common/UserAvatar';
@@ -109,6 +109,14 @@ export const MySpaceWorkspacePage: React.FC = () => {
   const countFor = (id: WorkspaceSectionId): number | undefined =>
     id === 'scans' ? counts.scans : id === 'library' ? counts.library : id === 'plan' ? counts.plan : undefined;
 
+  // On a phone the row of tabs is wider than the screen: keep the open one in view.
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2;
+  }, [activeSection]);
+
   const handleSelectSection = (id: string) => {
     setMobileMenuOpen(false);
     const mapped = LEGACY_SECTIONS[id];
@@ -157,10 +165,10 @@ export const MySpaceWorkspacePage: React.FC = () => {
     Object.keys(entries).length > 0 || Object.keys(workspaces).length > 0 || Object.keys(watchlist).length > 0;
 
   return (
-    <div className="ms-root min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-black selection:!text-white border border-white/25">
+    <div className="ms-root min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] overflow-x-hidden selection:bg-black selection:!text-white border border-white/25 max-md:border-0">
       {/* ── Top bar: brand, every HireFlow tool, account ─────────── */}
-      <header className="sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/90 backdrop-blur-md">
-        <div className="max-w-[1200px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+      <header className="hm-space-tabs sticky top-0 z-30 border-b border-[var(--ms-hairline)] bg-[var(--ms-canvas)]/90 backdrop-blur-md">
+        <div className="max-md:hidden max-w-[1200px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
@@ -211,6 +219,7 @@ export const MySpaceWorkspacePage: React.FC = () => {
         {/* Section tabs: a pill row that scrolls sideways on narrow screens, with room at both ends. */}
         <div className="max-w-[1200px] mx-auto">
           <nav
+            ref={tabsRef}
             aria-label="My Space navigation"
             className="flex gap-1.5 overflow-x-auto px-4 sm:px-6 lg:px-8 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >

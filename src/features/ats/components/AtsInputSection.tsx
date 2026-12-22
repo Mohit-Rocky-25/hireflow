@@ -12,6 +12,9 @@ import { FileDropzone, ExtractionMetaInfo } from './FileDropzone';
 import { useTalentLensStore } from '../../../pages/demo/useTalentLensStore';
 import { validateAtsInputs, WordLimitSource } from '../../../lib/config/limits';
 
+import { useIsPhone } from '../../mobile/useIsPhone';
+import { CheckForm } from '../../mobile/screens/CheckForm';
+
 export type { TargetTier, ExperienceLevel, ExtractionMetaInfo };
 
 // Verified sample presets for instant 1-click testing
@@ -156,6 +159,7 @@ export const AtsInputSection: React.FC<Props> = ({
   aiReading,
   onImportTalentLensResume,
 }) => {
+  const phone = useIsPhone();
   const tlResumeText = useTalentLensStore((state) => state.resumeText);
   const tlResumeFileName = useTalentLensStore((state) => state.resumeFileName);
   const talentLensResume = useMemo(() => {
@@ -210,6 +214,49 @@ export const AtsInputSection: React.FC<Props> = ({
       onTargetTierChange('Top Product');
     }
   };
+
+  if (phone) {
+    return (
+      <CheckForm
+        resume={{ text: resumeText, fileName: resumeFileName, ready: resumeOk, minWords: resumeMin }}
+        job={{ text: jobText, fileName: jobFileName, ready: jdOk, minWords: jdMin }}
+        fileError={fileError}
+        onResumeText={onResumeTextChange}
+        onJobText={onJobTextChange}
+        onFile={onFileUpload}
+        onClearResume={onClearResume}
+        onClearJob={onClearJob}
+        onSampleResume={handleLoadSampleResume}
+        onSampleJob={handleLoadSampleJd}
+        onUseCompaniesResume={
+          talentLensResume
+            ? () =>
+                onImportTalentLensResume
+                  ? onImportTalentLensResume(talentLensResume.text, talentLensResume.fileName)
+                  : onResumeTextChange(talentLensResume.text)
+            : undefined
+        }
+        tier={targetTier}
+        level={experienceLevel}
+        onTier={onTargetTierChange}
+        onLevel={onExperienceLevelChange}
+        ai={aiReading}
+        canAnalyze={canAnalyze}
+        disabledReason={disabledReason}
+        onAnalyze={() => {
+          // One resume for the whole app: Companies uses it too, unless it already has its own.
+          if (!talentLensResume && resumeText.trim() !== SAMPLE_RESUME_TEXT.trim()) {
+            useTalentLensStore.getState().setResume(resumeText, resumeFileName ?? '');
+          }
+          onAnalyze();
+        }}
+        scanning={isScanning}
+        extracting={isFileExtracting}
+        stage={stagedStageIndex}
+        stages={stagedMessages}
+      />
+    );
+  }
 
   return (
     <div className="space-y-8 animate-fade-in">

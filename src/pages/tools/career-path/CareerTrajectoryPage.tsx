@@ -4,7 +4,7 @@
 // Every number comes from features/career-path/trajectoryData.ts and shows what it rests on
 // (how many roles, how many companies, which sources, when they were checked).
 // ============================================================
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PublicNavbar } from '@/components/common/PublicNavbar';
@@ -43,6 +43,13 @@ const VIEWS: { id: TrajectoryView; label: string; lead: string }[] = [
 
 export function CareerTrajectoryPage({ view }: { view: TrajectoryView }) {
   const meta = VIEWS.find((v) => v.id === view)!;
+  // Phones scroll the views sideways: keep the open one in sight.
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2;
+  }, [view]);
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-black text-white">
@@ -50,14 +57,14 @@ export function CareerTrajectoryPage({ view }: { view: TrajectoryView }) {
         <div className="relative mx-auto max-w-[1200px] px-4 pb-24 pt-28 sm:px-6 lg:px-8">
           <div aria-hidden="true" className="pointer-events-none absolute right-0 top-10 h-[320px] w-[440px] rounded-full bg-sky/[0.06] blur-[120px]" />
           <header className="relative max-w-3xl">
-            <p className="text-[14px] font-medium text-sky">
+            <p className="max-md:hidden text-[14px] font-medium text-sky">
               <Link to="/tools/career-path" className="hover:underline">Career Path</Link> · India, pay in INR
             </p>
             <h1 className="mt-3 text-[36px] leading-[1.06] text-white sm:text-[50px]">{meta.label}</h1>
             <p className="mt-4 text-[17px] leading-relaxed text-silver">{meta.lead}</p>
           </header>
 
-          <nav aria-label="Career trajectory views" className="relative mt-8 flex flex-wrap gap-1 rounded-2xl border border-charcoal bg-near-black p-1.5 w-fit">
+          <nav ref={tabsRef} aria-label="Career trajectory views" className="hm-switcher relative mt-8 flex flex-wrap gap-1 rounded-2xl border border-charcoal bg-near-black p-1.5 w-fit">
             {VIEWS.map((v) => (
               <NavLink
                 key={v.id}

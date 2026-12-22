@@ -77,7 +77,7 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="fixed z-[70] inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-white/12 bg-[rgba(12,12,10,0.92)] backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)_inset] text-left"
+          className="fixed z-[70] inset-x-3 bottom-3 max-md:bottom-[calc(var(--hm-nav)+var(--hm-bottom)+12px)] max-md:rounded-[28px] sm:inset-x-auto sm:left-6 md:bottom-6 sm:w-[420px] max-h-[calc(100dvh-24px)] max-md:max-h-[calc(100dvh-160px)] overflow-y-auto rounded-2xl border border-white/12 bg-[rgba(12,12,10,0.92)] backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)_inset] text-left"
         >
           {/* A soft glow along the top edge */}
           <div aria-hidden="true" /* design-exception: glow line on the privacy card edge */ className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky/70 to-transparent" />
@@ -95,7 +95,7 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
 
             <p className="mt-4 text-[13px] leading-relaxed text-silver">
               HireFlow can use AI to read your resume more closely, and counts page visits without identifying you. Choose
-              what you are comfortable with; you can change it any time from <span className="text-white">Privacy choices</span> in the footer.
+              what you are comfortable with; you can change it any time from <span className="text-white">Privacy choices</span> <span className="md:hidden">on the You tab.</span><span className="max-md:hidden">in the footer.</span>
             </p>
 
             <AnimatePresence initial={false}>

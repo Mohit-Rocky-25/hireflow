@@ -25,6 +25,8 @@ import { makeTargetKey } from '../../domain/ids';
 import { sha256Hex } from '../../lib/crypto/sha256';
 import { normalizeText } from '../../lib/text/normalize';
 import type { AuditEntry } from '../../domain/types';
+import { useIsPhone } from '../../features/mobile/useIsPhone';
+import { useAppBar } from '../../features/mobile/useAppBar';
 import { prefetchResumeEngine } from '../../lib/perf/prefetchTools';
 
 // The results screen and the scoring engine load after the first scan, not with the page.
@@ -42,7 +44,8 @@ const STAGED_MESSAGES = [
 
 
 export function ResumeChecker() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const phone = useIsPhone();
   const { profile, saveFromResumeText, openDrawer } = useProfile();
   const {
     navigate,
@@ -194,6 +197,50 @@ export function ResumeChecker() {
     }
   };
 
+  // The report is its own place in the browser's history (?view=report): Back returns to the inputs,
+  // still filled in, instead of leaving the page.
+  const reportInUrl = searchParams.get('view') === 'report';
+  const reportPushed = useRef(reportInUrl && !!engineResult);
+  // The report just closed with Back, so Forward can open it again while its inputs are unchanged.
+  const closedReport = useRef<{ result: typeof engineResult; resumeText: string; jobText: string } | null>(null);
+  useEffect(() => {
+    const withView = (on: boolean) => (prev: URLSearchParams) => {
+      const next = new URLSearchParams(prev);
+      if (on) next.set('view', 'report');
+      else next.delete('view');
+      return next;
+    };
+    if (engineResult && !reportInUrl) {
+      if (reportPushed.current) {
+        reportPushed.current = false;
+        closedReport.current = { result: engineResult, resumeText, jobText };
+        setEngineResult(null);
+        setShowFullReport(false);
+      } else {
+        reportPushed.current = true;
+        setSearchParams(withView(true));
+      }
+    } else if (!engineResult && reportInUrl) {
+      if (reportPushed.current) {
+        reportPushed.current = false;
+        navigate(-1);
+      } else if (closedReport.current && closedReport.current.resumeText === resumeText && closedReport.current.jobText === jobText) {
+        reportPushed.current = true;
+        setEngineResult(closedReport.current.result);
+      } else {
+        setSearchParams(withView(false), { replace: true });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [engineResult, reportInUrl]);
+  const backToInputs = React.useCallback(() => navigate(-1), [navigate]);
+  useAppBar(engineResult ? 'Your report' : null, engineResult ? backToInputs : null);
+
+  // Both stores are always read: a hook after "||" is skipped once the first is true, and React then crashes.
+  const watchlist = useMySpaceStore((s) => s.watchlist);
+  const savedResumes = useResumeStore((s) => s.workspaces);
+  const hasSavedInputs = Object.keys(watchlist).length > 0 || Object.keys(savedResumes).length > 0;
+
   // Preserve lifecycle reset helper compatibility
   const resetScanOutputs = () => {
     setEngineResult(null);
@@ -207,10 +254,10 @@ export function ResumeChecker() {
 
       <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
         {/* In-Flow Navigation Bar */}
-        <div className="flex items-center justify-between pb-2 print:hidden">
+        <div className="flex max-md:hidden items-center justify-between pb-2 print:hidden">
           <button
             type="button"
-            onClick={() => (engineResult ? handleTryAnotherJob() : navigate('/tools'))}
+            onClick={() => (engineResult ? navigate(-1) : navigate('/tools'))}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-near-black border border-charcoal text-silver hover:text-white hover:border-sky/60 text-[13px] font-medium transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5px]" />
@@ -225,7 +272,12 @@ export function ResumeChecker() {
         </div>
 
         {/* Hero Section: intro for the input screen only, so the report reads as a clean report */}
-        {!engineResult && (
+        {!engineResult && (phone ? (
+          <div data-testid="roaster-intro" style={{ marginBottom: 20 }}>
+            <h1 className="hm-h1">Check your resume</h1>
+            <p className="hm-lead">Get a score, the line that proves each requirement, and rewrites built only from your facts.</p>
+          </div>
+        ) : (
         <div className="max-w-3xl mb-8 mt-2 print:mb-4" data-testid="roaster-intro">
           <p className="text-[14px] font-medium text-sky mb-3">ATS Resume Roaster</p>
           <h1 className="text-[34px] sm:text-[48px] text-white leading-[1.08] mb-4">
@@ -245,7 +297,7 @@ export function ResumeChecker() {
             />
           </div>
         </div>
-        )}
+        ))}
 
         {/* Input Panel Section */}
         {!engineResult && (
@@ -270,7 +322,7 @@ export function ResumeChecker() {
             )}
 
             {/* Candidate OS Resume & Target Selector Toolbar */}
-            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 p-3 bg-[#10100d] border border-charcoal rounded text-xs font-mono">
+            <div className={`max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 p-3 bg-[#10100d] border border-charcoal rounded text-xs font-mono ${hasSavedInputs ? '' : 'max-md:hidden'}`}>
               <div className="flex items-center gap-3">
                 <span className="text-silver">Resume Source:</span>
                 <ResumePicker
@@ -408,7 +460,7 @@ export function ResumeChecker() {
         )}
 
         {/* Legal & Data Provenance Strip */}
-        <div className="mt-12 p-4 rounded-lg bg-near-black border border-charcoal flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-silver">
+        <div className="max-md:hidden mt-12 p-4 rounded-lg bg-near-black border border-charcoal flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-silver">
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-volt flex-shrink-0"></span>
             <span>
