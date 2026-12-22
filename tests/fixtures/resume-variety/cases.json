@@ -1,0 +1,591 @@
+{
+ "note": "Invented people. Expected levels were written by hand before the engine was run.",
+ "jds": {
+  "sde": "Software Engineer - Backend\n\nAbout the role\nYou will build and run the services behind our payments product.\n\nRequirements\n- Strong programming skills in Java\n- Working knowledge of Python\n- Experience with Spring Boot\n- Good understanding of SQL\n- Hands-on experience building REST APIs\n- Familiarity with Git\n\nGood to have\n- Docker\n- Kubernetes\n- Kafka",
+  "data": "Data Analyst\n\nWhat we need\n- Advanced SQL\n- Python for data cleaning (Pandas)\n- Dashboards in Power BI or Tableau\n- Strong Excel skills\n\nNice to have\n- A/B testing\n- Snowflake",
+  "devops": "DevOps Engineer\n\nRequirements\n- Kubernetes in production\n- Docker\n- Terraform\n- AWS\n- CI/CD with Jenkins or GitHub Actions\n- Linux administration\n\nPreferred\n- Prometheus and Grafana\n- Python",
+  "ml": "Machine Learning Engineer\n\nRequirements\n- Python\n- PyTorch\n- Natural Language Processing\n- Deploying models with FastAPI\n- AWS\n\nPreferred\n- Kubernetes\n- LLMs",
+  "android": "Android Developer\n\nRequirements\n- Kotlin\n- Android SDK\n- Jetpack Compose\n- Java\n\nPreferred\n- Firebase\n- Kotlin Coroutines\n- SQLite",
+  "emb": "Embedded Software Engineer\n\nRequirements\n- C programming\n- C++\n- RTOS experience\n- CAN and SPI protocols\n\nPreferred\n- Python\n- MATLAB",
+  "fe": "Frontend Developer\n\nRequirements\n- React\n- TypeScript\n- Next.js\n- HTML and CSS\n- Redux\n\nPreferred\n- Jest\n- GraphQL\n- Tailwind CSS",
+  "sec": "SOC Analyst\n\nRequirements\n- Splunk\n- SIEM monitoring\n- Incident response\n- Python scripting\n\nPreferred\n- Wireshark\n- AWS",
+  "qa": "QA Automation Engineer\n\nRequirements\n- Selenium\n- Java\n- TestNG\n- API testing with Postman\n- Jenkins\n\nPreferred\n- JMeter\n- Docker",
+  "sf": "Salesforce Developer\n\nRequirements\n- Apex\n- Lightning Web Components\n- SOQL\n- REST integration\n\nPreferred\n- Python",
+  "net": ".NET Developer\n\nRequirements\n- C#\n- ASP.NET Core\n- SQL Server\n- Azure\n\nPreferred\n- Angular\n- Docker",
+  "mech": "Mechanical Design Engineer\n\nRequirements\n- SolidWorks\n- AutoCAD\n- ANSYS or similar FEA tool\n- GD&T\n\nPreferred\n- CATIA\n- Six Sigma",
+  "acct": "Accountant\n\nRequirements\n- Tally\n- GST and TDS returns\n- SAP FICO\n- Excel\n\nPreferred\n- Power BI",
+  "ux": "Product Designer\n\nRequirements\n- Figma\n- User research\n- Design systems\n- Prototyping\n\nPreferred\n- HTML",
+  "t_sde2": "Backend Developer\n\nRequirements\n- Python\n- Django\n- PostgreSQL\n- JavaScript\n- Git\n\nPreferred\n- AWS\n- Node.js",
+  "t_java": "Senior Java Developer\n\nRequirements\n- Java\n- Spring Boot\n- Hibernate\n- Kafka\n- Redis\n- JUnit\n\nPreferred\n- AWS\n- Kubernetes\n- MongoDB",
+  "t_de": "Data Engineer\n\nRequirements\n- SQL\n- Python\n- Apache Spark\n- Airflow\n- Snowflake\n\nPreferred\n- dbt\n- Kafka\n- Databricks",
+  "t_pm": "Product Manager\n\nRequirements\n- Product roadmap ownership\n- A/B testing\n- SQL\n- Jira\n\nPreferred\n- Java",
+  "t_sde3": "Backend Engineer\n\nRequirements\n- Node.js\n- Express\n- MongoDB\n- TypeScript\n- AWS\n\nPreferred\n- Kubernetes\n- Rust\n- Go",
+  "t_ee": "Electrical Engineer\n\nRequirements\n- PLC programming\n- SCADA\n- AutoCAD Electrical\n\nPreferred\n- MATLAB\n- Python",
+  "t_mkt": "Digital Marketing Specialist\n\nRequirements\n- SEO\n- Google Ads\n- Google Analytics\n\nPreferred\n- Excel\n- Python",
+  "t_fe2": "Frontend Developer\n\nRequirements\n- React\n- JavaScript\n- Tailwind CSS\n- TypeScript\n\nPreferred\n- PHP\n- Angular",
+  "2_sre": "Site Reliability Engineer\n\nRequirements\n- Go\n- Kubernetes\n- Terraform\n- Google Cloud Platform\n\nPreferred\n- Python\n- Nginx",
+  "2_ios": "iOS Developer\n\nRequirements\n- Swift\n- SwiftUI\n- UIKit\n- Git\n\nPreferred\n- Kotlin",
+  "2_ml": "Machine Learning Intern\n\nRequirements\n- Python\n- TensorFlow or PyTorch\n- Scikit-learn\n- SQL\n\nPreferred\n- Flask",
+  "2_hr": "HR Executive\n\nRequirements\n- Recruitment\n- Payroll\n- Excel\n\nPreferred\n- Java",
+  "2_be": "Full Stack Engineer\n\nRequirements\n- Node.js\n- React\n- PostgreSQL\n- Docker\n\nPreferred\n- Python",
+  "2_da": "Data Analyst\n\nRequirements\n- SQL\n- Tableau or Power BI\n- Excel\n\nPreferred\n- Python\n- R programming",
+  "3_php": "Web Developer\n\nRequirements\n- PHP\n- Laravel\n- MySQL\n- JavaScript\n\nPreferred\n- Vue.js\n- Docker",
+  "3_network": "Network Engineer\n\nRequirements\n- Cisco routing and switching\n- Firewalls\n- TCP/IP\n- Linux\n\nPreferred\n- Python\n- AWS",
+  "3_flutter": "Mobile Developer\n\nRequirements\n- Flutter\n- Dart\n- Firebase\n- REST APIs\n\nPreferred\n- Kotlin\n- GraphQL",
+  "3_researcher": "Data Scientist\n\nRequirements\n- Python\n- Statistics\n- Machine Learning\n- SQL\n\nPreferred\n- TensorFlow\n- Spark",
+  "3_support_trap": "Java Developer\n\nRequirements\n- Java\n- Spring Boot\n- Docker\n\nPreferred\n- Jenkins\n- Swift",
+  "3_sap": "SAP ABAP Developer\n\nRequirements\n- SAP ABAP\n- SAP HANA\n- OData\n\nPreferred\n- SAP Fiori\n- Python"
+ },
+ "cases": [
+  {
+   "id": "cse_fresher",
+   "jd": "sde",
+   "text": "Ananya Sharma\nananya@example.com | +91 90000 00000 | Hyderabad\nEDUCATION\nB.Tech in Computer Science, JNTU Hyderabad, 2022 - 2026, CGPA 8.4\nTECHNICAL SKILLS\nLanguages: Python, Java, SQL, JavaScript\nWeb: React, Node.js, Express\nDatabases: MongoDB, MySQL\nTools: Git, Docker, Postman\nPROJECTS\nCampus Marketplace\n- Built a full stack marketplace with React and Node.js where 400 students list used books\n- Stored listings in MongoDB and added text search that returns results in 200 ms\nExpense Tracker\n- Developed a REST API in Java with Spring Boot and MySQL, with 85% unit test coverage\nINTERNSHIP\nSoftware Intern, Zenlabs, May 2025 - Jul 2025\n- Automated daily sales reports in Python, saving the team 6 hours a week\n- Packaged the service with Docker for deployment",
+   "expected": {
+    "Java": "project",
+    "Python": "work",
+    "Spring Boot": "project",
+    "SQL": "project",
+    "REST": "project",
+    "Git": "listed",
+    "Docker": "work",
+    "Kubernetes": "missing",
+    "Kafka": "missing"
+   }
+  },
+  {
+   "id": "paragraph_style",
+   "jd": "sde",
+   "text": "Deepak Rao\ndeepak@example.com\nProfile\nBackend engineer with four years of experience.\nEmployment\nPayswift, Software Engineer, April 2021 to present. I work on the settlement team where I designed a Java and Spring Boot service that settles 2 lakh payments a day. I split an old monolith into six microservices that talk over Apache Kafka, and tuned MySQL queries so the nightly job finishes in 35 minutes instead of 3 hours. I also mentor two juniors.\nQualification\nBachelor of Engineering in Computer Science, 2021",
+   "expected": {
+    "Java": "work",
+    "Python": "missing",
+    "Spring Boot": "work",
+    "SQL": "work",
+    "REST": "missing",
+    "Git": "missing",
+    "Docker": "missing",
+    "Kubernetes": "missing",
+    "Kafka": "work"
+   }
+  },
+  {
+   "id": "negated",
+   "jd": "sde",
+   "text": "Arjun Das\narjun@example.com\nEXPERIENCE\nBackend Developer, Paperloop, 2023 - Present\n- Built billing APIs in Python and Django handling 50,000 invoices a month\n- Wrote PostgreSQL queries and added indexes that cut page load from 4 s to 0.6 s\nNOTE\nI have no experience with Java. I have not used Kubernetes.\nEDUCATION\nB.Tech IT, 2023\nSKILLS\nPython, Django, PostgreSQL, Redis, Git",
+   "expected": {
+    "Java": "missing",
+    "Python": "work",
+    "Spring Boot": "missing",
+    "SQL": "work",
+    "Git": "listed",
+    "Docker": "missing",
+    "Kubernetes": "missing",
+    "Kafka": "missing"
+   }
+  },
+  {
+   "id": "career_switch",
+   "jd": "sde",
+   "text": "Joseph Mathew\njoseph@example.com\nEXPERIENCE\nBank Clerk, State Co-operative Bank, 2018 - 2024\n- Served 60 customers a day and balanced cash with no errors for 2 years\nPROJECTS\nLoan Calculator API (2025)\n- Built with Python and Flask, tested with pytest, deployed on Render\nLibrary Database (2025)\n- Designed SQL tables for 5,000 books and wrote reports with joins and window functions\nEDUCATION\nB.Com, 2017\nFull Stack Certificate, 2025\nSKILLS\nPython, Flask, SQL, Git, HTML",
+   "expected": {
+    "Java": "missing",
+    "Python": "project",
+    "Spring Boot": "missing",
+    "SQL": "project",
+    "Git": "listed",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "data_analyst",
+   "jd": "data",
+   "text": "Rohit Verma\nrohit@example.com\nSUMMARY\nData analyst with 2 years of experience turning sales data into decisions.\nEXPERIENCE\nData Analyst, Brightcart Retail, Jun 2024 - Present\n- Wrote SQL queries over 12 million order rows to find why repeat purchases fell in 3 cities\n- Built 9 Power BI dashboards used by 40 store managers every week\n- Cleaned supplier data with Python and Pandas, cutting duplicate records from 7% to under 1%\nJunior Analyst, Novo Insights, Jan 2024 - May 2024\n- Prepared Tableau reports and Advanced Excel models with VLOOKUP and pivot tables\nEDUCATION\nB.Sc Statistics, Delhi University, 2023\nSKILLS\nSQL, Python, Pandas, Power BI, Tableau, Excel, A/B testing",
+   "expected": {
+    "SQL": "work",
+    "Python": "work",
+    "Power BI|Tableau": "work",
+    "Excel": "work",
+    "A/B": "listed",
+    "Snowflake": "missing"
+   }
+  },
+  {
+   "id": "devops_abbrev",
+   "jd": "devops",
+   "text": "Karthik Iyer\nkarthik@example.com\nWORK EXPERIENCE\nDevOps Engineer - Cloudmint (Mar 2022 to Present)\n* Run 14 k8s clusters on AWS EKS serving 3M requests a day\n* Moved 60 services to IaC with TF modules, so a new env takes 20 min instead of 2 days\n* Set up CI/CD in Jenkins and GH Actions, deploys went from weekly to daily\n* Added Prometheus alerts and Grafana boards, cut MTTR from 50 to 18 min\nSystem Administrator - Netbase (2020 to 2022)\n* Looked after 200 RHEL servers and wrote bash scripts for patching\nTECH\nk8s, docker, helm, tf, aws, linux, ansible, jenkins",
+   "expected": {
+    "Kubernetes": "work",
+    "Docker": "listed",
+    "Terraform": "work",
+    "AWS": "work",
+    "CI/CD|Jenkins": "work",
+    "Linux": "work",
+    "Prometheus": "work",
+    "Grafana": "work",
+    "Python": "missing"
+   }
+  },
+  {
+   "id": "ml_engineer",
+   "jd": "ml",
+   "text": "Meera Nair\nmeera@example.com\nExperience\nMachine Learning Engineer, Lingua AI, 2023 - Present\n- Fine-tuned transformer models in PyTorch for Hindi and Tamil text classification, F1 from 0.78 to 0.88\n- Served models with FastAPI on AWS SageMaker at 120 requests per second\n- Built a retrieval augmented generation pipeline over 90,000 support articles\nEducation\nM.Tech Artificial Intelligence, IIT Madras, 2023\nSkills\nPython, PyTorch, Hugging Face, scikit-learn, NLP, LLMs, FastAPI, SageMaker",
+   "expected": {
+    "Python": "listed",
+    "PyTorch": "work",
+    "Natural Language": "work",
+    "FastAPI": "work",
+    "AWS": "work",
+    "Kubernetes": "missing",
+    "LLM|Large Language": "listed"
+   }
+  },
+  {
+   "id": "android_dev",
+   "jd": "android",
+   "text": "Imran Khan\nimran@example.com\nANDROID DEVELOPER\nPROFESSIONAL EXPERIENCE\nAndroid Developer | RideNow | Aug 2023 - Present\n- Developed the driver app in Kotlin with Jetpack Compose, 200,000 downloads on Play Store\n- Reduced crash rate from 2.1% to 0.4% using Firebase Crashlytics\n- Cached trips offline with Room (SQLite) and synced with WorkManager\nEDUCATION\nB.E. Information Science, VTU, 2023\nSKILLS\nKotlin, Java, Android SDK, Jetpack Compose, Firebase, Room, MVVM",
+   "expected": {
+    "Kotlin": "work",
+    "Android": "work",
+    "Jetpack": "work",
+    "Java": "listed",
+    "Firebase": "work",
+    "Coroutines": "missing",
+    "SQLite": "work"
+   }
+  },
+  {
+   "id": "embedded",
+   "jd": "emb",
+   "text": "Suresh Babu\nsuresh@example.com\nEXPERIENCE\nEmbedded Software Engineer, Volta Motors, Jul 2021 - Present\n- Wrote motor control firmware in Embedded C for STM32 microcontrollers running FreeRTOS\n- Developed CAN and SPI drivers, and debugged timing issues with an oscilloscope\n- Ported a C++ bootloader, halving firmware update time to 40 seconds\nEDUCATION\nB.Tech Electronics and Communication, 2021\nSKILLS\nEmbedded C, C++, FreeRTOS, CAN, SPI, I2C, STM32, MATLAB",
+   "expected": {
+    "C": "work",
+    "C++": "work",
+    "RTOS|Real-Time": "work",
+    "Hardware Communication": "work",
+    "Python": "missing",
+    "MATLAB": "listed"
+   }
+  },
+  {
+   "id": "messy_format",
+   "jd": "fe",
+   "text": "FARHAN ALI   |   farhan@example.com   |   github.com/farhan\n\nWHAT I DO\nI make web apps that feel fast.\n\nWHERE I'VE WORKED\n2022–now ▪ Frontend Developer ▪ Quickshop\n→ rebuilt checkout in ReactJS + TypeScript; drop-offs down 18%\n→ moved the store to NextJS, LCP 4.1s → 1.6s\n→ made 40+ reusable components, Storybook docs\n2021–2022 ▪ Web Intern ▪ Pixelhut\n→ converted Figma designs into HTML5/CSS3 pages\n\nTOOLBOX: ReactJS · TypeScript · NextJS · Redux Toolkit · Tailwind · Jest · Figma\n\nSTUDIED: BCA, Christ University (2021)",
+   "expected": {
+    "React": "work",
+    "TypeScript": "work",
+    "Next": "work",
+    "HTML": "work",
+    "CSS": "work",
+    "Redux": "listed",
+    "Jest": "listed",
+    "GraphQL": "missing",
+    "Tailwind": "listed"
+   }
+  },
+  {
+   "id": "security",
+   "jd": "sec",
+   "text": "Tanvi Kulkarni\ntanvi@example.com\nEXPERIENCE\nSOC Analyst, Shieldwall, Feb 2023 - Present\n- Monitor alerts from 4,000 endpoints in Splunk and close 45 incidents a month\n- Wrote Python scripts that enrich alerts with threat intelligence, saving 10 minutes per case\n- Ran phishing simulations for 900 staff\nCERTIFICATIONS\nCompTIA Security+, CEH\nEDUCATION\nB.Tech CSE, 2022\nSKILLS\nSplunk, SIEM, Wireshark, Nmap, Burp Suite, Python, OWASP Top 10, incident response",
+   "expected": {
+    "Splunk": "work",
+    "SIEM": "work",
+    "Incident": "work",
+    "Python": "work",
+    "Security Assessment": "listed",
+    "AWS": "missing"
+   }
+  },
+  {
+   "id": "qa",
+   "jd": "qa",
+   "text": "Sneha Reddy\nsneha@example.com\nEXPERIENCE\nQA Engineer, Medisoft, 2021 - Present\n- Automated 320 regression tests with Selenium WebDriver, Java and TestNG\n- Tested REST APIs in Postman and added them to the Jenkins pipeline\n- Logged and tracked defects in Jira\nEDUCATION\nMCA, Osmania University, 2021\nSKILLS\nSelenium, Java, TestNG, Cucumber, Postman, JMeter, Jenkins, Jira, API testing",
+   "expected": {
+    "Selenium": "work",
+    "Java": "work",
+    "TestNG": "work",
+    "Postman": "work",
+    "Jenkins": "work",
+    "Performance Testing": "listed",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "salesforce",
+   "jd": "sf",
+   "text": "Gaurav Mehta\ngaurav@example.com\nEXPERIENCE\nSalesforce Developer, CloudEdge, 2022 - Present\n- Wrote Apex triggers and Lightning Web Components for a 600 user sales org\n- Integrated Salesforce with an ERP over REST, removing 15 hours of manual entry a week\nCERTIFICATIONS\nPlatform Developer I\nEDUCATION\nB.Tech, 2021\nSKILLS\nApex, SOQL, LWC, Salesforce, Visualforce",
+   "expected": {
+    "Apex": "work",
+    "Salesforce Development": "work",
+    "REST": "work",
+    "Python": "missing"
+   }
+  },
+  {
+   "id": "dotnet",
+   "jd": "net",
+   "text": "Harish Gowda\nharish@example.com\nEXPERIENCE\nSenior Software Engineer, Insurix, 2019 - Present\n- Lead 5 engineers building claims software in C# and ASP.NET Core\n- Moved 12 services to Azure App Service and Azure SQL, cutting hosting cost by 30%\n- Rewrote slow SQL Server stored procedures; month-end reports went from 50 to 9 minutes\nEDUCATION\nB.E. CSE, 2016\nSKILLS\nC#, ASP.NET Core, Entity Framework, Azure, SQL Server, Angular, Git",
+   "expected": {
+    "C#": "work",
+    "ASP.NET|.NET": "work",
+    "SQL Server": "work",
+    "Azure": "work",
+    "Angular": "listed",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "mechanical",
+   "jd": "mech",
+   "text": "Vikram Singh\nvikram@example.com\nEXPERIENCE\nDesign Engineer, Apex Auto Parts, Jun 2022 - Present\n- Designed 35 brake components in SolidWorks and released drawings with GD&T\n- Ran ANSYS stress analysis that reduced bracket weight by 12%\n- Worked with suppliers to bring casting rejects from 6% to 2%\nEDUCATION\nB.E. Mechanical Engineering, Pune University, 2022\nSKILLS\nSolidWorks, AutoCAD, CATIA, ANSYS, GD&T, Lean manufacturing, Six Sigma",
+   "expected": {
+    "SolidWorks": "work",
+    "AutoCAD": "listed",
+    "ANSYS|FEA": "work",
+    "GD&T": "work",
+    "CATIA": "listed",
+    "Six Sigma": "listed"
+   }
+  },
+  {
+   "id": "accountant",
+   "jd": "acct",
+   "text": "Pooja Shah\npooja@example.com\nEXPERIENCE\nSenior Accountant, Mehta and Co, 2018 - Present\n- Close monthly books for 14 clients and file GST and TDS returns on time\n- Moved ledgers from paper to Tally Prime and SAP FICO\n- Prepare audit schedules in Excel\nEDUCATION\nB.Com, Mumbai University, 2017; CA Inter\nSKILLS\nTally, GST, TDS, SAP FICO, Excel, bank reconciliation",
+   "expected": {
+    "Tally": "work",
+    "GST": "work",
+    "SAP": "work",
+    "Excel": "work",
+    "Power BI": "missing"
+   }
+  },
+  {
+   "id": "ux_designer",
+   "jd": "ux",
+   "text": "Riya Kapoor\nriya@example.com\nEXPERIENCE\nProduct Designer, Fintap, 2022 - Present\n- Redesigned onboarding in Figma after 20 user interviews; completion rose from 52% to 71%\n- Built a design system of 80 components used by 5 squads\nEDUCATION\nB.Des, NID, 2022\nSKILLS\nFigma, user research, wireframing, prototyping, design systems",
+   "expected": {
+    "Figma": "work",
+    "research": "work",
+    "Design System": "work",
+    "Prototyp": "listed",
+    "HTML": "missing"
+   }
+  },
+  {
+   "id": "stuffed",
+   "jd": "sde",
+   "text": "Raj Kumar\nraj@example.com\nSKILLS\nPython, Java, C++, Go, Rust, React, Angular, Vue, Node.js, Spring Boot, Django, Kubernetes, Docker, AWS, GCP, Azure, Terraform, Kafka, Redis, MongoDB, PostgreSQL, MySQL, TensorFlow, PyTorch, Machine Learning, Deep Learning, System Design, DSA, Microservices, CI/CD\nEDUCATION\nB.Tech, 2025",
+   "expected": {
+    "Java": "listed",
+    "Python": "listed",
+    "Spring Boot": "listed",
+    "SQL": "listed",
+    "Docker": "listed",
+    "Kubernetes": "listed",
+    "Kafka": "listed"
+   }
+  },
+  {
+   "id": "h_table_style",
+   "jd": "t_sde2",
+   "text": "PRIYANSHU TIWARI\npriyanshu@example.com | github.com/priyanshu\nCareer Objective\nTo work in a growing company where I can improve my skills.\nAcademic Details\nB.Tech (ECE), KIIT University, 2021 - 2025, 7.9 CGPA\nClass XII, CBSE, 88%\nAcademic Projects\nSmart Attendance System (Team of 4)\nRole: Backend. Tech used: Django, PostgreSQL, OpenCV\nWrote the face matching endpoint and the attendance tables. Reduced marking time from 10 minutes to 1 minute per class.\nWeather App\nTech used: JavaScript, HTML, CSS\nFetches live weather from a public API and shows a 5 day forecast.\nTechnical Proficiency\nPython, C++, JavaScript, HTML, CSS, Django, PostgreSQL, Git, GitHub\nTrainings\nAWS Cloud Practitioner training, Internshala, 2024\nHobbies\nCricket, sketching",
+   "expected": {
+    "Python": "listed",
+    "Django": "project",
+    "PostgreSQL": "project",
+    "JavaScript": "project",
+    "AWS": "listed",
+    "Node.js": "missing",
+    "Git": "listed"
+   }
+  },
+  {
+   "id": "h_senior_java",
+   "jd": "t_java",
+   "text": "RAMESH KRISHNAN\nBengaluru | ramesh@example.com\nPROFESSIONAL SUMMARY\nSenior backend engineer, 11 years, payments and lending.\nEMPLOYMENT HISTORY\nLead Engineer | Finlytics | 04/2020 - Present\n• Own the loan origination platform (Java 17, Spring Boot, PostgreSQL) used by 22 banks\n• Cut p99 latency from 900 ms to 210 ms by adding Redis caching and rewriting N+1 Hibernate queries\n• Replaced nightly batch files with Kafka events, so statements reach customers in 5 minutes\nSenior Developer | Infobell | 06/2014 - 03/2020\n• Maintained Struts applications and led the move to Spring MVC\n• Wrote JUnit and Mockito tests, taking coverage from 20% to 78%\nEDUCATION\nMCA, Anna University, 2014\nKEY SKILLS\nJava, Spring Boot, Hibernate, Kafka, Redis, PostgreSQL, JUnit, Maven, AWS (basic)",
+   "expected": {
+    "Java": "work",
+    "Spring Boot": "work",
+    "Hibernate": "work",
+    "Kafka": "work",
+    "Redis": "work",
+    "JUnit|Unit Test": "work",
+    "AWS": "listed",
+    "Kubernetes": "missing",
+    "MongoDB": "missing"
+   }
+  },
+  {
+   "id": "h_data_engineer",
+   "jd": "t_de",
+   "text": "Aditi Joshi\naditi@example.com\nAbout\nData engineer who likes boring, reliable pipelines.\nExperience\nData Engineer at Cartwheel (Jan 2022 - now)\n- Built 30 Airflow DAGs that load 2 TB a day into Snowflake\n- Moved Spark jobs from on-prem Hadoop to Databricks, saving 40% on compute\n- Modelled orders and returns in dbt with tests on every table\nAssociate Data Engineer at Quantpeak (Jul 2020 - Dec 2021)\n- Wrote PySpark jobs and Hive tables for weekly risk reports\nEducation\nB.E. Computer Engineering, 2020\nSkills\nSQL, Python, Spark, Airflow, dbt, Snowflake, Databricks, AWS S3",
+   "expected": {
+    "Spark": "work",
+    "Airflow": "work",
+    "Snowflake": "work",
+    "dbt": "work",
+    "SQL": "listed",
+    "Python": "listed",
+    "Kafka": "missing",
+    "Databricks": "work"
+   }
+  },
+  {
+   "id": "h_product_manager",
+   "jd": "t_pm",
+   "text": "Nikhil Bansal\nnikhil@example.com\nWORK EXPERIENCE\nProduct Manager, Tripwise, Aug 2021 - Present\n- Own the hotel search roadmap; bookings per search rose 14% after we reordered results\n- Ran 25 A/B tests with the analytics team and wrote PRDs for a squad of 9\n- Interviewed 40 travellers to decide what to build next\nBusiness Analyst, Zeta Consulting, 2019 - 2021\n- Wrote SQL to size markets and presented findings to clients\nEDUCATION\nMBA, IIM Indore, 2019\nSKILLS\nRoadmapping, user interviews, SQL, Jira, Amplitude, stakeholder management",
+   "expected": {
+    "A/B": "work",
+    "Roadmap|Product": "work",
+    "SQL": "work",
+    "Jira|Agile": "listed",
+    "Java": "missing"
+   }
+  },
+  {
+   "id": "h_wants_to_learn",
+   "jd": "t_sde3",
+   "text": "Kavya Menon\nkavya@example.com\nPROFILE\nFinal year student. Currently learning Rust and Kubernetes. Eager to learn Go.\nPROJECTS\nChat App\n- Built a real time chat server with Node.js and Socket.io for 50 users at once\n- Deployed on AWS EC2 behind Nginx\nNotes API\n- Created an Express API with JWT login and MongoDB storage\nEDUCATION\nB.Tech CSE, Amrita University, 2026\nSKILLS\nJavaScript, TypeScript, Node.js, Express, MongoDB, AWS, Nginx",
+   "expected": {
+    "Node.js": "project",
+    "MongoDB": "project",
+    "AWS": "project",
+    "Kubernetes": "missing",
+    "Rust": "missing",
+    "Go": "missing",
+    "TypeScript": "listed"
+   }
+  },
+  {
+   "id": "h_electrical",
+   "jd": "t_ee",
+   "text": "Manoj Patil\nmanoj@example.com\nWORK EXPERIENCE\nElectrical Maintenance Engineer, Sahyadri Steel, 2020 - Present\n- Maintain 11 kV switchgear and 40 motors, with unplanned downtime under 1%\n- Programmed Siemens PLC ladder logic for two conveyor lines\n- Prepared AutoCAD Electrical drawings for a new panel room\nEDUCATION\nB.E. Electrical, 2019\nSKILLS\nPLC, SCADA, AutoCAD Electrical, MATLAB, preventive maintenance",
+   "expected": {
+    "PLC": "work",
+    "SCADA": "listed",
+    "AutoCAD": "work",
+    "MATLAB": "listed",
+    "Python": "missing"
+   }
+  },
+  {
+   "id": "h_marketing",
+   "jd": "t_mkt",
+   "text": "Shreya Ghosh\nshreya@example.com\nEXPERIENCE\nDigital Marketing Executive, Bloomkart, 2022 - Present\n- Ran Google Ads worth 4 lakh rupees a month at a 3.8x return\n- Grew organic visits from 20,000 to 65,000 a month with SEO fixes on 120 pages\n- Reported weekly results from Google Analytics\nEDUCATION\nBBA, Calcutta University, 2021\nSKILLS\nSEO, Google Ads, Google Analytics, Canva, copywriting, Excel",
+   "expected": {
+    "SEO": "work",
+    "Google Ads|Paid|SEM": "work",
+    "Product Analytics": "work",
+    "Excel": "listed",
+    "Python": "missing"
+   }
+  },
+  {
+   "id": "h_hinglish_caps",
+   "jd": "t_fe2",
+   "text": "SANDEEP YADAV\nMOB: 9000000000 EMAIL: SANDEEP@EXAMPLE.COM\nWORK EXP\nWEB DEVELOPER - GRAPHIX SOLUTIONS - 2023 TO TILL DATE\nMADE 12 CLIENT WEBSITES IN REACT AND TAILWIND CSS\nDID API INTEGRATION FOR RAZORPAY PAYMENT GATEWAY\nFIXED BUGS IN OLD PHP CODE\nEDUCATIONAL QUALIFICATION\nBCA FROM LUCKNOW UNIVERSITY 2022\nCOMPUTER SKILLS\nREACT JS, JAVASCRIPT, PHP, MYSQL, TAILWIND CSS, WORDPRESS",
+   "expected": {
+    "React": "work",
+    "Tailwind": "work",
+    "JavaScript": "listed",
+    "PHP": "work",
+    "TypeScript": "missing",
+    "Angular": "missing"
+   }
+  },
+  {
+   "id": "h_skills_in_name",
+   "jd": "t_sde3",
+   "text": "Rust Sharma\nrust.sharma@example.com\nEXPERIENCE\nStore Manager, Go Fresh Mart, Express Avenue, Chennai, 2019 - Present\n- Lead a team of 14 and go through stock every night to cut waste by 9%\n- Express interest slips handled for 300 members\nEDUCATION\nB.A. History, 2018\nSKILLS\nTeam management, billing, stock control",
+   "expected": {
+    "Node.js": "missing",
+    "MongoDB": "missing",
+    "AWS": "missing",
+    "Kubernetes": "missing",
+    "Rust": "missing",
+    "Go": "missing",
+    "Express": "missing",
+    "TypeScript": "missing"
+   }
+  },
+  {
+   "id": "h_hidden_negatives",
+   "jd": "t_java",
+   "text": "Aman Gill\naman@example.com\nEXPERIENCE\nSupport Engineer, Netplus, 2022 - Present\n- Resolved 30 tickets a week for a Java application, without writing code\n- Coordinated with the Kafka team during outages\n- Wrote PostgreSQL queries to check customer records\nEDUCATION\nB.Sc IT, 2022\nSKILLS\nPostgreSQL, Linux, ticketing. Not familiar with Spring Boot.",
+   "expected": {
+    "Spring Boot": "missing",
+    "Hibernate": "missing",
+    "Redis": "missing",
+    "Kubernetes": "missing",
+    "MongoDB": "missing",
+    "AWS": "missing"
+   }
+  },
+  {
+   "id": "n_go_sre",
+   "jd": "2_sre",
+   "text": "Tarun Bhatia\ntarun@example.com | Pune\nWork History\nSite Reliability Engineer – Hopkart (July 2021 – Present)\n• On call for 180 Go microservices; brought pages per week from 60 to 12\n• Wrote a Go CLI that rotates secrets across 9 clusters\n• Terraformed the whole GCP estate, and every change now goes through review\nLinux Engineer – Webhost360 (2018 – 2021)\n• Tuned Nginx and HAProxy for 3,000 customer sites\nEducation\nDiploma in Computer Engineering, 2018\nSkills\nGo, Kubernetes, GCP, Terraform, Datadog, Bash",
+   "expected": {
+    "Go": "work",
+    "Kubernetes": "listed",
+    "Terraform": "work",
+    "Google Cloud|GCP": "work",
+    "Python": "missing",
+    "Nginx": "work"
+   }
+  },
+  {
+   "id": "n_ios",
+   "jd": "2_ios",
+   "text": "Neha Arora\nneha@example.com\nEXPERIENCE\niOS Engineer at Medpal, 2022 to present\n- Shipped the appointments screen in SwiftUI, used by 90,000 patients\n- Moved networking from callbacks to async await in Swift, crash-free sessions now 99.8%\n- Write unit tests with XCTest on every pull request\nEDUCATION\nB.Tech IT, 2022\nSKILLS\nSwift, SwiftUI, UIKit, Core Data, Xcode, Git",
+   "expected": {
+    "Swift": "work",
+    "SwiftUI": "work",
+    "Kotlin": "missing",
+    "Git": "listed"
+   }
+  },
+  {
+   "id": "n_fresher_ml",
+   "jd": "2_ml",
+   "text": "Sai Kiran\nsaikiran@example.com\nObjective: To start my career as a machine learning engineer.\nEducation\nB.Tech AI & DS, VIT AP, 2023-2027, 8.9\nProjects\nCrop Disease Detector | Python, TensorFlow, OpenCV\nTrained a CNN on 54,000 leaf photos and reached 94% accuracy on the test split\nMovie Recommender | Python, scikit-learn\nBuilt collaborative filtering on MovieLens and served it with Flask\nSkills\nPython, TensorFlow, scikit-learn, Flask, OpenCV, SQL, C\nAchievements\nKaggle Expert, 2nd place in Smart India Hackathon 2025",
+   "expected": {
+    "Python": "project",
+    "TensorFlow": "project",
+    "SQL": "listed",
+    "Flask": "project",
+    "Scikit": "project"
+   }
+  },
+  {
+   "id": "n_hr",
+   "jd": "2_hr",
+   "text": "Ayesha Siddiqui\nayesha@example.com\nWORK EXPERIENCE\nHR Executive, Orbit Logistics, 2020 - Present\n- Hired 140 drivers and 25 office staff a year\n- Run payroll for 600 people in Zoho People and Excel\n- Cut time to hire from 38 to 21 days\nEDUCATION\nMBA HR, 2020\nSKILLS\nRecruitment, payroll, onboarding, Excel, labour law",
+   "expected": {
+    "Excel": "work",
+    "Java": "missing"
+   }
+  },
+  {
+   "id": "n_civil",
+   "jd": "2_be",
+   "text": "Rohan Kulkarni\nrohan@example.com\nEXPERIENCE\nSite Engineer, Shakti Constructions, 2021 - Present\n- Supervised concrete work on a 14 floor tower, built in 11 months\n- Express delivery of steel arranged during shortages; reacted to design changes fast\n- Checked bar bending schedules in Excel\nEDUCATION\nB.E. Civil, 2021\nSKILLS\nAutoCAD, STAAD Pro, Excel, site supervision",
+   "expected": {
+    "Node.js": "missing",
+    "React": "missing",
+    "Python": "missing",
+    "PostgreSQL": "missing",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "n_fullstack_mixed",
+   "jd": "2_be",
+   "text": "LEENA THOMAS   leena@example.com\nSkills: ReactJS, NodeJS, Postgres, Docker, Python (beginner)\nExperience\nFull-stack developer, Clinicly (Apr'22 - Present)\n* Node/Express backend with Postgres for 70 clinics\n* React dashboard for doctors; load time 5s to 1.4s\n* Dockerised all services and wrote the GitHub Actions pipeline\nIntern, Clinicly (Oct'21 - Mar'22)\n* Fixed 80+ UI bugs\nEducation\nB.Tech, CUSAT, 2021",
+   "expected": {
+    "Node.js": "work",
+    "React": "work",
+    "PostgreSQL": "work",
+    "Docker": "work",
+    "Python": "listed"
+   }
+  },
+  {
+   "id": "n_past_tools",
+   "jd": "2_be",
+   "text": "Omkar Shinde\nomkar@example.com\nEXPERIENCE\nSoftware Engineer, Trucknet, 2020 - Present\n- Migrated the billing database from MongoDB to PostgreSQL without downtime\n- Stopped using Docker Swarm and moved 25 services to Kubernetes\n- Planning to introduce Python next year\nEDUCATION\nBE IT, 2020\nSKILLS\nJava, PostgreSQL, Kubernetes",
+   "expected": {
+    "PostgreSQL": "work",
+    "Python": "missing",
+    "React": "missing",
+    "Node.js": "missing"
+   }
+  },
+  {
+   "id": "n_analyst_sentences",
+   "jd": "2_da",
+   "text": "Farah Naaz\nfarah@example.com\nProfessional Background\nBusiness Analyst with Kwality Foods since 2021. I pull sales data with SQL every morning and publish a Tableau dashboard that 15 regional heads use. Last year I found that 8% of stock was expiring in two depots, and the fix saved 60 lakh rupees.\nEducation\nBA Economics, 2020\nTools\nSQL, Tableau, Google Sheets, a little R",
+   "expected": {
+    "SQL": "work",
+    "Tableau|Power BI": "work",
+    "Excel": "missing",
+    "Python": "missing"
+   }
+  },
+  {
+   "id": "m_php",
+   "jd": "3_php",
+   "text": "Zeeshan Ali\nzeeshan@example.com\nProfessional Experience\nPHP Developer, Webcraft Labs, 2020 - Present\n- Look after 18 Laravel shops; checkout errors fell from 4% to 0.5%\n- Wrote MySQL reports that the sales team opens every Monday\nEducation\nBCA, 2020\nTechnical Skills\nPHP, Laravel, MySQL, jQuery, JavaScript, Git",
+   "expected": {
+    "PHP": "work",
+    "Laravel": "work",
+    "MySQL": "work",
+    "JavaScript": "listed",
+    "Vue": "missing",
+    "Docker": "missing"
+   }
+  },
+  {
+   "id": "m_network",
+   "jd": "3_network",
+   "text": "HARPREET SINGH\nharpreet@example.com\nWORK EXPERIENCE\nNetwork Engineer, Airlink, 2019 - Present\n- Configured Cisco routers and switches for 60 branches\n- Managed Fortinet firewall rules and VPN for 1,200 users\nEDUCATION\nB.Tech ECE, 2019\nCERTIFICATIONS\nCCNA\nSKILLS\nCisco, TCP/IP, OSPF, BGP, Fortinet, Wireshark, Linux",
+   "expected": {
+    "Cisco": "work",
+    "TCP/IP": "listed",
+    "Linux": "listed",
+    "Python": "missing",
+    "AWS": "missing",
+    "Network Security": "work"
+   }
+  },
+  {
+   "id": "m_flutter",
+   "jd": "3_flutter",
+   "text": "Ishita Rao | ishita@example.com | +91 98888 77777\nMobile developer. 2 years.\nWork\nFlutter Developer at Greenbasket [Jun 2023 - Present]\n> Shipped a grocery app in Flutter to 30,000 users\n> Added push alerts with Firebase Cloud Messaging\n> Connected the app to 14 REST APIs\nStudies\nB.Sc CS, 2023\nKnow-how\nFlutter, Dart, Firebase, Bloc, Git",
+   "expected": {
+    "Flutter": "work",
+    "Dart": "listed",
+    "Firebase": "work",
+    "REST": "work",
+    "Kotlin": "missing",
+    "GraphQL": "missing"
+   }
+  },
+  {
+   "id": "m_researcher",
+   "jd": "3_researcher",
+   "text": "Dr. Anand Pillai\nanand@example.com\nResearch Experience\nPostdoctoral Fellow, IISc, 2021 - 2024\n- Fitted random forest and gradient boosting models in Python to 11 years of crop data\n- Ran hypothesis tests on trial results with R\nPublications\nThree papers on yield forecasting, 2022 - 2024\nEducation\nPhD Statistics, 2021\nSkills\nPython, R, scikit-learn, SQL, LaTeX",
+   "expected": {
+    "Python": "work",
+    "Machine Learning": "work",
+    "SQL": "listed",
+    "TensorFlow": "missing",
+    "Spark": "missing",
+    "Statistical": "work"
+   }
+  },
+  {
+   "id": "m_support_trap",
+   "jd": "3_support_trap",
+   "text": "Mary Joseph\nmary@example.com\nEXPERIENCE\nOffice Administrator, Spring Valley School, 2017 - Present\n- Brought in a swift new visitor process that cut queues by half\n- Drafted letters and kept records for 900 students\n- Organised the annual trip to Java and Bali for 40 staff\nEDUCATION\nB.A. English, 2016\nSKILLS\nMS Office, filing, scheduling",
+   "expected": {
+    "Java": "missing",
+    "Spring": "missing",
+    "Docker": "missing",
+    "Jenkins": "missing",
+    "Swift": "missing"
+   }
+  },
+  {
+   "id": "m_sap",
+   "jd": "3_sap",
+   "text": "Venkat Subramanian\nvenkat@example.com\nPROJECT EXPERIENCE\nSAP ABAP Consultant - Infomatics - Client: Tyre maker (2018 - Present)\n• Developed 45 ABAP reports and 12 OData services for Fiori apps\n• Tuned HANA queries; period close went from 9 hours to 2\nEDUCATION\nB.E. EEE, 2017\nSKILLS\nABAP, CDS Views, SAP HANA, OData, Fiori",
+   "expected": {
+    "ABAP": "work",
+    "OData": "work",
+    "Python": "missing",
+    "SAP ERP": "work"
+   }
+  }
+ ]
+}

@@ -23,7 +23,7 @@ import type { AuditEntry, Uuid } from '../../domain/types';
 
 import { CompanyHeaderCard } from './components/CompanyHeaderCard';
 import { FresherProgramCard } from './components/FresherProgramCard';
-import { sortRolesForStudent, fresherCompanyRoles } from './engine/roleOrder';
+import { sortRolesForStudent, fresherCompanyRoles, roleKey } from './engine/roleOrder';
 import { ExperiencedRoleCard } from './components/ExperiencedRoleCard';
 import { TargetRoleActionPanel } from './components/TargetRoleActionPanel';
 // The scoring engine and report load only when an evaluation runs or a report is open.
@@ -46,6 +46,7 @@ export function CompanyRolesPage() {
     resumeText,
     setResume,
     selectedRoleTitle,
+    selectedRoleKey,
     selectCompany,
     selectRole,
     result,
@@ -159,6 +160,7 @@ export function CompanyRolesPage() {
   const [roleSearch, setRoleSearch] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisPhase, setAnalysisPhase] = useState('');
+  const [analysisError, setAnalysisError] = useState('');
   const [selectedResumeMeta, setSelectedResumeMeta] = useState<{ workspaceId: Uuid | null; versionId: Uuid | null; label: string }>({
     workspaceId: null,
     versionId: null,
@@ -180,7 +182,8 @@ export function CompanyRolesPage() {
   // Selected role from company OR campus programs
   const selectedRole = useMemo<Role | null>(() => {
     if (!company || !selectedRoleTitle) return null;
-    const standardRole = company.roles.find((r) => r.title === selectedRoleTitle);
+    const standardRole = 
+      company.roles.find((r) => roleKey(r) === selectedRoleKey) ?? company.roles.find((r) => r.title === selectedRoleTitle);
     if (standardRole) return standardRole;
 
     // Check campus programs
@@ -203,7 +206,7 @@ export function CompanyRolesPage() {
     }
 
     return null;
-  }, [company, selectedRoleTitle, companyPrograms]);
+  }, [company, selectedRoleTitle, selectedRoleKey, companyPrograms]);
 
   // Filtered roles
   const filteredRoles = useMemo(() => {
@@ -247,23 +250,29 @@ export function CompanyRolesPage() {
     );
   }, [companyPrograms, roleSearch]);
 
-  const handleSelectProgram = (prog: FresherProgram) => {
-    const progAsRole = {
+  const programAsRole = (prog: FresherProgram): Role =>
+    // The company's own record of this program carries the skills the engine scores.
+    company?.roles.find((r) => r.title === `${prog.roleTitle} (${prog.programName})`) ??
+    ({
       title: `${prog.roleTitle} (${prog.programName})`,
       level: prog.campusCategory.toUpperCase(),
       desc: `${prog.eligibility.notes || `Campus graduate engineering intake for ${company?.name || prog.companyId}`}. Cutoff: ${prog.eligibility.minCgpa ?? 'None'} CGPA. Stages: ${prog.selectionProcess.map((s) => s.stage).join(' - ')}.`,
       competencies: Object.keys(prog.competencyProfile),
       reqLevel: prog.competencyProfile as any,
-    } as Role;
-    selectRole(progAsRole);
-  };
+    }) as Role;
+  const handleSelectProgram = (prog: FresherProgram) => selectRole(programAsRole(prog));
 
   // Handle analysis
-  const handleRunAnalysis = () => {
+  // A card can evaluate its own role directly; without one, the selected role is used.
+  const handleRunAnalysis = (target: Role | null = selectedRole, newResume?: { text: string; fileName: string }) => {
     if (!requireSignIn('talentlens_score')) return;
-    if (!selectedRole || !company || !resumeText.trim()) return;
+    const resume = newResume?.text ?? resumeText;
+    if (!target || !company || !resume.trim()) return;
+    if (newResume) setResume(newResume.text, newResume.fileName);
+    selectRole(target);
 
     setAnalyzing(true);
+    setAnalysisError('');
     setResult(null);
 
     setAnalysisPhase('Reading your resume against this role...');
@@ -272,7 +281,7 @@ export function CompanyRolesPage() {
     setTimeout(async () => {
       try {
         const { analyzeRoleMatch, roleJdText } = await loadEngine();
-        const analysisResult = analyzeRoleMatch(resumeText, company, selectedRole);
+        const analysisResult = analyzeRoleMatch(resume, company, target);
         setResult(analysisResult);
         setAnalysisPhase('');
         setAnalyzing(false);
@@ -282,13 +291,13 @@ export function CompanyRolesPage() {
         // Record in Candidate OS Audit Journal
         void (async () => {
           try {
-            const jdRawText = selectedRole.fullText || roleJdText(selectedRole, company.name);
+            const jdRawText = target.fullText || roleJdText(target, company.name);
             const auditInput = talentlensToAuditInput({
               result: analysisResult,
-              resumeText,
+              resumeText: resume,
               jdText: jdRawText,
               company,
-              role: selectedRole,
+              role: target,
               workspaceId: selectedResumeMeta.workspaceId,
               resumeVersionId: selectedResumeMeta.versionId,
               resumeLabel: selectedResumeMeta.label,
@@ -301,6 +310,8 @@ export function CompanyRolesPage() {
         })();
       } catch (err) {
         console.error('TalentLens analysis error:', err);
+        setSearchParams({});
+        setAnalysisError(`The evaluation for ${target.title} could not finish. Try again, or pick another role.`);
         setAnalyzing(false);
         setAnalysisPhase('');
       }
@@ -437,6 +448,10 @@ export function CompanyRolesPage() {
         {/* Company Header Card */}
         <CompanyHeaderCard company={company} onChangeCompany={handleChangeCompany} />
 
+        {analysisError && (
+          <p role="alert" className="mb-4 rounded-lg border border-danger/60 bg-near-black p-4 text-sm text-danger">{analysisError}</p>
+        )}
+
         {/* ── STEP 2: COMPANY ROLES VIEW ── */}
         {!isAnalysisView && (
           <div className="flex flex-col lg:flex-row items-start gap-6">
@@ -455,7 +470,7 @@ export function CompanyRolesPage() {
                 >
                   <span>Fresher / Campus ('26-27)</span>
                   <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#141414] text-silver border border-charcoal">
-                    {companyPrograms.length}
+                    {companyPrograms.length + fresherRoles.length}
                   </span>
                 </button>
                 <button
@@ -505,7 +520,7 @@ export function CompanyRolesPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white font-mono uppercase text-xs">Verify Eligibility:</span>
                         <span className="text-xs text-silver">
-                          Live evaluation against 2026-27 campus hiring criteria
+                          Checks your details against the cut-offs shown on each card
                         </span>
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -596,7 +611,7 @@ export function CompanyRolesPage() {
                         activeResume={activeResume}
                         analyzing={analyzing}
                         onSelect={() => handleSelectProgram(prog)}
-                        onRunAnalysis={handleRunAnalysis}
+                        onRunAnalysis={() => handleRunAnalysis(programAsRole(prog))}
                       />
                     );
                   })}
@@ -607,16 +622,16 @@ export function CompanyRolesPage() {
                       <h4 className="text-xs font-mono uppercase tracking-wider text-silver pt-2">
                         Intern and entry roles at {company.name} ({fresherRoles.length})
                       </h4>
-                      {fresherRoles.map((role) => (
+                      {fresherRoles.map((role, i) => (
                         <ExperiencedRoleCard
-                          key={`fresher-${role.title}`}
+                          key={`fresher-${roleKey(role)}-${i}`}
                           role={role}
                           company={company}
-                          isSelected={selectedRole?.title === role.title}
+                          isSelected={selectedRole ? roleKey(selectedRole) === roleKey(role) : false}
                           resumeText={resumeText}
                           analyzing={analyzing}
                           onSelect={() => selectRole(role)}
-                          onRunAnalysis={handleRunAnalysis}
+                          onRunAnalysis={() => handleRunAnalysis(role)}
                         />
                       ))}
                     </div>
@@ -627,18 +642,18 @@ export function CompanyRolesPage() {
               {/* ── EXPERIENCED MODE VIEW ── */}
               {roleMode === 'experienced' && (
                 <div className="space-y-3">
-                  {filteredRoles.map((role) => {
-                    const isSelected = selectedRole?.title === role.title;
+                  {filteredRoles.map((role, i) => {
+                    const isSelected = selectedRole ? roleKey(selectedRole) === roleKey(role) : false;
                     return (
                       <ExperiencedRoleCard
-                        key={role.title}
+                        key={`${roleKey(role)}-${i}`}
                         role={role}
                         company={company}
                         isSelected={isSelected}
                         resumeText={resumeText}
                         analyzing={analyzing}
                         onSelect={() => selectRole(role)}
-                        onRunAnalysis={handleRunAnalysis}
+                        onRunAnalysis={() => handleRunAnalysis(role)}
                       />
                     );
                   })}
@@ -679,7 +694,8 @@ export function CompanyRolesPage() {
               resumeText={resumeText}
               analyzing={analyzing}
               analysisPhase={analysisPhase}
-              onRunAnalysis={handleRunAnalysis}
+              onRunAnalysis={() => handleRunAnalysis()}
+              onSwapResume={setResume}
             />
           </div>
         )}
@@ -725,6 +741,7 @@ export function CompanyRolesPage() {
                 onBackToRoles={handleBackToRoles}
                 onChangeCompany={handleChangeCompany}
                 onNewResume={handleNewResume}
+                onRetest={(text, fileName) => handleRunAnalysis(selectedRole, { text, fileName })}
               />
             </React.Suspense>
           </div>

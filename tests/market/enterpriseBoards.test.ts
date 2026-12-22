@@ -77,4 +77,13 @@ describe('storing roles', () => {
     }
     expect(Object.keys(LIVE_COMPANY_FILES).length).toBe(Object.keys(LIVE_COMPANIES_MAP).length);
   });
+
+  it('keeps the vaguer titles student and graduate roles use, and still drops non-technical ones', () => {
+    for (const [t, d] of [['Technology Analyst - 2027 Campus'], ['Business Analyst Intern'], ['UX Design Intern'], ['Summer Intern 2027', 'Engineering'], ['Campus Hire', 'Software Engineering']] as Array<[string, string?]>) {
+      expect(isTechRole(t, d), t).toBe(true);
+    }
+    for (const [t, d] of [['HR Intern'], ['Marketing Intern', 'Product'], ['Management Trainee', 'Product'], ['Summer Intern 2027'], ['University Recruiter', 'Technology'], ['Graduate Engineer Trainee - Mechanical']] as Array<[string, string?]>) {
+      expect(isTechRole(t, d), t).toBe(false);
+    }
+  });
 });

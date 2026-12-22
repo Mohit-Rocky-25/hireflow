@@ -10,6 +10,7 @@
 
 import { resolveSkillCandidates, SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { TaggedLine } from '../engine/jdTagger';
+import { classifyJdHeader } from '../engine/jdSpecification';
 import type { RequirementRow } from './types';
 
 export interface UnrecognizedTerm {
@@ -117,4 +118,20 @@ export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[
     }
   }
   return [...out.values()];
+}
+
+const SOFT_REQUIREMENT =
+  /\b(?:communicat\w*|team\w*|collaborat\w*|interpersonal|problem[\s-]*solv\w*|analytical|attitude|self[\s-]*(?:motivated|starter)|willing\w*|passion\w*|curio\w*|organi[sz]\w*|detail|time\s+management|leadership|english|hindi|fluen\w*|learn\w*|deadlines?|pressure|ownership|mindset|laptop|immediate|flexib\w*|adaptab\w*|creativ\w*)\b/i;
+const MAX_NAMED_SKILL_WORDS = 5;
+
+/**
+ * Required lines that name one thing HireFlow does not know ("Recruitment", "Payroll processing").
+ * Long sentences, headings, soft skills and lines it did read are left out.
+ */
+export function unreadRequiredItems(lines: TaggedLine[], rows: RequirementRow[]): string[] {
+  const read = new Set(rows.map((r) => r.jdQuote));
+  return lines
+    .filter((l) => l.tag === 'required' && l.skillIds.length === 0 && !read.has(l.text) && !classifyJdHeader(l.text))
+    .map((l) => l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim())
+    .filter((t) => t.length > 2 && t.split(/\s+/).length <= MAX_NAMED_SKILL_WORDS && !SOFT_REQUIREMENT.test(t));
 }

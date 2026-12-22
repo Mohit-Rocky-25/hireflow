@@ -89,10 +89,17 @@ export const PRODUCT_BUSINESS_DESIGN: TaxonomySkill[] = [
     weight: 4,
   },
   {
+    id: 'wireframing_prototyping',
+    canonical: 'Wireframing & Prototyping',
+    category: 'design_ux',
+    aliases: ['Wireframing', 'Wireframes', 'Wireframe', 'Prototyping', 'Interactive Prototypes', 'Clickable Prototypes', 'Balsamiq', 'InVision'],
+    weight: 4,
+  },
+  {
     id: 'design_systems',
     canonical: 'Design Systems',
     category: 'design_ux',
-    aliases: ['Design Systems', 'UI Kit', 'Component Library', 'Design Tokens'],
+    aliases: ['Design Systems', 'Design System', 'UI Kit', 'Component Library', 'Design Tokens'],
     weight: 4,
   },
   {

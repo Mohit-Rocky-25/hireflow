@@ -111,6 +111,10 @@ export function isIndiaLocation(loc: string | null | undefined): boolean {
 const NOT_SOFTWARE_RE =
   /\b(manufactur\w*|supplier|materials?|industrial engineer\w*|mechanical|civil|piping|hvac|supply chain|field service|plant|production engineer|process engineer|construction|structural|maintenance|co-?ordinator|management trainee|securities services|instrumentation|chemical|welding|tooling|sales engineer|data ?cent(er|re) (technician|operations)|electrical (design|maintenance)|safety engineer|project engineer|customer support)\b/;
 
+const EARLY_TITLE_RE = /\b(intern|internship|trainee|apprentice|graduate|campus|new grad|student|university)\b/;
+const EARLY_TECH_WORD_RE = /\b(technology|tech|it|information technology|security|product|ux|ui|user experience|business analyst|data|digital|analytics|computer|research)\b/;
+const EARLY_TECH_DEPARTMENT_RE = /\b(engineering|technology|software|information technology|data|analytics|r&d|research|product|security|infrastructure)\b/;
+
 export function isTechRole(title: string, department?: string): boolean {
   const ti = title.toLowerCase();
   if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive|foreman|quality associate|quality services)\b/.test(ti)) return false;
@@ -118,6 +122,12 @@ export function isTechRole(title: string, department?: string): boolean {
   if (NOT_SOFTWARE_RE.test(ti) && !/\b(software|sre|devops|cloud|data|full[- ]?stack|backend|frontend|python|java|machine learning)\b/.test(ti)) return false;
   // Titles alone decide most roles; the department only helps when the title is generic ("Lead", "Associate").
   if (/\b(software|engineer|engineering|developer|programmer|architect|backend|back-end|frontend|front-end|full[- ]?stack|platform|infrastructure|cloud|devops|sre|site reliability|machine learning|\bml\b|\bai\b|deep learning|data scien|data engineer|data analyst|analytics engineer|bi developer|appsec|cyber|security engineer|security analyst|security researcher|\bqa\b|quality engineer|sdet|test automation|automation tester|mobile|\bios\b|android|firmware|embedded|distributed systems|tech lead|technical lead|sde\b|sde[- ]?\d|sde i)/.test(ti)) return true;
+  // Student and graduate titles are vaguer ("Technology Analyst - Campus", "Summer Intern 2027"): accept a
+  // technology, product or design word in the title, or else a technical department.
+  if (EARLY_TITLE_RE.test(ti) && !/\brecruit/.test(ti)) {
+    if (EARLY_TECH_WORD_RE.test(ti)) return true;
+    return EARLY_TECH_DEPARTMENT_RE.test((department || '').toLowerCase());
+  }
   const t = `${ti} ${(department || '').toLowerCase()}`;
   return /\b(data scientist|analytics)\b/.test(ti) || (/\b(lead|associate|specialist|consultant)\b/.test(ti) && /\b(engineering|technology|data science|r&d|product development)\b/.test(t));
 }

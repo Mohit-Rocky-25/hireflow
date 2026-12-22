@@ -43,7 +43,7 @@ import { AiEvidencePanel } from '@/features/ats/components/AiEvidencePanel';
 import { normalizeText } from '../../lib/text/normalize';
 import type { AuditEntry } from '../../domain/types';
 
-import { buildQuickRoastProjection, deriveApplicationGuidance, buildFallbackAuditEntry } from './resumeReportModel';
+import { buildQuickRoastProjection, quickSummaryFromV6, deriveApplicationGuidance, buildFallbackAuditEntry } from './resumeReportModel';
 
 /** V5.1 shadow diagnostics are an internal tool: shown in development, or with ?v51=1 / localStorage hireflow_v51=1. */
 const SHOW_V51_DIAGNOSTICS: boolean = (() => {
@@ -138,12 +138,7 @@ export default function ResumeReport(props: ResumeReportProps) {
     };
     const summary = buildQuickSummary(facts, profile);
     const v6 = engineResult.v6;
-    if (v6 && summary.verdict !== 'Insufficient input') {
-      const byGrade = { A: 'Strong fit', B: 'Competitive', C: 'Needs work', D: 'Weak match' } as const;
-      if (fitWithheld(v6)) return { ...summary, verdict: 'Insufficient input' as const, verdictReason: v6.summary };
-      return { ...summary, verdict: byGrade[v6.fit.grade], verdictReason: v6.summary };
-    }
-    return summary;
+    return v6 ? quickSummaryFromV6(v6, summary.eligibility) : summary;
   }, [engineResult, profile]);
 
 
@@ -559,7 +554,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                         <span className="text-foreground font-semibold">
                           {latestAuditEntry.delta
                             ? `${latestAuditEntry.delta.resolvedGapIds.length} gaps resolved · ${latestAuditEntry.delta.newGapIds.length} new`
-                            : `${latestAuditEntry.gaps.length} open gaps identified`}
+                            : `${latestAuditEntry.gaps.length} things to improve`}
                         </span>
                       </div>
 

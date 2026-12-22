@@ -16,6 +16,6 @@ export const GENERATED_COMPANY_COUNTS = {
 export const GENERATED_CATALOG_COUNTS = {
   "buildBriefs": 220,
   "opportunities": 202,
-  "skillsRecognised": 388,
+  "skillsRecognised": 416,
   "pathwaysPrograms": 20
 } as const;

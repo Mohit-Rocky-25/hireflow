@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import type { Company, Role } from '../talentLensData';
+import { SwapResumeButton } from './SwapResumeButton';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
@@ -14,6 +15,7 @@ export interface TargetRoleActionPanelProps {
   analyzing: boolean;
   analysisPhase: string;
   onRunAnalysis: () => void;
+  onSwapResume: (text: string, fileName: string) => void;
 }
 
 export function TargetRoleActionPanel({
@@ -23,6 +25,7 @@ export function TargetRoleActionPanel({
   analyzing,
   analysisPhase,
   onRunAnalysis,
+  onSwapResume,
 }: TargetRoleActionPanelProps) {
   return (
     <div className="hidden lg:block w-[380px] shrink-0 sticky top-[96px]">
@@ -109,12 +112,7 @@ export function TargetRoleActionPanel({
                         </div>
                       </div>
                     </div>
-                    <Link
-                      to="/demo?step=1"
-                      className="text-xs font-bold underline uppercase tracking-wider text-silver hover:text-white cursor-pointer"
-                    >
-                      Change resume
-                    </Link>
+                    <SwapResumeButton onResume={onSwapResume} />
                   </div>
                 );
               }
@@ -132,12 +130,7 @@ export function TargetRoleActionPanel({
                   <p className="text-xs text-foreground font-mono leading-relaxed mb-2">
                     {validity.reason}
                   </p>
-                  <Link
-                    to="/demo?step=1"
-                    className="block text-center w-full py-2 px-3 bg-near-black hover:bg-hover-gray border border-white/25 rounded-lg !text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    Use a different resume
-                  </Link>
+                  <SwapResumeButton onResume={onSwapResume} label="Use a different resume" />
                 </div>
               );
             })()}

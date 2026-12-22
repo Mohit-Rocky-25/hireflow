@@ -471,6 +471,11 @@ export function isLiveAtsCompany(c: any): boolean {
   );
 }
 
+/** Campus programs, internships and entry roles: what a student or recent graduate can apply to. */
+export function hasFresherRoles(c: any): boolean {
+  return (c.roles || []).some((r: any) => r.isCampusProgram || r.level === 'Intern' || r.level === 'Entry / Fresher');
+}
+
 function checkDepthMatch(c: any, depthFilter: string): boolean {
   if (!depthFilter || depthFilter === 'All') return true;
   if (depthFilter === 'full_only') {
@@ -478,6 +483,9 @@ function checkDepthMatch(c: any, depthFilter: string): boolean {
   }
   if (depthFilter === 'basic_only') {
     return c.depth === 'basic' || Boolean(c.isBasicListing);
+  }
+  if (depthFilter === 'fresher') {
+    return hasFresherRoles(c);
   }
   if (depthFilter === 'live_ats') {
     return isLiveAtsCompany(c);

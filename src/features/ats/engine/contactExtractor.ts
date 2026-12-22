@@ -42,6 +42,8 @@ export function extractContactInfo(resumeText: string): ContactInfo {
       .trim()
       .replace(/^#{1,6}\s+/, '')
       .replace(/^[*_]{1,2}|[*_]{1,2}$/g, '')
+      // "LEENA THOMAS   leena@example.com | +91 ...": the name is what comes before the contact details.
+      .replace(i === 0 ? /(?:\s{2,}|\s*[|\u2022\u00b7,]\s*|\s+)(?:[^\s|]+@|https?:|www\.|\+?\d[\d\s-]{7,}|(?:linkedin|github)\.com).*$/i : /(?!)/, '')
       .trim();
     if (sectionStopHeading.test(line)) {
       break;

@@ -79,6 +79,49 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'research': 'achievements',
   'publications': 'achievements',
 
+  // Friendly headings people write in their own words
+  "where i've worked": 'experience',
+  "where i have worked": 'experience',
+  "what i've done": 'experience',
+  "work i've done": 'experience',
+  'my work': 'experience',
+  'work': 'experience',
+  'jobs': 'experience',
+  'career': 'experience',
+  'studies': 'education',
+  'know-how': 'skills',
+  'my experience': 'experience',
+  'my journey': 'experience',
+  'work & experience': 'experience',
+  'experience & internships': 'experience',
+  'industry experience': 'experience',
+  'on the job': 'experience',
+  "what i've built": 'projects',
+  "things i've built": 'projects',
+  "stuff i've built": 'projects',
+  "things i've made": 'projects',
+  "what i've made": 'projects',
+  'my projects': 'projects',
+  'toolbox': 'skills',
+  'my toolbox': 'skills',
+  'toolkit': 'skills',
+  'my skills': 'skills',
+  'what i know': 'skills',
+  'what i use': 'skills',
+  'tools i use': 'skills',
+  'things i know': 'skills',
+  'studied': 'education',
+  'where i studied': 'education',
+  'what i studied': 'education',
+  'my education': 'education',
+  'schooling': 'education',
+  'qualification': 'education',
+  'educational qualification': 'education',
+  'educational qualifications': 'education',
+  'what i do': 'summary',
+  'who i am': 'summary',
+  'about': 'summary',
+
   // Leadership & Activities
   'leadership and activities': 'achievements',
   'leadership': 'achievements',
@@ -103,6 +146,10 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'technical skills': 'skills',
   'technologies': 'skills',
   'tech stack': 'skills',
+  'tech': 'skills',
+  'stack': 'skills',
+  'languages & tools': 'skills',
+  'languages and tools': 'skills',
   'skills & tools': 'skills',
   'tools & technologies': 'skills',
   'areas of expertise': 'skills',
@@ -125,6 +172,91 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'licenses & certifications': 'certifications',
   'professional certifications': 'certifications',
   'courses & certifications': 'certifications',
+  // Headings common on Indian campus and service-company resumes
+  'work exp': 'experience',
+  'professional exp': 'experience',
+  'job experience': 'experience',
+  'working experience': 'experience',
+  'employment details': 'experience',
+  'work details': 'experience',
+  'experience details': 'experience',
+  'professional details': 'experience',
+  'internship details': 'experience',
+  'internships & training': 'experience',
+  'internships and training': 'experience',
+  'organizational experience': 'experience',
+  'organisational experience': 'experience',
+  'total experience': 'experience',
+  'roles and responsibilities': 'experience',
+  'employment record': 'experience',
+  'project details': 'projects',
+  'projects undertaken': 'projects',
+  'projects done': 'projects',
+  'major projects': 'projects',
+  'major project': 'projects',
+  'minor projects': 'projects',
+  'minor project': 'projects',
+  'final year project': 'projects',
+  'college projects': 'projects',
+  'academic project work': 'projects',
+  'project work': 'projects',
+  'project experience': 'projects',
+  'technical proficiency': 'skills',
+  'computer skills': 'skills',
+  'computer proficiency': 'skills',
+  'computer knowledge': 'skills',
+  'it skills': 'skills',
+  'software skills': 'skills',
+  'software proficiency': 'skills',
+  'software known': 'skills',
+  'softwares known': 'skills',
+  'tools known': 'skills',
+  'technical knowledge': 'skills',
+  'technical skill set': 'skills',
+  'skill set': 'skills',
+  'skillset': 'skills',
+  'key skills': 'skills',
+  'professional skills': 'skills',
+  'technical summary': 'skills',
+  'skills summary': 'skills',
+  'hard skills': 'skills',
+  'core strengths': 'skills',
+  'academic details': 'education',
+  'academic record': 'education',
+  'academic qualification': 'education',
+  'academic profile': 'education',
+  'educational details': 'education',
+  'education details': 'education',
+  'education qualification': 'education',
+  'scholastic record': 'education',
+  'academia': 'education',
+  'trainings': 'certifications',
+  'training': 'certifications',
+  'training & certifications': 'certifications',
+  'trainings & certifications': 'certifications',
+  'certificates': 'certifications',
+  'courses done': 'certifications',
+  'online courses': 'certifications',
+  'workshops': 'certifications',
+  'workshops & trainings': 'certifications',
+  'career summary': 'summary',
+  'career goal': 'summary',
+  'profile summary': 'summary',
+  'about myself': 'summary',
+  'introduction': 'summary',
+  'extra curricular activities': 'achievements',
+  'extra-curricular activities': 'achievements',
+  'co-curricular activities': 'achievements',
+  'positions of responsibility': 'achievements',
+  'position of responsibility': 'achievements',
+  'hobbies': 'achievements',
+  'hobbies & interests': 'achievements',
+  'interests': 'achievements',
+  'personal details': 'achievements',
+  'personal information': 'achievements',
+  'declaration': 'achievements',
+  'strengths': 'achievements',
+  'languages known': 'achievements',
 };
 
 const COMPANY_SUFFIX_REGEX =
@@ -156,6 +288,10 @@ const INLINE_SECTION_ALLOWED_LABELS = new Set([
   'skills',
   'technical skills',
   'core skills',
+  'toolbox',
+  'my toolbox',
+  'studied',
+  'qualification',
 ]);
 
 const QUALIFIER_PREFIX_REGEX =
@@ -169,6 +305,7 @@ function cleanHeadingLabel(raw: string): string {
     .replace(/^\d+\s+/, '')
     .replace(/[=:|_\-\s]+$/, '')
     .replace(/^[=:|_\-\s]+/, '')
+    .replace(/[\u2018\u2019]/g, "'")
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();
@@ -381,6 +518,63 @@ interface SegmentBuilder {
   contentStart?: number;
   confidence: number;
   explicitContent?: string;
+}
+
+const JOB_TITLE_REGEX =
+  /\b(?:engineer|developer|programmer|analyst|manager|consultant|administrator|architect|designer|scientist|tester|intern|trainee|associate|executive|officer|lead|specialist|technician|accountant|nurse|teacher|clerk|fellow|researcher|coordinator|supervisor)\b/i;
+const DATE_RANGE_REGEX =
+  /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b/i;
+const DEGREE_REGEX = /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|degree|university|college|school)\b/i;
+const MAX_JOB_LINE_CHARS = 120;
+
+/** "Flutter Developer at Greenbasket [Jun 2023 - Present]": a job title with a start and an end is a job. */
+function isJobLine(line: string): boolean {
+  return line.length < MAX_JOB_LINE_CHARS && JOB_TITLE_REGEX.test(line) && DATE_RANGE_REGEX.test(line) && !DEGREE_REGEX.test(line);
+}
+
+/**
+ * Not every resume names its work section in words HireFlow knows, or names it at all. When none was
+ * found, jobs are recognised by their shape. A resume with a named work section is never touched.
+ */
+function recogniseJobsByShape(
+  sections: EnhancedParsedSection[],
+  resumeText: string,
+  lineOffsets: number[],
+  documentId?: string
+): EnhancedParsedSection[] {
+  if (sections.some((s) => s.type === 'experience')) return sections;
+  let n = 0;
+  return sections.flatMap((s) => {
+    // "Project experience" holds client jobs on a consultant's resume and student projects on a fresher's.
+    const mixed = s.type === 'projects' && /experience/i.test(s.rawTitle);
+    if (s.type !== 'unknown' && s.type !== 'header' && !mixed) return [s];
+    const jobLine = s.content.split('\n').find((l) => isJobLine(l.trim()));
+    if (!jobLine) return [s];
+    const sectionId = `sec_experience_${n}`;
+    const extra = { type: 'experience', isDuplicate: n > 0, duplicateIndex: n > 0 ? n : undefined, confidence: 0.7 };
+    if (s.type !== 'header') {
+      n++;
+      return [{ ...s, ...extra, sectionId, locator: s.locator ? { ...s.locator, sectionId } : undefined }];
+    }
+    // The contact block ran straight into the jobs: split it where the first job starts.
+    const start = resumeText.indexOf(jobLine, s.charStart);
+    if (start <= s.charStart || start >= s.charEnd) return [s];
+    n++;
+    const at = s.content.indexOf(jobLine);
+    const lineAt = (c: number) => offsetToLineNumber(Math.max(0, c), lineOffsets);
+    return [
+      { ...s, content: s.content.slice(0, at).trim(), charEnd: start, locator: s.locator ? { ...s.locator, charEnd: start, lineEnd: lineAt(start - 1) } : undefined },
+      {
+        ...s,
+        ...extra,
+        sectionId,
+        rawTitle: 'Work',
+        content: s.content.slice(at).trim(),
+        charStart: start,
+        locator: { documentId, charStart: start, charEnd: s.charEnd, lineStart: lineAt(start), lineEnd: lineAt(s.charEnd - 1), sectionId },
+      },
+    ];
+  });
 }
 
 /**
@@ -665,5 +859,6 @@ export function splitResumeSections(
     });
   }
 
-  return sections;
+  return recogniseJobsByShape(sections, resumeText, lineOffsets, options?.documentId);
 }
+

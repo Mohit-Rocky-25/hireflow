@@ -5,6 +5,8 @@ import { DataBadge } from '../../../careers-core';
 import type { FresherProgram } from '../../../careers-core';
 import type { Company } from '../talentLensData';
 import { ProgramEligibilityBadge } from './ProgramEligibilityBadge';
+import { CAMPUS_OFFICIAL_CHECKS } from '../../../careers-core/data/campusOfficialChecks';
+import { EvaluateHereButton } from './EvaluateHereButton';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 
 export interface FresherProgramCardProps {
@@ -33,6 +35,9 @@ export function FresherProgramCard({
   const ctcStr = prog.compensation?.fixedMinLPA
     ? `₹${prog.compensation.fixedMinLPA}${prog.compensation.fixedMaxLPA ? ` - ₹${prog.compensation.fixedMaxLPA}` : ''} LPA`
     : 'Competitive Market Band';
+
+  const check = CAMPUS_OFFICIAL_CHECKS[prog.id];
+  const officialUrl = check?.url ?? prog.provenance?.sources?.[0]?.url;
 
   return (
     <div className="flex flex-col">
@@ -149,6 +154,32 @@ export function FresherProgramCard({
           </div>
         </div>
 
+        {/* What the employer's own page confirms */}
+        <div className="pt-2.5 border-t border-charcoal text-xs text-silver space-y-1" data-testid="official-check">
+          {check ? (
+            <>
+              {check.closed && <p className="text-pale-yellow font-semibold">{check.closed}</p>}
+              <p>
+                <span className="font-semibold text-white">Confirmed on {company.name}&rsquo;s page:</span> {check.confirms}.
+              </p>
+              {check.notStated && <p>The page does not state {check.notStated}; those above are HireFlow&rsquo;s summary.</p>}
+            </>
+          ) : (
+            <p>Pay, cut-offs and rounds are HireFlow&rsquo;s summary and are not confirmed by an official notice. Check with {company.name} before you rely on them.</p>
+          )}
+          {officialUrl && (
+            <a
+              href={officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-block font-semibold text-sky hover:underline"
+            >
+              {check ? `Open the official page (read ${check.checkedOn})` : `Open ${company.name}'s careers page`}
+            </a>
+          )}
+        </div>
+
         {/* Competency tags & Actions */}
         <div className="flex items-center justify-between gap-3 flex-wrap pt-2.5 border-t border-charcoal">
           <div className="flex items-center gap-2 flex-wrap">
@@ -165,13 +196,7 @@ export function FresherProgramCard({
             ))}
           </div>
 
-          <Link
-            to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(prog.roleTitle)}&program=${encodeURIComponent(prog.id)}`}
-            onClick={(e) => e.stopPropagation()}
-            className="text-xs font-bold text-volt hover:text-white uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
-          >
-            Scan in ATS Roaster
-          </Link>
+          <EvaluateHereButton onEvaluate={onRunAnalysis} analyzing={analyzing} disabled={!resumeText.trim()} />
         </div>
       </div>
 

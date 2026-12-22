@@ -44,4 +44,10 @@ export const LISTED_SKILL_CORROBORATION: Readonly<Record<string, CorroborationRu
 export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
   sql: ['mysql', 'postgresql', 'sql_server', 'oracle_db', 'plsql', 'cockroachdb'],
   dbms_fundamentals: ['mysql', 'postgresql', 'sql', 'sql_server', 'oracle_db'],
+  // Group names TalentLens gives a live posting ("Big Data Technologies" for a post that names Hadoop):
+  // naming a tool of the group is naming the group.
+  big_data: ['hadoop', 'apache_spark', 'apache_flink'],
+  realtime_analytics: ['clickhouse', 'apache_flink'],
+  data_lake: ['databricks'],
+  state_management: ['redux', 'zustand', 'mobx', 'tanstack_query'],
 };

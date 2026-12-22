@@ -798,6 +798,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         rawSkills[idx].category = 'cloud_devops';
       }
     }
+  } else if (rawSkills.some((r) => r.skillId === 'siem_soc')) {
+    // The other way round: a SOC post's "Incident response" is not a request for SRE.
+    const idx = rawSkills.findIndex(
+      (r) => r.skillId === 'site_reliability_engineering' && /incident\s+(?:response|management)/i.test(r.sourceSentence || '') &&
+        !/\b(?:sre|site\s+reliability|on-?call|slos?|postmortems?)\b/i.test(jdText)
+    );
+    if (idx >= 0) rawSkills.splice(idx, 1);
   }
   const requiredSkills = rawSkills;
 

@@ -26,6 +26,8 @@ export const ENTERPRISE_OFFICE_QA: TaxonomySkill[] = [
     contextHints: [
       'microsoft', 'ms excel', 'spreadsheet', 'spreadsheets', 'pivot', 'vlookup', 'xlookup', 'formula', 'formulas',
       'macro', 'macros', 'workbook', 'workbooks', 'google sheets', 'power query', 'power bi', 'mis reports', 'mis reporting',
+      'excel skills', 'excel knowledge', 'excel proficiency', 'excel reports', 'excel sheets', 'excel models', 'in excel', 'using excel',
+      'with excel', 'knowledge of excel', 'tableau',
     ],
     substitutes: [{ id: 'google_sheets', similarity: 0.8 }],
     weight: 3,
@@ -52,7 +54,22 @@ export const ENTERPRISE_OFFICE_QA: TaxonomySkill[] = [
     id: 'tally_accounting',
     canonical: 'Tally / Accounting Software',
     category: 'business_ops',
-    aliases: ['Tally ERP', 'Tally ERP 9', 'Tally Prime', 'TallyPrime', 'QuickBooks', 'Zoho Books', 'Xero'],
+    aliases: ['Tally', 'Tally ERP', 'Tally ERP 9', 'Tally Prime', 'TallyPrime', 'QuickBooks', 'Zoho Books', 'Xero'],
+    weight: 3,
+  },
+
+  {
+    id: 'odata',
+    canonical: 'OData',
+    category: 'backend',
+    aliases: ['OData', 'OData Services'],
+    weight: 3,
+  },
+  {
+    id: 'gst_tds_compliance',
+    canonical: 'GST & TDS Compliance',
+    category: 'business_ops',
+    aliases: ['GST', 'TDS', 'GST Returns', 'TDS Returns', 'GST Filing', 'TDS Filing', 'GSTR-1', 'GSTR-3B', 'Income Tax Returns', 'ITR Filing'],
     weight: 3,
   },
 
@@ -85,7 +102,7 @@ export const ENTERPRISE_OFFICE_QA: TaxonomySkill[] = [
     canonical: 'SAP ERP',
     category: 'business_ops',
     aliases: [
-      'SAP ERP', 'SAP ECC', 'SAP S/4HANA', 'S/4HANA', 'S4HANA', 'S/4 HANA', 'SAP HANA', 'SAP FICO', 'SAP FI/CO', 'SAP MM',
+      'SAP ERP', 'SAP ECC', 'SAP S/4HANA', 'S/4HANA', 'S4HANA', 'S/4 HANA', 'SAP HANA', 'HANA', 'Fiori', 'SAP FICO', 'SAP FI/CO', 'SAP MM',
       'SAP SD', 'SAP PP', 'SAP HCM', 'SAP BW', 'SAP Basis', 'SAP Fiori', 'SAPUI5', 'SuccessFactors', 'SAP SuccessFactors',
     ],
     weight: 4,
@@ -309,7 +326,7 @@ export const ENTERPRISE_OFFICE_QA: TaxonomySkill[] = [
     id: 'code_quality_tools',
     canonical: 'Code Quality (SonarQube)',
     category: 'core_engineering',
-    aliases: ['SonarQube', 'SonarCloud', 'SonarLint', 'Static Code Analysis', 'Checkstyle', 'SpotBugs'],
+    aliases: ['Code Review & Quality Standards', 'ESLint', 'SonarQube', 'SonarCloud', 'SonarLint', 'Static Code Analysis', 'Checkstyle', 'SpotBugs'],
     weight: 3,
   },
   {

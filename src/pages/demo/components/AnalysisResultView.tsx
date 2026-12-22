@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
 import { STATUS_CONFIG, formatCompetencyName, roleJdText } from '../talentLensEngine';
@@ -12,6 +11,7 @@ import { DataProvenanceModal } from '../../../components/common/DataProvenanceMo
 import { ResumePreviewModal } from '../../../components/common/ResumePreviewModal';
 import { CalculationBreakdownCollapsible, CalculationDetails } from '../../../components/common/CalculationBreakdownCollapsible';
 import { RealityFactorsPanel } from '../../../components/common/RealityFactorsPanel';
+import { SwapResumeButton } from './SwapResumeButton';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { WhyThisScoreDrawer, StaleVersionBanner } from '../../../components/scoring';
 import { useTalentLensStore } from '../useTalentLensStore';
@@ -30,6 +30,8 @@ export interface AnalysisResultViewProps {
   onBackToRoles: () => void;
   onChangeCompany: () => void;
   onNewResume: () => void;
+  /** Re-run the same role with another resume file. */
+  onRetest?: (text: string, fileName: string) => void;
 }
 
 export function AnalysisResultView({
@@ -42,6 +44,7 @@ export function AnalysisResultView({
   onBackToRoles,
   onChangeCompany,
   onNewResume,
+  onRetest,
 }: AnalysisResultViewProps) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
@@ -598,27 +601,22 @@ export function AnalysisResultView({
 
         </>
         )}
-        {/* Cross-Section Connection CTA */}
-        <div className="p-4 rounded-lg bg-black border border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="text-sm font-bold text-white flex items-center gap-1.5 font-mono">
-              Evaluate in ATS Resume Roaster
+        {/* Test another version of the resume against the same role, on this page */}
+        {onRetest && (
+          <div className="p-4 rounded-lg bg-black border border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-sm font-bold text-white">Edited your resume? Test it again</div>
+              <p className="text-xs text-silver mt-0.5">
+                Upload the new version and this report updates for {selectedRole.title} at {company.name}.
+              </p>
             </div>
-            <div className="text-xs text-silver mt-0.5">
-              Test job-specific fit with full 5-pillar scoring and safe bullet rewrites for this
-              exact position.
-            </div>
+            <SwapResumeButton
+              onResume={onRetest}
+              label="Upload and re-evaluate"
+              className="px-4 py-2 rounded bg-black !text-white border border-white/25 hover:border-white/50 hover:bg-hover-gray text-xs font-bold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+            />
           </div>
-
-          <Link
-            to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(
-              selectedRole.title
-            )}`}
-            className="group px-4 py-2 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 text-xs font-bold rounded hover:bg-[#1a1a1a] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs font-mono uppercase tracking-wider"
-          >
-            <span className="!text-white font-black">Open ATS Roaster</span>
-          </Link>
-        </div>
+        )}
 
         {/* Stored Company Benchmark Provenance Box */}
         <div className="text-xs font-mono text-silver bg-black p-3 rounded border border-charcoal flex flex-wrap items-center justify-between gap-2">
