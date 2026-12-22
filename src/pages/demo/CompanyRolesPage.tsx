@@ -520,7 +520,7 @@ export function CompanyRolesPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white font-mono uppercase text-xs">Verify Eligibility:</span>
                         <span className="text-xs text-silver">
-                          Live evaluation against 2026-27 campus hiring criteria
+                          Checks your details against the cut-offs shown on each card
                         </span>
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">

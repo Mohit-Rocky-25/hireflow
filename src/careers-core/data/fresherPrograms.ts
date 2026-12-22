@@ -100,7 +100,7 @@ export const PLATFORM_FRESHER_PROGRAMS: FresherProgram[] = [
     ],
     "compensation": {
       "currency": "INR",
-      "fixedMinLPA": 3.36,
+      "fixedMinLPA": 3.4,
       "fixedMaxLPA": 3.6,
       "variableLPA": 0.2,
       "joiningBonusINR": null,
@@ -266,8 +266,8 @@ export const PLATFORM_FRESHER_PROGRAMS: FresherProgram[] = [
         2026,
         2027
       ],
-      "minCgpa": 6.5,
-      "minPercentage": 65,
+      "minCgpa": 6,
+      "minPercentage": 60,
       "backlogPolicy": "Zero active backlogs permitted",
       "gapYearPolicy": "Max 24 months academic gap permitted",
       "notes": "Scored in top 10% of NQT Advanced Coding section or selected via institutional premium drives."
@@ -309,8 +309,8 @@ export const PLATFORM_FRESHER_PROGRAMS: FresherProgram[] = [
     ],
     "compensation": {
       "currency": "INR",
-      "fixedMinLPA": 7,
-      "fixedMaxLPA": 7.5,
+      "fixedMinLPA": 7.09,
+      "fixedMaxLPA": 7.6,
       "variableLPA": 0.5,
       "joiningBonusINR": null,
       "stipendPerMonthINR": null,
@@ -431,8 +431,8 @@ export const PLATFORM_FRESHER_PROGRAMS: FresherProgram[] = [
         2026,
         2027
       ],
-      "minCgpa": 7.5,
-      "minPercentage": 70,
+      "minCgpa": 6,
+      "minPercentage": 60,
       "backlogPolicy": "Zero active or historical backlogs",
       "gapYearPolicy": "Max 12 months gap",
       "notes": "Reserved for elite programmers clearing the highest tier of NQT Prime or HackQuest/CodeVita."
@@ -464,8 +464,8 @@ export const PLATFORM_FRESHER_PROGRAMS: FresherProgram[] = [
     ],
     "compensation": {
       "currency": "INR",
-      "fixedMinLPA": 9,
-      "fixedMaxLPA": 11.5,
+      "fixedMinLPA": 9.09,
+      "fixedMaxLPA": 11.8,
       "variableLPA": 1,
       "joiningBonusINR": null,
       "stipendPerMonthINR": null,

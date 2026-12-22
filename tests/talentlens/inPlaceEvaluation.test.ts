@@ -6,6 +6,8 @@ import { resumeNames } from '../../src/pages/demo/engine/resumeNames';
 import { roleKey } from '../../src/pages/demo/engine/roleOrder';
 import { roleJdText } from '../../src/pages/demo/talentLensEngine';
 import { hasFresherRoles, searchCompanies } from '../../src/lib/companySearchEngine';
+import { CAMPUS_OFFICIAL_CHECKS } from '../../src/careers-core/data/campusOfficialChecks';
+import { PLATFORM_FRESHER_PROGRAMS } from '../../src/careers-core/data/fresherPrograms';
 import { useTalentLensStore } from '../../src/pages/demo/useTalentLensStore';
 
 const demo = path.resolve(__dirname, '../../src/pages/demo');
@@ -66,5 +68,16 @@ describe('company grid', () => {
   it('finds a skill by its real names, not by HireFlow ids', () => {
     expect(resumeNames('Built system design docs', 'systemdesign', 'System Design')).toBe(true);
     expect(resumeNames('Wrote JavaScript', 'java', 'Java')).toBe(false);
+  });
+});
+
+describe('campus programs say what is confirmed', () => {
+  it('every official check belongs to a real program and links to the employer', () => {
+    const ids = new Set(PLATFORM_FRESHER_PROGRAMS.map((p) => p.id));
+    for (const [id, c] of Object.entries(CAMPUS_OFFICIAL_CHECKS)) {
+      expect(ids.has(id), id).toBe(true);
+      expect(c.url).toMatch(/^https:\/\/(?:[a-z-]+\.)?(?:tcs|infosys|cognizant|capgemini|hcltech)\.com\//);
+      expect(c.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 });
