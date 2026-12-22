@@ -320,7 +320,8 @@ async function readAmazon(country: string, o: ReadOptions): Promise<EnterprisePo
     const jobs = page.jobs ?? [];
     for (const j of jobs) {
       const location = withIndia(j.normalized_location || j.location || '', j.country_code === 'IND');
-      if (!j.id_icims || !o.wanted(j.title ?? '', location, j.job_category)) continue;
+      // Amazon files operations and assistant jobs under technical categories, so only the title counts.
+      if (!j.id_icims || !o.wanted(j.title ?? '', location)) continue;
       out.push({
         id: `amzn-${j.id_icims}`,
         title: j.title,

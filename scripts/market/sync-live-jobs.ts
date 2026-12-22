@@ -76,6 +76,8 @@ export interface LiveCompanyData {
   /** India tech roles open on the board, when that is more than we store. */
   boardRoleCount?: number;
   standalone?: boolean;
+  /** Open postings that named no skill we can read; kept so they are not opened again every day. */
+  noSkillIds?: string[];
   status: 'verified';
   confidence: 'high';
   roles: LiveVerifiedRole[];
@@ -133,9 +135,12 @@ export function extractSeniorityLevel(title: string, yearsMin?: number): string 
   if (/\b(staff|architect)\b/.test(t)) return 'Staff';
   if (/\b(lead|tech lead|team lead)\b/.test(t)) return 'Lead';
   if (/\b(senior|sr\.?|iii)\b/.test(t)) return 'Senior';
+  // Banks and consultancies use "Associate" for people with years of experience: the years decide.
+  const experienced = typeof yearsMin === 'number' && yearsMin >= 3;
   if (/\b(ii|mid)\b|\bsde[- ]?2\b|\b(engineer|developer)\s*2\b/.test(t)) return 'Mid-Level';
   if (
-    /\b(junior|jr\.?|associate|entry|fresher|graduate|new grad|campus|university|batch)\b/.test(t) ||
+    /\b(junior|jr\.?|entry|fresher|graduate|new grad|campus|university|batch)\b/.test(t) ||
+    (/\bassociate\b/.test(t) && !experienced) ||
     /\bsde[- ]?(1|i)\b/.test(t) ||
     /\b(engineer|developer)\s*(1|i)\b/.test(t)
   ) {
@@ -352,8 +357,8 @@ export const MAX_ROLES_PER_EMPLOYER = 80;
 const LEVEL_ORDER = ['Intern', 'Entry / Fresher', 'Mid-Level', 'Unspecified', 'Senior', 'Lead', 'Staff', 'Engineering Manager', 'Principal', 'Director / Leadership'];
 
 /**
- * Picks the roles to store when a board has more than the limit: early-career roles first, then one
- * of each title before any repeats, so students see the widest choice. Order is stable between runs.
+ * Picks the roles to store when a board has more than the limit: early-career roles first, and one of
+ * each title before repeats, so students see the widest choice. Order is stable between runs.
  */
 export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLOYER): LiveVerifiedRole[] {
   const unique = [...new Map(roles.map((r) => [r.id, r])).values()];
@@ -365,29 +370,37 @@ export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLO
     const key = r.title.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
     const n = seen.get(key) ?? 0;
     seen.set(key, n + 1);
-    return { r, repeat: rank(r) <= 1 ? 0 : n };
+    // An early-career title may appear twice before others get a turn; anything else once.
+    return { r, repeat: rank(r) <= 1 ? Math.max(0, n - 1) : n };
   });
   return withRepeat.sort((a, b) => a.repeat - b.repeat || rank(a.r) - rank(b.r) || a.r.id.localeCompare(b.r.id)).slice(0, max).map((x) => x.r);
 }
 
 /** India tech postings from one board, as copyright-safe role facts. */
-export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string, previous: LiveVerifiedRole[] = []): Promise<LiveVerifiedRole[]> {
+export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string, previous: LiveVerifiedRole[] = [], noSkillIds: string[] = []): Promise<LiveVerifiedRole[]> {
+  const skipped = new Set(noSkillIds.splice(0));
   const before = new Map(previous.map((r) => [r.id, r]));
   const raw = isEnterprise(company.ats)
-    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set(before.keys()), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
+    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set([...before.keys(), ...skipped]), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
     : await fetchRawPostings(company.ats, company.slug);
   const roles: LiveVerifiedRole[] = [];
   for (const p of raw) {
     // Still listed and already read on an earlier day: keep the facts, refresh the date.
     const seen = before.get(p.id);
-    if (seen && !p.title) {
-      roles.push({ ...seen, lastVerified: nowIso });
+    if (!p.title) {
+      if (seen) roles.push({ ...seen, lastVerified: nowIso });
+      else if (skipped.has(p.id)) noSkillIds.push(p.id);
       continue;
     }
     if (!p.title || !p.url) continue;
     if (!isIndiaLocation(p.location)) continue;
     if (!isTechRole(p.title, `${p.team || ''} ${p.department || ''}`)) continue;
     const ex = extractRoleFacts(p.title, p.plain, { employment: p.employment });
+    // No skill could be read, so a resume cannot be matched to it. Remember it, to avoid opening it again.
+    if (!ex.requiredSkills.length && !ex.preferredSkills.length) {
+      if (isEnterprise(company.ats)) noSkillIds.push(p.id);
+      continue;
+    }
     const workplaceType = workplaceOf(p.workplaceHint, p.location);
     const level = extractSeniorityLevel(p.title, ex.facts?.yearsMin);
     const location = isEnterprise(company.ats) ? tidyLocation(p.location) : p.location.replace(/\s+/g, ' ').trim();
@@ -459,12 +472,15 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
   // Boards on different systems are read side by side; Workday requests queue inside the reader.
   const readOne = async (company: FlagshipRegistryEntry) => {
     const file = path.join(OUTPUT_DIR, `${company.id}.json`);
-    const cached: LiveCompanyData | null = fs.existsSync(file) ? (() => { try { return hydrateCompany(JSON.parse(fs.readFileSync(file, 'utf8')) as StoredCompanyData); } catch { return null; } })() : null;
+    const stored: LiveCompanyData | null = fs.existsSync(file) ? (() => { try { return hydrateCompany(JSON.parse(fs.readFileSync(file, 'utf8')) as StoredCompanyData); } catch { return null; } })() : null;
+    // Re-apply today's rules to roles read on earlier days, so an improved rule reaches them too.
+    const cached = stored && { ...stored, roles: stored.roles.filter((r) => isTechRole(r.title, `${r.team || ''} ${r.department || ''}`) && r.requiredSkills.length + (r.preferredSkills?.length ?? 0) > 0).map((r) => ({ ...r, level: extractSeniorityLevel(r.title, r.facts?.yearsMin) })) };
     let roles: LiveVerifiedRole[];
     let syncedAt = nowIso;
     let onBoard = 0;
+    const noSkillIds = [...(cached?.noSkillIds ?? [])];
     try {
-      const all = await fetchCompanyRoles(company, nowIso, cached?.roles);
+      const all = await fetchCompanyRoles(company, nowIso, cached?.roles, noSkillIds);
       onBoard = all.length;
       roles = chooseRoles(all);
       // Keep the first-seen date of postings that are still open.
@@ -495,6 +511,7 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       liveRoleCount: roles.length,
       ...(onBoard > roles.length ? { boardRoleCount: onBoard } : {}),
       ...(company.standalone ? { standalone: true } : {}),
+      ...(noSkillIds.length ? { noSkillIds } : {}),
       status: 'verified',
       confidence: 'high',
       roles,

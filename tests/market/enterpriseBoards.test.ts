@@ -54,6 +54,8 @@ describe('storing roles', () => {
     expect(kept).toHaveLength(MAX_ROLES_PER_EMPLOYER);
     expect(kept.slice(0, 2).map((r) => r.id)).toEqual(['i1', 'g1']);
     expect(kept.some((r) => r.id === 'd1')).toBe(true);
+    const sameTitle = [...Array.from({ length: 90 }, (_, i) => role(`a${i}`, 'Support Engineer I', 'Entry / Fresher')), ...Array.from({ length: 20 }, (_, i) => role(`b${i}`, `Platform Engineer ${'abcdefghijklmnopqrst'[i]}`, 'Senior'))];
+    expect(chooseRoles(sameTitle).filter((r) => r.id.startsWith('b'))).toHaveLength(20);
     expect(chooseRoles(many).map((r) => r.id)).toEqual(chooseRoles([...many].reverse()).map((r) => r.id));
   });
 
@@ -69,6 +71,7 @@ describe('storing roles', () => {
   it('never stores more than the limit, and lists each posting once', () => {
     for (const c of Object.values(LIVE_COMPANIES_MAP)) {
       expect(c.roles.length, c.companyId).toBeLessThanOrEqual(MAX_ROLES_PER_EMPLOYER);
+      for (const r of c.roles) expect(r.requiredSkills.length + (r.preferredSkills?.length ?? 0), `${c.companyId}: ${r.title}`).toBeGreaterThan(0);
       expect(new Set(c.roles.map((r) => r.id)).size, c.companyId).toBe(c.roles.length);
       if (c.boardRoleCount !== undefined) expect(c.boardRoleCount).toBeGreaterThan(c.roles.length);
     }
