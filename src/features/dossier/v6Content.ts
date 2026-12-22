@@ -8,7 +8,7 @@ import {
   ELIGIBILITY_LABEL,
   ELIGIBILITY_STATUS_LABEL,
   FIT_SCORE_NAME,
-  LEVEL_LABEL,
+  LEVEL_LABEL, levelText,
   LEVEL_ORDER,
   QUALITY_FIX,
   QUALITY_SCORE_NAME,
@@ -133,7 +133,7 @@ export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
               rows: v6.requirements.map((r) => [
                 TAG_LABEL[r.tag],
                 r.label + (r.skillIds.length > 1 ? ` (any one of ${r.skillIds.length})` : ''),
-                LEVEL_LABEL[r.level] + (r.unsure ? ' (unsure)' : ''),
+                levelText(r) + (r.unsure ? ' (unsure)' : ''),
                 r.resumeQuote ?? '—',
                 [r.fix, ...r.advice.map((a) => a.text)].filter(Boolean).join(' ') || '—',
               ]),

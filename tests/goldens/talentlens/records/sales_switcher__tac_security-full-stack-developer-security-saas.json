@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 18,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,17 +53,17 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 18,
-      "afterScore": 24,
-      "delta": 6
+      "beforeScore": 19,
+      "afterScore": 26,
+      "delta": 7
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 24,
-      "afterScore": 27,
-      "delta": 3
+      "beforeScore": 26,
+      "afterScore": 30,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

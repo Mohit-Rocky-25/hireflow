@@ -218,7 +218,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                     How Does the Evaluation Engine Work?
                   </h3>
                   <p className="text-xs text-silver">
-                    The score comes from HireFlow&rsquo;s fixed rules, which run in your browser and give the same result for the same resume and job. When you&rsquo;re signed in and AI reading is on (Privacy choices), an AI service also reads your resume with your name, email, phone and links removed; anything it reports is checked against your resume&rsquo;s own text before it counts. The rules never invent criteria or guess grades:
+                    The score comes from HireFlow&rsquo;s fixed rules, which run in your browser and give the same result for the same resume and job. When you&rsquo;re signed in and AI reading is on (Privacy choices), an AI service also reads your resume with your name, email, phone and links removed. It can add credit for work you described in your own words and read requirements the rules have no entry for. Every line it points to must be in your resume, a tool you never name earns nothing, and anything it adds is marked unsure. The rules never invent criteria or guess grades:
                   </p>
                 </div>
 

@@ -9,9 +9,13 @@ import React from 'react';
 import { Sparkles, ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { MatchStatus, RequirementPriority } from '@/lib/ai/extractionContract';
 import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
+import type { RequirementRow } from '@/features/ats/v6/types';
+import { levelText } from '@/features/ats/v6/labels';
 import { aiProviderLabel, aiReadingSource } from '@/lib/ai/providerLabels';
 
 export interface AiEvidencePanelProps {
+  /** The scored requirement rows, to show exactly what the AI reading changed. */
+  rows?: RequirementRow[];
   report?: EvidencePipelineReport;
   useAiReading: boolean;
   onToggleAiReading: (on: boolean) => void;
@@ -70,12 +74,16 @@ const STYLES: Record<'classic', Styles> = {
   },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiReading, onToggleAiReading, onRescan }) => {
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], useAiReading, onToggleAiReading, onRescan }) => {
   const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
   const softSet = new Set((report?.softSkills || []).map((x) => x.requirement));
+  // What the AI changed in the Fit score, read from the scored rows themselves.
+  const reworded = rows.filter((r) => r.source === 'ai_verified' && !r.aiRequirement && r.resumeQuote);
+  const readByAi = rows.filter((r) => r.aiRequirement);
+  const scoredLabels = new Set(readByAi.map((r) => r.label.toLowerCase()));
   const other = [...(report?.otherRequirements || [])]
-    .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement))
+    .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement) && !scoredLabels.has(o.requirement.toLowerCase()))
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
 
   return (
@@ -112,21 +120,37 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiR
       {usedAi && report && (
         <div className="space-y-4">
           <p className={s.muted}>
-            {report.upgraded.length} skill{report.upgraded.length === 1 ? '' : 's'} added from your wording ·{' '}
-            {report.addedRequirements.length} JD requirement{report.addedRequirements.length === 1 ? '' : 's'} the rules missed ·{' '}
+            {reworded.length} skill{reworded.length === 1 ? '' : 's'} counted from your wording ·{' '}
+            {readByAi.length + report.addedRequirements.length} requirement{readByAi.length + report.addedRequirements.length === 1 ? '' : 's'} the rules missed ·{' '}
             {report.rejectedClaims} AI claim{report.rejectedClaims === 1 ? '' : 's'} thrown out (quote not in your resume)
           </p>
 
-          {report.upgraded.length > 0 && (
+          {reworded.length > 0 && (
             <div>
-              <div className={s.tableHead}>Shown through your wording</div>
+              <div className={s.tableHead}>Counted from your wording (part credit until you name the skill)</div>
               <ul className="mt-1 space-y-2">
-                {report.upgraded.map((u) => (
-                  <li key={u.skillId} className={s.body}>
-                    <span className={s.status[u.to === 'weak' ? 'mentioned' : 'demonstrated']}>
-                      {u.canonical}: {u.to === 'weak' ? 'listed only' : 'shown in your work (partial credit, no keyword)'}
+                {reworded.map((r) => (
+                  <li key={r.id} className={s.body}>
+                    <span className={s.status[r.level === 'listed' ? 'mentioned' : 'demonstrated']}>
+                      {r.label}: {levelText(r)}
                     </span>
-                    <div className={s.quote}>&ldquo;{u.quote}&rdquo;</div>
+                    <div className={s.quote}>&ldquo;{r.resumeQuote}&rdquo;</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {readByAi.length > 0 && (
+            <div>
+              <div className={s.tableHead}>Requirements only the AI could read (now scored)</div>
+              <ul className="mt-1 space-y-2">
+                {readByAi.map((r) => (
+                  <li key={r.id} className={s.body}>
+                    <span className={s.status[r.level === 'missing' ? 'missing' : r.level === 'listed' ? 'mentioned' : 'demonstrated']}>
+                      {r.label}: {levelText(r)}
+                    </span>
+                    {r.resumeQuote && <div className={s.quote}>&ldquo;{r.resumeQuote}&rdquo;</div>}
                   </li>
                 ))}
               </ul>
@@ -149,7 +173,7 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, useAiR
           {(report.softSkills || []).length > 0 && (
             <div>
               <div className={s.tableHead}>
-                Soft skills this JD asks for (adds {report.softSkillPoints > 0 ? `+${report.softSkillPoints}` : 'nothing'} to your score, capped at +2)
+                Soft skills this JD asks for (shown, not part of the Fit score)
               </div>
               <ul className="mt-1 space-y-2">
                 {report.softSkills.map((o, i) => (

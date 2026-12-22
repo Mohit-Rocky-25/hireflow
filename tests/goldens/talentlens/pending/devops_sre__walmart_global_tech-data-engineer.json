@@ -1,8 +1,8 @@
 {
   "resumeId": "devops_sre",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 33,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -55,9 +55,9 @@
         "Databases & SQL",
         "AWS"
       ],
-      "beforeScore": 33,
-      "afterScore": 39,
-      "delta": 6
+      "beforeScore": 40,
+      "afterScore": 47,
+      "delta": 7
     }
   ],
   "first3Rewrites": [

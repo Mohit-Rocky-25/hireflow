@@ -10,7 +10,7 @@ import {
   ELIGIBILITY_STATUS_LABEL,
   FIT_SCORE_NAME,
   LEVEL_HINT,
-  LEVEL_LABEL,
+  LEVEL_LABEL, levelText,
   LEVEL_ORDER,
   QUALITY_FIX,
   QUALITY_SCORE_NAME,
@@ -316,13 +316,18 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
           )}
         </div>
         <div className="flex items-center gap-2">
+          {row.source === 'ai_verified' && (row.aiRequirement || row.resumeQuote) && (
+            <span className={s.muted} title={row.aiRequirement ? 'AI read this requirement in the post; HireFlow has no entry of its own for it.' : 'AI linked this line to the skill; HireFlow checked that the line is in your resume.'}>
+              read by AI
+            </span>
+          )}
           {row.unsure && (
             <span className={s.muted} title="This level could reasonably be one step higher or lower.">
               unsure
             </span>
           )}
           <span className={s.level[row.level]} title={LEVEL_HINT[row.level]}>
-            {LEVEL_LABEL[row.level]}
+            {levelText(row)}
           </span>
         </div>
       </div>
@@ -504,7 +509,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                   <span className={s.heading}>
                     {r.label} <span className={s.muted}>· {TAG_LABEL[r.tag]}</span>
                   </span>
-                  <span className={s.level[r.level]}>{LEVEL_LABEL[r.level]}</span>
+                  <span className={s.level[r.level]}>{levelText(r)}</span>
                 </div>
                 {r.level === 'listed' && r.resumeQuote && (
                   <p className={s.quote}>Your resume only says: &ldquo;{r.resumeQuote}&rdquo;</p>

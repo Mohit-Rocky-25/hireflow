@@ -39,6 +39,10 @@ export interface RequirementRow {
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
   source: 'rules' | 'ai_verified';
+  /** The requirement itself was read by the AI: HireFlow's own skill list has no entry for it. */
+  aiRequirement?: boolean;
+  /** The line shows this without naming it, so it earns project-level credit wherever it was done. */
+  otherWords?: boolean;
   /** The level could reasonably be one step different (AI wording only, semantic match, ambiguous negation). */
   unsure: boolean;
   advice: RequirementAdvice[];
@@ -114,6 +118,8 @@ export interface RoasterReportV6 {
   jdUnsectioned: boolean;
   /** Tool-shaped skills on Required / Preferred lines that HireFlow cannot score (shown, never scored). */
   unrecognized: import('./unrecognized').UnrecognizedTerm[];
+  /** Resume lines that repeat the job post word for word: not counted as evidence. */
+  copiedLines?: string[];
   /** Listed-only cap applied to this resume (factor 1 = no cap). */
   listedCap?: import('./score').ListedCap;
   limits: string[];

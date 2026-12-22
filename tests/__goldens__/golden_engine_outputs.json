@@ -8001,8 +8001,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
-            "score": 47
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/9",
+            "score": 42
           }
         ],
         "strongestEvidence": [
@@ -8868,9 +8868,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 47,
-          "low": 47,
-          "high": 50,
+          "value": 42,
+          "low": 42,
+          "high": 45,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -8878,13 +8878,13 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 88,
-          "low": 88,
-          "high": 88
+          "value": 87,
+          "low": 87,
+          "high": 87
         },
         "counts": {
           "required": {
-            "work": 3,
+            "work": 2,
             "project": 1,
             "listed": 3,
             "missing": 2,
@@ -8941,30 +8941,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Redis."
-          },
-          {
-            "id": "required:cpp|go|java|or_cpp_or_go_or_java",
-            "tag": "required",
-            "jdQuote": "- Strong proficiency in Java, Go, or C++.",
-            "skillIds": [
-              "or_cpp_or_go_or_java",
-              "java",
-              "go",
-              "cpp"
-            ],
-            "label": "Go",
-            "options": [
-              "or_cpp_or_go_or_java",
-              "Java",
-              "Go",
-              "C++"
-            ],
-            "level": "work",
-            "resumeQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": null
           },
           {
             "id": "required:dsa",
@@ -9164,8 +9140,8 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.5714285714285714,
-            "detail": "4 of 7 are used in a work or project bullet.",
+            "score": 0.5,
+            "detail": "3 of 6 are used in a work or project bullet.",
             "examples": [
               "Redis",
               "Git",
@@ -9199,7 +9175,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 missing.",
+        "summary": "Shows 6 of 8 Required items, 3 in work or projects; 3 only listed, 2 missing.",
         "learning": {
           "items": [
             {
@@ -10010,9 +9986,9 @@
         "jdUnsectioned": false,
         "unrecognized": [],
         "listedCap": {
-          "evidenced": 14,
+          "evidenced": 13,
           "listedOnly": 11,
-          "allowance": 30,
+          "allowance": 28,
           "uncounted": 0
         },
         "limits": [
@@ -22069,9 +22045,9 @@
           }
         ],
         "listedCap": {
-          "evidenced": 14,
+          "evidenced": 13,
           "listedOnly": 11,
-          "allowance": 30,
+          "allowance": 28,
           "uncounted": 0
         },
         "limits": [
@@ -36247,8 +36223,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 8/10",
-            "score": 28
+            "fitStatus": "Low current fit · Grade D · Required shown 7/9",
+            "score": 31
           }
         ],
         "strongestEvidence": [],
@@ -37394,8 +37370,8 @@
           ]
         },
         "totalSkillsToAcquire": 11,
-        "mustHaveCount": 10,
-        "niceToHaveCount": 1,
+        "mustHaveCount": 9,
+        "niceToHaveCount": 2,
         "rewrites": [
           {
             "originalBullet": "Attended 2-day workshop on Cloud Computing.",
@@ -37460,9 +37436,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 28,
-          "low": 28,
-          "high": 28,
+          "value": 31,
+          "low": 31,
+          "high": 31,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -37478,7 +37454,7 @@
           "required": {
             "work": 0,
             "project": 0,
-            "listed": 8,
+            "listed": 7,
             "missing": 1,
             "contradicted": 0
           },
@@ -37533,30 +37509,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Redis."
-          },
-          {
-            "id": "required:cpp|go|java|or_cpp_or_go_or_java",
-            "tag": "required",
-            "jdQuote": "- Strong proficiency in Java, Go, or C++.",
-            "skillIds": [
-              "or_cpp_or_go_or_java",
-              "java",
-              "go",
-              "cpp"
-            ],
-            "label": "Java",
-            "options": [
-              "or_cpp_or_go_or_java",
-              "Java",
-              "Go",
-              "C++"
-            ],
-            "level": "listed",
-            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Java."
           },
           {
             "id": "required:dsa",
@@ -37658,8 +37610,7 @@
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed, and past the 8 listed-only skills that count for this resume. Add one work or project bullet that shows where you used Linux.",
-            "listedUncounted": true
+            "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
           {
             "id": "required:communication_skills",
@@ -37758,16 +37709,16 @@
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
             "score": 0,
-            "detail": "0 of 9 are used in a work or project bullet.",
+            "detail": "0 of 8 are used in a work or project bullet.",
             "examples": [
               "Java",
               "Redis",
-              "Java",
               "DSA",
               "SQL",
               "Git",
               "Docker",
-              "Linux"
+              "Linux",
+              "Microservices Architecture"
             ]
           },
           {
@@ -37799,7 +37750,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 8 of 9 Required items, 0 in work or projects; 8 only listed, 1 missing.",
+        "summary": "Shows 7 of 8 Required items, 0 in work or projects; 7 only listed, 1 missing.",
         "learning": {
           "items": [
             {
@@ -38884,8 +38835,8 @@
             ]
           },
           "totalSkillsToAcquire": 11,
-          "mustHaveCount": 10,
-          "niceToHaveCount": 1,
+          "mustHaveCount": 9,
+          "niceToHaveCount": 2,
           "rewrites": [
             {
               "originalBullet": "Attended 2-day workshop on Cloud Computing.",
@@ -38955,13 +38906,12 @@
         "unrecognized": [],
         "listedCap": {
           "evidenced": 3,
-          "listedOnly": 63,
+          "listedOnly": 64,
           "allowance": 8,
-          "uncounted": 1
+          "uncounted": 0
         },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
-          "Your resume names 63 skills only in lists and shows 3 in work or project lines, so only 8 listed-only skills count here (2, plus 2 for each skill a bullet shows). 1 more count once a bullet shows where you used them.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ]
@@ -44146,8 +44096,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 3/10",
-            "score": 10
+            "fitStatus": "Low current fit · Grade D · Required shown 2/9",
+            "score": 8
           }
         ],
         "strongestEvidence": [],
@@ -44168,8 +44118,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used SQL."
+          "Only listed. Add one work or project bullet that shows where you used SQL.",
+          "Redis is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -45286,8 +45236,8 @@
           ]
         },
         "totalSkillsToAcquire": 11,
-        "mustHaveCount": 10,
-        "niceToHaveCount": 1,
+        "mustHaveCount": 9,
+        "niceToHaveCount": 2,
         "rewrites": [
           {
             "originalBullet": "Handled database connections and worked on forms.",
@@ -45412,9 +45362,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 10,
-          "low": 10,
-          "high": 10,
+          "value": 8,
+          "low": 8,
+          "high": 8,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -45430,7 +45380,7 @@
           "required": {
             "work": 0,
             "project": 0,
-            "listed": 3,
+            "listed": 2,
             "missing": 6,
             "contradicted": 0
           },
@@ -45485,30 +45435,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not on your resume. If you have used Redis, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:cpp|go|java|or_cpp_or_go_or_java",
-            "tag": "required",
-            "jdQuote": "- Strong proficiency in Java, Go, or C++.",
-            "skillIds": [
-              "or_cpp_or_go_or_java",
-              "java",
-              "go",
-              "cpp"
-            ],
-            "label": "Java",
-            "options": [
-              "or_cpp_or_go_or_java",
-              "Java",
-              "Go",
-              "C++"
-            ],
-            "level": "listed",
-            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Java."
           },
           {
             "id": "required:dsa",
@@ -45706,9 +45632,8 @@
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
             "score": 0,
-            "detail": "0 of 3 are used in a work or project bullet.",
+            "detail": "0 of 2 are used in a work or project bullet.",
             "examples": [
-              "Java",
               "Java",
               "SQL"
             ]
@@ -45732,17 +45657,17 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
-            "rowId": "required:cpp|go|java|or_cpp_or_go_or_java"
-          },
-          {
-            "rule": "use_it",
             "text": "Only listed. Add one work or project bullet that shows where you used SQL.",
             "rowId": "required:mysql|postgresql|sql"
+          },
+          {
+            "rule": "build_it",
+            "text": "Redis is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:redis"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 3 of 9 Required items, 0 in work or projects; 3 only listed, 6 missing.",
+        "summary": "Shows 2 of 8 Required items, 0 in work or projects; 2 only listed, 6 missing.",
         "learning": {
           "items": [
             {
@@ -46827,8 +46752,8 @@
             ]
           },
           "totalSkillsToAcquire": 11,
-          "mustHaveCount": 10,
-          "niceToHaveCount": 1,
+          "mustHaveCount": 9,
+          "niceToHaveCount": 2,
           "rewrites": [
             {
               "originalBullet": "Handled database connections and worked on forms.",
@@ -54975,8 +54900,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 8/10",
-            "score": 50
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
+            "score": 45
           }
         ],
         "strongestEvidence": [
@@ -55811,9 +55736,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 50,
-          "low": 50,
-          "high": 53,
+          "value": 45,
+          "low": 45,
+          "high": 49,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -55821,13 +55746,13 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 89,
-          "low": 89,
-          "high": 89
+          "value": 88,
+          "low": 88,
+          "high": 88
         },
         "counts": {
           "required": {
-            "work": 3,
+            "work": 2,
             "project": 1,
             "listed": 4,
             "missing": 1,
@@ -55880,30 +55805,6 @@
             "label": "Redis",
             "level": "work",
             "resumeQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": null
-          },
-          {
-            "id": "required:cpp|go|java|or_cpp_or_go_or_java",
-            "tag": "required",
-            "jdQuote": "- Strong proficiency in Java, Go, or C++.",
-            "skillIds": [
-              "or_cpp_or_go_or_java",
-              "java",
-              "go",
-              "cpp"
-            ],
-            "label": "Go",
-            "options": [
-              "or_cpp_or_go_or_java",
-              "Java",
-              "Go",
-              "C++"
-            ],
-            "level": "work",
-            "resumeQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
             "source": "rules",
             "unsure": false,
             "advice": [],
@@ -56107,8 +56008,8 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.5,
-            "detail": "4 of 8 are used in a work or project bullet.",
+            "score": 0.4285714285714286,
+            "detail": "3 of 7 are used in a work or project bullet.",
             "examples": [
               "DSA",
               "Git",
@@ -56143,7 +56044,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 8 of 9 Required items, 4 in work or projects; 4 only listed, 1 missing.",
+        "summary": "Shows 7 of 8 Required items, 3 in work or projects; 4 only listed, 1 missing.",
         "learning": {
           "items": [
             {
@@ -56921,9 +56822,9 @@
         "jdUnsectioned": false,
         "unrecognized": [],
         "listedCap": {
-          "evidenced": 12,
+          "evidenced": 11,
           "listedOnly": 14,
-          "allowance": 26,
+          "allowance": 24,
           "uncounted": 0
         },
         "limits": [

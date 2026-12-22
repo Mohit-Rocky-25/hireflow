@@ -12,7 +12,7 @@ export const DATA_ML_AI: TaxonomySkill[] = [
     id: 'deep_learning',
     canonical: 'Deep Learning',
     category: 'data_ml',
-    aliases: ['Deep Learning', 'Neural Networks', 'ANN', 'CNN', 'RNN', 'LSTM'],
+    aliases: ['Deep Learning', 'Neural Networks', 'Neural Network', 'ANNs', 'CNN', 'RNN', 'LSTM'],
     implies: ['machine_learning'],
     weight: 5,
   },

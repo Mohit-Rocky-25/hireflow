@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "google-software-engineer-l3",
-  "score": 24,
+  "score": 28,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 24,
-      "afterScore": 30,
-      "delta": 6
+      "beforeScore": 28,
+      "afterScore": 36,
+      "delta": 8
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 30,
-      "afterScore": 30,
+      "beforeScore": 36,
+      "afterScore": 36,
       "delta": 0
     }
   ],

@@ -11,6 +11,8 @@ import { Check, Star } from 'lucide-react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { careers } from '../../careers-core';
 import type { FresherProgram } from '../../careers-core';
+import type { AnalysisResult } from './talentLensEngine';
+import type { AiEvidenceInput } from '../../features/ats/engine/aiEvidenceMerge';
 import { COMPANIES, findCompanyBySlug, type Company, type Role } from './talentLensData';
 import { useTalentLensStore, setCompaniesResolver } from './useTalentLensStore';
 import { useProfileStore } from '../../store/profileStore';
@@ -262,6 +264,39 @@ export function CompanyRolesPage() {
     }) as Role;
   const handleSelectProgram = (prog: FresherProgram) => selectRole(programAsRole(prog));
 
+  // Record in Candidate OS Audit Journal
+  const recordResult = (analysisResult: AnalysisResult, target: Role, resume: string, roleJdText: (role: Role, companyName: string) => string) => {
+    if (!company) return;
+    void (async () => {
+      try {
+        const jdRawText = target.fullText || roleJdText(target, company.name);
+        const auditInput = talentlensToAuditInput({
+          result: analysisResult,
+          resumeText: resume,
+          jdText: jdRawText,
+          company,
+          role: target,
+          workspaceId: selectedResumeMeta.workspaceId,
+          resumeVersionId: selectedResumeMeta.versionId,
+          resumeLabel: selectedResumeMeta.label,
+        });
+        const { entry } = await useAuditStore.getState().record(auditInput);
+        setLatestTlAuditEntry(entry);
+      } catch (err) {
+        console.warn('TalentLens journal record notice:', err);
+      }
+    })();
+  };
+
+  // The same role again, now with one checked AI reading: the report and My Space show that result.
+  const handleAiReading = async (reading: AiEvidenceInput) => {
+    if (!company || !selectedRole || !resumeText.trim()) return;
+    const { analyzeRoleMatch, roleJdText } = await loadEngine();
+    const next = analyzeRoleMatch(resumeText, company, selectedRole, undefined, reading);
+    setResult(next);
+    recordResult(next, selectedRole, resumeText, roleJdText);
+  };
+
   // Handle analysis
   // A card can evaluate its own role directly; without one, the selected role is used.
   const handleRunAnalysis = (target: Role | null = selectedRole, newResume?: { text: string; fileName: string }) => {
@@ -288,26 +323,7 @@ export function CompanyRolesPage() {
         setStep(3);
         setSearchParams({ view: 'analysis' });
 
-        // Record in Candidate OS Audit Journal
-        void (async () => {
-          try {
-            const jdRawText = target.fullText || roleJdText(target, company.name);
-            const auditInput = talentlensToAuditInput({
-              result: analysisResult,
-              resumeText: resume,
-              jdText: jdRawText,
-              company,
-              role: target,
-              workspaceId: selectedResumeMeta.workspaceId,
-              resumeVersionId: selectedResumeMeta.versionId,
-              resumeLabel: selectedResumeMeta.label,
-            });
-            const { entry } = await useAuditStore.getState().record(auditInput);
-            setLatestTlAuditEntry(entry);
-          } catch (err) {
-            console.warn('TalentLens journal record notice:', err);
-          }
-        })();
+        recordResult(analysisResult, target, resume, roleJdText);
       } catch (err) {
         console.error('TalentLens analysis error:', err);
         setSearchParams({});
@@ -741,6 +757,7 @@ export function CompanyRolesPage() {
                 onBackToRoles={handleBackToRoles}
                 onChangeCompany={handleChangeCompany}
                 onNewResume={handleNewResume}
+                onAiReading={(reading) => void handleAiReading(reading)}
                 onRetest={(text, fileName) => handleRunAnalysis(selectedRole, { text, fileName })}
               />
             </React.Suspense>

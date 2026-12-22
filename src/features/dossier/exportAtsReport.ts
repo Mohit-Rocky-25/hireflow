@@ -14,7 +14,7 @@ import { v6DocSections } from './v6Content';
 import {
   ELIGIBILITY_LABEL,
   ELIGIBILITY_STATUS_LABEL,
-  LEVEL_LABEL,
+  LEVEL_LABEL, levelText,
   TAG_LABEL,
   fitMethodLines,
   gradeLabel,
@@ -296,7 +296,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       ], v6.requirements.map((row) => [
         { t: TAG_LABEL[row.tag] },
         { t: row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : ''), bold: true },
-        { t: LEVEL_LABEL[row.level] + (row.unsure ? ' (unsure)' : ''), color: levelColor(row.level) },
+        { t: levelText(row) + (row.unsure ? ' (unsure)' : ''), color: levelColor(row.level) },
         { t: row.resumeQuote ? `"${row.resumeQuote.slice(0, 180)}"` : (row.advice[0]?.text ?? '-'), color: MUTED },
       ]));
   } else if (skills.length) {
@@ -344,7 +344,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     const softList = r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.softSkills || [] : [];
     if (softList.length) {
       const pts = r?.evidencePipeline?.softSkillPoints ?? 0;
-      sub(c, `Soft skills this JD asks for (${pts > 0 ? `+${pts}` : 'no change'} to the score, capped at +2)`);
+      sub(c, r?.v6 ? 'Soft skills this JD asks for (shown, not part of the Fit score)' : `Soft skills this JD asks for (${pts > 0 ? `+${pts}` : 'no change'} to the score, capped at +2)`);
       bullets(
         c,
         softList.map((o) => {
@@ -355,7 +355,8 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       );
     }
     const softNames = new Set(softList.map((x) => x.requirement));
-    const aiOther = (r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.otherRequirements : []).filter((o) => o.priority !== 'context' && !softNames.has(o.requirement));
+    const scoredByAi = new Set((r?.v6?.requirements ?? []).filter((x) => x.aiRequirement).map((x) => x.label.toLowerCase()));
+    const aiOther = (r?.evidencePipeline?.mode === 'ai+rules' ? r.evidencePipeline.otherRequirements : []).filter((o) => o.priority !== 'context' && !softNames.has(o.requirement) && !scoredByAi.has(o.requirement.toLowerCase()));
     if (aiOther.length) {
       sub(c, 'Other requirements read by AI (not scored)');
       bullets(

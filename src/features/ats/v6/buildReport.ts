@@ -3,6 +3,7 @@
 // Pure function over the V5 evidence result: no scoring numbers live anywhere else.
 // ============================================================
 
+import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import type { ApplicationGuidance, AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
@@ -11,8 +12,12 @@ import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, type ListedCap } from './score';
 import { stepLevel } from './levels';
-import { findUnrecognizedTerms, unreadRequiredItems, type UnrecognizedTerm } from './unrecognized';
+import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { qualityChecks, qualityScore } from './quality';
+import { readableSections } from './spelling';
+import { applyAiReading } from './aiRows';
+import { copiedResumeLines, withoutCopiedEvidence } from './copiedLines';
+import { quoteAppearsIn, type AiExtraction } from '../../../lib/ai/extractionContract';
 import type { FixFirstItemV6, QualityCheck, RequirementRow, RoasterReportV6, ScoredTag } from './types';
 
 export interface BuildReportInput {
@@ -29,6 +34,8 @@ export interface BuildReportInput {
   candidateYears: number;
   requiredYears?: number;
   usedAi: boolean;
+  /** The checked AI reading, when there is one: see aiRows.ts for what it may change. */
+  aiExtraction?: AiExtraction | null;
   /** The evidence layer's read-quality verdict; "Insufficient evidence to evaluate" is kept as is. */
   evidenceGuidance?: ApplicationGuidance;
   /** Experimental or unsupported domains never get "Ready to apply". */
@@ -119,6 +126,25 @@ function unrecognizedLimit(terms: UnrecognizedTerm[]): string {
 }
 
 const MIN_QUOTED_REQUIRED = 3;
+const LONG_POST_WORDS = 90;
+const FEW_ROWS = 6;
+const NAMED_ENOUGH = 0.4;
+
+function namesOnlyMiss(rows: RequirementRow[]): boolean {
+  const main = rows.filter((r) => r.tag === 'required').length > 0 ? rows.filter((r) => r.tag === 'required') : rows;
+  const professional = main.filter((r) => r.skillIds.some((id) => PROFESSIONAL_SKILL_IDS.has(id)));
+  if (main.length === 0 || professional.length * 2 < main.length) return false;
+  return main.filter((r) => r.level !== 'missing' && r.level !== 'contradicted').length < main.length * NAMED_ENOUGH;
+}
+const MIN_ROWS_LONG_POST = 3;
+
+/** The AI judged most of what it read in the post, and quoted this resume at least once. */
+function aiReadBoth(ai: AiExtraction | null | undefined, sections: ParsedSection[]): boolean {
+  if (!ai) return false;
+  const text = sections.map((s) => s.content || '').join('\n');
+  const quotes = [...ai.resumeSkills, ...ai.matches].filter((s) => s.resumeQuote && quoteAppearsIn(s.resumeQuote, text)).length;
+  return ai.jdRequirements.length >= 3 && ai.matches.length >= ai.jdRequirements.length * 0.7 && quotes >= 1;
+}
 
 /** Why the Fit score is not shown, or null when it can be. */
 export function withholdReason(x: {
@@ -129,6 +155,15 @@ export function withholdReason(x: {
   unknownRequired: UnrecognizedTerm[];
   /** Required rows backed by a quoted work or project line. */
   quotedRequired?: number;
+  /** The AI read this resume and post well enough to judge them. */
+  aiReadBoth?: boolean;
+  /** Mostly non-technical requirements, and few of them found by name. */
+  namesOnlyMiss?: boolean;
+  /** Short Required lines the rules could not read. */
+  unreadShare?: { unread: string[]; total: number };
+  /** Rows that count in Fit, and how long the post is. */
+  scoredRowCount?: number;
+  postWords?: number;
   /** Required lines that name something HireFlow does not know. */
   unreadRequired?: string[];
 }): string | null {
@@ -139,12 +174,26 @@ export function withholdReason(x: {
   }
   // Unusual headings or paragraphs instead of bullets make a resume look hard to read, but when three or
   // more Required skills are backed by its own work or project lines, it plainly was read.
-  const plainlyRead = x.domainTier !== 'unsupported' && ((x.quotedRequired ?? 0) >= MIN_QUOTED_REQUIRED ||
+  const plainlyRead = (x.aiReadBoth === true && x.requiredRowCount >= MIN_QUOTED_REQUIRED) || x.domainTier !== 'unsupported' && ((x.quotedRequired ?? 0) >= MIN_QUOTED_REQUIRED ||
     ((x.quotedRequired ?? 0) >= 2 && (x.quotedRequired ?? 0) * 2 >= x.requiredRowCount));
   if (x.evidenceGuidance === 'Insufficient evidence to evaluate' && !plainlyRead) {
     return 'Not scored: HireFlow could not read enough of this post or resume to score the match honestly.';
   }
   if (x.rowCount === 0) return 'Not scored: HireFlow found no skills in this post that it can score.';
+  // Half of the post's own requirement lines unread: a score from the other half would mislead.
+  const share = x.unreadShare;
+  if (!x.aiReadBoth && share && (x.scoredRowCount ?? 0) < FEW_ROWS && share.unread.length >= 2 && share.unread.length * 2 >= share.total) {
+    return `Not scored: HireFlow's own rules could read only ${share.total - share.unread.length} of the ${share.total} requirements this post lists (not ${share.unread.slice(0, 3).join('; ')}). Turn on AI reading to score this job.`;
+  }
+  // Nursing, teaching, site work: the rules match names, and people in these jobs describe what they did
+  // instead. A near-zero from names alone would be a verdict on the wording, not on the person.
+  if (!x.aiReadBoth && x.namesOnlyMiss) {
+    return "Not scored: this kind of work is usually described in a person's own words, and HireFlow's rules match only names. Turn on AI reading for a fair score.";
+  }
+  // One skill read out of a full-length post is not a match score, however well the resume shows it.
+  if ((x.postWords ?? 0) >= LONG_POST_WORDS && (x.scoredRowCount ?? MIN_ROWS_LONG_POST) < MIN_ROWS_LONG_POST) {
+    return `Not scored: HireFlow could read only ${x.scoredRowCount === 1 ? 'one skill' : `${x.scoredRowCount} skills`} in this long post, which is too little for a fair score. Turn on AI reading, or paste the part that lists the requirements.`;
+  }
   // A grade built from "Excel" alone would mislead someone applying for an HR job.
   const unread = x.unreadRequired ?? [];
   if (unread.length >= 2 && x.requiredRowCount < 3 && unread.length >= x.requiredRowCount) {
@@ -166,12 +215,22 @@ function summaryLine(rows: RequirementRow[]): string {
   return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${missing} missing.`;
 }
 
-export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
+export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
+  const raw = { ...given, sections: readableSections(given.sections ?? []) };
+  // Lines copied from the post into the resume are not evidence of anything.
+  const copied = copiedResumeLines(raw.sections ?? [], raw.jdText);
+  const input = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
   const p = input.params ?? V6_PARAMS;
-  const profile = resumeSkillProfile(indexResumeMentions(input.sections ?? []));
+  const profile = resumeSkillProfile(
+    indexResumeMentions(input.sections ?? []),
+    input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
+  );
   const allowance = listedAllowanceFor(profile.evidenced, p);
   const lines = tagJdLines(input.jd.specification);
-  const rows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
+  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
+  const rows = input.aiExtraction
+    ? applyAiReading({ rows: ruleRows, reading: input.aiExtraction, lines, sections: input.sections, jd: input.jd, jdText: input.jdText, resumeText: input.resumeText })
+    : ruleRows;
   const eligibility = extractEligibility({
     jdText: input.jdText,
     resumeText: input.resumeText,
@@ -236,6 +295,13 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     limits.push('HireFlow understood less than 80% of the post, so the score range may be wider than shown.');
   }
   if (rows.some((r) => r.unsure)) limits.push('Rows marked "unsure" could be one level higher or lower; the range shows that.');
+  const aiRowCount = rows.filter((r) => r.aiRequirement).length;
+  if (aiRowCount > 0) {
+    limits.push(`${aiRowCount} ${aiRowCount === 1 ? 'requirement was' : 'requirements were'} read by AI, because HireFlow's own skill list has no entry for ${aiRowCount === 1 ? 'it' : 'them'}. Every quoted line was checked against your resume.`);
+  }
+  if (copied.length > 0) {
+    limits.push(`${copied.length} ${copied.length === 1 ? 'line in your resume repeats' : 'lines in your resume repeat'} the job post almost word for word, so ${copied.length === 1 ? 'it is' : 'they are'} not counted. Write what you did in your own words.`);
+  }
   if (rows.filter((r) => r.tag === 'required').length === 0) limits.push('No Required skills were found in the post.');
   if (unrecognized.length > 0) limits.push(unrecognizedLimit(unrecognized));
 
@@ -250,11 +316,18 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     requiredRowCount,
     unknownRequired,
     unreadRequired: unreadRequiredItems(lines, rows),
+    unreadShare: unreadShare(lines, rows),
+    namesOnlyMiss: namesOnlyMiss(scoredRows),
+    scoredRowCount: scoredRows.length,
+    postWords: input.jdText.split(/\s+/).filter(Boolean).length,
+    aiReadBoth: aiReadBoth(input.aiExtraction, input.sections),
     quotedRequired: scoredRows.filter((r) => r.tag === 'required' && r.resumeQuote && (r.level === 'work' || r.level === 'project')).length,
   });
   const withheld = withheldReason !== null;
   if (!withheld && input.domainTier === 'unsupported') {
-    limits.splice(limits.length - 1, 0, 'HireFlow does not yet model this kind of job, so it scores only the technical skills it found; the role may ask for more.');
+    limits.splice(limits.length - 1, 0, aiRowCount > 0
+      ? 'HireFlow does not yet model this kind of job, so much of this score rests on the AI reading; the role may ask for more.'
+      : 'HireFlow does not yet model this kind of job, so it scores only the technical skills it found; the role may ask for more.');
   }
   return {
     modelVersion: p.modelVersion,
@@ -277,6 +350,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     jdUnsectioned: unsectioned,
     unrecognized,
     listedCap,
+    ...(copied.length > 0 ? { copiedLines: copied } : {}),
     limits,
   };
 }

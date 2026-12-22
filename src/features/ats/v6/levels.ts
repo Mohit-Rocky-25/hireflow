@@ -12,6 +12,8 @@ import type { EvidenceLevel, RequirementAdvice } from './types';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isOnlyEverydayUse } from '../engine/everydayWords';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { EVERYDAY_NAMES } from '../../../config/everydayNames';
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 
 // ---- AI evidence lock ----------------------------------------------------------------------
@@ -90,7 +92,7 @@ export function levelOfSection(section: string): EvidenceLevel {
 
 // "Power BI learning path | In progress", "no professional Power BI deployment yet".
 const LEARNING_LINE_REGEX =
-  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b)/i;
+  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b|not\s+yet\b|(?:never|not|haven['’]t|didn['’]t)\s+(?:used|worked\s+with|handled|built|deployed|tried)\b|yet\s+to\s+(?:learn|use|work))/i;
 
 export function isNotUsage(quote: string): boolean {
   if (LEARNING_LINE_REGEX.test(quote)) return true;
@@ -103,6 +105,12 @@ const REPLACED_WITH = /\breplac(?:ed|ing)\b.+?\s(?:with|by)\s+(.+)$/i;
 
 /** Like isNotUsage, for one skill: the new side of "Replaced X with Y" is real use of Y. */
 export function isNotUsageOf(skillIds: ReadonlySet<string>, line: string): boolean {
+  // "Python, Pandas, SQL (learning)": the bracket speaks about SQL alone.
+  if (/\((?:currently\s+)?(?:learning|in\s+progress)\)/i.test(line)) {
+    const mine = scanSkillMentions(line, undefined, { keepBrandTails: true }).filter((m) => skillIds.has(m.skill.id));
+    if (mine.length > 0 && mine.every((m) => /^\s*\((?:currently\s+)?(?:learning|in\s+progress)\)/i.test(line.slice(m.end)))) return true;
+    line = line.replace(/\((?:currently\s+)?(?:learning|in\s+progress)\)/gi, '');
+  }
   if (!isNotUsage(line)) return false;
   const newSide = REPLACED_WITH.exec(line)?.[1];
   if (!newSide || isNotUsage(newSide)) return true;
@@ -128,6 +136,15 @@ function normLine(text: string): string {
   return text.replace(/^[\s\-*•▪●◦]+/, '').trim();
 }
 
+/** "Fluent in English" quoted as evidence of Fluent: the name is there, the skill is not. */
+function isOnlyEverydayName(skillId: string, line: string): boolean {
+  const lower = line.toLowerCase();
+  const names = [SKILL_BY_ID.get(skillId)?.canonical ?? '', ...(SKILL_BY_ID.get(skillId)?.aliases ?? [])].map((n) => n.toLowerCase());
+  const written = names.filter((n) => n && new RegExp(`(?<![a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`).test(lower));
+  if (written.length === 0 || !written.every((n) => EVERYDAY_NAMES[n])) return false;
+  return !scanSkillMentions(line, undefined, { keepBrandTails: true }).some((m) => m.skill.id === skillId);
+}
+
 export function levelForSkill(
   sr: SkillResult,
   mentions: DirectMention[] = [],
@@ -137,7 +154,7 @@ export function levelForSkill(
   const levelOfQuote = (q: EvidenceQuote): EvidenceLevel => (bareLines.has(normLine(q.quote)) ? 'listed' : levelOfSection(q.section));
   const advice: RequirementAdvice[] = [];
   // "React quickly to issues" and "Apex Auto Parts" are not evidence of React or Apex.
-  const realUses = sr.evidence.filter((q) => !isOnlyEverydayUse(sr.skillId, q.quote));
+  const realUses = sr.evidence.filter((q) => !isOnlyEverydayUse(sr.skillId, q.quote) && !isOnlyEverydayName(sr.skillId, q.quote));
   if (realUses.length < sr.evidence.length) sr = { ...sr, evidence: realUses, status: realUses.length ? sr.status : 'missing' };
   // AI evidence lock: drop AI-read quotes the engine cannot tie to this skill.
   const aiQuotes = sr.evidence.filter((q) => q.sourceType === 'AI_READ');

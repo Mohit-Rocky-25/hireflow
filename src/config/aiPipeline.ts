@@ -28,6 +28,21 @@ export const AI_PIPELINE = {
    */
   minQuoteChars: 12,
   minQuoteWords: 2,
+  /**
+   * AI scoring in V6 (owner decision, 22 Dec 2026: the AI may count, our rules check it; v6/aiRows.ts).
+   * maxAiRows: requirements only the AI could read that one report may add. fewRuleRows: below this many
+   * rule rows, duty lines the AI read may be added too. maxLineReuse: how many AI-read rows one resume
+   * line may back. maxWordFree: AI links with no word in common, each worth "project" at most.
+   */
+  maxAiRows: 12,
+  maxAiRowsWhenRulesRead: 6,
+  fewRuleRows: 6,
+  maxLineReuse: 3,
+  maxWordFree: 10,
+  /** A resume line this long that repeats this share of the post's word runs is a copy, not evidence. */
+  copyMinWords: 8,
+  copyRunWords: 5,
+  copyShare: 0.7,
   /** Client timeout for the AI call; after it the scan runs on rules alone. */
   requestTimeoutMs: 30_000,
   /** Successful AI readings kept per browser session, keyed by resume + JD. */

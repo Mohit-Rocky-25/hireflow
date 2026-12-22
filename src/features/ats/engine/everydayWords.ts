@@ -1,9 +1,35 @@
 // Skill names that are also ordinary words or parts of company names. Used wherever a line is read as
 // evidence, so "React quickly to issues" never shows React and "Apex Auto Parts" never shows Apex.
 
+import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+
+const BUILDS_SOFTWARE =
+  /\b(?:built|build|building|developed|develop|developing|implement(?:ed|ing)?|architect(?:ed|ing)?|engineered|created|coded|wrote|migrated|designed|design|optimi[sz]ed|automated|scripted|refactored|integrat(?:e|ed|ing)|deployed)\b/i;
+const SOFTWARE_THING =
+  /\b(?:apis?|web|apps?|application|portal|website|database|micro-?services?|backend|back-end|frontend|front-end|full-?stack|firmware|rtos|freertos|semaphores?|python|java|javascript|typescript|spring|django|flask|fastapi|node(?:\.?js)?|react|angular|vue|sql|postgres(?:ql)?|mysql|mongodb|redis|kafka|graphql|docker|kubernetes|aws|schema|cache|ledger|idempoten\w*|software|figma)\b/i;
+
+/** "Built billing APIs in Python": billing is what the software is about, not the candidate's trade. */
+function isSoftwareSubject(skillId: string, clause: string, start: number, end: number): boolean {
+  if (!PROFESSIONAL_SKILL_IDS.has(skillId)) return false;
+  const before = clause.slice(0, start);
+  const after = clause.slice(end);
+  // "Recruited Java developers" is recruitment, whatever tools the line names.
+  if (skillId !== 'recruitment' && BUILDS_SOFTWARE.test(before) && SOFTWARE_THING.test(clause)) return true;
+  if (/^\s*(?:management\s+|tracking\s+|menu\s+|stock\s+)*(?:rest\s+)?(?:apis?|portal|app|application|website|platform|database|microservices?|service\s+in|dashboard\s+in|pipeline|module\s+in)\b/i.test(after)) return true;
+  if (skillId === 'onboarding_induction') return /\b(?:customer|user|client|merchant|vendor|seller|partner|driver|developer|kyc)s?\s+$/i.test(before) || /^\s+(?:flows?|screens?|journey|funnel)\b/i.test(after);
+  if (skillId === 'logistics') return /\b(?:fast|free|love|we|code|be|by|for|of|and|to)\s+$/i.test(before) && /^\s*(?:,|code|features?|products?|software|quality|great|production|to\s+production|high|updates?|new|at)\b/i.test(after) && /^shipping$/i.test(clause.slice(start, end)) || /\bfast\s+$/i.test(before);
+  if (skillId === 'sales') return /\b(?:flash|festive|peak|big|tech)\s+$/i.test(before) || /^\s+(?:data|conversion|figures|records|forecast\s+model|team|teams|engineers?)\b/i.test(after);
+  if (skillId === 'business_development') return /^\s+costs?\b/i.test(after);
+  if (skillId === 'medical_records') return /^emr$/i.test(clause.slice(start, end)) && /\b(?:aws|s3|spark|hadoop|redshift|glue|hive|athena|kinesis|cluster)\b/i.test(clause);
+  if (skillId === 'people_management') return /^team\s+building$/i.test(clause.slice(start, end)) && /^\s+(?!activit|exercise|skill|and\b|event)[a-z]/i.test(after);
+  if (skillId === 'shift_scheduling') return /\b(?:task|job|thread|process|cpu|cron|preemptive|workflow)\s+$/i.test(before) || /\b(?:rtos|freertos|semaphore|kernel|thread|cron|airflow)\b/i.test(clause);
+  return false;
+}
+
 /** Everyday English or a company name that happens to spell a skill: "React quickly to issues", "Apex Auto Parts". */
 export function isEverydayUse(skillId: string, clause: string, start: number, end: number): boolean {
   const after = clause.slice(end);
+  if (isSoftwareSubject(skillId, clause, start, end)) return true;
   if (skillId === 'react') {
     return /^\s+(?:to|quickly|fast|calmly|swiftly|promptly|well|positively|immediately|appropriately|under\s+pressure)\b/i.test(after);
   }
@@ -11,6 +37,10 @@ export function isEverydayUse(skillId: string, clause: string, start: number, en
     const isName = /^\s+(?!(?:Triggers?|Class(?:es)?|Code|Developer|Programming|Lightning|Salesforce|Test)\b)[A-Z][a-z]+/.test(after);
     return isName && !/\b(?:salesforce|soql|lightning|lwc|visualforce|triggers?)\b/i.test(clause);
   }
+  // "the node office", "each node in the cluster": only Node, NodeJS or a line about JavaScript is Node.js.
+  if (skillId === 'node_js' && /^nodes?$/.test(clause.slice(start, end))) return !/\b(?:js|javascript|typescript|express|react|npm|angular|mongo\w*|backend|full-?stack|php|python)\b/i.test(after + clause.slice(0, start));
+  // "data accessibility" is about reaching data, not about screen readers.
+  if (skillId === 'accessibility') return /\bdata\s+$/i.test(clause.slice(0, start));
   // The island, not the language: "annual trip to Java and Bali".
   if (skillId === 'java') {
     return /\b(?:trip|travel(?:led)?|tour|visit(?:ed)?|holiday)\s+(?:to|in|of)\s+$/i.test(clause.slice(0, start)) || /^\s*(?:,|and|&)\s*(?:bali|sumatra|jakarta|indonesia)\b/i.test(after);
@@ -24,10 +54,29 @@ export function isEverydayUse(skillId: string, clause: string, start: number, en
     return /\b(?:american|indian|federal|orient|blue\s*dart)\s+$/i.test(clause.slice(0, start)) ||
       /^\s+(?:avenue|mall|delivery|shipping|highway|train|interest|lane|entry|mart|logistics|cargo|courier|checkout|newspaper|news|store)s?\b/i.test(after);
   }
+  // "We are hiring a developer", "during the hiring process": the post talking about itself.
+  if (skillId === 'recruitment') {
+    return /\b(?:we['’]?re|we\s+are|is|are|now|currently|actively|urgently)\s+$/i.test(clause.slice(0, start)) ||
+      /^\s+(?:process|manager|team|event|drive|partner|decision|practices|range|requirement)s?\b/i.test(after) ||
+      /^(?:hiring|recruiting|recruitment|staffing)$/i.test(clause.slice(start, end)) && /^\s+(?:an?|for)\s+/i.test(after) && !/\b(?:responsible|experience|managed?|led|handled)\b/i.test(clause.slice(0, start));
+  }
+  // A reconciliation pipeline and a Lighthouse performance audit are software work, not accounting.
+  if (skillId === 'bank_reconciliation') {
+    return /^reconcil\w*$/i.test(clause.slice(start, end)) && /\b(?:pipeline|script|service|api|data|automated|job|batch|kafka|sql|python|java)\b/i.test(clause);
+  }
+  if (skillId === 'auditing') {
+    return /\b(?:performance|security|code|accessibility|seo|site|website|lighthouse|a11y|dependency|bundle|content|smart\s+contract|technical)\s+$/i.test(clause.slice(0, start)) || /\b(?:lighthouse|web\s+vitals|npm)\b/i.test(clause);
+  }
+  if (skillId === 'warehouse_operations') return /\b(?:data|cloud|sql|snowflake|enterprise\s+data)\s+$/i.test(clause.slice(0, start));
+  if (skillId === 'servicenow') return /\b(?:the|a|an|our|this)\s+$/i.test(clause.slice(0, start)) && /^service now$/.test(clause.slice(start, end));
+  // "eagle eye for detail" is not the EAGLE circuit-board tool.
+  if (skillId === 'pcb_design' && /^eagle$/i.test(clause.slice(start, end))) return clause.slice(start, end) !== 'EAGLE' && !/\b(?:pcb|kicad|altium|orcad|autodesk|schematic|gerber)\b/i.test(clause);
+  if (skillId === 'counselling') return /\bdisciplin/i.test(clause);
+  if (skillId === 'food_service') return /\b(?:travel|retail|categor|licens|clients?\s+in)\w*\b/i.test(clause.slice(0, start));
   return false;
 }
 
-const NAME: Record<string, RegExp> = { react: /\breact\b/gi, java: /\bjava\b(?!script)/gi, express: /\bexpress\b(?!\.?js)/gi, apex: /\bapex\b/gi };
+const NAME: Record<string, RegExp> = { react: /\breact\b/gi, java: /\bjava\b(?!script)/gi, express: /\bexpress\b(?!\.?js)/gi, apex: /\bapex\b/gi, node_js: /\bnodes?\b(?!\.?js)/gi };
 
 /** True when the line contains the skill's name, but only ever in an everyday sense. */
 export function isOnlyEverydayUse(skillId: string, line: string): boolean {

@@ -41,7 +41,9 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // MITRE ATT&CK, SOAR, threat intelligence).
     // 390 + 25 engineering-practice entries named by live job posts; - 1: legacy "caching" now merges into caching_strategies (CANONICAL_ID_REDIRECTS);
     // + 1: communication_skills (a soft skill shown but not scored).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(416);
+    // 416 + 100 professional and hardware entries (recruitment, nursing care, site work, UVM, ...) + 1: Agile / Scrum,
+    // which used to be an alias of Jira.
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(517);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic

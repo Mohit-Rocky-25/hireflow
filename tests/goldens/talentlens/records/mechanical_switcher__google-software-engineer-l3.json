@@ -1,8 +1,8 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "google-software-engineer-l3",
-  "score": 44,
-  "band": "Developing",
+  "score": 55,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "dsa",
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 44,
-      "afterScore": 50,
-      "delta": 6
+      "beforeScore": 55,
+      "afterScore": 62,
+      "delta": 7
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 50,
-      "afterScore": 50,
+      "beforeScore": 62,
+      "afterScore": 62,
       "delta": 0
     }
   ],

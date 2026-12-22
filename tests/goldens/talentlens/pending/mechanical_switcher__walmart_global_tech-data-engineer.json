@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 54,
+  "score": 65,
   "band": "Moderate",
   "perSkill": [
     {
@@ -53,9 +53,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 54,
-      "afterScore": 60,
-      "delta": 6
+      "beforeScore": 65,
+      "afterScore": 72,
+      "delta": 7
     }
   ],
   "first3Rewrites": [

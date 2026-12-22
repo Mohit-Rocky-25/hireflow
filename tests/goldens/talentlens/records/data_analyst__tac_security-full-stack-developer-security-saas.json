@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 9,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 9,
-      "afterScore": 15,
-      "delta": 6
+      "beforeScore": 10,
+      "afterScore": 17,
+      "delta": 7
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 15,
-      "afterScore": 18,
+      "beforeScore": 17,
+      "afterScore": 20,
       "delta": 3
     }
   ],

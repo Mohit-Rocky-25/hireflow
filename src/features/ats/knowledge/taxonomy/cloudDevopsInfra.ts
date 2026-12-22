@@ -69,7 +69,7 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'terraform',
     canonical: 'Terraform',
     category: 'cloud_devops',
-    aliases: ['Terraform', 'Terraformed', 'HCL', 'HashiCorp Terraform'],
+    aliases: ['Terraform', 'Terraformed', 'HashiCorp Terraform', 'Terraform HCL'],
     substitutes: [{ id: 'pulumi', similarity: 0.75 }, { id: 'cloudformation', similarity: 0.7 }],
     weight: 5,
   },

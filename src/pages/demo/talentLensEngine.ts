@@ -21,6 +21,7 @@ import {
 import { CANONICAL_SCORING_SPEC } from '../../scoring/spec';
 import { splitResumeSections } from '../../features/ats/engine/sectionSplitter';
 import { runAtsEngine } from '../../features/ats/engine';
+import type { AiEvidenceInput } from '../../features/ats/engine/aiEvidenceMerge';
 import type { RoasterReportV6 } from '../../features/ats/v6/types';
 import { parseExperienceSection } from '../../features/ats/engine/experienceParser';
 import { calculateTenure, DEFAULT_ANCHOR_DATE } from '../../features/ats/engine/tenureCalculator';
@@ -1549,7 +1550,9 @@ export function analyzeRoleMatch(
   resumeText: string,
   company: Company,
   role: Role,
-  intake?: EligibilityCandidateInput
+  intake?: EligibilityCandidateInput,
+  /** One checked AI reading of this resume and role: scored by the same rules as the Resume Checker. */
+  aiEvidence?: AiEvidenceInput | null
 ): AnalysisResult {
   const reqLevelMap = (role.reqLevel as unknown as Record<string, string>) || {};
 
@@ -1733,7 +1736,7 @@ export function analyzeRoleMatch(
   // D2: one answer. The Roaster's V6 engine scores the role written as a job post; the old
   // composite stays on the trace (legacyScore) for old saved results only.
   const legacyScore = trace.compositeDisplay;
-  const v6 = scoreRoleWithV6(resumeText, role, company.name);
+  const v6 = scoreRoleWithV6(resumeText, role, company.name, aiEvidence);
   // When V6 withholds the Fit (a post it cannot read fairly), the report says "Not scored" like the
   // Roaster; the number kept here is V6's own value, never the old composite.
   const score = v6 ? v6.fit.value : legacyScore;
@@ -1762,7 +1765,7 @@ export function analyzeRoleMatch(
     resumeText,
     v6
       ? (text) => {
-          const next = scoreRoleWithV6(text, role, company.name);
+          const next = scoreRoleWithV6(text, role, company.name, aiEvidence);
           return next ? next.fit.value : null;
         }
       : undefined
@@ -1870,10 +1873,10 @@ export function v6Band(
   return { low, high, width, label };
 }
 
-/** Scores a resume against a role through the Roaster's V6 engine (rules only; no AI call). */
-export function scoreRoleWithV6(resumeText: string, role: Role, companyName: string): RoasterReportV6 | null {
+/** Scores a resume against a role through the Roaster's V6 engine, with an AI reading when there is one. */
+export function scoreRoleWithV6(resumeText: string, role: Role, companyName: string, aiEvidence?: AiEvidenceInput | null): RoasterReportV6 | null {
   try {
-    const out = runAtsEngine(resumeText, roleJdText(role, companyName)) as any;
+    const out = runAtsEngine(resumeText, roleJdText(role, companyName), aiEvidence ? { aiEvidence } : undefined) as any;
     return out?.result?.v6 ?? null;
   } catch {
     return null;

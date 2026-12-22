@@ -26,7 +26,7 @@ export interface UnrecognizedTerm {
 const MAX_TERMS = 12;
 
 /** Acronyms and capitalised words in job posts that are not skills. */
-const NOT_SKILLS = new Set(
+export const NOT_SKILLS: ReadonlySet<string> = new Set(
   [
     'us', 'usa', 'uk', 'eu', 'uae', 'apac', 'emea', 'india', 'it', 'hr', 'ceo', 'cto', 'cfo', 'coo', 'cio', 'vp', 'svp', 'avp',
     'mba', 'be', 'bs', 'ba', 'ms', 'ma', 'me', 'phd', 'pg', 'ug', 'cgpa', 'gpa', 'sgpa', 'cpi', 'or', 'and', 'not', 'to', 'in',
@@ -47,7 +47,7 @@ const NUMERIC_NOISE = /^(?:\d+|\d+(?:x\d+)?|\d+[kKmM]|\d+(?:st|nd|rd|th)|\d+(?:y
 
 const TOKEN = /(?<![A-Za-z0-9])(?:[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)+|[A-Za-z][A-Za-z0-9]*(?:\+\+|#)|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]|[A-Za-z])(?![A-Za-z0-9])/g;
 
-function looksLikeToolName(token: string): boolean {
+export function looksLikeToolName(token: string): boolean {
   if (token.length < 2 || token.length > 24) return false;
   if (NUMERIC_NOISE.test(token)) return false;
   if (/\.[A-Za-z]|\+\+$|#$/.test(token)) return true; // Node.js, ASP.NET, C++, C#
@@ -88,12 +88,22 @@ export function appearsInText(term: string, text: string): boolean {
   return new RegExp(`(?<![A-Za-z0-9])${escapeRegex(term)}(?![A-Za-z0-9])`, 'i').test(text);
 }
 
+/** Names the post uses for the company: "At NVIDIA, we", "IDEMIA is", "join Quizlet". */
+function employerNamesIn(lines: TaggedLine[]): Set<string> {
+  const out = new Set<string>();
+  for (const l of lines) {
+    for (const m of l.text.matchAll(/\b(?:At|at|join|Join|About|with)\s+([A-Z][A-Za-z0-9&]+)\b(?=\s*(?:,|we\b|you\b|is\b|as\b|and\b|$))|\b([A-Z][A-Za-z0-9&]+)\s+(?:is\s+(?:a|an|the|one|looking|seeking|leading|widely|committed)|offers|pride)\b/g)) out.add((m[1] ?? m[2]).toLowerCase());
+  }
+  return out;
+}
+
 /**
  * Tool-shaped words on Required and Preferred lines that no taxonomy skill (and no confirmed custom
  * requirement) covers. Conservative by design: plain English words are never reported.
  */
 export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[], resumeText: string): UnrecognizedTerm[] {
   const out = new Map<string, UnrecognizedTerm>();
+  const employerNames = employerNamesIn(lines);
   const rowLabels = ` ${rows.map((r) => r.label).join(' | ').toLowerCase()} `;
   for (const line of lines) {
     if (line.tag !== 'required' && line.tag !== 'preferred') continue;
@@ -103,6 +113,8 @@ export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[
       const token = words[i];
       const lower = token.toLowerCase();
       if (!looksLikeToolName(token) || NOT_SKILLS.has(lower)) continue;
+      // Web addresses, initials ("J.P", "i.e") and the employer's own name are not skills.
+      if (/\.(?:com|org|jobs|co\.in)(?:$|[A-Z.])/.test(token) || /^[A-Za-z]\.[A-Za-z]$/.test(token) || employerNames.has(lower)) continue;
       // Part of a name HireFlow already reads on this line ("REST" in "REST APIs", "HANA" in "SAP HANA").
       if (aliases.includes(lower) || rowLabels.includes(lower)) continue;
       const prev = words[i - 1] || '';
@@ -120,9 +132,20 @@ export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[
   return [...out.values()];
 }
 
-const SOFT_REQUIREMENT =
+export const SOFT_REQUIREMENT =
   /\b(?:communicat\w*|team\w*|collaborat\w*|interpersonal|problem[\s-]*solv\w*|analytical|attitude|self[\s-]*(?:motivated|starter)|willing\w*|passion\w*|curio\w*|organi[sz]\w*|detail|time\s+management|leadership|english|hindi|fluen\w*|learn\w*|deadlines?|pressure|ownership|mindset|laptop|immediate|flexib\w*|adaptab\w*|creativ\w*)\b/i;
 const MAX_NAMED_SKILL_WORDS = 5;
+const MAX_SHORT_LINE_WORDS = 9;
+
+/** How many of the short Required lines under a heading the rules could not read at all. */
+export function unreadShare(lines: TaggedLine[], rows: RequirementRow[]): { unread: string[]; total: number } {
+  const read = new Set(rows.map((r) => r.jdQuote));
+  const short = lines
+    .filter((l) => l.tag === 'required' && l.fromHeading && !classifyJdHeader(l.text))
+    .map((l) => ({ l, text: l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim() }))
+    .filter(({ text }) => text.length > 2 && text.split(/\s+/).length <= MAX_SHORT_LINE_WORDS && !SOFT_REQUIREMENT.test(text));
+  return { unread: short.filter(({ l }) => l.skillIds.length === 0 && !read.has(l.text)).map(({ text }) => text), total: short.length };
+}
 
 /**
  * Required lines that name one thing HireFlow does not know ("Recruitment", "Payroll processing").

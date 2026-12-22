@@ -411,8 +411,11 @@ export function useAtsRoasterController() {
       }
       try {
         const activeRequirements = confirmedList || confirmedRequirements || undefined;
-        const normalizedResume = normalizeText(resumeText);
-        const normalizedJd = normalizeText(jobText);
+        // Text pasted from a job board or a PDF arrives with its line breaks gone. Give them back before
+        // anything reads it, so the AI, the engine and the highlights all work on the same lines.
+        const { repairJobText, repairResumeText } = await import('../engine/pastedText');
+        const normalizedResume = repairResumeText(normalizeText(resumeText));
+        const normalizedJd = repairJobText(normalizeText(jobText));
         // One AI reading of the whole resume + JD (redacted before it leaves the browser). The engine
         // re-checks every quote; if the AI is off, out of quota or slow, the scan runs on rules alone.
         // The scoring engine, AI client and audit adapter load here, on the first scan, not with the page.

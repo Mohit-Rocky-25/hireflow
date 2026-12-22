@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 18,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 18,
-      "afterScore": 26,
-      "delta": 8
+      "beforeScore": 19,
+      "afterScore": 29,
+      "delta": 10
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 26,
-      "afterScore": 26,
+      "beforeScore": 29,
+      "afterScore": 29,
       "delta": 0
     }
   ],

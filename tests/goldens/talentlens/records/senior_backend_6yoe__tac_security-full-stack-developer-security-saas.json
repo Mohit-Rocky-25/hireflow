@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 27,
+  "score": 30,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 27,
-      "afterScore": 27,
+      "beforeScore": 30,
+      "afterScore": 30,
       "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 27,
-      "afterScore": 27,
+      "beforeScore": 30,
+      "afterScore": 30,
       "delta": 0
     }
   ],

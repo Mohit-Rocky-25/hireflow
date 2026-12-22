@@ -4,6 +4,13 @@ import type { TaxonomySkill } from './types';
 
 export const ENGINEERING_PRACTICES: TaxonomySkill[] = [
   {
+    id: 'scrum_agile',
+    canonical: 'Agile / Scrum',
+    category: 'backend',
+    aliases: ['Agile', 'Scrum', 'Agile Methodology', 'Agile Methodologies', 'Agile Development', 'Kanban', 'Sprint Planning', 'Scrum Master', 'Daily Standups', 'Daily Scrum'],
+    weight: 2,
+  },
+  {
     id: 'root_cause_debugging',
     canonical: 'Root Cause Analysis & Debugging',
     category: 'backend',
