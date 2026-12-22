@@ -67340,11 +67340,11 @@
         },
         {
           "title": "OpenCV: How to Use Background Subtraction Methods",
-          "url": "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
+          "url": "https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html",
           "publisher": "OpenCV",
           "type": "official-docs",
-          "checkedAt": "",
-          "httpStatus": 0
+          "checkedAt": "2026-12-22",
+          "httpStatus": 200
         }
       ]
     },
@@ -67354,11 +67354,11 @@
         "sources": [
           {
             "title": "OpenCV: How to Use Background Subtraction Methods",
-            "url": "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
+            "url": "https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html",
             "publisher": "OpenCV",
             "type": "official-docs",
-            "checkedAt": "",
-            "httpStatus": 0
+            "checkedAt": "2026-12-22",
+            "httpStatus": 200
           }
         ]
       },
