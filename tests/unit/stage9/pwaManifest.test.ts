@@ -17,13 +17,16 @@ describe('Stage 9: PWA Web App Manifest & Service Worker (C14)', () => {
     expect(manifest.start_url).toBe('/');
     expect(manifest.scope).toBe('/');
     expect(manifest.display).toBe('standalone');
-    expect(manifest.theme_color).toBe('#020617');
-    expect(manifest.background_color).toBe('#020617');
+    expect(manifest.theme_color).toBe('#0e0e0b');
+    expect(manifest.background_color).toBe('#0e0e0b');
     expect(Array.isArray(manifest.icons)).toBe(true);
     expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
 
     const has192 = manifest.icons.some((i: any) => i.sizes === '192x192');
     const has512 = manifest.icons.some((i: any) => i.sizes === '512x512' && i.purpose === 'any');
+    // Android's install prompt wants real PNGs, not only SVG.
+    const png = manifest.icons.filter((i: any) => i.type === 'image/png').map((i: any) => i.sizes);
+    expect(png).toEqual(expect.arrayContaining(['192x192', '512x512']));
     const hasMaskable = manifest.icons.some((i: any) => i.purpose === 'maskable');
 
     expect(has192, 'Must include 192x192 icon').toBe(true);
@@ -55,6 +58,9 @@ describe('Stage 9: PWA Web App Manifest & Service Worker (C14)', () => {
     // Strict method guard (never intercept non-GET)
     expect(content).toContain("request.method !== 'GET'");
 
+    // Browsers mark every page opening as "include": it must still reach the offline fallback
+    expect(content).toContain("request.credentials === 'include' && request.mode !== 'navigate'");
+
     // Same-origin guard
     expect(content).toContain('url.origin !== self.location.origin');
 
@@ -73,7 +79,7 @@ describe('Stage 9: PWA Web App Manifest & Service Worker (C14)', () => {
     expect(content).toContain('rel="manifest"');
     expect(content).toContain('href="/manifest.webmanifest"');
     expect(content).toContain('name="theme-color"');
-    expect(content).toContain('content="#020617"');
+    expect(content).toContain('content="#0e0e0b"');
   });
 
   it('verifies registerServiceWorker security checks and safe degradation', () => {
