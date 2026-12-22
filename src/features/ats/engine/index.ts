@@ -6,6 +6,7 @@
 import { isGarbageOrBinary, countWords } from '../fileParser';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { splitResumeSections } from './sectionSplitter';
+import { repairBrokenLines } from './lineRepair';
 import { extractContactInfo } from './contactExtractor';
 import { parseExperienceSection } from './experienceParser';
 import { parseProjectSection } from './projectParser';
@@ -539,6 +540,7 @@ export function runAtsEngine(
     };
   }
 
+  resumeText = repairBrokenLines(resumeText);
   const wordCount = countWords(resumeText);
   const minRequired = getMinWords('resume', options?.resumeSource);
   if (wordCount < minRequired) {

@@ -10,6 +10,7 @@ import type { SkillResult, EvidenceQuote } from '../engine/types';
 import { analyzeStatement } from '../engine/statementExtractor';
 import type { EvidenceLevel, RequirementAdvice } from './types';
 import { scanSkillMentions } from '../engine/jdSpecification';
+import { isOnlyEverydayUse } from '../engine/everydayWords';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 
@@ -97,6 +98,17 @@ export function isNotUsage(quote: string): boolean {
   return st.isNegated || st.negationSentiment === 'LEARNING' || st.negationSentiment === 'ASPIRATIONAL';
 }
 
+/** "Replaced batch files with Kafka events": the old way is gone, but Kafka is what was used. */
+const REPLACED_WITH = /\breplac(?:ed|ing)\b.+?\s(?:with|by)\s+(.+)$/i;
+
+/** Like isNotUsage, for one skill: the new side of "Replaced X with Y" is real use of Y. */
+export function isNotUsageOf(skillIds: ReadonlySet<string>, line: string): boolean {
+  if (!isNotUsage(line)) return false;
+  const newSide = REPLACED_WITH.exec(line)?.[1];
+  if (!newSide || isNotUsage(newSide)) return true;
+  return !scanSkillMentions(newSide, undefined, { keepBrandTails: true }).some((m) => skillIds.has(m.skill.id));
+}
+
 const IMPLIED_METHODS = new Set(['ONTOLOGY_RELATIONSHIP', 'INFERRED']);
 const TRANSFERABLE_METHODS = new Set(['TRANSFERABLE']);
 
@@ -124,6 +136,9 @@ export function levelForSkill(
 ): LevelResult {
   const levelOfQuote = (q: EvidenceQuote): EvidenceLevel => (bareLines.has(normLine(q.quote)) ? 'listed' : levelOfSection(q.section));
   const advice: RequirementAdvice[] = [];
+  // "React quickly to issues" and "Apex Auto Parts" are not evidence of React or Apex.
+  const realUses = sr.evidence.filter((q) => !isOnlyEverydayUse(sr.skillId, q.quote));
+  if (realUses.length < sr.evidence.length) sr = { ...sr, evidence: realUses, status: realUses.length ? sr.status : 'missing' };
   // AI evidence lock: drop AI-read quotes the engine cannot tie to this skill.
   const aiQuotes = sr.evidence.filter((q) => q.sourceType === 'AI_READ');
   const lockedOut = aiQuotes.filter((q) => !aiQuoteIsLocked(sr, q.quote, resumeLines));
@@ -135,21 +150,23 @@ export function levelForSkill(
       text: `The AI reading suggested "${lockedOut[0].quote.slice(0, 90)}" shows ${sr.canonical}, but that line does not name it, so it was not counted. Name ${sr.canonical} in the bullet where you used it.`,
     });
   }
+  const ids = acceptableIds(sr);
   const method = sr.matchResult?.matchMethod ?? null;
   const isGroup = (sr.orAlternatives?.length ?? 0) > 0;
   // An OR group's own alternatives satisfy it ("PostgreSQL or MySQL"); only real substitutes don't.
   const substitute = !isGroup && (sr.isSubstituteMatch === true || (method !== null && TRANSFERABLE_METHODS.has(method)));
 
   // The resume names the skill itself: that line decides, whatever the V5 matcher attached.
-  const named = mentions.filter((m) => !isNotUsage(m.line));
+  const named = mentions.filter((m) => !isNotUsageOf(ids, m.line));
   const namedBest = named.reduce<DirectMention | null>(
     (best, m) => (!best || RANK[levelOfMention(m)] > RANK[levelOfMention(best)] ? m : best),
     null
   );
 
   const directQuotes = isGroup ? sr.evidence : sr.evidence.filter((q) => !q.isSubstitute);
-  if (namedBest && !substitute) {
-    const fromV5 = directQuotes.filter((q) => !isNotUsage(q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)));
+  // A tool the resume names itself is never a substitute: "k8s" at work must not hide "docker" in Skills.
+  if (namedBest) {
+    const fromV5 = directQuotes.filter((q) => !isNotUsageOf(ids, q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)));
     const v5Best = fromV5.reduce<EvidenceQuote | null>((b, q) => (!b || RANK[levelOfQuote(q)] > RANK[levelOfQuote(b)] ? q : b), null);
     if (!v5Best || RANK[levelOfMention(namedBest)] >= RANK[levelOfQuote(v5Best)]) {
       return { level: levelOfMention(namedBest), quote: namedBest.line, source: 'rules', unsure: false, advice };
@@ -175,7 +192,7 @@ export function levelForSkill(
   if (sr.status === 'missing' || directQuotes.length === 0 || substitute) {
     const contradicted =
       sr.matchResult?.status === 'CONTRADICTED' ||
-      (sr.evidence.length > 0 && sr.evidence.every((q) => isNotUsage(q.quote)));
+      (sr.evidence.length > 0 && sr.evidence.every((q) => isNotUsageOf(ids, q.quote)));
     return {
       level: contradicted ? 'contradicted' : 'missing',
       quote: contradicted ? sr.evidence[0]?.quote ?? null : null,
@@ -185,7 +202,7 @@ export function levelForSkill(
     };
   }
 
-  const usable = directQuotes.filter((q) => !isNotUsage(q.quote));
+  const usable = directQuotes.filter((q) => !isNotUsageOf(ids, q.quote));
   if (usable.length === 0) {
     return { level: 'contradicted', quote: directQuotes[0].quote, source: 'rules', unsure: false, advice };
   }

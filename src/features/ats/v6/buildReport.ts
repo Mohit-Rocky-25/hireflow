@@ -11,7 +11,7 @@ import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, type ListedCap } from './score';
 import { stepLevel } from './levels';
-import { findUnrecognizedTerms, type UnrecognizedTerm } from './unrecognized';
+import { findUnrecognizedTerms, unreadRequiredItems, type UnrecognizedTerm } from './unrecognized';
 import { qualityChecks, qualityScore } from './quality';
 import type { FixFirstItemV6, QualityCheck, RequirementRow, RoasterReportV6, ScoredTag } from './types';
 
@@ -118,6 +118,8 @@ function unrecognizedLimit(terms: UnrecognizedTerm[]): string {
   return `${head} ${absent} of them ${absent === 1 ? 'is' : 'are'} not in your resume, so the low end of the range counts ${absent === 1 ? 'it' : 'them'} as missing.`;
 }
 
+const MIN_QUOTED_REQUIRED = 3;
+
 /** Why the Fit score is not shown, or null when it can be. */
 export function withholdReason(x: {
   evidenceGuidance?: ApplicationGuidance;
@@ -125,16 +127,29 @@ export function withholdReason(x: {
   rowCount: number;
   requiredRowCount: number;
   unknownRequired: UnrecognizedTerm[];
+  /** Required rows backed by a quoted work or project line. */
+  quotedRequired?: number;
+  /** Required lines that name something HireFlow does not know. */
+  unreadRequired?: string[];
 }): string | null {
   if (x.domainTier === 'unsupported' && x.requiredRowCount < 3) {
     return x.rowCount === 0
       ? 'Not scored: HireFlow does not yet model this kind of job, and it found no skills in this post that it can score.'
       : 'Not scored: HireFlow does not yet model this kind of job, and the few skills it found are not enough for a fair score.';
   }
-  if (x.evidenceGuidance === 'Insufficient evidence to evaluate') {
+  // Unusual headings or paragraphs instead of bullets make a resume look hard to read, but when three or
+  // more Required skills are backed by its own work or project lines, it plainly was read.
+  const plainlyRead = x.domainTier !== 'unsupported' && ((x.quotedRequired ?? 0) >= MIN_QUOTED_REQUIRED ||
+    ((x.quotedRequired ?? 0) >= 2 && (x.quotedRequired ?? 0) * 2 >= x.requiredRowCount));
+  if (x.evidenceGuidance === 'Insufficient evidence to evaluate' && !plainlyRead) {
     return 'Not scored: HireFlow could not read enough of this post or resume to score the match honestly.';
   }
   if (x.rowCount === 0) return 'Not scored: HireFlow found no skills in this post that it can score.';
+  // A grade built from "Excel" alone would mislead someone applying for an HR job.
+  const unread = x.unreadRequired ?? [];
+  if (unread.length >= 2 && x.requiredRowCount < 3 && unread.length >= x.requiredRowCount) {
+    return `Not scored: HireFlow does not know most of what this post requires yet (${unread.slice(0, 5).join(', ')}), so a score would cover only the smaller part it can read.`;
+  }
   if (x.unknownRequired.length >= 3 && x.unknownRequired.length > x.requiredRowCount) {
     return `Not scored: most of what this post requires (${listTerms(x.unknownRequired)}) is not in HireFlow's skill list yet, so a score would cover only the smaller part it can read.`;
   }
@@ -234,6 +249,8 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     rowCount: rows.length,
     requiredRowCount,
     unknownRequired,
+    unreadRequired: unreadRequiredItems(lines, rows),
+    quotedRequired: scoredRows.filter((r) => r.tag === 'required' && r.resumeQuote && (r.level === 'work' || r.level === 'project')).length,
   });
   const withheld = withheldReason !== null;
   if (!withheld && input.domainTier === 'unsupported') {
@@ -245,7 +262,7 @@ export function buildRoasterReportV6(input: BuildReportInput): RoasterReportV6 {
     fit: { ...fitRange, grade, notEligible, withheld, withheldReason },
     guidance: withheld
       ? 'Insufficient evidence to evaluate'
-      : guidanceFromGrade(grade, notEligible, hasRequired, input.evidenceGuidance, input.domainTier, unknownRequiredMissing),
+      : guidanceFromGrade(grade, notEligible, hasRequired, undefined, input.domainTier, unknownRequiredMissing),
     quality: qualityScore(checks),
     counts: countLevels(scoredRows),
     eligibility,

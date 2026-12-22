@@ -7,7 +7,7 @@
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
-import { isBareSkillList, isNotUsage, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
+import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
@@ -79,9 +79,9 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>): 
   let evidenced = 0;
   let listedOnly = 0;
   const bareLines = new Set<string>();
-  for (const mentions of mentionIndex.values()) {
+  for (const [skillId, mentions] of mentionIndex) {
     for (const m of mentions) if (m.bareList) bareLines.add(m.line);
-    const used = mentions.filter((m) => !isNotUsage(m.line));
+    const used = mentions.filter((m) => !isNotUsageOf(new Set([skillId]), m.line));
     if (used.length === 0) continue;
     if (used.some((m) => !m.bareList && levelOfSection(m.section) !== 'listed')) evidenced++;
     else listedOnly++;

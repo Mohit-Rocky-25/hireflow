@@ -6,6 +6,7 @@
 // ============================================================
 
 import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy';
+import { isEverydayUse } from './everydayWords';
 import type { TaxonomySkill } from '../knowledge/taxonomy/types';
 
 /** Where a JD line sits. `skip` sections never produce requirements. */
@@ -229,7 +230,9 @@ export function scanSkillMentions(
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(clause)) !== null) {
-      raw.push({ skill, alias, start: m.index, end: m.index + m[0].length, ambiguousAccepted: false });
+      if (!isEverydayUse(skill.id, clause, m.index, m.index + m[0].length)) {
+        raw.push({ skill, alias, start: m.index, end: m.index + m[0].length, ambiguousAccepted: false });
+      }
       if (m[0].length === 0) re.lastIndex++;
     }
   }
@@ -245,7 +248,10 @@ export function scanSkillMentions(
           b.start <= a.start &&
           b.end >= a.end &&
           b.end - b.start > a.end - a.start &&
-          !(b.start === a.start && GENERIC_TAIL.test(clause.slice(a.end, b.end)))
+          // On a resume, "Embedded C" also names C itself.
+          !(opts.keepBrandTails && a.skill.id === 'c' && /embedded c$/i.test(clause.slice(b.start, b.end))) &&
+          // "SQL Server" is one product, not SQL plus a server.
+          !(b.start === a.start && b.skill.id !== 'sql_server' && GENERIC_TAIL.test(clause.slice(a.end, b.end)))
       )
   );
   // "Redis caching": the brand is the requirement; the generic "<noun> X" skill is the same requirement
@@ -254,6 +260,7 @@ export function scanSkillMentions(
   const isBrandTail = (brand: SkillMention, tail: SkillMention) => {
     // A longer mention that is itself a canonical skill name ("ETL Pipelines") is a real requirement.
     const tailText = clause.slice(tail.start, tail.end).toLowerCase().replace(/[^a-z0-9+#]/g, '');
+    if (tail.skill.id === 'sql_server') return false;
     if (tail.skill.canonical.toLowerCase().replace(/[^a-z0-9+#]/g, '') === tailText) return false;
     const between = clause.slice(brand.end, tail.end);
     const m = between.match(BRAND_ONLY_TAIL);
@@ -341,6 +348,12 @@ export function scanSkillMentions(
     const exactCase = surface === m.alias || surface === m.skill.canonical;
     if (!exactCase) continue;
     const before = clause.slice(Math.max(0, m.start - 24), m.start);
+    // "payroll in Zoho People and Excel": a capital inside a sentence is the product, unless it is the
+    // verb in a Title Case heading ("Ability To Excel In Sales").
+    if (m.skill.id === 'ms_excel' && surface === 'Excel' && /[a-z0-9,/&(]\s*$/.test(before) && !/\bto\s+$/i.test(before) && !/^\s+(?:in|at)\b/i.test(clause.slice(m.end))) {
+      accepted.push({ ...m, ambiguousAccepted: true });
+      continue;
+    }
     const coordinatedWithKnown = [...accepted, ...deferred.filter((d) => d !== m)].some((a) => {
       const gap = a.start >= m.end ? clause.slice(m.end, a.start) : a.end <= m.start ? clause.slice(a.end, m.start) : null;
       if (gap === null) return false;

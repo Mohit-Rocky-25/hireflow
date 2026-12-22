@@ -145,7 +145,7 @@
     {"id": "distributed_tracing", "canonical": "Distributed Tracing", "category": "devops", "aliases": ["Distributed Tracing", "Jaeger", "Zipkin"], "related": ["opentelemetry", "observability"]},
     {"id": "cloudwatch", "canonical": "CloudWatch", "category": "cloud", "aliases": ["CloudWatch", "Amazon CloudWatch"], "related": ["aws", "monitoring"]},
     {"id": "cdn", "canonical": "CDN", "category": "cloud", "aliases": ["CDN", "Cloudflare", "Akamai", "Fastly"], "related": ["web_vitals", "caching"]},
-    {"id": "storybook", "canonical": "Storybook", "category": "frontend", "aliases": ["Storybook", "Design System"], "related": ["react", "frontend"]},
+    {"id": "storybook", "canonical": "Storybook", "category": "frontend", "aliases": ["Storybook"], "related": ["react", "frontend"]},
     {"id": "pwa", "canonical": "PWA", "category": "frontend", "aliases": ["PWA", "Progressive Web App", "Service Workers"], "related": ["web_vitals", "html"]},
     {"id": "mobx", "canonical": "MobX", "category": "frontend", "aliases": ["MobX"], "related": ["react", "state_management"]},
     {"id": "grpc_protobuf", "canonical": "Protobuf", "category": "backend", "aliases": ["Protobuf", "Protocol Buffers"], "related": ["grpc", "microservices"]},
