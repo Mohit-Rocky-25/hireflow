@@ -7,52 +7,11 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Hyderabad/Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 23,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-salesforce-JR372173",
-      "title": "Director, Technical Consulting (Data & AI)",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, Hyderabad, Pune, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director--Technical-Consulting--AI---Data_JR372173",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "11a617be605d3a7c16e5b44386e463c63a1e0b5ccb1b292d1758f1dd6895a150",
-      "competencies": [
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "Cloud Architecture",
-        "ETL Pipelines",
-        "Webpack & Vite",
-        "Natural Language Processing",
-        "Security Compliance",
-        "Prometheus",
-        "AWS",
-        "Azure",
-        "Data Governance & Quality",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Data Modeling",
-        "Data Warehousing",
-        "Snowflake"
-      ],
-      "facts": {
-        "yearsMin": 15,
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-salesforce-JR368314",
       "title": "LMTS - Lead AI/ML Engineer (LLM Post-Training)",
@@ -398,6 +357,354 @@
       ],
       "facts": {
         "yearsMin": 18,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR369342",
+      "title": "Salesforce Technical Architect - B2B Commerce",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Salesforce-Technical-Architect---B2B-Commerce_JR369342",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "15c77e9da9abc8fca1927837fcc2b1fd5792ba9e3cc437a99ae5c3079ce66e88",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Release Management",
+        "Data Encryption & SSL/TLS",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "yearsMax": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR353962",
+      "title": "Salesforce DevOps - Technical Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-DevOps---Technical-Architect_JR353962",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "ddf9cd7b3d1737e453313df22e91c6b74b88131928f5bf805c2824a598a44384",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "Release Management",
+        "Git",
+        "CI/CD Pipelines",
+        "Azure",
+        "Jenkins",
+        "Ansible",
+        "Docker",
+        "End-to-End Testing",
+        "Performance & Load Testing",
+        "Code Review & Quality Standards",
+        "Scalable Logging & Monitoring"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR370474",
+      "title": "Senior Salesforce Developer/Consultant (Health Cloud)",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Senior-Salesforce-Developer-Consultant--Health-Cloud-_JR370474",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "54491785a587f22d44509e93343f52aba38b06f6bd7f032d3df7ec04768519e2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR369943-1",
+      "title": "Senior Technical Consultant – Salesforce Health Cloud | Healthcare Domain Experience Mandatory",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Senior-Technical-Consultant---Salesforce-Health-Cloud---Healthcare-Domain-Experience-Mandatory_JR369943-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "7ea93b5b7c39b17349a1e179a1baf4be14e5d4e5d51798ab07a295456158e61e",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR362399",
+      "title": "Technical Architect/Senior Technical Architect (Revenue/CPQ)",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Senior-Technical-Architect--Revenue-CPQ-_JR362399",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "f5a090ead781a52cfa2e773d77c7138a17c066e4364e06c76914a7ac109a174e",
+      "competencies": [
+        "typescript",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Object-Oriented Design",
+        "Generative AI",
+        "Natural Language Processing",
+        "Feature Engineering",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Git",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR369900",
+      "title": "Agentforce Technical Architect( Salesforce exp is a must)",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Agentforce-Technical-Architect--Salesforce-exp-is-a-must-_JR369900",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "9255c8cb59c17c484c24098e18c520be5f56530cda0c44da9c82ff92352cd681",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Object-Oriented Design",
+        "Generative AI",
+        "Release Management",
+        "OAuth2 & JWT",
+        "Data Encryption & SSL/TLS",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR351729",
+      "title": "Technical Architect — Tableau Next",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Technical-Architect---Tableau-Next_JR351729",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "4d6462e629b9ec0ec79c2370a0e36cba3973de06f08614950514e0116c4a6385",
+      "competencies": [
+        "aws",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "ETL Pipelines",
+        "Data Governance & Quality",
+        "Ansible",
+        "Cloud Architecture"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "Azure",
+        "Data Warehousing",
+        "Airflow"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR368748",
+      "title": "Salesforce Senior Technical Consultant (SF B2B Commerce Cloud exp mandatory)",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-Senior-Technical-Consultant--SF-B2B-Commerce-Cloud-exp-mandatory-_JR368748",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "0c6b7ce491ce43f24ff9a83b022fdfec788f67e1476f9c8f0fa1c8a46c2767a0",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Spring Boot",
+        "Java",
+        "Angular",
+        "React",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR343709-1",
+      "title": "Director - Technical Consulting  ( Financial Services Cloud  /Revenue Cloud / Comms Cloud  / Telecom )",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director---Technical-Consulting----Salesforce-Financial-Services-Cloud--_JR343709-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "a1ae752479df237810c9ac081817b70499308c04ee34c8fbb590d781f73e4ed9",
+      "competencies": [
+        "typescript",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Generative AI",
+        "Object-Oriented Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR368458",
+      "title": "Salesforce Technical Architect-Healthcare Domain (SF Tech Arch exp mandatory)",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Salesforce-Technical-Architect-Healthcare-Domain--SF-Tech-Arch-exp-mandatory-_JR368458",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "648c323f8b6ed30567dcbf0406279e10a038e03d07f7b50d6fbe46f456f8ff29",
+      "competencies": [
+        "java",
+        "typescript",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Java",
+        "HTML5",
+        "JavaScript",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR355716",
+      "title": "Salesforce Technical Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Salesforce-Technical-Architect_JR355716",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "205af514ea38344d15b24aadc3264c247cdae17139b898b90ffcb717cb7368fe",
+      "competencies": [
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Object-Oriented Design",
+        "Feature Engineering",
+        "OAuth2 & JWT",
+        "Release Management",
+        "Data Encryption & SSL/TLS",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "yearsMax": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR368509-1",
+      "title": "Senior Technical Consultant - Loyalty Cloud",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Senior-Technical-Consultant---Loyalty-Cloud_JR368509-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "1e940a544885125efebee9ea204879762330abf3b67db0c5e9be44457dc00593",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Spring Boot",
+        "Java",
+        "Angular",
+        "React",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
         "employment": "Full time"
       }
     }

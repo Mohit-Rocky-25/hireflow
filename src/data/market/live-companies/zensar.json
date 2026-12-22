@@ -7,8 +7,11 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 9,
+  "noSkillIds": [
+    "orc-fa-etvl-saasfaprod1-154074"
+  ],
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -176,24 +179,6 @@
         "Generative AI"
       ],
       "facts": {}
-    },
-    {
-      "id": "orc-fa-etvl-saasfaprod1-154074",
-      "title": "Business Analyst || Murex Developer || India",
-      "level": "Mid-Level",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154074",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2215d0f9a5aedefdb2ba945aad0e8f2c642b1b2fb69c8ea12ba8022d0dc5e8da",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2
-      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-153559_3",

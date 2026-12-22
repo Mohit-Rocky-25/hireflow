@@ -7,8 +7,8 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 60,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 36,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -104,83 +104,6 @@
       }
     },
     {
-      "id": "sr-744000168448664",
-      "title": "eAxle validation engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168448664",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "74167b4b22a5d72623b30920e29a9099394953c2f1fa7aa4f265dc7e419ded55",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168444873",
-      "title": "eAxle validation engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168444873",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "74167b4b22a5d72623b30920e29a9099394953c2f1fa7aa4f265dc7e419ded55",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168439055",
-      "title": "eAxle validation engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168439055",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "74167b4b22a5d72623b30920e29a9099394953c2f1fa7aa4f265dc7e419ded55",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168425883",
-      "title": "eAxle System engineer_Thermal system",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168425883",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3e90bc66be6295bb5a3a1c0d7a50e15289c43f083d4934d4d5ffb3a0f82dcce2",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000168222449",
       "title": "AWS DevOps Support for BHC APAC - HC",
       "level": "Unspecified",
@@ -260,90 +183,6 @@
       }
     },
     {
-      "id": "sr-744000168044794",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044794",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168044878",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044878",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168044848",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044848",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168044808",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044808",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000168044698",
       "title": "Senior Thermal Simulation Engineer",
       "level": "Senior",
@@ -367,132 +206,6 @@
       }
     },
     {
-      "id": "sr-744000168044628",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044628",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168043448",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168043448",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168043328",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168043328",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168043178",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168043178",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168043038",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168043038",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168042998",
-      "title": "Calibration Engineer - ADAS Application",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168042998",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "93a879c8109c226b6b41347c62f90a448dc72e40703c56b6deb413b55b38d823",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000167864638",
       "title": "Senior Technical lead for microcontroller/SoC hardware application development",
       "level": "Lead",
@@ -510,25 +223,6 @@
       ],
       "facts": {
         "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167862639",
-      "title": "Product Certification Engineer – Power tools",
-      "level": "Senior",
-      "location": "Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167862639",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c1d3d2ab4ec54fa1398ddeeb88ed9391769e58686209c598de0c3ca0de60566c",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 5,
         "employment": "Full-time"
       }
     },
@@ -864,24 +558,6 @@
       }
     },
     {
-      "id": "sr-744000167191448",
-      "title": "System test Engineer Electrification",
-      "level": "Unspecified",
-      "location": "coimbatore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167191448",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "bf0ce096c9d3ac9c6d75b0c00e388b3ef7c2c55a246b6e5dfb0b63f5a2e00cce",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000167185446",
       "title": "EAD2-JD004 Senior Drive Software Engineer",
       "level": "Senior",
@@ -1016,26 +692,6 @@
         "Python"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167100069",
-      "title": "IN_RBIN_Senior Engineer - Fire Safety Officer_NaP/HSE",
-      "level": "Senior",
-      "location": "Nashik, Maharashtra, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167100069",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "eaffb4a9f9bd9d59f2d8a122d2e22d24b2e648e48b11bd001a17a1734d8c2b9f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1178,139 +834,6 @@
         "System Design"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167088911",
-      "title": "Application SW Developer (Model-based) for Steering Platform",
-      "level": "Unspecified",
-      "location": "coimbatore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167088911",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6b9e85bcb22e992a3b4e3e859ede4dbc04594cbc1f43894bb4e426122cd980ef",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167088918",
-      "title": "BMS Hardware Engineer (Analog)",
-      "level": "Unspecified",
-      "location": "Coimbatore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167088918",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d982ae2e2b755aaea89b0845e1367b21798008a345c79fc4eb3143ffd4f92ea8",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167086497",
-      "title": "PLC Automation Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167086497",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a332fcadb22cade3e971156b18e336c8c83749ce728294055ccaa34ac7c12456",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167087219",
-      "title": "PLC Automation Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167087219",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a332fcadb22cade3e971156b18e336c8c83749ce728294055ccaa34ac7c12456",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167087169",
-      "title": "PLC Automation Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167087169",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a332fcadb22cade3e971156b18e336c8c83749ce728294055ccaa34ac7c12456",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167086589",
-      "title": "PLC Automation Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167086589",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a332fcadb22cade3e971156b18e336c8c83749ce728294055ccaa34ac7c12456",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167086409",
-      "title": "PLC Automation Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167086409",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a332fcadb22cade3e971156b18e336c8c83749ce728294055ccaa34ac7c12456",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },

@@ -7,28 +7,9 @@
   "sector": "Tech Career Education & Software Engineering Upskilling",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "sr-108121718",
-      "title": "Software Engineer",
-      "level": "Unspecified",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/interviewbit/108121718",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "c967d57468ef2874db9eb11a73aebacd20a23892cbc20f746dde34c4c3e5252b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    }
-  ]
+  "roles": []
 }

@@ -7,50 +7,23 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 34,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 24,
+  "noSkillIds": [
+    "orc-hdjq-26015742",
+    "orc-hdjq-26013310",
+    "orc-hdjq-26013214",
+    "orc-hdjq-26014831",
+    "orc-hdjq-26013854",
+    "orc-hdjq-26012540",
+    "orc-hdjq-26012839",
+    "orc-hdjq-26013164",
+    "orc-hdjq-26012273",
+    "orc-hdjq-26011979"
+  ],
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "orc-hdjq-26015742",
-      "title": "Senior Engineer/Assistant Manager",
-      "level": "Engineering Manager",
-      "location": "Pune, India",
-      "workplaceType": "on-site",
-      "department": "Industry Overlay",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015742",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c703d05c1d6fc82f64ce94efb5a5a144ee45eb2a2f1f182f15604c278c14d245",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013310",
-      "title": "Senior Engineer/Assistant Manager - Commodity",
-      "level": "Engineering Manager",
-      "location": "Chennai, India",
-      "workplaceType": "hybrid",
-      "department": "Commodity Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013310",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c57e9c2d92f2722460c8809caefb1bab887f4281eb8c50b8e2de45b7ff3f4616",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full time"
-      }
-    },
     {
       "id": "orc-hdjq-26015561",
       "title": "Firmware Development Engineer",
@@ -76,44 +49,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013214",
-      "title": "Senior Engineer - Application Engineering",
-      "level": "Senior",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "department": "Applications & Systems Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013214",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a2d9eec64306ff477380dcedabbd169dd909d86e390d981e4af34892bfdf0b2b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26014831",
-      "title": "Documentation Engineer",
-      "level": "Unspecified",
-      "location": "Pune, India",
-      "workplaceType": "on-site",
-      "department": "Document Control",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014831",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3f81eb35652050042e92ecee53a92aa1bfb21b51aab0d540734ff0062179e2d7",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
         "employment": "Full time"
       }
     },
@@ -408,27 +343,6 @@
       }
     },
     {
-      "id": "orc-hdjq-26013854",
-      "title": "DCS Engineer",
-      "level": "Mid-Level",
-      "location": "Mumbai, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013854",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "57c19313c6ef5e7cbf3d8bec1547343f7bf8a18a7feadef855fb0cebc4ae4eb5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5,
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26013940",
       "title": "Service Engineer/Technician",
       "level": "Mid-Level",
@@ -449,25 +363,6 @@
         "yearsMin": 3,
         "yearsMax": 5,
         "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26012540",
-      "title": "Documentation Engineer",
-      "level": "Unspecified",
-      "location": "Pune, India",
-      "workplaceType": "on-site",
-      "department": "Document Control",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012540",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3f81eb35652050042e92ecee53a92aa1bfb21b51aab0d540734ff0062179e2d7",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
         "employment": "Full time"
       }
     },
@@ -657,48 +552,6 @@
       }
     },
     {
-      "id": "orc-hdjq-26012839",
-      "title": "Senior Engineer/Assistant Manager - Project Management",
-      "level": "Engineering Manager",
-      "location": "Chennai, India",
-      "workplaceType": "hybrid",
-      "department": "Services Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012839",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "865093f1aeff2583d629c758016f412dc7bc9edae733d30da77d72e6112e7cfc",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013164",
-      "title": "Engineer - Automation Proposals",
-      "level": "Senior",
-      "location": "Mumbai, India",
-      "workplaceType": "on-site",
-      "department": "Field Account Manager",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013164",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "afbcd92171478edf2f058323fca0b691418f2706cf0f76755157d4ac1f435119",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26013078",
       "title": "Steam Turbine Engineer",
       "level": "Mid-Level",
@@ -722,26 +575,6 @@
       }
     },
     {
-      "id": "orc-hdjq-26012273",
-      "title": "BOM Engineer",
-      "level": "Unspecified",
-      "location": "Chennai, India",
-      "workplaceType": "hybrid",
-      "department": "Applications & Systems Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012273",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2b517b3eb19ce13586d89a30ea9d6efff4732b18c3cdd06a5ec18062e2fac212",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26011215",
       "title": "Steam Turbine Engineer",
       "level": "Mid-Level",
@@ -761,27 +594,6 @@
       ],
       "facts": {
         "yearsMin": 4,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26011979",
-      "title": "Technical Lead-DCS",
-      "level": "Lead",
-      "location": "Mumbai, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011979",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3f7308a72e5bd96677c6553c58a8c29ef79282c140ea5cc9fe95a86fff563b58",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
         "employment": "Full time"
       }
     },

@@ -1,15 +1,15 @@
 {
   "brief-ab-experimentation": {
-    "liveRoleCount": 70,
-    "employerCount": 29,
+    "liveRoleCount": 79,
+    "employerCount": 31,
     "topMatchedSkills": [
       "Statistical Analysis & A/B Testing",
       "FastAPI",
       "Database Transactions"
     ],
     "skillRoleCounts": {
-      "Statistical Analysis & A/B Testing": 55,
-      "FastAPI": 12,
+      "Statistical Analysis & A/B Testing": 61,
+      "FastAPI": 15,
       "Database Transactions": 5
     },
     "generalSkills": [
@@ -20,8 +20,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-analytics-clickhouse": {
-    "liveRoleCount": 218,
-    "employerCount": 55,
+    "liveRoleCount": 220,
+    "employerCount": 56,
     "topMatchedSkills": [
       "Kafka",
       "Node.js",
@@ -30,9 +30,9 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "Node.js": 80,
+      "Node.js": 81,
       "Real-Time Analytics": 53,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -42,7 +42,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-api-gateway-scratch": {
-    "liveRoleCount": 292,
+    "liveRoleCount": 296,
     "employerCount": 74,
     "topMatchedSkills": [
       "Prometheus",
@@ -52,9 +52,9 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Performance & Load Testing": 28,
-      "API Gateway": 23,
-      "Load Balancing": 11,
+      "Performance & Load Testing": 29,
+      "API Gateway": 25,
+      "Load Balancing": 12,
       "Rate Limiting & Throttling": 2
     },
     "generalSkills": [
@@ -64,13 +64,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-api-sdk-design": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Data Modeling",
@@ -93,7 +93,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-canary-deployment": {
-    "liveRoleCount": 397,
+    "liveRoleCount": 399,
     "employerCount": 73,
     "topMatchedSkills": [
       "Prometheus",
@@ -102,7 +102,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Kubernetes": 238,
+      "Kubernetes": 240,
       "Helm": 19
     },
     "generalSkills": [
@@ -113,7 +113,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-cdc-pipeline": {
-    "liveRoleCount": 206,
+    "liveRoleCount": 208,
     "employerCount": 58,
     "topMatchedSkills": [
       "Kafka",
@@ -122,8 +122,8 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
-      "Elasticsearch": 53
+      "PostgreSQL": 85,
+      "Elasticsearch": 54
     },
     "generalSkills": [
       "Docker",
@@ -134,14 +134,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-ci-cd-from-scratch": {
-    "liveRoleCount": 301,
+    "liveRoleCount": 308,
     "employerCount": 69,
     "topMatchedSkills": [
       "CI/CD Pipelines",
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
+      "CI/CD Pipelines": 303,
       "WebSockets": 11
     },
     "generalSkills": [
@@ -152,13 +152,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-compiler-interpreter": {
-    "liveRoleCount": 28,
-    "employerCount": 19,
+    "liveRoleCount": 29,
+    "employerCount": 20,
     "topMatchedSkills": [
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Algorithms",
@@ -167,8 +167,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-computer-vision-api": {
-    "liveRoleCount": 92,
-    "employerCount": 43,
+    "liveRoleCount": 97,
+    "employerCount": 44,
     "topMatchedSkills": [
       "MLOps",
       "Performance & Load Testing",
@@ -176,9 +176,9 @@
       "Computer Vision"
     ],
     "skillRoleCounts": {
-      "MLOps": 51,
-      "Performance & Load Testing": 28,
-      "FastAPI": 12,
+      "MLOps": 52,
+      "Performance & Load Testing": 29,
+      "FastAPI": 15,
       "Computer Vision": 9
     },
     "generalSkills": [
@@ -204,17 +204,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-credit-risk-model": {
-    "liveRoleCount": 87,
-    "employerCount": 32,
+    "liveRoleCount": 91,
+    "employerCount": 33,
     "topMatchedSkills": [
       "MLOps",
       "Pandas",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "MLOps": 51,
+      "MLOps": 52,
       "Pandas": 38,
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "Machine Learning",
@@ -223,17 +223,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-data-quality-framework": {
-    "liveRoleCount": 100,
-    "employerCount": 43,
+    "liveRoleCount": 102,
+    "employerCount": 44,
     "topMatchedSkills": [
       "MLOps",
       "Pandas",
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "MLOps": 51,
+      "MLOps": 52,
       "Pandas": 38,
-      "Data Governance & Quality": 21
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Python",
@@ -259,7 +259,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-devsecops-pipeline": {
-    "liveRoleCount": 396,
+    "liveRoleCount": 399,
     "employerCount": 73,
     "topMatchedSkills": [
       "Kubernetes",
@@ -268,12 +268,12 @@
       "Web Security & OWASP"
     ],
     "skillRoleCounts": {
-      "Kubernetes": 238,
-      "OAuth2 & JWT": 155,
+      "Kubernetes": 240,
+      "OAuth2 & JWT": 163,
       "DevSecOps": 38,
-      "Web Security & OWASP": 38,
-      "GitHub Actions": 28,
-      "Vulnerability Scanning": 17
+      "Web Security & OWASP": 31,
+      "GitHub Actions": 30,
+      "Vulnerability Scanning": 18
     },
     "generalSkills": [
       "Docker"
@@ -281,8 +281,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-dist-cache-rust": {
-    "liveRoleCount": 98,
-    "employerCount": 33,
+    "liveRoleCount": 99,
+    "employerCount": 34,
     "topMatchedSkills": [
       "Redis",
       "Performance & Load Testing",
@@ -290,7 +290,7 @@
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Caching Strategies": 12
     },
     "generalSkills": [
@@ -301,7 +301,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-dist-rate-limiter": {
-    "liveRoleCount": 332,
+    "liveRoleCount": 333,
     "employerCount": 74,
     "topMatchedSkills": [
       "Prometheus",
@@ -313,7 +313,7 @@
       "Prometheus": 255,
       "Redis": 63,
       "gRPC": 42,
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Rate Limiting & Throttling": 2
     },
     "generalSkills": [
@@ -323,16 +323,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-embedding-search-engine": {
-    "liveRoleCount": 27,
+    "liveRoleCount": 30,
     "employerCount": 19,
     "topMatchedSkills": [
-      "Vector Search & Embeddings",
       "FastAPI",
+      "Vector Search & Embeddings",
       "Database Indexing & Query Tuning"
     ],
     "skillRoleCounts": {
+      "FastAPI": 15,
       "Vector Search & Embeddings": 13,
-      "FastAPI": 12,
       "Database Indexing & Query Tuning": 4
     },
     "generalSkills": [
@@ -342,8 +342,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-event-driven-saas": {
-    "liveRoleCount": 216,
-    "employerCount": 55,
+    "liveRoleCount": 218,
+    "employerCount": 56,
     "topMatchedSkills": [
       "Kafka",
       "PostgreSQL",
@@ -352,9 +352,9 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      ".NET": 26
+      ".NET": 27
     },
     "generalSkills": [
       "C#",
@@ -364,7 +364,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-event-recon": {
-    "liveRoleCount": 208,
+    "liveRoleCount": 211,
     "employerCount": 57,
     "topMatchedSkills": [
       "Kafka",
@@ -374,8 +374,8 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
-      "Spring Boot": 49,
+      "PostgreSQL": 85,
+      "Spring Boot": 52,
       "Database Migrations": 3
     },
     "generalSkills": [
@@ -386,15 +386,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-event-sourcing": {
-    "liveRoleCount": 148,
+    "liveRoleCount": 150,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
       "Node.js"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80
+      "PostgreSQL": 85,
+      "Node.js": 81
     },
     "generalSkills": [
       "Concurrency & Multithreading",
@@ -405,16 +405,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-feature-flag-platform": {
-    "liveRoleCount": 179,
-    "employerCount": 54,
+    "liveRoleCount": 184,
+    "employerCount": 56,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Redis"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
+      "React": 86,
+      "PostgreSQL": 85,
       "Redis": 63
     },
     "generalSkills": [
@@ -425,8 +425,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-fraud-detection-ml": {
-    "liveRoleCount": 193,
-    "employerCount": 50,
+    "liveRoleCount": 197,
+    "employerCount": 51,
     "topMatchedSkills": [
       "Kafka",
       "Redis",
@@ -436,8 +436,8 @@
     "skillRoleCounts": {
       "Kafka": 111,
       "Redis": 63,
-      "MLOps": 51,
-      "FastAPI": 12
+      "MLOps": 52,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -446,18 +446,18 @@
     "computedAt": "2026-12-22"
   },
   "brief-fullstack-ecommerce": {
-    "liveRoleCount": 177,
+    "liveRoleCount": 183,
     "employerCount": 56,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "End-to-End Testing",
       "Prisma"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
-      "End-to-End Testing": 29,
+      "React": 86,
+      "PostgreSQL": 85,
+      "End-to-End Testing": 30,
       "Prisma": 3
     },
     "generalSkills": [
@@ -467,15 +467,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-genai-code-reviewer": {
-    "liveRoleCount": 50,
-    "employerCount": 23,
+    "liveRoleCount": 46,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Web Security & OWASP",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "Web Security & OWASP": 38,
-      "FastAPI": 12
+      "Web Security & OWASP": 31,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Data Modeling",
@@ -486,13 +486,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-gitignore-lsp": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Algorithms",
@@ -501,7 +501,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-gitops-registry": {
-    "liveRoleCount": 397,
+    "liveRoleCount": 399,
     "employerCount": 73,
     "topMatchedSkills": [
       "Prometheus",
@@ -510,7 +510,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Kubernetes": 238,
+      "Kubernetes": 240,
       "Helm": 19
     },
     "generalSkills": [
@@ -520,8 +520,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-gpu-accelerated-inference": {
-    "liveRoleCount": 64,
-    "employerCount": 34,
+    "liveRoleCount": 68,
+    "employerCount": 35,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "PyTorch",
@@ -529,9 +529,9 @@
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "PyTorch": 23,
-      "FastAPI": 12,
+      "FastAPI": 15,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -541,16 +541,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-graph-analysis": {
-    "liveRoleCount": 44,
-    "employerCount": 25,
+    "liveRoleCount": 48,
+    "employerCount": 27,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "FastAPI",
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
-      "FastAPI": 12,
+      "Performance & Load Testing": 29,
+      "FastAPI": 15,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -561,7 +561,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-graphql-federation": {
-    "liveRoleCount": 170,
+    "liveRoleCount": 172,
     "employerCount": 49,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -569,8 +569,8 @@
       "GraphQL"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "GraphQL": 30
     },
     "generalSkills": [
@@ -581,7 +581,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-graphql-to-sql-compiler": {
-    "liveRoleCount": 194,
+    "liveRoleCount": 197,
     "employerCount": 53,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -590,10 +590,10 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "GraphQL": 30,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "SQL",
@@ -602,7 +602,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-high-throughput-logging": {
-    "liveRoleCount": 296,
+    "liveRoleCount": 297,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -612,8 +612,8 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Elasticsearch": 53,
-      "Performance & Load Testing": 28,
+      "Elasticsearch": 54,
+      "Performance & Load Testing": 29,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -623,17 +623,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-homomorphic-encryption": {
-    "liveRoleCount": 146,
-    "employerCount": 49,
+    "liveRoleCount": 154,
+    "employerCount": 51,
     "topMatchedSkills": [
       "PostgreSQL",
       "Data Encryption & SSL/TLS",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Data Encryption & SSL/TLS": 58,
-      "FastAPI": 12
+      "PostgreSQL": 85,
+      "Data Encryption & SSL/TLS": 62,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -643,16 +643,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-interview-prep-ai": {
-    "liveRoleCount": 96,
-    "employerCount": 38,
+    "liveRoleCount": 102,
+    "employerCount": 41,
     "topMatchedSkills": [
       "React",
       "FastAPI",
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "FastAPI": 12,
+      "React": 86,
+      "FastAPI": 15,
       "WebSockets": 11
     },
     "generalSkills": [
@@ -663,14 +663,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-knowledge-graph": {
-    "liveRoleCount": 13,
-    "employerCount": 7,
+    "liveRoleCount": 16,
+    "employerCount": 8,
     "topMatchedSkills": [
       "FastAPI",
       "Neo4j"
     ],
     "skillRoleCounts": {
-      "FastAPI": 12,
+      "FastAPI": 15,
       "Neo4j": 1
     },
     "generalSkills": [
@@ -682,7 +682,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-kubernetes-operator": {
-    "liveRoleCount": 288,
+    "liveRoleCount": 290,
     "employerCount": 63,
     "topMatchedSkills": [
       "Kubernetes",
@@ -690,8 +690,8 @@
       "Helm"
     ],
     "skillRoleCounts": {
-      "Kubernetes": 238,
-      "PostgreSQL": 84,
+      "Kubernetes": 240,
+      "PostgreSQL": 85,
       "Helm": 19
     },
     "generalSkills": [
@@ -702,8 +702,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-agent-workflow": {
-    "liveRoleCount": 96,
-    "employerCount": 34,
+    "liveRoleCount": 100,
+    "employerCount": 36,
     "topMatchedSkills": [
       "Redis",
       "Distributed Tracing",
@@ -711,8 +711,8 @@
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Distributed Tracing": 30,
-      "FastAPI": 12
+      "Distributed Tracing": 31,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -721,7 +721,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-evaluation-framework": {
-    "liveRoleCount": 326,
+    "liveRoleCount": 331,
     "employerCount": 72,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -730,9 +730,9 @@
       "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Web Security & OWASP": 38,
-      "GitHub Actions": 28,
+      "CI/CD Pipelines": 303,
+      "Web Security & OWASP": 31,
+      "GitHub Actions": 30,
       "Vector Search & Embeddings": 13
     },
     "generalSkills": [
@@ -741,7 +741,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-finetuning-peft": {
-    "liveRoleCount": 165,
+    "liveRoleCount": 163,
     "employerCount": 57,
     "topMatchedSkills": [
       "Natural Language Processing",
@@ -750,8 +750,8 @@
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Natural Language Processing": 127,
-      "MLOps": 51,
+      "Natural Language Processing": 125,
+      "MLOps": 52,
       "PyTorch": 23,
       "Memory Profiling & Optimization": 5
     },
@@ -762,7 +762,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-finetuning-rlhf": {
-    "liveRoleCount": 161,
+    "liveRoleCount": 159,
     "employerCount": 56,
     "topMatchedSkills": [
       "Natural Language Processing",
@@ -770,8 +770,8 @@
       "PyTorch"
     ],
     "skillRoleCounts": {
-      "Natural Language Processing": 127,
-      "MLOps": 51,
+      "Natural Language Processing": 125,
+      "MLOps": 52,
       "PyTorch": 23
     },
     "generalSkills": [
@@ -782,7 +782,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-gateway": {
-    "liveRoleCount": 315,
+    "liveRoleCount": 318,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -793,8 +793,8 @@
     "skillRoleCounts": {
       "Prometheus": 255,
       "Redis": 63,
-      "LangChain": 27,
-      "FastAPI": 12,
+      "LangChain": 29,
+      "FastAPI": 15,
       "Rate Limiting & Throttling": 2
     },
     "generalSkills": [
@@ -804,7 +804,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-load-balancer": {
-    "liveRoleCount": 279,
+    "liveRoleCount": 281,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -813,8 +813,8 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Performance & Load Testing": 28,
-      "Load Balancing": 11
+      "Performance & Load Testing": 29,
+      "Load Balancing": 12
     },
     "generalSkills": [
       "Docker",
@@ -824,7 +824,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-message-queue": {
-    "liveRoleCount": 70,
+    "liveRoleCount": 71,
     "employerCount": 30,
     "topMatchedSkills": [
       "gRPC",
@@ -832,7 +832,7 @@
     ],
     "skillRoleCounts": {
       "gRPC": 42,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -841,8 +841,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-micro-frontend-shell": {
-    "liveRoleCount": 108,
-    "employerCount": 43,
+    "liveRoleCount": 113,
+    "employerCount": 44,
     "topMatchedSkills": [
       "React",
       "End-to-End Testing",
@@ -850,8 +850,8 @@
       "Microfrontends"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "End-to-End Testing": 29,
+      "React": 86,
+      "End-to-End Testing": 30,
       "Tailwind CSS": 10,
       "Microfrontends": 1,
       "Webpack": 1
@@ -862,8 +862,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-mlops-platform": {
-    "liveRoleCount": 160,
-    "employerCount": 53,
+    "liveRoleCount": 167,
+    "employerCount": 54,
     "topMatchedSkills": [
       "PostgreSQL",
       "MLOps",
@@ -871,10 +871,10 @@
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "MLOps": 51,
-      "GitHub Actions": 28,
-      "FastAPI": 12
+      "PostgreSQL": 85,
+      "MLOps": 52,
+      "GitHub Actions": 30,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -884,7 +884,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-mobile-flutter-prod": {
-    "liveRoleCount": 40,
+    "liveRoleCount": 45,
     "employerCount": 22,
     "topMatchedSkills": [
       "GitHub Actions",
@@ -892,8 +892,8 @@
       "Mobile App Deployment"
     ],
     "skillRoleCounts": {
-      "GitHub Actions": 28,
-      "FastAPI": 12,
+      "GitHub Actions": 30,
+      "FastAPI": 15,
       "Mobile App Deployment": 1
     },
     "generalSkills": [
@@ -902,17 +902,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-multimodal-ai-app": {
-    "liveRoleCount": 44,
+    "liveRoleCount": 47,
     "employerCount": 26,
     "topMatchedSkills": [
       "PyTorch",
-      "Vector Search & Embeddings",
-      "FastAPI"
+      "FastAPI",
+      "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
       "PyTorch": 23,
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Docker",
@@ -923,7 +923,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-notification-service": {
-    "liveRoleCount": 231,
+    "liveRoleCount": 235,
     "employerCount": 58,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -932,11 +932,11 @@
       "Integration Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "Redis": 63,
-      "Integration Testing": 47,
-      "Message Queuing Patterns": 31,
+      "Integration Testing": 50,
+      "Message Queuing Patterns": 30,
       "RabbitMQ": 10
     },
     "generalSkills": [
@@ -946,7 +946,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-observability-sdk": {
-    "liveRoleCount": 288,
+    "liveRoleCount": 299,
     "employerCount": 68,
     "topMatchedSkills": [
       "Grafana",
@@ -955,10 +955,10 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Grafana": 222,
+      "Grafana": 232,
       "gRPC": 42,
-      "Distributed Tracing": 30,
-      "Performance & Load Testing": 28
+      "Distributed Tracing": 31,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -967,18 +967,18 @@
     "computedAt": "2026-12-22"
   },
   "brief-offline-first-sync": {
-    "liveRoleCount": 196,
-    "employerCount": 53,
+    "liveRoleCount": 202,
+    "employerCount": 55,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Node.js",
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
-      "Node.js": 80,
+      "React": 86,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "WebSockets": 11,
       "Client-Side Caching": 2
     },
@@ -989,7 +989,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-opentelemetry-observability": {
-    "liveRoleCount": 301,
+    "liveRoleCount": 311,
     "employerCount": 65,
     "topMatchedSkills": [
       "Grafana",
@@ -998,10 +998,10 @@
       "Distributed Tracing"
     ],
     "skillRoleCounts": {
-      "Grafana": 222,
+      "Grafana": 232,
       "Real-Time Analytics": 53,
       "gRPC": 42,
-      "Distributed Tracing": 30
+      "Distributed Tracing": 31
     },
     "generalSkills": [
       "Docker",
@@ -1011,7 +1011,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-osint-data-platform": {
-    "liveRoleCount": 151,
+    "liveRoleCount": 156,
     "employerCount": 47,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -1020,10 +1020,10 @@
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "End-to-End Testing": 29,
-      "FastAPI": 12
+      "End-to-End Testing": 30,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1047,8 +1047,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-personalization-engine": {
-    "liveRoleCount": 212,
-    "employerCount": 53,
+    "liveRoleCount": 216,
+    "employerCount": 54,
     "topMatchedSkills": [
       "Kafka",
       "Redis",
@@ -1059,8 +1059,8 @@
       "Kafka": 111,
       "Redis": 63,
       "Real-Time Analytics": 53,
-      "MLOps": 51,
-      "FastAPI": 12
+      "MLOps": 52,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1069,15 +1069,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-privacy-preserving-ml": {
-    "liveRoleCount": 114,
-    "employerCount": 38,
+    "liveRoleCount": 120,
+    "employerCount": 39,
     "topMatchedSkills": [
       "Statistical Analysis & A/B Testing",
       "gRPC",
       "PyTorch"
     ],
     "skillRoleCounts": {
-      "Statistical Analysis & A/B Testing": 55,
+      "Statistical Analysis & A/B Testing": 61,
       "gRPC": 42,
       "PyTorch": 23
     },
@@ -1088,8 +1088,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-progressive-web-app": {
-    "liveRoleCount": 137,
-    "employerCount": 42,
+    "liveRoleCount": 142,
+    "employerCount": 45,
     "topMatchedSkills": [
       "React",
       "Node.js",
@@ -1097,8 +1097,8 @@
       "Client-Side Caching"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "Node.js": 80,
+      "React": 86,
+      "Node.js": 81,
       "Caching Strategies": 12,
       "Client-Side Caching": 2
     },
@@ -1125,17 +1125,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-rag-vector-search": {
-    "liveRoleCount": 100,
+    "liveRoleCount": 104,
     "employerCount": 44,
     "topMatchedSkills": [
       "PostgreSQL",
-      "Vector Search & Embeddings",
-      "FastAPI"
+      "FastAPI",
+      "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "PostgreSQL": 85,
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Docker",
@@ -1146,7 +1146,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-react-native-offline": {
-    "liveRoleCount": 148,
+    "liveRoleCount": 150,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -1154,8 +1154,8 @@
       "React Native"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "React Native": 2
     },
     "generalSkills": [
@@ -1165,18 +1165,18 @@
     "computedAt": "2026-12-22"
   },
   "brief-realtime-analytics-dashboard": {
-    "liveRoleCount": 215,
-    "employerCount": 55,
+    "liveRoleCount": 221,
+    "employerCount": 57,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Node.js",
       "Redis"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
-      "Node.js": 80,
+      "React": 86,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "Redis": 63,
       "WebSockets": 11
     },
@@ -1203,8 +1203,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-realtime-collab": {
-    "liveRoleCount": 160,
-    "employerCount": 48,
+    "liveRoleCount": 166,
+    "employerCount": 49,
     "topMatchedSkills": [
       "React",
       "Node.js",
@@ -1212,9 +1212,9 @@
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "Node.js": 80,
-      "End-to-End Testing": 29,
+      "React": 86,
+      "Node.js": 81,
+      "End-to-End Testing": 30,
       "WebSockets": 11,
       "Client-Side Caching": 2
     },
@@ -1225,8 +1225,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-realtime-stock-platform": {
-    "liveRoleCount": 241,
-    "employerCount": 54,
+    "liveRoleCount": 245,
+    "employerCount": 57,
     "topMatchedSkills": [
       "Kafka",
       "React",
@@ -1235,7 +1235,7 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "React": 82,
+      "React": 86,
       "Redis": 63,
       "Real-Time Analytics": 53,
       "WebSockets": 11
@@ -1247,20 +1247,20 @@
     "computedAt": "2026-12-22"
   },
   "brief-recommendation-engine": {
-    "liveRoleCount": 156,
+    "liveRoleCount": 160,
     "employerCount": 51,
     "topMatchedSkills": [
       "PostgreSQL",
       "Redis",
       "PyTorch",
-      "Vector Search & Embeddings"
+      "FastAPI"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
       "PyTorch": 23,
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Python",
@@ -1269,8 +1269,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-schema-registry": {
-    "liveRoleCount": 181,
-    "employerCount": 53,
+    "liveRoleCount": 185,
+    "employerCount": 54,
     "topMatchedSkills": [
       "Kafka",
       "PostgreSQL",
@@ -1278,8 +1278,8 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
-      "FastAPI": 12
+      "PostgreSQL": 85,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1306,15 +1306,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-semantic-kernel-agent": {
-    "liveRoleCount": 23,
+    "liveRoleCount": 26,
     "employerCount": 16,
     "topMatchedSkills": [
-      "Vector Search & Embeddings",
-      "FastAPI"
+      "FastAPI",
+      "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Data Modeling",
@@ -1325,7 +1325,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-serverless-backend": {
-    "liveRoleCount": 179,
+    "liveRoleCount": 185,
     "employerCount": 53,
     "topMatchedSkills": [
       "Terraform",
@@ -1334,10 +1334,10 @@
       "DynamoDB"
     ],
     "skillRoleCounts": {
-      "Terraform": 130,
-      "Message Queuing Patterns": 31,
-      "Serverless": 20,
-      "DynamoDB": 13
+      "Terraform": 132,
+      "Message Queuing Patterns": 30,
+      "Serverless": 21,
+      "DynamoDB": 17
     },
     "generalSkills": [
       "AWS",
@@ -1347,7 +1347,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-service-mesh": {
-    "liveRoleCount": 511,
+    "liveRoleCount": 523,
     "employerCount": 78,
     "topMatchedSkills": [
       "Prometheus",
@@ -1357,11 +1357,11 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Kubernetes": 238,
-      "Grafana": 222,
-      "Performance & Load Testing": 28,
-      "API Gateway": 23,
-      "Zero Trust Security": 15
+      "Kubernetes": 240,
+      "Grafana": 232,
+      "Performance & Load Testing": 29,
+      "API Gateway": 25,
+      "Zero Trust Security": 17
     },
     "generalSkills": [
       "Docker"
@@ -1388,17 +1388,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-supply-chain-optimization": {
-    "liveRoleCount": 138,
-    "employerCount": 44,
+    "liveRoleCount": 144,
+    "employerCount": 47,
     "topMatchedSkills": [
       "React",
       "Redis",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "React": 82,
+      "React": 86,
       "Redis": 63,
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "Python",
@@ -1408,7 +1408,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-terraform-cloud-infra": {
-    "liveRoleCount": 343,
+    "liveRoleCount": 352,
     "employerCount": 72,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -1416,9 +1416,9 @@
       "GitHub Actions"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Terraform": 130,
-      "GitHub Actions": 28
+      "CI/CD Pipelines": 303,
+      "Terraform": 132,
+      "GitHub Actions": 30
     },
     "generalSkills": [
       "AWS",
@@ -1427,7 +1427,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-time-series-forecasting": {
-    "liveRoleCount": 274,
+    "liveRoleCount": 296,
     "employerCount": 64,
     "topMatchedSkills": [
       "Feature Engineering",
@@ -1436,11 +1436,11 @@
       "Pandas"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
+      "Feature Engineering": 181,
       "Redis": 63,
-      "MLOps": 51,
+      "MLOps": 52,
       "Pandas": 38,
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1449,7 +1449,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-tls-certificate-manager": {
-    "liveRoleCount": 311,
+    "liveRoleCount": 312,
     "employerCount": 69,
     "topMatchedSkills": [
       "Prometheus",
@@ -1458,7 +1458,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Nginx": 2
     },
     "generalSkills": [
@@ -1469,7 +1469,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-upi-payment-gateway": {
-    "liveRoleCount": 236,
+    "liveRoleCount": 238,
     "employerCount": 60,
     "topMatchedSkills": [
       "Kafka",
@@ -1479,10 +1479,10 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "Spring Boot": 49,
-      "Message Queuing Patterns": 31,
+      "Spring Boot": 52,
+      "Message Queuing Patterns": 30,
       "Database Migrations": 3
     },
     "generalSkills": [
@@ -1492,18 +1492,18 @@
     "computedAt": "2026-12-22"
   },
   "brief-vector-db-from-scratch": {
-    "liveRoleCount": 59,
-    "employerCount": 31,
+    "liveRoleCount": 63,
+    "employerCount": 32,
     "topMatchedSkills": [
       "Performance & Load Testing",
-      "Vector Search & Embeddings",
       "FastAPI",
+      "Vector Search & Embeddings",
       "Data Structures & Algorithms"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
+      "FastAPI": 15,
       "Vector Search & Embeddings": 13,
-      "FastAPI": 12,
       "Data Structures & Algorithms": 8
     },
     "generalSkills": [
@@ -1514,7 +1514,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-workflow-engine": {
-    "liveRoleCount": 128,
+    "liveRoleCount": 131,
     "employerCount": 44,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -1523,8 +1523,8 @@
       "Database Migrations"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Spring Boot": 49,
+      "PostgreSQL": 85,
+      "Spring Boot": 52,
       "Enterprise Integration Patterns": 7,
       "Database Migrations": 3
     },
@@ -1546,7 +1546,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Node.js": 80,
+      "Node.js": 81,
       "Redis": 63,
       "Express.js": 9,
       "Rate Limiting & Throttling": 2
@@ -1558,13 +1558,13 @@
     "computedAt": "2026-12-22"
   },
   "cert-aws-ccp": {
-    "liveRoleCount": 37,
-    "employerCount": 22,
+    "liveRoleCount": 38,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "Scalable Logging & Monitoring": 37
+      "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [
       "AWS",
@@ -1573,7 +1573,7 @@
     "computedAt": "2026-12-22"
   },
   "cert-aws-saa": {
-    "liveRoleCount": 184,
+    "liveRoleCount": 191,
     "employerCount": 54,
     "topMatchedSkills": [
       "Terraform",
@@ -1581,9 +1581,9 @@
       "Load Balancing"
     ],
     "skillRoleCounts": {
-      "Terraform": 130,
-      "Data Encryption & SSL/TLS": 58,
-      "Load Balancing": 11
+      "Terraform": 132,
+      "Data Encryption & SSL/TLS": 62,
+      "Load Balancing": 12
     },
     "generalSkills": [
       "AWS"
@@ -1591,7 +1591,7 @@
     "computedAt": "2026-12-22"
   },
   "cert-ckad": {
-    "liveRoleCount": 259,
+    "liveRoleCount": 262,
     "employerCount": 62,
     "topMatchedSkills": [
       "Kubernetes",
@@ -1599,8 +1599,8 @@
       "Helm"
     ],
     "skillRoleCounts": {
-      "Kubernetes": 238,
-      "Performance & Load Testing": 28,
+      "Kubernetes": 240,
+      "Performance & Load Testing": 29,
       "Helm": 19
     },
     "generalSkills": [
@@ -1609,7 +1609,7 @@
     "computedAt": "2026-12-22"
   },
   "cert-comptia-sec": {
-    "liveRoleCount": 103,
+    "liveRoleCount": 109,
     "employerCount": 45,
     "topMatchedSkills": [
       "Data Encryption & SSL/TLS",
@@ -1617,9 +1617,9 @@
       "Vulnerability Scanning"
     ],
     "skillRoleCounts": {
-      "Data Encryption & SSL/TLS": 58,
-      "Scalable Logging & Monitoring": 37,
-      "Vulnerability Scanning": 17
+      "Data Encryption & SSL/TLS": 62,
+      "Scalable Logging & Monitoring": 38,
+      "Vulnerability Scanning": 18
     },
     "generalSkills": [
       "Docker",
@@ -1629,15 +1629,15 @@
     "computedAt": "2026-12-22"
   },
   "cert-gcp-ace": {
-    "liveRoleCount": 152,
-    "employerCount": 50,
+    "liveRoleCount": 155,
+    "employerCount": 52,
     "topMatchedSkills": [
       "Terraform",
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "Terraform": 130,
-      "Scalable Logging & Monitoring": 37
+      "Terraform": 132,
+      "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [
       "Docker",
@@ -1648,13 +1648,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-http-socket-server": {
-    "liveRoleCount": 28,
-    "employerCount": 19,
+    "liveRoleCount": 29,
+    "employerCount": 20,
     "topMatchedSkills": [
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Concurrency & Multithreading",
@@ -1680,7 +1680,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-rate-limit-middleware": {
-    "liveRoleCount": 129,
+    "liveRoleCount": 130,
     "employerCount": 36,
     "topMatchedSkills": [
       "Node.js",
@@ -1688,7 +1688,7 @@
       "Express.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80,
+      "Node.js": 81,
       "Redis": 63,
       "Express.js": 9
     },
@@ -1699,14 +1699,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-bloom-filter-engine": {
-    "liveRoleCount": 32,
-    "employerCount": 21,
+    "liveRoleCount": 33,
+    "employerCount": 22,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -1716,13 +1716,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-mini-sql-lexer": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Algorithms",
@@ -1764,15 +1764,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-redis-resp-server": {
-    "liveRoleCount": 91,
-    "employerCount": 30,
+    "liveRoleCount": 92,
+    "employerCount": 31,
     "topMatchedSkills": [
       "Redis",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Concurrency & Multithreading",
@@ -1781,13 +1781,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-dag-task-runner": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Algorithms",
@@ -1797,14 +1797,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-threadsafe-lru-cache": {
-    "liveRoleCount": 40,
-    "employerCount": 23,
+    "liveRoleCount": 41,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Caching Strategies"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Caching Strategies": 12
     },
     "generalSkills": [
@@ -1814,13 +1814,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-markdown-ast-ssg": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Algorithms",
@@ -1829,15 +1829,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-json-schema-validator": {
-    "liveRoleCount": 101,
-    "employerCount": 35,
+    "liveRoleCount": 103,
+    "employerCount": 36,
     "topMatchedSkills": [
       "Node.js",
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "Node.js": 80,
-      "Data Governance & Quality": 21
+      "Node.js": 81,
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Data Modeling",
@@ -1861,15 +1861,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-hybrid-rag-reranker": {
-    "liveRoleCount": 23,
+    "liveRoleCount": 26,
     "employerCount": 16,
     "topMatchedSkills": [
-      "Vector Search & Embeddings",
-      "FastAPI"
+      "FastAPI",
+      "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Docker",
@@ -1879,15 +1879,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-llm-firewall-guardrail": {
-    "liveRoleCount": 50,
-    "employerCount": 23,
+    "liveRoleCount": 46,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Web Security & OWASP",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "Web Security & OWASP": 38,
-      "FastAPI": 12
+      "Web Security & OWASP": 31,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1897,14 +1897,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-self-reflective-retriever": {
-    "liveRoleCount": 34,
+    "liveRoleCount": 36,
     "employerCount": 21,
     "topMatchedSkills": [
       "LangChain",
       "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "LangChain": 27,
+      "LangChain": 29,
       "Vector Search & Embeddings": 13
     },
     "generalSkills": [
@@ -1915,7 +1915,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-local-vllm-gateway": {
-    "liveRoleCount": 413,
+    "liveRoleCount": 426,
     "employerCount": 76,
     "topMatchedSkills": [
       "Prometheus",
@@ -1925,10 +1925,10 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Grafana": 222,
+      "Grafana": 232,
       "Redis": 63,
-      "Performance & Load Testing": 28,
-      "FastAPI": 12
+      "Performance & Load Testing": 29,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -1937,17 +1937,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-semantic-vector-cache": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 83,
     "employerCount": 31,
     "topMatchedSkills": [
       "Redis",
-      "Vector Search & Embeddings",
-      "FastAPI"
+      "FastAPI",
+      "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Vector Search & Embeddings": 13,
-      "FastAPI": 12
+      "FastAPI": 15,
+      "Vector Search & Embeddings": 13
     },
     "generalSkills": [
       "Docker",
@@ -1965,9 +1965,9 @@
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "Natural Language Processing": 127,
-      "Performance & Load Testing": 28,
-      "Data Governance & Quality": 21
+      "Natural Language Processing": 125,
+      "Performance & Load Testing": 29,
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Data Modeling",
@@ -1977,7 +1977,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-geval-eval-harness": {
-    "liveRoleCount": 342,
+    "liveRoleCount": 356,
     "employerCount": 74,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -1986,9 +1986,9 @@
       "Rate Limiting & Throttling"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Statistical Analysis & A/B Testing": 55,
-      "GitHub Actions": 28,
+      "CI/CD Pipelines": 303,
+      "Statistical Analysis & A/B Testing": 61,
+      "GitHub Actions": 30,
       "Rate Limiting & Throttling": 2
     },
     "generalSkills": [
@@ -1999,13 +1999,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-react-tool-gateway": {
-    "liveRoleCount": 12,
-    "employerCount": 6,
+    "liveRoleCount": 15,
+    "employerCount": 7,
     "topMatchedSkills": [
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "Docker",
@@ -2015,16 +2015,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-multimodal-invoice-parser": {
-    "liveRoleCount": 42,
-    "employerCount": 25,
+    "liveRoleCount": 46,
+    "employerCount": 26,
     "topMatchedSkills": [
       "Data Governance & Quality",
       "FastAPI",
       "Computer Vision"
     ],
     "skillRoleCounts": {
-      "Data Governance & Quality": 21,
-      "FastAPI": 12,
+      "Data Governance & Quality": 22,
+      "FastAPI": 15,
       "Computer Vision": 9
     },
     "generalSkills": [
@@ -2035,15 +2035,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-idempotency-gateway": {
-    "liveRoleCount": 91,
-    "employerCount": 30,
+    "liveRoleCount": 92,
+    "employerCount": 31,
     "topMatchedSkills": [
       "Redis",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Concurrency & Multithreading",
@@ -2053,7 +2053,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-transactional-outbox-worker": {
-    "liveRoleCount": 213,
+    "liveRoleCount": 217,
     "employerCount": 55,
     "topMatchedSkills": [
       "Kafka",
@@ -2062,8 +2062,8 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
-      "Integration Testing": 47
+      "PostgreSQL": 85,
+      "Integration Testing": 50
     },
     "generalSkills": [
       "Docker",
@@ -2074,14 +2074,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-webhook-retry-engine": {
-    "liveRoleCount": 125,
+    "liveRoleCount": 126,
     "employerCount": 34,
     "topMatchedSkills": [
       "Node.js",
       "Redis"
     ],
     "skillRoleCounts": {
-      "Node.js": 80,
+      "Node.js": 81,
       "Redis": 63
     },
     "generalSkills": [
@@ -2093,7 +2093,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-flash-sale-inventory": {
-    "liveRoleCount": 147,
+    "liveRoleCount": 149,
     "employerCount": 46,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -2101,9 +2101,9 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2113,7 +2113,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-multi-region-url-shortener": {
-    "liveRoleCount": 148,
+    "liveRoleCount": 150,
     "employerCount": 47,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -2122,9 +2122,9 @@
       "Rate Limiting & Throttling"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Rate Limiting & Throttling": 2
     },
     "generalSkills": [
@@ -2135,7 +2135,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-sse-websocket-broadcaster": {
-    "liveRoleCount": 314,
+    "liveRoleCount": 315,
     "employerCount": 73,
     "topMatchedSkills": [
       "Prometheus",
@@ -2146,7 +2146,7 @@
     "skillRoleCounts": {
       "Prometheus": 255,
       "Redis": 63,
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "WebSockets": 11
     },
     "generalSkills": [
@@ -2157,7 +2157,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-saga-orchestrator": {
-    "liveRoleCount": 149,
+    "liveRoleCount": 151,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -2165,8 +2165,8 @@
       "Database Transactions"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80,
+      "PostgreSQL": 85,
+      "Node.js": 81,
       "Database Transactions": 5
     },
     "generalSkills": [
@@ -2177,7 +2177,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-grpc-mesh-resilience": {
-    "liveRoleCount": 397,
+    "liveRoleCount": 407,
     "employerCount": 76,
     "topMatchedSkills": [
       "Prometheus",
@@ -2187,9 +2187,9 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Grafana": 222,
+      "Grafana": 232,
       "gRPC": 42,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2218,14 +2218,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-double-entry-ledger": {
-    "liveRoleCount": 85,
+    "liveRoleCount": 86,
     "employerCount": 35,
     "topMatchedSkills": [
       "PostgreSQL",
       "Database Transactions"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Database Transactions": 5
     },
     "generalSkills": [
@@ -2238,13 +2238,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-pg-webhook-reconciliation": {
-    "liveRoleCount": 84,
+    "liveRoleCount": 85,
     "employerCount": 35,
     "topMatchedSkills": [
       "PostgreSQL"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84
+      "PostgreSQL": 85
     },
     "generalSkills": [
       "Docker",
@@ -2254,14 +2254,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-l2-orderbook-matcher": {
-    "liveRoleCount": 32,
-    "employerCount": 21,
+    "liveRoleCount": 33,
+    "employerCount": 22,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -2272,15 +2272,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-velocity-fraud-detector": {
-    "liveRoleCount": 91,
-    "employerCount": 30,
+    "liveRoleCount": 92,
+    "employerCount": 31,
     "topMatchedSkills": [
       "Redis",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
       "Redis": 63,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2290,7 +2290,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-market-ticker-websocket": {
-    "liveRoleCount": 186,
+    "liveRoleCount": 194,
     "employerCount": 58,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -2298,7 +2298,7 @@
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
+      "ETL Pipelines": 143,
       "Real-Time Analytics": 53,
       "WebSockets": 11
     },
@@ -2309,15 +2309,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-upi-settlement-engine": {
-    "liveRoleCount": 121,
+    "liveRoleCount": 124,
     "employerCount": 43,
     "topMatchedSkills": [
       "PostgreSQL",
       "Spring Boot"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Spring Boot": 49
+      "PostgreSQL": 85,
+      "Spring Boot": 52
     },
     "generalSkills": [
       "Docker",
@@ -2327,15 +2327,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-subscription-dunning-billing": {
-    "liveRoleCount": 148,
+    "liveRoleCount": 150,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
       "Node.js"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Node.js": 80
+      "PostgreSQL": 85,
+      "Node.js": 81
     },
     "generalSkills": [
       "Docker",
@@ -2345,13 +2345,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-eod-interest-batch": {
-    "liveRoleCount": 84,
+    "liveRoleCount": 85,
     "employerCount": 35,
     "topMatchedSkills": [
       "PostgreSQL"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84
+      "PostgreSQL": 85
     },
     "generalSkills": [
       "Docker",
@@ -2361,7 +2361,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-clickstream-clickhouse": {
-    "liveRoleCount": 327,
+    "liveRoleCount": 337,
     "employerCount": 67,
     "topMatchedSkills": [
       "Grafana",
@@ -2369,7 +2369,7 @@
       "Real-Time Analytics"
     ],
     "skillRoleCounts": {
-      "Grafana": 222,
+      "Grafana": 232,
       "Kafka": 111,
       "Real-Time Analytics": 53
     },
@@ -2382,13 +2382,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-parquet-duckdb-server": {
-    "liveRoleCount": 12,
-    "employerCount": 6,
+    "liveRoleCount": 15,
+    "employerCount": 7,
     "topMatchedSkills": [
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "AWS",
@@ -2398,7 +2398,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-cdc-pg-elasticsearch": {
-    "liveRoleCount": 202,
+    "liveRoleCount": 198,
     "employerCount": 59,
     "topMatchedSkills": [
       "Site Reliability Engineering",
@@ -2406,9 +2406,9 @@
       "Elasticsearch"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 100,
-      "PostgreSQL": 84,
-      "Elasticsearch": 53
+      "Site Reliability Engineering": 95,
+      "PostgreSQL": 85,
+      "Elasticsearch": 54
     },
     "generalSkills": [
       "Docker",
@@ -2432,7 +2432,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-stream-exact-dedup": {
-    "liveRoleCount": 338,
+    "liveRoleCount": 339,
     "employerCount": 75,
     "topMatchedSkills": [
       "Prometheus",
@@ -2442,7 +2442,7 @@
     "skillRoleCounts": {
       "Prometheus": 255,
       "Kafka": 111,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2451,7 +2451,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-data-quality-gate": {
-    "liveRoleCount": 457,
+    "liveRoleCount": 476,
     "employerCount": 78,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -2460,12 +2460,12 @@
       "MLOps"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "ETL Pipelines": 135,
-      "Statistical Analysis & A/B Testing": 55,
-      "MLOps": 51,
+      "CI/CD Pipelines": 303,
+      "ETL Pipelines": 143,
+      "Statistical Analysis & A/B Testing": 61,
+      "MLOps": 52,
       "Pandas": 38,
-      "GitHub Actions": 28
+      "GitHub Actions": 30
     },
     "generalSkills": [
       "Python"
@@ -2490,7 +2490,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-columnar-compactor": {
-    "liveRoleCount": 174,
+    "liveRoleCount": 183,
     "employerCount": 59,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -2498,8 +2498,8 @@
       "Data Lake Architecture"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
-      "Performance & Load Testing": 28,
+      "ETL Pipelines": 143,
+      "Performance & Load Testing": 29,
       "Data Lake Architecture": 23
     },
     "generalSkills": [
@@ -2510,7 +2510,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-bluegreen-envoy-router": {
-    "liveRoleCount": 317,
+    "liveRoleCount": 320,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -2520,9 +2520,9 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Continuous Delivery": 42,
+      "Continuous Delivery": 45,
       "gRPC": 42,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2531,13 +2531,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-ephemeral-dev-sandbox": {
-    "liveRoleCount": 84,
+    "liveRoleCount": 85,
     "employerCount": 35,
     "topMatchedSkills": [
       "PostgreSQL"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84
+      "PostgreSQL": 85
     },
     "generalSkills": [
       "Docker",
@@ -2547,7 +2547,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-otel-apm-collector": {
-    "liveRoleCount": 102,
+    "liveRoleCount": 104,
     "employerCount": 39,
     "topMatchedSkills": [
       "gRPC",
@@ -2557,8 +2557,8 @@
     ],
     "skillRoleCounts": {
       "gRPC": 42,
-      "Distributed Tracing": 30,
-      "Performance & Load Testing": 28,
+      "Distributed Tracing": 31,
+      "Performance & Load Testing": 29,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -2569,7 +2569,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-k8s-secret-sync": {
-    "liveRoleCount": 377,
+    "liveRoleCount": 389,
     "employerCount": 69,
     "topMatchedSkills": [
       "Kubernetes",
@@ -2578,10 +2578,10 @@
       "Continuous Delivery"
     ],
     "skillRoleCounts": {
-      "Kubernetes": 238,
-      "OAuth2 & JWT": 155,
-      "Data Encryption & SSL/TLS": 58,
-      "Continuous Delivery": 42
+      "Kubernetes": 240,
+      "OAuth2 & JWT": 163,
+      "Data Encryption & SSL/TLS": 62,
+      "Continuous Delivery": 45
     },
     "generalSkills": [
       "Docker",
@@ -2590,13 +2590,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-cloud-cost-anomaly": {
-    "liveRoleCount": 55,
-    "employerCount": 23,
+    "liveRoleCount": 61,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Statistical Analysis & A/B Testing"
     ],
     "skillRoleCounts": {
-      "Statistical Analysis & A/B Testing": 55
+      "Statistical Analysis & A/B Testing": 61
     },
     "generalSkills": [
       "AWS",
@@ -2623,14 +2623,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-disaster-recovery-harness": {
-    "liveRoleCount": 85,
+    "liveRoleCount": 86,
     "employerCount": 35,
     "topMatchedSkills": [
       "PostgreSQL",
       "Database Transactions"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Database Transactions": 5
     },
     "generalSkills": [
@@ -2642,19 +2642,19 @@
     "computedAt": "2026-12-22"
   },
   "brief-oidc-pkce-server": {
-    "liveRoleCount": 295,
+    "liveRoleCount": 307,
     "employerCount": 65,
     "topMatchedSkills": [
       "OAuth2 & JWT",
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Data Encryption & SSL/TLS"
     ],
     "skillRoleCounts": {
-      "OAuth2 & JWT": 155,
-      "PostgreSQL": 84,
-      "React": 82,
-      "Data Encryption & SSL/TLS": 58
+      "OAuth2 & JWT": 163,
+      "React": 86,
+      "PostgreSQL": 85,
+      "Data Encryption & SSL/TLS": 62
     },
     "generalSkills": [
       "Docker",
@@ -2664,13 +2664,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-shamir-secret-vault": {
-    "liveRoleCount": 58,
-    "employerCount": 24,
+    "liveRoleCount": 62,
+    "employerCount": 25,
     "topMatchedSkills": [
       "Data Encryption & SSL/TLS"
     ],
     "skillRoleCounts": {
-      "Data Encryption & SSL/TLS": 58
+      "Data Encryption & SSL/TLS": 62
     },
     "generalSkills": [
       "Go",
@@ -2679,15 +2679,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-ast-sast-scanner": {
-    "liveRoleCount": 44,
-    "employerCount": 21,
+    "liveRoleCount": 38,
+    "employerCount": 22,
     "topMatchedSkills": [
       "Web Security & OWASP",
       "Vulnerability Scanning"
     ],
     "skillRoleCounts": {
-      "Web Security & OWASP": 38,
-      "Vulnerability Scanning": 17
+      "Web Security & OWASP": 31,
+      "Vulnerability Scanning": 18
     },
     "generalSkills": [
       "Algorithms",
@@ -2713,13 +2713,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-merkle-airdrop-verifier": {
-    "liveRoleCount": 80,
+    "liveRoleCount": 81,
     "employerCount": 24,
     "topMatchedSkills": [
       "Node.js"
     ],
     "skillRoleCounts": {
-      "Node.js": 80
+      "Node.js": 81
     },
     "generalSkills": [
       "Algorithms",
@@ -2730,17 +2730,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-waf-reverse-proxy": {
-    "liveRoleCount": 97,
-    "employerCount": 45,
+    "liveRoleCount": 94,
+    "employerCount": 47,
     "topMatchedSkills": [
-      "Web Security & OWASP",
       "Scalable Logging & Monitoring",
+      "Web Security & OWASP",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Web Security & OWASP": 38,
-      "Scalable Logging & Monitoring": 37,
-      "Performance & Load Testing": 28
+      "Scalable Logging & Monitoring": 38,
+      "Web Security & OWASP": 31,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker",
@@ -2749,13 +2749,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-mtls-internal-ca": {
-    "liveRoleCount": 58,
-    "employerCount": 24,
+    "liveRoleCount": 62,
+    "employerCount": 25,
     "topMatchedSkills": [
       "Data Encryption & SSL/TLS"
     ],
     "skillRoleCounts": {
-      "Data Encryption & SSL/TLS": 58
+      "Data Encryption & SSL/TLS": 62
     },
     "generalSkills": [
       "Docker",
@@ -2764,8 +2764,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-offline-crdt-notes": {
-    "liveRoleCount": 138,
-    "employerCount": 42,
+    "liveRoleCount": 143,
+    "employerCount": 45,
     "topMatchedSkills": [
       "React",
       "Node.js",
@@ -2773,8 +2773,8 @@
       "React Native"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "Node.js": 80,
+      "React": 86,
+      "Node.js": 81,
       "WebSockets": 11,
       "React Native": 2
     },
@@ -2785,8 +2785,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-virtualized-media-feed": {
-    "liveRoleCount": 137,
-    "employerCount": 42,
+    "liveRoleCount": 142,
+    "employerCount": 45,
     "topMatchedSkills": [
       "React",
       "Node.js",
@@ -2794,8 +2794,8 @@
       "React Native"
     ],
     "skillRoleCounts": {
-      "React": 82,
-      "Node.js": 80,
+      "React": 86,
+      "Node.js": 81,
       "Memory Profiling & Optimization": 5,
       "React Native": 2
     },
@@ -2820,7 +2820,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-secure-enclave-vault": {
-    "liveRoleCount": 214,
+    "liveRoleCount": 225,
     "employerCount": 59,
     "topMatchedSkills": [
       "OAuth2 & JWT",
@@ -2829,8 +2829,8 @@
       "React Native"
     ],
     "skillRoleCounts": {
-      "OAuth2 & JWT": 155,
-      "React": 82,
+      "OAuth2 & JWT": 163,
+      "React": 86,
       "Jest": 3,
       "React Native": 2
     },
@@ -2842,7 +2842,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-offline-chat-optimistic": {
-    "liveRoleCount": 94,
+    "liveRoleCount": 95,
     "employerCount": 37,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -2851,7 +2851,7 @@
       "React Native"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "WebSockets": 11,
       "Jest": 3,
       "React Native": 2
@@ -2863,7 +2863,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-mobile-perf-tracer": {
-    "liveRoleCount": 313,
+    "liveRoleCount": 322,
     "employerCount": 71,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -2871,9 +2871,9 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "GitHub Actions": 28,
-      "Performance & Load Testing": 28
+      "CI/CD Pipelines": 303,
+      "GitHub Actions": 30,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Concurrency & Multithreading",
@@ -2898,14 +2898,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-epoll-async-eventloop": {
-    "liveRoleCount": 41,
-    "employerCount": 23,
+    "liveRoleCount": 42,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Linux Kernel & Systems Programming"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Linux Kernel & Systems Programming": 13
     },
     "generalSkills": [
@@ -2915,14 +2915,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-zerocopy-tcp-proxy": {
-    "liveRoleCount": 41,
-    "employerCount": 23,
+    "liveRoleCount": 42,
+    "employerCount": 24,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Linux Kernel & Systems Programming"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Linux Kernel & Systems Programming": 13
     },
     "generalSkills": [
@@ -2931,14 +2931,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-fuse-virtual-filesystem": {
-    "liveRoleCount": 66,
-    "employerCount": 26,
+    "liveRoleCount": 70,
+    "employerCount": 27,
     "topMatchedSkills": [
       "Data Encryption & SSL/TLS",
       "Linux Kernel & Systems Programming"
     ],
     "skillRoleCounts": {
-      "Data Encryption & SSL/TLS": 58,
+      "Data Encryption & SSL/TLS": 62,
       "Linux Kernel & Systems Programming": 13
     },
     "generalSkills": [
@@ -2950,14 +2950,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-work-stealing-pool": {
-    "liveRoleCount": 32,
-    "employerCount": 21,
+    "liveRoleCount": 33,
+    "employerCount": 22,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Memory Profiling & Optimization"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Memory Profiling & Optimization": 5
     },
     "generalSkills": [
@@ -2967,15 +2967,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-btree-page-storage": {
-    "liveRoleCount": 46,
-    "employerCount": 26,
+    "liveRoleCount": 47,
+    "employerCount": 27,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "DBMS",
       "Data Structures & Algorithms"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "DBMS": 15,
       "Data Structures & Algorithms": 8
     },
@@ -2985,7 +2985,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-fintech-idempotent-ledger": {
-    "liveRoleCount": 188,
+    "liveRoleCount": 194,
     "employerCount": 52,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -2994,10 +2994,10 @@
       "Integration Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "Spring Boot": 49,
-      "Integration Testing": 47,
+      "Spring Boot": 52,
+      "Integration Testing": 50,
       "Database Migrations": 3
     },
     "generalSkills": [
@@ -3007,17 +3007,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-multitenant-saas-rls": {
-    "liveRoleCount": 156,
-    "employerCount": 52,
+    "liveRoleCount": 161,
+    "employerCount": 54,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Tailwind CSS",
       "Prisma"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
+      "React": 86,
+      "PostgreSQL": 85,
       "Tailwind CSS": 10,
       "Prisma": 3
     },
@@ -3029,7 +3029,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-kafka-order-saga": {
-    "liveRoleCount": 238,
+    "liveRoleCount": 244,
     "employerCount": 58,
     "topMatchedSkills": [
       "Kafka",
@@ -3039,9 +3039,9 @@
     ],
     "skillRoleCounts": {
       "Kafka": 111,
-      "PostgreSQL": 84,
-      "Spring Boot": 49,
-      "Integration Testing": 47
+      "PostgreSQL": 85,
+      "Spring Boot": 52,
+      "Integration Testing": 50
     },
     "generalSkills": [
       "Docker",
@@ -3051,17 +3051,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-nextjs-ecommerce-webhook": {
-    "liveRoleCount": 179,
-    "employerCount": 54,
+    "liveRoleCount": 184,
+    "employerCount": 56,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "Redis",
       "Tailwind CSS"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
+      "React": 86,
+      "PostgreSQL": 85,
       "Redis": 63,
       "Tailwind CSS": 10
     },
@@ -3073,7 +3073,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-spring-enterprise-rbac": {
-    "liveRoleCount": 264,
+    "liveRoleCount": 275,
     "employerCount": 59,
     "topMatchedSkills": [
       "OAuth2 & JWT",
@@ -3082,10 +3082,10 @@
       "Spring Boot"
     ],
     "skillRoleCounts": {
-      "OAuth2 & JWT": 155,
-      "PostgreSQL": 84,
+      "OAuth2 & JWT": 163,
+      "PostgreSQL": 85,
       "Redis": 63,
-      "Spring Boot": 49
+      "Spring Boot": 52
     },
     "generalSkills": [
       "Docker",
@@ -3095,7 +3095,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-playwright-e2e-suite": {
-    "liveRoleCount": 312,
+    "liveRoleCount": 319,
     "employerCount": 69,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3103,8 +3103,8 @@
       "Web Accessibility"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "End-to-End Testing": 29,
+      "CI/CD Pipelines": 303,
+      "End-to-End Testing": 30,
       "Web Accessibility": 10
     },
     "generalSkills": [
@@ -3113,13 +3113,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-vitest-mutation-lab": {
-    "liveRoleCount": 6,
-    "employerCount": 5,
+    "liveRoleCount": 7,
+    "employerCount": 6,
     "topMatchedSkills": [
       "Code Review & Quality Standards"
     ],
     "skillRoleCounts": {
-      "Code Review & Quality Standards": 6
+      "Code Review & Quality Standards": 7
     },
     "generalSkills": [
       "JavaScript",
@@ -3129,13 +3129,13 @@
     "computedAt": "2026-12-22"
   },
   "brief-pytest-property-testing": {
-    "liveRoleCount": 12,
-    "employerCount": 6,
+    "liveRoleCount": 15,
+    "employerCount": 7,
     "topMatchedSkills": [
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "FastAPI": 12
+      "FastAPI": 15
     },
     "generalSkills": [
       "Python",
@@ -3145,14 +3145,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-pact-contract-tests": {
-    "liveRoleCount": 49,
+    "liveRoleCount": 52,
     "employerCount": 21,
     "topMatchedSkills": [
       "Integration Testing",
       "Contract Testing"
     ],
     "skillRoleCounts": {
-      "Integration Testing": 47,
+      "Integration Testing": 50,
       "Contract Testing": 2
     },
     "generalSkills": [
@@ -3163,7 +3163,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-k6-load-test-harness": {
-    "liveRoleCount": 447,
+    "liveRoleCount": 453,
     "employerCount": 80,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3171,9 +3171,9 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
+      "CI/CD Pipelines": 303,
       "Prometheus": 255,
-      "Performance & Load Testing": 28
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "REST APIs"
@@ -3181,7 +3181,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-cypress-visual-regression": {
-    "liveRoleCount": 354,
+    "liveRoleCount": 365,
     "employerCount": 74,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3189,9 +3189,9 @@
       "End-to-End Testing"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "React": 82,
-      "End-to-End Testing": 29
+      "CI/CD Pipelines": 303,
+      "React": 86,
+      "End-to-End Testing": 30
     },
     "generalSkills": [
       "TypeScript"
@@ -3199,7 +3199,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-api-regression-suite": {
-    "liveRoleCount": 128,
+    "liveRoleCount": 132,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
@@ -3207,8 +3207,8 @@
       "Contract Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Integration Testing": 47,
+      "PostgreSQL": 85,
+      "Integration Testing": 50,
       "Contract Testing": 2
     },
     "generalSkills": [
@@ -3218,7 +3218,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-ci-test-sharding": {
-    "liveRoleCount": 379,
+    "liveRoleCount": 387,
     "employerCount": 72,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3227,10 +3227,10 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Node.js": 80,
-      "End-to-End Testing": 29,
-      "Performance & Load Testing": 28
+      "CI/CD Pipelines": 303,
+      "Node.js": 81,
+      "End-to-End Testing": 30,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "TypeScript"
@@ -3238,15 +3238,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-flaky-test-quarantine": {
-    "liveRoleCount": 126,
+    "liveRoleCount": 130,
     "employerCount": 45,
     "topMatchedSkills": [
       "PostgreSQL",
       "Integration Testing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Integration Testing": 47
+      "PostgreSQL": 85,
+      "Integration Testing": 50
     },
     "generalSkills": [
       "Data Modeling",
@@ -3256,7 +3256,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-a11y-ci-gate": {
-    "liveRoleCount": 358,
+    "liveRoleCount": 369,
     "employerCount": 74,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3265,9 +3265,9 @@
       "Web Accessibility"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "React": 82,
-      "End-to-End Testing": 29,
+      "CI/CD Pipelines": 303,
+      "React": 86,
+      "End-to-End Testing": 30,
       "Web Accessibility": 10
     },
     "generalSkills": [
@@ -3276,7 +3276,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-prometheus-custom-exporter": {
-    "liveRoleCount": 301,
+    "liveRoleCount": 295,
     "employerCount": 71,
     "topMatchedSkills": [
       "Prometheus",
@@ -3284,7 +3284,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Site Reliability Engineering": 100
+      "Site Reliability Engineering": 95
     },
     "generalSkills": [
       "Docker",
@@ -3302,16 +3302,16 @@
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
+      "CI/CD Pipelines": 303,
       "Prometheus": 255,
-      "Site Reliability Engineering": 100,
-      "Scalable Logging & Monitoring": 37
+      "Site Reliability Engineering": 95,
+      "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
   },
   "brief-grafana-dashboard-as-code": {
-    "liveRoleCount": 548,
+    "liveRoleCount": 555,
     "employerCount": 81,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3320,24 +3320,24 @@
       "Site Reliability Engineering"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
+      "CI/CD Pipelines": 303,
       "Prometheus": 255,
-      "Grafana": 222,
-      "Site Reliability Engineering": 100
+      "Grafana": 232,
+      "Site Reliability Engineering": 95
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
   },
   "brief-loki-log-pipeline": {
-    "liveRoleCount": 241,
+    "liveRoleCount": 251,
     "employerCount": 65,
     "topMatchedSkills": [
       "Grafana",
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "Grafana": 222,
-      "Scalable Logging & Monitoring": 37
+      "Grafana": 232,
+      "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [
       "Docker",
@@ -3346,7 +3346,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-tempo-exemplar-bridge": {
-    "liveRoleCount": 400,
+    "liveRoleCount": 403,
     "employerCount": 75,
     "topMatchedSkills": [
       "Prometheus",
@@ -3356,23 +3356,23 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Grafana": 222,
-      "Site Reliability Engineering": 100,
-      "Distributed Tracing": 30
+      "Grafana": 232,
+      "Site Reliability Engineering": 95,
+      "Distributed Tracing": 31
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
   },
   "brief-chaos-latency-proxy": {
-    "liveRoleCount": 127,
+    "liveRoleCount": 123,
     "employerCount": 53,
     "topMatchedSkills": [
       "Site Reliability Engineering",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 100,
-      "Performance & Load Testing": 28
+      "Site Reliability Engineering": 95,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Go",
@@ -3381,7 +3381,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-synthetic-uptime-prober": {
-    "liveRoleCount": 349,
+    "liveRoleCount": 344,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -3390,8 +3390,8 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Site Reliability Engineering": 100,
-      "PostgreSQL": 84
+      "Site Reliability Engineering": 95,
+      "PostgreSQL": 85
     },
     "generalSkills": [
       "Go",
@@ -3400,7 +3400,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-incident-timeline-tool": {
-    "liveRoleCount": 195,
+    "liveRoleCount": 191,
     "employerCount": 61,
     "topMatchedSkills": [
       "Site Reliability Engineering",
@@ -3408,9 +3408,9 @@
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 100,
-      "PostgreSQL": 84,
-      "Scalable Logging & Monitoring": 37
+      "Site Reliability Engineering": 95,
+      "PostgreSQL": 85,
+      "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [
       "REST APIs",
@@ -3419,15 +3419,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-dataset-manifest-cli": {
-    "liveRoleCount": 72,
-    "employerCount": 40,
+    "liveRoleCount": 74,
+    "employerCount": 41,
     "topMatchedSkills": [
       "MLOps",
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "MLOps": 51,
-      "Data Governance & Quality": 21
+      "MLOps": 52,
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Docker",
@@ -3436,15 +3436,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-ml-model-card-gate": {
-    "liveRoleCount": 325,
+    "liveRoleCount": 333,
     "employerCount": 73,
     "topMatchedSkills": [
       "CI/CD Pipelines",
       "MLOps"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "MLOps": 51
+      "CI/CD Pipelines": 303,
+      "MLOps": 52
     },
     "generalSkills": [
       "Machine Learning",
@@ -3453,7 +3453,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-evidently-drift-monitor": {
-    "liveRoleCount": 403,
+    "liveRoleCount": 427,
     "employerCount": 80,
     "topMatchedSkills": [
       "Prometheus",
@@ -3463,9 +3463,9 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Feature Engineering": 162,
-      "Statistical Analysis & A/B Testing": 55,
-      "MLOps": 51
+      "Feature Engineering": 181,
+      "Statistical Analysis & A/B Testing": 61,
+      "MLOps": 52
     },
     "generalSkills": [
       "Python"
@@ -3473,7 +3473,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-feature-store-parity": {
-    "liveRoleCount": 250,
+    "liveRoleCount": 272,
     "employerCount": 64,
     "topMatchedSkills": [
       "Feature Engineering",
@@ -3482,10 +3482,10 @@
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
+      "Feature Engineering": 181,
       "Redis": 63,
-      "MLOps": 51,
-      "FastAPI": 12
+      "MLOps": 52,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Python"
@@ -3493,16 +3493,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-onnx-cpu-bench": {
-    "liveRoleCount": 87,
-    "employerCount": 38,
+    "liveRoleCount": 89,
+    "employerCount": 39,
     "topMatchedSkills": [
       "MLOps",
       "Performance & Load Testing",
       "PyTorch"
     ],
     "skillRoleCounts": {
-      "MLOps": 51,
-      "Performance & Load Testing": 28,
+      "MLOps": 52,
+      "Performance & Load Testing": 29,
       "PyTorch": 23
     },
     "generalSkills": [
@@ -3511,7 +3511,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-shadow-traffic-mirror": {
-    "liveRoleCount": 289,
+    "liveRoleCount": 291,
     "employerCount": 71,
     "topMatchedSkills": [
       "Prometheus",
@@ -3520,8 +3520,8 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "MLOps": 51,
-      "Load Balancing": 11
+      "MLOps": 52,
+      "Load Balancing": 12
     },
     "generalSkills": [
       "Go",
@@ -3530,7 +3530,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-airflow-retrain-dag": {
-    "liveRoleCount": 173,
+    "liveRoleCount": 181,
     "employerCount": 58,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3538,9 +3538,9 @@
       "Airflow"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
-      "MLOps": 51,
-      "Airflow": 18
+      "ETL Pipelines": 143,
+      "MLOps": 52,
+      "Airflow": 19
     },
     "generalSkills": [
       "Python"
@@ -3548,17 +3548,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-prompt-eval-registry": {
-    "liveRoleCount": 137,
-    "employerCount": 50,
+    "liveRoleCount": 142,
+    "employerCount": 51,
     "topMatchedSkills": [
       "PostgreSQL",
       "MLOps",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "MLOps": 51,
-      "FastAPI": 12
+      "PostgreSQL": 85,
+      "MLOps": 52,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Generative AI",
@@ -3567,14 +3567,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-churn-calibration-api": {
-    "liveRoleCount": 175,
+    "liveRoleCount": 194,
     "employerCount": 52,
     "topMatchedSkills": [
       "Feature Engineering",
       "Scikit-Learn"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
+      "Feature Engineering": 181,
       "Scikit-Learn": 19
     },
     "generalSkills": [
@@ -3584,15 +3584,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-imbalanced-fraud-thresholds": {
-    "liveRoleCount": 202,
+    "liveRoleCount": 225,
     "employerCount": 56,
     "topMatchedSkills": [
       "Feature Engineering",
       "Statistical Analysis & A/B Testing"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
-      "Statistical Analysis & A/B Testing": 55
+      "Feature Engineering": 181,
+      "Statistical Analysis & A/B Testing": 61
     },
     "generalSkills": [
       "Machine Learning",
@@ -3610,7 +3610,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Scalable Logging & Monitoring": 37,
+      "Scalable Logging & Monitoring": 38,
       "Scikit-Learn": 19
     },
     "generalSkills": [
@@ -3620,15 +3620,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-shap-audit-service": {
-    "liveRoleCount": 174,
-    "employerCount": 54,
+    "liveRoleCount": 196,
+    "employerCount": 55,
     "topMatchedSkills": [
       "Feature Engineering",
       "FastAPI"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
-      "FastAPI": 12
+      "Feature Engineering": 181,
+      "FastAPI": 15
     },
     "generalSkills": [
       "Machine Learning",
@@ -3637,15 +3637,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-search-ltr-pipeline": {
-    "liveRoleCount": 188,
+    "liveRoleCount": 208,
     "employerCount": 53,
     "topMatchedSkills": [
       "Feature Engineering",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Feature Engineering": 162,
-      "Performance & Load Testing": 28
+      "Feature Engineering": 181,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Algorithms",
@@ -3655,14 +3655,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-embedding-dedup-engine": {
-    "liveRoleCount": 39,
+    "liveRoleCount": 43,
     "employerCount": 25,
     "topMatchedSkills": [
       "Deep Learning",
       "Vector Search & Embeddings"
     ],
     "skillRoleCounts": {
-      "Deep Learning": 28,
+      "Deep Learning": 32,
       "Vector Search & Embeddings": 13
     },
     "generalSkills": [
@@ -3672,15 +3672,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-sql-star-schema-lab": {
-    "liveRoleCount": 131,
+    "liveRoleCount": 137,
     "employerCount": 42,
     "topMatchedSkills": [
       "PostgreSQL",
       "Data Warehousing"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "Data Warehousing": 54
+      "PostgreSQL": 85,
+      "Data Warehousing": 59
     },
     "generalSkills": [
       "Data Modeling",
@@ -3689,7 +3689,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-dbt-duckdb-warehouse": {
-    "liveRoleCount": 173,
+    "liveRoleCount": 181,
     "employerCount": 58,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3697,9 +3697,9 @@
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
-      "Data Warehousing": 54,
-      "Data Governance & Quality": 21
+      "ETL Pipelines": 143,
+      "Data Warehousing": 59,
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Data Modeling",
@@ -3708,7 +3708,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-airflow-incremental-etl": {
-    "liveRoleCount": 218,
+    "liveRoleCount": 227,
     "employerCount": 62,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3716,9 +3716,9 @@
       "Airflow"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
-      "PostgreSQL": 84,
-      "Airflow": 18
+      "ETL Pipelines": 143,
+      "PostgreSQL": 85,
+      "Airflow": 19
     },
     "generalSkills": [
       "Python",
@@ -3727,7 +3727,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-schema-drift-dlq": {
-    "liveRoleCount": 221,
+    "liveRoleCount": 229,
     "employerCount": 66,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3735,9 +3735,9 @@
       "Data Governance & Quality"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
+      "ETL Pipelines": 143,
       "Kafka": 111,
-      "Data Governance & Quality": 21
+      "Data Governance & Quality": 22
     },
     "generalSkills": [
       "Python",
@@ -3746,7 +3746,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-iceberg-time-travel": {
-    "liveRoleCount": 186,
+    "liveRoleCount": 197,
     "employerCount": 59,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3754,8 +3754,8 @@
       "Data Lake Architecture"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
-      "Apache Spark": 80,
+      "ETL Pipelines": 143,
+      "Apache Spark": 83,
       "Data Lake Architecture": 23
     },
     "generalSkills": [
@@ -3765,7 +3765,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-stream-dedup-watermark": {
-    "liveRoleCount": 263,
+    "liveRoleCount": 271,
     "employerCount": 64,
     "topMatchedSkills": [
       "ETL Pipelines",
@@ -3774,7 +3774,7 @@
       "Real-Time Analytics"
     ],
     "skillRoleCounts": {
-      "ETL Pipelines": 135,
+      "ETL Pipelines": 143,
       "Kafka": 111,
       "Redis": 63,
       "Real-Time Analytics": 53
@@ -3785,8 +3785,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-accessible-design-system": {
-    "liveRoleCount": 100,
-    "employerCount": 37,
+    "liveRoleCount": 104,
+    "employerCount": 40,
     "topMatchedSkills": [
       "React",
       "Design Systems",
@@ -3794,7 +3794,7 @@
       "Web Accessibility"
     ],
     "skillRoleCounts": {
-      "React": 82,
+      "React": 86,
       "Design Systems": 15,
       "Tailwind CSS": 10,
       "Web Accessibility": 10
@@ -3805,15 +3805,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-schema-form-engine": {
-    "liveRoleCount": 105,
-    "employerCount": 40,
+    "liveRoleCount": 109,
+    "employerCount": 43,
     "topMatchedSkills": [
       "React",
       "State Management",
       "Web Accessibility"
     ],
     "skillRoleCounts": {
-      "React": 82,
+      "React": 86,
       "State Management": 30,
       "Web Accessibility": 10
     },
@@ -3823,15 +3823,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-command-palette-fuzzy": {
-    "liveRoleCount": 92,
-    "employerCount": 35,
+    "liveRoleCount": 96,
+    "employerCount": 38,
     "topMatchedSkills": [
       "React",
       "Web Accessibility",
       "Web Performance Optimization"
     ],
     "skillRoleCounts": {
-      "React": 82,
+      "React": 86,
       "Web Accessibility": 10,
       "Web Performance Optimization": 6
     },
@@ -3842,8 +3842,8 @@
     "computedAt": "2026-12-22"
   },
   "brief-nextjs-ssr-cache-lab": {
-    "liveRoleCount": 84,
-    "employerCount": 34,
+    "liveRoleCount": 88,
+    "employerCount": 37,
     "topMatchedSkills": [
       "React",
       "Next.js",
@@ -3851,7 +3851,7 @@
       "Client-Side Caching"
     ],
     "skillRoleCounts": {
-      "React": 82,
+      "React": 86,
       "Next.js": 21,
       "Server-Side Rendering": 7,
       "Client-Side Caching": 2
@@ -3862,17 +3862,17 @@
     "computedAt": "2026-12-22"
   },
   "brief-optimistic-kanban-sync": {
-    "liveRoleCount": 170,
-    "employerCount": 54,
+    "liveRoleCount": 175,
+    "employerCount": 56,
     "topMatchedSkills": [
-      "PostgreSQL",
       "React",
+      "PostgreSQL",
       "State Management",
       "WebSockets"
     ],
     "skillRoleCounts": {
-      "PostgreSQL": 84,
-      "React": 82,
+      "React": 86,
+      "PostgreSQL": 85,
       "State Management": 30,
       "WebSockets": 11
     },
@@ -3882,7 +3882,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-web-perf-budget-ci": {
-    "liveRoleCount": 348,
+    "liveRoleCount": 359,
     "employerCount": 74,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3890,8 +3890,8 @@
       "Web Performance Optimization"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "React": 82,
+      "CI/CD Pipelines": 303,
+      "React": 86,
       "Web Performance Optimization": 6
     },
     "generalSkills": [
@@ -3901,7 +3901,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-helm-chart-policy-lib": {
-    "liveRoleCount": 425,
+    "liveRoleCount": 433,
     "employerCount": 78,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3910,8 +3910,8 @@
       "Helm"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Kubernetes": 238,
+      "CI/CD Pipelines": 303,
+      "Kubernetes": 240,
       "DevSecOps": 38,
       "Helm": 19
     },
@@ -3919,7 +3919,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-distroless-container-lab": {
-    "liveRoleCount": 311,
+    "liveRoleCount": 319,
     "employerCount": 70,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3927,9 +3927,9 @@
       "Vulnerability Scanning"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
+      "CI/CD Pipelines": 303,
       "DevSecOps": 38,
-      "Vulnerability Scanning": 17
+      "Vulnerability Scanning": 18
     },
     "generalSkills": [
       "Docker"
@@ -3937,15 +3937,15 @@
     "computedAt": "2026-12-22"
   },
   "brief-k8s-netpol-zerotrust": {
-    "liveRoleCount": 244,
+    "liveRoleCount": 248,
     "employerCount": 58,
     "topMatchedSkills": [
       "Kubernetes",
       "Zero Trust Security"
     ],
     "skillRoleCounts": {
-      "Kubernetes": 238,
-      "Zero Trust Security": 15
+      "Kubernetes": 240,
+      "Zero Trust Security": 17
     },
     "generalSkills": [
       "Cybersecurity",
@@ -3954,7 +3954,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-gha-reusable-ci-bench": {
-    "liveRoleCount": 313,
+    "liveRoleCount": 322,
     "employerCount": 71,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3962,9 +3962,9 @@
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "GitHub Actions": 28,
-      "Performance & Load Testing": 28
+      "CI/CD Pipelines": 303,
+      "GitHub Actions": 30,
+      "Performance & Load Testing": 29
     },
     "generalSkills": [
       "Docker"
@@ -3972,7 +3972,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-terraform-drift-bot": {
-    "liveRoleCount": 378,
+    "liveRoleCount": 386,
     "employerCount": 74,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3981,9 +3981,9 @@
       "DevSecOps"
     ],
     "skillRoleCounts": {
-      "CI/CD Pipelines": 296,
-      "Terraform": 130,
-      "Cloud Architecture": 50,
+      "CI/CD Pipelines": 303,
+      "Terraform": 132,
+      "Cloud Architecture": 51,
       "DevSecOps": 38
     },
     "generalSkills": [
@@ -4022,14 +4022,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-flutter-image-budget": {
-    "liveRoleCount": 30,
-    "employerCount": 20,
+    "liveRoleCount": 31,
+    "employerCount": 21,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Client-Side Caching"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Client-Side Caching": 2
     },
     "generalSkills": [],
@@ -4119,16 +4119,16 @@
     "computedAt": "2026-12-22"
   },
   "brief-document-ocr-cpu": {
-    "liveRoleCount": 48,
-    "employerCount": 27,
+    "liveRoleCount": 52,
+    "employerCount": 29,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "FastAPI",
       "Computer Vision"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
-      "FastAPI": 12,
+      "Performance & Load Testing": 29,
+      "FastAPI": 15,
       "Computer Vision": 9
     },
     "generalSkills": [
@@ -4137,14 +4137,14 @@
     "computedAt": "2026-12-22"
   },
   "brief-video-motion-detector": {
-    "liveRoleCount": 36,
-    "employerCount": 24,
+    "liveRoleCount": 37,
+    "employerCount": 25,
     "topMatchedSkills": [
       "Performance & Load Testing",
       "Computer Vision"
     ],
     "skillRoleCounts": {
-      "Performance & Load Testing": 28,
+      "Performance & Load Testing": 29,
       "Computer Vision": 9
     },
     "generalSkills": [

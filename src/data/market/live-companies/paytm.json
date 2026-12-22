@@ -7,8 +7,8 @@
   "sector": "FinTech & Digital Payments",
   "headquarters": "Noida, Uttar Pradesh",
   "website": "https://paytm.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -42,27 +42,6 @@
       "facts": {
         "yearsMin": 8,
         "yearsMax": 10,
-        "employment": "Full-time Employment"
-      }
-    },
-    {
-      "id": "lever-8c290eb7-2f7a-40e3-9fae-f4e9b752dd85",
-      "title": "Area Collection Manager - Manager - Lending Collections ( Frontend)",
-      "level": "Engineering Manager",
-      "location": "Hyderabad, Telangana",
-      "workplaceType": "on-site",
-      "team": "Lending Collections",
-      "department": "Business",
-      "sourceUrl": "https://jobs.lever.co/paytm/8c290eb7-2f7a-40e3-9fae-f4e9b752dd85",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "4fddad8d2b14e5147b5b51c0e22efb71a54bd7559413f9430fb34849dae3f28d",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
         "employment": "Full-time Employment"
       }
     },
@@ -154,26 +133,6 @@
         "yearsMin": 4,
         "yearsMax": 6,
         "degree": "Bachelor’s degree",
-        "employment": "Full-time Employment"
-      }
-    },
-    {
-      "id": "lever-7e33e30e-af1e-4f21-ae0c-b91881731bb7",
-      "title": "Forward Deployed Engineer",
-      "level": "Unspecified",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Inference and Agentic AI",
-      "department": "Technology",
-      "sourceUrl": "https://jobs.lever.co/paytm/7e33e30e-af1e-4f21-ae0c-b91881731bb7",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "d96bc9b9edad5a099f9e675abe7b52ab53f14080869550140355348d64749671",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
         "employment": "Full-time Employment"
       }
     },

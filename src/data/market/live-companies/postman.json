@@ -7,8 +7,8 @@
   "sector": "Developer Tools",
   "headquarters": "San Francisco (India: Bangalore)",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -435,6 +435,48 @@
       ],
       "facts": {
         "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000032",
+      "title": "Staff Engineer – Observability Platform",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Staff-Engineer---Observability-Platform_JR1000032",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "1c3ce62526dbfd494911b4546f7d6c3dee6c108c7ea51809de78a0b9ac4ec458",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Postman",
+        "Grafana",
+        "Distributed Systems",
+        "Distributed Tracing",
+        "System Design",
+        "Go",
+        "Java",
+        "Python",
+        "Node.js",
+        "Elasticsearch",
+        "Scalable Logging & Monitoring",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
         "employment": "Full time"
       }
     }

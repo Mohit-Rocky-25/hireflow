@@ -7,8 +7,8 @@
   "sector": "Modern Database Systems & Cloud Data",
   "headquarters": "Bengaluru / Gurgaon",
   "website": "https://www.mongodb.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 51,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 50,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -533,23 +533,6 @@
       "facts": {
         "yearsMin": 5
       }
-    },
-    {
-      "id": "gh-8237571",
-      "title": "Senior Data Analyst",
-      "level": "Senior",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Analytics-Product",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8237571",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2f6fd31dbae5f10745b8db03396b3a4d711f1eb6ef5bce3b2e65983c95967ee8",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {}
     },
     {
       "id": "gh-8221293",
@@ -1098,14 +1081,14 @@
     },
     {
       "id": "gh-8415284",
-      "title": "Software Engineer 3",
+      "title": "Software Engineer 3- Atlas Clusters",
       "level": "Mid-Level",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Atlas Core Data Services",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415284",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "abf5189fc96e60464d505e6c06cce5dce08e140269846aa69b78f7697b5217fb",
+      "contentHash": "ad689450143f4fddacdb6e826f3420ed234f850c27eae0e9ff673cced513bcbc",
       "competencies": [
         "java",
         "golang",

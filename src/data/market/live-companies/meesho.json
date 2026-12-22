@@ -7,8 +7,8 @@
   "sector": "E-Commerce & Social Commerce",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.meesho.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 14,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -411,26 +411,6 @@
       "requiredSkills": [
         "Cross-Functional Collaboration"
       ],
-      "facts": {
-        "employment": "Full Time Employee"
-      }
-    },
-    {
-      "id": "lever-97ce9e5a-a8bb-446d-a8db-9078603b106f",
-      "title": "Senior Product Manager - Data & Analytics Platform",
-      "level": "Engineering Manager",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Product",
-      "department": "Product & Design",
-      "sourceUrl": "https://jobs.lever.co/meesho/97ce9e5a-a8bb-446d-a8db-9078603b106f",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "89c6cd9f64ebc23349ebbaf2d71891e4a7bcfd552a5e0f90b8e32742bf6ed560",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
       "facts": {
         "employment": "Full Time Employee"
       }

@@ -7,8 +7,8 @@
   "sector": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 6,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -114,26 +114,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000126457769",
-      "title": "SAP QM/MM ABAP Developer/Techno-Functional Consultant",
-      "level": "Mid-Level",
-      "location": "Electronic City, Bengaluru, Karnataka, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000126457769",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "a3bf1b10c8f3394237dea71239f6df9fb2f891219fb51e41b689415601ff8ae5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 6,
         "employment": "Full-time"
       }
     },

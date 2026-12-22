@@ -7,29 +7,9 @@
   "sector": "Inspection, Verification, Testing & Certification Tech",
   "headquarters": "Mumbai, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "sr-743999923537193",
-      "title": "Senior Architect (Lothal Gujarat)",
-      "level": "Staff",
-      "location": "Ahmedabad, GJ, India",
-      "workplaceType": "unspecified",
-      "department": "Certification, Consulting, Training and Other Services",
-      "sourceUrl": "https://jobs.smartrecruiters.com/sgs/743999923537193",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "3d33f4a446d2d97f59523771a34a2ffc7d8667e03438cd0add4640b26c84f74b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    }
-  ]
+  "roles": []
 }

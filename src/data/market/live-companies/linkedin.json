@@ -7,68 +7,9 @@
   "sector": "Professional Network & Distributed Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.linkedin.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "lever-b6404bd8-ae9c-4902-b3bb-4c317463411e",
-      "title": "Cloud Support Engineer - Raghav",
-      "level": "Unspecified",
-      "location": "Bangalore",
-      "workplaceType": "on-site",
-      "team": "Cloud Solutions",
-      "department": "IT",
-      "sourceUrl": "https://jobs.lever.co/linkedin/b6404bd8-ae9c-4902-b3bb-4c317463411e",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "7a816e6278b281d353c790b0fbdff3920119080efcbecc2785852c8eb9444c88",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-1fe1f765-099e-448d-90a2-7ebe692c185a",
-      "title": "QA Engineer",
-      "level": "Unspecified",
-      "location": "Bangalore",
-      "workplaceType": "hybrid",
-      "team": "Applied Creativity",
-      "department": "AI & Research",
-      "sourceUrl": "https://jobs.lever.co/linkedin/1fe1f765-099e-448d-90a2-7ebe692c185a",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "f4131a6fa6500db4888616ff6bea1ba7be3aefbb9a6327c26f8150d2ded3da76",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {}
-    },
-    {
-      "id": "lever-31cb9434-6fc3-4ab8-8998-e878d0742ad7",
-      "title": "Software Engineer IV",
-      "level": "Unspecified",
-      "location": "Bangalore",
-      "workplaceType": "on-site",
-      "team": "Product Design",
-      "department": "Design",
-      "sourceUrl": "https://jobs.lever.co/linkedin/31cb9434-6fc3-4ab8-8998-e878d0742ad7",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "071845619704e669ead0b45183f278fc4220f1fd5e80fa6d123c94fab3e024de",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full Time"
-      }
-    }
-  ]
+  "roles": []
 }

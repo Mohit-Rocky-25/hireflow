@@ -7,8 +7,8 @@
   "sector": "Sales Enablement SaaS",
   "headquarters": "San Francisco, USA",
   "website": "https://www.mindtickle.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -79,26 +79,6 @@
         "CSS3",
         "Web Accessibility"
       ],
-      "facts": {
-        "employment": "Full-Time"
-      }
-    },
-    {
-      "id": "lever-2f32712f-bc84-4485-b2fb-99e167f54e21",
-      "title": "SDE-III",
-      "level": "Senior",
-      "location": "Pune, Maharashtra",
-      "workplaceType": "hybrid",
-      "team": "Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/mindtickle/2f32712f-bc84-4485-b2fb-99e167f54e21",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "7a58e99bd8a4db283137dfba8b408865dc9373ccab190e6b508d4d239bd1f702",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
       "facts": {
         "employment": "Full-Time"
       }

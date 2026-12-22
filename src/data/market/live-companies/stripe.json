@@ -7,8 +7,8 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -228,25 +228,6 @@
       ],
       "facts": {
         "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8042913",
-      "title": "Solutions Architect (India)",
-      "level": "Staff",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "1153 Solutions Architecture (APAC)",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8042913",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "2d0060285dd615da834567d808934fbe0752fd16294e37e8f2e0510e7a43b2eb",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 4
       }
     },
     {

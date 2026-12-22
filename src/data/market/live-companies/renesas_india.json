@@ -7,30 +7,11 @@
   "sector": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 72,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 59,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-744000167356799",
-      "title": "Staff / Senior Staff Engineer, Design Verification - DMS (Power & Analog IC's)",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000167356799",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "9cf3a438591ce637f8a0b631c640fa327bfe1b92bd00af46d952cadbce13a858",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-744000166266140",
       "title": "Principal Firmware/Middleware Architect",
@@ -352,24 +333,6 @@
       }
     },
     {
-      "id": "sr-744000162367454",
-      "title": "Sr Staff Engineer/Principal – Analog Design Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162367454",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "a4db27f816912e651b55fdab243714ee6494d7926fa47359690109c065f89b92",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000161739489",
       "title": "Senior Staff Engineer - Design Automation (CAD / EDA)",
       "level": "Staff",
@@ -508,27 +471,6 @@
       }
     },
     {
-      "id": "sr-744000158713594",
-      "title": "Sr Staff Verification Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158713594",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "91e4d7e7b23a70d654898ef48e0b884bf322dcf1870429b668257f66b9ef98ed",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 11,
-        "yearsMax": 15,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000158459699",
       "title": "Principal Engineer - Design Automation (EDA / CAD)",
       "level": "Principal",
@@ -626,24 +568,6 @@
       "facts": {
         "yearsMin": 15,
         "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000158016390",
-      "title": "Principal DFT Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158016390",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "7059088f40a36ae8f89f42a168868df3f9da49454ff33cd2811054038adb2229",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
         "employment": "Full-time"
       }
     },
@@ -1287,25 +1211,6 @@
       }
     },
     {
-      "id": "sr-744000144457489",
-      "title": "Staff Engineer, Analog Design",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000144457489",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "48c28f5bedc66e9a492e147e446f41e9c77a7cbdc76d6a7682aa1ec00f1804b0",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000144024885",
       "title": "Sr. Engineer, Compliance",
       "level": "Senior",
@@ -1324,24 +1229,6 @@
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000143768819",
-      "title": "Staff Engineer, Analog Design",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000143768819",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "6d00281690a88b64358c433458070e63034c772e906f3ffe957df3ca6d95667d",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
         "employment": "Full-time"
       }
     },
@@ -1465,45 +1352,6 @@
       }
     },
     {
-      "id": "sr-744000134399439",
-      "title": "Engineer, Performance Modelling",
-      "level": "Senior",
-      "location": "Noida, UP, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000134399439",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "147ff83e273a3a16b6d71a862f3a5d1cd7ea6d807478e1c232bd6bf4f894dc59",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000133511174",
-      "title": "Staff Analog Design Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000133511174",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "5ed57e4e31d80d3a8fd76d1e6c98edd9038fe4cae03aa6c7ae064b508f5caad9",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000133342109",
       "title": "Staff Engineer, QNX Driver and middleware, SoC Automotive Embedded SW",
       "level": "Staff",
@@ -1521,25 +1369,6 @@
         "Linux",
         "Android Development"
       ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000128544120",
-      "title": "Staff Product Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000128544120",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "3c93aac880388d8d22bd61d73a622740ec8860e1d3cd77289c121f929673c1e7",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
@@ -1567,25 +1396,6 @@
       }
     },
     {
-      "id": "sr-744000124555759",
-      "title": "Senior Engineer, Analog Layout",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000124555759",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "988969cb36c2495f30cd4cb6e148effa8033777c09e966e26dcff8e34e08e9ea",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000118844822",
       "title": "Sr Engineer, Design Enablement",
       "level": "Senior",
@@ -1603,25 +1413,6 @@
       ],
       "facts": {
         "degree": "PhD",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000114673788",
-      "title": "Sr Mask Design Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000114673788",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "db8866882374bbb35e2e0f6203d3ee00a079da7be3c5e42f0d409f128839bfe0",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
@@ -1663,44 +1454,6 @@
         "Python"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000101974916",
-      "title": "Senior Engineer, Analog Circuit Design",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000101974916",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "f56aba35cd073aa4a5c1b40f4c66e9206e77fdaae71f7b079981f329d4480a0e",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000064498005",
-      "title": "Principal Engineer, Performance Modelling",
-      "level": "Principal",
-      "location": "Noida, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000064498005",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "4d5decefa347832ba48a8a2842199ee3b378a677d7eb107870fddd117667dd3f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
-      "facts": {
-        "yearsMin": 15,
-        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },

@@ -7,8 +7,8 @@
   "sector": "High Frequency Trading & Quantitative Research",
   "headquarters": "Gurugram, Haryana",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -45,26 +45,6 @@
         "Redis",
         "CI/CD Pipelines"
       ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5
-      }
-    },
-    {
-      "id": "gh-8620641002",
-      "title": "Data Center Engineer",
-      "level": "Mid-Level",
-      "location": "Noida, Uttar Pradesh, India",
-      "workplaceType": "unspecified",
-      "department": "Network Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8620641002",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d8e7c0335d4970993cfef1b2317b1a963ec1f5f3c013b1bd973b2d450f875054",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 5
