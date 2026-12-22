@@ -70,7 +70,7 @@ openrouter`, then any custom providers).
 | Timeout | Moves on |
 | Unreadable or unverifiable answer | Moves on (no rest) |
 
-Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (4) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
+Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (6) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
 The browser waits 30 s and the Vercel function may run 30 s (`vercel.json`).
 
 ## Free providers and why
@@ -82,8 +82,8 @@ from other providers.
 
 | Provider | Variables | Default model(s) | Free limits (approx.) | Notes |
 | --- | --- | --- | --- | --- |
-| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite` | ~15 requests/min per project, daily cap per project | Native JSON schema output. Free tier may use content to improve Google products. |
-| Groq | `GROQ_API_KEY(S)`, `GROQ_MODELS` | `openai/gpt-oss-120b` | 30 requests/min, 1,000/day, 8K tokens/min per org | Very fast; long resume + JD pairs skip it (token limit). |
+| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` | ~15 requests/min and ~500/day for each model, per project | Native JSON schema output. Free tier may use content to improve Google products. |
+| Groq | `GROQ_API_KEY(S)`, `GROQ_MODELS` | `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b` | 10 requests/min, 100/day, 8K tokens/min, 200K tokens/day for each model, per org (cut in December 2026) | Very fast; long resume + JD pairs skip it (token limit). |
 | Cerebras | `CEREBRAS_API_KEY(S)`, `CEREBRAS_MODELS` | `qwen-3.8-27b`, `gpt-oss-120b` | Free trial; per-model limits per org | Large context. |
 | Mistral | `MISTRAL_API_KEY(S)`, `MISTRAL_MODELS` | `mistral-small-latest` | ~1 request/s, large monthly token budget | Free "Experiment" plan may use requests for training. |
 | OpenRouter | `OPENROUTER_API_KEY(S)`, `OPENROUTER_MODELS` | none (you name them) | 20 requests/min, 50/day for free models | Only model ids ending in `:free` are accepted, so it can never bill. Some free models' hosts log prompts. |
@@ -114,7 +114,7 @@ Routing:
 
 - `AI_PROVIDER_ORDER` (default `gemini,groq,cerebras,mistral,openrouter`)
 - `AI_PROVIDERS_DISABLED` (comma list)
-- `AI_MAX_ATTEMPTS` (4, 1 to 12), `AI_TOTAL_TIMEOUT_MS` (25000), `AI_ATTEMPT_TIMEOUT_MS` (20000)
+- `AI_MAX_ATTEMPTS` (6, 1 to 12), `AI_TOTAL_TIMEOUT_MS` (25000), `AI_ATTEMPT_TIMEOUT_MS` (20000)
 - `AI_RETRY_DELAY_MS` (1500; `GEMINI_RETRY_DELAY_MS` also accepted)
 - `AI_INSTANCE_CALLS_PER_MINUTE` (default: 80% of the summed per-minute limits, 12 to 120)
 
@@ -123,8 +123,19 @@ Shared state (optional, Upstash Redis free tier: 500K commands/month, no card):
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or Vercel KV's `KV_REST_API_URL`,
   `KV_REST_API_TOKEN`). With these, every server shares key rests and daily counts, and the
   daily caps below apply. Without them, each server keeps its own.
-- `AI_DAILY_LIMIT` (400 scans per UTC day for the whole site) and `AI_DAILY_LIMIT_PER_VISITOR`
-  (25). Raise `AI_DAILY_LIMIT` as you add keys.
+- `AI_DAILY_LIMIT` (whole site) and `AI_DAILY_LIMIT_PER_VISITOR` (one signed-in person), per UTC
+  day. Leave them unset, or set `auto`, and they follow the keys (`AI_PIPELINE.dailyLimits`): the
+  site gets 90% of what the keys can give (never under 400) and one person gets 5% of that (40 to
+  100). A number here is used as it is, so an old number keeps the limits low after keys are added.
+
+What one key counts for: Gemini 1,000 readings a day (two models x 500), Groq 105 (three models x
+35, from the 200K tokens a day), OpenRouter 45 per named model. Cerebras and Mistral publish no
+daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 900
+for the site and 45 a person; 3 Gemini keys + 1 Groq key = 2,794 and 100.
+
+The server cannot tell when two keys share a project, so keys of one project are counted twice.
+Nothing breaks: the provider refuses, the router moves on, and at the end the rules do the scan.
+A scan that no AI service answered is not counted.
 
 All of these are server-side only. Never prefix them with `VITE_`. The server reads only these
 prefixes (`src/server/ai/env.ts`); other secrets are never passed to the AI code. Keys are never
