@@ -244,7 +244,7 @@ a.bg-volt,
 a.bg-primary,
 button.bg-volt,
 button.bg-primary,
-[class*="bg-volt"]:not([class*="/"]):not([class*="hover:bg-"]),
+[class*="bg-volt"]:not([class*="/"]):not([class*="hover:bg-"]):not([class*="selection:bg-volt"]),
 [class*="bg-primary"]:not([class*="/"]):not([class*="hover:bg-"]) {
   color: #000000 !important;
 }
