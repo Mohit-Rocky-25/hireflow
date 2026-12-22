@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BRIEF_TRACKS, architectureAsText } from '../../src/features/suite/briefs/briefCore';
+import { briefRelevanceIssues, overusedTopLevelPages } from './relevance';
 
 export interface LintFinding {
   briefId: string;
@@ -42,6 +43,33 @@ const ABSOLUTE_CLAIM_RE = /(100%|\bzero[- ]downtime\b|\bzero[- ]data[- ]loss\b|\
 const COMPANY_INTERVIEW_CLAIM_RE = /\b(asked at|commonly asked by|favorite question at|frequently asked at)\s+(google|amazon|meta|facebook|microsoft|apple|netflix|uber|stripe|goldman)\b/i;
 const LEGACY_DUPLICATE_FIELDS = ['useCases', 'recruiterSignal', 'problemItSolves', 'architecture', 'scaleTargets', 'verificationRubric'];
 const PREFILLED_RESULT_RE = /\b\d+(?:\.\d+)?%|\b\d+x\b|\b\d+\s*(?:ms|rps|req\/s|ops\/s|qps|events\/s|orders\/s|mb\/s|gb\/s|k\+|million|billion)\b/i;
+
+/** Reader-facing prose of a brief as [field, text] pairs (links, safety notes and short labels are left out). */
+function briefProse(b: any): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const visit = (field: string, v: unknown) => {
+    if (typeof v === 'string') out.push([field, v]);
+    else if (Array.isArray(v)) v.forEach((x) => visit(field, x));
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) visit(field, x);
+  };
+  for (const f of ['summary', 'plainIntro', 'whoItsFor', 'problemStatement', 'useCaseList', 'hardParts', 'architectureDetail', 'selfChecks', 'suggestedTargets', 'stretchGoals', 'interviewTalkingPoints', 'recruiterSignalList', 'portfolioBulletFormula', 'milestones']) visit(f, b[f]);
+  for (const f of ['conceptReferences', 'interviewConcepts']) for (const c of b[f] ?? []) visit(f, c?.concept);
+  return out;
+}
+
+const sharedProseCache = new WeakMap<any[], Map<string, number>>();
+/** How many briefs contain each sentence of 45+ characters. */
+function sharedProse(all: any[]): Map<string, number> {
+  const cached = sharedProseCache.get(all);
+  if (cached) return cached;
+  const counts = new Map<string, number>();
+  for (const b of all) {
+    const own = new Set(briefProse(b).map(([, t]) => t.trim()).filter((t) => t.length >= 45));
+    for (const t of own) counts.set(t, (counts.get(t) ?? 0) + 1);
+  }
+  sharedProseCache.set(all, counts);
+  return counts;
+}
 
 function isValidHttpSource(s: any): string | null {
   if (!s || typeof s !== 'object') return 'Source entry is not an object';
@@ -326,6 +354,173 @@ export const LINT_RULES: LintRule[] = [
             falsePositiveRisk: 'low',
           });
         }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-PLAIN-INTRO',
+    defectClass: 'C-V3-PLAIN-INTRO',
+    severity: 'S1',
+    rationale: 'Every brief opens with a 30–90 word explanation a student new to the topic can follow',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const words = String(b.plainIntro || '').trim().split(/\s+/).filter(Boolean).length;
+      if (words >= 30 && words <= 90) return [];
+      return [{
+        briefId: b.id,
+        ruleId: 'RULE-V3-PLAIN-INTRO',
+        defectClass: 'C-V3-PLAIN-INTRO',
+        severity: 'S1',
+        field: 'plainIntro',
+        quote: String(b.plainIntro || 'missing').slice(0, 60),
+        message: `plainIntro must be 30–90 words (got ${words})`,
+        falsePositiveRisk: 'low',
+      }];
+    },
+  },
+  {
+    id: 'RULE-V3-MILESTONE-GUIDE',
+    defectClass: 'C-V3-MILESTONE-GUIDE',
+    severity: 'S1',
+    rationale: 'Every milestone has an hour estimate and a guide (where to start, 2–3 key ideas, what to do if stuck, how to check it works); hours add up to estimatedHours',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const out: LintFinding[] = [];
+      const words = (s: unknown) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+      const fail = (field: string, quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-MILESTONE-GUIDE', defectClass: 'C-V3-MILESTONE-GUIDE', severity: 'S1', field, quote, message, falsePositiveRisk: 'low' });
+      const ms = Array.isArray(b.milestones) ? b.milestones : [];
+      let sum = 0;
+      for (const m of ms) {
+        const where = `milestones.${m?.id || m?.stepNumber}`;
+        if (typeof m?.hours !== 'number' || m.hours <= 0) fail(where, String(m?.hours), 'Milestone needs a positive hours estimate');
+        else sum += m.hours;
+        const g = m?.guide;
+        if (!g) { fail(where, m?.title || 'missing', 'Milestone has no guide'); continue; }
+        if (words(g.startHere) < 10) fail(where, String(g.startHere).slice(0, 60), 'guide.startHere must be at least 10 words');
+        if (words(g.ifStuck) < 10) fail(where, String(g.ifStuck).slice(0, 60), 'guide.ifStuck must be at least 10 words');
+        if (words(g.howToCheck) < 10) fail(where, String(g.howToCheck).slice(0, 60), 'guide.howToCheck must be at least 10 words');
+        const ideas = Array.isArray(g.keyIdeas) ? g.keyIdeas : [];
+        if (ideas.length < 2 || ideas.length > 3) fail(where, String(ideas.length), 'guide.keyIdeas must have 2–3 entries');
+        for (const k of ideas) if (!k?.term || words(k?.meaning) < 5) fail(where, String(k?.term || 'missing'), 'Each key idea needs a term and a meaning of at least 5 words');
+      }
+      if (ms.length && sum !== b.estimatedHours) fail('milestones', String(sum), `Milestone hours add up to ${sum}, not estimatedHours ${b.estimatedHours}`);
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-TARGETS-PRECISE',
+    defectClass: 'C-V3-TARGETS-PRECISE',
+    severity: 'S1',
+    rationale: 'Every suggested target names a number (or says there is no fixed number) and says how to measure it',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const list = Array.isArray(b.suggestedTargets) ? b.suggestedTargets : [];
+      const out: LintFinding[] = [];
+      const fail = (quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-TARGETS-PRECISE', defectClass: 'C-V3-TARGETS-PRECISE', severity: 'S1', field: 'suggestedTargets', quote, message, falsePositiveRisk: 'low' });
+      if (list.length < 2) fail(String(list.length), 'Brief needs at least 2 suggested targets');
+      for (const t of list) {
+        const s = String(t);
+        if (!/\d/.test(s) && !/no fixed/i.test(s)) fail(s.slice(0, 60), 'Target needs a number, or must say there is no fixed number');
+        if (!/Measure:\s*\S/.test(s)) fail(s.slice(0, 60), 'Target must end with "Measure: <how to measure it>"');
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-TEXT-HYGIENE',
+    defectClass: 'C-V3-TEXT-HYGIENE',
+    severity: 'S1',
+    rationale: 'No cut-off sentences, no tool listed twice, and no paragraph copied into three or more briefs',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const out: LintFinding[] = [];
+      const fail = (field: string, quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-TEXT-HYGIENE', defectClass: 'C-V3-TEXT-HYGIENE', severity: 'S1', field, quote: quote.slice(0, 80), message, falsePositiveRisk: 'low' });
+      const shared = sharedProse(ctx.allBriefs);
+      for (const [field, text] of briefProse(b)) {
+        if (/\u2026\s*$/.test(text)) fail(field, text.slice(-80), 'Text is cut off (ends with an ellipsis)');
+        const count = shared.get(text.trim()) ?? 0;
+        if (count > 2) fail(field, text, `Same text appears in ${count} briefs; write it for this project`);
+      }
+      const stack: string[] = (Array.isArray(b.techStack) ? b.techStack : []).map((t: unknown) => String(t).trim().toLowerCase());
+      const twice = stack.find((t, i) => stack.indexOf(t) !== i);
+      if (twice) fail('techStack', twice, 'Tool is listed twice');
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-SIMILAR-PROJECTS',
+    defectClass: 'C-V3-SIMILAR-PROJECTS',
+    severity: 'S1',
+    rationale: 'Every brief points to 2–3 real projects people have already built, each with a checked live link',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b) => {
+      const list = Array.isArray(b.similarProjects) ? b.similarProjects : [];
+      const out: LintFinding[] = [];
+      const fail = (quote: string, message: string) =>
+        out.push({ briefId: b.id, ruleId: 'RULE-V3-SIMILAR-PROJECTS', defectClass: 'C-V3-SIMILAR-PROJECTS', severity: 'S1', field: 'similarProjects', quote, message, falsePositiveRisk: 'low' });
+      if (list.length < 2 || list.length > 3) fail(String(list.length), `similarProjects must list 2–3 real projects (got ${list.length})`);
+      for (const p of list) {
+        if (!p?.name || !p?.description || !p?.url) { fail(p?.url || 'missing', 'Similar project needs name, description and url'); continue; }
+        let host = '';
+        try { host = new URL(p.url).hostname; } catch { fail(p.url, 'Invalid URL'); continue; }
+        if (DISALLOWED_PRIMARY_HOSTS.test(host)) fail(p.url, `Not an official project page: ${host}`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checkedAt || '')) fail(p.url, 'Similar project link has no checkedAt from a real link check');
+        if (typeof p.httpStatus !== 'number' || p.httpStatus < 200 || p.httpStatus >= 400) fail(p.url, `Similar project link not verified live (httpStatus ${p.httpStatus})`);
+      }
+      return out;
+    },
+  },
+  {
+    id: 'RULE-V3-RELEVANCE',
+    defectClass: 'C-V3-OFF-TOPIC-EVIDENCE',
+    severity: 'S1',
+    rationale: 'A source that loads is not enough: the anchor must match the brief, and each anchor source must be about that anchor (G1, G3)',
+    falsePositiveRisk: 'medium',
+    v3Only: true,
+    check: (b) =>
+      briefRelevanceIssues(b).map((i) => ({
+        briefId: b.id,
+        ruleId: 'RULE-V3-RELEVANCE',
+        defectClass: 'C-V3-OFF-TOPIC-EVIDENCE',
+        severity: 'S1' as const,
+        field: i.field,
+        quote: i.quote,
+        message: `${i.kind}: ${i.message}`,
+        falsePositiveRisk: 'medium' as const,
+      })),
+  },
+  {
+    id: 'RULE-V3-FILLER-LINKS',
+    defectClass: 'C-V3-FILLER-LINKS',
+    severity: 'S1',
+    rationale: 'The same top-level page cited across many briefs is filler, not evidence',
+    falsePositiveRisk: 'low',
+    v3Only: true,
+    check: (b, ctx) => {
+      const cache = ctx as LintContext & { _overused?: Map<string, string[]> };
+      cache._overused ??= overusedTopLevelPages(ctx.allBriefs);
+      const out: LintFinding[] = [];
+      for (const [url, ids] of cache._overused) {
+        if (ids[0] !== b.id) continue; // report each overused page once
+        out.push({
+          briefId: b.id,
+          ruleId: 'RULE-V3-FILLER-LINKS',
+          defectClass: 'C-V3-FILLER-LINKS',
+          severity: 'S1',
+          field: 'sources',
+          quote: url,
+          message: `Top-level page cited by ${ids.length} briefs (max 8); link the specific page instead`,
+          falsePositiveRisk: 'low',
+        });
       }
       return out;
     },

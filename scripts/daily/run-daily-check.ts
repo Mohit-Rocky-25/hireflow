@@ -121,12 +121,14 @@ if (fs.existsSync(BRIEFS_PATH)) {
     id: string;
     realWorldAnchor?: { sources?: Array<{ url?: string }> };
     conceptReferences?: Array<{ sources?: Array<{ url?: string }> }>;
+    similarProjects?: Array<{ url?: string }>;
   }>>(BRIEFS_PATH, []);
   for (const b of briefs) {
     for (const s of b.realWorldAnchor?.sources ?? []) addBriefLink(s.url, `Brief anchor: ${b.id}`);
     for (const ref of b.conceptReferences ?? []) {
       for (const s of ref.sources ?? []) addBriefLink(s.url, `Brief ref: ${b.id}`);
     }
+    for (const p of b.similarProjects ?? []) addBriefLink(p.url, `Brief similar project: ${b.id}`);
   }
 }
 
@@ -147,6 +149,11 @@ async function fetchOne(url: string, wantBody: boolean): Promise<FetchOutcome & 
         text = (await res.text()).slice(0, MAX_BODY);
       } else {
         await res.body?.cancel().catch(() => {});
+      }
+      // Rate limited: wait and ask once more before reporting a failure.
+      if (res.status === 429 && attempt === 0) {
+        await sleep(8000);
+        continue;
       }
       return { status: res.status, text, finalUrl: res.url };
     } catch (e) {
@@ -282,6 +289,14 @@ async function main() {
           const reqHost = new URL(u).hostname.replace(/^www\./, '');
           const finalHost = r.finalUrl ? new URL(r.finalUrl).hostname.replace(/^www\./, '') : reqHost;
           const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
+          // One machine-readable line per URL, so a reviewer (or a script) can record each link's real status.
+          console.log(`BRIEF_LINK_RESULT ${JSON.stringify({ url: u, status: r.status ?? null, finalUrl: r.finalUrl ?? null, ok: okStatus && sameDomain })}`);
+          if (r.status === 429) {
+            // The site answered but asked us to slow down: it is up, so warn instead of calling it broken.
+            console.warn(`RATE-LIMITED 429 ${u} (not counted as broken; re-check later)`);
+            await sleep(250);
+            continue;
+          }
           if (!okStatus || !sameDomain) {
             failed++;
             console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);

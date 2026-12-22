@@ -59,6 +59,36 @@ describe('HireFlow Brief Method v3 schema', () => {
         expect(ids.has(prereq), `${b.id}: unknown prereq ${prereq}`).toBe(true);
         expect(prereq).not.toBe(b.id);
       }
+      const introWords = String(b.plainIntro || '').trim().split(/\s+/).filter(Boolean).length;
+      expect(introWords, `${b.id}: plainIntro words`).toBeGreaterThanOrEqual(30);
+      expect(introWords, `${b.id}: plainIntro words`).toBeLessThanOrEqual(90);
+      expect(b.similarProjects?.length, `${b.id}: similarProjects`).toBeGreaterThanOrEqual(2);
+      expect(b.similarProjects?.length, `${b.id}: similarProjects`).toBeLessThanOrEqual(3);
+      for (const p of b.similarProjects) {
+        expect(p.url).toMatch(/^https:\/\//);
+        expect(p.checkedAt, `${b.id}: ${p.url} checkedAt`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeGreaterThanOrEqual(200);
+        expect(p.httpStatus, `${b.id}: ${p.url} httpStatus`).toBeLessThan(400);
+      }
+      const hours = b.milestones.reduce((a: number, m: any) => a + m.hours, 0);
+      expect(hours, `${b.id}: milestone hours sum`).toBe(b.estimatedHours);
+      for (const m of b.milestones) {
+        expect(m.guide, `${b.id} ${m.id}: guide`).toBeDefined();
+        expect(m.guide.startHere.length).toBeGreaterThan(40);
+        expect(m.guide.ifStuck.length).toBeGreaterThan(40);
+        expect(m.guide.howToCheck.length).toBeGreaterThan(40);
+        expect(m.guide.keyIdeas.length).toBeGreaterThanOrEqual(2);
+        expect(m.guide.keyIdeas.length).toBeLessThanOrEqual(3);
+        expect(`${m.title} ${m.description}`, `${b.id} ${m.id}: template milestone text`).not.toMatch(/Project scaffold|primary mechanism|Handle the hard edge cases/);
+      }
+      for (const t of b.suggestedTargets) {
+        expect(t, `${b.id}: target "${t}"`).toMatch(/\d|no fixed/i);
+        expect(t, `${b.id}: target "${t}"`).toMatch(/Measure:\s*\S/);
+      }
+      expect(new Set(b.techStack.map((x: string) => x.toLowerCase())).size, `${b.id}: tool listed twice`).toBe(b.techStack.length);
+      for (const c of [...b.conceptReferences, ...b.interviewConcepts]) {
+        expect(c.concept, `${b.id}: cut-off concept`).not.toMatch(/\u2026\s*$/);
+      }
       expect(b.provenance.humanReviews).toEqual([]);
       const badge = getBriefEvidenceLevel(b, (demand as any)[b.id]);
       expect(['anchored-demand-backed', 'anchored']).toContain(badge);

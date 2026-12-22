@@ -95,10 +95,15 @@ export function BriefCard({
           {brief.title}
         </h3>
 
+        {/* The brief in everyday words */}
+        {brief.plainIntro && (
+          <p className="text-xs text-silver leading-relaxed line-clamp-3">{brief.plainIntro}</p>
+        )}
+
         {/* One-line real-world anchor */}
         {brief.realWorldAnchor?.system && (
           <p className="text-xs text-silver leading-snug">
-            <span className="text-white/80 font-medium">A small version of: </span>
+            <span className="text-white/80 font-medium">Real-world version: </span>
             {brief.realWorldAnchor.system}
           </p>
         )}
@@ -123,7 +128,7 @@ export function BriefCard({
       <div className="pt-2.5 border-t border-charcoal space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span className="text-silver">
-            skills in <strong className="text-white">{liveCount}</strong> live-verified roles
+            specific skills in <strong className="text-white">{liveCount}</strong> live-verified roles
           </span>
           {evidence === 'anchored-demand-backed' ? (
             <span className="inline-flex items-center gap-1 rounded border border-sky/40 bg-sky/10 px-1.5 py-0.5 text-[10px] font-bold text-sky">

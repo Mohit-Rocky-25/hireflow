@@ -21,6 +21,7 @@ export const BRIEF_LIST_FIELDS = [
   'techStack',
   'problemStatement',
   'summary',
+  'plainIntro',
   'portfolioBulletFormula',
   'realWorldAnchor',
   'provenance',

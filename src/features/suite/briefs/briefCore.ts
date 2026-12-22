@@ -32,6 +32,15 @@ export interface RealWorldAnchor {
   sources: SourceLink[];
 }
 
+/** A real, existing open-source project that does something similar to the brief. */
+export interface SimilarProject {
+  name: string;
+  url: string;
+  description: string;
+  checkedAt: string;
+  httpStatus: number;
+}
+
 export interface ConceptReference {
   concept: string;
   sources: SourceLink[];
@@ -65,9 +74,14 @@ export interface BriefProvenance {
 }
 
 export interface BriefDemandEntry {
+  /** Live-verified roles asking for at least one of the brief's specific skills. */
   liveRoleCount: number;
   employerCount: number;
   topMatchedSkills: string[];
+  /** Live-verified roles per specific skill. */
+  skillRoleCounts?: Record<string, number>;
+  /** Languages, clouds and broad areas: shown, never counted. */
+  generalSkills?: string[];
   computedAt: string;
 }
 
@@ -109,12 +123,23 @@ export const TRACK_LABEL_BY_ID: Record<string, string> = Object.fromEntries(
   BRIEF_TRACKS.map((t) => [t.id, t.label]),
 );
 
+/** Beginner guidance for one milestone: where to start, the terms you need, the usual trap and how to test. */
+export interface MilestoneGuide {
+  startHere: string;
+  keyIdeas: Array<{ term: string; meaning: string }>;
+  ifStuck: string;
+  howToCheck: string;
+}
+
 export interface ProjectBriefMilestone {
   id?: string;
   stepNumber: number;
   title: string;
   description: string;
   doneWhen: string;
+  /** Estimated hours for this milestone; the five add up to the brief's estimatedHours. */
+  hours?: number;
+  guide?: MilestoneGuide;
 }
 
 export interface ProjectBriefArchitecture {
@@ -171,6 +196,10 @@ export interface ProjectBrief {
   tier?: BriefTier;
   prerequisiteBriefIds?: string[];
   realWorldAnchor?: RealWorldAnchor;
+  /** The brief explained in everyday words for a student new to the topic. */
+  plainIntro?: string;
+  /** Real projects people have already built that are similar, with checked links. */
+  similarProjects?: SimilarProject[];
   conceptReferences?: ConceptReference[];
   interviewConcepts?: InterviewConcept[];
   canonicalSkills?: string[];

@@ -47,13 +47,15 @@ export function buildBriefText(brief: ProjectBrief): string {
     `Est. time : ${brief.estimatedHours} hours`,
     `Tech stack: ${brief.techStack.join(', ')}`,
     ...(brief.summary ? ['', brief.summary] : []),
+    ...section('IN SIMPLE WORDS', brief.plainIntro ? [brief.plainIntro] : []),
     ...section('REAL-WORLD ANCHOR', anchor
       ? [
-          `A small version of: ${anchor.system}`,
+          `Real-world version: ${anchor.system}`,
           anchor.howThisMirrorsIt,
           ...anchor.sources.map((s) => `- ${s.title} (${s.publisher}): ${s.url}`),
         ]
       : []),
+    ...section('PROJECTS PEOPLE HAVE ALREADY BUILT', (brief.similarProjects ?? []).map((p) => `- ${p.name}: ${p.description} (${p.url})`)),
     ...section('THE PROBLEM', [brief.problemStatement]),
     ...section('BEFORE YOU START', bullets(brief.prerequisites ?? [])),
     ...section('WHERE THIS IS USED', bullets(brief.useCaseList ?? [])),
@@ -65,7 +67,15 @@ export function buildBriefText(brief: ProjectBrief): string {
     ...section('ARCHITECTURE', arch
       ? [arch.overview, '', ...arch.components.map((c) => `* ${c.name}: ${c.responsibility}`), '', ...arch.dataFlow.map((d, i) => `${i + 1}. ${d}`)]
       : []),
-    ...section('MILESTONES', (brief.milestones ?? []).map((m, i) => `${m.stepNumber || i + 1}. ${m.title}\n   ${m.description}\n   Done when: ${m.doneWhen}`)),
+    ...section('MILESTONES', (brief.milestones ?? []).map((m, i) => {
+      const lines = [`${m.stepNumber || i + 1}. ${m.title}${typeof m.hours === 'number' ? ` (about ${m.hours} h)` : ''}`, `   ${m.description}`, `   Done when: ${m.doneWhen}`];
+      if (m.guide) {
+        lines.push(`   Start here: ${m.guide.startHere}`);
+        for (const k of m.guide.keyIdeas) lines.push(`   - ${k.term}: ${k.meaning}`);
+        lines.push(`   If you are stuck: ${m.guide.ifStuck}`, `   How to check it works: ${m.guide.howToCheck}`);
+      }
+      return lines.join('\n');
+    })),
     ...section('SELF-CHECK RUBRIC (run in your own repo)', (brief.selfChecks ?? [])
       .map((c, i) => `${i + 1}. ${c.check}\n   How: ${c.howToVerify}\n   Pass when: ${c.passWhen}`)),
     ...section('SUGGESTED TARGETS (adjust to your hardware)', bullets(brief.suggestedTargets ?? [])),

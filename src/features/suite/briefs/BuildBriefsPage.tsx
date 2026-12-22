@@ -135,7 +135,7 @@ export function BuildBriefsPage() {
       map.set(
         row.briefId,
         roles > 0
-          ? `Suggested because your resume is missing ${topSkill}, and this brief's skills appear in ${roles} live-verified roles.`
+          ? `Suggested because your resume is missing ${topSkill}, and this brief's specific skills appear in ${roles} live-verified roles.`
           : `Suggested because your resume is missing ${topSkill}.`,
       );
     }

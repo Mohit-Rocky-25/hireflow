@@ -1,0 +1,31 @@
+name: Brief source links
+
+# Checks every source link in the Build Briefs (anchor and concept references) whenever the
+# brief data changes. Each URL is printed as a BRIEF_LINK_RESULT line with its HTTP status,
+# so the status and check date stored in project-briefs.json can be traced to a real run.
+
+on:
+  pull_request:
+    paths:
+      - 'src/data/suite/project-briefs.json'
+      - 'scripts/daily/run-daily-check.ts'
+      - '.github/workflows/brief-links.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check brief source links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+      - run: npm ci
+      - name: Check every brief source URL
+        run: npx tsx scripts/daily/run-daily-check.ts --briefs-only

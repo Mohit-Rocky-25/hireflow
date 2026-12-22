@@ -95,6 +95,15 @@ export function BriefDetailModal({
     const list: Section[] = [];
     const anchor = brief.realWorldAnchor;
 
+    // 0. The brief in everyday words, before any technical detail
+    if (brief.plainIntro) {
+      list.push({
+        id: 'simple',
+        title: 'In simple words',
+        render: () => <p className="text-[15px] leading-relaxed text-white">{brief.plainIntro}</p>,
+      });
+    }
+
     // 1. Why this is worth building (FIRST per v3)
     list.push({
       id: 'worth',
@@ -154,12 +163,21 @@ export function BriefDetailModal({
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-silver">Job demand (live-verified)</p>
               <p className="mt-1 text-sm text-white">
-                Skills appear in <strong>{demand?.liveRoleCount ?? 0}</strong> live-verified roles across{' '}
+                Its specific skills appear in <strong>{demand?.liveRoleCount ?? 0}</strong> live-verified roles across{' '}
                 <strong>{demand?.employerCount ?? 0}</strong> employers
               </p>
-              {demand?.topMatchedSkills && demand.topMatchedSkills.length > 0 && (
+              {demand?.skillRoleCounts && Object.keys(demand.skillRoleCounts).length > 0 && (
                 <p className="mt-1 text-xs text-silver">
-                  Top matched: {demand.topMatchedSkills.join(', ')} (computed {demand.computedAt})
+                  {Object.entries(demand.skillRoleCounts)
+                    .slice(0, 4)
+                    .map(([skill, n]) => `${skill} (${n})`)
+                    .join(', ')}{' '}
+                  · computed {demand.computedAt}
+                </p>
+              )}
+              {demand?.generalSkills && demand.generalSkills.length > 0 && (
+                <p className="mt-1 text-xs text-silver">
+                  Not counted, because almost every role lists them: {demand.generalSkills.join(', ')}
                 </p>
               )}
               <Link
@@ -199,6 +217,38 @@ export function BriefDetailModal({
     });
 
     // 2. What you build
+    // Real projects people have already built, so students can see the idea is real and study working code
+    if (brief.similarProjects && brief.similarProjects.length > 0) {
+      list.push({
+        id: 'built',
+        title: 'Projects people have already built',
+        render: () => (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed text-silver">
+              Real open-source projects that do something similar. Read their code to see how others solved the same problems.
+            </p>
+            <ul className="space-y-2.5">
+              {brief.similarProjects!.map((p) => (
+                <li key={p.url} className="rounded-lg border border-charcoal bg-near-black px-4 py-3">
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky hover:underline"
+                  >
+                    <span>{p.name}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                  <p className="mt-0.5 text-sm text-silver">{p.description}</p>
+                  {p.checkedAt && <p className="mt-1 text-[11px] text-silver">Link checked {p.checkedAt}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      });
+    }
+
     list.push({
       id: 'what',
       title: 'What you build',
@@ -238,13 +288,46 @@ export function BriefDetailModal({
                   <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-sky/50 bg-black text-[12.5px] font-semibold text-sky">
                     {m.stepNumber || i + 1}
                   </span>
-                  <div className="pt-0.5 space-y-1.5">
-                    <h4 className="text-[16px] text-white">{m.title}</h4>
+                  <div className="pt-0.5 space-y-1.5 min-w-0">
+                    <h4 className="text-[16px] text-white">
+                      {m.title}
+                      {typeof m.hours === 'number' && (
+                        <span className="ml-2 text-[12.5px] font-normal text-silver">about {m.hours} h</span>
+                      )}
+                    </h4>
                     {m.description && <p className="text-[15px] leading-relaxed text-silver">{m.description}</p>}
                     <p className="text-[14px] leading-relaxed text-sky">
                       <span className="font-semibold">Done when </span>
                       {m.doneWhen}
                     </p>
+                    {m.guide && (
+                      <div className="mt-2 space-y-3 rounded-lg border border-charcoal bg-near-black p-4 text-[14px] leading-relaxed">
+                        <p className="text-white">
+                          <span className="font-semibold">Start here: </span>
+                          <span className="text-silver">{m.guide.startHere}</span>
+                        </p>
+                        {m.guide.keyIdeas.length > 0 && (
+                          <div>
+                            <p className="font-semibold text-white">Key ideas</p>
+                            <ul className="mt-1 space-y-1">
+                              {m.guide.keyIdeas.map((k) => (
+                                <li key={k.term} className="text-silver">
+                                  <span className="font-semibold text-white/90">{k.term}:</span> {k.meaning}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <p className="text-white">
+                          <span className="font-semibold">If you are stuck: </span>
+                          <span className="text-silver">{m.guide.ifStuck}</span>
+                        </p>
+                        <p className="text-white">
+                          <span className="font-semibold">How to check it works: </span>
+                          <span className="text-silver">{m.guide.howToCheck}</span>
+                        </p>
+                      </div>
+                    )}
                     {linkedConcepts.length > 0 && (
                       <p className="text-[12.5px] text-silver">
                         <span className="font-semibold text-white/80">Interview concept: </span>

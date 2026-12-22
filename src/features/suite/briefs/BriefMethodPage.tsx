@@ -21,7 +21,7 @@ const GATES = [
     id: 'G2',
     title: 'Job demand',
     question: 'Do companies actually ask for these skills?',
-    rule: 'Each brief maps 3–8 core skills to HireFlow’s canonical skills taxonomy. A build-time script counts how many live-verified roles (isLiveVerified) and employers request them. Demand numbers are never typed by hand.',
+    rule: 'Each brief maps 3–8 core skills to HireFlow’s canonical skills taxonomy. A build-time script counts how many live-verified roles (isLiveVerified) and employers ask for the brief’s specific skills. Programming languages, cloud providers and broad areas such as Python, AWS or SQL are shown but not counted, because almost every role lists them. Demand numbers are never typed by hand.',
   },
   {
     id: 'G3',
@@ -124,7 +124,7 @@ export function BriefMethodPage() {
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
               <span>
                 <strong className="text-white">Demand counts:</strong> computed automatically from HireFlow’s synced{' '}
-                <code className="text-white">isLiveVerified</code> job postings (Greenhouse/Lever feeds). Only live-verified roles count toward the headline figure.
+                <code className="text-white">isLiveVerified</code> job postings (Greenhouse/Lever feeds). Only live-verified roles count, and only for each brief’s specific skills; the count per skill is shown on every brief.
               </span>
             </li>
             <li className="flex gap-3">

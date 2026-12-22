@@ -29,11 +29,32 @@ interface LiveCompanyRaw {
 }
 
 export interface BriefDemandEntry {
+  /** Live-verified roles that ask for at least one of the brief's specific skills. */
   liveRoleCount: number;
   employerCount: number;
+  /** Specific skills with live demand, most-requested first. */
   topMatchedSkills: string[];
+  /** Live-verified roles per specific skill. */
+  skillRoleCounts: Record<string, number>;
+  /** General skills the brief also uses; listed for context, never counted in liveRoleCount. */
+  generalSkills: string[];
   computedAt: string;
 }
+
+/**
+ * Skills too general to say anything about one project's demand: programming languages, cloud
+ * providers and broad areas. Python alone appears in about half of all live roles, so counting it
+ * would make every brief look in demand. These are shown but never counted.
+ */
+export const GENERAL_SKILLS = new Set([
+  'Python', 'Java', 'Go', 'JavaScript', 'TypeScript', 'C', 'C++', 'C#', 'Rust', 'Kotlin', 'Ruby', 'Scala', 'Swift', 'Dart', 'PHP',
+  'AWS', 'Azure', 'GCP',
+  'Machine Learning', 'Generative AI', 'System Design', 'Distributed Systems', 'Computer Science Fundamentals',
+  'Algorithms', 'Data Structures', 'Object-Oriented Design', 'Object-Oriented Programming', 'Data Modeling', 'SQL',
+  'Git', 'Linux', 'Docker', 'REST APIs', 'Unit Testing', 'Microservices', 'Root Cause Analysis & Debugging',
+  'High Availability & Fault Tolerance', 'Concurrency & Multithreading', 'Cybersecurity', 'Operating Systems',
+  'Shell Scripting', 'Technical Leadership & Mentorship', 'Cross-Functional Collaboration', 'Jira & Agile',
+]);
 
 const ROOT = process.cwd();
 const BRIEFS_PATH = path.join(ROOT, 'src/data/suite/project-briefs.json');
@@ -108,11 +129,13 @@ export function buildBriefDemand(): Record<string, BriefDemandEntry> {
       if (canon) briefSkills.add(canon);
     }
 
+    const specific = [...briefSkills].filter((s) => !GENERAL_SKILLS.has(s));
+    const generalSkills = [...briefSkills].filter((s) => GENERAL_SKILLS.has(s));
     let liveRoleCount = 0;
     const employers = new Set<string>();
     for (const r of roles) {
       let matched = false;
-      for (const bs of briefSkills) {
+      for (const bs of specific) {
         if (r.skills.has(bs)) {
           matched = true;
           break;
@@ -124,17 +147,19 @@ export function buildBriefDemand(): Record<string, BriefDemandEntry> {
       }
     }
 
-    const topMatchedSkills = [...briefSkills]
+    const ranked = specific
       .map((s) => ({ s, n: skillRoleCounts.get(s) || 0 }))
       .filter((x) => x.n > 0)
-      .sort((a, b) => b.n - a.n || a.s.localeCompare(b.s))
-      .slice(0, 4)
-      .map((x) => x.s);
+      .sort((a, b) => b.n - a.n || a.s.localeCompare(b.s));
+    const skillRoleCountsOut: Record<string, number> = {};
+    for (const x of ranked) skillRoleCountsOut[x.s] = x.n;
 
     out[brief.id] = {
       liveRoleCount,
       employerCount: employers.size,
-      topMatchedSkills,
+      topMatchedSkills: ranked.slice(0, 4).map((x) => x.s),
+      skillRoleCounts: skillRoleCountsOut,
+      generalSkills: generalSkills.sort(),
       computedAt,
     };
   }
