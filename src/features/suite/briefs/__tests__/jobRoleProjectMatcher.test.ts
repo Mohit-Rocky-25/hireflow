@@ -173,4 +173,34 @@ describe('Job Role Skill Blueprint & Project Brief Matcher Engine', () => {
     const uniqueIds = new Set(result.recommendations.map((r) => r.brief.id));
     expect(uniqueIds.size).toBe(4);
   });
+
+  it('keeps suggestions on the role and claims no gap coverage when there are no gaps', () => {
+    const result = matchJobRoleToProjects({
+      skills: ['React', 'HTML5', 'CSS3', 'JavaScript', 'TypeScript'].map((name) => ({ name, status: 'verified' as const })),
+      roleTitle: 'Frontend Developer (Fresher)',
+    });
+    expect(result.recommendations).toHaveLength(4);
+    for (const rec of result.recommendations) {
+      expect(rec.brief.domain).toBe('Full-Stack & Frontend');
+      expect(rec.coverageRatio).toBe(0);
+    }
+  });
+
+  it('matches a three-letter skill to a brief that uses it', () => {
+    const result = matchJobRoleToProjects({
+      skills: [{ name: 'SQL', status: 'verified' }, { name: 'dbt (data build tool)', status: 'gap' }],
+      roleTitle: 'Data Analyst',
+    });
+    expect(result.recommendations[0].matchedGapSkills).toEqual(['dbt (data build tool)']);
+    expect(result.recommendations[0].brief.techStack.join(' ')).toMatch(/dbt/i);
+  });
+
+  it('labels a track from the brief domain, so blockchain is never called AI/ML', () => {
+    const result = matchJobRoleToProjects({
+      skills: [{ name: 'Solidity', status: 'gap', isMandatory: true }],
+      roleTitle: 'Blockchain Developer',
+    });
+    const web3 = result.recommendations.find((r) => r.brief.domain === 'Blockchain & Web3');
+    expect(web3?.pathLabel).toContain('Blockchain & Web3 Track');
+  });
 });

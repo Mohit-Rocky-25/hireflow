@@ -186,7 +186,9 @@ export function JobRoleProjectBridge({
           <div>
             <p className="text-[13px] font-medium text-sky mb-1.5">Pick any one</p>
             <h3 className="text-[22px] text-white">
-              {matchResult.recommendations.length} projects that would close these gaps
+              {matchResult.gapCount > 0
+                ? `${matchResult.recommendations.length} projects that would close these gaps`
+                : `${matchResult.recommendations.length} projects that would add more proof`}
             </h3>
             <p className="text-[14px] text-silver mt-1 max-w-2xl">
               Each one is a complete project on its own. Choose the stack that fits what you already know.

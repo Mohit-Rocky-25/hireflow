@@ -110,6 +110,15 @@ function isSkillMatchedInBrief(skillName: string, brief: ProjectBrief): boolean 
   const canon = TAXONOMY_MAP.get(cleanSkill.toLowerCase()) || cleanSkill;
   const synonyms = TAXONOMY_SYNONYMS.get(canon);
 
+  // Three-letter names (dbt, SQL, AWS) match a whole word in the brief's skills or stack, never part of one.
+  const shortNames = [cleanSkill.toLowerCase(), ...(synonyms ?? []), ...cleanSkill.toLowerCase().split(/[\s()]+/).slice(0, 1)].filter(
+    (n) => /^[a-z0-9]{3}$/.test(n)
+  );
+  if (shortNames.length > 0) {
+    const words = new Set([...(brief.coveredSkills || []), ...(brief.techStack || [])].flatMap((t) => t.toLowerCase().split(/[^a-z0-9]+/)));
+    if (shortNames.some((n) => words.has(n))) return true;
+  }
+
   const allBriefTerms: string[] = [
     ...(brief.coveredSkills || []),
     ...(brief.techStack || []),
@@ -145,8 +154,50 @@ function isSkillMatchedInBrief(skillName: string, brief: ProjectBrief): boolean 
   return false;
 }
 
+/** Track shown on each option, keyed by the brief's own domain so the label always matches the project. */
+const DOMAIN_TRACKS: Record<string, { name: string; focus: string }> = {
+  'Backend & Distributed Systems': { name: 'Backend & Distributed Systems Track', focus: 'APIs, queues, caching, rate limits and services that keep working when parts fail.' },
+  'Data Engineering': { name: 'Data Engineering Track', focus: 'Batch and streaming pipelines, data tests and analytical tables.' },
+  'GenAI & LLM Engineering': { name: 'GenAI & LLM Track', focus: 'Retrieval, evaluation, agents and local inference.' },
+  'Cloud, DevOps & Platform': { name: 'Cloud & DevOps Track', focus: 'Containers, delivery pipelines, infrastructure as code and safe releases.' },
+  'Full-Stack & Frontend': { name: 'Full-Stack & Frontend Track', focus: 'Web interfaces, client-server contracts, state and performance.' },
+  'SRE & Observability': { name: 'SRE & Observability Track', focus: 'Metrics, tracing, alerting and incident practice.' },
+  'CS Fundamentals & Algorithms': { name: 'CS Fundamentals Track', focus: 'Data structures, algorithms and core computing concepts in working code.' },
+  'FinTech & Payments': { name: 'FinTech & Payments Track', focus: 'Transactions, double-entry consistency, safe retries and audit trails.' },
+  'Security & Cryptography': { name: 'Security Track', focus: 'Authentication, access control, defensive testing and audit logs.' },
+  'Machine Learning': { name: 'Machine Learning Track', focus: 'Modelling, evaluation and honest measurement of results.' },
+  'Mobile Development': { name: 'Mobile Development Track', focus: 'Mobile interfaces, offline storage and app performance.' },
+  MLOps: { name: 'MLOps Track', focus: 'Model serving, monitoring, registries and repeatable training.' },
+  'QA / SDET & Test Automation': { name: 'Testing & QA Track', focus: 'Automated tests, coverage that means something and reliable checks.' },
+  'Systems Programming & Performance': { name: 'Systems Programming Track', focus: 'Memory, concurrency and measured performance.' },
+  'Database Internals': { name: 'Database Internals Track', focus: 'Storage, indexes, logging and query planning.' },
+  'Computer Vision': { name: 'Computer Vision Track', focus: 'Image pipelines, detection and evaluation on a normal laptop.' },
+  'Blockchain & Web3': { name: 'Blockchain & Web3 Track', focus: 'Smart contracts, proofs and on-chain and off-chain checks.' },
+};
+const DEFAULT_TRACK = { name: 'Portfolio Project Track', focus: 'A complete project with scope, milestones and proof you can show.' };
+
+/** Domains that suit a role title, used to keep suggestions on-role. First match wins. */
+const ROLE_DOMAINS: Array<[RegExp, string[]]> = [
+  [/front[\s-]?end|\bui\b|web developer|react|angular/i, ['Full-Stack & Frontend', 'QA / SDET & Test Automation']],
+  [/full[\s-]?stack|mern|mean stack/i, ['Full-Stack & Frontend', 'Backend & Distributed Systems']],
+  [/blockchain|web3|solidity/i, ['Blockchain & Web3', 'Security & Cryptography']],
+  [/android|\bios\b|mobile|flutter/i, ['Mobile Development']],
+  [/\bqa\b|sdet|test(?:er|ing)?\b/i, ['QA / SDET & Test Automation']],
+  [/security|\bsoc\b|penetration/i, ['Security & Cryptography']],
+  [/devops|cloud|platform|infrastructure/i, ['Cloud, DevOps & Platform', 'SRE & Observability']],
+  [/\bsre\b|reliability/i, ['SRE & Observability', 'Cloud, DevOps & Platform']],
+  [/machine learning|\bml\b|\bai\b|data scien/i, ['Machine Learning', 'MLOps', 'GenAI & LLM Engineering', 'Computer Vision']],
+  [/data|analytics|analyst/i, ['Data Engineering', 'Machine Learning']],
+  [/payment|fintech/i, ['FinTech & Payments', 'Backend & Distributed Systems']],
+  [/back[\s-]?end|server|\bapi\b|distributed/i, ['Backend & Distributed Systems', 'Database Internals', 'FinTech & Payments']],
+];
+
+function domainsForRole(roleTitle: string): string[] {
+  return ROLE_DOMAINS.find(([pattern]) => pattern.test(roleTitle))?.[1] ?? [];
+}
+
 /**
- * Derives descriptive architectural track metadata for each option
+ * Derives descriptive track metadata for each option
  */
 function derivePathMetadata(
   brief: ProjectBrief,
@@ -154,91 +205,9 @@ function derivePathMetadata(
   matchedGaps: string[],
   totalGaps: number
 ): { pathLabel: string; pathFocus: string; coverageRatio: number } {
-  const coverageRatio = totalGaps > 0 ? Number((matchedGaps.length / totalGaps).toFixed(2)) : 1;
-  const dLower = (brief.domain || '').toLowerCase();
-  const titleLower = (brief.title || '').toLowerCase();
-  const stackLower = (brief.techStack || []).join(' ').toLowerCase();
-
-  let trackName = 'Modern Enterprise Architecture Track';
-  let trackFocus = 'Production-grade enterprise pattern with verifiable scale metrics.';
-
-  if (
-    dLower.includes('ml') ||
-    dLower.includes('ai') ||
-    dLower.includes('llm') ||
-    dLower.includes('genai') ||
-    titleLower.includes('agent') ||
-    titleLower.includes('inference') ||
-    stackLower.includes('fastapi') ||
-    stackLower.includes('pytorch') ||
-    stackLower.includes('lightgbm')
-  ) {
-    trackName = 'AI/ML Systems & Inference Pipeline Track';
-    trackFocus = 'Vector search, streaming LLM workflows, feature stores & low-latency inference.';
-  } else if (
-    dLower.includes('fintech') ||
-    titleLower.includes('ledger') ||
-    titleLower.includes('reconciliation') ||
-    titleLower.includes('payment') ||
-    titleLower.includes('upi')
-  ) {
-    trackName = 'FinTech & High-Integrity Ledger Track';
-    trackFocus = 'ACID transactions, double-entry consistency, idempotency & financial audit trails.';
-  } else if (
-    dLower.includes('data') ||
-    dLower.includes('streaming') ||
-    dLower.includes('analytics') ||
-    titleLower.includes('lakehouse') ||
-    titleLower.includes('etl') ||
-    stackLower.includes('spark') ||
-    stackLower.includes('clickhouse') ||
-    stackLower.includes('timescale')
-  ) {
-    trackName = 'Real-Time Streaming & Data Platform Track';
-    trackFocus = 'High-volume event streaming, outbox patterns, CDC pipelines & analytical indexing.';
-  } else if (
-    dLower.includes('security') ||
-    dLower.includes('cryptography') ||
-    dLower.includes('defense') ||
-    titleLower.includes('vault') ||
-    titleLower.includes('auth') ||
-    titleLower.includes('rbac') ||
-    stackLower.includes('oidc') ||
-    stackLower.includes('mtls')
-  ) {
-    trackName = 'Applied Security & Zero-Trust Track';
-    trackFocus = 'Cryptographic boundary protection, token authentication, mTLS & tamper-evident storage.';
-  } else if (
-    dLower.includes('cloud') ||
-    dLower.includes('devops') ||
-    dLower.includes('kubernetes') ||
-    dLower.includes('containers') ||
-    stackLower.includes('kubernetes') ||
-    stackLower.includes('terraform')
-  ) {
-    trackName = 'Cloud-Native & Container Orchestration Track';
-    trackFocus = 'Containerized microservices, declarative infra, observability & zero-downtime deployment.';
-  } else if (
-    dLower.includes('web') ||
-    dLower.includes('full-stack') ||
-    stackLower.includes('react') ||
-    stackLower.includes('next') ||
-    stackLower.includes('typescript')
-  ) {
-    trackName = 'Full-Stack Platform & Real-Time Web Track';
-    trackFocus = 'Type-safe client-server contracts, WebSockets, reactive state & operational UX.';
-  } else if (
-    dLower.includes('distributed') ||
-    dLower.includes('high-scale backend') ||
-    dLower.includes('systems') ||
-    stackLower.includes('raft') ||
-    stackLower.includes('grpc') ||
-    stackLower.includes('redis') ||
-    stackLower.includes('kafka')
-  ) {
-    trackName = 'Distributed Systems & Concurrency Track';
-    trackFocus = 'High-throughput concurrency, distributed caching, rate-limiting & low-latency execution.';
-  }
+  // With no gaps there is nothing to close, so no share is reported.
+  const coverageRatio = totalGaps > 0 ? Number((matchedGaps.length / totalGaps).toFixed(2)) : 0;
+  const { name: trackName, focus: trackFocus } = DOMAIN_TRACKS[brief.domain] ?? DEFAULT_TRACK;
 
   const pathLabel = `Option ${index + 1} · ${trackName}`;
   return { pathLabel, pathFocus: trackFocus, coverageRatio };
@@ -246,7 +215,7 @@ function derivePathMetadata(
 
 /**
  * Multi-Option Recommendation Engine:
- * Evaluates candidate skill gaps and verified skills against the 164-brief
+ * Evaluates candidate skill gaps and verified skills against the brief
  * library to provide 3 to 4 distinct, high-yield project options where
  * EACH option covers the candidate's skill gaps with different architectural
  * focuses and technology stacks, allowing the candidate to choose either of them.
@@ -299,6 +268,7 @@ export function matchJobRoleToProjects(input: JobRoleSkillMatcherInput): JobRole
   }
 
   const evaluated: EvaluatedBrief[] = [];
+  const roleDomains = domainsForRole(roleTitle);
 
   for (const brief of ALL_BRIEFS) {
     const matchedGaps = hasGaps
@@ -357,7 +327,9 @@ export function matchJobRoleToProjects(input: JobRoleSkillMatcherInput): JobRole
     if (roleLower.includes('data') && (domainLower.includes('data') || domainLower.includes('analytics'))) score += 15;
     if (roleLower.includes('security') && (domainLower.includes('security') || domainLower.includes('cryptography'))) score += 15;
     if (roleLower.includes('full') && (domainLower.includes('full') || domainLower.includes('web'))) score += 15;
-    if (roleLower.includes('front') && (domainLower.includes('web') || domainLower.includes('ui'))) score += 15;
+    if (roleLower.includes('front') && domainLower.includes('front')) score += 15;
+    // With no gaps to close, fitting the role matters more than sharing a language with it.
+    if (!hasGaps && roleDomains.includes(brief.domain)) score += 100;
 
     // G. Realistic execution timeline (favor reasonable student scope)
     score += Math.max(0, Math.round((100 - Math.min(100, brief.estimatedHours)) * 0.1));
@@ -413,6 +385,9 @@ export function matchJobRoleToProjects(input: JobRoleSkillMatcherInput): JobRole
   for (const cand of evaluated) {
     if (selected.length >= maxRecs) break;
     if (selectedIds.has(cand.brief.id)) continue;
+
+    // Without gaps, stay inside the role's own domains instead of reaching for variety.
+    if (!hasGaps && roleDomains.length > 0 && !roleDomains.includes(cand.domain)) continue;
 
     const isNewDomain = !chosenDomains.has(cand.domain);
     const isNewStack = !chosenStacks.has(cand.primaryStack);
