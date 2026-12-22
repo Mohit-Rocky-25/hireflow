@@ -6,6 +6,7 @@
 // ============================================================
 
 import { createHash } from 'node:crypto';
+import { AI_PIPELINE } from '../../config/aiPipeline.js';
 import { BUILT_IN_PROVIDERS, DEFAULT_PROVIDER_ORDER, type AiProviderSpec } from './providers.js';
 
 export type AiEnv = Record<string, string | number | null | undefined>;
@@ -32,6 +33,9 @@ export interface AiPipelineConfig {
   attemptTimeoutMs: number;
   retryDelayMs: number;
   instanceCallsPerMinute: number;
+  /** AI readings per day for the whole site and for one person, sized from the keys that are set. */
+  dailySiteLimit: number;
+  dailyPersonLimit: number;
   /** Plain notes about ignored settings (never contain key text). */
   warnings: string[];
 }
@@ -142,6 +146,7 @@ function customProviders(env: AiEnv, warnings: string[]): AiProviderSpec[] {
       defaultModels: [],
       defaultRpm: 0,
       defaultRpd: 0,
+      readingsPerDay: 0,
       maxRequestTokens: int(env, `${prefix}_MAX_TOKENS`, 100_000, 2_000, 2_000_000),
       dailyResetTimeZone: 'UTC',
     });
@@ -198,11 +203,17 @@ export function readAiPipelineConfig(env: AiEnv): AiPipelineConfig {
     }
   }
 
+  // What the free tiers can give in a day. A per-day limit the owner sets for a provider is trusted over the estimate.
+  const { siteShare, siteMin, personShare, personMin, personMax } = AI_PIPELINE.dailyLimits;
+  const capacity = slots.reduce((n, s) => n + (text(env, `${s.provider.envPrefix}_RPD`) !== '' && s.rpd > 0 ? s.rpd : s.provider.readingsPerDay), 0);
+  const site = Math.max(siteMin, Math.floor(capacity * siteShare));
+  const person = Math.min(personMax, Math.max(personMin, Math.floor(site * personShare)));
+
   const retryRaw = text(env, 'AI_RETRY_DELAY_MS') || text(env, 'GEMINI_RETRY_DELAY_MS');
   const config: AiPipelineConfig = {
     slots,
     providers: order.filter((id) => slots.some((s) => s.provider.id === id)),
-    maxAttempts: int(env, 'AI_MAX_ATTEMPTS', 4, 1, 12),
+    maxAttempts: int(env, 'AI_MAX_ATTEMPTS', 6, 1, 12),
     totalBudgetMs: int(env, 'AI_TOTAL_TIMEOUT_MS', 25_000, 3_000, 55_000),
     attemptTimeoutMs: int(env, 'AI_ATTEMPT_TIMEOUT_MS', 20_000, 2_000, 55_000),
     retryDelayMs: retryRaw === '' ? 1_500 : Math.min(10_000, Math.max(0, Number(retryRaw) || 0)),
@@ -214,6 +225,9 @@ export function readAiPipelineConfig(env: AiEnv): AiPipelineConfig {
       1,
       600
     ),
+    // A number here is the owner's own limit; unset or "auto" follows the keys.
+    dailySiteLimit: int(env, 'AI_DAILY_LIMIT', site, 1, 10_000_000),
+    dailyPersonLimit: int(env, 'AI_DAILY_LIMIT_PER_VISITOR', person, 1, 1_000_000),
     warnings,
   };
   if (cache.size > 20) cache.clear();
@@ -231,5 +245,6 @@ export function describeAiPipelineConfig(config: AiPipelineConfig): string[] {
     const models = [...new Set(slots.map((s) => s.model))];
     lines.push(`${slots[0].provider.label}: ${keys.size} key(s) [${[...keys].map((k) => k || 'local').join(', ')}], model(s) ${models.join(', ')}`);
   }
+  lines.push(`Daily limits: ${config.dailySiteLimit} readings for the site, ${config.dailyPersonLimit} for one person`);
   return [...lines, ...config.warnings];
 }

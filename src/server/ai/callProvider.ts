@@ -146,6 +146,7 @@ function chatBody(slot: AiSlot, prompt: string, schema: unknown, plain: boolean,
     body.response_format = { type: 'json_object' };
     // Reasoning models spend free-tier tokens on hidden reasoning; keep it short.
     if (/gpt-oss/i.test(slot.model)) body.reasoning_effort = 'low';
+    else if (slot.provider.id === 'groq' && /^qwen\//i.test(slot.model)) body.reasoning_effort = 'none';
   }
   return body;
 }

@@ -27,6 +27,11 @@ export interface AiProviderSpec {
   defaultRpm: number;
   defaultRpd: number;
   /**
+   * Resume readings one key can give per model per day on the free tier (0 = unknown, so not counted).
+   * Only sizes HireFlow's own daily limits (config.ts); the provider's 429 still decides.
+   */
+  readingsPerDay: number;
+  /**
    * Rough upper bound of tokens (prompt + answer) one request may use on this provider's free tier.
    * Requests estimated above it are not sent there (Groq's free tier allows about 8K tokens a minute).
    */
@@ -49,9 +54,11 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     envPrefix: 'GEMINI',
     kind: 'gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
-    defaultModels: [DEFAULT_GEMINI_MODEL],
+    // Each model has its own free quota, so the second one doubles what a key can do.
+    defaultModels: [DEFAULT_GEMINI_MODEL, 'gemini-3.1-flash-lite'],
     defaultRpm: 15,
     defaultRpd: 0,
+    readingsPerDay: 500,
     maxRequestTokens: 250_000,
     dailyResetTimeZone: 'America/Los_Angeles',
   },
@@ -61,9 +68,12 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     envPrefix: 'GROQ',
     kind: 'openai',
     baseUrl: 'https://api.groq.com/openai/v1',
-    defaultModels: ['openai/gpt-oss-120b'],
-    defaultRpm: 30,
-    defaultRpd: 1000,
+    defaultModels: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'],
+    // Groq cut its free plan in December 2026: 10 requests a minute, 100 a day, 200K tokens a day per model.
+    defaultRpm: 10,
+    defaultRpd: 100,
+    // 200K tokens at roughly 5,500 tokens a reading.
+    readingsPerDay: 35,
     maxRequestTokens: 8_000,
     dailyResetTimeZone: 'UTC',
   },
@@ -76,6 +86,7 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     defaultModels: ['qwen-3.8-27b', 'gpt-oss-120b'],
     defaultRpm: 30,
     defaultRpd: 0,
+    readingsPerDay: 0,
     maxRequestTokens: 60_000,
     dailyResetTimeZone: 'UTC',
   },
@@ -88,6 +99,7 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     defaultModels: ['mistral-small-latest'],
     defaultRpm: 50,
     defaultRpd: 0,
+    readingsPerDay: 0,
     maxRequestTokens: 100_000,
     dailyResetTimeZone: 'UTC',
   },
@@ -101,6 +113,7 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     defaultModels: [],
     defaultRpm: 18,
     defaultRpd: 45,
+    readingsPerDay: 45,
     maxRequestTokens: 60_000,
     dailyResetTimeZone: 'UTC',
     modelGuard: /:free$/,
