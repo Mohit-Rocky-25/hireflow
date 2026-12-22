@@ -1,0 +1,380 @@
+{
+  "companyId": "hackerrank",
+  "companyName": "HackerRank",
+  "ats": "greenhouse",
+  "slug": "hackerrank",
+  "tier": "MNC",
+  "sector": "Developer Hiring",
+  "headquarters": "Mountain View, USA",
+  "website": "https://www.hackerrank.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 12,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-6993983",
+      "title": "Customer Experience Engineering",
+      "level": "Unspecified",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Go To Market",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/6993983",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e1486cbeab3f7aad73a9d9484b4d97fc2188896b024214db32b4b0999748c7c4",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Python",
+        "JavaScript",
+        "Java",
+        "REST APIs",
+        "Prometheus"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8273522",
+      "title": "Deep Learning Research Engineer",
+      "level": "Mid-Level",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8273522",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b54ad712446ab6b199558dbfeda73e66b844b8578a182aef4e3fa21853abc114",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Deep Learning",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Algorithms",
+        "PyTorch",
+        "Performance & Load Testing",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 3,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7824249",
+      "title": "DevOps Engineer II",
+      "level": "Mid-Level",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7824249",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9983669e7a6b2aa7d21296de24850f85f01d52d1b8609ebc8b74a45bfbcfcf26",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "EKS",
+        "System Design",
+        "Grafana",
+        "Elasticsearch",
+        "Redis",
+        "Kafka",
+        "Site Reliability Engineering",
+        "AWS",
+        "GCP",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-7461142",
+      "title": "Forward Deployed Engineer",
+      "level": "Unspecified",
+      "location": "Hybrid in Bengaluru, India",
+      "workplaceType": "hybrid",
+      "department": "Go To Market",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7461142",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3681be0c1f3318ad387c45b9129c94de3d6444849ae7c5248d0634359e765d03",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ruby",
+        "Python"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7959595",
+      "title": "Lead Data Engineer",
+      "level": "Lead",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7959595",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "92674373d538ad5f691eeb44d2e647fd71b17eb64e4e38cc5de05a5859a2515a",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Kafka",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Data Lake Architecture",
+        "Data Warehousing",
+        "Snowflake",
+        "Data Governance & Quality",
+        "Real-Time Analytics",
+        "Airflow",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Prometheus"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7959598",
+      "title": "Senior AI Data Operations Manager",
+      "level": "Engineering Manager",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7959598",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "784e59dfd7da979582b0607556a0e2b6851279f3552953517cc30a14a993a995",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "ETL Pipelines"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7693789",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7693789",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4b53b1e14c5e7f0ac200ba335200afe18147fc29079f4d53951e565020e1155a",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "Ruby",
+        "Go",
+        "Java",
+        "Node.js",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Prometheus",
+        "PostgreSQL",
+        "MySQL",
+        "Data Modeling",
+        "Caching Strategies",
+        "Redis",
+        "Distributed Cache Invalidation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-8358510",
+      "title": "Senior Deep Learning Research Engineer",
+      "level": "Senior",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8358510",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d51fb535cde9f672cad0abf2d515db6b6560fb03dd904435b28b4e10bafdfcc2",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Deep Learning",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Algorithms",
+        "PyTorch",
+        "Performance & Load Testing",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 7,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7907492",
+      "title": "Senior DevRel Engineer",
+      "level": "Senior",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7907492",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4bd20af4128140d7e23af6f03258f5a8dddc3069772326f43ae10e0aea115d2b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Feature Engineering"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8276017",
+      "title": "Senior Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8276017",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b849e37455bfc621ccca9d4b1930df5650375cd5f352da04db3a5f589cf39626",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python",
+        "Ruby",
+        "Node.js",
+        "AWS",
+        "GCP",
+        "Feature Engineering",
+        "Docker",
+        "Kubernetes",
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8245384",
+      "title": "Senior Engineering Manager - Evaluation",
+      "level": "Engineering Manager",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8245384",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1a8d41769eb9d20ec1bec922bd6f7f71b0b5b7a77b53eee0bda9da2e23a47a01",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Generative AI",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8155938",
+      "title": "Software Development Engineer in Test II",
+      "level": "Mid-Level",
+      "location": "Hybrid in Bangalore, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8155938",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b42ce054745bb3d134edd35b01aacd450b80a702b9b0813d912124dd37b1bc99",
+      "competencies": [
+        "typescript",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "JavaScript",
+        "TypeScript",
+        "Postman",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "GitHub Actions",
+        "Integration Testing",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Web Accessibility",
+        "Grafana",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    }
+  ]
+}

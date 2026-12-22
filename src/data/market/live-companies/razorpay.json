@@ -1,0 +1,75 @@
+{
+  "companyId": "razorpay",
+  "companyName": "Razorpay",
+  "ats": "greenhouse",
+  "slug": "razorpaysoftwareprivatelimited",
+  "tier": "Unicorn",
+  "sector": "Fintech",
+  "headquarters": "Bangalore",
+  "website": "https://razorpay.com/jobs",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 3,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4746961005",
+      "title": "Lead Software Development Engineer",
+      "level": "Lead",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4746961005",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "902448ca010d6ab17c73d32efc62d1b6cbfdaf951c0533b587e43630dc318c24",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {}
+    },
+    {
+      "id": "gh-4750360005",
+      "title": "Product Manager II - AI",
+      "level": "Engineering Manager",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Product Management",
+      "sourceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750360005",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dd073ce77ba47a778a57ab8ee84db40e5dd062eaaed210f5b7fb945378016f59",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "CI/CD Pipelines"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4749335005",
+      "title": "Product Manager II - Payment Platforms",
+      "level": "Engineering Manager",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Product Management",
+      "sourceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749335005",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc47fdc63c78a38cdeb2b4ffddbe3ba68a49bdb9f90325a6e9f8fad7609a599e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4
+      }
+    }
+  ]
+}

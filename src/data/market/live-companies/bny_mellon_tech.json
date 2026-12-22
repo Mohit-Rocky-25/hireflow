@@ -1,0 +1,103 @@
+{
+  "companyId": "bny_mellon_tech",
+  "companyName": "BNY Mellon Technology Global Services India Private Limited",
+  "ats": "oracle",
+  "slug": "eofe.fa.us2.oraclecloud.com/CX_1001",
+  "tier": "GCC",
+  "sector": "Asset Servicing & Financial Infrastructure Technology",
+  "headquarters": "Pune, Maharashtra",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 3,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-eofe-84538",
+      "title": "Director, Infrastructure Solution Engineer",
+      "level": "Director / Leadership",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Solution Engineering",
+      "sourceUrl": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/84538",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e8c914aa33763dc7b01a6d2fcf3afd7a5bcf2d1eabc6dde7191e69bd12228c24",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Machine Learning",
+        "Generative AI",
+        "Distributed Systems",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Prometheus",
+        "Natural Language Processing",
+        "Azure",
+        "AWS",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Distributed Tracing",
+        "CI/CD Pipelines",
+        "MLOps"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-eofe-80565",
+      "title": "Vice President, Full-Stack Engineer",
+      "level": "Director / Leadership",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Full-Stack Development",
+      "sourceUrl": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/80565",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "907e7be3eb037646c9f391710dd2cd373a199f1c7edcbf4b9d6184b156eddaa0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 9,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-eofe-82019",
+      "title": "Senior Vice President, Solution Architect",
+      "level": "Director / Leadership",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Solution Architecture",
+      "sourceUrl": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/82019",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ccd3aa19b0bf390eedb3997e28ddd9b2b408587d3cde62b46756c1872edc026d",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 13,
+        "yearsMax": 20,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
+}

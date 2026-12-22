@@ -7,7 +7,7 @@
   "sector": "AdTech & AI Consumer Platforms",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.inmobi.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-8410783",
       "title": "Group Product Manager – Ads Intelligence Platform (ML)",
       "level": "Engineering Manager",
-      "desc": "Group Product Manager – Ads Intelligence Platform (ML) at InMobi, Abhay Singhal ( DSP Product Team ) (Bengaluru). The posting centres on Machine Learning, Generative AI, Statistical Analysis & A/B Testing and SQL.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Abhay Singhal ( DSP Product Team )",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410783",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "cdb08c6fc64b84af061b2256780bf431c363ac54c5561e20a32594f542876cd4",
       "competencies": [
         "ml",
@@ -38,41 +33,23 @@
         "Statistical Analysis & A/B Testing",
         "SQL"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Statistical Analysis & A/B Testing",
-        "SQL"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8095849",
       "title": "Lead - Executive Assistant",
       "level": "Lead",
-      "desc": "Lead - Executive Assistant at InMobi, Abhay Singhal (Exchange Product,Product Marketing and Solution Engineering Team) (Bangalore). The posting centres on Machine Learning, Generative AI and Cross-Functional Collaboration. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Abhay Singhal (Exchange Product,Product Marketing and Solution Engineering Team)",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8095849",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0f767030a8c2f0839de00b19003d6b8aaf75c9790f0d3bd9326bd9a65df3d35a",
       "competencies": [
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "Generative AI",
         "Cross-Functional Collaboration"
@@ -86,16 +63,11 @@
       "id": "gh-8410796",
       "title": "Product Manager – Ads Data Platform",
       "level": "Engineering Manager",
-      "desc": "Product Manager – Ads Data Platform at InMobi, Abhay Singhal ( DSP Product Team ) (Bengaluru). The posting centres on Machine Learning, Generative AI, Grafana and SQL.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Abhay Singhal ( DSP Product Team )",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410796",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8e2dcd1b02f2b18930001f3e4d12158ad29204cb7bdfb47200c4fe76b53b25cd",
       "competencies": [
         "ml",
@@ -113,29 +85,17 @@
       "preferredSkills": [
         "Security Compliance"
       ],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Grafana",
-        "SQL",
-        "Security Compliance"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8410724",
       "title": "Product Manager- Ad Supply Platform",
       "level": "Engineering Manager",
-      "desc": "Product Manager- Ad Supply Platform at InMobi, Abhay Singhal ( DSP Product Team ) (Bengaluru). The posting centres on Machine Learning, Generative AI and SQL.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Abhay Singhal ( DSP Product Team )",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410724",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "739edfba418239a258d5e4b1208d1b89c094a9c19135fbf136d9d203a1e04b17",
       "competencies": [
         "ml",
@@ -147,28 +107,17 @@
         "Generative AI",
         "SQL"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "SQL"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8420110",
       "title": "Product Manager - Platform Engineering",
       "level": "Engineering Manager",
-      "desc": "Product Manager - Platform Engineering at InMobi, Platform Engineering- Tech & DS (Bangalore). The posting centres on Machine Learning, Generative AI, Prometheus and Statistical Analysis & A/B Testing, plus 5 more skills. It asks for 6+ years of experience.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Platform Engineering- Tech & DS",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8420110",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "29a8896cfe3b9c5a763b8798161b3ee6d5f751568a0537d2d73cf4f165116496",
       "competencies": [
         "kubernetes",
@@ -188,18 +137,6 @@
         "Kubernetes",
         "MLOps"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Prometheus",
-        "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
-        "ETL Pipelines",
-        "Distributed Systems",
-        "Kubernetes",
-        "MLOps"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -208,16 +145,11 @@
       "id": "gh-8410755",
       "title": "Senior Product Manager- Ad Experiences Platform",
       "level": "Engineering Manager",
-      "desc": "Senior Product Manager- Ad Experiences Platform at InMobi, Abhay Singhal ( DSP Product Team ) (Bengaluru). The posting centres on Machine Learning, Generative AI and Figma.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Abhay Singhal ( DSP Product Team )",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410755",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0588a40e7ef328806b9e4c8952054075ea7f650bd5a7c211949e8378fadc721c",
       "competencies": [
         "ml",
@@ -228,28 +160,17 @@
         "Generative AI",
         "Figma"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Figma"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8019835",
       "title": "Staff Engineer 1 – Salesforce AI",
       "level": "Staff",
-      "desc": "Staff Engineer 1 – Salesforce AI at InMobi, Raman Srinivasan (Technology Horizontal Platform) (Bangalore). The posting centres on Machine Learning, Generative AI, Java and Distributed Systems, plus 11 more skills. It asks for 10+ years of experience.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8019835",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b00641fc6782466252c1fff3f4473440f0287ae63bc68a843ab25ecd73570a1f",
       "competencies": [
         "java",
@@ -278,24 +199,6 @@
         "GCP",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Java",
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "Python",
-        "Prometheus",
-        "Grafana",
-        "Kafka",
-        "Apache Spark",
-        "GitHub Actions",
-        "High Availability & Fault Tolerance",
-        "System Design",
-        "GCP",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -304,16 +207,11 @@
       "id": "gh-7493120",
       "title": "Staff Engineer I",
       "level": "Staff",
-      "desc": "Staff Engineer I at InMobi, Raman Srinivasan (Technology Horizontal Platform) (Bangalore). The posting centres on Machine Learning, Generative AI, Statistical Analysis & A/B Testing and Natural Language Processing, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7493120",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5b08cb94bf97f046dd225ced1f2cb79e9569fbf97f7d399a9e13809404f26df4",
       "competencies": [
         "python",
@@ -340,24 +238,6 @@
         "Algorithms",
         "Big Data Technologies"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Statistical Analysis & A/B Testing",
-        "Natural Language Processing",
-        "Python",
-        "LangChain",
-        "Vector Search & Embeddings",
-        "Deep Learning",
-        "Apache Spark",
-        "PyTorch",
-        "TensorFlow",
-        "Scikit-Learn",
-        "React",
-        "Algorithms",
-        "Big Data Technologies"
-      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
@@ -367,29 +247,17 @@
       "id": "gh-7795140",
       "title": "Staff Machine Learning Manager",
       "level": "Engineering Manager",
-      "desc": "Staff Machine Learning Manager at InMobi, Rohit Dosi (Bing and Etisalat) (Bangalore). The posting centres on Machine Learning, Generative AI, Algorithms and Technical Leadership & Mentorship.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Rohit Dosi (Bing and Etisalat)",
-      "source": "Official InMobi Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7795140",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6d84ded8635e4a76c5a533a2f7d59ba1fb9a7c6c4247a43e88b12c8ae02c4808",
       "competencies": [
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "Algorithms",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "Generative AI",
         "Algorithms",

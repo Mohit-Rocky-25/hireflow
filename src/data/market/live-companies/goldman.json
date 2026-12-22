@@ -1,0 +1,148 @@
+{
+  "companyId": "goldman",
+  "companyName": "Goldman Sachs",
+  "ats": "oracle",
+  "slug": "hdpc.fa.us2.oraclecloud.com/LateralHiring",
+  "tier": "MNC",
+  "sector": "Finance",
+  "headquarters": "New York, NY",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 3,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-hdpc-191281",
+      "title": "The Core Engineering-L2-Bengaluru-Associate-Software Engineering",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Associate",
+      "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191281",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1d2e64e9ba1a04497c5b1dc7c82daffa4bb39039c2f268a49093c8dfbbd9fd2d",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "System Design",
+        "Feature Engineering",
+        "Java",
+        "Python",
+        "Express.js",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "Algorithms",
+        "Data Structures",
+        "Prometheus",
+        "Distributed Tracing",
+        "Grafana",
+        "Elasticsearch",
+        "Big Data Technologies",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "orc-hdpc-191280",
+      "title": "The Core Engineering-L2-Bengaluru-Vice President-Software Engineering",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Vice President",
+      "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191280",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f13411986a6b5cd14defd849de59b40911fe03be538b8b6b59a168a5e028669d",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "System Design",
+        "Feature Engineering",
+        "Java",
+        "Python",
+        "Express.js",
+        "Linux",
+        "Algorithms",
+        "Data Structures",
+        "Prometheus",
+        "Distributed Tracing",
+        "Grafana",
+        "Elasticsearch",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Ansible"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-hdpc-143298",
+      "title": "Global Banking & Markets, Mortgage Loan Engineering Lead, Vice President, Mumbai",
+      "level": "Director / Leadership",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Associate",
+      "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/143298",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e7124f1d5b0a1b0cfec4de3ac6dcfc152620f7086d8c38c5388f01d49654ac3b",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Java",
+        "Spring Boot",
+        "Generative AI",
+        "OAuth2 & JWT",
+        "Cybersecurity",
+        "Python",
+        "HTML5",
+        "JavaScript",
+        "React",
+        "Redux",
+        "Unit Testing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    }
+  ]
+}

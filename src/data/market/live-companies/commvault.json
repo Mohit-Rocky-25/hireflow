@@ -1,0 +1,218 @@
+{
+  "companyId": "commvault",
+  "companyName": "Commvault",
+  "ats": "greenhouse",
+  "slug": "commvault",
+  "tier": "MNC",
+  "sector": "Data Protection",
+  "headquarters": "Tinton Falls, USA",
+  "website": "https://www.commvault.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 6,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5376612008",
+      "title": "Backend - Senior Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Clumio - R&D",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5376612008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f5568b3e0ae0880cf63df46a35c0eac7d90dd4d7c9c7c11492eca28231ae311",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Go",
+        "Python",
+        "Java",
+        "Rust"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5391562008",
+      "title": "Gainsight Engineer",
+      "level": "Entry / Fresher",
+      "location": "Bangalore, India; Hyderbad, India",
+      "workplaceType": "unspecified",
+      "department": "Business Technology - IT Business Apps",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5391562008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2b45055c42e6556e7353a79e8f7f21c3fd13b39feb3ef4836ad757d61579bcf5",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Ansible",
+        "Grafana",
+        "Azure"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3
+      }
+    },
+    {
+      "id": "gh-5444436008",
+      "title": "Principal Data Analytics Engineer",
+      "level": "Principal",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Business Technology - IT Data Ops",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5444436008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5e454069c547b0262065acddf5e4751bb59c43ee3d25d84d540cf5dd22a5ac03",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "MLOps",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Ansible",
+        "SQL",
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "GitHub Actions"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5484909008",
+      "title": "Principal Engineer- Backend",
+      "level": "Principal",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Clumio - R&D",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5484909008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6f9a6239645c5255718fba8b476c2cdcb5356f0792449d4d206c007da54ac666",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Distributed Systems",
+        "System Design",
+        "Go",
+        "Python",
+        "Java",
+        "Rust"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5444882008",
+      "title": "Senior Data Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Business Technology - IT Data Ops",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5444882008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "423d8ac6298b25874342235ec71e31f95af7be1687fa48984e1ab2aa91592aab",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "ETL Pipelines",
+        "Grafana",
+        "Site Reliability Engineering",
+        "Terraform",
+        "GitHub Actions",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "MLOps",
+        "Cloud Cost Optimization"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5253729008",
+      "title": "Senior Software Security Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Info Security",
+      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5253729008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "78f433edb8b40ff630a4d5a3120e81f39f2ef47f42c882d0f96f74a4d2bc02db",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Object-Oriented Design",
+        "Generative AI",
+        "DevSecOps"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

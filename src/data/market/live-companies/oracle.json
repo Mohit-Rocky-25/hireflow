@@ -1,0 +1,685 @@
+{
+  "companyId": "oracle",
+  "companyName": "Oracle",
+  "ats": "oracle",
+  "slug": "eeho.fa.us2.oraclecloud.com/CX_45001",
+  "tier": "MNC",
+  "sector": "Technology",
+  "headquarters": "Austin, TX",
+  "website": "https://oracle.com/careers",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 21,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-eeho-351866",
+      "title": "Senior Consulting Software Developer (Cerner Command Language)",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Consulting",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351866",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "db939993cf398af723ba7e2ff2b00311ea5981a290c2168b58e705becceb7d39",
+      "competencies": [
+        "java",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CSS3",
+        "SQL",
+        "Database Indexing & Query Tuning",
+        "Git",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Java",
+        "JavaScript",
+        "HTML5"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-345470",
+      "title": "Senior Security Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345470",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7b47753c9a4ed15779ce476a9006305d257eb6e1a40020d8c172ccfb4d47fcec",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Ansible",
+        "Linux",
+        "OAuth2 & JWT",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Python",
+        "SQL",
+        "Security Compliance",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "orc-eeho-345473",
+      "title": "Senior Security Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345473",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7b47753c9a4ed15779ce476a9006305d257eb6e1a40020d8c172ccfb4d47fcec",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Ansible",
+        "Linux",
+        "OAuth2 & JWT",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Python",
+        "SQL",
+        "Security Compliance",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "orc-eeho-354197",
+      "title": "Senior Site Reliability Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/354197",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2bd29b16f09d8954b6f1970225a34b874d9961813fce7d460a087c90809237ea",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Distributed Systems",
+        "Python",
+        "Machine Learning",
+        "Generative AI",
+        "Site Reliability Engineering",
+        "System Design",
+        "Object-Oriented Design",
+        "AWS",
+        "Feature Engineering",
+        "Prometheus",
+        "Grafana",
+        "Terraform",
+        "Shell Scripting",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-351797",
+      "title": "Applied AI Architect",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Consulting",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351797",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9083a600223a4d31f983b09b568a4be0481ac4c3174a008612becce0ddf4e6ca",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CSS3",
+        "Python",
+        "Cybersecurity",
+        "Machine Learning",
+        "Generative AI",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-350036",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350036",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "105d01700811b62df948a1b834f77cbbdd23fa0737e6d17c0264f06eb21a1505",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Grafana",
+        "Generative AI",
+        "Natural Language Processing",
+        "Machine Learning",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "System Design",
+        "Feature Engineering",
+        "State Management",
+        "High Availability & Fault Tolerance",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-350293",
+      "title": "Senior Data Systems Software Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350293",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc41b46e7a235b5bc6bca30362fa89bc7d87e89c02e266f559e973887dc208ba",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "typescript",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "SQL",
+        "Python",
+        "Java",
+        "JavaScript",
+        "Node.js",
+        "C++",
+        "C#",
+        "Data Encryption & SSL/TLS",
+        "OAuth2 & JWT",
+        "Operating Systems",
+        ".NET",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "REST APIs",
+        "Prometheus"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-350203",
+      "title": "Cloud Support Engineer",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Services and Support",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350203",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b9266e88f8d9bec5edd736985ab78b950bad2be4e26268f4bba4aef1e74c6e33",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Security Compliance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Operating Systems",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-349606",
+      "title": "Senior Application Software Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349606",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2bcee817b7e43f99497018a8965d3ec6444299f0529bdd1497e51fd8cb7c534",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C#",
+        ".NET",
+        "REST APIs",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Distributed Systems",
+        "Networking Protocols",
+        "PostgreSQL",
+        "Linux",
+        "System Design",
+        "Terraform",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "orc-eeho-349832",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349832",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "61a38f95e2c04af8ef0b48d9038397ba2283dc593edf46a996c1a06e93007ab5",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Terraform",
+        "Distributed Systems",
+        "Feature Engineering",
+        "State Management",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-350313",
+      "title": "Talent Analytics Specialist",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Business practice and Operations",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350313",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f7f6d1f006d1c559728e0f4889660f2cff3e82668c879036640fc5a4ab3618a8",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Computer Science Fundamentals",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Machine Learning",
+        "Generative AI"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "orc-eeho-350195",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350195",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Terraform",
+        "Feature Engineering",
+        "State Management",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-350151",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350151",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Terraform",
+        "Feature Engineering",
+        "State Management",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-349411",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349411",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Terraform",
+        "Feature Engineering",
+        "State Management",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-347834",
+      "title": "Principal Platform Software Engineer",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347834",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "14a756c6f76ef600f1582428c80beba7ba2af1e0a38c9410b0db37c2a02e67b6",
+      "competencies": [
+        "java",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "SQL",
+        "Distributed Systems",
+        "Microservices",
+        "Prometheus",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Grafana",
+        "System Design",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Git",
+        "JavaScript",
+        "Node.js"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-338541",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338541",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "58b4fbb308771b920796adc841ba3db4391c8b0f7ad7942b85e86158f4c032cf",
+      "competencies": [
+        "java",
+        "python",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Distributed Systems",
+        "System Design",
+        "Java",
+        "Python",
+        "C++",
+        "Performance & Load Testing",
+        "Grafana",
+        "Site Reliability Engineering",
+        "Prometheus",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-347751",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347751",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d7b5707dd600d73e1da093b4f063ca6b801eba5d93c8ad9c927692b33c36e81d",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Grafana",
+        "C++",
+        "Linux",
+        "Prometheus",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347752",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347752",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f56afe331baf025e8a11a2ccdf5fc122e58343d6e180a013c9b90dd2294d5d2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347749",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347749",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Grafana",
+        "C++",
+        "Linux",
+        "Prometheus",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347750",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347750",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Grafana",
+        "C++",
+        "Linux",
+        "Prometheus",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347417",
+      "title": "Principal Core Infrastructure Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347417",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6d921b95da4b7a8b338aea44f458a5a5fc82214d118548bf40cccef1be0be36d",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Terraform",
+        "Feature Engineering",
+        "State Management",
+        "Design Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "companyId": "expedia",
+  "companyName": "Expedia Group",
+  "ats": "workday",
+  "slug": "expedia/wd108/search",
+  "tier": "MNC",
+  "sector": "Travel Tech",
+  "headquarters": "Seattle, USA",
+  "website": "https://www.expediagroup.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 6,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "wd-expedia-R-111636",
+      "title": "Software Development Engineer III",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Software-Development-Engineer-III_R-111636",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1ad447612faf2f529d477815d767eb376a1ef7a6733736a8493aea00655e8b25",
+      "competencies": [
+        "java",
+        "aws",
+        "devops",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kotlin",
+        "gRPC",
+        "GraphQL",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "CI/CD Pipelines",
+        "Git",
+        "Scalable Logging & Monitoring"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-111696",
+      "title": "Data Engineer III",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Engineer-III_R-111696",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a458254530285429d1b37b21dfb3acb3b417230bd6d1907a057bf453aaf2afc4",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "ETL Pipelines",
+        "Statistical Analysis & A/B Testing",
+        "Data Modeling",
+        "REST APIs",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Java",
+        "Python",
+        "SQL",
+        "Real-Time Analytics",
+        "Data Warehousing",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "System Design",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-112012",
+      "title": "Data Engineer III",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Engineer-III_R-112012",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8b2125c05727251da5da2360ab3e2f5e6662d905197118d586cb1c18ca2dcd3d",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "ETL Pipelines",
+        "Grafana",
+        "Machine Learning",
+        "Generative AI",
+        "SQL",
+        "Python",
+        "Java",
+        "Data Modeling",
+        "CI/CD Pipelines",
+        "REST APIs",
+        "OAuth2 & JWT",
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Data Governance & Quality",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-111402-1",
+      "title": "Data Scientist III - Product Analytics: Payments, Orders & Reservations",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Scientist-III---Product-Analytics--Payments--Orders---Reservations_R-111402-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a2324d9831195b43a9a3b33bf5e18dc24c03690f31a763e124e9106e9dd6e26",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "System Design",
+        "SQL",
+        "Python",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-110931",
+      "title": "Security Engineer II",
+      "level": "Mid-Level",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Security-Engineer-II_R-110931",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "33256da7307172ea2bb46e18e42c7b7e81c526712e61908408e058c4d7ca461a",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "High Availability & Fault Tolerance",
+        "Cybersecurity",
+        "Terraform",
+        "Generative AI",
+        "Natural Language Processing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-111464-1",
+      "title": "Oracle Cloud EPM TRCS Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Oracle-Cloud-EPM-TRCS-Engineer_R-111464-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc595fec2f8e99a43beeffdebcb36fd21bdb5b1351284cd70fe857cd26db8ffa",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Data Governance & Quality",
+        "Release Management",
+        "REST APIs",
+        "ETL Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
+}

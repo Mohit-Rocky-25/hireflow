@@ -1,0 +1,189 @@
+{
+  "companyId": "jpmorgan",
+  "companyName": "J.P. Morgan",
+  "ats": "oracle",
+  "slug": "jpmc.fa.oraclecloud.com/CX_1001",
+  "tier": "MNC",
+  "sector": "Banking / Tech",
+  "headquarters": "New York (India: Hyderabad)",
+  "website": "https://careers.jpmorgan.com/",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 5,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-jpmc-210814709",
+      "title": "Senior Lead Software Engineer- Data Engineer",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814709",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f3b83dc9fb0ff3b1d3396014de0eb29d30b4a0e6346f8825fcc76420bc4f6e24",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "System Design",
+        "Cloud Architecture",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210814359",
+      "title": "Sr. Director of Software Engineering",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814359",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0d242de039deb6952df8918da915d5a6d0c6698fc53d136c456b1c20fc9efae9",
+      "competencies": [
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "API Gateway",
+        "Cloud Architecture"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210808681",
+      "title": "Site Reliability Engineer II",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210808681",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "11d90fccb8ebfc46ad40bec10837c7564d240020725ad6d6085a422be3f02f4e",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Grafana",
+        "Site Reliability Engineering",
+        "API Gateway",
+        "Docker",
+        "Linux",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Microservices",
+        "AWS",
+        "Kubernetes",
+        "Elastic Container Service",
+        "Terraform",
+        "PostgreSQL",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210803399",
+      "title": "Director of Software Engineering - Data Engineering & Transformation",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803399",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8228904b4f70abe4ee69285a49c4a30020275781fdc7e89660abb9a6b9c872df",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "Feature Engineering",
+        "Cloud Architecture",
+        "Snowflake",
+        "AWS",
+        "Apache Spark",
+        "Python",
+        "Java",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210795063",
+      "title": "Sr. Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795063",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71ebbd243dd5573069cb4554bc911685842c8d68dc22a596b9006a428a6e0af7",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Data Governance & Quality",
+        "CI/CD Pipelines",
+        "SQL",
+        "Continuous Documentation",
+        "Feature Engineering",
+        "Data Modeling",
+        "Python",
+        "Java",
+        "Go"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Terraform"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

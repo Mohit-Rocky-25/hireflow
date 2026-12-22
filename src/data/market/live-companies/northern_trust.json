@@ -1,0 +1,15 @@
+{
+  "companyId": "northern_trust",
+  "companyName": "Northern Trust India Operating Services Private Limited",
+  "ats": "workday",
+  "slug": "ntrs/wd1/northerntrust",
+  "tier": "GCC",
+  "sector": "Wealth Management & Asset Servicing Global Hub",
+  "headquarters": "Pune / Bengaluru",
+  "website": "",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

@@ -1,0 +1,173 @@
+{
+  "companyId": "yugabyte",
+  "companyName": "YugabyteDB",
+  "ats": "greenhouse",
+  "slug": "yugabyte",
+  "tier": "MNC",
+  "sector": "Databases",
+  "headquarters": "Sunnyvale, USA",
+  "website": "https://www.yugabyte.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4679058006",
+      "title": "Sr Software Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4679058006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9b96bc77a8f8b7f1b66eba15211b49b8560d25c81e15e44773e56a0e646894e2",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "PostgreSQL",
+        "Cloud Architecture",
+        "SQL",
+        "Grafana",
+        "Cybersecurity",
+        "Ansible",
+        "Shell Scripting",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-4727518006",
+      "title": "Staff Engineer",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4727518006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d0abe4df44784397d6366ef597fe4d045ad62cbd053f585b7218ae5ed2b3413a",
+      "competencies": [
+        "java",
+        "golang",
+        "nodejs",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "PostgreSQL",
+        "SQL",
+        "System Design",
+        "gRPC",
+        "Node.js",
+        "Prometheus",
+        "Distributed Systems",
+        "C++",
+        "Operating Systems",
+        "Java",
+        "Go",
+        "Rust",
+        "OAuth2 & JWT",
+        "Computer Science Fundamentals",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "PhD"
+      }
+    },
+    {
+      "id": "gh-4733962006",
+      "title": "Staff SDET",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4733962006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9e73264573f63d68adb2404ed74e5c8c6d84e9f1ba232dddd02d480b4bba29a9",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "PostgreSQL",
+        "System Design",
+        "SQL Server",
+        "Distributed Systems",
+        "Performance & Load Testing",
+        "Asynchronous Programming",
+        "SQL",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "C++",
+        "Python",
+        "Java",
+        "Linux",
+        "Shell Scripting",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-4677134006",
+      "title": "Technical Support Engineer APJ",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Sales & Marketing",
+      "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4677134006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f5d454a5346dca8ce864d5997304213b2f4fa58809f09cf99a5c7b64d83310fb",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "PostgreSQL",
+        "SQL",
+        "Distributed Systems",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Java"
+      ],
+      "preferredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    }
+  ]
+}

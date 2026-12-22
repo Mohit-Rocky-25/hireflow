@@ -1,0 +1,371 @@
+{
+  "companyId": "sentinelone",
+  "companyName": "SentinelOne",
+  "ats": "greenhouse",
+  "slug": "sentinellabs",
+  "tier": "MNC",
+  "sector": "Cybersecurity",
+  "headquarters": "Mountain View, USA",
+  "website": "https://www.sentinelone.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 10,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8222076003",
+      "title": "Senior Software Engineer in Test",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "28000 Platform",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8222076003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b28519c7d98fca67ecb0a058c56d3fa7f5f1417ccaafe77a4d6fd48575f243ec",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "AWS",
+        "GCP",
+        "Python",
+        "TypeScript",
+        "End-to-End Testing",
+        "Generative AI",
+        "Natural Language Processing",
+        "Docker",
+        "Java",
+        "CI/CD Pipelines",
+        "Kubernetes",
+        "Kafka",
+        "Jenkins"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8207970003",
+      "title": "Senior Solutions Engineer (Bangalore)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "46500 Solution Engineering - APJ",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8207970003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5d8f1fe1fdf6ab6c5d5ceb4b1098db93ad9e0501e62066009f8a6fa43c4f4c2c",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Cloud Architecture",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8006296003",
+      "title": "Senior Technical Support Engineer, Bangalore based role - Hybrid.",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "12200 Technical Support",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8006296003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc8d115483ea47884b2e2ae065f61042f07c3c63ac38bb1879f887852962ef1c",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Linux",
+        "Site Reliability Engineering",
+        "Operating Systems",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8035358003",
+      "title": "Senior Windows Detection Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "25000 Detection Engineering",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8035358003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "40678405641c218de2e073c4f094cd4383b995fde1de96919b55e4b4dbf47207",
+      "competencies": [
+        "python",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Grafana",
+        "Python",
+        "C++",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Integration Testing"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8222079003",
+      "title": "Software Engineer in Test",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "28000 Platform",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8222079003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "065465f925e892be6c33262676f7200dfe2417b5ec4e44374e2a49fbf34c52ba",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Python",
+        "TypeScript",
+        "Integration Testing",
+        "End-to-End Testing",
+        "Microservices",
+        "OAuth2 & JWT",
+        "Jenkins",
+        "Kafka",
+        "AWS",
+        "GCP",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "gh-8197421003",
+      "title": "Staff AI Platform Engineer, Infrastructure Services ( Bangalore/Noida)",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India; Noida",
+      "workplaceType": "unspecified",
+      "department": "28000 Platform",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8197421003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c0e392367d58aeee890321146e2a6df97aa623c0660cde0d16893060b3ad0421",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "API Gateway",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "EKS",
+        "Prometheus",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Jenkins",
+        "Kubernetes",
+        "GitHub Actions",
+        "Code Review & Quality Standards",
+        "Terraform",
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-7763249003",
+      "title": "Staff Software Engineer - (Bangalore- Hybrid Model)",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "21000 Exposures Management",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=7763249003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a7f7350075915bf9f2068814dea24a14e2f4eaab9586439bedecc2c31ad70531",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Feature Engineering",
+        "Distributed Systems",
+        "Prometheus",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "System Design",
+        "Integration Testing",
+        "Microservices",
+        "Kafka",
+        "REST APIs",
+        "Operating Systems",
+        "AWS"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7978279003",
+      "title": "Staff Software Engineer - Marketplace",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "27000 Data & Analytics",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=7978279003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "441f5931790a26b3ae10cfc2e375c26a16b955266bdc126c00bd98d801ec008a",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Java",
+        "Prometheus",
+        "Go",
+        "Distributed Systems",
+        "Microservices",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Docker",
+        "PostgreSQL",
+        "Redis",
+        "Kafka",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7812629003",
+      "title": "Staff Software Engineer - Marketplace",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "27000 Data & Analytics",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=7812629003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cfb83a1fa64b7c59b75434651f201ec7c54ccfb4f802dbfc39e03ec0d8fc6b81",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Microservices",
+        "Java",
+        "Kotlin",
+        "Spring Boot",
+        "Kafka",
+        "PostgreSQL",
+        "OAuth2 & JWT",
+        "Cloud Architecture",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Helm",
+        "GitHub Actions",
+        "System Design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8209026003",
+      "title": "Staff Solutions Engineer (Mumbai)",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "46500 Solution Engineering - APJ",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8209026003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "196e6e16461dbe55336a2761af4caa085966c9c9e4bcd35b1b3cf77c302b8f69",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Cloud Architecture",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

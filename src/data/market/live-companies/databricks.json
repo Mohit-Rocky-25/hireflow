@@ -7,8 +7,8 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
-  "liveRoleCount": 36,
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 35,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -16,16 +16,11 @@
       "id": "gh-8878948002",
       "title": "AI Engineer, AI FDE",
       "level": "Unspecified",
-      "desc": "AI Engineer, AI FDE at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Machine Learning, Natural Language Processing, MLOps and Generative AI, plus 9 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878948002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9b44304dafe4c92f011be2032fb3570d92bdf565921174751f79c0193571972f",
       "competencies": [
         "aws",
@@ -48,38 +43,17 @@
         "Apache Spark",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Natural Language Processing",
-        "MLOps",
-        "Generative AI",
-        "LangChain",
-        "Pandas",
-        "Scikit-Learn",
-        "PyTorch",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Computer Science Fundamentals"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8735814002",
       "title": "Delivery Solutions Architect",
       "level": "Staff",
-      "desc": "Delivery Solutions Architect at Databricks India, Delivery Solutions Architects (Mumbai, India). The posting centres on Data Structures & Algorithms, Python and SQL. It asks for 10+ years of experience and a bachelor's degree.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Delivery Solutions Architects",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8735814002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "68725640116c35ff0a2bda4d6ab950b35dd0f11dad70ebdcb8f14d8567b21f00",
       "competencies": [
         "python",
@@ -87,12 +61,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Data Structures & Algorithms",
-        "Python",
-        "SQL"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Data Structures & Algorithms",
         "Python",
         "SQL"
@@ -106,16 +74,11 @@
       "id": "gh-8878949002",
       "title": "Evergreen - AI Engineer, AI FDE",
       "level": "Unspecified",
-      "desc": "Evergreen - AI Engineer, AI FDE at Databricks India, Professional Services Operations (Mumbai, India). The posting centres on Generative AI, Machine Learning, LangChain and Pandas, plus 7 more skills.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2515b1545d94bcdbaa32f8746c81dac2e4815f725de6e2d86cbfb7a870e26ea4",
       "competencies": [
         "aws",
@@ -136,36 +99,17 @@
         "Apache Spark",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "LangChain",
-        "Pandas",
-        "Scikit-Learn",
-        "PyTorch",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Computer Science Fundamentals"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8876613002",
       "title": "Forward Deployed Engineer (FDE)",
       "level": "Mid-Level",
-      "desc": "Forward Deployed Engineer (FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 3+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f88c71e384d994ab7949df5089b3779fa664c0134c083778b05676cfe6128232",
       "competencies": [
         "java",
@@ -185,17 +129,6 @@
         "Snowflake",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Machine Learning",
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "Snowflake",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 3
       }
@@ -204,16 +137,11 @@
       "id": "gh-8503068002",
       "title": "Manager, FDE (Forward Deployed Engineering)",
       "level": "Engineering Manager",
-      "desc": "Manager, FDE (Forward Deployed Engineering) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Apache Spark, Big Data Technologies, Cassandra and AWS, plus 2 more skills. It asks for 12+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "af5e877d3cc84853716d7c2430584bc9a2352979c901cd3db75e195e0a2c1cb7",
       "competencies": [
         "aws",
@@ -221,15 +149,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Apache Spark",
-        "Big Data Technologies",
-        "Cassandra",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Apache Spark",
         "Big Data Technologies",
         "Cassandra",
@@ -245,16 +164,11 @@
       "id": "gh-8630019002",
       "title": "Manager/Sr. Manager, AI Forward Deployed Engineering",
       "level": "Engineering Manager",
-      "desc": "Manager/Sr. Manager, AI Forward Deployed Engineering at Databricks India, Professional Services Operations (Bengaluru, India). The posting centres on Generative AI, Machine Learning, AWS and Azure, plus 3 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0010b2f3b94ab3867221c103c93e8202fecf0de758f8ff8ce2ccaf7e58fa4983",
       "competencies": [
         "aws",
@@ -270,32 +184,17 @@
         "Cross-Functional Collaboration",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7495457002",
       "title": "Senior Engineering Manager - Backend",
       "level": "Engineering Manager",
-      "desc": "Senior Engineering Manager - Backend at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Machine Learning, Distributed Systems and Computer Science Fundamentals. It asks for 10+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Executive Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9adabccc288628e29e60df968537717e73f5a459e5232d6a00ed039bba12b747",
       "competencies": [
         "ml",
@@ -303,13 +202,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Machine Learning",
-        "Distributed Systems",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "Machine Learning",
         "Distributed Systems",
@@ -323,16 +215,11 @@
       "id": "gh-8876680002",
       "title": "Senior Forward Deployed Engineer (Sr FDE)",
       "level": "Senior",
-      "desc": "Senior Forward Deployed Engineer (Sr FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 6+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876680002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a304110f45e2ffb3936eecf99388cf02fe22d22cc4ce9d81d14f3c347dbdf637",
       "competencies": [
         "java",
@@ -352,17 +239,6 @@
         "Snowflake",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Machine Learning",
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "Snowflake",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -371,16 +247,11 @@
       "id": "gh-8407895002",
       "title": "Senior Manager - Technical Solutions (Big Data / AI)",
       "level": "Engineering Manager",
-      "desc": "Senior Manager - Technical Solutions (Big Data / AI) at Databricks India, Support (Bengaluru, India). The posting centres on Apache Spark, Big Data Technologies, Kafka and Machine Learning, plus 3 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8407895002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "aa3f3b96d513bedec5d25b1193a15d7f97352579553104d44021c6d978c885a5",
       "competencies": [
         "ml",
@@ -397,32 +268,17 @@
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Apache Spark",
-        "Big Data Technologies",
-        "Kafka",
-        "Machine Learning",
-        "Distributed Systems",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7845325002",
       "title": "Senior ML & AI Technical Solutions Engineer",
       "level": "Senior",
-      "desc": "Senior ML & AI Technical Solutions Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Machine Learning, Generative AI, ETL Pipelines and Distributed Systems, plus 11 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ee15cab2e55ab1a52e1d4d3bdeda68c50c557ba2bef20aadbee073c76b542d9b",
       "competencies": [
         "java",
@@ -451,24 +307,6 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "ETL Pipelines",
-        "Distributed Systems",
-        "Grafana",
-        "MLOps",
-        "Prometheus",
-        "Natural Language Processing",
-        "Vector Search & Embeddings",
-        "Feature Engineering",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -477,16 +315,11 @@
       "id": "gh-8652984002",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "desc": "Senior Solutions Architect at Databricks India, Field Engineering - FE Direct Emerging (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - FE Direct Emerging",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2bc25d3a27126df2bdd4f2dd0e2707c3bc9a06959c85cc591eb0434fd1dc9fa5",
       "competencies": [
         "java",
@@ -510,21 +343,6 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -533,16 +351,11 @@
       "id": "gh-8568023002",
       "title": "Senior Solutions Architect (Lakebase)",
       "level": "Staff",
-      "desc": "Senior Solutions Architect (Lakebase) at Databricks India, Field Engineering - Unassigned and Exec (Mumbai, India). The posting centres on High Availability & Fault Tolerance, SQL, Python and AWS, plus 5 more skills. It asks for a bachelor's degree.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Unassigned and Exec",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9845d265e7e0276e6bfeb64a2fa658de163f623ad4adb46d993f973ac10829f5",
       "competencies": [
         "python",
@@ -562,18 +375,6 @@
         "Machine Learning",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "High Availability & Fault Tolerance",
-        "SQL",
-        "Python",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Data Warehousing",
-        "Machine Learning",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -582,16 +383,11 @@
       "id": "gh-8972004002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
-      "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Delhi, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
       "location": "Delhi, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -602,20 +398,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "Python",
         "SQL",
@@ -636,16 +418,11 @@
       "id": "gh-8918882002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
-      "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -656,20 +433,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "Python",
         "SQL",
@@ -690,16 +453,11 @@
       "id": "gh-8972003002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
-      "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972003002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -722,20 +480,6 @@
         "Kafka",
         "MLOps"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
-      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
       }
@@ -744,31 +488,17 @@
       "id": "gh-8421894002",
       "title": "Senior Staff Software Engineer - Backend",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer - Backend at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "76efb365f54c5b97082cce93165c5a96bc0c22d493744693adfe87012feebc8c",
       "competencies": [
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Operating Systems",
-        "Distributed Systems",
-        "Algorithms",
-        "Data Structures",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "Operating Systems",
         "Distributed Systems",
@@ -785,31 +515,17 @@
       "id": "gh-7651345002",
       "title": "Senior Staff Software Engineer (Backend)",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer (Backend) at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Operating Systems, Distributed Systems and Algorithms, plus 2 more skills. It asks for 10+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6b8c42192a76502effc7c127720d3c1f9d3b7efeefcdef9e66e1e9fbfd58c922",
       "competencies": [
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Operating Systems",
-        "Distributed Systems",
-        "Algorithms",
-        "Data Structures",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "Operating Systems",
         "Distributed Systems",
@@ -826,16 +542,11 @@
       "id": "gh-8433583002",
       "title": "Senior Staff Software Engineer- Networking",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer- Networking at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 6 more skills. It asks for 10+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Executive Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "fc1d553d73774c7ade1443601080666ded604eddb9e03922f24113f3fc81de68",
       "competencies": [
         "java",
@@ -857,19 +568,6 @@
         "Kubernetes",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Feature Engineering",
-        "Prometheus",
-        "System Design",
-        "Distributed Systems",
-        "Rust",
-        "Java",
-        "C++",
-        "Go",
-        "Kubernetes",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 10,
         "degree": "PhD"
@@ -879,16 +577,11 @@
       "id": "gh-8041698002",
       "title": "Senior Technical Solutions Engineer (Platform)",
       "level": "Senior",
-      "desc": "Senior Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8041698002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0d5106e857c915adbbb8902f9436ef7fc2851e0a954f3cc5aac28cc6f1e6b847",
       "competencies": [
         "aws",
@@ -911,95 +604,19 @@
         "Kafka",
         "CI/CD Pipelines"
       ],
-      "toolsAndTech": [
-        "Big Data Technologies",
-        "Apache Spark",
-        "AWS",
-        "Azure",
-        "GCP",
-        "ETL Pipelines",
-        "Linux",
-        "Root Cause Analysis & Debugging",
-        "Kafka",
-        "CI/CD Pipelines"
-      ],
       "facts": {
         "yearsMin": 7
       }
     },
     {
-      "id": "gh-8829029002",
-      "title": "Software Engineer (Infrastructure)",
-      "level": "Unspecified",
-      "desc": "Software Engineer (Infrastructure) at Databricks India, Infrastructure (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, AWS and Terraform, plus 11 more skills.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Infrastructure",
-      "source": "Official Databricks India Greenhouse job board",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "92265a459483db27d8172743533cccb2aab3fc4cc01ab9a8fb10ec156b529daa",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Site Reliability Engineering",
-        "AWS",
-        "Terraform",
-        "Kubernetes",
-        "EKS",
-        "Azure",
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Ansible",
-        "Python",
-        "State Management",
-        "Docker",
-        "GCP",
-        "Scalable Logging & Monitoring"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Prometheus",
-        "Site Reliability Engineering",
-        "AWS",
-        "Terraform",
-        "Kubernetes",
-        "EKS",
-        "Azure",
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Ansible",
-        "Python",
-        "State Management",
-        "Docker",
-        "GCP",
-        "Scalable Logging & Monitoring"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8795446002",
       "title": "Solutions Architect",
       "level": "Staff",
-      "desc": "Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Data Warehousing and Data Lake Architecture, plus 8 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "67b147c5dd44d3698267d032d84a2b91bd5b36e23d1d699e7667c4d436fb2910",
       "competencies": [
         "java",
@@ -1023,37 +640,17 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "Data Warehousing",
-        "Data Lake Architecture",
-        "MLOps",
-        "Apache Spark",
-        "Python",
-        "SQL",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8637781002",
       "title": "Solutions Architect - Core FSI",
       "level": "Staff",
-      "desc": "Solutions Architect - Core FSI at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b4123035debf8fd9a56a8a0e57aa5f1c42f52426e70168e186d76c313d3e8824",
       "competencies": [
         "java",
@@ -1077,89 +674,19 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
       "facts": {
         "yearsMin": 8
       }
     },
     {
-      "id": "gh-8585164002",
-      "title": "Specialist Solutions Architect - AI/ML",
-      "level": "Staff",
-      "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
-      "competencies": [
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "MLOps",
-        "Prometheus",
-        "Feature Engineering",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Natural Language Processing",
-        "LangChain",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Generative AI",
-        "MLOps",
-        "Prometheus",
-        "Feature Engineering",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Natural Language Processing",
-        "LangChain",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8593505002",
       "title": "Specialist Solutions Architect - AI/ML",
       "level": "Staff",
-      "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
       "competencies": [
         "aws",
@@ -1180,8 +707,25 @@
         "LangChain",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {}
+    },
+    {
+      "id": "gh-8585164002",
+      "title": "Specialist Solutions Architect - AI/ML",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "Machine Learning",
         "Generative AI",
         "MLOps",
@@ -1200,16 +744,11 @@
       "id": "gh-8741936002",
       "title": "Sr Manager - FDE (Forward Deployed Engineering)",
       "level": "Engineering Manager",
-      "desc": "Sr Manager - FDE (Forward Deployed Engineering) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Generative AI, Python, Java and JavaScript, plus 4 more skills. It asks for 15+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8741936002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-21T05:44:29.103Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5d56f1c3f8fac7a024f47927a999f6bb24e72d96049d06d40acad2bdfc21da47",
       "competencies": [
         "java",
@@ -1229,17 +768,6 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
       "facts": {
         "yearsMin": 15
       }
@@ -1248,16 +776,11 @@
       "id": "gh-8587088002",
       "title": "Sr. Recruiter, GTM – Field Engineering (Contract)",
       "level": "Senior",
-      "desc": "Sr. Recruiter, GTM – Field Engineering (Contract) at Databricks India, Recruiting (Bengaluru, India). The posting centres on Feature Engineering.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Recruiting",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bcc6e2b737ce92638846d4673ecf2ceaa31ed2ba85540bd3f1e7279a138356a4",
       "competencies": [
         "systemdesign",
@@ -1266,26 +789,17 @@
       "requiredSkills": [
         "Feature Engineering"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Feature Engineering"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8679982002",
       "title": "Sr Software Engineer - Agentic Applications (Full Stack)",
       "level": "Senior",
-      "desc": "Sr Software Engineer - Agentic Applications (Full Stack) at Databricks India, Integration, Data, Engineering and Applications (Bengaluru, India). The posting centres on Natural Language Processing, React, Python and LangChain, plus 7 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Integration, Data, Engineering and Applications",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5ab825f82eba3e54a3a428ee4c5c0e02e624244ef8fcc9f300c0e798cc7996e2",
       "competencies": [
         "python",
@@ -1311,94 +825,19 @@
       "preferredSkills": [
         "CI/CD Pipelines"
       ],
-      "toolsAndTech": [
-        "Natural Language Processing",
-        "React",
-        "Python",
-        "LangChain",
-        "Webpack & Vite",
-        "Node.js",
-        "Prometheus",
-        "System Design",
-        "Generative AI",
-        "GraphQL",
-        "Jira & Agile",
-        "CI/CD Pipelines"
-      ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8476064002",
-      "title": "Sr. Solutions Architect",
-      "level": "Staff",
-      "desc": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 8+ years of experience.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
-      "facts": {
-        "yearsMin": 8
       }
     },
     {
       "id": "gh-8874902002",
       "title": "Sr. Solutions Architect",
       "level": "Staff",
-      "desc": "Sr. Solutions Architect at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, SQL, Data Lake Architecture and MLOps, plus 8 more skills. It asks for 10+ years of experience.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5b972a70ed3d14834c8b9c4e4a91f9f3ba55a783f0ce2fea528636a238a4eae5",
       "competencies": [
         "java",
@@ -1422,8 +861,29 @@
         "Azure",
         "GCP"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8476064002",
+      "title": "Sr. Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "Machine Learning",
         "SQL",
         "Data Lake Architecture",
@@ -1438,23 +898,18 @@
         "GCP"
       ],
       "facts": {
-        "yearsMin": 10
+        "yearsMin": 8
       }
     },
     {
       "id": "gh-8462811002",
       "title": "Sr.Staff Software Engineer- Network Platform",
       "level": "Staff",
-      "desc": "Sr.Staff Software Engineer- Network Platform at Databricks India, Executive Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, Prometheus, System Design and Distributed Systems, plus 4 more skills. It asks for 10+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Executive Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ad082935ba5602bfed50c2239b4d18fe58639a19a4b98ff26ca848632f0ac379",
       "competencies": [
         "java",
@@ -1463,17 +918,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Prometheus",
-        "System Design",
-        "Distributed Systems",
-        "Rust",
-        "Java",
-        "C++",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "Prometheus",
         "System Design",
@@ -1492,16 +936,11 @@
       "id": "gh-8530855002",
       "title": "Staff Forward Deployed Engineer",
       "level": "Staff",
-      "desc": "Staff Forward Deployed Engineer at Databricks India, Professional Services Operations (remote, open to India). The posting centres on Big Data Technologies, Apache Spark, Kafka and Cloud Architecture, plus 6 more skills. It asks for 15+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Professional Services Operations",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a5fdaa8c25593495ddc99d1b2ed59a0f9ccbbaf13e5e409b19c4e56ab3708b10",
       "competencies": [
         "python",
@@ -1523,19 +962,6 @@
         "Azure",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Big Data Technologies",
-        "Apache Spark",
-        "Kafka",
-        "Cloud Architecture",
-        "Generative AI",
-        "Python",
-        "GCP",
-        "AWS",
-        "Azure",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 15
       }
@@ -1544,16 +970,11 @@
       "id": "gh-8926498002",
       "title": "Staff Software Engineer- Databricks AI",
       "level": "Staff",
-      "desc": "Staff Software Engineer- Databricks AI at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Machine Learning, MLOps, Distributed Systems and Feature Engineering, plus 10 more skills. It asks for 10+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8926498002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5c6fc5de9f79c3a0f614bbb5dba01f59dd1e80f8b8456f051ad65a845dec992c",
       "competencies": [
         "java",
@@ -1579,23 +1000,6 @@
         "Kubernetes",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "MLOps",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Algorithms",
-        "Data Structures",
-        "System Design",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -1604,16 +1008,11 @@
       "id": "gh-8200692002",
       "title": "Staff Software Engineer - Ingestion",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Ingestion at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, ETL Pipelines, Grafana and SQL, plus 4 more skills. It asks for 8+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "30d00fe36fe817edd5cc04898164e24a9b4211483c3c6aed0dc408ba85f26e2a",
       "competencies": [
         "databases",
@@ -1622,17 +1021,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "ETL Pipelines",
-        "Grafana",
-        "SQL",
-        "Distributed Systems",
-        "Algorithms",
-        "Data Structures",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "ETL Pipelines",
         "Grafana",
@@ -1651,16 +1039,11 @@
       "id": "gh-7648669002",
       "title": "Staff Software Engineer- Networking",
       "level": "Staff",
-      "desc": "Staff Software Engineer- Networking at Databricks India, Engineering - Pipeline (Bengaluru, India). The posting centres on Feature Engineering, System Design, Distributed Systems and Python, plus 3 more skills. It asks for 8+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Pipeline",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7648669002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "166dc6e3d67db38e593d0661b0a393ca013fbda4c28972f967e588d71db39282",
       "competencies": [
         "java",
@@ -1669,16 +1052,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "System Design",
-        "Distributed Systems",
-        "Python",
-        "Java",
-        "C++",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Feature Engineering",
         "System Design",
         "Distributed Systems",
@@ -1696,16 +1069,11 @@
       "id": "gh-7845334002",
       "title": "Staff Technical Solutions Engineer (Platform)",
       "level": "Staff",
-      "desc": "Staff Technical Solutions Engineer (Platform) at Databricks India, Support (Bengaluru, India). The posting centres on Big Data Technologies, Apache Spark, AWS and Azure, plus 4 more skills. It asks for 12+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ee76c4853e1b405ec9150d1e8b93e60269a18108dd151b8865a5a06777e4376c",
       "competencies": [
         "aws",
@@ -1728,18 +1096,6 @@
         "Kafka",
         "CI/CD Pipelines"
       ],
-      "toolsAndTech": [
-        "Big Data Technologies",
-        "Apache Spark",
-        "AWS",
-        "Azure",
-        "GCP",
-        "ETL Pipelines",
-        "Linux",
-        "Root Cause Analysis & Debugging",
-        "Kafka",
-        "CI/CD Pipelines"
-      ],
       "facts": {
         "yearsMin": 12
       }
@@ -1748,16 +1104,11 @@
       "id": "gh-8788176002",
       "title": "Team Lead - Platform Monitoring Engineer",
       "level": "Lead",
-      "desc": "Team Lead - Platform Monitoring Engineer at Databricks India, Support (Bengaluru, India). The posting centres on Prometheus, Grafana, Site Reliability Engineering and AWS, plus 7 more skills. It asks for 6+ years of experience and a master's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Databricks India Greenhouse job board",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8788176002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "704d142d8d82739ef9adf3165451ad5b6e05a834a74f3dc28bbc3047f2063bd2",
       "competencies": [
         "python",
@@ -1768,20 +1119,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
-        "Grafana",
-        "Site Reliability Engineering",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Elasticsearch",
-        "Python",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Prometheus",
         "Grafana",
         "Site Reliability Engineering",

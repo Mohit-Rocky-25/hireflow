@@ -1,0 +1,405 @@
+{
+  "companyId": "salesforce_india",
+  "companyName": "Salesforce (India)",
+  "ats": "workday",
+  "slug": "salesforce/wd12/External_Career_Site",
+  "tier": "MNC",
+  "sector": "Enterprise SaaS",
+  "headquarters": "Hyderabad/Bangalore",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 12,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "wd-salesforce-JR372173",
+      "title": "Director, Technical Consulting (Data & AI)",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director--Technical-Consulting--AI---Data_JR372173",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "11a617be605d3a7c16e5b44386e463c63a1e0b5ccb1b292d1758f1dd6895a150",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Cloud Architecture",
+        "ETL Pipelines",
+        "Webpack & Vite",
+        "Natural Language Processing",
+        "Security Compliance",
+        "Prometheus",
+        "AWS",
+        "Azure",
+        "Data Governance & Quality",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Data Modeling",
+        "Data Warehousing",
+        "Snowflake"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR368314",
+      "title": "LMTS - Lead AI/ML Engineer (LLM Post-Training)",
+      "level": "Lead",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/LMTS---Lead-AI-ML-Engineer--LLM-Post-Training-_JR368314",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4e73539e7bc0c364f877dcdafa347b6602f1888a0668d6802d3535edf9902884",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Prometheus",
+        "Python",
+        "REST APIs",
+        "Git",
+        "Generative AI",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing",
+        "PyTorch"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "PhD",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR338174",
+      "title": "Software Engineering LMTS - Backend Distributed Systems",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Software-Engineering-LMTS_JR338174",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "78702c80b5efc18d4d0037c23e75bc9f6ccbe79b0b1c2ac7bd9e816f633c68f9",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Object-Oriented Programming",
+        "Java",
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Big Data Technologies",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Algorithms",
+        "Microservices",
+        "Object-Oriented Design",
+        "C#"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR339999",
+      "title": "PMTS, Software Engineering",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Principal-Member-of-Technical-Staff--PMTS----Core-Metadata-Platform--Informatica-CDGC-_JR339999",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "416a1af2940f841cdd46f375e868a902940591616df427677b877fc944ce4525",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Java",
+        "Go",
+        "Python",
+        "C++",
+        "Distributed Systems",
+        "Microservices",
+        "gRPC",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR369576",
+      "title": "Product Management Director, AI SRE and Event Intelligence",
+      "level": "Director / Leadership",
+      "location": "Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Product-Management-Director--Employee-Service-_JR369576",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d826ea55b8f573e507deecfd2ff8c35d78c419d54e042d5b8ae5e39413f2f713",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372187",
+      "title": "Manager/Senior Manager , Technical Consulting ,Revenue Cloud/Comms Cloud (Salesforce Exp mandatory)",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Manager-Senior-Manager---Technical-Consulting--Revenue-Cloud-Comms-Cloud-exp-_JR372187",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6c790b333393077bbfc6db4ed55274c77fe119d8e48a6271a763fbeda4c1c70d",
+      "competencies": [
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 16,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372195",
+      "title": "Technical Architect - Communication Cloud",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Technical-Architect---Communication-Cloud_JR372195",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2cb4f1fb2e61749caa49f84714ec1b9b7bfb371ca1d15496f5e65ceeee0da110",
+      "competencies": [
+        "typescript",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Data Modeling",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Git",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372183",
+      "title": "Salesforce Technical Architect (FSC Cloud exp mandatory)",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-Technical-Architect--FSC-Cloud-exp-mandatory-_JR372183",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c8406e247c0382c7f187b1f048e69c6af37580f997fe023505c590add72d5869",
+      "competencies": [
+        "typescript",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Data Modeling",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Git",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR327810",
+      "title": "Salesforce Technical Architect - FSC Cloud / Health Cloud",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-Technical-Architect--Consumer-goods--REX-or-TPM-or-CG-Cloud-exp-mandatory-_JR327810",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a44bd242bef036929a3dac2c0a2e9f4a391bb9ad159678625c8023cf5349f80e",
+      "competencies": [
+        "typescript",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Data Modeling",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Git",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372181",
+      "title": "Salesforce Technical Architect - Consumer Goods",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-Technical-Architect---Consumer-Goods_JR372181",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "34efb7a8fa052c5a1f7a11c1944fee2038af693cf4384ee2ca5858e5f32b1982",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Object-Oriented Design"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR369742",
+      "title": "Salesforce Technical Architect(Education cloud )",
+      "level": "Staff",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Salesforce-Technical-Architect_JR369742",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ccff62cbcd74136bbda1b993c68ccd6ace1d5cdf12e8540a093fdd93047046c8",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "Object-Oriented Design",
+        "Feature Engineering",
+        "OAuth2 & JWT",
+        "Release Management",
+        "Data Encryption & SSL/TLS",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "yearsMax": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR371761",
+      "title": "Director, Technical Consulting – Salesforce Principal Architect (Consumer Goods Domain)",
+      "level": "Principal",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Director--Technical-Consulting---Salesforce-Principal-Architect--Consumer-Goods-Domain-_JR371761",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dfb712e4bd21a1db0eb8206238ff9551514be3ab3b00c218a30bb67882c36d95",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Object-Oriented Design"
+      ],
+      "facts": {
+        "yearsMin": 18,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

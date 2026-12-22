@@ -1,0 +1,302 @@
+{
+  "companyId": "verizon",
+  "companyName": "Verizon",
+  "ats": "workday",
+  "slug": "verizon/wd12/verizon-careers",
+  "tier": "MNC",
+  "sector": "Telecom",
+  "headquarters": "New York, USA",
+  "website": "https://www.verizon.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 8,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "wd-verizon-R-1097661",
+      "title": "DNS-GSLB Security Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Hyderabad-India/DNS-GSLB-Security-Engineer_R-1097661",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "298cfa55de060de398c8cf8a580af40a186a821897f4dd3cd53e205d896557e8",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "Cybersecurity",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Ansible",
+        "Load Balancing",
+        "Cloud Architecture",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines",
+        "Machine Learning"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1103049-1",
+      "title": "Engineer Network Engineering II",
+      "level": "Mid-Level",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Engineer-Network-Engineering-II_R-1103049-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2fb8fc4446974cb64071c7780e72c7a1e2a69716e48ef2f706cd9de8d7048f8",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104826",
+      "title": "Engr II - AI Science",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Bangalore-India/Engr-II---AI-Science_R-1104826",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e5d66141db556291f616cce34a3b98c9dc6b5d15f2fd7928ab94bd7f7264c039",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Big Data Technologies",
+        "Machine Learning",
+        "Grafana",
+        "GCP",
+        "Generative AI",
+        "Prometheus",
+        "Feature Engineering",
+        "Java",
+        "Python",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104124",
+      "title": "Sr Engr Cslt-AI/ML Engineering",
+      "level": "Senior",
+      "location": "Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Sr-Engr-Cslt-AI-ML-Engineering_R-1104124",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "14dc14a47411ef82a148b5b9eac411b74f662189364b6de3e038f8cfb514dddd",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "ETL Pipelines",
+        "React",
+        "Generative AI",
+        "Kafka",
+        "Apache Spark",
+        "Real-Time Analytics",
+        "MLOps",
+        "DevSecOps",
+        "CI/CD Pipelines",
+        "Kubernetes",
+        "Grafana",
+        "Prometheus",
+        "Statistical Analysis & A/B Testing",
+        "Next.js"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104263",
+      "title": "Princ Engr-AI Science",
+      "level": "Senior",
+      "location": "Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Princ-Engr-AI-Science_R-1104263",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5dd1058f7cb29d3cbf3b3c7ac35aad25e85e33d1b1259fc836806ada0b8a1af5",
+      "competencies": [
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "ETL Pipelines",
+        "WebSockets",
+        "Cloud Cost Optimization",
+        "Security Compliance",
+        "Object-Oriented Design",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "State Management",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "LlamaIndex"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104262",
+      "title": "Engr II-AI Science",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Engr-II-AI-Science_R-1104262",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fcd537cb744204ef17a7292667552e3cf59fc22a6807a44422fb6394f117e142",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Python",
+        "CI/CD Pipelines",
+        "JavaScript",
+        "Algorithms",
+        "Deep Learning"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104115-1",
+      "title": "Sr Engr Cslt-Data Science",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Sr-Engr-Cslt-Data-Science_R-1104115-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bae11fc11b41cf47059e70ce46a3f3bb7550470ea0cba770927a9d11d1a4bb8b",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Data Modeling",
+        "Generative AI",
+        "GCP"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1104120",
+      "title": "Engr III Cslt-Data Science",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Engr-III-Cslt-Data-Science_R-1104120",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "23ab673d9819d11a776136a01574576286ab8abf5e551541081cc3d89a63dd2e",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Deep Learning",
+        "Big Data Technologies",
+        "Apache Spark",
+        "PostgreSQL",
+        "Machine Learning",
+        "Java",
+        "Python",
+        "Pandas",
+        "Scikit-Learn",
+        "TensorFlow",
+        "PyTorch",
+        "Natural Language Processing",
+        "Computer Vision",
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
+}

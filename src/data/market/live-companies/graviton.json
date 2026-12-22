@@ -1,0 +1,196 @@
+{
+  "companyId": "graviton",
+  "companyName": "Graviton Research Capital LLP",
+  "ats": "greenhouse",
+  "slug": "gravitonresearchcapital",
+  "tier": "Unicorn",
+  "sector": "High Frequency Trading & Quantitative Research",
+  "headquarters": "Gurugram, Haryana",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 6,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8781321002",
+      "title": "Application Reliability Engineer",
+      "level": "Mid-Level",
+      "location": "Gurugram, Haryana, India",
+      "workplaceType": "unspecified",
+      "department": "Trade Support ",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8781321002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4e3d85831ac54346196fd593af2fa3a7b44782e024b214d3c126f22cca5c2a00",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Grafana",
+        "Site Reliability Engineering",
+        "Python",
+        "Shell Scripting",
+        "Linux",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Elasticsearch",
+        "Kafka",
+        "Redis",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-8620641002",
+      "title": "Data Center Engineer",
+      "level": "Mid-Level",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Network Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8620641002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d8e7c0335d4970993cfef1b2317b1a963ec1f5f3c013b1bd973b2d450f875054",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-8456543002",
+      "title": "Machine Learning Researcher",
+      "level": "Unspecified",
+      "location": "Gurugram, Haryana, India",
+      "workplaceType": "unspecified",
+      "department": "Quantitative Trading ",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8456543002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5e82815e7acbf7c52a737b64844c4a3a7211c694539f3c760d2c3a4c168b0186",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Python",
+        "C++",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-5099344002",
+      "title": "Software Engineer",
+      "level": "Mid-Level",
+      "location": "Gurugram, Haryana, India",
+      "workplaceType": "unspecified",
+      "department": "Core Engineering ",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/5099344002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ba1f18d76d0ef3bd6b941d7f129ef1d630c0c0ee670125e211d0e7936b21ee3f",
+      "competencies": [
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Asynchronous Programming",
+        "HTML5",
+        "JavaScript",
+        "CSS3",
+        "Linux",
+        "Shell Scripting"
+      ],
+      "preferredSkills": [
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4004920002",
+      "title": "Software Engineer (C++)",
+      "level": "Mid-Level",
+      "location": "Gurugram, Haryana, India",
+      "workplaceType": "unspecified",
+      "department": "Core Engineering ",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/4004920002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4c8432791f86783cd9714925d032ac90ac7087a4806ee8be75430d475597c6af",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Object-Oriented Programming",
+        "Algorithms",
+        "Data Structures",
+        "Linux",
+        "Networking Protocols",
+        "Java",
+        "Python",
+        "Shell Scripting",
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-8147013002",
+      "title": "Software Engineer- Python",
+      "level": "Unspecified",
+      "location": "Gurugram, Haryana, India",
+      "workplaceType": "unspecified",
+      "department": "Core Engineering ",
+      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8147013002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "32bbcacee85806f6b5fb2eab5f0456c4eaca61e01abdbc0dfaff92a29ae607a3",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Grafana",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Programming",
+        "System Design",
+        "SQL",
+        "Pandas"
+      ],
+      "facts": {}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "companyId": "devrev",
+  "companyName": "DevRev",
+  "ats": "greenhouse",
+  "slug": "devrev",
+  "tier": "MNC",
+  "sector": "CRM & Support SaaS",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://devrev.ai",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-6270802004",
+      "title": "Solutions Engineer - GSI & Partners",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Sales Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/devrev/jobs/6270802004",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f13bc7ef8adc6e33218a97988bdb773970ae3e8213a4e0f3cc0fd2de63294c2b",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "ETL Pipelines",
+        "Machine Learning",
+        "Generative AI"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

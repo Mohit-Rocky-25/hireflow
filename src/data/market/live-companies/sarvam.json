@@ -1,0 +1,881 @@
+{
+  "companyId": "sarvam",
+  "companyName": "Sarvam AI",
+  "ats": "ashby",
+  "slug": "sarvam",
+  "tier": "MNC",
+  "sector": "AI Research & Platform",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "https://www.sarvam.ai",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 24,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "ashby-86ae80f8-b7eb-43a4-afde-fef58e77e23e",
+      "title": "Software Development Engineer 2",
+      "level": "Mid-Level",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/86ae80f8-b7eb-43a4-afde-fef58e77e23e",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a19650b4c48af5ee90faaf382dd256e140c896c76158a374d21df1e29562684",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "MLOps",
+        "Python",
+        "FastAPI",
+        "Rust",
+        "System Design",
+        "Distributed Systems",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Docker",
+        "Kubernetes",
+        "PostgreSQL",
+        "Redis",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Security Compliance"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-7c42207a-bb56-413c-839f-9ad692df840e",
+      "title": "Data Scientist, Evaluations",
+      "level": "Unspecified",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/7c42207a-bb56-413c-839f-9ad692df840e",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "460d403bb1cb1288c3c6f4163b897f61e09222da97d1ac93d32d6dddee36819f",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MLOps",
+        "Grafana",
+        "Performance & Load Testing",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Python",
+        "Pandas",
+        "Generative AI"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6",
+      "title": "Embedded Data Scientist",
+      "level": "Unspecified",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f089a0514b5a32a6a92e92b5a070b2bbeac607749cf8fd57992f0bcda795aea1",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Machine Learning",
+        "Python",
+        "Pandas",
+        "Natural Language Processing",
+        "Performance & Load Testing",
+        "Data Structures",
+        "System Design"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-b2201b5e-1e96-497a-962c-bca1768f75fd",
+      "title": "Embedded Infrastructure Engineer",
+      "level": "Unspecified",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3032457019b0860e00d4062cea7b2a7e2c8d9409cde18f7dd6b22e014fdd06f9",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Message Queuing Patterns",
+        "Distributed Systems",
+        "Prometheus",
+        "Feature Engineering",
+        "Site Reliability Engineering",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Real-Time Analytics",
+        "ETL Pipelines",
+        "Kafka",
+        "Apache Spark",
+        "Airflow",
+        "Big Data Technologies",
+        "Data Warehousing"
+      ],
+      "preferredSkills": [
+        "Generative AI",
+        "Vector Search & Embeddings"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-87d5a5af-ea7d-4b94-a0fa-81dc64e54907",
+      "title": "Strategic Deployment Engineer",
+      "level": "Unspecified",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e3dd20ba4bde348878e327bc0d61c12010a2496bd2a558f0035dc8e210efa049",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Machine Learning",
+        "Python",
+        "Docker",
+        "Linux",
+        "REST APIs",
+        "CI/CD Pipelines",
+        "Generative AI"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-e7f783e8-6378-4158-97d5-48a397a91698",
+      "title": "Machine Learning Operations Engineer",
+      "level": "Unspecified",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "33c02521259b6f86cf9898f3ed157514f9020eaa4cff2c65ed7c018bc6bcecec",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "MLOps",
+        "CI/CD Pipelines",
+        "Ansible",
+        "ETL Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Prometheus",
+        "Grafana",
+        "Python",
+        "GitHub Actions"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-10a352d0-a65b-4599-8998-e09deef34349",
+      "title": "Software Development Engineer 2, Frontend",
+      "level": "Mid-Level",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Chanakya",
+      "department": "Chanakya",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "20cd45deea42ee43dc1a1a3f9a2fcd403698bac8ed203068a6ee5e6586d8da80",
+      "competencies": [
+        "react",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Grafana",
+        "State Management",
+        "React",
+        "TypeScript",
+        "CSS3",
+        "Tailwind CSS",
+        "Zustand",
+        "Redux",
+        "Web Performance Optimization"
+      ],
+      "preferredSkills": [
+        "Client-Side Caching"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-0632eb6b-e99c-4e31-9a6a-c3bd36fc8512",
+      "title": "Solution Architect",
+      "level": "Staff",
+      "location": "Delhi",
+      "workplaceType": "on-site",
+      "team": "Sales/GTM",
+      "department": "Sales/GTM",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/0632eb6b-e99c-4e31-9a6a-c3bd36fc8512",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4225eae74c8c1ded2b1025d5b88684496b2c2b206c2f56ec27c4a4e6e56aa5a2",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-10f11bb2-fe15-4743-9b3f-81da6743ea6a",
+      "title": "Staff Engineer, Product Infrastructure",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8e870062bd1e8edc63fe1ce1cf49c7316391734ab318c628a9f4c067eba31475",
+      "competencies": [
+        "python",
+        "golang",
+        "react",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "REST APIs",
+        "Python",
+        "FastAPI",
+        "Prometheus",
+        "Integration Testing",
+        "Next.js",
+        "Continuous Documentation",
+        "Go",
+        "Distributed Systems",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing",
+        "Machine Learning"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-48b2c236-a7e7-475d-b98b-4eb942e85dc7",
+      "title": "Staff Engineer, API Platform",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fcb8140c629ecdb1e6e7e621648c7f011e2172f465079a05cc7f72d0dfb91adb",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "WebSockets",
+        "FastAPI",
+        "Python",
+        "ETL Pipelines",
+        "Prometheus",
+        "Integration Testing",
+        "MLOps",
+        "Continuous Documentation",
+        "Go",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "PostgreSQL",
+        "Redis",
+        "Data Modeling",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-fcb15601-6440-41f7-aa79-b9992057a4b2",
+      "title": "Platform Engineer, AI Infrastructure",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Infrastructure ",
+      "department": "Infrastructure ",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "57194bfbc27f88f04da7a2b4d1bd9e8d481df86a3fd58d8b54578543c8fec5bb",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Machine Learning",
+        "OAuth2 & JWT",
+        "Prometheus",
+        "Kubernetes",
+        "Python",
+        "Load Balancing",
+        "Terraform"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-72783205-b637-4431-9a0e-676a8223b063",
+      "title": "Performance Engineer, Kernels",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Infrastructure ",
+      "department": "Infrastructure ",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/72783205-b637-4431-9a0e-676a8223b063",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4d37300ad28bca5a85e6b236a0fbe33e6c8200355e75429b394f9d67218af4e2",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Site Reliability Engineering",
+        "Machine Learning"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-7d2faba2-21a1-4a8a-aff5-f708a6959195",
+      "title": "Performance Engineer, Inference",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Infrastructure ",
+      "department": "Infrastructure ",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/7d2faba2-21a1-4a8a-aff5-f708a6959195",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "de324408db4bb7f34464f66730a2f930b4bd342d56d81033e3df7919c486d8c7",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Site Reliability Engineering",
+        "Machine Learning",
+        "Python",
+        "C++"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-d2d593e6-be5a-4431-b1fa-86f18d1c7edf",
+      "title": "Deployment Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Infrastructure ",
+      "department": "Infrastructure ",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5a087946c442e6ac4c6b7dc9d581bdc236c7de8c80688a01946f145e652c23e8",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Helm",
+        "Ansible",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Linux",
+        "Docker",
+        "Shell Scripting",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "PostgreSQL",
+        "Redis"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef",
+      "title": "Staff Engineer, Telephony",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "689aa20bfbe21085b1335591b66bf9d8ca6e8cee14b583238d11a3ddf6278b16",
+      "competencies": [
+        "python",
+        "golang",
+        "react",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "REST APIs",
+        "Python",
+        "FastAPI",
+        "Prometheus",
+        "Integration Testing",
+        "Next.js",
+        "Continuous Documentation",
+        "Go",
+        "Distributed Systems",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing",
+        "Machine Learning"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-0371342b-5cb8-487b-9310-4d0eb5b37f47",
+      "title": "Software Development Engineer 2, Model API Platform",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f172e1421018802b5a124c6b107a853e6fd5dba29364e52f131dc98a4a99de57",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "WebSockets",
+        "Continuous Documentation",
+        "ETL Pipelines",
+        "Message Queuing Patterns",
+        "Prometheus",
+        "Integration Testing",
+        "MLOps",
+        "PostgreSQL",
+        "Redis",
+        "Data Modeling",
+        "Python",
+        "Go",
+        "Docker",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "FastAPI",
+        "Kubernetes"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-1dd07b8b-0c0b-422a-8ff4-c99bdc5add68",
+      "title": "Software Development Engineer 3, Infrastructure Security (DevSecOps)",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Security Engineering",
+      "department": "Security Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/1dd07b8b-0c0b-422a-8ff4-c99bdc5add68",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "14647f300426900733d3fade57175ea741cef986003c3120394c3792ef5b6465",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Kubernetes",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Grafana",
+        "Ansible",
+        "Natural Language Processing",
+        "Linux",
+        "Terraform",
+        "Continuous Delivery",
+        "Data Encryption & SSL/TLS",
+        "Python"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-fd9ca9f7-c546-4264-acc6-ee4e58c0e693",
+      "title": "Software Development Engineer 2, API Platform",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/fd9ca9f7-c546-4264-acc6-ee4e58c0e693",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1de82e7b1d62a95c8359269925327d73460390fd543ef936dfa60219e7a8035a",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "FastAPI",
+        "Python",
+        "Prometheus",
+        "MLOps",
+        "Continuous Documentation",
+        "Go",
+        "WebSockets",
+        "Message Queuing Patterns",
+        "PostgreSQL",
+        "Redis",
+        "Data Modeling",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-4c7378a7-6736-4038-b584-f2dc242d756c",
+      "title": "Software Development Engineer 3, Samvaad",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/4c7378a7-6736-4038-b584-f2dc242d756c",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "13e73c1700b2d7f1233a164fbd4f3c4832dc0b90d207b7461318fa7ac5b39929",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "gRPC",
+        "PostgreSQL",
+        "Prometheus",
+        "Feature Engineering",
+        "Generative AI",
+        "Distributed Systems",
+        "Kubernetes",
+        "Docker",
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "SQL",
+        "MySQL",
+        "Cassandra"
+      ],
+      "preferredSkills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-98a3eeee-68b8-4555-bdc6-3dd683980343",
+      "title": "Software Development Engineer 3, Data Infrastructure",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bbc38dfa4beed42c46a35253dab3d3812fda090193c308e0d68204893dfdfb11",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Real-Time Analytics",
+        "Kafka",
+        "Airflow",
+        "Data Warehousing",
+        "Kubernetes",
+        "Terraform",
+        "AWS",
+        "Caching Strategies",
+        "ETL Pipelines",
+        "Helm",
+        "RabbitMQ",
+        "Message Queuing Patterns",
+        "Distributed Systems",
+        "Apache Spark"
+      ],
+      "preferredSkills": [
+        "Distributed Tracing",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-327d0c5d-b58f-4ed3-8df7-555b7ee39a91",
+      "title": "Software Development Engineer 3, AI & Application Security",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Security Engineering",
+      "department": "Security Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/327d0c5d-b58f-4ed3-8df7-555b7ee39a91",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6ce6a72f3672c02e758d25b11bb7cb8c285cd62d571dd3b550daef1d654134f9",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Machine Learning",
+        "Generative AI",
+        "Vulnerability Scanning",
+        "Grafana",
+        "Python",
+        "Go",
+        "TypeScript",
+        "Java"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-b0ece9d4-b18a-4847-aa25-7b7b05982961",
+      "title": "Software Development Engineer 3, Governance, Risk and Compliance",
+      "level": "Unspecified",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Security Engineering",
+      "department": "Security Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/b0ece9d4-b18a-4847-aa25-7b7b05982961",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f4672d1730a877b28cfa955b850de15c421433dfcf81d3b44ea2c55ffdad6c2b",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-15f54391-eff9-4775-9846-76449ec615b4",
+      "title": "Staff Engineer, Security Architecture",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Security Engineering",
+      "department": "Security Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "985ec91f0cae92f6006431e238ef45458ef20f24f224856b7ef3df0533a281bf",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Web Security & OWASP",
+        "Machine Learning",
+        "Generative AI",
+        "Python"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-717a3d3c-29b0-4d3e-b8f3-6cec938c0c87",
+      "title": "Software Development Engineer 2, IT Security",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Security Engineering",
+      "department": "Security Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/717a3d3c-29b0-4d3e-b8f3-6cec938c0c87",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "703335a4a1f3672ea83587b3a50488ff1e9ce62784330df36ee610b82fc159a1",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Python"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    }
+  ]
+}

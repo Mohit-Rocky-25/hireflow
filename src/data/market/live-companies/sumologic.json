@@ -1,0 +1,207 @@
+{
+  "companyId": "sumologic",
+  "companyName": "Sumo Logic",
+  "ats": "greenhouse",
+  "slug": "sumologic",
+  "tier": "MNC",
+  "sector": "Observability",
+  "headquarters": "Redwood City, USA",
+  "website": "https://www.sumologic.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 5,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8416329",
+      "title": "Manager, Engineering",
+      "level": "Engineering Manager",
+      "location": "Noida , Uttar Pradesh , India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8416329",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "099a96c55b6a9010d0c804526db9d7908376fbd8716bd08221fd96301a2c5d3b",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Cybersecurity",
+        "Machine Learning",
+        "Site Reliability Engineering",
+        "Python",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Microservices",
+        "Data Structures",
+        "Algorithms",
+        "Real-Time Analytics",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8353318",
+      "title": "Senior Data Engineer",
+      "level": "Senior",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "IT Operations",
+      "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8353318",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a3272598cc0fc5af18af358fa1d3440df8fab345533e68d8ca4d80ef6742ce8",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Apache Spark",
+        "Python",
+        "SQL",
+        "Data Lake Architecture",
+        "AWS",
+        "REST APIs",
+        "Distributed Systems",
+        "Git",
+        "CI/CD Pipelines",
+        "Message Queuing Patterns",
+        "Data Governance & Quality",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8288761",
+      "title": "Senior Site Reliability Engineer - I",
+      "level": "Senior",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8288761",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d18a79860e5f467eafa3a405b5bde5438fa508274e7cf4e09f078bc522304cec",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Cost Optimization",
+        "Site Reliability Engineering",
+        "Prometheus",
+        "ETL Pipelines",
+        "Grafana",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "PhD"
+      }
+    },
+    {
+      "id": "gh-8109723",
+      "title": "Staff Software Engineer -  Testing & Automation",
+      "level": "Staff",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8109723",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a88870ab988a48389384809afc0d2fe1fee665ec0fb18114b4b18387a5e242a5",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Machine Learning",
+        "DevSecOps",
+        "System Design",
+        "Java",
+        "Go",
+        "Python",
+        "Shell Scripting",
+        "Jenkins",
+        "Webpack & Vite",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8484691",
+      "title": "Technical Support Engineer",
+      "level": "Mid-Level",
+      "location": "Noida , Uttar Pradesh , India",
+      "workplaceType": "unspecified",
+      "department": "Customer Success",
+      "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8484691",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "86fee37f08b18559791737ad18aa70934615fbf6c24fce30d7797887b1cc3ad9",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Scalable Logging & Monitoring",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "REST APIs",
+        "DevSecOps",
+        "CI/CD Pipelines",
+        "Real-Time Analytics",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    }
+  ]
+}

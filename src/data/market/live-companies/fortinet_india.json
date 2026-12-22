@@ -1,0 +1,291 @@
+{
+  "companyId": "fortinet_india",
+  "companyName": "Fortinet (India)",
+  "ats": "oracle",
+  "slug": "edel.fa.us2.oraclecloud.com/CX_2001",
+  "tier": "Enterprise",
+  "sector": "Network Security & SASE",
+  "headquarters": "Bengaluru, India",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 11,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-edel-24546",
+      "title": "Senior Systems Engineer - Channels",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24546",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d899bab2654292b9172759fefbc7f6811d423396698130ef39224f42ad28d7e9",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Networking Protocols",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-24545",
+      "title": "Senior Systems Engineer - Channels",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24545",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d899bab2654292b9172759fefbc7f6811d423396698130ef39224f42ad28d7e9",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Networking Protocols",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-24562",
+      "title": "Systems Engineer - Emerging",
+      "level": "Unspecified",
+      "location": "Kochi, India",
+      "workplaceType": "unspecified",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24562",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-24563",
+      "title": "Systems Engineer - Emerging",
+      "level": "Unspecified",
+      "location": "Gurugram, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24563",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-24564",
+      "title": "Systems Engineer - Emerging",
+      "level": "Unspecified",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24564",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-24565",
+      "title": "Systems Engineer - Emerging",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24565",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-23691",
+      "title": "Senior Systems Engineer (Presales) - Netops",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23691",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d406870c6d5ba432fef425f52e1df17677fa744a1b05d85326baac55607a1fa1",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Data Encryption & SSL/TLS",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Shell Scripting",
+        "Go",
+        "Operating Systems",
+        "Linux",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-23783",
+      "title": "IT Helpdesk Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "department": "IT Network Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23783",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "af197723dbe8dc69b4b4824e5493a87f195a0ae4d68f6298f4da74779824410f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-23684",
+      "title": "Senior Systems Engineer - Enterprise",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23684",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "428619ef75a89ca8bd9492b2360075fad8daa14d467ad864d3a9b535e07a9a2e",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-23164",
+      "title": "Solution Architect (Presales) - IT/ITES",
+      "level": "Staff",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23164",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "511fd34e0e6cd71fdf3c8879479e6c7ba913b428a8d19d0b9ece199d2fba84bc",
+      "competencies": [
+        "python",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Web Security & OWASP",
+        "Rate Limiting & Throttling",
+        "Python",
+        "REST APIs",
+        "Ansible",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-edel-21221",
+      "title": "Principal Systems Engineer - SecOps (SIEM / SOAR / XDR)",
+      "level": "Principal",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Systems Engineering",
+      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/21221",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9715c693676550ce3f071ff50d15153e5411c52915632a55fa9a80e5e64012d7",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    }
+  ]
+}

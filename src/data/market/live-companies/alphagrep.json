@@ -7,7 +7,7 @@
   "sector": "Quantitative Trading & Algorithmic Market Making",
   "headquarters": "Mumbai / Bengaluru",
   "website": "",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-6902979002",
       "title": "Devops Engineer",
       "level": "Unspecified",
-      "desc": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Python, Grafana and Root Cause Analysis & Debugging.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Core Engineering",
-      "source": "Official AlphaGrep Securities Private Limited Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/6902979002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e204d2fe162d86177389b108f25579928e817fc907fecf2a95689fd801214c55",
       "competencies": [
         "python",
@@ -38,29 +33,17 @@
         "Grafana",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Linux",
-        "Python",
-        "Grafana",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7266949002",
       "title": "Devops Engineer",
       "level": "Unspecified",
-      "desc": "Devops Engineer at AlphaGrep Securities Private Limited, Core Engineering (Bangalore). The posting centres on Linux, Shell Scripting, Python and Machine Learning, plus 1 more skill.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Core Engineering",
-      "source": "Official AlphaGrep Securities Private Limited Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/7266949002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6401a7019d817ee3c63c1a18e30053c938c8e74bb409ed9a8dcfcb15e8e621b7",
       "competencies": [
         "python",
@@ -74,30 +57,17 @@
         "Machine Learning",
         "Generative AI"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Linux",
-        "Shell Scripting",
-        "Python",
-        "Machine Learning",
-        "Generative AI"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8964839002",
       "title": "Senior Systems Performance Engineer",
       "level": "Senior",
-      "desc": "Senior Systems Performance Engineer at AlphaGrep Securities Private Limited, Systems & Network (Mumbai). The posting centres on Grafana, Python, Linux and Networking Protocols, plus 1 more skill.",
       "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Systems & Network",
-      "source": "Official AlphaGrep Securities Private Limited Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/8964839002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "449bfe03fa55a757f577a191d17a618360d8828de74935f574a8c8bded5fe051",
       "competencies": [
         "python",
@@ -113,14 +83,6 @@
         "Prometheus"
       ],
       "preferredSkills": [
-        "GCP"
-      ],
-      "toolsAndTech": [
-        "Grafana",
-        "Python",
-        "Linux",
-        "Networking Protocols",
-        "Prometheus",
         "GCP"
       ],
       "facts": {}

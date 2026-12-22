@@ -1,0 +1,284 @@
+{
+  "companyId": "coupa",
+  "companyName": "Coupa",
+  "ats": "lever",
+  "slug": "coupa",
+  "tier": "MNC",
+  "sector": "Business Spend SaaS",
+  "headquarters": "Foster City, USA",
+  "website": "https://www.coupa.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 7,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-ba646b64-bfbd-450c-9a5a-d5b5b6dd9044",
+      "title": "Lead Software Engineer - . Net with Kafka and Gurobi  - 11769",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "hybrid",
+      "team": "Engineering - India",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/ba646b64-bfbd-450c-9a5a-d5b5b6dd9044",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1146567e20f960f4d6406c6fd72b2be214d40f1feedd392a453641e752251d9d",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "Feature Engineering",
+        "Natural Language Processing",
+        "CI/CD Pipelines",
+        ".NET",
+        "Python",
+        "C#",
+        "Java",
+        "Data Structures",
+        "Machine Learning",
+        "Microservices",
+        "Cloud Architecture",
+        "AWS",
+        "GCP",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Mid-Senior Level"
+      }
+    },
+    {
+      "id": "lever-31c6b714-8bf8-4063-93b6-7943ff51d433",
+      "title": "Lead Software Engineer (10+ years)_ROR - #12000",
+      "level": "Lead",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "team": "Coupa Advantage",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/31c6b714-8bf8-4063-93b6-7943ff51d433",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ab0c27c9e1fc639692204a0a82aa485bb5e6e2fcd46786336578ce73c0deb28f",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ruby",
+        "Microservices",
+        "Object-Oriented Design",
+        "REST APIs",
+        "React",
+        "JavaScript",
+        "CSS3",
+        "MySQL"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Mid-Senior Level"
+      }
+    },
+    {
+      "id": "lever-1bc9ae5a-ed7f-41e1-a299-49a1e33ee1e0",
+      "title": "Principal Data Scientist - 11771",
+      "level": "Principal",
+      "location": "Bangalore, India",
+      "workplaceType": "hybrid",
+      "team": "Engineering - India",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/1bc9ae5a-ed7f-41e1-a299-49a1e33ee1e0",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d8b1e7db2826aecabf3ab01dcf78a8efd8082fe06c9b4b891d054bbdd77c5ba9",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Generative AI",
+        "MLOps",
+        "System Design",
+        "ETL Pipelines",
+        "Scikit-Learn",
+        "TensorFlow",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Pandas",
+        "Big Data Technologies"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "PhD",
+        "employment": "Mid-Senior Level"
+      }
+    },
+    {
+      "id": "lever-5e59c566-8255-48f7-8172-b988933c9a4f",
+      "title": "Senior Manager, Software Engineering (.NET / React) - 11789",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "team": "Engineering - India",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/5e59c566-8255-48f7-8172-b988933c9a4f",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "551573560fc30c47beed42483f7306a1b4ae434b2651f740468f548cd05f91d6",
+      "competencies": [
+        "react",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Microservices",
+        "React",
+        "Distributed Systems",
+        "GraphQL"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Mid-Senior Level"
+      }
+    },
+    {
+      "id": "lever-70fb4c72-d45a-499a-8944-b8a689089272",
+      "title": "Sr Lead Data Scientist - 11773",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "hybrid",
+      "team": "Engineering - India",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/70fb4c72-d45a-499a-8944-b8a689089272",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "83b459c3a0a57fe5967216fe35d6f9a1e804f527c8f7573c33de16af14207534",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Deep Learning",
+        "System Design",
+        "MLOps",
+        "Scikit-Learn",
+        "PyTorch",
+        "TensorFlow",
+        "Python",
+        "Object-Oriented Design",
+        "Object-Oriented Programming",
+        "CI/CD Pipelines",
+        "SQL",
+        "Pandas",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "PhD",
+        "employment": "Mid-Senior Level"
+      }
+    },
+    {
+      "id": "lever-0763f69c-e551-4d45-bd3b-91df3260d8ff",
+      "title": "Sr Security Engineer - 11917",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "remote",
+      "team": "Engineering - GRC",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/0763f69c-e551-4d45-bd3b-91df3260d8ff",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c312673c2066fd85fec4dd78d225bf18792369263a0eda800f363221719e2e16",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Grafana",
+        "Cybersecurity",
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "Python",
+        "Go",
+        "Git",
+        "Vulnerability Scanning"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Mid Level"
+      }
+    },
+    {
+      "id": "lever-0145c259-eeed-4fde-ba34-ce73d4f9718f",
+      "title": "Sr. Lead Software Engineer (12+ years) - ROR - 12005",
+      "level": "Lead",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "team": "Coupa Advantage",
+      "department": "Development",
+      "sourceUrl": "https://jobs.lever.co/coupa/0145c259-eeed-4fde-ba34-ce73d4f9718f",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "013895d179b63652d673f9c40bea2b7f1508816e253fb466af8903f1cc7b95e8",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ruby",
+        "Python",
+        "Java",
+        "Go",
+        "C++",
+        "Kafka",
+        "SQL",
+        "MySQL",
+        "Redis",
+        "MongoDB",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Mid-Senior Level"
+      }
+    }
+  ]
+}

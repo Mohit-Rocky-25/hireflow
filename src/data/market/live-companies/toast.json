@@ -1,0 +1,203 @@
+{
+  "companyId": "toast",
+  "companyName": "Toast",
+  "ats": "greenhouse",
+  "slug": "toast",
+  "tier": "MNC",
+  "sector": "Restaurant Tech",
+  "headquarters": "Boston, USA",
+  "website": "https://pos.toasttab.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 5,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-7795649",
+      "title": "Lead Salesforce Developer",
+      "level": "Lead",
+      "location": "Bangalore , Karnataka , India",
+      "workplaceType": "unspecified",
+      "department": "R & D : BTT : Finance, Orders & Subscriptions Engineering",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=7795649",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff51f191ca83fec4c8640cda7ad373a4a37a6fa8dc5a32a068fa3304b5d94bfd",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Git",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8022867",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Chennai",
+      "workplaceType": "unspecified",
+      "department": "R & D : Engineering : Supplier & Accounting",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8022867",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0ec870989db150b76016029a0f3ebad6710af16264c66590dfe2a951eaf1dbf0",
+      "competencies": [
+        "java",
+        "aws",
+        "databases",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Kotlin",
+        "DynamoDB",
+        "GraphQL",
+        "Microservices",
+        "Object-Oriented Programming",
+        "Data Modeling",
+        "AWS",
+        "GCP",
+        "Azure",
+        "PostgreSQL",
+        "SQL Server",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-7455101",
+      "title": "Senior Software Engineer - BE",
+      "level": "Senior",
+      "location": "Chennai",
+      "workplaceType": "unspecified",
+      "department": "R & D : Engineering : Supplier & Accounting",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=7455101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3334f17a7de00f7c643fc1ac7e8bf302d295334d67e417aa2bcb8d55558d2fc4",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "Java",
+        "Kotlin",
+        "Microservices",
+        "SQL",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "RabbitMQ",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8317320",
+      "title": "Senior Software Engineer, Full Stack",
+      "level": "Senior",
+      "location": "Chennai",
+      "workplaceType": "unspecified",
+      "department": "R & D : Engineering : Supplier & Accounting",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8317320",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7994aef84400aa55f1d7cb312862118cbd41c6376eb75c46119f99df69a57957",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kotlin",
+        "AWS",
+        "Message Queuing Patterns",
+        "React",
+        "TypeScript",
+        "Prometheus",
+        "Angular",
+        "JavaScript",
+        "Elastic Container Service",
+        "EKS",
+        "DynamoDB",
+        "SQL",
+        "Data Modeling",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8392339",
+      "title": "Senior Software Engineer - Java Backend",
+      "level": "Senior",
+      "location": "Chennai",
+      "workplaceType": "unspecified",
+      "department": "R & D : Engineering : Supplier & Accounting",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8392339",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "035af6427736dbdda8a6ed5d842b8fbb2429ec9172f4957b3eeab51ee7d1c1b1",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "High Availability & Fault Tolerance",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "Kotlin",
+        "Microservices",
+        "SQL",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    }
+  ]
+}

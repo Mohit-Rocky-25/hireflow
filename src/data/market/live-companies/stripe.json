@@ -7,7 +7,7 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
   "liveRoleCount": 12,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-7923653",
       "title": "Data Science Manager, Risk",
       "level": "Engineering Manager",
-      "desc": "Data Science Manager, Risk at Stripe India, 7112 Data Science (Bengaluru). The posting centres on Statistical Analysis & A/B Testing, SQL, Python and R, plus 1 more skill. It asks for 10+ years of experience and a phd.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "7112 Data Science",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7923653",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8e28d969683e754bdc01cb94e9cc135b436d9ccd60be7c4ff2fde9e530b8366a",
       "competencies": [
         "python",
@@ -45,16 +40,6 @@
         "Cloud Architecture",
         "Computer Science Fundamentals"
       ],
-      "toolsAndTech": [
-        "Statistical Analysis & A/B Testing",
-        "SQL",
-        "Python",
-        "R",
-        "Cross-Functional Collaboration",
-        "Feature Engineering",
-        "Cloud Architecture",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 10,
         "degree": "PhD"
@@ -64,16 +49,11 @@
       "id": "gh-8386610",
       "title": "Engineering Manager, Core Infrastructure",
       "level": "Engineering Manager",
-      "desc": "Engineering Manager, Core Infrastructure at Stripe India, 8129 Global Networking (Bengaluru). The posting centres on System Design, Distributed Systems and AWS. It asks for 10+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "8129 Global Networking",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8386610",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e88089288074afc7c61f5d24cbdc17527e2b5af5728959cba29c3833fcd19cb7",
       "competencies": [
         "java",
@@ -97,18 +77,6 @@
         "Ruby",
         "Java"
       ],
-      "toolsAndTech": [
-        "System Design",
-        "Distributed Systems",
-        "AWS",
-        "Cloud Architecture",
-        "Docker",
-        "Kubernetes",
-        "Feature Engineering",
-        "Go",
-        "Ruby",
-        "Java"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -117,27 +85,17 @@
       "id": "gh-8352150",
       "title": "Engineering Manager - Internal Systems Automations Platform",
       "level": "Engineering Manager",
-      "desc": "Engineering Manager - Internal Systems Automations Platform at Stripe India, 7420 Finance Systems (Bengaluru). The posting centres on Machine Learning and ETL Pipelines. It asks for 5+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "7420 Finance Systems",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8352150",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8d02bd061ee3d9d42afb1a97b841175f521dbff88f1c52e8513c1280e05b14f9",
       "competencies": [
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "ETL Pipelines"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "ETL Pipelines"
       ],
@@ -149,16 +107,11 @@
       "id": "gh-7618977",
       "title": "Software Engineer, Core Technology",
       "level": "Senior",
-      "desc": "Software Engineer, Core Technology at Stripe India, 8127 Core Infrastructure (Bangalore). The posting centres on System Design, Microservices, ETL Pipelines and Machine Learning, plus 3 more skills. It asks for 7+ years of experience.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "8127 Core Infrastructure",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7618977",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2e98fd4e655fb41171f11f668d28b250aa1102f6fcb4b91358308a9eb5a9570f",
       "competencies": [
         "ml",
@@ -166,16 +119,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "System Design",
-        "Microservices",
-        "ETL Pipelines",
-        "Machine Learning",
-        "Algorithms",
-        "Data Structures",
-        "Distributed Systems"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "System Design",
         "Microservices",
         "ETL Pipelines",
@@ -192,16 +135,11 @@
       "id": "gh-7543868",
       "title": "Software Engineer, Financial Business Insights",
       "level": "Senior",
-      "desc": "Software Engineer, Financial Business Insights at Stripe India, 7420 Finance Systems (Bengaluru, India). The posting centres on Cloud Cost Optimization, ETL Pipelines, Ruby and MongoDB, plus 2 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "7420 Finance Systems",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7543868",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5a54b5f167075e7979d71d2a09130103ca3c5e0b78a660500165103987857dc9",
       "competencies": [
         "aws",
@@ -229,22 +167,6 @@
         "Distributed Systems",
         "Microservices"
       ],
-      "toolsAndTech": [
-        "Cloud Cost Optimization",
-        "ETL Pipelines",
-        "Ruby",
-        "MongoDB",
-        "MySQL",
-        "Big Data Technologies",
-        "gRPC",
-        "GraphQL",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Machine Learning",
-        "Distributed Systems",
-        "Microservices"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -253,16 +175,11 @@
       "id": "gh-8185012",
       "title": "Software Engineer, Payin",
       "level": "Senior",
-      "desc": "Software Engineer, Payin at Stripe India, 8516 Payments Global (Bengaluru). The posting centres on Message Queuing Patterns, State Management, Distributed Systems and Microservices, plus 8 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "8516 Payments Global",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8185012",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1d93c779ef14902636e34300d7d202982cb1b2b193eb91db611b43777d34b57c",
       "competencies": [
         "java",
@@ -286,21 +203,6 @@
         "MySQL",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Message Queuing Patterns",
-        "State Management",
-        "Distributed Systems",
-        "Microservices",
-        "Distributed Tracing",
-        "Grafana",
-        "Ruby",
-        "Java",
-        "Go",
-        "MongoDB",
-        "MySQL",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -309,28 +211,17 @@
       "id": "gh-8209970",
       "title": "Software Engineer, Stripe Data Pipeline",
       "level": "Senior",
-      "desc": "Software Engineer, Stripe Data Pipeline at Stripe India, 8122 Data Foundations (Bangalore). The posting centres on Data Warehousing, Distributed Systems and Design Systems. It asks for 7+ years of experience.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "8122 Data Foundations",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8209970",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e3e73d43e0226721682105c52a1de65211cfdfa24070b28a58090bc40de8f7e7",
       "competencies": [
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Data Warehousing",
-        "Distributed Systems",
-        "Design Systems"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Data Warehousing",
         "Distributed Systems",
         "Design Systems"
@@ -343,24 +234,17 @@
       "id": "gh-8042913",
       "title": "Solutions Architect (India)",
       "level": "Staff",
-      "desc": "Solutions Architect (India) at Stripe India, 1153 Solutions Architecture (APAC) (Bengaluru). It asks for 4+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "1153 Solutions Architecture (APAC)",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8042913",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2d0060285dd615da834567d808934fbe0752fd16294e37e8f2e0510e7a43b2eb",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [],
-      "preferredSkills": [],
-      "toolsAndTech": [],
       "facts": {
         "yearsMin": 4
       }
@@ -369,16 +253,11 @@
       "id": "gh-8070949",
       "title": "Staff Engineer, Core Infrastructure",
       "level": "Staff",
-      "desc": "Staff Engineer, Core Infrastructure at Stripe India, 8129 Global Networking (Bengaluru, India). The posting centres on MongoDB, PostgreSQL, High Availability & Fault Tolerance and AWS, plus 8 more skills. It asks for 12+ years of experience and a master's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "8129 Global Networking",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8070949",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6322c967306780cb9c6f50e43959e1c8b5b6f892a31d9c11bb4163643d8552f7",
       "competencies": [
         "aws",
@@ -406,22 +285,6 @@
         "Prometheus",
         "Terraform"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "PostgreSQL",
-        "High Availability & Fault Tolerance",
-        "AWS",
-        "Linux",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Azure",
-        "GCP",
-        "Grafana",
-        "Prometheus",
-        "Terraform"
-      ],
       "facts": {
         "yearsMin": 12,
         "degree": "Master’s degree"
@@ -431,27 +294,17 @@
       "id": "gh-8222459",
       "title": "Staff Engineer, Revenue Experiences",
       "level": "Staff",
-      "desc": "Staff Engineer, Revenue Experiences at Stripe India, 8121 Commerce Systems (Bengaluru). The posting centres on ETL Pipelines and Distributed Systems. It asks for a bachelor's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "8121 Commerce Systems",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8222459",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "889cbffdeb33cc34c83e6e80d6e52eeb478f6dab44c383454995aee3641deaa0",
       "competencies": [
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "ETL Pipelines",
-        "Distributed Systems"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "ETL Pipelines",
         "Distributed Systems"
       ],
@@ -463,16 +316,11 @@
       "id": "gh-8162185",
       "title": "Staff Engineer, Support Experiences",
       "level": "Staff",
-      "desc": "Staff Engineer, Support Experiences at Stripe India, 4145 Support Products - Eng (Bengaluru). The posting centres on Generative AI and Distributed Systems.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "4145 Support Products - Eng",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8162185",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "3911707e24826af0eedce55c7ff0572d9fcec8d57c6787c40a9fad04c5998e29",
       "competencies": [
         "java",
@@ -491,30 +339,17 @@
         "Ruby",
         "Java"
       ],
-      "toolsAndTech": [
-        "Generative AI",
-        "Distributed Systems",
-        "JavaScript",
-        "TypeScript",
-        "Ruby",
-        "Java"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7813411",
       "title": "Strategy and Analytics Business Partner",
       "level": "Mid-Level",
-      "desc": "Strategy and Analytics Business Partner at Stripe India, 7420 Finance Systems (Bengaluru). The posting centres on Grafana, SQL and Computer Science Fundamentals. It asks for 4+ years of experience and a bachelor's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "7420 Finance Systems",
-      "source": "Official Stripe India Greenhouse job board",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7813411",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9f7a6a4d0e6451ed94b8d88213d39b0d817252c03d8510c6c75d4b24b7f1c2d4",
       "competencies": [
         "databases",
@@ -522,12 +357,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "SQL",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Grafana",
         "SQL",
         "Computer Science Fundamentals"

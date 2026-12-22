@@ -1,0 +1,880 @@
+{
+  "companyId": "emerson_india",
+  "companyName": "Emerson Process Management (India) Private Limited",
+  "ats": "oracle",
+  "slug": "hdjq.fa.us2.oraclecloud.com/CX_1",
+  "tier": "Product MNC",
+  "sector": "Process Automation, Measurement Instrumentation & SCADA",
+  "headquarters": "Pune, Maharashtra",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 34,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-hdjq-26015742",
+      "title": "Senior Engineer/Assistant Manager",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Industry Overlay",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015742",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c703d05c1d6fc82f64ce94efb5a5a144ee45eb2a2f1f182f15604c278c14d245",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013310",
+      "title": "Senior Engineer/Assistant Manager - Commodity",
+      "level": "Engineering Manager",
+      "location": "Chennai, India",
+      "workplaceType": "hybrid",
+      "department": "Commodity Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013310",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c57e9c2d92f2722460c8809caefb1bab887f4281eb8c50b8e2de45b7ff3f4616",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26015561",
+      "title": "Firmware Development Engineer",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015561",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "89ba548fb45dd8fd93231a72fd0e5941bd50370a6a65d84b3c27fd814cf955c3",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "C",
+        "Ansible",
+        "Integration Testing"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013214",
+      "title": "Senior Engineer - Application Engineering",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "department": "Applications & Systems Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013214",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a2d9eec64306ff477380dcedabbd169dd909d86e390d981e4af34892bfdf0b2b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014831",
+      "title": "Documentation Engineer",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Document Control",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014831",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3f81eb35652050042e92ecee53a92aa1bfb21b51aab0d540734ff0062179e2d7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014715",
+      "title": "Residential Engineer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "on-site",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014715",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "42bd460107bc1c1d029ffcf0cc6124c15b0dd9cbaf16daedf9d86699e873b714",
+      "competencies": [
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014719",
+      "title": "Residential Engineer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "on-site",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014719",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f0a5b79acc7e335fa1d39a459479aeea4d596d7e3987c201e0709bdfd14d381a",
+      "competencies": [
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014718",
+      "title": "Residential Engineer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "on-site",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014718",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f0a5b79acc7e335fa1d39a459479aeea4d596d7e3987c201e0709bdfd14d381a",
+      "competencies": [
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014720",
+      "title": "Residential Engineer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "on-site",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014720",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f0a5b79acc7e335fa1d39a459479aeea4d596d7e3987c201e0709bdfd14d381a",
+      "competencies": [
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014588",
+      "title": "Engineer/Sr Engineer Projects",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014588",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c5143e43a8642847871c399517989edafeb0c5852fbc21169a1346b3b1e13cb2",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014585",
+      "title": "Firmware and Embedded Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014585",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "56ea25c81e04bda3e9d0c1b6b29114cbb989041fcbdba04b260addfb959ee604",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "C++",
+        "Integration Testing"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26010691",
+      "title": "Technical Support Engineer",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "department": "Technical Support Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26010691",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2f126b8851c9a71218a2bd6a30602ae54f62ed79a7daa04f2e14c1301be9bfdc",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 0,
+        "yearsMax": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-25030506",
+      "title": "Product Security Engineer",
+      "level": "Mid-Level",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Software Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/25030506",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "11fec4f92fb9921817e46cc49673e3b2016f468cb4ef44d9a99577044d2149d5",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Cybersecurity",
+        "Vulnerability Scanning",
+        "Python",
+        "Web Security & OWASP"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26014085",
+      "title": "Simulation Engineer",
+      "level": "Entry / Fresher",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014085",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8d32ab0e7099914818b96b71da7f355222f5a6e1b7e1c5354378d3d10dc18f7a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Design Systems"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26012845",
+      "title": "Engineer - Order Management",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Program Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012845",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "aee111d5a8057398bb264bbae834493edf7065c291f3a84fb3818e3318508692",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013935",
+      "title": "Service Engineer/Technician",
+      "level": "Mid-Level",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "department": "Field Service Technician",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013935",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "338764dd092bb48ce4abd42ecdc7a6df1dc53a7391d55f27c47ba7b13248e99a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013854",
+      "title": "DCS Engineer",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013854",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "57c19313c6ef5e7cbf3d8bec1547343f7bf8a18a7feadef855fb0cebc4ae4eb5",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013940",
+      "title": "Service Engineer/Technician",
+      "level": "Mid-Level",
+      "location": "Kolkata, India",
+      "workplaceType": "hybrid",
+      "department": "Field Service Technician",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013940",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e62e1b907bc212db9e8b1b6b6b8a8ffceec154e809e14d257c3d75d6ac431491",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26012540",
+      "title": "Documentation Engineer",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Document Control",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012540",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3f81eb35652050042e92ecee53a92aa1bfb21b51aab0d540734ff0062179e2d7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013547",
+      "title": "Lead Embedded Software Engineer",
+      "level": "Lead",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013547",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9cb08364e0f03aa59bfb598184ca9fc7ae8745b7e0de634f63ffcf475eb0ae8d",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "C++",
+        "System Design",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "C",
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013554",
+      "title": "Embedded Development Engineer",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013554",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c20a979c5aaa8a94a96afcc94cab054056d3f970fe18cd40b0d1d2ad2bd98d67",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "C",
+        "Ansible"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013551",
+      "title": "Senior Embedded Development Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "C",
+        "Ansible",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013552",
+      "title": "Senior Embedded Development Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013552",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ddbb2d4377bf3920bc107fabb7cbb3b70604f478b5c161a0422b4454547931a7",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "C",
+        "Ansible",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013543",
+      "title": "Firmware and Embedded Engineering Manager 3",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013543",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f5b4546c14ee26be7e07cd2858920b3bbb02faf714059c6e0b5c5e1eb99f5e33",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013548",
+      "title": "Senior Embedded Test Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013548",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5a6242098aa97f54c039050d82ba21af65268d6a2ef02da40ec5e0911254ea18",
+      "competencies": [
+        "python",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "preferredSkills": [
+        "Python",
+        "C#",
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26012839",
+      "title": "Senior Engineer/Assistant Manager - Project Management",
+      "level": "Engineering Manager",
+      "location": "Chennai, India",
+      "workplaceType": "hybrid",
+      "department": "Services Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012839",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "865093f1aeff2583d629c758016f412dc7bc9edae733d30da77d72e6112e7cfc",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013164",
+      "title": "Engineer - Automation Proposals",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "on-site",
+      "department": "Field Account Manager",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013164",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "afbcd92171478edf2f058323fca0b691418f2706cf0f76755157d4ac1f435119",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013078",
+      "title": "Steam Turbine Engineer",
+      "level": "Mid-Level",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013078",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b8a67a9b06c566c23e36ef0ba9baa6832a0f17895d871c13368d7f207e343ecd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26012273",
+      "title": "BOM Engineer",
+      "level": "Unspecified",
+      "location": "Chennai, India",
+      "workplaceType": "hybrid",
+      "department": "Applications & Systems Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26012273",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2b517b3eb19ce13586d89a30ea9d6efff4732b18c3cdd06a5ec18062e2fac212",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26011215",
+      "title": "Steam Turbine Engineer",
+      "level": "Mid-Level",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011215",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b8a67a9b06c566c23e36ef0ba9baa6832a0f17895d871c13368d7f207e343ecd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26011979",
+      "title": "Technical Lead-DCS",
+      "level": "Lead",
+      "location": "Mumbai, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011979",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3f7308a72e5bd96677c6553c58a8c29ef79282c140ea5cc9fe95a86fff563b58",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26011272",
+      "title": "Global Engineering Director",
+      "level": "Director / Leadership",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Development Engineering General",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011272",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9d430b4f49b707b0a9ae177a928df9be5aa6e78068ded23c5bdbfb255531b407",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 20,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26010754",
+      "title": "SW Test Lead Engineer",
+      "level": "Lead",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Software Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26010754",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2a7f067c8f0b50eaba297152cdfb6818ef609d932e3d15aee83122cbc7f1e9c2",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        ".NET",
+        "React",
+        "Angular",
+        "JavaScript",
+        "Python",
+        "Java",
+        "C#",
+        "Integration Testing",
+        "Postman",
+        "Performance & Load Testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26006077",
+      "title": "Field Application Engineer- Aerospace & Defense",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "remote",
+      "department": "Application Specialist",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26006077",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6567096c94a4d45ea1b1c2f79e774863083af525c9e5235a56c6715a66937940",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Performance & Load Testing"
+      ],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

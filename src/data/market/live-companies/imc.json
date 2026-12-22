@@ -1,0 +1,312 @@
+{
+  "companyId": "imc",
+  "companyName": "IMC Trading",
+  "ats": "greenhouse",
+  "slug": "imc",
+  "tier": "MNC",
+  "sector": "Quantitative Trading",
+  "headquarters": "Amsterdam, Netherlands",
+  "website": "https://www.imc.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 8,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4983375101",
+      "title": "C++ Software Engineer",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4983375101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "01fdf8ae01a84eb2309bfaaedb98eea955ad3f9dee093b3ff2ccdcf8cd4c7bd7",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Algorithms",
+        "System Design",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Python",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4959853101",
+      "title": "Information Security Engineer",
+      "level": "Unspecified",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Risk Management (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4959853101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6d90db92c00a12f89eab4aaaee094f061f0eedc7c95bb1014216eb0e92ec56f5",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "AWS",
+        "Ansible",
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4986187101",
+      "title": "Java Software Engineer (Strategy)",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4986187101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "963c99c4d8066b95c63f4ad05ef3cbe7c90074bd31462828c3cde4a5cc9c697c",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "ml",
+        "kotlin",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "System Design",
+        "C++",
+        "Python",
+        "Kotlin",
+        "Algorithms",
+        "Data Structures",
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-5012013101",
+      "title": "Network Engineer",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Systems & Infrastructure (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/5012013101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "900d0833f32e9e91631427bd1f08e5f5a63aa76796c4da819ec457ccf579fd1f",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Shell Scripting",
+        "Python",
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-4988566101",
+      "title": "Site Reliablity Engineer",
+      "level": "Unspecified",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Systems & Infrastructure (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4988566101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "00470b273b606dcd425c3b4429106afad8a2ae175db5b0806b6c85cb35ad4f49",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Release Management",
+        "Linux",
+        "Operating Systems",
+        "Docker",
+        "Kubernetes",
+        "Networking Protocols",
+        "Python",
+        "Shell Scripting",
+        "Prometheus",
+        "Grafana",
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5049643101",
+      "title": "Software Engineer - Data",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Systems & Infrastructure (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/5049643101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3e6493772ffc02181db2a869e2825a0f155d4acea5b7f4a6a109a23c4838198e",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "Big Data Technologies",
+        "Java",
+        "Python",
+        "Apache Spark",
+        "Data Modeling",
+        "ETL Pipelines",
+        "AWS",
+        "SQL",
+        "Kubernetes",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Shell Scripting",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-4976994101",
+      "title": "Software Engineer (Java) - Global Research Platform",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Development (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4976994101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "89d1e0caff80f28f11eb190e507b00e8afc653ad72d1871412bb3a2ea7fd22ec",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kubernetes",
+        "gRPC",
+        "Python",
+        "C++",
+        "Kafka",
+        "Data Governance & Quality",
+        "Docker",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Airflow",
+        "SQL",
+        "MongoDB",
+        "PostgreSQL",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-4988565101",
+      "title": "Software Engineer (Java) - Research Data Platform",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Development (Group)",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4988565101",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "eec2f4d3f2f7400952fc540a1c7ef7396c1dbf74406bd6bfa3dfab38d13b68b1",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Python",
+        "Algorithms",
+        "Data Structures",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Data Lake Architecture",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    }
+  ]
+}

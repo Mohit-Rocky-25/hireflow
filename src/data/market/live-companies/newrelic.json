@@ -1,0 +1,133 @@
+{
+  "companyId": "newrelic",
+  "companyName": "New Relic",
+  "ats": "greenhouse",
+  "slug": "newrelic",
+  "tier": "MNC",
+  "sector": "Observability",
+  "headquarters": "San Francisco, USA",
+  "website": "https://newrelic.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5506207008",
+      "title": "Principal Software Engineer 1",
+      "level": "Principal",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Data OS",
+      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5506207008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "133b7b89cd946996155cec287efd617b62a26b607bd57c63a5b41437244d2feb",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Java",
+        "Kafka",
+        "LangChain",
+        "State Management",
+        "Distributed Systems",
+        "Generative AI",
+        "NoSQL Architecture",
+        "REST APIs",
+        "Data Modeling"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "AWS",
+        "OAuth2 & JWT"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5484599008",
+      "title": "Senior Salesforce Developer, Service Cloud",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Global Technical Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5484599008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f1c2ba9d20bf88c333916b932df0cab83fa528042d98630ee62db07078960a67",
+      "competencies": [
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Object-Oriented Design",
+        "Unit Testing",
+        "Git",
+        "Jenkins",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5368437008",
+      "title": "Software Engineer Manager (Database Observability)",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Telemetry Data Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5368437008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "248927efbd7d15d67f4ecd3c88d946b0e061634beceece88aa25cdb1c03ed77d",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Distributed Systems",
+        "Grafana",
+        "Natural Language Processing",
+        "Kafka",
+        "CI/CD Pipelines",
+        "Go",
+        "Java",
+        "Python",
+        "ETL Pipelines",
+        "Microservices",
+        "Docker",
+        "Kubernetes",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Site Reliability Engineering",
+        "Distributed Tracing",
+        "Feature Engineering",
+        "GraphQL"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    }
+  ]
+}

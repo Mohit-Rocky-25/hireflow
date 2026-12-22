@@ -1,0 +1,112 @@
+{
+  "companyId": "wise",
+  "companyName": "Wise",
+  "ats": "smartrecruiters",
+  "slug": "Wise",
+  "tier": "MNC",
+  "sector": "Fintech",
+  "headquarters": "London, UK",
+  "website": "https://wise.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000164983629",
+      "title": "Senior/Staff Backend Engineer (IC4)",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000164983629",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4fad2863346971595c73b143db7b1b9156216fa8c1ac09848232d4d8a8d79651",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163830805",
+      "title": "Senior Network Automation Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000163830805",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "52e27fdf4c924d0441b82a4a93de79d0bc7317c132c3bcfe39ddaad2f0aa9307",
+      "competencies": [
+        "python",
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Go"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161755949",
+      "title": "Engineering Lead",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000161755949",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "242d218d814e3709deff19336668c9d90ca5f1539004a084e0581504c2da7314",
+      "competencies": [
+        "java",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Computer Vision",
+        "Machine Learning",
+        "Object-Oriented Programming",
+        "Java",
+        "REST APIs",
+        "Microservices",
+        "Distributed Systems",
+        "CI/CD Pipelines",
+        "System Design"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155771274",
+      "title": "Senior Software Engineer (IC3 - Backend)",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000155771274",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a8b5d5b113f3170da7a6439fd2ad92163c870dd21c6c208a9e8f0b33cfb65f43",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "Data Governance & Quality",
+        "Grafana"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2320 @@
+{
+  "companyId": "amazon",
+  "companyName": "Amazon",
+  "ats": "amazon",
+  "slug": "IND",
+  "tier": "FAANG",
+  "sector": "E-commerce / Cloud",
+  "headquarters": "Seattle, WA",
+  "website": "https://amazon.jobs/en/job_categories/software-development",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 80,
+  "boardRoleCount": 718,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "amzn-10403906",
+      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10403906/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "03d3c66b7b1716106f6633cc45a59b79d893c8fb0f09460ee34cd89ce97879b4",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10403907",
+      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10403907/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "77325da93a8c8f0d83ed440e6fff82bd77422bcc68370fd206d576030897fda8",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10424921",
+      "title": "IT Support Associate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10424921/it-support-associate",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3525b48ccb09581eeb80d2a32a13b013756a5597eba32c9c1991118dd647bdfd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10429234",
+      "title": "IT Support Engineer I, Ops Tech Solutions Delivery",
+      "level": "Entry / Fresher",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10429234/it-support-engineer-i-ops-tech-solutions-delivery",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0b62893a90871fa18ed0fe2cb02c490dbe1b8376ed742aab9ac173ecbd20604b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Networks"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10435541",
+      "title": "IT Support Associate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10435541/it-support-associate",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "548c602bb341944925e19ae98e597ac580079344a024dc8d791dd606bf8aaa0b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10438685",
+      "title": "IT Support Associate",
+      "level": "Entry / Fresher",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10438685/it-support-associate",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d850786a16bfcbbc80f0e343b459d2a562d78329e8e81950e0b4f6854d46f899",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10447609",
+      "title": "IT Support Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10447609/it-support-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0171f7ff7ce7c8812d666490c6fe5bf11b22d0c6b3ec7421900e80848a7174c7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Networking Protocols",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10452665",
+      "title": "IT Application Engineer, Cash Application, OFA Cash Application",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10452665/it-application-engineer-cash-application-ofa-cash-application",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c7a9e7962be511df6bbf09d7b2716bd2e54a844fa6f48f519b87af6d66e70ce9",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10454930",
+      "title": "IT Support Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10454930/it-support-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "282ffbcdee31d9ec6dc0cf8501979d48be33ba9871b26cc96c90044af1b8380c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Networks"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10470829",
+      "title": "Software Dev Engineer I FTC",
+      "level": "Entry / Fresher",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10470829/software-dev-engineer-i-ftc",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9161ebb0451ecf22e4ea90d01b2062579828f86a313416376f1a4621aa7d8138",
+      "competencies": [
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Elastic Container Service"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10472531",
+      "title": "IT Support Engineer I, Ops Tech Solutions Delivery",
+      "level": "Entry / Fresher",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10472531/it-support-engineer-i-ops-tech-solutions-delivery",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8e3cae4e2570707e5f6222db0b5023ea93b7fa984c1961b1d28b9eb2623310de",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Networks"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10482407",
+      "title": "IT Support Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10482407/it-support-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "44f6fd3a7c65a51d8bc02b283d4a265657b661db043fed543c4c05e618337f10",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Networks"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10498164",
+      "title": "Data Centre Linux & HW Engineer, India, Data Center Operations",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Facilities, Maintenance, & Real Estate",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10498164/data-centre-linux-hw-engineer-india-data-center-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "78fd486c517d1425216cc65dff7606b6072e7446d5eee2326f55588731412311",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "AWS",
+        "Computer Networks",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10503821",
+      "title": "Optical Network Development Engineer , Capacity Restoration Team",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10503821/optical-network-development-engineer-capacity-restoration-team",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4c93844bb5b619ab20f5c2b7d71521fa954d2b6046e90ef51453b26686c531aa",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Grafana",
+        "Python",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Ansible",
+        "Terraform"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10516562",
+      "title": "IT Support Associate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10516562/it-support-associate",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d310f94b4475c8c61edebffcea686ed8d4f2dae5094025bc48daed01b7993928",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10522139",
+      "title": "System Development Engineer I, Amazon",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10522139/system-development-engineer-i-amazon",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9dd44ec18d7c8eb9d98cc5803b738026a905d32460e45598d7a10128b87ba441",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Algorithms",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Webpack & Vite",
+        "AWS",
+        "Python",
+        "Ruby",
+        "Go",
+        "Java",
+        "C++",
+        "C#",
+        "Rust",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10523479",
+      "title": "Investigation Associate, Middle Mile Product & Technology",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10523479/investigation-associate-middle-mile-product-technology",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9b692fc49a44cadffd185f115114f6ccfcf375188c0af03d01e5299194f1bba7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10551515",
+      "title": "Software Dev Engineer I FTC",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10551515/software-dev-engineer-i-ftc",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "73f33e62bd9438fc8d9823124fc71ec2b1f5f273f20287cddfe34fd50cd3e104",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10557558",
+      "title": "Business Intel Engineer I, FinOps",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10557558/business-intel-engineer-i-finops",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "332c90a87554c8e39601e0bca0a2840f3217baa9cf05635b4c1c1b07dc980d02",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Cost Optimization",
+        "Data Warehousing",
+        "Grafana",
+        "SQL",
+        "Python",
+        "Java",
+        "R"
+      ],
+      "preferredSkills": [
+        "Data Modeling"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10561005",
+      "title": "Software Development Engineer, Time & Pay Innovation",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10561005/software-development-engineer-time-pay-innovation",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
+      "competencies": [
+        "java",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "Data Modeling",
+        "Message Queuing Patterns",
+        "Prometheus",
+        "Feature Engineering",
+        "C#",
+        "C++",
+        "Java",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10561007",
+      "title": "Software Development Engineer, Time & Pay Innovation",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10561007/software-development-engineer-time-pay-innovation",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
+      "competencies": [
+        "java",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "Data Modeling",
+        "Message Queuing Patterns",
+        "Prometheus",
+        "Feature Engineering",
+        "C#",
+        "C++",
+        "Java",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10565538",
+      "title": "Data Engineer I, Business Data Technologies",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10565538/data-engineer-i-business-data-technologies",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d0c8fc6f41dfd14e5e850a3f30109a79d696e450e1d03f28b1780e3836acf160",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Feature Engineering",
+        "ETL Pipelines",
+        "Data Structures",
+        "Data Modeling",
+        "SQL",
+        "Python",
+        "Apache Spark"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10571863",
+      "title": "IT Support Associate, IT Services Variable",
+      "level": "Entry / Fresher",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10571863/it-support-associate-it-services-variable",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c5929da11f3c587ee7412c0136a2766bd1e1f4ff34ff96a565bfadb7af735e64",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10576573",
+      "title": "System Development Engineer I, Amazon",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10576573/system-development-engineer-i-amazon",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "742b2c41dd40e4deb20ce51a98b6e7cb4e0f392891918f427523a1c5aab66ac5",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Algorithms",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Webpack & Vite",
+        "AWS",
+        "Python",
+        "Ruby",
+        "Go",
+        "Java",
+        "C++",
+        "C#",
+        "Rust",
+        "Linux",
+        "C"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10580008",
+      "title": "Software Development Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10580008/software-development-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8160783371f0b7fb19b296bcf9c8fde2ea54dab6ec50b1895dc843cb93185601",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "Data Structures",
+        "Algorithms",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10580010",
+      "title": "Software Development Engineer I FTC",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10580010/software-development-engineer-i-ftc",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "54501d8127fed8a5719131552c48746216ab6542300e88c07b4e09f77b9d3b07",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10591255",
+      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10591255/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0ff6bf6c755cdb7ad21c0777f1798425f46a0d4d2ad2a8bc01d1fa8b291ddf82",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10593338",
+      "title": "Quality Assurance Engineer I, Music Client QA",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10593338/quality-assurance-engineer-i-music-client-qa",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d361adc622de9a3720037f5cad148b1e19468dc90fee81ee1d90b0800c0923ed",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10597397",
+      "title": "Data Engineer I, SPIV Data Engineering",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10597397/data-engineer-i-spiv-data-engineering",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cb5a1830f367af0ea0afd09a21ba50d0ba49ea0557594cfbdd9d6b6889c73c07",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Data Modeling",
+        "ETL Pipelines",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10599654",
+      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10599654/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0ff6bf6c755cdb7ad21c0777f1798425f46a0d4d2ad2a8bc01d1fa8b291ddf82",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10601582",
+      "title": "Data Engineer I, DSP Analytics",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10601582/data-engineer-i-dsp-analytics",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e7b66d95ff910487dc038d84345bd15ece810919d4ea02dd830caa4b50cc2ac5",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "ETL Pipelines",
+        "Data Warehousing",
+        "Security Compliance",
+        "SQL",
+        "Data Modeling",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Apache Spark",
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10602055",
+      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10602055/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0ff6bf6c755cdb7ad21c0777f1798425f46a0d4d2ad2a8bc01d1fa8b291ddf82",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10602249",
+      "title": "Executive Assistant, Last Mile Quality and Analytics",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10602249/executive-assistant-last-mile-quality-and-analytics",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dcb4ee7c9f3881edf0d613175a7c8239120c2cea94dea0da601c2aa2f762eebd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10604825",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10604825/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10605153",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10605153/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10605737",
+      "title": "Software Dev Engineer I, L4",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10605737/software-dev-engineer-i-l4",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4bdb12828a1b173217ca02a2182cc24d64b0c11e883b4c76e38a44abbdc0f355",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10607845",
+      "title": "Support Engineer, Global Solutions & Risk Compliance (GSRC)",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Fulfillment & Operations Management",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10607845/support-engineer-global-solutions-risk-compliance-gsrc",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5d572b6929d507c794c565ca1ce2def61d8b950e66a4f51c5d8a9ee7d8698c43",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Data Modeling",
+        "SQL",
+        "Database Indexing & Query Tuning",
+        "Data Warehousing",
+        "Security Compliance",
+        "Python",
+        "Shell Scripting",
+        "Networking Protocols",
+        "Operating Systems",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10608198",
+      "title": "Testing Associate, Accessibility, Trust, Privacy & Accessibility, Accessibility",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10608198/testing-associate-accessibility-trust-privacy-accessibility-accessibility",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff6f407846d5481e0e1624d925e161f54c640effa1b6f34939a6ee4f1a43f4ed",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10608201",
+      "title": "Testing Associate, Accessibility, Trust, Privacy & Accessibility, Accessibility",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10608201/testing-associate-accessibility-trust-privacy-accessibility-accessibility",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff6f407846d5481e0e1624d925e161f54c640effa1b6f34939a6ee4f1a43f4ed",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10609447",
+      "title": "Data Engineer, FinOps FP&A",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10609447/data-engineer-finops-fp-a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c542192b43948836e9420f06b8adf3e221794ac57c3be9354c85bf0c36044cd8",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Cost Optimization",
+        "ETL Pipelines",
+        "Data Warehousing",
+        "SQL",
+        "AWS",
+        "Big Data Technologies",
+        "Elasticsearch",
+        "Apache Spark",
+        "Grafana",
+        "Data Modeling",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10611254",
+      "title": "Associate, ML Data Operations, GO-AI Operations",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10611254/associate-ml-data-operations-go-ai-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "72aeadf495839dea92157180fdf15d0c67c22ee89274eb30aa67baae77ebaed1",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Computer Vision"
+      ],
+      "facts": {
+        "yearsMin": 0,
+        "yearsMax": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10611291",
+      "title": "Associate, ML Data Operations, GO-AI Operations",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10611291/associate-ml-data-operations-go-ai-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "72aeadf495839dea92157180fdf15d0c67c22ee89274eb30aa67baae77ebaed1",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Computer Vision"
+      ],
+      "facts": {
+        "yearsMin": 0,
+        "yearsMax": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10614378",
+      "title": "IT Support Engineer I, RAD",
+      "level": "Entry / Fresher",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10614378/it-support-engineer-i-rad",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "da0b7525c355410b64857a336009c15d9773a49ff25b580e8ce2c05ce8d216ca",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Data Structures",
+        "Algorithms",
+        "AWS",
+        "Cloud Architecture",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Computer Networks",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10615152",
+      "title": "Quality Associate , Quality Associate, OperationsTechnologySupportVAR",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615152/quality-associate-quality-associate-operationstechnologysupportvar",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9af1167503826db6a644026a0b63159d4a9fb316565ae3a02731abb50837bb13",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10615619",
+      "title": "Seller Success Associate, SmartHub",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615619/seller-success-associate-smarthub",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "89a371fd85312ee343acc6d7f0768d00a2fcda75da821b6b2fc08913faa374b0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10615634",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615634/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10615635",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615635/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10615636",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615636/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10616638",
+      "title": "Testing Associate, Accessibility, Trust, Privacy & Accessibility, Accessibility",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10616638/testing-associate-accessibility-trust-privacy-accessibility-accessibility",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff6f407846d5481e0e1624d925e161f54c640effa1b6f34939a6ee4f1a43f4ed",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10616803",
+      "title": "Data Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10616803/data-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "970c760e0480a9c8fc0dbfd797c474fc966c542724d9264bb62f3ebf1abddbae",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "SQL",
+        "Python",
+        "Grafana",
+        "Data Modeling",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "facts": {
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10617505",
+      "title": "Associate, Quality Services, Address Intelligence and Experience (AIX)",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10617505/associate-quality-services-address-intelligence-and-experience-aix",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8d6a34a9e7ca6be213b485634b6ff64e6545fe2288fd8c6783e3e8ada819918b",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10617513",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10617513/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10617514",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10617514/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10617616",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10617616/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10619719",
+      "title": "Associate, Quality Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10619719/associate-quality-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "71e561a004e0d36dc4954c53d9deda1a1e578e0cae81a6d09d4d7a2a0da39b55",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10620761",
+      "title": "Data Engineer I, ISS Central Science and Analytics",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10620761/data-engineer-i-iss-central-science-and-analytics",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6961401f045c87210c13db26c8ebd0eb83b2d4afd49cef54cafc75a3965450b4",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Deep Learning",
+        "Machine Learning",
+        "AWS",
+        "Data Structures",
+        "ETL Pipelines",
+        "Data Modeling"
+      ],
+      "preferredSkills": [
+        "Airflow"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10622110",
+      "title": "IT Support Associate, IT Services Variable",
+      "level": "Entry / Fresher",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10622110/it-support-associate-it-services-variable",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c5929da11f3c587ee7412c0136a2766bd1e1f4ff34ff96a565bfadb7af735e64",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10624190",
+      "title": "Data Engineer I, Translation Services Data and Analytics",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10624190/data-engineer-i-translation-services-data-and-analytics",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "517d7ab81c43b722b1be9ef64b94f884b612348722ce9f0a992d4bca77683c2c",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Data Warehousing",
+        "SQL",
+        "Grafana",
+        "Data Modeling",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10624251",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10624251/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10624548",
+      "title": "System Development Engineer, AFT Support",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10624548/system-development-engineer-aft-support",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f428333098c29eb2719735cbe5b8c6e749803ea3caf95c4db69fdb3e663c82ee",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Asynchronous Programming",
+        "Ruby",
+        "C++",
+        "Java",
+        "SQL",
+        "Python",
+        "Go",
+        "C#",
+        "Rust",
+        "Linux",
+        "C",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10624591",
+      "title": "Quality Assurance Engineer I, Alexa Subscriptions and Monetization",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10624591/quality-assurance-engineer-i-alexa-subscriptions-and-monetization",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d8c05f973070d428efa745f415cc56903068a6138e7c3833bc3bfada1bf40282",
+      "competencies": [
+        "python",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python",
+        "Ruby",
+        "Generative AI",
+        "End-to-End Testing",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10625256",
+      "title": "Testing Associate, Accessibility, Trust, Privacy & Accessibility, Accessibility, Accessibility",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10625256/testing-associate-accessibility-trust-privacy-accessibility-accessibility-accessibility",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "deefd3d9b102e5c7ee3fe32a99a4588e5daf10855b939b3f3f09e22598607188",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10625261",
+      "title": "Data Engineer I, Data Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10625261/data-engineer-i-data-engineer-i",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "49ddd5e42498685ed7f93613c73f9f63d85b5b000870f14ebb931731f6802301",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "DynamoDB",
+        "Elasticsearch",
+        "SQL",
+        "Python",
+        "Big Data Technologies",
+        "System Design",
+        "Release Management",
+        "Data Modeling",
+        "ETL Pipelines"
+      ],
+      "preferredSkills": [
+        "Apache Spark"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10626799",
+      "title": "Campaign Ops Associate, GSS-Campaign Operations",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10626799/campaign-ops-associate-gss-campaign-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc2669257b6f55f6fca9e2db5b48a69665e52870986e387b055d54a922ed9740",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627460",
+      "title": "Software Development Engineer, Time & Pay Innovation",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627460/software-development-engineer-time-pay-innovation",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "43768ed068d57ab79fa770371b3a537ee0c0b36b0d9152b641b5a22f683da378",
+      "competencies": [
+        "java",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "Data Modeling",
+        "Message Queuing Patterns",
+        "Prometheus",
+        "Feature Engineering",
+        "C#",
+        "C++",
+        "Java",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627624",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627624/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627639",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627639/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627644",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627644/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627646",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627646/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627647",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627647/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627648",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627648/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Natural Language Processing",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "AWS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10627762",
+      "title": "Systems Development Engineer I, FO Support, FO Support",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627762/systems-development-engineer-i-fo-support-fo-support",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "227c1d31c38665f6c849f17a9da8ff72d5f84946ce66fdcfc23a90a7074a65ac",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Ruby",
+        "Go",
+        "Java",
+        "C++",
+        "C#",
+        "Rust",
+        "Linux",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Operating Systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10628059",
+      "title": "Quality Assurance Engineer I, Alexa Connectivity Devices",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10628059/quality-assurance-engineer-i-alexa-connectivity-devices",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "db5d67c04d6cce4733f634221f865f4b882138f7c5108cb94258d5b2e1d055e7",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python",
+        "Ruby",
+        "End-to-End Testing",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Java",
+        "C#",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10628226",
+      "title": "System Development Engineer I, Transportation Financial System",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10628226/system-development-engineer-i-transportation-financial-system",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4dc4b358d1cbbfaf5bfaa75eac413b06c355fcc5269ef15ae630ed12bdb01cb7",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Grafana",
+        "Object-Oriented Design",
+        "Operating Systems",
+        "Algorithms",
+        "Data Structures",
+        "Python",
+        "Ruby",
+        "Go",
+        "Java",
+        "C++",
+        "C#",
+        "Rust",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10628384",
+      "title": "Quality Assurance Engineer I, Alexa Connectivity Devices",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10628384/quality-assurance-engineer-i-alexa-connectivity-devices",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "eb1deb6cdb32fbf98f41390c3ccdb01ac4ab5637fd9d53c68351b71e9d686b3a",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Python",
+        "Ruby",
+        "End-to-End Testing",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Java",
+        "C#",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10630623",
+      "title": "Device Associate, Alexa AI, Alexa ADE DA team",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10630623/device-associate-alexa-ai-alexa-ade-da-team",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b36077e72f94bbd78ae213b7dedc9e349168be9ca047e59285a4b3a6f7d0e65e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10630625",
+      "title": "Associate, Quality Services, Alexa Voice Services",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10630625/associate-quality-services-alexa-voice-services",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2f839aec099dc751ec01f276bac691d27a2bf1556e21331c0338a3be34833048",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10630627",
+      "title": "Associate, Quality Services, Alexa Identity",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10630627/associate-quality-services-alexa-identity",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "436183e79db20359bc3ea2c5bd28ee06719d6989abe2a629b6a108862e0e0b18",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10631008",
+      "title": "Lab Engineer I, Device OS",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Hardware Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10631008/lab-engineer-i-device-os",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "898a47cfef7624754551c849cc9aee248ea2980ce3dc4410c176d573a961d60f",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10633020",
+      "title": "Associate, ML Data Operations, GO-AI Operations",
+      "level": "Entry / Fresher",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10633020/associate-ml-data-operations-go-ai-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4c34e32efd7469f253750e246651f902b7a5101d6b12518057476002c0ec89d8",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Computer Vision",
+        "SQL Server",
+        "MySQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    }
+  ]
+}

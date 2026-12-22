@@ -7,8 +7,8 @@
   "sector": "Modern Database Systems & Cloud Data",
   "headquarters": "Bengaluru / Gurgaon",
   "website": "https://www.mongodb.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
-  "liveRoleCount": 50,
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 51,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -16,16 +16,11 @@
       "id": "gh-8333589",
       "title": "Application engineer",
       "level": "Mid-Level",
-      "desc": "Application engineer at MongoDB India, AMP, APAC Delivery (Bengaluru). The posting centres on MongoDB, Java, Generative AI and Ansible, plus 5 more skills. It asks for 4–7 years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "AMP, APAC Delivery ",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8333589",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b238f0a8ff950cbbaeab40b002460e133552877105a0bfa6bb976e2cbf8b2ba0",
       "competencies": [
         "java",
@@ -57,88 +52,20 @@
         "Azure",
         "GCP"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Java",
-        "Generative AI",
-        "Ansible",
-        "SQL",
-        "Spring Boot",
-        "CI/CD Pipelines",
-        "Git",
-        "Jira & Agile",
-        "Python",
-        "Docker",
-        "Kubernetes",
-        "Microservices",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 7
       }
     },
     {
-      "id": "gh-8456862",
-      "title": "Director, Analytics",
-      "level": "Director / Leadership",
-      "desc": "Director, Analytics at MongoDB India, Analytics (Bengaluru). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Analytics",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8456862",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "6d16ee4bbbda899cd6b9095b7c0cc141990f3011912e476581f4391b7934c1c2",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Cloud Cost Optimization",
-        "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
-        "SQL",
-        "Python",
-        "R",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Cloud Cost Optimization",
-        "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
-        "SQL",
-        "Python",
-        "R",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8466524",
       "title": "Director, Analytics",
       "level": "Director / Leadership",
-      "desc": "Director, Analytics at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Analytics",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8466524",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "7942816a2088d3f7770ad5d6d67337b47ae094ef8b659aecf49e166d7f446b41",
       "competencies": [
         "python",
@@ -157,8 +84,25 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {}
+    },
+    {
+      "id": "gh-8456862",
+      "title": "Director, Analytics",
+      "level": "Director / Leadership",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Analytics",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8456862",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "contentHash": "6d16ee4bbbda899cd6b9095b7c0cc141990f3011912e476581f4391b7934c1c2",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "MongoDB",
         "Cloud Cost Optimization",
         "Statistical Analysis & A/B Testing",
@@ -175,16 +119,11 @@
       "id": "gh-8274059",
       "title": "Director of Global Security Engineering",
       "level": "Director / Leadership",
-      "desc": "Director of Global Security Engineering at MongoDB India, Chief info Security CISO (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 12+ years of experience and a bachelor's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Chief info Security CISO",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8274059",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "94bafd4e6ebaef2d2efbe2c7a92bbcde624e76b55b2c620330cf8fb5cc0d1021",
       "competencies": [
         "aws",
@@ -192,12 +131,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "MongoDB",
         "AWS",
         "Azure"
@@ -211,16 +144,11 @@
       "id": "gh-8066684",
       "title": "Director, Solutions Architecture",
       "level": "Director / Leadership",
-      "desc": "Director, Solutions Architecture at MongoDB India, Solutions Architecture, Partners (Bengaluru). The posting centres on MongoDB, AWS, Azure and Cross-Functional Collaboration, plus 1 more skill. It asks for 12+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, Partners",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8066684",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9cf63b41c0cf24ec2852821b2b59e687704d1db9c2dd88013b9b3e40e8ea0cb0",
       "competencies": [
         "aws",
@@ -228,14 +156,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "MongoDB",
         "AWS",
         "Azure",
@@ -250,16 +170,11 @@
       "id": "gh-8415234",
       "title": "Engineering Manager",
       "level": "Engineering Manager",
-      "desc": "Engineering Manager at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 5 more skills. It asks for 6+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Atlas Core Data Services",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415234",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "474ffe631a160b54aa3f4b7bb7470420ab3a11b17e19641c86d891b1f6488bb8",
       "competencies": [
         "java",
@@ -279,18 +194,6 @@
         "Java",
         "C#"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Operating Systems",
-        "Feature Engineering",
-        "Go",
-        "Java",
-        "C#"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -299,16 +202,11 @@
       "id": "gh-8153131",
       "title": "Forward Deployed Architect, Industry Solutions",
       "level": "Staff",
-      "desc": "Forward Deployed Architect, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, PostgreSQL, SQL Server and Kubernetes, plus 5 more skills. It asks for 8+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Industry Solutions",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8153131",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f70bce1753b50ced90b010f171030e0aef9d8e16119889ce6e1ac2bfbbdeb92e",
       "competencies": [
         "aws",
@@ -329,18 +227,6 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "PostgreSQL",
-        "SQL Server",
-        "Kubernetes",
-        "Ansible",
-        "Data Modeling",
-        "Kafka",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -349,16 +235,11 @@
       "id": "gh-8153125",
       "title": "Forward Deployed Engineer, Industry Solutions",
       "level": "Unspecified",
-      "desc": "Forward Deployed Engineer, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Kubernetes, plus 11 more skills.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Industry Solutions",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8153125",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "41bcfee70d20c3057c9f52572821cb8b90314e722827389f8ad54f07b3a569c6",
       "competencies": [
         "java",
@@ -390,40 +271,17 @@
         "Docker",
         "Microservices"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Prometheus",
-        "Kubernetes",
-        "Data Modeling",
-        "Java",
-        "C#",
-        ".NET",
-        "Node.js",
-        "TypeScript",
-        "Python",
-        "Go",
-        "Distributed Systems",
-        "Docker",
-        "Microservices"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8234586",
       "title": "Lead, Technical Services Engineer - Partners",
       "level": "Lead",
-      "desc": "Lead, Technical Services Engineer - Partners at MongoDB India, Technical Support Partners & Migrations (Bengaluru). The posting centres on MongoDB, Data Modeling, System Design and DBMS, plus 11 more skills. It asks for 2+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Technical Support Partners & Migrations",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8234586",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "db317d8c82c080090c9466dcf4b3d27b27556aa6ca8f4f1932a201a3686d2b68",
       "competencies": [
         "java",
@@ -462,77 +320,19 @@
         "Feature Engineering",
         "TypeScript"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Data Modeling",
-        "System Design",
-        "DBMS",
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#",
-        "JavaScript",
-        "Node.js",
-        "Go",
-        "Linux",
-        "Networking Protocols"
-      ],
       "facts": {
         "yearsMin": 2
-      }
-    },
-    {
-      "id": "gh-8418985",
-      "title": "Manager, Solutions Architecture",
-      "level": "Engineering Manager",
-      "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418985",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "b1f2e8da5bf117434b090ecb743d417ca691d1c8c9776a8467d0bfb562f570ba",
-      "competencies": [
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree"
       }
     },
     {
       "id": "gh-8467596",
       "title": "Manager, Solutions Architecture",
       "level": "Engineering Manager",
-      "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
       "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8467596",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "14b339eb9fe84e98ff52aafce0caf02002ed1e3491fe3dbe873bf964806f1ebf",
       "competencies": [
         "aws",
@@ -544,8 +344,27 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8418985",
+      "title": "Manager, Solutions Architecture",
+      "level": "Engineering Manager",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418985",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "contentHash": "b1f2e8da5bf117434b090ecb743d417ca691d1c8c9776a8467d0bfb562f570ba",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "MongoDB",
         "AWS",
         "Azure"
@@ -559,16 +378,11 @@
       "id": "gh-8304447",
       "title": "Manager, Solutions Architecture",
       "level": "Engineering Manager",
-      "desc": "Manager, Solutions Architecture at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, AWS and Azure. It asks for 3+ years of experience and a bachelor's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8304447",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a615f204242c4289433360ea9d6fe5fdee2b925a9c25560c0c11aa50a187d000",
       "competencies": [
         "aws",
@@ -576,12 +390,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "MongoDB",
         "AWS",
         "Azure"
@@ -595,16 +403,11 @@
       "id": "gh-8122751",
       "title": "Salesforce Developer III",
       "level": "Senior",
-      "desc": "Salesforce Developer III at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Data Modeling, System Design and CI/CD Pipelines, plus 7 more skills.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8122751",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "82c1c8371a7d5a378c410b3f5cb0b06a119a080bf11da68b4e24b903378f1800",
       "competencies": [
         "python",
@@ -629,36 +432,17 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Data Modeling",
-        "System Design",
-        "CI/CD Pipelines",
-        "Python",
-        "JavaScript",
-        "React",
-        "OAuth2 & JWT",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8018420",
       "title": "Salesforce Technical Lead",
       "level": "Lead",
-      "desc": "Salesforce Technical Lead at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 6 more skills. It asks for 8+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8018420",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "82186418c2e5b863be532efd0dc55d75b69ad74db6245893a54c8dee9d992ab9",
       "competencies": [
         "aws",
@@ -678,19 +462,6 @@
         "Technical Leadership & Mentorship",
         "Jira & Agile"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "CI/CD Pipelines",
-        "Release Management",
-        "Object-Oriented Design",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -699,16 +470,11 @@
       "id": "gh-8428072",
       "title": "Senior Consulting Engineer",
       "level": "Senior",
-      "desc": "Senior Consulting Engineer at MongoDB India, PS Field Delivery (Mumbai). The posting centres on MongoDB, Data Modeling, High Availability & Fault Tolerance and AWS, plus 9 more skills. It asks for 10+ years of experience.",
       "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "PS Field Delivery",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8428072",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e873338748c0b8f6da96c7c25d962c940c9425da623cccfeceece150cf15f260",
       "competencies": [
         "java",
@@ -734,22 +500,6 @@
         "Python",
         "Node.js"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Data Modeling",
-        "High Availability & Fault Tolerance",
-        "AWS",
-        "Azure",
-        "GCP",
-        "PostgreSQL",
-        "System Design",
-        "Generative AI",
-        "GraphQL",
-        "Java",
-        "Python",
-        "Node.js"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -758,16 +508,11 @@
       "id": "gh-8328780",
       "title": "Senior Data Analyst",
       "level": "Senior",
-      "desc": "Senior Data Analyst at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, SQL, Python and Grafana, plus 3 more skills. It asks for 5+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Analytics",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8328780",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "deb1973c2630ec38ba61cbdc0e0d78558985bdd119364b405920ed2513b736c3",
       "competencies": [
         "python",
@@ -785,34 +530,36 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "SQL",
-        "Python",
-        "Grafana",
-        "Pandas",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 5
       }
     },
     {
+      "id": "gh-8237571",
+      "title": "Senior Data Analyst",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Analytics-Product",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8237571",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2f6fd31dbae5f10745b8db03396b3a4d711f1eb6ef5bce3b2e65983c95967ee8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [],
+      "facts": {}
+    },
+    {
       "id": "gh-8221293",
       "title": "Senior Engineer - Enterprise Architecture",
       "level": "Senior",
-      "desc": "Senior Engineer - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 6+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Enterprise Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8221293",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "fe35982107c67e2770b9141be48172166f7e201f5ce541d96a857d21a101bd89",
       "competencies": [
         "python",
@@ -846,23 +593,6 @@
         "AWS",
         "Azure"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "TypeScript",
-        "Go",
-        "Rust",
-        "Natural Language Processing",
-        "Generative AI",
-        "ETL Pipelines",
-        "Next.js",
-        "FastAPI",
-        "React",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "AWS"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -871,16 +601,11 @@
       "id": "gh-8094387",
       "title": "Senior Engineer - GTM Tech",
       "level": "Senior",
-      "desc": "Senior Engineer - GTM Tech at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 4 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8094387",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ff8ad0583fb11210815cd549e106dd9caf4e7fabb77cca7fb853becf9f2be0ae",
       "competencies": [
         "typescript",
@@ -899,17 +624,6 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Release Management",
-        "JavaScript",
-        "CI/CD Pipelines",
-        "System Design",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 9,
         "degree": "Bachelor’s or Master’s degree"
@@ -919,16 +633,11 @@
       "id": "gh-8168865",
       "title": "Senior Engineering Manager, Atlas Agent Engine",
       "level": "Engineering Manager",
-      "desc": "Senior Engineering Manager, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 10+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Magenta",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8168865",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1a0e41de9f471972ccccefd40de21939fdc24684cefb91a58e1c68697390084f",
       "competencies": [
         "java",
@@ -953,20 +662,6 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Distributed Systems",
-        "Python",
-        "Go",
-        "Java",
-        "Rust",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -975,16 +670,11 @@
       "id": "gh-8071475",
       "title": "Senior Platform Engineer",
       "level": "Senior",
-      "desc": "Senior Platform Engineer at MongoDB India, Data & Platform (Gurugram). The posting centres on MongoDB, AWS, Kubernetes and Terraform, plus 11 more skills.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Data & Platform",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8071475",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "aa219f0a5df61b8b3087e06116f0f5d0dee14d3b34ed596c75c01bd6cdfb615c",
       "competencies": [
         "golang",
@@ -1013,40 +703,17 @@
         "OAuth2 & JWT",
         "CI/CD Pipelines"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "AWS",
-        "Kubernetes",
-        "Terraform",
-        "Helm",
-        "Prometheus",
-        "Grafana",
-        "Distributed Systems",
-        "Go",
-        "Site Reliability Engineering",
-        "Distributed Tracing",
-        "Linux",
-        "Networking Protocols",
-        "OAuth2 & JWT",
-        "CI/CD Pipelines"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8008794",
       "title": "Senior Salesforce Developer",
       "level": "Senior",
-      "desc": "Senior Salesforce Developer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Release Management, JavaScript and CI/CD Pipelines, plus 6 more skills. It asks for 6+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8008794",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "dd2eaeb56f82ace39e86ce3e55e873b1279888ea402851e34bc6cc75bcbb7623",
       "competencies": [
         "typescript",
@@ -1067,66 +734,6 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Release Management",
-        "JavaScript",
-        "CI/CD Pipelines",
-        "System Design",
-        "AWS",
-        "Azure",
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 6
-      }
-    },
-    {
-      "id": "gh-8415246",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "desc": "Senior Software Engineer at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 6+ years of experience.",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Atlas Core Data Services",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415246",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "29f18a2c4c9fcd4504e68c7c6e6141d0e74dc388ee362f99812b463685ec6e40",
-      "competencies": [
-        "java",
-        "golang",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Feature Engineering",
-        "Go",
-        "Java",
-        "C#"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Feature Engineering",
-        "Go",
-        "Java",
-        "C#"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -1135,16 +742,11 @@
       "id": "gh-8323897",
       "title": "Senior Software Engineer",
       "level": "Senior",
-      "desc": "Senior Software Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on System Design, Microservices, MongoDB and Java, plus 11 more skills. It asks for 6+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "App Modernization ENG",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8323897",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1433a432caecb67b33110def6003605eb2522fdb6b079088269ae780709bc800",
       "competencies": [
         "java",
@@ -1173,23 +775,36 @@
         "Data Structures",
         "Distributed Systems"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Microservices",
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8415246",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Atlas Core Data Services",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415246",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "29f18a2c4c9fcd4504e68c7c6e6141d0e74dc388ee362f99812b463685ec6e40",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Feature Engineering",
+        "Go",
         "Java",
-        "Spring Boot",
-        "Kafka",
-        "React",
-        "Data Modeling",
-        "SQL",
-        "PostgreSQL",
-        "MySQL",
-        "JavaScript",
-        "Algorithms",
-        "Data Structures",
-        "Distributed Systems"
+        "C#"
       ],
       "facts": {
         "yearsMin": 6
@@ -1199,16 +814,11 @@
       "id": "gh-8107301",
       "title": "Senior Software Engineer, AI Framework Integrations",
       "level": "Senior",
-      "desc": "Senior Software Engineer, AI Framework Integrations at MongoDB India, AI Builder Experience (Gurugram). The posting centres on LangChain, LlamaIndex, MongoDB and Python, plus 4 more skills. It asks for 7+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "AI Builder Experience",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8107301",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "d8e62e07537552e4782af9c9bbcd18becbae8802b3155c52181cac3dde77a356",
       "competencies": [
         "java",
@@ -1241,23 +851,6 @@
         "Azure",
         "Jira"
       ],
-      "toolsAndTech": [
-        "LangChain",
-        "LlamaIndex",
-        "MongoDB",
-        "Python",
-        "TypeScript",
-        "CI/CD Pipelines",
-        "Generative AI",
-        "Technical Leadership & Mentorship",
-        "Java",
-        "C#",
-        "Docker",
-        "Kubernetes",
-        "Grafana",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -1266,16 +859,11 @@
       "id": "gh-8358101",
       "title": "Senior Software Engineer, Enterprise Advanced",
       "level": "Senior",
-      "desc": "Senior Software Engineer, Enterprise Advanced at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 11 more skills. It asks for 7+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Core Platforms",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8358101",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5a385f4df438e111b50870dd944640263855b31d1b6f6ac4bb39982ee568e5bf",
       "competencies": [
         "java",
@@ -1305,107 +893,19 @@
         "Python",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "High Availability & Fault Tolerance",
-        "Java",
-        "Distributed Systems",
-        "Data Structures",
-        "Algorithms",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "JavaScript",
-        "Go",
-        "Python",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8484559",
-      "title": "Senior Solutions Architect",
-      "level": "Staff",
-      "desc": "Senior Solutions Architect at MongoDB India, Solutions Architecture, APAC (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484559",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "e2f538e8578b25ca71c9999da06296977f21e2cd18577cbe1b06b9763b31735e",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 8
       }
     },
     {
       "id": "gh-8476006",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "desc": "Senior Solutions Architect at MongoDB India, Solutions Architecture, APAC (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8+ years of experience.",
       "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8476006",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f5b5ce0f774d207a3ccedf700c06a4891c20ddc79afaa21fcd337f6caa0398ab",
       "competencies": [
         "java",
@@ -1435,8 +935,32 @@
         "Microservices",
         "Generative AI"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8484559",
+      "title": "Senior Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484559",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "e2f538e8578b25ca71c9999da06296977f21e2cd18577cbe1b06b9763b31735e",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "MongoDB",
         "Python",
         "Node.js",
@@ -1461,16 +985,11 @@
       "id": "gh-8243327",
       "title": "Senior Staff Engineer, Atlas Agent Engine",
       "level": "Staff",
-      "desc": "Senior Staff Engineer, Atlas Agent Engine at MongoDB India, Magenta (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 15+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Magenta",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8243327",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "d4c5b145a49e271edb84703105f516af2b042fc381de1063455ea9823537ac4e",
       "competencies": [
         "java",
@@ -1494,20 +1013,6 @@
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Distributed Systems",
-        "Python",
-        "Java",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Azure",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 15
       }
@@ -1516,16 +1021,11 @@
       "id": "gh-8462604",
       "title": "Senior Workato Engineer",
       "level": "Senior",
-      "desc": "Senior Workato Engineer at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, Object-Oriented Design, Python and Ruby, plus 7 more skills. It asks for 5+ years of experience and a bachelor's or master's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8462604",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "dfc8bc41bcfe9448024194d63e542450f94def10de2a3f0ada26cca0a62ebe88",
       "competencies": [
         "python",
@@ -1547,86 +1047,20 @@
         "Azure",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Object-Oriented Design",
-        "Python",
-        "Ruby",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "REST APIs",
-        "System Design",
-        "AWS",
-        "Azure",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s or Master’s degree"
       }
     },
     {
-      "id": "gh-8415284",
-      "title": "Software Engineer 3",
-      "level": "Mid-Level",
-      "desc": "Software Engineer 3 at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 3+ years of experience.",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Atlas Core Data Services",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415284",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "abf5189fc96e60464d505e6c06cce5dce08e140269846aa69b78f7697b5217fb",
-      "competencies": [
-        "java",
-        "golang",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Feature Engineering",
-        "Go",
-        "Java",
-        "C#"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Feature Engineering",
-        "Go",
-        "Java",
-        "C#"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
       "id": "gh-8208074",
       "title": "Software Engineer 3",
       "level": "Mid-Level",
-      "desc": "Software Engineer 3 at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 3 more skills. It asks for 4+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Core Platforms",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8208074",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "926f7b2103e4135367d9a70017efb7b99bd0d8e7e8d43057c0c24ab6beb0911d",
       "competencies": [
         "java",
@@ -1658,41 +1092,50 @@
         "Go",
         "Python"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "High Availability & Fault Tolerance",
-        "Java",
-        "Distributed Systems",
-        "Data Structures",
-        "Algorithms",
-        "Computer Science Fundamentals",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "JavaScript",
-        "Go",
-        "Python"
-      ],
       "facts": {
         "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-8415284",
+      "title": "Software Engineer 3",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Atlas Core Data Services",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8415284",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "abf5189fc96e60464d505e6c06cce5dce08e140269846aa69b78f7697b5217fb",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Feature Engineering",
+        "Go",
+        "Java",
+        "C#"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     },
     {
       "id": "gh-8221290",
       "title": "Software Engineer 3 - Enterprise Architecture",
       "level": "Mid-Level",
-      "desc": "Software Engineer 3 - Enterprise Architecture at MongoDB India, Enterprise Architecture (Gurugram). The posting centres on MongoDB, Statistical Analysis & A/B Testing, Python and TypeScript, plus 4 more skills. It asks for 2–5 years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Enterprise Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8221290",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "16789c132d05156f0303ce91cae6e4fa11dc9806801bc4a76e45df1232940575",
       "competencies": [
         "python",
@@ -1726,240 +1169,20 @@
         "AWS",
         "Azure"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "TypeScript",
-        "Go",
-        "Rust",
-        "Natural Language Processing",
-        "Generative AI",
-        "ETL Pipelines",
-        "Next.js",
-        "FastAPI",
-        "React",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "AWS"
-      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 5
       }
     },
     {
-      "id": "gh-8432647",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432647",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "2bcb3ee3e8f48b0797b724ee386cc89ed88ef094b4f778261641d3801ba88f94",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10
-      }
-    },
-    {
-      "id": "gh-8432658",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432658",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "609b8a5d37bb57db6a88dd4a22472de629f4694a4819859cec8f86fb3b4e5b80",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10
-      }
-    },
-    {
-      "id": "gh-8443331",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Solutions Architecture, APAC (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 8–11 years of experience.",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 11
-      }
-    },
-    {
       "id": "gh-8484337",
       "title": "Solutions Architect",
       "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
       "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484337",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5bdaa7a45e592ed465000858399040fd651f9b16181025363ab930333accdc96",
       "competencies": [
         "aws",
@@ -1972,29 +1195,17 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Cloud Architecture",
-        "AWS",
-        "Azure"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8418729",
       "title": "Solutions Architect",
       "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
       "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418729",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "aa234b6a8f772ed9afaf5a4c7b92b595b150cfe1e618e9965717172025199b74",
       "competencies": [
         "java",
@@ -2024,8 +1235,33 @@
         "Microservices",
         "Generative AI"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8432647",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432647",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "2bcb3ee3e8f48b0797b724ee386cc89ed88ef094b4f778261641d3801ba88f94",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "MongoDB",
         "Python",
         "Node.js",
@@ -2048,19 +1284,100 @@
       }
     },
     {
-      "id": "gh-8484523",
+      "id": "gh-8432658",
       "title": "Solutions Architect",
       "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432658",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "609b8a5d37bb57db6a88dd4a22472de629f4694a4819859cec8f86fb3b4e5b80",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8443331",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 11
+      }
+    },
+    {
+      "id": "gh-8484523",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484523",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5b70fe0c787a8a6ef9b849aeffad2fd890e3fc76302433c22c84fa42ad7a97a5",
       "competencies": [
         "java",
@@ -2090,24 +1407,6 @@
         "Microservices",
         "Generative AI"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
@@ -2117,16 +1416,11 @@
       "id": "gh-8467935",
       "title": "Solutions Architect",
       "level": "Staff",
-      "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8467935",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "eb209cb051a93b15bc58950c1cd3148d5ac5633638b7a171a8aef9bd0de280e8",
       "competencies": [
         "aws",
@@ -2139,29 +1433,17 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "Cloud Architecture",
-        "AWS",
-        "Azure"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8455619",
       "title": "Staff Engineer",
       "level": "Staff",
-      "desc": "Staff Engineer at MongoDB India, Magenta (Bengaluru). The posting centres on MongoDB, System Design, Distributed Systems and Python, plus 7 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Magenta",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8455619",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "84b7fea327abc16373e43ecfc42d2a52083af21e443e73048fc1c3be78d0b481",
       "competencies": [
         "java",
@@ -2185,20 +1467,6 @@
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Distributed Systems",
-        "Python",
-        "Java",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Azure",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -2207,16 +1475,11 @@
       "id": "gh-8332696",
       "title": "Staff Engineer",
       "level": "Staff",
-      "desc": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Core Platforms",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8332696",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "545e81bb6614c691835ca3ffb888d1875279faecbf9cefc62e50e9d4afb930d8",
       "competencies": [
         "java",
@@ -2246,24 +1509,6 @@
         "Go",
         "Python"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Java",
-        "Data Structures",
-        "Algorithms",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "JavaScript",
-        "Go",
-        "Python"
-      ],
       "facts": {
         "yearsMin": 12
       }
@@ -2272,16 +1517,11 @@
       "id": "gh-8206794",
       "title": "Staff Engineer",
       "level": "Staff",
-      "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "App Modernization ENG",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8206794",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "d54a130f68e8902df26255ebb52412b27a30f856ace0dae6d841c132b93e4306",
       "competencies": [
         "aws",
@@ -2301,34 +1541,17 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Prometheus",
-        "Continuous Delivery",
-        "OAuth2 & JWT",
-        "Grafana",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7778981",
       "title": "Staff Engineer - Business Systems (Integrations)",
       "level": "Staff",
-      "desc": "Staff Engineer - Business Systems (Integrations) at MongoDB India, GTM Tech (Gurugram). The posting centres on System Design, Prometheus, Kafka and OAuth2 & JWT, plus 10 more skills. It asks for 12+ years of experience and a bachelor's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778981",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bcaa337c200e850d8945848e550470d0e378d035a4bff6b67b4a0afe6788b996",
       "competencies": [
         "python",
@@ -2355,23 +1578,6 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Prometheus",
-        "Kafka",
-        "OAuth2 & JWT",
-        "REST APIs",
-        "CI/CD Pipelines",
-        "MongoDB",
-        "Python",
-        "Ruby",
-        "Grafana",
-        "AWS",
-        "Azure",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 12,
         "degree": "Bachelor’s degree"
@@ -2381,16 +1587,11 @@
       "id": "gh-8304154",
       "title": "Staff Forward Deployed AI Engineer",
       "level": "Staff",
-      "desc": "Staff Forward Deployed AI Engineer at MongoDB India, App Modernization PM (Bengaluru). The posting centres on MongoDB, System Design, Microservices and Generative AI, plus 10 more skills. It asks for 10+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "App Modernization PM",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8304154",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "d286c6bb1817d97f5c28699fbb485e48d03646335c2490a6f6ede2e37d02b9b6",
       "competencies": [
         "java",
@@ -2416,103 +1617,19 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "System Design",
-        "Microservices",
-        "Generative AI",
-        "Asynchronous Programming",
-        "Python",
-        "Java",
-        "C#",
-        "SQL",
-        "SQL Server",
-        "PostgreSQL",
-        "Data Modeling",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 10
-      }
-    },
-    {
-      "id": "gh-8445058",
-      "title": "Technical Services Engineer",
-      "level": "Senior",
-      "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Technical Support APAC",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "844032f144b340895f32079efbbbd0b5dbcf63a6b55496dda249da16284cef72",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "SQL",
-        "Linux",
-        "Operating Systems",
-        "Python",
-        "Shell Scripting",
-        "Docker",
-        "Kubernetes",
-        "Data Warehousing",
-        "Distributed Systems",
-        "ETL Pipelines",
-        "Database Migrations",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "SQL",
-        "Linux",
-        "Operating Systems",
-        "Python",
-        "Shell Scripting",
-        "Docker",
-        "Kubernetes",
-        "Data Warehousing",
-        "Distributed Systems",
-        "ETL Pipelines",
-        "Database Migrations",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 5
       }
     },
     {
       "id": "gh-8431899",
       "title": "Technical Services Engineer",
       "level": "Senior",
-      "desc": "Technical Services Engineer at MongoDB India, Technical Support Premium Services (Bengaluru; Gurugram). The posting centres on MongoDB, Grafana, Data Modeling and GCP, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru; Gurugram",
       "workplaceType": "unspecified",
       "department": "Technical Support Premium Services",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-19T05:16:59.524Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "88536da42b2d28bd9ce626c1ba950c3cc3b5a1a5a5014d3406da171b364d6ca7",
       "competencies": [
         "java",
@@ -2547,85 +1664,6 @@
         "DBMS",
         "OAuth2 & JWT"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Grafana",
-        "Data Modeling",
-        "GCP",
-        "Azure",
-        "AWS",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8461650",
-      "title": "Technical Services Engineer",
-      "level": "Senior",
-      "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Gurugram). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Technical Support APAC",
-      "source": "Official MongoDB India Greenhouse job board",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8461650",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f5cc49439c1267f3eff3b65e7f8275c8746077710acbd390c6d5e2945f40e387",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "SQL",
-        "Linux",
-        "Operating Systems",
-        "Python",
-        "Shell Scripting",
-        "Docker",
-        "Kubernetes",
-        "Data Warehousing",
-        "Distributed Systems",
-        "ETL Pipelines",
-        "Database Migrations",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "MongoDB",
-        "SQL",
-        "Linux",
-        "Operating Systems",
-        "Python",
-        "Shell Scripting",
-        "Docker",
-        "Kubernetes",
-        "Data Warehousing",
-        "Distributed Systems",
-        "ETL Pipelines",
-        "Database Migrations",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2634,16 +1672,11 @@
       "id": "gh-8007613",
       "title": "Technical Services Engineer",
       "level": "Senior",
-      "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Technical Support APAC",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "65821635792747cb77d7bf6edbec7a3c0f65efb777a50f7ea024ede1f77a5fd9",
       "competencies": [
         "java",
@@ -2676,41 +1709,97 @@
         "PHP",
         "AWS"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Performance & Load Testing",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "System Design",
-        "Computer Science Fundamentals",
-        "Root Cause Analysis & Debugging",
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#",
-        "JavaScript"
-      ],
       "facts": {
         "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8445058",
+      "title": "Technical Services Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Technical Support APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "844032f144b340895f32079efbbbd0b5dbcf63a6b55496dda249da16284cef72",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "SQL",
+        "Linux",
+        "Operating Systems",
+        "Python",
+        "Shell Scripting",
+        "Docker",
+        "Kubernetes",
+        "Data Warehousing",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Database Migrations",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8461650",
+      "title": "Technical Services Engineer",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Technical Support APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8461650",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "f5cc49439c1267f3eff3b65e7f8275c8746077710acbd390c6d5e2945f40e387",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "SQL",
+        "Linux",
+        "Operating Systems",
+        "Python",
+        "Shell Scripting",
+        "Docker",
+        "Kubernetes",
+        "Data Warehousing",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Database Migrations",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5
       }
     },
     {
       "id": "gh-8205430",
       "title": "Technical Services Engineer (Weekend working)",
       "level": "Mid-Level",
-      "desc": "Technical Services Engineer (Weekend working) at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Distributed Systems and Root Cause Analysis & Debugging. It asks for 4+ years of experience and a bachelor's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Technical Support APAC",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8205430",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6d48fb8b08137135a5817b58618258f4bab63c3419d8a7d8d26b64181a621589",
       "competencies": [
         "java",
@@ -2740,22 +1829,6 @@
         "PHP",
         "AWS"
       ],
-      "toolsAndTech": [
-        "MongoDB",
-        "Performance & Load Testing",
-        "Distributed Systems",
-        "Root Cause Analysis & Debugging",
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#",
-        "JavaScript",
-        "Node.js",
-        "PHP",
-        "AWS"
-      ],
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s degree"
@@ -2765,16 +1838,11 @@
       "id": "gh-8122748",
       "title": "Technical Staff Engineer - Salesforce",
       "level": "Staff",
-      "desc": "Technical Staff Engineer - Salesforce at MongoDB India, GTM Tech (Gurugram). The posting centres on MongoDB, System Design, CI/CD Pipelines and Release Management, plus 5 more skills. It asks for a bachelor's or master's degree.",
       "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "GTM Tech",
-      "source": "Official MongoDB India Greenhouse job board",
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8122748",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8b02043926b270764183f663c45b1d558e06857ac84f0af92fbee516864225c4",
       "competencies": [
         "aws",
@@ -2783,18 +1851,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "MongoDB",
-        "System Design",
-        "CI/CD Pipelines",
-        "Release Management",
-        "Object-Oriented Design",
-        "AWS",
-        "Azure",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "MongoDB",
         "System Design",
         "CI/CD Pipelines",

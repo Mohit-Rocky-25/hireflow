@@ -7,7 +7,7 @@
   "sector": "FinTech",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://cred.club",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
   "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
@@ -16,17 +16,12 @@
       "id": "lever-913a6616-78c9-4ca3-8c92-67ddea8a80df",
       "title": "fraud analytics engineer",
       "level": "Entry / Fresher",
-      "desc": "fraud analytics engineer at CRED, lending (bengaluru). The posting centres on Machine Learning, SQL and Python. It asks for 1–2 years of experience and a bachelor's degree.",
       "location": "bengaluru",
       "workplaceType": "on-site",
       "team": "lending",
       "department": "data science",
-      "source": "Official CRED Lever job board",
       "sourceUrl": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "27e14c311fd91ba510f16bfbdc3c665ef842a6ce7461a018f4d4d479de11b334",
       "competencies": [
         "python",
@@ -35,12 +30,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "SQL",
-        "Python"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "SQL",
         "Python"

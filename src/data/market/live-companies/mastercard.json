@@ -1,0 +1,15 @@
+{
+  "companyId": "mastercard",
+  "companyName": "Mastercard India",
+  "ats": "workday",
+  "slug": "mastercard/wd1/CorporateCareers",
+  "tier": "MNC",
+  "sector": "GCC / Payments",
+  "headquarters": "Pune / Gurugram",
+  "website": "https://careers.mastercard.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

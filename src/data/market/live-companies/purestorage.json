@@ -1,0 +1,1155 @@
+{
+  "companyId": "purestorage",
+  "companyName": "Everpure (Pure Storage)",
+  "ats": "greenhouse",
+  "slug": "purestorage",
+  "tier": "MNC",
+  "sector": "Data Storage",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://www.purestorage.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 38,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8439952",
+      "title": "Cloud Native Architect, India",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Sales",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8439952",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "06bf9a6162fb6bb75c3f126ce781606aa921b22c392dd2d57586ab06fd6fb4fe",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Feature Engineering",
+        "Kubernetes",
+        "Prometheus",
+        "OAuth2 & JWT",
+        "High Availability & Fault Tolerance",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8239156",
+      "title": "Cloud Native Escalation Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Services & Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8239156",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c1894d8d2b690c651520e59657fd1cf160be4671ce8d4d0f65b344685d49b70f",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Ansible",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8476128",
+      "title": "Devops Engineer",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8476128",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7fba306f5d03b76cec4896405cecee68858134fc844737872d15eeb1206688ba",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Terraform",
+        "Machine Learning",
+        "Prometheus",
+        "Feature Engineering",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Git",
+        "GitHub Actions",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Python",
+        "Ansible",
+        "Grafana"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8176535",
+      "title": "Engineering Manager - Flash Array",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8176535",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "36dd399125dadea6827cc64b56cfed6aa28b2d022a3a89d65e149c20ec6579d6",
+      "competencies": [
+        "java",
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "C",
+        "C++",
+        "Go",
+        "Java"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8174566",
+      "title": "Engineering Manager - Flash Array",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8174566",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7f8ea85bd273774ef48259a3ad92b34fcdfbb9e4630c1e571812a744cebbed8e",
+      "competencies": [
+        "java",
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "C",
+        "C++",
+        "Go",
+        "Java"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8207138",
+      "title": "Engineering Manager, Kernel",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8207138",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b7125aa0db654783d329fe215c038b314282347c7f1f473fbbcefe5da91f9f31",
+      "competencies": [
+        "python",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "CI/CD Pipelines",
+        "C++",
+        "Python",
+        "Distributed Systems",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8475907",
+      "title": "Engineering Manager - Quality Engineering FA File systems",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8475907",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "60a7be35f867f172854c4e3cba9307952ec64e500d4f1df6e18f88163c9717ba",
+      "competencies": [
+        "python",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "High Availability & Fault Tolerance",
+        "Feature Engineering",
+        "Distributed Systems",
+        "Unit Testing",
+        "Python",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-8108426",
+      "title": "GTM Integration Developer - Boomi",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8108426",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "39cf47683f1d74d5cff6cc1ffb4d188e79d98fa30940fbe7eb63ce691020a058",
+      "competencies": [
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8395021",
+      "title": "Lead Architect - Hyperscaler",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8395021",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4b3ba72d8b5d4e8feea455ba41e74b7ad5505fb78e5a47e7bacae150a185de7b",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "C++",
+        "Python"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8023892",
+      "title": "Lead Developer, Portworx Backup",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8023892",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d43a5b98a745922612f812b5a27595f536a7ed04de02d5cf3bb66a09b6360246",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Cloud Architecture",
+        "Docker",
+        "High Availability & Fault Tolerance",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Go",
+        "Python",
+        "MongoDB",
+        "MySQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8382538",
+      "title": "Member of Technical staff, Backend (Product Security)",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8382538",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bcc2b17947b6db7b59c74971729b5830c8147467ca861962e03ff3b10331c8c9",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "ETL Pipelines",
+        "Linux",
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "Object-Oriented Design",
+        "Data Structures",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8273641",
+      "title": "Member of Technical Staff, Backend (Product Security)",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8273641",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "832fd68f6b90471fdfec2aa1af8ad41521f9ef83771808fa353c6699f2986667",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "ETL Pipelines",
+        "Linux",
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "Object-Oriented Design",
+        "Data Structures",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8345505",
+      "title": "Member Of Technical Staff, Datapath Engineering (C,C++)",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8345505",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "392785545e5fa115f7dab49aa81293670c6527ed048ab9c825c04e8cf547fb98",
+      "competencies": [
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C",
+        "C++",
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Algorithms",
+        "Distributed Systems",
+        "Operating Systems",
+        "Linux",
+        "Docker"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8394986",
+      "title": "Member of Technical Staff - Firmware",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8394986",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c8b140d56de0b892f6de59bcd70b78d25d1d7b9a07fa0eb9465440dd45865024",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "Python",
+        "CI/CD Pipelines",
+        "Unit Testing",
+        "Algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8312377",
+      "title": "Member of Technical Staff- Firmware Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8312377",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cba354da6e5d8daf76fe5fc64da3a7d71056767ce376e93db996b187508762b4",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Algorithms",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8418667",
+      "title": "Member of Technical Staff, Flash Blade (AI Infrastructure/Systems)",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8418667",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "62a2f80daafda124d1c9b9fa124751708dcba7ac7ba665a009938dc5a468607f",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Algorithms",
+        "Operating Systems",
+        "Linux",
+        "Docker",
+        "C",
+        "C++",
+        "Python",
+        "Go",
+        "Object-Oriented Programming",
+        "Data Structures",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8280658",
+      "title": "Member of Technical Staff, Platform Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8280658",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7ab5fbe64c0ceb3f8fc0945d4566d07b56daee80f1159ab7b10f9e9a5b688497",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Data Modeling",
+        "Data Encryption & SSL/TLS",
+        "Linux",
+        "C",
+        "Python",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-8276105",
+      "title": "Member of Technical Staff - Platform Engineering",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8276105",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a0dd4f66f0498720db069076d3f55a4e3c225fd24e66b966a3d6a76798974cf",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Generative AI",
+        "Python",
+        "High Availability & Fault Tolerance",
+        "Kafka",
+        "RabbitMQ",
+        "Feature Engineering",
+        "Docker",
+        "Kubernetes",
+        "Prometheus",
+        "Redis",
+        "Go",
+        "Grafana",
+        "Elasticsearch"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8143681",
+      "title": "Member Of Technical Staff, Portworx - Backend Engineering Lead (Go, Kubernetes)",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8143681",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "536b29dc7212768ba4992febbe339216c85c710175d1e87710b90db042d5c2b1",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Docker",
+        "High Availability & Fault Tolerance",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "System Design",
+        "C++",
+        "gRPC",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8190456",
+      "title": "Member of Technical Staff - Quality engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8190456",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "29288508bc7f7969241ed85decba692d7e2264d8cd21108b2a675b95cea29f76",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "High Availability & Fault Tolerance",
+        "Docker",
+        "Python",
+        "Operating Systems",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8190560",
+      "title": "Member of Technical Staff- Quality Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8190560",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ac5b7f02e46cb63365b7ee525240e0f81f4d0441ec364f78a91569f31f7331eb",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "High Availability & Fault Tolerance",
+        "Concurrency & Multithreading",
+        "Memory Profiling & Optimization",
+        "Feature Engineering",
+        "Linux",
+        "Kubernetes",
+        "Python",
+        "OAuth2 & JWT",
+        "Continuous Documentation"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8401469",
+      "title": "Member of Technical Staff - Senior DevOps Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8401469",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "08006a9343813a629aa1e2541bb2b8ab316d182880e4c2232555a51fd40e265d",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Python",
+        "Go",
+        "Java",
+        "Ansible",
+        "Terraform",
+        "Networking Protocols",
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8324417",
+      "title": "Member of Technical Staff - Site Reliability Engineering",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8324417",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "07ecf9412a603334fca7a9f6ad76f35eed4df1392ef0b3c97c39740323852ebc",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Python",
+        "Shell Scripting",
+        "Ansible",
+        "Terraform",
+        "Prometheus",
+        "Grafana",
+        "CI/CD Pipelines",
+        "Kubernetes",
+        "Linux",
+        "Git",
+        "Jenkins",
+        "Docker",
+        "Networking Protocols",
+        "Load Balancing"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8169046",
+      "title": "MTS - Performance Engineering",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8169046",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1892d5dbdee527b039500de1224a9258c93a3b4f47f319353db82ef88589ccef",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Performance & Load Testing",
+        "Linux"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8210473",
+      "title": "Salesforce Developer",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8210473",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b0c9d576f8d72e9aae3a70ef7906874029ab3953876f96b5bb3bdad980aa551e",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8354808",
+      "title": "SDET, Portworx",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8354808",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "57baa540d6313559f08b202a63b9b3f949fd13365b28b4750a1c695adcca0dac",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Kubernetes",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Docker",
+        "Machine Learning",
+        "Go",
+        "CI/CD Pipelines",
+        "Python",
+        "Linux",
+        "EKS",
+        "Azure",
+        "GCP",
+        "AWS",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8130111",
+      "title": "SDET, Portworx",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8130111",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "67a161825289989676a97cb7ac39f7946170ee50e187cf2ff4691eadbc7dab17",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Kubernetes",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Docker",
+        "Machine Learning",
+        "Go",
+        "CI/CD Pipelines",
+        "Python",
+        "Linux",
+        "EKS",
+        "Azure",
+        "GCP",
+        "AWS",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8440467",
+      "title": "Senior Analytics Platform Engineer (React)",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Sales",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8440467",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "76b5304dc7cc5558905b4f240c4b61a97cbbef68df436b886e75018218afe7e1",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Snowflake",
+        "System Design",
+        "Docker",
+        "Linux",
+        "Data Encryption & SSL/TLS",
+        "Networking Protocols",
+        "Terraform",
+        "CI/CD Pipelines",
+        "High Availability & Fault Tolerance",
+        "OAuth2 & JWT",
+        "SQL"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8392873",
+      "title": "Senior Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8392873",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3cd4610f043d959e84eb4ce60d757296b1eec7602cbfebc06e2706a3094b332c",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Distributed Systems",
+        "Grafana",
+        "System Design",
+        "Distributed Tracing"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-8398398",
+      "title": "Senior Engineering Manager, FlashArray Foundation",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398398",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a9775b9b805cc53d200e1fc178a839884bff2601e9008d3f30d28d89f25aceb",
+      "competencies": [
+        "java",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Algorithms",
+        "AWS",
+        "C",
+        "C++",
+        "Java",
+        "Jira & Agile"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8170823",
+      "title": "Senior Manager, Data Product Strategy & Analytics",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Finance",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8170823",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "65e656e6f6f7c5b04af9904c109db9b13f1a0a9ee3235935a88d7a90f315e2d1",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-8212868",
+      "title": "Senior MDM Product Data Analyst (Bangalore, in-person)",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Finance",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8212868",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bccd8ce44ddc9bde8bb30c45f7d230c9e0166f511d59b1cddc734da173707c73",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Generative AI",
+        "Snowflake",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8398553",
+      "title": "Senior Quality Assurance Engineer -Salesforce + CPQ",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398553",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c9efbc40e6cdb8b3fefdf0e599ea16e3131a52d3f86faad7c4af72e30875d5ea",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Postman",
+        "SQL",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8398543",
+      "title": "Senior Quality Assurance Engineer-Zuora",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398543",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4dd80fb99b858c7471ee2eb6e7aa8950d343ad74440a57e7bad3b5eb3e5458cd",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Postman",
+        "SQL",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8179437",
+      "title": "Senior Security Operations Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8179437",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a0e1a29d4ddd0ba8491332d1718f10b77cf95cc0f1a046b6f2c702035bb8ed0",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "Python",
+        "REST APIs",
+        "Prisma",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Operating Systems",
+        "Scalable Logging & Monitoring",
+        "AWS",
+        "Azure",
+        "GCP",
+        "DevSecOps",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8330285",
+      "title": "ServiceNow Platform Support",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330285",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
+      "competencies": [
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "Grafana",
+        "JavaScript",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8330275",
+      "title": "ServiceNow Platform Support",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330275",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
+      "competencies": [
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "Grafana",
+        "JavaScript",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8186109",
+      "title": "Staff Security Operations Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8186109",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "33a646bcf9c463130c1e0381648d83273c1236c9649e63d232173f9cee87c52d",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Python",
+        "Ansible",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "Cybersecurity",
+        "Git",
+        "Unit Testing",
+        "Terraform",
+        "Shell Scripting",
+        "Go"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

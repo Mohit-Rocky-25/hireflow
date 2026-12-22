@@ -7,8 +7,8 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
-  "liveRoleCount": 49,
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 48,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -16,16 +16,11 @@
       "id": "gh-5278551007",
       "title": "Architect, Software Development",
       "level": "Staff",
-      "desc": "Architect, Software Development at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on System Design, Microservices, gRPC and CI/CD Pipelines, plus 11 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5278551007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "672d9693bf695c857f56c83a09de37c02834a78bc69ca4536c23ae570be9da5c",
       "competencies": [
         "java",
@@ -54,92 +49,23 @@
         "Go",
         "Python"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Microservices",
-        "gRPC",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "High Availability & Fault Tolerance",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Java",
-        "Rust",
-        "Go",
-        "Python"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-5263563007",
-      "title": "Escalation Engineer",
-      "level": "Unspecified",
-      "desc": "Escalation Engineer at Zscaler (India), Support (Bangalore, IND). The posting centres on Operating Systems, Linux, Networking Protocols and Data Encryption & SSL/TLS, plus 3 more skills.",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Support",
-      "source": "Official Zscaler (India) Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5263563007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "1c2dde3ba1e6fb1ba03b341b68e0948bbb75c2c2bd611d6a580decd3033b01f3",
-      "competencies": [
-        "python",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Python",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Operating Systems",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Python",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5123489007",
       "title": "Escalation Engineer - ZIA/ZPA",
       "level": "Senior",
-      "desc": "Escalation Engineer - ZIA/ZPA at Zscaler (India), Support (Bangalore, IND; Mohali, IND). The posting centres on Data Encryption & SSL/TLS and Root Cause Analysis & Debugging. It asks for 8+ years of experience and a bachelor's degree.",
       "location": "Bangalore, IND; Mohali, IND",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5123489007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "c19b313d0d921f495405f4ab7e4543e9a4345f596ee407dc099a2899fdc7b527",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Data Encryption & SSL/TLS",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Data Encryption & SSL/TLS",
         "Root Cause Analysis & Debugging"
       ],
@@ -152,16 +78,11 @@
       "id": "gh-5085027007",
       "title": "Escalation Engineer - ZTB",
       "level": "Senior",
-      "desc": "Escalation Engineer - ZTB at Zscaler (India), Support (Bangalore, IND). The posting centres on Machine Learning, Linux, Python and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5085027007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "49511cd919b3bb64e300e0deb58fc45d58b7346591c155df611d3eeba8b96c95",
       "competencies": [
         "python",
@@ -177,15 +98,6 @@
         "OAuth2 & JWT",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Linux",
-        "Python",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -194,16 +106,11 @@
       "id": "gh-5271547007",
       "title": "Manager, Production Engineering",
       "level": "Engineering Manager",
-      "desc": "Manager, Production Engineering at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, System Design, Prometheus and Grafana, plus 8 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Cloud Infrastructure & Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271547007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "02c0be2c305f691b31ad19ed0a1a9b71fe21baab02fe41a3c3e950350ca2b437",
       "competencies": [
         "python",
@@ -225,21 +132,6 @@
         "Feature Engineering",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "System Design",
-        "Prometheus",
-        "Grafana",
-        "Ansible",
-        "Machine Learning",
-        "Python",
-        "Networking Protocols",
-        "Linux",
-        "High Availability & Fault Tolerance",
-        "Feature Engineering",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -248,16 +140,11 @@
       "id": "gh-5279071007",
       "title": "Manager, Software Development Engineering",
       "level": "Engineering Manager",
-      "desc": "Manager, Software Development Engineering at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Microservices, High Availability & Fault Tolerance, Distributed Systems and Machine Learning, plus 10 more skills. It asks for 10+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279071007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "408be8ee5cd0f6a7c7bcb83048eeac0b4f0c4d23295858704bed86254666723c",
       "competencies": [
         "java",
@@ -287,23 +174,6 @@
         "PostgreSQL",
         "Redis"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Microservices",
-        "High Availability & Fault Tolerance",
-        "Distributed Systems",
-        "Machine Learning",
-        "Feature Engineering",
-        "Cloud Architecture",
-        "Go",
-        "Java",
-        "Python",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines",
-        "PostgreSQL",
-        "Redis"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -312,16 +182,11 @@
       "id": "gh-5298619007",
       "title": "Principal DevOps Engineer",
       "level": "Principal",
-      "desc": "Principal DevOps Engineer at Zscaler (India), AI Guard (Bangalore, IND). The posting centres on Cloud Architecture, Kubernetes, Machine Learning and Terraform, plus 11 more skills. It asks for 10+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "AI Guard",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5298619007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ca90bf8c610f48508180baaba6a6d92cac688fc1691c8372d722cf53d1fb051f",
       "competencies": [
         "python",
@@ -351,24 +216,6 @@
         "Site Reliability Engineering",
         "Load Balancing"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cloud Architecture",
-        "Kubernetes",
-        "Machine Learning",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Helm",
-        "Continuous Delivery",
-        "EKS",
-        "Microservices",
-        "Kafka",
-        "Prometheus",
-        "Python",
-        "AWS",
-        "Site Reliability Engineering",
-        "Load Balancing"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -377,16 +224,11 @@
       "id": "gh-5267225007",
       "title": "Principal Machine Learning Engineer",
       "level": "Principal",
-      "desc": "Principal Machine Learning Engineer at Zscaler (India), Exposure Management & Security Operations (Bangalore, IND). The posting centres on Machine Learning, Python, Pandas and Scikit-Learn, plus 11 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Exposure Management & Security Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267225007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6bdc8dc499ab948fd45ed8fd51b877ab52a7e1d150becd691001d34e30d25d9c",
       "competencies": [
         "python",
@@ -412,40 +254,17 @@
         "GCP",
         "MLOps"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Python",
-        "Pandas",
-        "Scikit-Learn",
-        "PyTorch",
-        "SQL",
-        "Feature Engineering",
-        "Natural Language Processing",
-        "Generative AI",
-        "Deep Learning",
-        "Operating Systems",
-        "AWS",
-        "Azure",
-        "GCP",
-        "MLOps"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5233066007",
       "title": "Principal Software Development Engineer - Agentic Systems",
       "level": "Principal",
-      "desc": "Principal Software Development Engineer - Agentic Systems at Zscaler (India), Exposure Management & Security Operations (Bangalore, IND). The posting centres on Machine Learning, Cybersecurity, OAuth2 & JWT and Prometheus, plus 9 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Exposure Management & Security Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5233066007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "3f2c3afc745dec498d8543e70409d1e313815a9d1fe6d49d13ddd0160ec33174",
       "competencies": [
         "aws",
@@ -470,38 +289,17 @@
         "Serverless",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Cybersecurity",
-        "OAuth2 & JWT",
-        "Prometheus",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Microservices",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Natural Language Processing",
-        "Serverless",
-        "Computer Science Fundamentals"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5271579007",
       "title": "Principal Software Development Engineer (Backend Dev - C/Linux)",
       "level": "Principal",
-      "desc": "Principal Software Development Engineer (Backend Dev - C/Linux) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Linux, Machine Learning, Linux Kernel & Systems Programming and C, plus 4 more skills. It asks for 10+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271579007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bb6a869f85d4c4b8da5ca6f0449f69ee722fb6d75bf740d07dd575ebb0b18e5f",
       "competencies": [
         "aws",
@@ -509,17 +307,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Linux",
-        "Machine Learning",
-        "Linux Kernel & Systems Programming",
-        "C",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Linux",
         "Machine Learning",
         "Linux Kernel & Systems Programming",
@@ -537,16 +324,11 @@
       "id": "gh-4989978007",
       "title": "Principal Software Development Engineer - Rust",
       "level": "Principal",
-      "desc": "Principal Software Development Engineer - Rust at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Rust, Asynchronous Programming and High Availability & Fault Tolerance, plus 9 more skills. It asks for 14+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/4989978007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5a854afa2462e2c556e7a6cded7bd71812953f78a26de942318b8e61292c079d",
       "competencies": [
         "golang",
@@ -570,22 +352,6 @@
         "Networking Protocols",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Rust",
-        "Asynchronous Programming",
-        "High Availability & Fault Tolerance",
-        "gRPC",
-        "Machine Learning",
-        "Linux",
-        "CI/CD Pipelines",
-        "System Design",
-        "C++",
-        "Go",
-        "Networking Protocols",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 14
       }
@@ -594,16 +360,11 @@
       "id": "gh-5043560007",
       "title": "Principal Software Development Engineer - Rust",
       "level": "Principal",
-      "desc": "Principal Software Development Engineer - Rust at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Rust, Asynchronous Programming and High Availability & Fault Tolerance, plus 9 more skills. It asks for 14+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5043560007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "7c5ade1f4fd48e2eb2478f3ca226baf19bdaba55639e521c1369251236f01929",
       "competencies": [
         "golang",
@@ -627,22 +388,6 @@
         "Networking Protocols",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Rust",
-        "Asynchronous Programming",
-        "High Availability & Fault Tolerance",
-        "gRPC",
-        "Machine Learning",
-        "Linux",
-        "CI/CD Pipelines",
-        "System Design",
-        "C++",
-        "Go",
-        "Networking Protocols",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 14
       }
@@ -651,16 +396,11 @@
       "id": "gh-5271559007",
       "title": "Production Engineer (SRE/Dev - Python)",
       "level": "Mid-Level",
-      "desc": "Production Engineer (SRE/Dev - Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 2–3 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Cloud Infrastructure & Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271559007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "49592e69ba35440b030526787b7d8bcecf6accb6525ba7387b9bb9aedb577c19",
       "competencies": [
         "python",
@@ -688,24 +428,6 @@
         "Networking Protocols",
         "Linux"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "Python",
-        "Prometheus",
-        "System Design",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Go",
-        "Grafana",
-        "Distributed Tracing",
-        "Ansible",
-        "Machine Learning",
-        "C++",
-        "Networking Protocols",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 3
@@ -715,16 +437,11 @@
       "id": "gh-5297253007",
       "title": "Product Support Engineer III - ZTB (SDWAN)",
       "level": "Senior",
-      "desc": "Product Support Engineer III - ZTB (SDWAN) at Zscaler (India), Support (Bangalore, IND). The posting centres on Machine Learning, Linux, Python and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 6+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Support",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5297253007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "cffbe6119bea6a2910a76d2321a7b106b15f2fd7ff40f30afd0d3911a88b7ca5",
       "competencies": [
         "python",
@@ -740,15 +457,6 @@
         "OAuth2 & JWT",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Linux",
-        "Python",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 6
       }
@@ -757,16 +465,11 @@
       "id": "gh-5306440007",
       "title": "Senior Manager, Software Development Engineering",
       "level": "Engineering Manager",
-      "desc": "Senior Manager, Software Development Engineering at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on System Design, Machine Learning, Distributed Systems and Rust, plus 3 more skills. It asks for 14+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5306440007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-07T11:13:03.027Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6ab39e9f5444f9afc7c4ce5cb57bc52780174c7ff09e19a413ed677db0e0339b",
       "competencies": [
         "ml",
@@ -774,16 +477,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "System Design",
-        "Machine Learning",
-        "Distributed Systems",
-        "Rust",
-        "C",
-        "Microservices",
-        "Linux"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "System Design",
         "Machine Learning",
         "Distributed Systems",
@@ -800,16 +493,11 @@
       "id": "gh-5189381007",
       "title": "Senior Manager, Software Development Engineering (Backend - Java)",
       "level": "Engineering Manager",
-      "desc": "Senior Manager, Software Development Engineering (Backend - Java) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Java, OAuth2 & JWT, System Design and AWS, plus 8 more skills. It asks for 12+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5189381007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f17c7a8bf0b9e1ceb2836bd0aecbcfe434720efbf74656be1439e31246230afe",
       "competencies": [
         "java",
@@ -833,21 +521,6 @@
         "Cybersecurity",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "OAuth2 & JWT",
-        "System Design",
-        "AWS",
-        "GCP",
-        "Machine Learning",
-        "Docker",
-        "Kubernetes",
-        "Spring Boot",
-        "High Availability & Fault Tolerance",
-        "Cybersecurity",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 12
       }
@@ -856,16 +529,11 @@
       "id": "gh-5290020007",
       "title": "Senior Principal Engineer – Agentic AI & Distributed Systems",
       "level": "Principal",
-      "desc": "Senior Principal Engineer – Agentic AI & Distributed Systems at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Python, Java and Go, plus 6 more skills. It asks for 12+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5290020007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "cb5fbeb842bc3d5459bc5a17d926913cc998ec1dd07f6e9f84d97d54b2020d97",
       "competencies": [
         "java",
@@ -887,37 +555,48 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Python",
-        "Java",
-        "Go",
-        "High Availability & Fault Tolerance",
-        "State Management",
-        "Feature Engineering",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-5298643007",
+      "title": "Senior Software Development Engineer",
+      "level": "Senior",
+      "location": "Bangalore, IND; Mohali, IND",
+      "workplaceType": "unspecified",
+      "department": "AI Agents",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5298643007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "fb240b239f8d441a07e4c2f6d2c4c3171adc89ce2af11fdb281856f0f5c1fc1d",
+      "competencies": [
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "gRPC",
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Integration Testing",
+        "Microservices",
+        "Docker",
+        "Kubernetes"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     },
     {
       "id": "gh-5278559007",
       "title": "Senior Software Development Engineer",
       "level": "Senior",
-      "desc": "Senior Software Development Engineer at Zscaler (India), IT Data Strategy (Bangalore, IND). The posting centres on Machine Learning, Python, Object-Oriented Design and Natural Language Processing, plus 7 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "IT Data Strategy",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5278559007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "14472f96bcf4b7a7dea0a915b0ee12010dec6e259e1b5f9f89a6f74ae440988d",
       "competencies": [
         "python",
@@ -941,82 +620,19 @@
         "CI/CD Pipelines",
         "NoSQL Architecture"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Python",
-        "Object-Oriented Design",
-        "Natural Language Processing",
-        "Generative AI",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Docker",
-        "CI/CD Pipelines",
-        "NoSQL Architecture"
-      ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-5298643007",
-      "title": "Senior Software Development Engineer",
-      "level": "Senior",
-      "desc": "Senior Software Development Engineer at Zscaler (India), AI Agents (Bangalore, IND; Mohali, IND). The posting centres on gRPC, OAuth2 & JWT, Machine Learning and Integration Testing, plus 3 more skills. It asks for 3+ years of experience.",
-      "location": "Bangalore, IND; Mohali, IND",
-      "workplaceType": "unspecified",
-      "department": "AI Agents",
-      "source": "Official Zscaler (India) Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5298643007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "fb240b239f8d441a07e4c2f6d2c4c3171adc89ce2af11fdb281856f0f5c1fc1d",
-      "competencies": [
-        "kubernetes",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "gRPC",
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Integration Testing",
-        "Microservices",
-        "Docker",
-        "Kubernetes"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "gRPC",
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Integration Testing",
-        "Microservices",
-        "Docker",
-        "Kubernetes"
-      ],
-      "facts": {
-        "yearsMin": 3
       }
     },
     {
       "id": "gh-5174334007",
       "title": "Senior Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Natural Language Processing, Machine Learning, Grafana and Go, plus 6 more skills. It asks for 5–8 years of experience and a master's degree.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5174334007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bccdc6b56d5d36ef13437785bf4bbb946ab5d2adb865834026264704e7033771",
       "competencies": [
         "java",
@@ -1039,19 +655,6 @@
         "PostgreSQL",
         "Operating Systems"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Natural Language Processing",
-        "Machine Learning",
-        "Grafana",
-        "Go",
-        "Java",
-        "Distributed Systems",
-        "gRPC",
-        "Message Queuing Patterns",
-        "PostgreSQL",
-        "Operating Systems"
-      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
@@ -1059,19 +662,46 @@
       }
     },
     {
-      "id": "gh-5253933007",
+      "id": "gh-5267726007",
       "title": "Senior Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Cybersecurity, C, C++ and Linux, plus 7 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267726007",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "90a31d716fe2212e1a0ef55ea17e636a0d00ed9bc3edb8bf54b630ae3e1fb4ea",
+      "competencies": [
+        "java",
+        "golang",
+        "typescript",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Machine Learning",
+        "Go",
+        "Java",
+        "C++",
+        "Rust",
+        "JavaScript",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-5253933007",
+      "title": "Senior Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253933007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a4ac6580453a4cf42468da57d75d867b9f2c3f64ea5bc8eb96b369433ccdc4e4",
       "competencies": [
         "kubernetes",
@@ -1093,86 +723,19 @@
         "Kubernetes",
         "Unit Testing"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cybersecurity",
-        "C",
-        "C++",
-        "Linux",
-        "Distributed Systems",
-        "Machine Learning",
-        "Networking Protocols",
-        "Continuous Documentation",
-        "Docker",
-        "Kubernetes",
-        "Unit Testing"
-      ],
       "facts": {
         "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-5267726007",
-      "title": "Senior Staff Software Development Engineer",
-      "level": "Staff",
-      "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Cloud Architecture, Machine Learning, Go and Java, plus 4 more skills. It asks for 10+ years of experience.",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267726007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "90a31d716fe2212e1a0ef55ea17e636a0d00ed9bc3edb8bf54b630ae3e1fb4ea",
-      "competencies": [
-        "java",
-        "golang",
-        "typescript",
-        "aws",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Architecture",
-        "Machine Learning",
-        "Go",
-        "Java",
-        "C++",
-        "Rust",
-        "JavaScript",
-        "Feature Engineering"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Cloud Architecture",
-        "Machine Learning",
-        "Go",
-        "Java",
-        "C++",
-        "Rust",
-        "JavaScript",
-        "Feature Engineering"
-      ],
-      "facts": {
-        "yearsMin": 10
       }
     },
     {
       "id": "gh-5210725007",
       "title": "Senior Staff Software Development Engineer - Rust + Networking",
       "level": "Staff",
-      "desc": "Senior Staff Software Development Engineer - Rust + Networking at Zscaler (India), Zero Trust Exchange (Bangalore, IND; Hyderabad, IND; Mohali, IND; Pune, IND). The posting centres on gRPC, ETL Pipelines, Grafana and Concurrency & Multithreading, plus 5 more skills.",
       "location": "Bangalore, IND; Hyderabad, IND; Mohali, IND; Pune, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5210725007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "fb22fa65f88a1d14259db6f68eb50ea4c21dd67c754831ae722e55c7e950b951",
       "competencies": [
         "ml",
@@ -1191,49 +754,23 @@
         "Linux Kernel & Systems Programming",
         "Feature Engineering"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "gRPC",
-        "ETL Pipelines",
-        "Grafana",
-        "Concurrency & Multithreading",
-        "Machine Learning",
-        "C++",
-        "Rust",
-        "Linux Kernel & Systems Programming",
-        "Feature Engineering"
-      ],
       "facts": {}
     },
     {
       "id": "gh-4959956007",
       "title": "Senior Staff Software Engineer - C and IPSec",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer - C and IPSec at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, C, Networking Protocols and Data Encryption & SSL/TLS, plus 2 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/4959956007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-18T05:28:33.632Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "16f1823bb7185a825df00d86806448e7cd81453e5b64d6357037fe70d957ee2a",
       "competencies": [
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "C",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "Load Balancing",
-        "System Design"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
         "C",
         "Networking Protocols",
@@ -1249,16 +786,11 @@
       "id": "gh-5271549007",
       "title": "Sr Production Engineer (SRE / Dev-Python)",
       "level": "Senior",
-      "desc": "Sr Production Engineer (SRE / Dev-Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 3–5 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Cloud Infrastructure & Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271549007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "078f853fdb2a73e9b82b5047e94eff94e7e6d2644778d8ea93184a423588a98a",
       "competencies": [
         "python",
@@ -1286,24 +818,6 @@
         "Networking Protocols",
         "Linux"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "Python",
-        "Prometheus",
-        "System Design",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Go",
-        "Grafana",
-        "Distributed Tracing",
-        "Ansible",
-        "Machine Learning",
-        "C++",
-        "Networking Protocols",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
@@ -1313,32 +827,17 @@
       "id": "gh-5271582007",
       "title": "Sr. Software Development Engineer (Backend Dev - C)",
       "level": "Senior",
-      "desc": "Sr. Software Development Engineer (Backend Dev - C) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on C, Data Structures, Linux and Operating Systems, plus 3 more skills. It asks for 3+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271582007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e36069f233baae6d06a7ffdf0b6fb63703dfb0b53b8803756109abfccbc18f08",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "C",
-        "Data Structures",
-        "Linux",
-        "Operating Systems",
-        "Git",
-        "Computer Science Fundamentals",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "C",
         "Data Structures",
         "Linux",
@@ -1355,16 +854,11 @@
       "id": "gh-5267221007",
       "title": "Sr. Software Development Engineer - Java/ Agentic AI/ Big Data",
       "level": "Senior",
-      "desc": "Sr. Software Development Engineer - Java/ Agentic AI/ Big Data at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Java, ETL Pipelines, Feature Engineering and State Management, plus 10 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267221007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5f15085a8c7d8824c6c746430a24fc60609bdb073e5a6b291055d30091ef4918",
       "competencies": [
         "java",
@@ -1391,39 +885,17 @@
         "Generative AI",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "ETL Pipelines",
-        "Feature Engineering",
-        "State Management",
-        "Prometheus",
-        "Machine Learning",
-        "Spring Boot",
-        "Redis",
-        "Azure",
-        "Distributed Systems",
-        "GCP",
-        "AWS",
-        "Generative AI",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5253921007",
       "title": "Sr. Staff Engineer - DevOps",
       "level": "Staff",
-      "desc": "Sr. Staff Engineer - DevOps at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, GCP, Azure and Kubernetes, plus 11 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253921007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8686ccb16276b1bdfaaacf67292dfe23f7bd2c841fda3af51fbe355b7e3f45f2",
       "competencies": [
         "aws",
@@ -1449,40 +921,17 @@
         "Grafana",
         "Feature Engineering"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "GCP",
-        "Azure",
-        "Kubernetes",
-        "Terraform",
-        "Helm",
-        "CI/CD Pipelines",
-        "Ansible",
-        "DevSecOps",
-        "Machine Learning",
-        "Jenkins",
-        "Load Balancing",
-        "Prometheus",
-        "Grafana",
-        "Feature Engineering"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5318468007",
       "title": "Sr. Staff Site Reliability Engineer (SRE / Dev-Python)",
       "level": "Staff",
-      "desc": "Sr. Staff Site Reliability Engineer (SRE / Dev-Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 7–11 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Cloud Infrastructure & Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5318468007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-18T05:28:33.632Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "185f2c8b2354cfb93d0adc61c454c72779cbf28ec91f36c0745a5a86ad7836b2",
       "competencies": [
         "python",
@@ -1510,24 +959,6 @@
         "Networking Protocols",
         "Linux"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "Python",
-        "Prometheus",
-        "System Design",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Go",
-        "Grafana",
-        "Distributed Tracing",
-        "Ansible",
-        "Machine Learning",
-        "C++",
-        "Networking Protocols",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 7,
         "yearsMax": 11
@@ -1537,16 +968,11 @@
       "id": "gh-5253925007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
       "competencies": [
         "java",
@@ -1566,33 +992,17 @@
         "Docker",
         "Kubernetes"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5271588007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Ansible, Machine Learning and Python, plus 5 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271588007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9543e3a32a1a641ae782bd8e646fd4727ed7f3241759bdfdf1b00e5f81a2faed",
       "competencies": [
         "python",
@@ -1613,18 +1023,6 @@
         "Feature Engineering",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Ansible",
-        "Machine Learning",
-        "Python",
-        "Go",
-        "Linux",
-        "Networking Protocols",
-        "Feature Engineering",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1633,16 +1031,11 @@
       "id": "gh-5287169007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Microservices, Unit Testing, Docker and Kubernetes, plus 11 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5287169007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "3526419d9c503433201aede8bb0d655dea487f2620dc397461479d9bf0f1680d",
       "competencies": [
         "java",
@@ -1673,40 +1066,17 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Microservices",
-        "Unit Testing",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Grafana",
-        "Machine Learning",
-        "Java",
-        "Go",
-        "Rust",
-        "Enterprise Integration Patterns",
-        "Kafka",
-        "RabbitMQ",
-        "AWS",
-        "Azure"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5287177007",
       "title": "Sr. Staff Software Development Engineer (Backend Dev - C/Linux)",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer (Backend Dev - C/Linux) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Linux, Machine Learning, Linux Kernel & Systems Programming and C, plus 4 more skills. It asks for 7+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5287177007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a31b78aff805910afeef43bc176375f448edb302dc00e7249fad803ab699cafc",
       "competencies": [
         "aws",
@@ -1714,17 +1084,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Linux",
-        "Machine Learning",
-        "Linux Kernel & Systems Programming",
-        "C",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Linux",
         "Machine Learning",
         "Linux Kernel & Systems Programming",
@@ -1742,16 +1101,11 @@
       "id": "gh-5324364007",
       "title": "Sr. Staff Software Development Engineer (C/C++/Linux/Networking)",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer (C/C++/Linux/Networking) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on C++, Linux, OAuth2 & JWT and Performance & Load Testing, plus 11 more skills. It asks for 7+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5324364007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "3bd11c1276dd82d15ef72c9082b4166d5258bf76c50513cb7d1d51efc78cf0aa",
       "competencies": [
         "python",
@@ -1778,24 +1132,6 @@
         "Prometheus",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "C++",
-        "Linux",
-        "OAuth2 & JWT",
-        "Performance & Load Testing",
-        "Machine Learning",
-        "Data Encryption & SSL/TLS",
-        "Zero Trust Security",
-        "Networking Protocols",
-        "Distributed Systems",
-        "Python",
-        "CI/CD Pipelines",
-        "Grafana",
-        "Message Queuing Patterns",
-        "Prometheus",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -1804,16 +1140,11 @@
       "id": "gh-5312770007",
       "title": "Sr. Staff Software Development Engineer - Go + Microservices",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer - Go + Microservices at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Go, Microservices, Python and AWS, plus 11 more skills. It asks for 8+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5312770007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5d4cac77c056444778b0bcdf3c43c84d35c9e2eed28e40672fc71278cf86c932",
       "competencies": [
         "python",
@@ -1841,24 +1172,6 @@
         "Natural Language Processing",
         "Generative AI"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Go",
-        "Microservices",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Continuous Delivery",
-        "Feature Engineering",
-        "CI/CD Pipelines",
-        "Vulnerability Scanning",
-        "Zero Trust Security",
-        "Data Encryption & SSL/TLS",
-        "REST APIs",
-        "Natural Language Processing",
-        "Generative AI"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -1867,16 +1180,11 @@
       "id": "gh-5279075007",
       "title": "Sr. Staff Software Development Engineer - Go + Networking",
       "level": "Staff",
-      "desc": "Sr. Staff Software Development Engineer - Go + Networking at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Unit Testing, Linux, Networking Protocols and Go, plus 8 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279075007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9764b8609288e19b893bc4fec3b61e5b77769c06787503cf61191e5181cebfe2",
       "competencies": [
         "python",
@@ -1900,21 +1208,6 @@
         "Kubernetes",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Unit Testing",
-        "Linux",
-        "Networking Protocols",
-        "Go",
-        "Python",
-        "Machine Learning",
-        "Data Encryption & SSL/TLS",
-        "AWS",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 9,
         "degree": "Bachelor’s or Master’s degree"
@@ -1924,16 +1217,11 @@
       "id": "gh-5267233007",
       "title": "Staff Integration Engineer (Security Platform and Data Pipelines)",
       "level": "Staff",
-      "desc": "Staff Integration Engineer (Security Platform and Data Pipelines) at Zscaler (India), Exposure Management & Security Operations (Bangalore, IND). The posting centres on ETL Pipelines, Cybersecurity, Prisma and Web Security & OWASP, plus 6 more skills. It asks for 5–8 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Exposure Management & Security Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267233007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8bbf02f086c28d8eb85afdbba3089b7bbb630777a0aac816baa8c79489cf9ea0",
       "competencies": [
         "python",
@@ -1954,19 +1242,6 @@
         "OAuth2 & JWT",
         "Vulnerability Scanning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "Cybersecurity",
-        "Prisma",
-        "Web Security & OWASP",
-        "DevSecOps",
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "OAuth2 & JWT",
-        "Vulnerability Scanning"
-      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8
@@ -1976,16 +1251,11 @@
       "id": "gh-5271551007",
       "title": "Staff Production Engineer (SRE / Dev-Python)",
       "level": "Staff",
-      "desc": "Staff Production Engineer (SRE / Dev-Python) at Zscaler (India), Cloud Infrastructure & Operations (Bangalore, IND). The posting centres on Site Reliability Engineering, Python, Prometheus and System Design, plus 11 more skills. It asks for 5–7 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Cloud Infrastructure & Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271551007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9a1c47558c56255904e86349e082562371945de1eb3a9d511ca5abb4d8223bbd",
       "competencies": [
         "python",
@@ -2013,24 +1283,6 @@
         "Networking Protocols",
         "Linux"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "Python",
-        "Prometheus",
-        "System Design",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Go",
-        "Grafana",
-        "Distributed Tracing",
-        "Ansible",
-        "Machine Learning",
-        "C++",
-        "Networking Protocols",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 7
@@ -2040,16 +1292,11 @@
       "id": "gh-5267720007",
       "title": "Staff Security Researcher, Exposure Management",
       "level": "Staff",
-      "desc": "Staff Security Researcher, Exposure Management at Zscaler (India), Exposure Management & Security Operations (Bangalore, IND). The posting centres on Web Security & OWASP, Data Modeling, Machine Learning and SQL, plus 2 more skills. It asks for 5–8 years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Exposure Management & Security Operations",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267720007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bd5867d17007c045e3a58d5def5cf85f7e1a371d84393897db33f14ba9bb7893",
       "competencies": [
         "python",
@@ -2066,86 +1313,60 @@
         "Python",
         "Vulnerability Scanning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Web Security & OWASP",
-        "Data Modeling",
-        "Machine Learning",
-        "SQL",
-        "Python",
-        "Vulnerability Scanning"
-      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8
       }
     },
     {
-      "id": "gh-5208398007",
+      "id": "gh-5279066007",
       "title": "Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on CI/CD Pipelines, Machine Learning, C++ and JavaScript, plus 7 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5208398007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "07ead0ffc9491474f355bec152e9aba29bf4e54dc7a21d4c67feeeeb1145db3b",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279066007",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "d520288af8481c81b60caaa22aec24762bf046f0187a25d07f75c79a4b794b69",
       "competencies": [
-        "typescript",
+        "java",
+        "golang",
         "aws",
         "kubernetes",
         "ml",
         "devops",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "CI/CD Pipelines",
         "Machine Learning",
-        "C++",
-        "JavaScript",
-        "TypeScript",
-        "gRPC",
-        "WebSockets",
-        "Webpack & Vite",
-        "Monorepo Tooling",
+        "Java",
+        "Go",
+        "Docker",
+        "Kubernetes",
         "AWS",
-        "Kubernetes"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "Feature Engineering",
+        "Natural Language Processing",
         "CI/CD Pipelines",
-        "Machine Learning",
-        "C++",
-        "JavaScript",
-        "TypeScript",
-        "gRPC",
-        "WebSockets",
-        "Webpack & Vite",
-        "Monorepo Tooling",
-        "AWS",
-        "Kubernetes"
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5
+      }
     },
     {
       "id": "gh-5279068007",
       "title": "Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Microservices, Terraform and Go, plus 11 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279068007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "4ccae4bf0f1137703cc2dd429aee62a4f1192896abf65ebecb3a27b3746fa3db",
       "competencies": [
         "java",
@@ -2175,118 +1396,56 @@
         "Zero Trust Security",
         "Cloud Architecture"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Microservices",
-        "Terraform",
-        "Go",
-        "Python",
-        "Java",
-        "Continuous Delivery",
-        "Machine Learning",
-        "Prometheus",
-        "Grafana",
-        "Distributed Tracing",
-        "DevSecOps",
-        "Natural Language Processing",
-        "Zero Trust Security",
-        "Cloud Architecture"
-      ],
       "facts": {}
     },
     {
-      "id": "gh-5279066007",
+      "id": "gh-5208398007",
       "title": "Staff Software Development Engineer",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Machine Learning, Java, Go and Docker, plus 10 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279066007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "d520288af8481c81b60caaa22aec24762bf046f0187a25d07f75c79a4b794b69",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5208398007",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "07ead0ffc9491474f355bec152e9aba29bf4e54dc7a21d4c67feeeeb1145db3b",
       "competencies": [
-        "java",
-        "golang",
+        "typescript",
         "aws",
         "kubernetes",
         "ml",
         "devops",
-        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning",
-        "Java",
-        "Go",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Natural Language Processing",
         "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning",
-        "Java",
-        "Go",
-        "Docker",
-        "Kubernetes",
+        "C++",
+        "JavaScript",
+        "TypeScript",
+        "gRPC",
+        "WebSockets",
+        "Webpack & Vite",
+        "Monorepo Tooling",
         "AWS",
-        "GCP",
-        "Azure",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Natural Language Processing",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
+        "Kubernetes"
       ],
-      "facts": {
-        "yearsMin": 5
-      }
+      "facts": {}
     },
     {
       "id": "gh-5287171007",
       "title": "Staff Software Development Engineer (Backend Dev - C/Linux)",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer (Backend Dev - C/Linux) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Linux, Real-Time Analytics, C and Data Structures, plus 3 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5287171007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6c488ec1fc9a8e0d70af3763f98a94cbad95d90951b736cd3728f3cfde5391dc",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Linux",
-        "Real-Time Analytics",
-        "C",
-        "Data Structures",
-        "Algorithms",
-        "Operating Systems",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Linux",
         "Real-Time Analytics",
         "C",
@@ -2303,16 +1462,11 @@
       "id": "gh-5184112007",
       "title": "Staff Software Development Engineer (Browser Dev + Android)",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer (Browser Dev + Android) at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Android Development, Machine Learning, Kotlin and Data Encryption & SSL/TLS.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5184112007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "7a934c801b4bd220392b3848c1e1d4702f886540584e10bac273aec25c883b1d",
       "competencies": [
         "ml",
@@ -2325,29 +1479,17 @@
         "Kotlin",
         "Data Encryption & SSL/TLS"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Android Development",
-        "Machine Learning",
-        "Kotlin",
-        "Data Encryption & SSL/TLS"
-      ],
       "facts": {}
     },
     {
       "id": "gh-5208411007",
       "title": "Staff Software Development Engineer - Golang/Python + Networking",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer - Golang/Python + Networking at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Go, Python, Unit Testing and Linux, plus 8 more skills. It asks for 7+ years of experience and a bachelor's or master's degree.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5208411007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5400b85c1626f45ccfeb5876a2854b80e4b5fe6fef51e1926b3238a5fa509aad",
       "competencies": [
         "python",
@@ -2371,21 +1513,6 @@
         "Kubernetes",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Go",
-        "Python",
-        "Unit Testing",
-        "Linux",
-        "Networking Protocols",
-        "Machine Learning",
-        "Data Encryption & SSL/TLS",
-        "AWS",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s or Master’s degree"
@@ -2395,16 +1522,11 @@
       "id": "gh-5242482007",
       "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer - Java/Go + Distributed Systems at Zscaler (India), Zero Trust Exchange (Bangalore, IND; Hyderabad, IND). The posting centres on Java, Distributed Systems, Prometheus and CI/CD Pipelines, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND; Hyderabad, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242482007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "36745c7713e5d330db67cd2938482c1e07283966b5fe73ef04c282878899f04f",
       "competencies": [
         "java",
@@ -2433,24 +1555,6 @@
         "Terraform",
         "Ansible"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "Distributed Systems",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "Microservices",
-        "SQL",
-        "Data Modeling",
-        "System Design",
-        "PostgreSQL",
-        "Redis",
-        "Terraform",
-        "Ansible"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2459,16 +1563,11 @@
       "id": "gh-5242480007",
       "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer - Java/Go + Distributed Systems at Zscaler (India), Zero Trust Exchange (Bangalore, IND; Hyderabad, IND). The posting centres on Java, Distributed Systems, Prometheus and CI/CD Pipelines, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bangalore, IND; Hyderabad, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242480007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f0a3c29cff5e5d9297e87df4d83b51093867792bb855b979e808c13198f4c659",
       "competencies": [
         "java",
@@ -2497,24 +1596,6 @@
         "Terraform",
         "Ansible"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "Distributed Systems",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "Microservices",
-        "SQL",
-        "Data Modeling",
-        "System Design",
-        "PostgreSQL",
-        "Redis",
-        "Terraform",
-        "Ansible"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2523,16 +1604,11 @@
       "id": "gh-5278549007",
       "title": "Staff Software Development Engineer - Java + Microservices",
       "level": "Staff",
-      "desc": "Staff Software Development Engineer - Java + Microservices at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Java, Microservices, Prometheus and CI/CD Pipelines, plus 11 more skills. It asks for 6+ years of experience and a bachelor's degree.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5278549007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ad7bd634f4b74f3e8a66a51b2e646a987fd1d34a80458fbb54b45cb2df13edb3",
       "competencies": [
         "java",
@@ -2562,24 +1638,6 @@
         "Terraform",
         "Ansible"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "Microservices",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "Kubernetes",
-        "Apache Spark",
-        "Kafka",
-        "Real-Time Analytics",
-        "Elasticsearch",
-        "Distributed Systems",
-        "PostgreSQL",
-        "Redis",
-        "Terraform",
-        "Ansible"
-      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Bachelor’s degree"
@@ -2589,33 +1647,17 @@
       "id": "gh-5184110007",
       "title": "Staff Software Engineer, Windows Endpoint Agent & Browser Integration",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Windows Endpoint Agent & Browser Integration at Zscaler (India), Square X (Bangalore, IND). The posting centres on Data Encryption & SSL/TLS, Zero Trust Security, Linux Kernel & Systems Programming and OAuth2 & JWT, plus 4 more skills.",
       "location": "Bangalore, IND",
       "workplaceType": "unspecified",
       "department": "Square X",
-      "source": "Official Zscaler (India) Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5184110007",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f7bc9cb4616e26314fbb6d1acbad8ebe2faf072c4c1dce52a5c5e220762220f0",
       "competencies": [
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Data Encryption & SSL/TLS",
-        "Zero Trust Security",
-        "Linux Kernel & Systems Programming",
-        "OAuth2 & JWT",
-        "gRPC",
-        "C++",
-        "Rust",
-        "C#"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Data Encryption & SSL/TLS",
         "Zero Trust Security",
         "Linux Kernel & Systems Programming",

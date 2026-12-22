@@ -7,7 +7,7 @@
   "sector": "Smart Lock Screen & AI Content",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://glance.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-8054888",
       "title": "SDE III - Data Engineering",
       "level": "Senior",
-      "desc": "SDE III - Data Engineering at Glance, Glance AI - Tech (Bangalore). The posting centres on Generative AI, Machine Learning, Statistical Analysis & A/B Testing and Feature Engineering, plus 11 more skills. It asks for 6–10 years of experience.",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Glance AI - Tech",
-      "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8054888",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "7f41667c0907c7192c36445955fe04d86643910f608129af1512ee7eebc87bd3",
       "competencies": [
         "java",
@@ -54,24 +49,6 @@
         "Grafana",
         "CI/CD Pipelines"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
-        "ETL Pipelines",
-        "System Design",
-        "Big Data Technologies",
-        "Kafka",
-        "Airflow",
-        "Data Modeling",
-        "MLOps",
-        "SQL",
-        "Prometheus",
-        "Grafana",
-        "CI/CD Pipelines"
-      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
@@ -81,16 +58,11 @@
       "id": "gh-8476121",
       "title": "SDET II (Japan Market)",
       "level": "Mid-Level",
-      "desc": "SDET II (Japan Market) at Glance, Highlights - Tech & DS (Bangalore, Karnataka, India). The posting centres on Generative AI, Machine Learning, Distributed Systems and End-to-End Testing, plus 4 more skills. It asks for a bachelor's degree.",
       "location": "Bangalore, Karnataka, India",
       "workplaceType": "unspecified",
       "department": "Highlights - Tech & DS",
-      "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8476121",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2249f4a1a367d12101b5837b4268ab0c58f26a670e93e6328ff84cce2323c09a",
       "competencies": [
         "java",
@@ -118,21 +90,6 @@
         "SQL",
         "Jira & Agile"
       ],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "Distributed Systems",
-        "End-to-End Testing",
-        "Integration Testing",
-        "Postman",
-        "Jira",
-        "Computer Science Fundamentals",
-        "Java",
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Jira & Agile"
-      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -141,16 +98,11 @@
       "id": "gh-8300089",
       "title": "Staff Engineer – Ad Monetization",
       "level": "Staff",
-      "desc": "Staff Engineer – Ad Monetization at Glance, Highlights - Tech & DS (Bengaluru). The posting centres on Generative AI, Machine Learning, Android Development and HTML5, plus 11 more skills.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Highlights - Tech & DS",
-      "source": "Official Glance Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8300089",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "154d4884ecd6b3dd4897573c83be7ecbf55638149a77124c10a5b8966b2b19ee",
       "competencies": [
         "java",
@@ -184,23 +136,6 @@
       ],
       "preferredSkills": [
         "Security Compliance"
-      ],
-      "toolsAndTech": [
-        "Generative AI",
-        "Machine Learning",
-        "Android Development",
-        "HTML5",
-        "Distributed Systems",
-        "Java",
-        "Spring Boot",
-        "Memory Profiling & Optimization",
-        "Python",
-        "GCP",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "Kafka",
-        "Big Data Technologies",
-        "Continuous Documentation"
       ],
       "facts": {}
     }

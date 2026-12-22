@@ -1,0 +1,128 @@
+{
+  "companyId": "samsara",
+  "companyName": "Samsara",
+  "ats": "greenhouse",
+  "slug": "samsara",
+  "tier": "MNC",
+  "sector": "Connected Operations",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.samsara.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8393354",
+      "title": "Business Technology Engineer II",
+      "level": "Mid-Level",
+      "location": "Bengaluru - BLR2",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8393354?gh_jid=8393354",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "45679f71e2f1acee73c9ed657a70d7c3c6c7ec893413f6234bdbd3447c34a0f8",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Networking Protocols",
+        "Elasticsearch",
+        "Site Reliability Engineering",
+        "Scalable Logging & Monitoring",
+        "GCP",
+        "AWS",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7266569",
+      "title": "Senior Software Engineer II",
+      "level": "Senior",
+      "location": "Bengaluru - BLR1",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/7266569?gh_jid=7266569",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "505905eee67d114fd444be0ac5d67be57f3caacb05caad364e8124c434b4d975",
+      "competencies": [
+        "java",
+        "golang",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "TypeScript",
+        "GraphQL",
+        "Continuous Delivery",
+        "JavaScript",
+        "State Management",
+        "Go",
+        "Java",
+        "Kotlin",
+        "Web Performance Optimization",
+        "Data Modeling",
+        "Client-Side Caching",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Distributed Tracing"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7266287",
+      "title": "Staff Software Engineer - Platform and Infrastructure",
+      "level": "Staff",
+      "location": "Bengaluru - BLR1",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "512510bb1d60f9cb84eef1637e75ba0a83ef30bc8febbbe9657e0e0a535850dd",
+      "competencies": [
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "ETL Pipelines",
+        "GraphQL",
+        "Distributed Systems",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Machine Learning",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

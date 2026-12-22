@@ -1,0 +1,67 @@
+{
+  "companyId": "akamai",
+  "companyName": "Akamai",
+  "ats": "oracle",
+  "slug": "fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+  "tier": "MNC",
+  "sector": "Cloud & Security",
+  "headquarters": "Cambridge, USA",
+  "website": "https://www.akamai.com",
+  "lastSyncedAt": "2026-12-22T11:32:29.820Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-fa-extu-saasfaprod1-4763",
+      "title": "Senior Solutions Engineer - Delhi",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Solutions Engineering",
+      "sourceUrl": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4763",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ac9968c7eff5753ceafa6afdae6c21ed310653b87c9c5abed53a646273090be0",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Cybersecurity",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "orc-fa-extu-saasfaprod1-4098",
+      "title": "Senior Partner Solutions Engineer (Bangalore)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Solutions Engineering",
+      "sourceUrl": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4098",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f5858891d01bd6fc0e85438e2fd8c33f5ac88ab0c1b0a841a0dc03cfaaec5827",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}
