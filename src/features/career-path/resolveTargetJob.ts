@@ -184,7 +184,7 @@ Employment Type: ${matchedRole.employmentType || 'Full-time'}
 Experience Level: ${matchedRole.experienceLevel || matchedRole.level}
 
 About the Role:
-${matchedRole.aboutRole || `${talentComp.name} is seeking an accomplished ${matchedRole.title} to drive mission-critical engineering initiatives and scale platform systems.`}
+${matchedRole.aboutRole || matchedRole.desc || `${talentComp.name} is seeking an accomplished ${matchedRole.title} to drive mission-critical engineering initiatives and scale platform systems.`}
 
 Key Responsibilities:
 ${(

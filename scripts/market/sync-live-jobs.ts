@@ -113,7 +113,7 @@ const NOT_SOFTWARE_RE =
 
 export function isTechRole(title: string, department?: string): boolean {
   const ti = title.toLowerCase();
-  if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive)\b/.test(ti)) return false;
+  if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive|foreman|quality associate|quality services)\b/.test(ti)) return false;
   // Factory, site and supply jobs with "engineer" in the title are not tech roles for this catalogue.
   if (NOT_SOFTWARE_RE.test(ti) && !/\b(software|sre|devops|cloud|data|full[- ]?stack|backend|frontend|python|java|machine learning)\b/.test(ti)) return false;
   // Titles alone decide most roles; the department only helps when the title is generic ("Lead", "Associate").

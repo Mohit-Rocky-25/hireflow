@@ -1,6 +1,6 @@
 {
   "lastSyncTimestamp": "2026-12-22T11:47:54.674Z",
-  "totalLiveRoles": 1185,
+  "totalLiveRoles": 1182,
   "companyCount": 134,
   "cadence": "daily",
   "companies": [
@@ -71,7 +71,7 @@
       "companyId": "amazon",
       "companyName": "Amazon",
       "ats": "amazon",
-      "liveRoleCount": 80,
+      "liveRoleCount": 77,
       "lastSyncedAt": "2026-12-22T11:47:54.674Z",
       "topSkills": [
         "Python",

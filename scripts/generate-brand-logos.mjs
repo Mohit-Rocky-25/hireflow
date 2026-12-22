@@ -44,6 +44,23 @@ const SELECTION = {
   paytm: 'paytm',
   samsung: 'samsung',
   hcltech: 'hcl',
+  akamai: 'akamai',
+  broadcom: 'broadcom',
+  couchbase: 'couchbase',
+  expedia: 'expedia',
+  fampay: 'fampay',
+  hackerrank: 'hackerrank',
+  hp: 'hp',
+  newrelic: 'newrelic',
+  nokia: 'nokia',
+  redhat: 'redhat',
+  singlestore: 'singlestore',
+  snowflake: 'snowflake',
+  sumologic: 'sumologic',
+  ubisoft: 'ubisoft',
+  verizon: 'verizon',
+  wellsfargo: 'wellsfargo',
+  wise: 'wise',
 };
 
 const TILE = [0x14, 0x14, 0x16];

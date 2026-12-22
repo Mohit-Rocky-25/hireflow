@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { COMPANIES } from '../../src/pages/demo/talentLensData';
+import FLAGSHIP_REGISTRY from '../../src/data/market/registry/flagshipRegistry.json';
 import { deduplicateCompanies } from '../../src/lib/companySearchEngine';
 import { orderByProminence } from '../../src/lib/companyProminence';
 import {
@@ -34,9 +35,27 @@ function markColours(key: string): string[] {
 
 describe('TalentLens company logos', () => {
   it('every TalentLens company with roles has a real mark except the few with no vendorable logo', () => {
-    const withoutMark = COMPANIES.filter((c) => c.roles.length > 0 && !hasCompanyLogo(c)).map((c) => c.id);
+    // Employers added from a job board join every week. Those with a free mark have one; the rest show
+    // an initials tile, never a drawn imitation.
+    const fromBoards = new Set((FLAGSHIP_REGISTRY as Array<{ id: string; standalone?: boolean }>).filter((r) => r.standalone).map((r) => r.id));
+    const missing = COMPANIES.filter((c) => c.roles.length > 0 && !hasCompanyLogo(c));
+    for (const c of missing) if (fromBoards.has(c.id)) expect(c.logo, c.id).toMatch(/^[A-Z0-9]{1,2}$/);
+    const withoutMark = missing.filter((c) => !fromBoards.has(c.id)).map((c) => c.id);
     // Glance, Druva and Affirm have no CC0 mark; they keep the initials tile.
     expect(withoutMark.sort()).toEqual(['druva', 'glance']);
+  });
+
+  it('employers added from job boards use their own mark where a free one exists', () => {
+    for (const id of ['akamai', 'broadcom', 'couchbase', 'expedia', 'hackerrank', 'hp', 'newrelic', 'nokia', 'redhat', 'singlestore', 'snowflake', 'sumologic', 'ubisoft', 'verizon', 'wellsfargo', 'wise', 'fampay']) {
+      const r = (FLAGSHIP_REGISTRY as Array<{ id: string; name: string }>).find((x) => x.id === id)!;
+      expect(hasCompanyLogo(r), id).toBe(true);
+    }
+  });
+
+  it('never shows another company\'s mark because of three letters inside a name', () => {
+    expect(hasCompanyLogo({ id: 'highradius', name: 'HighRadius' })).toBe(false);
+    expect(hasCompanyLogo({ id: 'imc', name: 'IMC Trading' })).toBe(false);
+    expect(normalizeCompanyKey('analog_devices_india', 'Analog Devices India Product Development Private Limited')).toBe('analogdevices');
   });
 
   it('companies reported missing now resolve to a mark', () => {

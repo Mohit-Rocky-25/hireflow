@@ -8,7 +8,7 @@
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
   "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 80,
+  "liveRoleCount": 77,
   "boardRoleCount": 657,
   "noSkillIds": [
     "amzn-10632566",
@@ -39,57 +39,6 @@
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "amzn-10403906",
-      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
-      "level": "Entry / Fresher",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Administrative Support",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10403906/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "03d3c66b7b1716106f6633cc45a59b79d893c8fb0f09460ee34cd89ce97879b4",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "SQL"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10403907",
-      "title": "Quality Associate, LMAQ, Last Mile Analytics and Quality (LMAQ)",
-      "level": "Entry / Fresher",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Administrative Support",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10403907/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "77325da93a8c8f0d83ed440e6fff82bd77422bcc68370fd206d576030897fda8",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering"
-      ],
-      "preferredSkills": [
-        "SQL"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
     {
       "id": "amzn-10429234",
       "title": "IT Support Engineer I, Ops Tech Solutions Delivery",
@@ -1880,30 +1829,6 @@
       "facts": {
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10500479",
-      "title": "ID-LB Cabling Infrastructure Foreman, Data Center Operations",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Operations, IT, & Support Engineering",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10500479/id-lb-cabling-infrastructure-foreman-data-center-operations",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "24ceb9534b94b1fb54715ff4eb75249b2b414f7d158b78730689ef82faa1a6ae",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Computer Networks",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "employment": "full-time"
       }
     },

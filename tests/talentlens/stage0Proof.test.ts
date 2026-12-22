@@ -161,7 +161,7 @@ describe('Stage 0 Proofs and Audits', () => {
       }
     }
     expect(staticZeroIds.sort()).toEqual(
-      ['bny_mellon_tech', 'bytexl', 'deshaw_india', 'fractal', 'san_radiance', 'syrma_sgs', 'visteon'].sort(),
+      ['bytexl', 'deshaw_india', 'san_radiance', 'syrma_sgs', 'visteon'].sort(),
     );
     console.log(`[STAGE 0 g] live boards with no current openings: ${liveZeroIds.join(', ') || 'none'}`);
 

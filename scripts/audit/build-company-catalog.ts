@@ -21,13 +21,15 @@ const lightCompanies = COMPANIES.map((c) => ({
     level: r.level || 'Standard',
     experienceLevel: r.experienceLevel || r.level || '',
     desc: r.desc || '',
-    aboutRole: r.aboutRole || r.desc || '',
-    compensation: r.compensation || c.avgPackage || '',
+    // Only when it says more than desc: readers fall back to desc.
+    ...(r.aboutRole && r.aboutRole !== r.desc ? { aboutRole: r.aboutRole } : {}),
+    // Empty fields are left out: there are thousands of roles, and every reader treats them as optional.
+    ...(r.compensation || c.avgPackage ? { compensation: r.compensation || c.avgPackage } : {}),
     ...(r.location ? { location: r.location } : {}),
     competencies: (r.competencies || []).slice(0, 6),
-    responsibilities: (r.responsibilities || []).slice(0, 4),
+    ...(r.responsibilities?.length ? { responsibilities: r.responsibilities.slice(0, 4) } : {}),
     requiredQualifications: (r.requiredQualifications || []).slice(0, 4),
-    preferredQualifications: (r.preferredQualifications || []).slice(0, 3),
+    ...(r.preferredQualifications?.length ? { preferredQualifications: r.preferredQualifications.slice(0, 3) } : {}),
   })),
 }));
 

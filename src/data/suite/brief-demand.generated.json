@@ -2398,7 +2398,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-cdc-pg-elasticsearch": {
-    "liveRoleCount": 198,
+    "liveRoleCount": 196,
     "employerCount": 59,
     "topMatchedSkills": [
       "Site Reliability Engineering",
@@ -2406,7 +2406,7 @@
       "Elasticsearch"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "PostgreSQL": 85,
       "Elasticsearch": 54
     },
@@ -3276,7 +3276,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-prometheus-custom-exporter": {
-    "liveRoleCount": 295,
+    "liveRoleCount": 293,
     "employerCount": 71,
     "topMatchedSkills": [
       "Prometheus",
@@ -3284,7 +3284,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Site Reliability Engineering": 95
+      "Site Reliability Engineering": 93
     },
     "generalSkills": [
       "Docker",
@@ -3293,7 +3293,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-slo-burn-rate-alerter": {
-    "liveRoleCount": 475,
+    "liveRoleCount": 473,
     "employerCount": 82,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3304,14 +3304,14 @@
     "skillRoleCounts": {
       "CI/CD Pipelines": 303,
       "Prometheus": 255,
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "Scalable Logging & Monitoring": 38
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
   },
   "brief-grafana-dashboard-as-code": {
-    "liveRoleCount": 555,
+    "liveRoleCount": 553,
     "employerCount": 81,
     "topMatchedSkills": [
       "CI/CD Pipelines",
@@ -3323,7 +3323,7 @@
       "CI/CD Pipelines": 303,
       "Prometheus": 255,
       "Grafana": 232,
-      "Site Reliability Engineering": 95
+      "Site Reliability Engineering": 93
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
@@ -3346,7 +3346,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-tempo-exemplar-bridge": {
-    "liveRoleCount": 403,
+    "liveRoleCount": 401,
     "employerCount": 75,
     "topMatchedSkills": [
       "Prometheus",
@@ -3357,21 +3357,21 @@
     "skillRoleCounts": {
       "Prometheus": 255,
       "Grafana": 232,
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "Distributed Tracing": 31
     },
     "generalSkills": [],
     "computedAt": "2026-12-22"
   },
   "brief-chaos-latency-proxy": {
-    "liveRoleCount": 123,
+    "liveRoleCount": 121,
     "employerCount": 53,
     "topMatchedSkills": [
       "Site Reliability Engineering",
       "Performance & Load Testing"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "Performance & Load Testing": 29
     },
     "generalSkills": [
@@ -3381,7 +3381,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-synthetic-uptime-prober": {
-    "liveRoleCount": 344,
+    "liveRoleCount": 342,
     "employerCount": 72,
     "topMatchedSkills": [
       "Prometheus",
@@ -3390,7 +3390,7 @@
     ],
     "skillRoleCounts": {
       "Prometheus": 255,
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "PostgreSQL": 85
     },
     "generalSkills": [
@@ -3400,7 +3400,7 @@
     "computedAt": "2026-12-22"
   },
   "brief-incident-timeline-tool": {
-    "liveRoleCount": 191,
+    "liveRoleCount": 189,
     "employerCount": 61,
     "topMatchedSkills": [
       "Site Reliability Engineering",
@@ -3408,7 +3408,7 @@
       "Scalable Logging & Monitoring"
     ],
     "skillRoleCounts": {
-      "Site Reliability Engineering": 95,
+      "Site Reliability Engineering": 93,
       "PostgreSQL": 85,
       "Scalable Logging & Monitoring": 38
     },
